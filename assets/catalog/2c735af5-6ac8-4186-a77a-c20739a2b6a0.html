@@ -1,0 +1,251 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Camping OASE Praha - Brand Identity</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Chewy&amp;family=Patrick+Hand&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        :root {
+            --bg-color: #5d6046; 
+            --ink-color: #dcb367; 
+            --paper-texture: #555840;
+            --spacing-unit: 24px;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--ink-color);
+            margin: 0;
+            padding: 0;
+            font-family: 'Chewy', cursive;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        
+        .svg-filters {
+            position: absolute;
+            width: 0;
+            height: 0;
+            pointer-events: none;
+        }
+
+        
+        .brand-showcase {
+            width: 90%;
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 60px;
+            align-items: center;
+            justify-items: center;
+            position: relative;
+            padding: 60px;
+            
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+        }
+
+        
+        .logo-container {
+            filter: url(#rough-edge);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+        }
+
+        .logo-container:hover {
+            transform: scale(1.02);
+        }
+
+        
+        .symbol-wrapper {
+            border: 4px solid var(--ink-color);
+            border-radius: 50%;
+            width: 280px;
+            height: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .symbol-svg {
+            width: 180px;
+            height: 180px;
+            fill: none;
+            stroke: var(--ink-color);
+            stroke-width: 12;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        
+        .lockup-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .lockup-graphic {
+            width: 120px;
+            height: auto;
+            margin-bottom: 10px;
+            fill: none;
+            stroke: var(--ink-color);
+            stroke-width: 10;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .wordmark-main {
+            font-size: 8rem;
+            line-height: 0.85;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            
+            transform: rotate(-1deg); 
+        }
+
+        .wordmark-sub {
+            font-family: 'Patrick Hand', cursive; 
+            font-size: 2.5rem;
+            margin-top: 15px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        
+        .dots {
+            display: flex;
+            gap: 8px;
+        }
+        .dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--ink-color);
+            border-radius: 50%;
+        }
+
+        
+        .label {
+            font-family: 'Patrick Hand', cursive;
+            color: rgba(220, 179, 103, 0.6);
+            margin-top: 40px;
+            font-size: 1.2rem;
+            letter-spacing: 0.05em;
+        }
+
+        
+        @media (max-width: 900px) {
+            .brand-showcase {
+                grid-template-columns: 1fr;
+                gap: 80px;
+                padding: 40px 20px;
+            }
+            .wordmark-main {
+                font-size: 5rem;
+            }
+        }
+        
+        
+        .char-1 { display: inline-block; transform: rotate(-2deg) translateY(2px); }
+        .char-2 { display: inline-block; transform: rotate(1deg) translateY(-2px); }
+        .char-3 { display: inline-block; transform: rotate(-1deg); }
+        .char-4 { display: inline-block; transform: rotate(2deg) translateY(1px); }
+
+    </style>
+</head>
+<body vid="9">
+
+    
+    <svg class="svg-filters" vid="10">
+        <defs vid="11">
+            <filter id="rough-edge" vid="12">
+                
+                <feMorphology operator="dilate" radius="1" in="SourceGraphic" result="thickened" vid="13"></feMorphology>
+                
+                <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise" vid="14"></feTurbulence>
+                
+                <feDisplacementMap in="thickened" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G" result="wobbly" vid="15"></feDisplacementMap>
+                
+                <feGaussianBlur stdDeviation="0.5" in="wobbly" result="blurred" vid="16"></feGaussianBlur>
+                
+                <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" in="blurred" vid="17"></feColorMatrix>
+            </filter>
+        </defs>
+    </svg>
+
+    <div class="brand-showcase" vid="18">
+        
+        
+        <div style="display:flex; flex-direction:column; align-items:center;" vid="19">
+            <div class="logo-container" vid="20">
+                <div class="symbol-wrapper" vid="21">
+                    <svg class="symbol-svg" viewBox="0 0 100 100" vid="22">
+                        
+                        <path d="M20,80 L50,25 L80,80" vid="23"></path>
+                        
+                        <path d="M42,80 L50,60 L58,80" vid="24"></path>
+                        
+                        <path d="M10,80 L10,65 L5,65 L15,45 L25,65 L20,65 L20,80" vid="25"></path>
+                        
+                        <path d="M90,80 L90,65 L95,65 L85,45 L75,65 L80,65 L80,80" vid="26"></path>
+                        
+                        <circle cx="70" cy="30" r="6" stroke="none" fill="var(--ink-color)" vid="27"></circle>
+                    </svg>
+                </div>
+            </div>
+            <div class="label" vid="28">01. PICTOGRAPH</div>
+        </div>
+
+        
+        <div style="display:flex; flex-direction:column; align-items:center;" vid="29">
+            <div class="logo-container" vid="30">
+                <div class="lockup-wrapper" vid="31">
+                    
+                    <svg class="lockup-graphic" viewBox="0 0 100 50" vid="32">
+                        
+                        <path d="M10,45 L30,20 L45,40 L60,15 L90,45" fill="none" vid="33"></path>
+                        
+                        <circle cx="60" cy="15" r="5" fill="var(--ink-color)" stroke="none" vid="34"></circle>
+                    </svg>
+
+                    
+                    <div class="wordmark-main" vid="35">
+                        <span class="char-1" vid="36">O</span><span class="char-2" vid="37">A</span><span class="char-3" vid="38">S</span><span class="char-4" vid="39">E</span>
+                    </div>
+
+                    
+                    <div class="wordmark-sub" vid="40">
+                        <div class="dots" vid="41">
+                            <span class="dot" vid="42"></span>
+                            <span class="dot" vid="43"></span>
+                        </div>
+                        <span vid="44">CAMPING PRAHA</span>
+                        <div class="dots" vid="45">
+                            <span class="dot" vid="46"></span>
+                            <span class="dot" vid="47"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="label" vid="48">02. PRIMARY LOCKUP</div>
+        </div>
+
+    </div>
+
+
+</body></html>

@@ -1,0 +1,210 @@
+<html vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Sonora Music App</title>
+    
+    <style vid="6">
+        body {
+            font-family: 'Times New Roman', serif;
+            background-color: #f0efe9;
+            color: #333;
+            height: 100vh;
+            margin: 0;
+        }
+        
+        .album-card {
+            position: relative;
+            border-radius: 0;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .album-number {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            font-size: 14px;
+        }
+        
+        .album-image {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .album-image img {
+            max-height: 60px;
+            max-width: 60px;
+        }
+    </style>
+
+  <style type="text/css">
+/*! tailwindcss v4.1.11 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-rotate-x:initial;--tw-rotate-y:initial;--tw-rotate-z:initial;--tw-skew-x:initial;--tw-skew-y:initial;--tw-space-x-reverse:0;--tw-border-style:solid;--tw-leading:initial;--tw-font-weight:initial}}}@layer theme{:root,:host{--font-sans:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--color-gray-300:oklch(87.2% .01 258.338);--color-gray-600:oklch(44.6% .03 256.802);--spacing:.25rem;--text-xs:.75rem;--text-xs--line-height:calc(1/.75);--text-sm:.875rem;--text-sm--line-height:calc(1.25/.875);--text-lg:1.125rem;--text-lg--line-height:calc(1.75/1.125);--text-xl:1.25rem;--text-xl--line-height:calc(1.75/1.25);--text-2xl:1.5rem;--text-2xl--line-height:calc(2/1.5);--font-weight-normal:400;--leading-tight:1.25;--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring{outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab,currentcolor 50%,transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.mt-8{margin-top:calc(var(--spacing)*8)}.mb-6{margin-bottom:calc(var(--spacing)*6)}.flex{display:flex}.grid{display:grid}.h-6{height:calc(var(--spacing)*6)}.h-8{height:calc(var(--spacing)*8)}.h-full{height:100%}.w-6{width:calc(var(--spacing)*6)}.w-8{width:calc(var(--spacing)*8)}.w-full{width:100%}.flex-1{flex:1}.-rotate-6{rotate:-6deg}.transform{transform:var(--tw-rotate-x,)var(--tw-rotate-y,)var(--tw-rotate-z,)var(--tw-skew-x,)var(--tw-skew-y,)}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-between{justify-content:space-between}.gap-3{gap:calc(var(--spacing)*3)}:where(.space-x-6>:not(:last-child)){--tw-space-x-reverse:0;margin-inline-start:calc(calc(var(--spacing)*6)*var(--tw-space-x-reverse));margin-inline-end:calc(calc(var(--spacing)*6)*calc(1 - var(--tw-space-x-reverse)))}.overflow-y-auto{overflow-y:auto}.border-t{border-top-style:var(--tw-border-style);border-top-width:1px}.border-gray-300{border-color:var(--color-gray-300)}.bg-\[\#a3c5be\]{background-color:#a3c5be}.bg-\[\#a4b8ca\]{background-color:#a4b8ca}.bg-\[\#a7c9a0\]{background-color:#a7c9a0}.bg-\[\#c8aed0\]{background-color:#c8aed0}.bg-\[\#c8c8c8\]{background-color:#c8c8c8}.bg-\[\#c97c65\]{background-color:#c97c65}.bg-\[\#d5cfc0\]{background-color:#d5cfc0}.bg-\[\#d5d2e5\]{background-color:#d5d2e5}.bg-\[\#e8b795\]{background-color:#e8b795}.bg-\[\#e8d5b0\]{background-color:#e8d5b0}.p-3{padding:calc(var(--spacing)*3)}.p-4{padding:calc(var(--spacing)*4)}.p-6{padding:calc(var(--spacing)*6)}.text-2xl{font-size:var(--text-2xl);line-height:var(--tw-leading,var(--text-2xl--line-height))}.text-lg{font-size:var(--text-lg);line-height:var(--tw-leading,var(--text-lg--line-height))}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.text-xl{font-size:var(--text-xl);line-height:var(--tw-leading,var(--text-xl--line-height))}.text-xs{font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height))}.leading-tight{--tw-leading:var(--leading-tight);line-height:var(--leading-tight)}.font-normal{--tw-font-weight:var(--font-weight-normal);font-weight:var(--font-weight-normal)}.text-gray-600{color:var(--color-gray-600)}}@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-space-x-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}
+  </style></head>
+<body vid="7">
+    <div class="w-full h-full flex flex-col" vid="8">
+        <!-- Header -->
+        <header class="p-6 flex justify-between items-center" vid="9">
+            <h1 class="text-2xl font-normal" vid="10">Sonora</h1>
+            <button class="text-lg" vid="11">Library</button>
+        </header>
+        
+        <!-- Main content -->
+        <main class="flex-1 p-4 overflow-y-auto" vid="12">
+            <h2 class="text-xl mb-6 font-normal" vid="13">Featured Albums</h2>
+            
+            <!-- Album grid -->
+            <div class="grid grid-cols-2 gap-3" vid="14">
+                <!-- Album 1 -->
+                <div class="album-card bg-[#d5d2e5] p-3" style="height: 200px;" vid="15">
+                    <div class="album-title font-normal text-sm leading-tight" vid="16">
+                        Nocturnal Rhythms
+                    </div>
+                    <div class="album-image" vid="17">
+                        <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=100&amp;q=80" alt="Insect illustration" vid="18">
+                    </div>
+                    <div class="album-number" vid="19">1</div>
+                </div>
+                
+                <!-- Album 2 -->
+                <div class="album-card bg-[#e8d5b0] p-3" style="height: 200px;" vid="20">
+                    <div class="album-title font-normal text-sm leading-tight" vid="21">
+                        Ethereal Harmonies
+                    </div>
+                    <div class="album-image" vid="22">
+                        <img src="https://images.unsplash.com/photo-1578321272176-b7bbc0679853?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=100&amp;q=80" alt="Abstract sculpture" vid="23">
+                    </div>
+                    <div class="album-number" vid="24">2</div>
+                </div>
+                
+                <!-- Album 3 -->
+                <div class="album-card bg-[#c97c65] p-3" style="height: 200px;" vid="25">
+                    <div class="album-title font-normal text-sm leading-tight" vid="26">
+                        Crimson Echoes
+                    </div>
+                    <div class="album-image" vid="27">
+                        <img src="https://images.unsplash.com/photo-1550684376-efcbd6e3f031?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=100&amp;q=80" alt="Abstract art" vid="28">
+                    </div>
+                    <div class="album-number" vid="29">3</div>
+                </div>
+                
+                <!-- Album 4 -->
+                <div class="album-card bg-[#a4b8ca] p-3" style="height: 200px;" vid="30">
+                    <div class="album-title font-normal text-sm leading-tight" vid="31">
+                        Oceanic Whispers
+                    </div>
+                    <div class="album-image" vid="32">
+                        <img src="https://images.unsplash.com/photo-1513002749550-c59d786b8e6c?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=100&amp;q=80" alt="Ocean waves" vid="33">
+                    </div>
+                    <div class="album-number" vid="34">4</div>
+                </div>
+                
+                <!-- Album 5 -->
+                <div class="album-card bg-[#c8c8c8] p-3 transform -rotate-6" style="height: 200px;" vid="35">
+                    <div class="album-title font-normal text-sm leading-tight" vid="36">
+                        Spectral Melodies
+                    </div>
+                    <div class="album-image" vid="37">
+                        <img src="https://images.unsplash.com/photo-1552560880-2482cef14240?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=100&amp;q=80" alt="Minimal object" vid="38">
+                    </div>
+                    <div class="album-number" vid="39">5</div>
+                </div>
+                
+                <!-- Album 6 -->
+                <div class="album-card bg-[#a7c9a0] p-3" style="height: 200px;" vid="40">
+                    <div class="album-title font-normal text-sm leading-tight" vid="41">
+                        Verdant Soundscapes
+                    </div>
+                    <div class="album-image" vid="42">
+                        <img src="https://images.unsplash.com/photo-1567095761054-7a02e69e5c43?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=100&amp;q=80" alt="Ancient coin" vid="43">
+                    </div>
+                    <div class="album-number" vid="44">6</div>
+                </div>
+            </div>
+            
+            <h2 class="text-xl mt-8 mb-6 font-normal" vid="45">Recently Played</h2>
+            
+            <!-- Recently played albums -->
+            <div class="grid grid-cols-2 gap-3" vid="46">
+                <!-- Album 7 -->
+                <div class="album-card bg-[#c8aed0] p-3" style="height: 200px;" vid="47">
+                    <div class="album-title font-normal text-sm leading-tight" vid="48">
+                        Twilight Sonatas
+                    </div>
+                    <div class="album-image" vid="49">
+                        <img src="https://images.unsplash.com/photo-1567095761054-7a02e69e5c43?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=100&amp;q=80" alt="Mineral illustration" vid="50">
+                    </div>
+                    <div class="album-number" vid="51">7</div>
+                </div>
+                
+                <!-- Album 8 -->
+                <div class="album-card bg-[#e8b795] p-3" style="height: 200px;" vid="52">
+                    <div class="album-title font-normal text-sm leading-tight" vid="53">
+                        Desert Reveries
+                    </div>
+                    <div class="album-image" vid="54">
+                        <img src="https://images.unsplash.com/photo-1581281863883-2469417a1668?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=100&amp;q=80" alt="Figurine" vid="55">
+                    </div>
+                    <div class="album-number" vid="56">8</div>
+                </div>
+                
+                <!-- Album 9 -->
+                <div class="album-card bg-[#a3c5be] p-3" style="height: 200px;" vid="57">
+                    <div class="album-title font-normal text-sm leading-tight" vid="58">
+                        Aquatic Symphonies
+                    </div>
+                    <div class="album-image" vid="59">
+                        <img src="https://images.unsplash.com/photo-1550684376-efcbd6e3f031?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=100&amp;q=80" alt="Botanical illustration" vid="60">
+                    </div>
+                    <div class="album-number" vid="61">9</div>
+                </div>
+                
+                <!-- Album 10 -->
+                <div class="album-card bg-[#d5cfc0] p-3" style="height: 200px;" vid="62">
+                    <div class="album-title font-normal text-sm leading-tight" vid="63">
+                        Celestial Echoes
+                    </div>
+                    <div class="album-image" vid="64">
+                        <img src="https://images.unsplash.com/photo-1564139615082-01535600057f?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=100&amp;q=80" alt="Globe illustration" vid="65">
+                    </div>
+                    <div class="album-number" vid="66">10</div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Player controls -->
+        <footer class="p-6 border-t border-gray-300" vid="67">
+            <div class="flex justify-between items-center" vid="68">
+                <div vid="69">
+                    <h3 class="text-sm font-normal" vid="70">Now Playing</h3>
+                    <p class="text-xs text-gray-600" vid="71">Lunar Tides - Astral Voyage</p>
+                </div>
+                <div class="flex space-x-6" vid="72">
+                    <button vid="73">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="74">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M15 19l-7-7 7-7" vid="75"></path>
+                        </svg>
+                    </button>
+                    <button vid="76">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="77">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" vid="78"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" vid="79"></path>
+                        </svg>
+                    </button>
+                    <button vid="80">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="81">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 5l7 7-7 7" vid="82"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+</body></html>

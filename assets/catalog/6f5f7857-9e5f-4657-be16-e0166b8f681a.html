@@ -1,0 +1,490 @@
+<html lang="zh" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">方寸 - Fang Cun</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100;300&amp;family=Noto+Serif+SC:wght@300;400&amp;family=Inter:wght@300&amp;display=swap" rel="stylesheet" vid="7">
+    
+    <style vid="8">
+        :root {
+            --bg-void: #020305;
+            --text-primary: #ffffff;
+            --text-muted: rgba(255, 255, 255, 0.4);
+            --text-faint: rgba(255, 255, 255, 0.15);
+            --accent-glow: rgba(0, 229, 255, 0.3);
+            
+            --font-serif: 'Noto Serif SC', 'Songti SC', serif;
+            --font-sans: 'Inter', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body, html {
+            width: 100vw;
+            height: 100vh;
+            background-color: var(--bg-void);
+            color: var(--text-primary);
+            overflow: hidden;
+            font-family: var(--font-sans);
+            
+            overscroll-behavior-y: none; 
+        }
+
+        
+        #glcanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        
+        .ui-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 8vh 6vw;
+            pointer-events: none; 
+        }
+
+        
+        .header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .logo-zh {
+            font-family: var(--font-serif);
+            font-size: 28px;
+            font-weight: 300;
+            letter-spacing: 0.4em;
+            text-indent: 0.4em; 
+            color: var(--text-primary);
+            text-shadow: 0 0 20px rgba(255,255,255,0.2);
+        }
+
+        .logo-en {
+            font-family: var(--font-mono);
+            font-size: 9px;
+            font-weight: 300;
+            letter-spacing: 0.6em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        
+        .meta-text {
+            position: absolute;
+            font-family: var(--font-mono);
+            font-size: 8px;
+            color: var(--text-faint);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        .meta-top-left {
+            top: 8vh;
+            left: 6vw;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        
+        .meta-top-right {
+            top: 8vh;
+            right: 6vw;
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .axis-y {
+            position: absolute;
+            left: 6vw;
+            top: 50%;
+            transform: translateY(-50%) rotate(-90deg);
+            transform-origin: left center;
+        }
+
+        .axis-x {
+            position: absolute;
+            right: 6vw;
+            top: 50%;
+            transform: translateY(-50%) rotate(90deg);
+            transform-origin: right center;
+        }
+
+        
+        .crosshair {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+        }
+        .crosshair::before, .crosshair::after {
+            content: '';
+            position: absolute;
+            background-color: var(--text-faint);
+        }
+        .crosshair::before { width: 100%; height: 1px; top: 50%; left: 0; }
+        .crosshair::after { width: 1px; height: 100%; left: 50%; top: 0; }
+        
+        .ch-bl { bottom: 6vh; left: 6vw; }
+        .ch-br { bottom: 6vh; right: 6vw; }
+
+        
+        .footer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .action-text {
+            font-family: var(--font-serif);
+            font-size: 15px;
+            font-weight: 300;
+            letter-spacing: 0.2em;
+            color: var(--text-primary);
+            opacity: 0.8;
+            text-shadow: 0 0 10px rgba(0,0,0,0.8);
+        }
+
+        .swipe-indicator {
+            width: 1px;
+            height: 48px;
+            background: linear-gradient(to top, rgba(255,255,255,0) 0%, rgba(255,255,255,0.6) 50%, rgba(255,255,255,0) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .swipe-dot {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: #fff;
+            border-radius: 50%;
+            left: -1px;
+            bottom: 0;
+            box-shadow: 0 0 8px #fff, 0 0 15px var(--accent-glow);
+            animation: swipeUp 2.5s cubic-bezier(0.19, 1, 0.22, 1) infinite;
+        }
+
+        @keyframes swipeUp {
+            0% { transform: translateY(10px); opacity: 0; }
+            20% { opacity: 1; }
+            80% { transform: translateY(-40px); opacity: 0; }
+            100% { transform: translateY(-40px); opacity: 0; }
+        }
+
+        
+        .anchor-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 65vw;
+            height: 65vw;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.02);
+            z-index: 1;
+        }
+        
+        @media (min-width: 768px) {
+            .anchor-ring { width: 40vh; height: 40vh; }
+        }
+
+    </style>
+</head>
+<body vid="9">
+
+    
+    <canvas id="glcanvas" vid="10"></canvas>
+
+    
+    <div class="anchor-ring" vid="11"></div>
+
+    
+    <div class="ui-layer" vid="12">
+        
+        
+        <header class="header" vid="13">
+            <div class="logo-zh" vid="14">方寸</div>
+            <div class="logo-en" vid="15">Fang Cun</div>
+        </header>
+
+        
+        <div class="meta-text meta-top-left" vid="16">
+            <span vid="17">SYS.01 // ZENITH</span>
+            <span vid="18">TARA_PROTOCOL</span>
+        </div>
+        <div class="meta-text meta-top-right" vid="19">
+            <span vid="20">LOC: INNER</span>
+            <span vid="21">D: 0.0000</span>
+        </div>
+
+        <div class="meta-text axis-y" vid="22">STATE // TRANQUIL</div>
+        <div class="meta-text axis-x" vid="23">FOCUS // CENTERED</div>
+
+        <div class="crosshair ch-bl" vid="24"></div>
+        <div class="crosshair ch-br" vid="25"></div>
+
+        
+        <footer class="footer" vid="26">
+            <div class="swipe-indicator" vid="27">
+                <div class="swipe-dot" vid="28"></div>
+            </div>
+            <div class="action-text" vid="29">上滑拂去无名</div>
+        </footer>
+
+    </div>
+
+    <script vid="30">
+        
+        
+        
+        
+
+        const canvas = document.getElementById('glcanvas');
+        const gl = canvas.getContext('webgl');
+
+        if (!gl) {
+            console.error('WebGL not supported');
+            document.body.style.background = 'radial-gradient(circle at center, #001a24 0%, #000 100%)';
+        }
+
+        function resizeCanvas() {
+            
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = window.innerWidth * dpr;
+            canvas.height = window.innerHeight * dpr;
+            gl.viewport(0, 0, canvas.width, canvas.height);
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        
+        const vsSource = `
+            attribute vec4 aVertexPosition;
+            void main() {
+                gl_Position = aVertexPosition;
+            }
+        `;
+
+        
+        const fsSource = `
+            precision highp float;
+            
+            uniform vec2 u_resolution;
+            uniform float u_time;
+
+            // Pseudo-random function
+            float hash(float n) { return fract(sin(n) * 1e4); }
+            float hash(vec2 p) { return fract(1e4 * sin(17.0 * p.x + p.y * 0.1) * (0.1 + abs(sin(p.y * 13.0 + p.x)))); }
+
+            // 2D Noise
+            float noise(vec2 x) {
+                vec2 i = floor(x);
+                vec2 f = fract(x);
+                float a = hash(i);
+                float b = hash(i + vec2(1.0, 0.0));
+                float c = hash(i + vec2(0.0, 1.0));
+                float d = hash(i + vec2(1.0, 1.0));
+                vec2 u = f * f * (3.0 - 2.0 * f);
+                return mix(a, b, u.x) + (c - a) * u.y * (1.0 - u.x) + (d - b) * u.x * u.y;
+            }
+
+            // Fractal Brownian Motion for smoke/atmosphere
+            float fbm(vec2 p) {
+                float v = 0.0;
+                float a = 0.5;
+                vec2 shift = vec2(100);
+                mat2 rot = mat2(cos(0.5), sin(0.5), -sin(0.5), cos(0.50));
+                for (int i = 0; i < 5; ++i) {
+                    v += a * noise(p);
+                    p = rot * p * 2.0 + shift;
+                    a *= 0.5;
+                }
+                return v;
+            }
+
+            void main() {
+                // Normalize coordinates
+                vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+                uv = uv * 2.0 - 1.0;
+                uv.x *= u_resolution.x / u_resolution.y;
+
+                // Center coordinates
+                float r = length(uv);
+                float angle = atan(uv.y, uv.x);
+
+                // Create the smoky distortion
+                // Slow rotation and morphing over time
+                vec2 noise_uv = vec2(angle * 2.0, r * 3.0 - u_time * 0.2);
+                float n = fbm(noise_uv * 2.0);
+                float n2 = fbm(noise_uv * 4.0 - vec2(u_time * 0.3));
+                
+                // Distort the radius based on noise to create fuzzy/smoky edges
+                float distorted_r = r + (n * 0.1) + (n2 * 0.05);
+
+                // --- Color Palette from Prompt ---
+                // Dark background tones (Deep Blue, Ink Green, Dark Purple implied)
+                vec3 voidColor = vec3(0.01, 0.015, 0.03); // Deepest blue/black
+                
+                // Thangka Colors (Gold, Sapphire Blue, Emerald/Ink Green)
+                vec3 sapphire = vec3(0.0, 0.2, 0.6);
+                vec3 inkGreen = vec3(0.0, 0.5, 0.4);
+                vec3 goldCore = vec3(1.0, 0.85, 0.4);
+                vec3 pureWhite = vec3(1.0, 1.0, 1.0);
+
+                // --- Shape Definition ---
+                // The glowing orb/ring
+                float ringMask = smoothstep(0.7, 0.35, distorted_r) * smoothstep(0.1, 0.4, distorted_r);
+                
+                // Inner harsh core (the bright white/gold inner edge of the reference)
+                float coreEdge = smoothstep(0.32, 0.36, distorted_r) * smoothstep(0.42, 0.36, distorted_r);
+                
+                // Outer diffuse halo
+                float halo = smoothstep(0.9, 0.2, r);
+
+                // --- Mixing Colors ---
+                vec3 finalColor = voidColor;
+                
+                // Base aura (Sapphire/Green mix)
+                float auraMix = fbm(uv * 2.0 + u_time * 0.1);
+                vec3 auraColor = mix(sapphire, inkGreen, auraMix);
+                finalColor += auraColor * halo * 0.3;
+
+                // The dense smoky ring
+                finalColor += inkGreen * ringMask * 0.8;
+                
+                // The intense inner burn
+                finalColor += pureWhite * coreEdge * 2.5;
+                finalColor += goldCore * coreEdge * 1.5;
+
+                // Add subtle pulsating glow based on time
+                float pulse = sin(u_time * 0.5) * 0.5 + 0.5;
+                finalColor += goldCore * ringMask * pulse * 0.2;
+
+                // Cut out the center absolute void (like the reference)
+                float centerVoid = smoothstep(0.25, 0.33, r);
+                finalColor *= centerVoid;
+
+                // Vignette to darken edges
+                float vignette = smoothstep(1.5, 0.5, r);
+                finalColor *= vignette;
+
+                gl_FragColor = vec4(finalColor, 1.0);
+            }
+        `;
+
+        
+        function loadShader(gl, type, source) {
+            const shader = gl.createShader(type);
+            gl.shaderSource(shader, source);
+            gl.compileShader(shader);
+            if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                console.error('Shader compile error:', gl.getShaderInfoLog(shader));
+                gl.deleteShader(shader);
+                return null;
+            }
+            return shader;
+        }
+
+        const vertexShader = loadShader(gl, gl.VERTEX_SHADER, vsSource);
+        const fragmentShader = loadShader(gl, gl.FRAGMENT_SHADER, fsSource);
+
+        const shaderProgram = gl.createProgram();
+        gl.attachShader(shaderProgram, vertexShader);
+        gl.attachShader(shaderProgram, fragmentShader);
+        gl.linkProgram(shaderProgram);
+
+        if (!gl.getProgramParameter(shaderProgram, gl.LINK_STATUS)) {
+            console.error('Program link error:', gl.getProgramInfoLog(shaderProgram));
+        }
+
+        
+        const positions = new Float32Array([
+            -1.0,  1.0,
+             1.0,  1.0,
+            -1.0, -1.0,
+             1.0, -1.0,
+        ]);
+
+        const positionBuffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+        gl.bufferData(gl.ARRAY_BUFFER, positions, gl.STATIC_DRAW);
+
+        const vertexPosition = gl.getAttribLocation(shaderProgram, 'aVertexPosition');
+        gl.enableVertexAttribArray(vertexPosition);
+        gl.vertexAttribPointer(vertexPosition, 2, gl.FLOAT, false, 0, 0);
+
+        
+        const resolutionUniformLocation = gl.getUniformLocation(shaderProgram, "u_resolution");
+        const timeUniformLocation = gl.getUniformLocation(shaderProgram, "u_time");
+
+        
+        let startTime = Date.now();
+        function render() {
+            gl.useProgram(shaderProgram);
+            
+            
+            gl.uniform2f(resolutionUniformLocation, canvas.width, canvas.height);
+            gl.uniform1f(timeUniformLocation, (Date.now() - startTime) / 1000.0);
+
+            gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+            requestAnimationFrame(render);
+        }
+
+        render();
+
+        
+        let startY = 0;
+        document.addEventListener('touchstart', (e) => {
+            startY = e.touches[0].clientY;
+        }, {passive: true});
+
+        document.addEventListener('touchend', (e) => {
+            let endY = e.changedTouches[0].clientY;
+            if (startY - endY > 100) {
+                
+                document.querySelector('.action-text').style.opacity = '0';
+                document.querySelector('.action-text').style.transition = 'opacity 0.5s ease';
+                
+                
+                let fastForward = 0;
+                let interval = setInterval(() => {
+                    startTime -= 50; 
+                    fastForward++;
+                    if(fastForward > 20) {
+                        clearInterval(interval);
+                        setTimeout(() => {
+                            document.querySelector('.action-text').style.opacity = '0.8';
+                        }, 1000);
+                    }
+                }, 16);
+            }
+        });
+
+    </script>
+
+</body></html>

@@ -1,0 +1,505 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">Intercept Route</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        
+
+        :root {
+            --bg-neon: #E5FF3C; 
+            --fg-black: #050505;
+            --map-bg: #121212;
+            --map-line: #222222;
+            --map-text: #666666;
+            --border-width: 1.5px;
+            
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'Space Mono', 'Courier New', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            background-color: var(--bg-neon);
+            color: var(--fg-black);
+            font-family: var(--font-sans);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            overflow: hidden; 
+        }
+
+        
+        .app-container {
+            width: 100%;
+            max-width: 500px; 
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border-left: var(--border-width) solid var(--fg-black);
+            border-right: var(--border-width) solid var(--fg-black);
+            position: relative;
+        }
+
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 20px;
+            font-family: var(--font-sans);
+            font-weight: 400;
+            font-size: 18px;
+            letter-spacing: -0.02em;
+            flex-shrink: 0;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--fg-black);
+        }
+
+        .icon-btn svg {
+            width: 24px;
+            height: 24px;
+            stroke-width: 1.5;
+        }
+
+        .sys-time {
+            position: absolute;
+            top: 24px;
+            left: 20px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .header-title {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        
+        .hero {
+            padding: 30px 20px 20px 20px;
+            display: flex;
+            flex-direction: column;
+            border-bottom: var(--border-width) solid var(--fg-black);
+            position: relative;
+        }
+
+        .hero-label {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: -5px;
+        }
+
+        .hero-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .hero-value {
+            font-size: 96px;
+            font-weight: 300;
+            line-height: 0.9;
+            letter-spacing: -0.05em;
+        }
+
+        .hero-value span {
+            font-size: 48px;
+            vertical-align: top;
+            margin-right: 4px;
+            font-family: var(--font-mono);
+            font-weight: 400;
+        }
+
+        .hero-icons {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 15px;
+        }
+
+        .hero-icons svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .icon-divider {
+            width: 0;
+            height: 0;
+            border-top: 4px solid transparent;
+            border-bottom: 4px solid transparent;
+            border-left: 6px solid var(--fg-black);
+        }
+
+        
+        .metadata {
+            display: flex;
+            justify-content: space-between;
+            padding: 16px 20px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: var(--border-width) solid var(--fg-black);
+            flex-shrink: 0;
+        }
+
+        .metadata span {
+            white-space: nowrap;
+        }
+
+        
+        .map-container {
+            flex-grow: 1;
+            position: relative;
+            background-color: var(--map-bg);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .map-svg {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        
+        .bathymetry {
+            stroke: var(--map-line);
+            stroke-width: 1;
+            fill: none;
+        }
+        
+        .landmass {
+            fill: #1A1A1A;
+            stroke: #262626;
+            stroke-width: 1;
+        }
+
+        .grid-line {
+            stroke: #1E1E1E;
+            stroke-width: 1;
+            stroke-dasharray: 4 4;
+        }
+
+        .route-path {
+            stroke: var(--bg-neon);
+            stroke-width: 3.5;
+            fill: none;
+            stroke-linecap: square;
+            stroke-linejoin: miter;
+            filter: drop-shadow(0 0 8px rgba(229, 255, 60, 0.4));
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: drawRoute 3s ease-out forwards;
+        }
+
+        @keyframes drawRoute {
+            to { stroke-dashoffset: 0; }
+        }
+
+        .route-dashed {
+            stroke: var(--bg-neon);
+            stroke-width: 2.5;
+            fill: none;
+            stroke-dasharray: 6 6;
+            opacity: 0.7;
+        }
+
+        .target-ping {
+            fill: var(--bg-neon);
+            animation: ping 2s infinite cubic-bezier(0, 0, 0.2, 1);
+        }
+
+        .target-core {
+            fill: var(--bg-neon);
+        }
+
+        @keyframes ping {
+            0% { transform: scale(1); opacity: 1; }
+            75% { transform: scale(4); opacity: 0; }
+            100% { transform: scale(4); opacity: 0; }
+        }
+
+        .map-label {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            fill: var(--map-text);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .crosshair-line {
+            stroke: rgba(229, 255, 60, 0.2);
+            stroke-width: 1;
+        }
+
+        
+        .stats {
+            display: flex;
+            border-top: var(--border-width) solid var(--fg-black);
+            flex-shrink: 0;
+        }
+
+        .stat-block {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 0;
+            border-right: var(--border-width) solid var(--fg-black);
+        }
+
+        .stat-block:last-child {
+            border-right: none;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        
+        .sys-code-tr {
+            position: absolute;
+            top: 8px;
+            right: 20px;
+            font-family: var(--font-mono);
+            font-size: 9px;
+            opacity: 0.5;
+        }
+        
+        .sys-code-bl {
+            position: absolute;
+            bottom: 6px;
+            left: 20px;
+            font-family: var(--font-mono);
+            font-size: 9px;
+            opacity: 0.5;
+            letter-spacing: 0.1em;
+        }
+
+        
+        .status-indicators {
+            position: absolute;
+            top: 24px;
+            right: 20px;
+            display: flex;
+            gap: 6px;
+            align-items: center;
+        }
+
+        .signal-bars {
+            display: flex;
+            align-items: flex-end;
+            gap: 2px;
+            height: 12px;
+        }
+
+        .signal-bars div {
+            width: 3px;
+            background-color: var(--fg-black);
+        }
+        .signal-bars div:nth-child(1) { height: 4px; }
+        .signal-bars div:nth-child(2) { height: 7px; }
+        .signal-bars div:nth-child(3) { height: 10px; }
+        .signal-bars div:nth-child(4) { height: 12px; }
+
+        .battery {
+            width: 22px;
+            height: 11px;
+            border: 1.5px solid var(--fg-black);
+            padding: 1px;
+            position: relative;
+        }
+        .battery::after {
+            content: '';
+            position: absolute;
+            right: -3px;
+            top: 2px;
+            width: 2px;
+            height: 4px;
+            background-color: var(--fg-black);
+        }
+        .battery-level {
+            width: 70%;
+            height: 100%;
+            background-color: var(--fg-black);
+        }
+
+    </style>
+</head>
+<body vid="9">
+
+    <div class="app-container" vid="10">
+        
+        
+        <header class="header" vid="11">
+            <span class="sys-time" vid="12">19:02</span>
+            
+            <button class="icon-btn" aria-label="Back" vid="13">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" vid="14">
+                    <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" stroke-linecap="square" stroke-linejoin="miter" vid="15"></path>
+                </svg>
+            </button>
+            
+            <span class="header-title" vid="16">Target Manifest</span>
+            
+            <div class="status-indicators" vid="17">
+                <div class="signal-bars" vid="18">
+                    <div vid="19"></div><div vid="20"></div><div vid="21"></div><div vid="22"></div>
+                </div>
+                <div class="battery" vid="23">
+                    <div class="battery-level" vid="24"></div>
+                </div>
+            </div>
+        </header>
+
+        
+        <section class="hero" vid="25">
+            <div class="sys-code-tr" vid="26">SYS.OP.44</div>
+            <div class="hero-label" vid="27">Bounty Value</div>
+            
+            <div class="hero-main" vid="28">
+                <div class="hero-value" vid="29"><span vid="30">₳</span>890</div>
+                
+                <div class="hero-icons" vid="31">
+                    
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" vid="32">
+                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 4" vid="33"></circle>
+                        <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.5" vid="34"></circle>
+                        <path d="M12 2V6M12 18V22M2 12H6M18 12H22" stroke="currentColor" stroke-width="1.5" vid="35"></path>
+                    </svg>
+                    
+                    <div class="icon-divider" vid="36"></div>
+                    
+                    
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" vid="37">
+                        <path d="M3 15L6 20H18L21 15L19 10H5L3 15Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter" vid="38"></path>
+                        <path d="M12 2V10M12 2L16 6M12 2L8 6" stroke="currentColor" stroke-width="1.5" stroke-linejoin="miter" vid="39"></path>
+                        <path d="M3 15H21" stroke="currentColor" stroke-width="1.5" vid="40"></path>
+                    </svg>
+
+                    <div class="icon-divider" vid="41"></div>
+                    
+                    
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" vid="42">
+                        <path d="M12 3C8.68629 3 6 5.68629 6 9V13C6 14.6569 7.34315 16 9 16H15C16.6569 16 18 14.6569 18 13V9C18 5.68629 15.3137 3 12 3Z" stroke="currentColor" stroke-width="1.5" vid="43"></path>
+                        <path d="M9 16V20C9 20.5523 9.44772 21 10 21H14C14.5523 21 15 20.5523 15 20V16" stroke="currentColor" stroke-width="1.5" vid="44"></path>
+                        <circle cx="9.5" cy="10.5" r="1.5" fill="currentColor" vid="45"></circle>
+                        <circle cx="14.5" cy="10.5" r="1.5" fill="currentColor" vid="46"></circle>
+                        <path d="M11 14H13" stroke="currentColor" stroke-width="1.5" vid="47"></path>
+                    </svg>
+                </div>
+            </div>
+            <div class="sys-code-bl" vid="48">ROGUE VESSEL DETECTED</div>
+        </section>
+
+        
+        <div class="metadata" vid="49">
+            <span vid="50">Z-09, SECTOR 7</span>
+            <span vid="51">18.42 NM</span>
+            <span vid="52">TORTUGA TRENCH</span>
+        </div>
+
+        
+        <div class="map-container" vid="53">
+            <svg class="map-svg" viewBox="0 0 500 500" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" vid="54">
+                
+                
+                <path class="grid-line" d="M100 0V500 M200 0V500 M300 0V500 M400 0V500" vid="55"></path>
+                <path class="grid-line" d="M0 100H500 M0 200H500 M0 300H500 M0 400H500" vid="56"></path>
+
+                
+                <path class="landmass" d="M-50 -50 L 150 -20 L 180 80 L 120 150 L 40 180 L -50 120 Z" vid="57"></path>
+                <path class="landmass" d="M350 400 L 420 320 L 550 350 L 550 550 L 300 550 Z" vid="58"></path>
+                <path class="landmass" d="M400 -50 L 450 80 L 550 120 L 550 -50 Z" vid="59"></path>
+                
+                
+                <path class="bathymetry" d="M50 200 Q 150 250 200 150 T 400 200" vid="60"></path>
+                <path class="bathymetry" d="M-20 300 Q 180 350 250 250 T 480 300" vid="61"></path>
+                <path class="bathymetry" d="M100 450 Q 200 400 300 450 T 500 380" vid="62"></path>
+
+                
+                <text x="70" y="80" class="map-label" vid="63">ISLA DE MUERTA</text>
+                <text x="380" y="480" class="map-label" vid="64">SHIPWRECK COVE</text>
+                <text x="220" y="380" class="map-label" style="opacity:0.5" vid="65">BLACK WATER</text>
+                <text x="320" y="150" class="map-label" style="opacity:0.5" vid="66">THE MAW</text>
+
+                
+                <path class="route-dashed" d="M250 80 L 250 180 L 320 250" vid="67"></path>
+
+                
+                
+                <path class="route-path" d="M320 250 L 300 300 L 200 320 L 180 420 L 250 400" vid="68"></path>
+
+                
+                <g transform="translate(250, 400)" vid="69">
+                    <line x1="-500" y1="0" x2="500" y2="0" class="crosshair-line" vid="70"></line>
+                    <line x1="0" y1="-500" x2="0" y2="500" class="crosshair-line" vid="71"></line>
+                    
+                    <circle cx="0" cy="0" r="4" class="target-ping" vid="72"></circle>
+                    <circle cx="0" cy="0" r="3" class="target-core" vid="73"></circle>
+                </g>
+
+                
+                <text x="10" y="20" font-family="'Space Mono', monospace" font-size="10" fill="#E5FF3C" opacity="0.8" vid="74">RADAR: ACTIVE</text>
+                <text x="10" y="35" font-family="'Space Mono', monospace" font-size="10" fill="#E5FF3C" opacity="0.8" vid="75">SONAR: PINGING</text>
+            </svg>
+        </div>
+
+        
+        <div class="stats" vid="76">
+            <div class="stat-block" vid="77">
+                <div class="stat-value" vid="78">24<span style="font-size:14px; margin-left:2px;" vid="79">KN</span></div>
+                <div class="stat-label" vid="80">SPEED</div>
+            </div>
+            <div class="stat-block" vid="81">
+                <div class="stat-value" vid="82">GLN</div>
+                <div class="stat-label" vid="83">CLASS</div>
+            </div>
+            <div class="stat-block" vid="84">
+                <div class="stat-value" vid="85">ARMED</div>
+                <div class="stat-label" vid="86">STATUS</div>
+            </div>
+        </div>
+
+    </div>
+
+
+</body></html>

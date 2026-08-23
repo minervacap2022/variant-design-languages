@@ -1,0 +1,786 @@
+<html lang="en" vid="0"><head vid="1">
+<meta charset="UTF-8" vid="2">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+<title vid="4">Handheld Cyberdeck IDE</title>
+<style vid="5">
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@500;600&display=swap');
+
+    :root {
+        
+        --dev-body: #f0f0f2;
+        --dev-highlight: #ffffff;
+        --dev-shadow-soft: #d1d1d6;
+        --dev-shadow-hard: #a3a3a8;
+        
+        --screen-bezel: #121212;
+        --screen-glass: #0a0a0c;
+        --screen-glow: rgba(224, 255, 255, 0.85); 
+        --screen-glow-dim: rgba(224, 255, 255, 0.4);
+        
+        --accent-record: #e6392b; 
+        
+        --key-bg-top: #fcfcfc;
+        --key-bg-bottom: #e8e8ea;
+        --key-text: #555558;
+        
+        --knob-base: #e4e4e6;
+        
+        --font-mono: 'JetBrains Mono', monospace;
+        --font-ui: 'Inter', sans-serif;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        user-select: none;
+        -webkit-user-drag: none;
+    }
+
+    body {
+        background-color: #cacacb; 
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        font-family: var(--font-ui);
+        overflow: hidden;
+    }
+
+    
+    .device-chassis {
+        position: relative;
+        width: 380px;
+        height: 740px;
+        background: linear-gradient(145deg, var(--dev-body), #e5e5e8);
+        border-radius: 24px;
+        padding: 24px;
+        box-shadow: 
+            
+            inset 0 1px 2px rgba(255,255,255,0.9),
+            inset 0 -2px 5px rgba(0,0,0,0.05),
+            inset -1px 0 3px rgba(0,0,0,0.02),
+            inset 1px 0 3px rgba(255,255,255,0.5),
+            
+            0 30px 60px rgba(0,0,0,0.15),
+            0 15px 25px rgba(0,0,0,0.1),
+            0 4px 10px rgba(0,0,0,0.05);
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    
+    .screen-module {
+        height: 340px;
+        background: var(--screen-bezel);
+        border-radius: 12px;
+        padding: 12px;
+        box-shadow: 
+            inset 0 4px 12px rgba(0,0,0,0.8),
+            inset 0 1px 2px rgba(0,0,0,0.9),
+            0 1px 1px rgba(255,255,255,0.6);
+        position: relative;
+    }
+
+    .screen-glass {
+        width: 100%;
+        height: 100%;
+        background: var(--screen-glass);
+        border-radius: 6px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 
+            inset 0 0 10px rgba(0,0,0,1),
+            0 1px 0 rgba(255,255,255,0.1);
+    }
+
+    
+    #crt-canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+        opacity: 0.8;
+    }
+
+    
+    .crt-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 2;
+        pointer-events: none;
+        background: 
+            
+            repeating-linear-gradient(
+                to bottom,
+                transparent 0px,
+                transparent 1px,
+                rgba(0, 0, 0, 0.25) 1px,
+                rgba(0, 0, 0, 0.25) 2px
+            ),
+            
+            radial-gradient(circle at center, transparent 50%, rgba(0,0,0,0.6) 100%);
+        box-shadow: inset 0 0 40px rgba(0,0,0,0.8);
+    }
+
+    
+    .screen-glass::after {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(
+            135deg,
+            rgba(255,255,255,0.03) 0%,
+            rgba(255,255,255,0.08) 40%,
+            rgba(255,255,255,0) 41%,
+            rgba(255,255,255,0) 100%
+        );
+        transform: rotate(-10deg);
+        pointer-events: none;
+        z-index: 4;
+    }
+
+    
+    .ide-content {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 3;
+        padding: 16px;
+        font-family: var(--font-mono);
+        color: var(--screen-glow);
+        text-shadow: 0 0 4px rgba(224, 255, 255, 0.4);
+        display: flex;
+        flex-direction: column;
+        mix-blend-mode: screen;
+    }
+
+    .ide-header {
+        display: flex;
+        justify-content: space-between;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border-bottom: 1px solid var(--screen-glow-dim);
+        padding-bottom: 4px;
+        margin-bottom: 12px;
+        color: var(--screen-glow-dim);
+    }
+
+    .ide-body {
+        flex: 1;
+        font-size: 12px;
+        line-height: 1.5;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .code-lines {
+        position: absolute;
+        top: 0;
+        transition: transform 0.1s linear;
+    }
+
+    .line-num {
+        opacity: 0.4;
+        margin-right: 12px;
+        user-select: none;
+    }
+
+    .kw { color: #fff; font-weight: bold; text-shadow: 0 0 6px #fff; }
+    .fn { color: #a1d6ff; }
+    .str { color: #f0e68c; }
+
+    .ide-footer {
+        margin-top: auto;
+        font-size: 11px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding-top: 8px;
+        border-top: 1px solid var(--screen-glow-dim);
+    }
+
+    .cursor {
+        display: inline-block;
+        width: 6px;
+        height: 12px;
+        background: var(--screen-glow);
+        animation: blink 1s step-end infinite;
+        vertical-align: middle;
+    }
+
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+    
+    .mid-band {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 8px;
+        height: 24px;
+    }
+
+    .speaker-grill {
+        width: 120px;
+        height: 16px;
+        background-image: radial-gradient(var(--dev-shadow-hard) 30%, transparent 35%);
+        background-size: 4px 4px;
+        background-position: 0 0;
+        mask-image: linear-gradient(to right, black, black); 
+        -webkit-mask-image: linear-gradient(to right, black, black);
+        opacity: 0.7;
+    }
+
+    .status-module {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 9px;
+        color: #777;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+    }
+
+    .led {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #333;
+        box-shadow: inset 0 1px 2px rgba(0,0,0,0.5), 0 1px 0 rgba(255,255,255,0.5);
+    }
+    
+    .led.active {
+        background: var(--accent-record);
+        box-shadow: 
+            inset 0 1px 1px rgba(0,0,0,0.2), 
+            0 0 8px var(--accent-record),
+            0 1px 0 rgba(255,255,255,0.5);
+    }
+
+    
+    .control-deck {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    
+    .main-controls {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 24px;
+        height: 90px;
+    }
+
+    .side-btn {
+        width: 44px;
+        height: 28px;
+        border-radius: 14px;
+        background: linear-gradient(to bottom, var(--key-bg-top), var(--key-bg-bottom));
+        box-shadow: 
+            0 3px 5px rgba(0,0,0,0.1),
+            0 1px 2px rgba(0,0,0,0.05),
+            inset 0 1px 1px rgba(255,255,255,0.8),
+            inset 0 -1px 1px rgba(0,0,0,0.05);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 9px;
+        font-weight: 700;
+        color: var(--key-text);
+        cursor: pointer;
+        transition: all 0.05s;
+    }
+
+    .side-btn:active {
+        transform: translateY(2px);
+        box-shadow: 
+            0 1px 2px rgba(0,0,0,0.1),
+            inset 0 2px 4px rgba(0,0,0,0.1),
+            inset 0 1px 1px rgba(255,255,255,0.2);
+    }
+
+    
+    .knob-assembly {
+        position: relative;
+        width: 86px;
+        height: 86px;
+        border-radius: 50%;
+        
+        box-shadow: 
+            inset 0 3px 6px rgba(0,0,0,0.15),
+            inset 0 -2px 4px rgba(255,255,255,0.7),
+            0 1px 1px rgba(255,255,255,1);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #e0e0e0;
+    }
+
+    
+    .knob-rotator {
+        position: absolute;
+        width: 76px;
+        height: 76px;
+        border-radius: 50%;
+        
+        background: var(--knob-base); 
+        cursor: grab;
+    }
+    
+    .knob-rotator:active { cursor: grabbing; }
+
+    
+    .knob-marker {
+        position: absolute;
+        top: 6px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #999;
+        box-shadow: 
+            inset 0 1px 2px rgba(0,0,0,0.5),
+            0 1px 1px rgba(255,255,255,0.8);
+    }
+
+    
+    .knob-lighting {
+        position: absolute;
+        top: 5px; 
+        left: 5px;
+        width: 76px;
+        height: 76px;
+        border-radius: 50%;
+        pointer-events: none; 
+        
+        background: linear-gradient(
+            135deg, 
+            rgba(255,255,255,0.9) 0%, 
+            rgba(255,255,255,0) 40%, 
+            rgba(0,0,0,0) 60%, 
+            rgba(0,0,0,0.15) 100%
+        );
+        box-shadow: 
+            
+            5px 10px 15px rgba(0,0,0,0.15),
+            0 2px 5px rgba(0,0,0,0.1),
+            
+            inset 1px 2px 2px rgba(255,255,255,0.8),
+            inset -1px -2px 3px rgba(0,0,0,0.1);
+        z-index: 10;
+    }
+
+    
+    .knob-center-btn {
+        position: absolute;
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: var(--dev-body);
+        z-index: 11;
+        box-shadow: 
+            0 4px 8px rgba(0,0,0,0.2),
+            inset 0 1px 2px rgba(255,255,255,0.9),
+            inset 0 -1px 2px rgba(0,0,0,0.1);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        transition: all 0.1s;
+    }
+
+    
+    .knob-center-btn::before {
+        content: '';
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        border: 2px solid var(--accent-record);
+        box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
+        opacity: 0.8;
+        transition: all 0.1s;
+    }
+
+    .knob-center-btn:active {
+        transform: scale(0.96);
+        box-shadow: 
+            0 1px 2px rgba(0,0,0,0.1),
+            inset 0 2px 5px rgba(0,0,0,0.2),
+            inset 0 -1px 1px rgba(255,255,255,0.5);
+    }
+    
+    .knob-center-btn.listening::before {
+        background: var(--accent-record);
+        opacity: 1;
+        box-shadow: 0 0 10px var(--accent-record);
+    }
+
+    
+    .keyboard {
+        display: grid;
+        grid-template-columns: repeat(10, 1fr);
+        gap: 6px 4px; 
+        margin-top: auto;
+    }
+
+    .key {
+        height: 22px;
+        border-radius: 4px 4px 8px 8px; 
+        background: linear-gradient(to bottom, var(--key-bg-top) 0%, var(--key-bg-bottom) 100%);
+        box-shadow: 
+            0 2px 3px rgba(0,0,0,0.12),
+            0 1px 1px rgba(0,0,0,0.08),
+            inset 0 1px 1px rgba(255,255,255,1),
+            inset 0 -1px 1px rgba(0,0,0,0.05);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 8px;
+        font-weight: 700;
+        color: var(--key-text);
+        cursor: pointer;
+        transition: transform 0.05s, box-shadow 0.05s;
+    }
+
+    .key:active {
+        transform: translateY(1.5px) scale(0.98);
+        box-shadow: 
+            0 0.5px 1px rgba(0,0,0,0.1),
+            inset 0 2px 3px rgba(0,0,0,0.15),
+            inset 0 1px 1px rgba(255,255,255,0.3);
+        background: linear-gradient(to bottom, #eaeaea 0%, #dcdcdc 100%);
+    }
+
+    
+    .key.mod { 
+        background: linear-gradient(to bottom, #e2e2e5 0%, #d4d4d8 100%); 
+        color: #444;
+    }
+    
+    .key.space {
+        grid-column: span 4;
+        border-radius: 6px;
+    }
+
+</style>
+</head>
+<body vid="6">
+
+<div class="device-chassis" vid="7">
+    
+    <div class="screen-module" vid="8">
+        <div class="screen-glass" vid="9">
+            <canvas id="crt-canvas" vid="10"></canvas>
+            <div class="crt-overlay" vid="11"></div>
+            
+            <div class="ide-content" vid="12">
+                <div class="ide-header" vid="13">
+                    <span vid="14">SYS.MAIN_THREAD</span>
+                    <span vid="15">AI_LINK: STDBY</span>
+                </div>
+                <div class="ide-body" id="code-window" vid="16">
+                    <div class="code-lines" id="code-content" vid="17">
+                        
+                    </div>
+                </div>
+                <div class="ide-footer" vid="18">
+                    <span id="ai-status" vid="19">WAITING FOR INPUT</span><span class="cursor" vid="20"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="mid-band" vid="21">
+        <div class="speaker-grill" vid="22"></div>
+        <div class="status-module" vid="23">
+            MIC <div class="led" id="mic-led" vid="24"></div>
+        </div>
+    </div>
+
+    
+    <div class="control-deck" vid="25">
+        
+        
+        <div class="main-controls" vid="26">
+            <div class="side-btn" vid="27">SYS</div>
+            
+            <div class="knob-assembly" vid="28">
+                
+                <div class="knob-rotator" id="scroll-knob" vid="29">
+                    <div class="knob-marker" vid="30"></div>
+                </div>
+                
+                <div class="knob-lighting" vid="31"></div>
+                
+                <div class="knob-center-btn" id="ai-btn" vid="32"></div>
+            </div>
+            
+            <div class="side-btn" vid="33">EXE</div>
+        </div>
+
+        
+        <div class="keyboard" id="keyboard" vid="34">
+            
+            <div class="key" vid="35">Q</div><div class="key" vid="36">W</div><div class="key" vid="37">E</div><div class="key" vid="38">R</div><div class="key" vid="39">T</div>
+            <div class="key" vid="40">Y</div><div class="key" vid="41">U</div><div class="key" vid="42">I</div><div class="key" vid="43">O</div><div class="key" vid="44">P</div>
+            
+            <div class="key" vid="45">A</div><div class="key" vid="46">S</div><div class="key" vid="47">D</div><div class="key" vid="48">F</div><div class="key" vid="49">G</div>
+            <div class="key" vid="50">H</div><div class="key" vid="51">J</div><div class="key" vid="52">K</div><div class="key" vid="53">L</div><div class="key" vid="54">/</div>
+            
+            <div class="key mod" vid="55">⇧</div><div class="key" vid="56">Z</div><div class="key" vid="57">X</div><div class="key" vid="58">C</div><div class="key" vid="59">V</div>
+            <div class="key" vid="60">B</div><div class="key" vid="61">N</div><div class="key" vid="62">M</div><div class="key" vid="63">.</div><div class="key mod" vid="64">⌫</div>
+            
+            <div class="key mod" vid="65">FN</div><div class="key mod" vid="66">CTL</div><div class="key mod" vid="67">ALT</div>
+            <div class="key space" vid="68"></div>
+            <div class="key mod" vid="69">SYM</div><div class="key mod" vid="70">↵</div><div class="key mod" vid="71">▶</div>
+        </div>
+    </div>
+</div>
+
+<script vid="72">
+    
+    function initWebGL() {
+        const canvas = document.getElementById('crt-canvas');
+        const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+        if (!gl) return;
+
+        
+        const rect = canvas.parentElement.getBoundingClientRect();
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+
+        const vertexShaderSource = `
+            attribute vec2 a_position;
+            void main() {
+                gl_Position = vec4(a_position, 0.0, 1.0);
+            }
+        `;
+
+        const fragmentShaderSource = `
+            precision mediump float;
+            uniform float u_time;
+            uniform vec2 u_resolution;
+
+            // Pseudo-random noise function
+            float random(vec2 st) {
+                return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
+            }
+
+            void main() {
+                vec2 st = gl_FragCoord.xy / u_resolution.xy;
+                
+                // Base background color (very dark green/black)
+                vec3 color = vec3(0.01, 0.02, 0.015);
+                
+                // Animated high-frequency noise
+                float noise = random(st + u_time * 0.1);
+                color += vec3(noise * 0.06); // Subtle intensity
+                
+                // Slow horizontal banding (CRT hum)
+                float band = sin(st.y * 10.0 - u_time * 2.0) * 0.01;
+                color += vec3(band);
+
+                gl_FragColor = vec4(color, 1.0);
+            }
+        `;
+
+        function createShader(gl, type, source) {
+            const shader = gl.createShader(type);
+            gl.shaderSource(shader, source);
+            gl.compileShader(shader);
+            return shader;
+        }
+
+        const vertexShader = createShader(gl, gl.VERTEX_SHADER, vertexShaderSource);
+        const fragmentShader = createShader(gl, gl.FRAGMENT_SHADER, fragmentShaderSource);
+
+        const program = gl.createProgram();
+        gl.attachShader(program, vertexShader);
+        gl.attachShader(program, fragmentShader);
+        gl.linkProgram(program);
+        gl.useProgram(program);
+
+        
+        const positionBuffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+            -1.0, -1.0,  1.0, -1.0, -1.0,  1.0,
+            -1.0,  1.0,  1.0, -1.0,  1.0,  1.0
+        ]), gl.STATIC_DRAW);
+
+        const positionLocation = gl.getAttribLocation(program, "a_position");
+        gl.enableVertexAttribArray(positionLocation);
+        gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+
+        const timeLocation = gl.getUniformLocation(program, "u_time");
+        const resolutionLocation = gl.getUniformLocation(program, "u_resolution");
+
+        gl.uniform2f(resolutionLocation, canvas.width, canvas.height);
+
+        let startTime = Date.now();
+        function render() {
+            gl.uniform1f(timeLocation, (Date.now() - startTime) / 1000.0);
+            gl.drawArrays(gl.TRIANGLES, 0, 6);
+            requestAnimationFrame(render);
+        }
+        render();
+    }
+
+    
+    const codeSnippet = `
+<span class="kw">async function</span> <span class="fn">initNeuroLink</span>(freq) {
+    <span class="kw">let</span> core = <span class="kw">new</span> QuantumCore();
+    <span class="kw">await</span> core.bindToMatrix({
+        band: freq,
+        encrypt: <span class="kw">true</span>,
+        handshake: <span class="str">'syn-ack-pulse'</span>
+    });
+    
+    <span class="kw">if</span> (core.status === <span class="str">'LOCKED'</span>) {
+        System.out(<span class="str">'LINK SECURE'</span>);
+        <span class="kw">return</span> core.getStream();
+    } <span class="kw">else</span> {
+        <span class="kw">throw new</span> <span class="fn">Exception</span>(<span class="str">'SYNC_FAIL'</span>);
+    }
+}
+
+<span class="kw">function</span> <span class="fn">parseDataStream</span>(buffer) {
+    <span class="kw">let</span> output = [];
+    <span class="kw">for</span> (<span class="kw">let</span> i=0; i<buffer.length; i++) {
+        output.push(buffer[i] ^ 0xFF);
+    }
+    <span class="kw">return</span> output;
+}
+
+<span class="kw">const</span> SYS_MEM = 0x8F9A;
+<span class="kw">export default</span> initNeuroLink;
+    `.trim().split('\n');
+
+    const codeContainer = document.getElementById('code-content');
+    
+    
+    codeSnippet.forEach((line, index) => {
+        const div = document.createElement('div');
+        div.innerHTML = `<span class="line-num">${(index+1).toString().padStart(2, '0')}</span>${line || ' '}`;
+        codeContainer.appendChild(div);
+    });
+
+    
+    const knob = document.getElementById('scroll-knob');
+    let currentRotation = 0;
+    let isDragging = false;
+    let startY = 0;
+    let startRot = 0;
+    
+    
+    const lineHeight = 18; 
+    const maxScroll = -(codeSnippet.length * lineHeight) + 200; 
+
+    knob.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        startY = e.clientY;
+        startRot = currentRotation;
+        document.body.style.cursor = 'grabbing';
+    });
+
+    window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        
+        
+        const deltaY = startY - e.clientY;
+        
+        currentRotation = startRot + (deltaY * 2);
+        
+        
+        
+        knob.style.transform = `rotate(${currentRotation}deg)`;
+        
+        
+        let scrollY = currentRotation * 0.5; 
+        
+        if (scrollY > 0) scrollY = 0;
+        if (scrollY < maxScroll) scrollY = maxScroll;
+        
+        codeContainer.style.transform = `translateY(${scrollY}px)`;
+    });
+
+    window.addEventListener('mouseup', () => {
+        isDragging = false;
+        document.body.style.cursor = 'default';
+    });
+
+    
+    const aiBtn = document.getElementById('ai-btn');
+    const aiStatus = document.getElementById('ai-status');
+    const micLed = document.getElementById('mic-led');
+
+    aiBtn.addEventListener('mousedown', () => {
+        aiBtn.classList.add('listening');
+        micLed.classList.add('active');
+        aiStatus.innerText = 'LISTENING...';
+        aiStatus.style.color = '#fff';
+    });
+
+    aiBtn.addEventListener('mouseup', () => {
+        aiBtn.classList.remove('listening');
+        micLed.classList.remove('active');
+        aiStatus.innerText = 'PROCESSING AUDIO DATA...';
+        aiStatus.style.color = 'var(--screen-glow)';
+        
+        setTimeout(() => {
+            aiStatus.innerText = 'WAITING FOR INPUT';
+        }, 1500);
+    });
+    
+    
+    knob.addEventListener('touchstart', (e) => {
+        isDragging = true;
+        startY = e.touches[0].clientY;
+        startRot = currentRotation;
+    }, {passive: true});
+    
+    window.addEventListener('touchmove', (e) => {
+        if (!isDragging) return;
+        const deltaY = startY - e.touches[0].clientY;
+        currentRotation = startRot + (deltaY * 2);
+        knob.style.transform = `rotate(${currentRotation}deg)`;
+        let scrollY = currentRotation * 0.5;
+        if (scrollY > 0) scrollY = 0;
+        if (scrollY < maxScroll) scrollY = maxScroll;
+        codeContainer.style.transform = `translateY(${scrollY}px)`;
+    }, {passive: true});
+    
+    window.addEventListener('touchend', () => { isDragging = false; });
+    
+    
+    document.querySelectorAll('.key').forEach(key => {
+        key.addEventListener('mousedown', () => key.style.transform = 'translateY(1.5px) scale(0.98)');
+        key.addEventListener('mouseup', () => key.style.transform = '');
+        key.addEventListener('mouseleave', () => key.style.transform = '');
+    });
+
+    
+    window.onload = () => {
+        initWebGL();
+    };
+
+</script>
+
+</body></html>

@@ -1,0 +1,539 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Type Synthesizer // Font Specimen Controller</title>
+    <style vid="5">
+        :root {
+            
+            --bg-studio: #D6D6D6;
+            --material-chassis: #141414;
+            --material-surface: #1E1E1E;
+            --material-gloss-blue: #007AFF;
+            --material-gloss-blue-light: #4DA6FF;
+            --material-gloss-blue-dark: #0051A8;
+            --text-label: #666666;
+            --text-screen: #FFFFFF;
+            
+            
+            --radius-device: 40px;
+            --radius-key: 12px;
+            --shadow-device-ambient: 0 40px 80px -20px rgba(0,0,0,0.4);
+            --shadow-device-ground: 0 20px 40px rgba(0,0,0,0.2);
+            --shadow-inset-deep: inset 0 2px 10px rgba(0,0,0,0.8);
+            --shadow-inset-soft: inset 0 1px 3px rgba(0,0,0,0.5);
+            
+            
+            --font-stack: 'SF Mono', 'Roboto Mono', 'Consolas', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: var(--bg-studio);
+            
+            background-image: radial-gradient(circle at 50% 30%, #EFEFEF 0%, #C0C0C0 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-stack);
+            overflow: hidden;
+        }
+
+        
+        .device-container {
+            width: 900px;
+            height: 600px;
+            background-color: var(--material-chassis);
+            border-radius: var(--radius-device);
+            box-shadow: 
+                var(--shadow-device-ambient),
+                var(--shadow-device-ground),
+                inset 0 1px 1px rgba(255,255,255,0.15); 
+            position: relative;
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            grid-template-rows: 1fr 160px;
+            gap: 30px;
+            
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+            transform: perspective(2000px) rotateX(10deg);
+            transition: transform 0.2s ease;
+        }
+
+        
+        .screen-bezel {
+            grid-column: 1 / 3;
+            grid-row: 1 / 2;
+            background: #000;
+            border-radius: 20px;
+            padding: 2px; 
+            box-shadow: 
+                var(--shadow-inset-deep),
+                0 1px 0 rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .screen-glass {
+            width: 100%;
+            height: 100%;
+            background: #050505;
+            border-radius: 18px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        
+        .specimen-text {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            font-size: 180px;
+            line-height: 1;
+            color: #FFF;
+            text-align: center;
+            font-weight: 500;
+            letter-spacing: -0.04em;
+            transition: font-variation-settings 0.1s linear, font-weight 0.1s linear, transform 0.1s linear;
+            text-shadow: 0 0 20px rgba(255,255,255,0.3);
+            z-index: 2;
+        }
+
+        
+        .screen-glass::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 40%;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 100%);
+            pointer-events: none;
+        }
+
+        
+        .screen-guides {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border: 1px solid rgba(255, 59, 48, 0.3); 
+            margin: 20px;
+            border-radius: 4px;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+        .screen-guides::before, .screen-guides::after {
+            content: '';
+            position: absolute;
+            background: rgba(255, 59, 48, 0.3);
+        }
+        .screen-guides::before { top: 50%; left: 0; right: 0; height: 1px; }
+        .screen-guides::after { left: 50%; top: 0; bottom: 0; width: 1px; }
+
+        
+        
+        
+        .fader-rack {
+            grid-column: 2 / 3;
+            grid-row: 2 / 3;
+            display: flex;
+            gap: 25px;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(0,0,0,0.2);
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: var(--shadow-inset-soft);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .fader-unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+        }
+
+        .label {
+            color: var(--text-label);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            text-shadow: 0 -1px 0 rgba(0,0,0,0.5);
+        }
+
+        
+        .fader-track {
+            width: 8px;
+            height: 100px;
+            background: #0a0a0a;
+            border-radius: 4px;
+            box-shadow: inset 0 1px 5px #000;
+            position: relative;
+            cursor: ns-resize;
+        }
+        
+        
+        .fader-track::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 10px;
+            bottom: 10px;
+            width: 1px;
+            background: #222;
+            transform: translateX(-50%);
+        }
+
+        
+        .fader-cap {
+            width: 40px;
+            height: 60px;
+            background: var(--material-gloss-blue);
+            border-radius: 8px;
+            position: absolute;
+            left: 50%;
+            top: 50%; 
+            transform: translate(-50%, -50%);
+            
+            box-shadow: 
+                0 5px 10px rgba(0,0,0,0.5), 
+                inset 0 2px 4px rgba(255,255,255,0.6), 
+                inset 0 -4px 8px rgba(0,0,0,0.3), 
+                inset 2px 0 6px rgba(0,0,0,0.2); 
+            background-image: 
+                linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 50%),
+                radial-gradient(circle at 30% 20%, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 20%);
+            z-index: 10;
+            cursor: grab;
+        }
+
+        .fader-cap:active {
+            cursor: grabbing;
+            background: var(--material-gloss-blue-light);
+        }
+        
+        
+        .fader-cap::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 10%; right: 10%;
+            height: 1px;
+            background: rgba(0,0,0,0.2);
+            box-shadow: 0 2px 0 rgba(0,0,0,0.2), 0 -2px 0 rgba(0,0,0,0.2);
+            transform: translateY(-50%);
+        }
+
+        
+        .pad-grid {
+            grid-column: 1 / 2;
+            grid-row: 2 / 3;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 12px;
+            padding: 10px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 16px;
+            box-shadow: var(--shadow-inset-soft);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .pad-btn {
+            background: #222;
+            border-radius: 8px;
+            border: none;
+            box-shadow: 
+                0 2px 0 #000,
+                0 4px 5px rgba(0,0,0,0.3),
+                inset 0 1px 1px rgba(255,255,255,0.1);
+            position: relative;
+            cursor: pointer;
+            transition: all 0.1s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #444;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        
+        .pad-btn.active {
+            background: var(--material-gloss-blue);
+            color: rgba(255,255,255,0.9);
+            box-shadow: 
+                0 1px 0 #0051A8,
+                0 2px 10px rgba(0, 122, 255, 0.4),
+                inset 0 2px 5px rgba(255,255,255,0.5),
+                inset 0 -2px 5px rgba(0,0,0,0.2);
+            transform: translateY(1px);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        
+        .pad-btn.active::after {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            width: 60%;
+            height: 40%;
+            background: radial-gradient(ellipse at center, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0) 70%);
+            opacity: 0.8;
+            filter: blur(2px);
+            pointer-events: none;
+        }
+
+        .pad-label {
+            position: absolute;
+            bottom: -20px;
+            width: 100%;
+            text-align: center;
+            font-size: 9px;
+            color: #555;
+            text-transform: uppercase;
+        }
+
+        
+        .screw {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #111;
+            border-radius: 50%;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,1), 0 1px 0 rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .screw::after {
+            content: '';
+            width: 60%;
+            height: 2px;
+            background: #000;
+            transform: rotate(45deg);
+        }
+        .screw-tl { top: 15px; left: 15px; }
+        .screw-tr { top: 15px; right: 15px; }
+        .screw-bl { bottom: 15px; left: 15px; }
+        .screw-br { bottom: 15px; right: 15px; }
+
+        
+        .power-led {
+            position: absolute;
+            top: 25px;
+            right: 50px;
+            width: 6px;
+            height: 6px;
+            background: #00FF44;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #00FF44;
+        }
+        .power-label {
+            position: absolute;
+            top: 22px;
+            right: 65px;
+            font-size: 9px;
+            color: #444;
+            font-weight: bold;
+        }
+
+        
+        .io-port {
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: #000;
+            border-radius: 0 0 10px 10px;
+        }
+
+    </style>
+</head>
+<body vid="6">
+
+    <div class="device-container" id="device" vid="7">
+        
+        <div class="screw screw-tl" vid="8"></div>
+        <div class="screw screw-tr" vid="9"></div>
+        <div class="screw screw-bl" vid="10"></div>
+        <div class="screw screw-br" vid="11"></div>
+        
+        
+        <div class="power-label" vid="12">PWR</div>
+        <div class="power-led" vid="13"></div>
+
+
+        
+        <div class="screen-bezel" vid="14">
+            <div class="screen-glass" vid="15">
+                <div class="screen-guides" vid="16"></div>
+                <div class="specimen-text" id="specimen" vid="17">Aa</div>
+            </div>
+        </div>
+
+        
+        <div class="pad-grid" vid="18">
+            <button class="pad-btn active" onclick="setGlyph(this, 'Aa')" vid="19">Aa</button>
+            <button class="pad-btn" onclick="setGlyph(this, 'Rg')" vid="20">Rg</button>
+            <button class="pad-btn" onclick="setGlyph(this, 'Qf')" vid="21">Qf</button>
+            <button class="pad-btn" onclick="setGlyph(this, 'G')" vid="22">G</button>
+            <button class="pad-btn" onclick="setGlyph(this, '&amp;')" vid="23">&amp;</button>
+            <button class="pad-btn" onclick="setGlyph(this, '?')" vid="24">?</button>
+        </div>
+
+        
+        <div class="fader-rack" vid="25">
+            
+            <div class="fader-unit" vid="26">
+                <div class="label" vid="27">Weight</div>
+                <div class="fader-track" id="track-wght" vid="28">
+                    <div class="fader-cap" id="knob-wght" style="top: 50%;" vid="29"></div>
+                </div>
+                <div class="label" id="val-wght" vid="30">400</div>
+            </div>
+
+            
+            <div class="fader-unit" vid="31">
+                <div class="label" vid="32">Width</div>
+                <div class="fader-track" id="track-wdth" vid="33">
+                    <div class="fader-cap" id="knob-wdth" style="top: 20%;" vid="34"></div>
+                </div>
+                <div class="label" id="val-wdth" vid="35">100</div>
+            </div>
+
+            
+            <div class="fader-unit" vid="36">
+                <div class="label" vid="37">Slant</div>
+                <div class="fader-track" id="track-slnt" vid="38">
+                    <div class="fader-cap" id="knob-slnt" style="top: 80%;" vid="39"></div>
+                </div>
+                <div class="label" id="val-slnt" vid="40">0</div>
+            </div>
+
+            
+            <div class="fader-unit" vid="41">
+                <div class="label" vid="42">Size</div>
+                <div class="fader-track" id="track-opsz" vid="43">
+                    <div class="fader-cap" id="knob-opsz" style="top: 10%;" vid="44"></div>
+                </div>
+                <div class="label" id="val-opsz" vid="45">12</div>
+            </div>
+        </div>
+    </div>
+
+    <script vid="46">
+        
+        const faders = [
+            { id: 'wght', min: 100, max: 900, val: 400, suffix: '' },
+            { id: 'wdth', min: 50, max: 150, val: 100, suffix: '%' },
+            { id: 'slnt', min: -10, max: 0, val: 0, suffix: 'deg' },
+            { id: 'opsz', min: 8, max: 144, val: 180, suffix: 'pt', isSize: true }
+        ];
+
+        const specimen = document.getElementById('specimen');
+
+        faders.forEach(fader => {
+            const track = document.getElementById(`track-${fader.id}`);
+            const knob = document.getElementById(`knob-${fader.id}`);
+            const display = document.getElementById(`val-${fader.id}`);
+            
+            let isDragging = false;
+
+            
+            updatePosition(fader.val);
+
+            knob.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                knob.style.cursor = 'grabbing';
+                e.preventDefault();
+            });
+
+            document.addEventListener('mouseup', () => {
+                isDragging = false;
+                knob.style.cursor = 'grab';
+            });
+
+            document.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+
+                const rect = track.getBoundingClientRect();
+                let y = e.clientY - rect.top;
+                
+                
+                if (y < 0) y = 0;
+                if (y > rect.height) y = rect.height;
+
+                
+                
+                const percent = 1 - (y / rect.height);
+                const value = fader.min + (percent * (fader.max - fader.min));
+                
+                
+                knob.style.top = `${y}px`;
+                display.innerText = Math.round(value) + fader.suffix;
+                
+                
+                updateFontParam(fader.id, value, fader.isSize);
+            });
+
+            function updatePosition(val) {
+                
+                const percent = (val - fader.min) / (fader.max - fader.min);
+                const y = (1 - percent) * track.offsetHeight; 
+               
+            }
+        });
+
+        function updateFontParam(param, value, isSize) {
+            if (isSize) {
+                specimen.style.fontSize = `${value * 1.5}px`; 
+            } else {
+                
+                
+                
+                
+                if (param === 'wght') specimen.style.fontWeight = value;
+                if (param === 'wdth') specimen.style.fontStretch = `${value}%`;
+                if (param === 'slnt') specimen.style.fontStyle = value < -5 ? 'italic' : 'normal';
+                
+                
+                
+            }
+        }
+
+        
+        window.setGlyph = function(btn, text) {
+            
+            document.querySelectorAll('.pad-btn').forEach(b => b.classList.remove('active'));
+            
+            btn.classList.add('active');
+            
+            specimen.innerText = text;
+        }
+
+        
+        const device = document.getElementById('device');
+        document.addEventListener('mousemove', (e) => {
+            const x = (window.innerWidth / 2 - e.pageX) / 50;
+            const y = (window.innerHeight / 2 - e.pageY) / 50;
+            device.style.transform = `perspective(2000px) rotateY(${x}deg) rotateX(${10 + -y}deg)`;
+        });
+
+    </script>
+
+</body></html>

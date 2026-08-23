@@ -1,0 +1,477 @@
+<html lang="en" vid="0"><head vid="1">
+<meta charset="UTF-8" vid="2">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+<title vid="4">Parfum Bar - Scent Palette</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet" vid="7">
+<style vid="8">
+    :root {
+        
+        --cream: #F4F0EA;
+        --pink: #EAAEAC;
+        --brown: #655552;
+        --denim: #8A9DB0;
+        --latte: #E0CDBD; 
+        
+        
+        --text-main: #3A3532;
+        --text-light: #8C847E;
+        --border-subtle: rgba(101, 85, 82, 0.15);
+        
+        
+        --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-mono: 'Space Mono', monospace;
+        
+        
+        --space-1: 0.25rem;
+        --space-2: 0.5rem;
+        --space-3: 1rem;
+        --space-4: 1.5rem;
+        --space-5: 2.5rem;
+        --space-6: 4rem;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        background-color: var(--cream);
+        color: var(--text-main);
+        font-family: var(--font-sans);
+        line-height: 1.4;
+        overflow-x: hidden;
+    }
+
+    
+    .mono { font-family: var(--font-mono); }
+    .caps { text-transform: uppercase; letter-spacing: 0.08em; }
+    .text-xs { font-size: 0.65rem; }
+    .text-sm { font-size: 0.8rem; }
+    .text-base { font-size: 1rem; }
+    .text-lg { font-size: 1.25rem; }
+    .text-xl { font-size: 2rem; font-weight: 500; letter-spacing: -0.02em; }
+    
+    .weight-medium { font-weight: 500; }
+    .weight-bold { font-weight: 700; }
+    
+    .color-brown { color: var(--brown); }
+    .color-cream { color: var(--cream); }
+
+    
+    .mobile-container {
+        width: 100%;
+        max-width: 480px; 
+        margin: 0 auto;
+        min-height: 100vh;
+        position: relative;
+        padding-bottom: var(--space-6);
+        background-color: var(--cream);
+    }
+
+    
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: var(--space-4) var(--space-4);
+        position: fixed;
+        top: 0;
+        width: 100%;
+        max-width: 480px;
+        z-index: 100;
+        background: linear-gradient(to bottom, var(--cream) 60%, transparent);
+    }
+
+    .brand-name {
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+    }
+
+    .nav-icons {
+        display: flex;
+        gap: var(--space-3);
+    }
+
+    .icon-btn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: var(--text-main);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    
+    .hero-palette {
+        padding-top: calc(var(--space-6) * 1.5);
+        height: 520px;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .hero-title-wrapper {
+        text-align: center;
+        margin-bottom: var(--space-2);
+        z-index: 10;
+        padding: 0 var(--space-4);
+    }
+
+    .hero-subtitle {
+        font-family: var(--font-mono);
+        color: var(--text-light);
+        margin-bottom: var(--space-1);
+        display: block;
+    }
+
+    
+    .pill-stack {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        margin-top: var(--space-4);
+    }
+
+    .pill {
+        position: absolute;
+        width: 88%;
+        height: 64px;
+        border-radius: 100px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 1.75rem;
+        box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1); 
+        transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        cursor: pointer;
+    }
+
+    .pill:active {
+        transform: scale(0.98) !important; 
+    }
+
+    .pill-name {
+        font-size: 0.9rem;
+        font-weight: 500;
+        letter-spacing: 0.05em;
+    }
+
+    .pill-meta {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        opacity: 0.8;
+    }
+
+    
+    .pill-1 { 
+        background-color: var(--pink); 
+        color: var(--text-main);
+        top: 0px; 
+        transform: rotate(-3deg); 
+        z-index: 5;
+    }
+    .pill-2 { 
+        background-color: var(--brown); 
+        color: var(--cream);
+        top: 52px; 
+        transform: rotate(2deg); 
+        z-index: 4;
+    }
+    .pill-3 { 
+        background-color: var(--denim); 
+        color: var(--cream);
+        top: 108px; 
+        transform: rotate(-1.5deg); 
+        z-index: 3;
+    }
+    .pill-4 { 
+        background-color: var(--latte); 
+        color: var(--text-main);
+        top: 164px; 
+        transform: rotate(3.5deg); 
+        z-index: 2;
+    }
+
+    
+    .formulation-section {
+        padding: var(--space-4);
+        margin-top: -20px; 
+        position: relative;
+        z-index: 10;
+    }
+
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        border-bottom: 1px solid var(--text-main);
+        padding-bottom: var(--space-2);
+        margin-bottom: var(--space-4);
+    }
+
+    .section-title {
+        font-size: 0.75rem;
+        font-weight: 700;
+    }
+
+    .sys-code {
+        color: var(--text-light);
+    }
+
+    
+    .data-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-4) var(--space-3);
+    }
+
+    .data-item {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .data-label {
+        font-family: var(--font-mono);
+        color: var(--text-light);
+        text-transform: uppercase;
+        border-bottom: 1px dotted var(--border-subtle);
+        padding-bottom: 4px;
+        margin-bottom: 2px;
+    }
+
+    .data-value {
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+
+    
+    .architecture-block {
+        margin-top: var(--space-5);
+        background: var(--cream);
+        border: 1px solid var(--border-subtle);
+        border-radius: 20px;
+        padding: var(--space-4);
+    }
+
+    .arch-row {
+        display: flex;
+        align-items: center;
+        margin-bottom: var(--space-3);
+    }
+    .arch-row:last-child { margin-bottom: 0; }
+
+    .arch-indicator {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        margin-right: var(--space-3);
+        flex-shrink: 0;
+    }
+
+    .arch-content {
+        flex-grow: 1;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+    }
+
+    .arch-note {
+        font-size: 0.85rem;
+    }
+
+    .arch-pct {
+        font-family: var(--font-mono);
+        color: var(--text-light);
+    }
+
+    
+    .action-area {
+        padding: var(--space-4);
+        margin-top: var(--space-2);
+    }
+
+    .btn-primary {
+        width: 100%;
+        background-color: var(--text-main);
+        color: var(--cream);
+        border: none;
+        height: 56px;
+        border-radius: 100px; 
+        font-family: var(--font-sans);
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: var(--space-2);
+        cursor: pointer;
+    }
+
+    .btn-primary svg {
+        width: 16px;
+        height: 16px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+    }
+
+    
+    .sys-footer {
+        padding: var(--space-4);
+        margin-top: var(--space-4);
+        border-top: 1px solid var(--border-subtle);
+        display: flex;
+        justify-content: space-between;
+        color: var(--text-light);
+    }
+
+</style>
+</head>
+<body vid="9">
+
+<div class="mobile-container" vid="10">
+    
+    
+    <header vid="11">
+        <button class="icon-btn" aria-label="Menu" vid="12">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" vid="13">
+                <line x1="4" y1="8" x2="20" y2="8" vid="14"></line>
+                <line x1="4" y1="16" x2="20" y2="16" vid="15"></line>
+            </svg>
+        </button>
+        <div class="brand-name caps" vid="16">Parfum Bar</div>
+        <div class="nav-icons" vid="17">
+            <button class="icon-btn" aria-label="Cart" vid="18">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" vid="19">
+                    <circle cx="9" cy="21" r="1" vid="20"></circle>
+                    <circle cx="20" cy="21" r="1" vid="21"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" vid="22"></path>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    
+    <section class="hero-palette" vid="23">
+        <div class="hero-title-wrapper" vid="24">
+            <span class="hero-subtitle text-xs caps" vid="25">Curated Selection</span>
+            <h1 class="text-xl" vid="26">Discover Your Aura</h1>
+        </div>
+
+        <div class="pill-stack" vid="27">
+            
+            <div class="pill pill-1" vid="28">
+                <span class="pill-name caps" vid="29">Rose Absolute</span>
+                <span class="pill-meta" vid="30">P-01 // #EAAEAC</span>
+            </div>
+            
+            
+            <div class="pill pill-2" vid="31">
+                <span class="pill-name caps" vid="32">Smoked Sandalwood</span>
+                <span class="pill-meta" vid="33">B-04 // #655552</span>
+            </div>
+            
+            
+            <div class="pill pill-3" vid="34">
+                <span class="pill-name caps" vid="35">Ozone &amp; Indigo</span>
+                <span class="pill-meta" vid="36">D-09 // #8A9DB0</span>
+            </div>
+            
+            
+            <div class="pill pill-4" vid="37">
+                <span class="pill-name caps" vid="38">Warm Vanilla</span>
+                <span class="pill-meta" vid="39">L-02 // #E0CDBD</span>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="formulation-section" vid="40">
+        <div class="section-header" vid="41">
+            <span class="section-title caps" vid="42">Current Selection Data</span>
+            <span class="sys-code mono text-xs" vid="43">SYS.REV.04</span>
+        </div>
+
+        <div class="data-grid" vid="44">
+            <div class="data-item" vid="45">
+                <span class="data-label text-xs" vid="46">Dominant Profile</span>
+                <span class="data-value" vid="47">Floral Wood</span>
+            </div>
+            <div class="data-item" vid="48">
+                <span class="data-label text-xs" vid="49">Sillage</span>
+                <span class="data-value" vid="50">Moderate - 6hrs</span>
+            </div>
+            <div class="data-item" vid="51">
+                <span class="data-label text-xs" vid="52">Origin</span>
+                <span class="data-value" vid="53">Grasse, France</span>
+            </div>
+            <div class="data-item" vid="54">
+                <span class="data-label text-xs" vid="55">Batch</span>
+                <span class="data-value mono" vid="56">#88A-901</span>
+            </div>
+        </div>
+
+        
+        <div class="architecture-block" vid="57">
+            <div class="data-label text-xs" style="margin-bottom: var(--space-3); border:none;" vid="58">Olfactory Architecture</div>
+            
+            <div class="arch-row" vid="59">
+                <div class="arch-indicator" style="background-color: var(--pink);" vid="60"></div>
+                <div class="arch-content" vid="61">
+                    <span class="arch-note weight-medium" vid="62">Top: Damask Rose, Bergamot</span>
+                    <span class="arch-pct text-xs" vid="63">30%</span>
+                </div>
+            </div>
+            <div class="arch-row" vid="64">
+                <div class="arch-indicator" style="background-color: var(--latte);" vid="65"></div>
+                <div class="arch-content" vid="66">
+                    <span class="arch-note weight-medium" vid="67">Heart: Cardamom, Iris</span>
+                    <span class="arch-pct text-xs" vid="68">45%</span>
+                </div>
+            </div>
+            <div class="arch-row" vid="69">
+                <div class="arch-indicator" style="background-color: var(--brown);" vid="70"></div>
+                <div class="arch-content" vid="71">
+                    <span class="arch-note weight-medium" vid="72">Base: Sandalwood, Vetiver</span>
+                    <span class="arch-pct text-xs" vid="73">25%</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="action-area" vid="74">
+        <button class="btn-primary" vid="75">
+            Formulate Custom Blend
+            <svg viewBox="0 0 24 24" vid="76">
+                <line x1="5" y1="12" x2="19" y2="12" vid="77"></line>
+                <polyline points="12 5 19 12 12 19" vid="78"></polyline>
+            </svg>
+        </button>
+    </section>
+
+    
+    <footer class="sys-footer mono text-xs" vid="79">
+        <span vid="80">© 2024 PARFUM BAR</span>
+        <span vid="81">INDEX: 001-A</span>
+    </footer>
+
+</div>
+
+
+</body></html>

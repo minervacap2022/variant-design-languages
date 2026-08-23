@@ -1,0 +1,305 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Generative Loader</title>
+    <style vid="5">
+        
+
+        :root {
+            --c-bg: #000000;
+            --c-accent: #FF007A; 
+            --c-accent-dim: #5c002c;
+            --c-text-main: #FFFFFF;
+            --c-text-sub: #888888;
+            --font-stack: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #111; 
+            color: var(--c-text-main);
+            font-family: var(--font-stack);
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        
+        .generator-card {
+            width: 100%;
+            max-width: 360px;
+            aspect-ratio: 4 / 5;
+            background-color: var(--c-bg);
+            border-radius: 32px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 0 1px rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        
+        .alchemy-engine {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            filter: url('#goo'); 
+            z-index: 2;
+        }
+
+        .orb {
+            position: absolute;
+            background: var(--c-accent);
+            border-radius: 50%;
+            mix-blend-mode: screen;
+            filter: blur(2px);
+            opacity: 0.9;
+        }
+
+        
+        .orb.core {
+            width: 60px;
+            height: 60px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: pulse-core 4s ease-in-out infinite;
+        }
+
+        
+        .orb.satellite {
+            width: 40px;
+            height: 40px;
+            top: 50%;
+            left: 50%;
+            margin-top: -20px;
+            margin-left: -20px;
+        }
+
+        .orb.s1 { animation: orbit-1 6s infinite linear; background: #ff4da6; }
+        .orb.s2 { animation: orbit-2 9s infinite linear; background: #ff007a; }
+        .orb.s3 { animation: orbit-3 7s infinite ease-in-out; background: #d60066; }
+
+        
+        .sparkles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 10px white;
+            opacity: 0;
+        }
+
+        
+        .status-container {
+            position: absolute;
+            bottom: 40px;
+            width: 80%;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .status-text {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--c-text-main);
+            margin-bottom: 12px;
+            letter-spacing: 0.02em;
+            height: 20px; 
+            opacity: 0;
+            animation: fade-in-up 0.5s forwards;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 4px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            background: var(--c-accent);
+            width: 0%;
+            border-radius: 4px;
+            box-shadow: 0 0 10px var(--c-accent);
+            transition: width 0.3s linear;
+        }
+
+        
+        @keyframes pulse-core {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.8; }
+        }
+
+        @keyframes orbit-1 {
+            0% { transform: rotate(0deg) translateX(40px) rotate(0deg); }
+            100% { transform: rotate(360deg) translateX(40px) rotate(-360deg); }
+        }
+
+        @keyframes orbit-2 {
+            0% { transform: rotate(120deg) translateX(60px) rotate(-120deg) scale(0.8); }
+            100% { transform: rotate(-240deg) translateX(60px) rotate(240deg) scale(0.8); }
+        }
+
+        @keyframes orbit-3 {
+            0% { transform: rotate(240deg) translateX(30px) rotate(-240deg) scale(0.6); }
+            50% { transform: rotate(300deg) translateX(80px) rotate(-300deg) scale(0.9); }
+            100% { transform: rotate(600deg) translateX(30px) rotate(-600deg) scale(0.6); }
+        }
+
+        @keyframes fade-in-up {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes sparkle-float {
+            0% { transform: translateY(0) scale(0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-40px) scale(1); opacity: 0; }
+        }
+
+        
+        .grid-bg {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(255, 0, 122, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 0, 122, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+            z-index: 0;
+        }
+
+    </style>
+</head>
+<body vid="6">
+
+    
+    <svg style="position: absolute; width: 0; height: 0;" vid="7">
+        <filter id="goo" vid="8">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" vid="9"></feGaussianBlur>
+            <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="goo" vid="10"></feColorMatrix>
+            <feComposite in="SourceGraphic" in2="goo" operator="atop" vid="11"></feComposite>
+        </filter>
+    </svg>
+
+    <div class="generator-card" vid="12">
+        <div class="grid-bg" vid="13"></div>
+        
+        <div class="alchemy-engine" vid="14">
+            <div class="orb core" vid="15"></div>
+            <div class="orb satellite s1" vid="16"></div>
+            <div class="orb satellite s2" vid="17"></div>
+            <div class="orb satellite s3" vid="18"></div>
+        </div>
+
+        <div class="sparkles" id="sparkleContainer" vid="19"></div>
+
+        <div class="status-container" vid="20">
+            <div class="status-text" id="statusText" vid="21">Initializing fabric...</div>
+            <div class="progress-track" vid="22">
+                <div class="progress-bar" id="progressBar" vid="23"></div>
+            </div>
+        </div>
+    </div>
+
+    <script vid="24">
+        
+        const DURATION = 15000; 
+        const UPDATE_INTERVAL = 50;
+        const MESSAGES = [
+            "Weaving neural threads...",
+            "Mixing color palettes...",
+            "Consulting the muse...",
+            "Polishing pixels...",
+            "Adding magic dust...",
+            "Almost ready..."
+        ];
+
+        
+        const progressBar = document.getElementById('progressBar');
+        const statusText = document.getElementById('statusText');
+        const sparkleContainer = document.getElementById('sparkleContainer');
+
+        let startTime = null;
+
+        function updateLoader(timestamp) {
+            if (!startTime) startTime = timestamp;
+            const elapsed = timestamp - startTime;
+            const progress = Math.min((elapsed / DURATION) * 100, 100);
+
+            
+            progressBar.style.width = `${progress}%`;
+
+            
+            const messageIndex = Math.floor((progress / 100) * (MESSAGES.length));
+            if (messageIndex < MESSAGES.length) {
+                if (statusText.innerText !== MESSAGES[messageIndex]) {
+                    statusText.style.animation = 'none';
+                    statusText.offsetHeight; 
+                    statusText.style.animation = 'fade-in-up 0.5s forwards';
+                    statusText.innerText = MESSAGES[messageIndex];
+                }
+            }
+
+            
+            if (Math.random() > 0.9) {
+                createSparkle();
+            }
+
+            if (elapsed < DURATION) {
+                requestAnimationFrame(updateLoader);
+            } else {
+                statusText.innerText = "Complete";
+            }
+        }
+
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            
+            
+            const angle = Math.random() * Math.PI * 2;
+            const radius = 50 + Math.random() * 60; 
+            const x = Math.cos(angle) * radius + 180; 
+            const y = Math.sin(angle) * radius + 225; 
+            
+            sparkle.style.left = `${x}px`;
+            sparkle.style.top = `${y}px`;
+            sparkle.style.animation = `sparkle-float ${1 + Math.random()}s ease-out forwards`;
+
+            sparkleContainer.appendChild(sparkle);
+
+            
+            setTimeout(() => {
+                sparkle.remove();
+            }, 2000);
+        }
+
+        
+        requestAnimationFrame(updateLoader);
+
+    </script>
+
+</body></html>

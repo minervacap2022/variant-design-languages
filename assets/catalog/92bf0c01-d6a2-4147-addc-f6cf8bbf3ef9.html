@@ -1,0 +1,444 @@
+<html lang="ru" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">ZIMA | Design Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400&amp;family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet" vid="7">
+    
+    <style vid="8">
+        :root {
+            --bg-cream: #FAF8F3;
+            --ink-black: #1A1818;
+            --border-width: 3px;
+            --radius-pill: 24px;
+            --font-display: 'Bodoni Moda', serif;
+            --font-sans: 'Inter', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            color: var(--ink-black);
+            font-family: var(--font-sans);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 4vh;
+            overflow: hidden; 
+        }
+
+        .museum-frame {
+            width: 100%;
+            height: 100%;
+            max-width: 1280px;
+            border: var(--border-width) solid var(--ink-black);
+            background-color: var(--bg-cream);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: 4rem 5rem;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--ink-black) transparent;
+        }
+
+        .museum-frame::-webkit-scrollbar {
+            width: 4px;
+        }
+        .museum-frame::-webkit-scrollbar-thumb {
+            background-color: var(--ink-black);
+        }
+
+        .nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+            flex-shrink: 0;
+        }
+
+        .brand-sub {
+            font-family: var(--font-sans);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 0.85rem;
+            font-weight: 400;
+            max-width: 200px;
+            line-height: 1.4;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-item {
+            font-family: var(--font-sans);
+            text-decoration: none;
+            color: var(--ink-black);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            position: relative;
+        }
+
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--ink-black);
+            transition: width 0.3s ease;
+        }
+
+        .nav-item:hover::after {
+            width: 100%;
+        }
+
+        .hero-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-bottom: 4rem;
+            flex-shrink: 0;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(6rem, 15vw, 12rem);
+            font-weight: 700;
+            line-height: 0.8;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            background-image: url('https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent; 
+            @supports (-webkit-background-clip: text) {
+                color: transparent;
+            }
+            animation: fadeInScale 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        
+        .masonry-gallery {
+            columns: 3;
+            column-gap: 2rem;
+            width: 100%;
+            margin-bottom: 6rem;
+        }
+
+        .gallery-card {
+            break-inside: avoid;
+            margin-bottom: 2rem;
+            position: relative;
+            border-radius: var(--radius-pill);
+            overflow: hidden;
+            background-color: #eee;
+            cursor: pointer;
+            opacity: 0;
+            animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .gallery-card:nth-child(1) { height: 500px; animation-delay: 0.1s; }
+        .gallery-card:nth-child(2) { height: 350px; animation-delay: 0.2s; }
+        .gallery-card:nth-child(3) { height: 450px; animation-delay: 0.3s; }
+        .gallery-card:nth-child(4) { height: 380px; animation-delay: 0.4s; }
+        .gallery-card:nth-child(5) { height: 520px; animation-delay: 0.5s; }
+        .gallery-card:nth-child(6) { height: 400px; animation-delay: 0.6s; }
+
+        .gallery-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, transparent 20%, rgba(26, 24, 24, 0.9));
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2.5rem;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+
+        .gallery-card:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-card:hover .gallery-image {
+            transform: scale(1.08);
+        }
+
+        .project-heading {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 400;
+            font-style: italic;
+            color: #fff;
+            margin-bottom: 0.75rem;
+            transform: translateY(15px);
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .project-desc {
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.8);
+            line-height: 1.6;
+            text-transform: none;
+            letter-spacing: 0.02em;
+            transform: translateY(15px);
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s;
+        }
+
+        .gallery-card:hover .project-heading,
+        .gallery-card:hover .project-desc {
+            transform: translateY(0);
+        }
+
+        .content-split {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 4rem;
+            align-items: start;
+            padding-top: 4rem;
+            border-top: 1px solid rgba(26,24,24,0.1);
+        }
+
+        .statement-block h2 {
+            font-family: var(--font-sans);
+            font-size: 3.5rem;
+            font-weight: 700;
+            line-height: 1;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .statement-block span {
+            display: block;
+            font-family: var(--font-display);
+            font-weight: 400;
+            font-size: 3.5rem;
+            text-transform: none;
+            letter-spacing: -0.01em;
+        }
+
+        .statement-desc {
+            margin-top: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.5;
+            max-width: 80%;
+            color: #333;
+        }
+
+        .info-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 1.5rem 0;
+            border-top: 1px solid var(--ink-black);
+        }
+        
+        .info-row:last-child {
+            border-bottom: 1px solid var(--ink-black);
+        }
+
+        .info-label {
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: 1.5rem; 
+            letter-spacing: -0.02em;
+        }
+
+        .info-value {
+            font-family: var(--font-sans);
+            font-weight: 300;
+            font-size: 1rem;
+            text-align: right;
+            line-height: 1.4;
+        }
+
+        .frame-footer {
+            margin-top: 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .logo-group {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: -0.02em;
+        }
+
+        .divider-v {
+            height: 20px;
+            width: 1px;
+            background-color: var(--ink-black);
+        }
+
+        .footer-tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 1024px) {
+            .masonry-gallery { columns: 2; }
+            .content-split { grid-template-columns: 1fr; }
+            .museum-frame { padding: 2rem; }
+        }
+    </style>
+</head>
+<body vid="9">
+
+    <div class="museum-frame" style="border-radius: 20px;" vid="10">
+        
+        <header class="nav-header" vid="11">
+            <div class="brand-sub" vid="12">
+                Москва, Россия<br vid="13">
+                Основано в 2024
+            </div>
+            <nav class="nav-links" vid="14">
+                <a href="#" class="nav-item" vid="15">Галерея</a>
+                <a href="#" class="nav-item" vid="16">О студии</a>
+                <a href="#" class="nav-item" vid="17">Контакты</a>
+            </nav>
+        </header>
+
+        <main vid="18">
+            <section class="hero-section" vid="19">
+                <h1 class="hero-title" vid="20">ZIMA</h1>
+            </section>
+
+            
+            <section class="masonry-gallery" vid="21">
+                <div class="gallery-card" vid="22">
+                    <img src="https://images.unsplash.com/photo-1576504677634-06b2130bd1f3?auto=format&amp;fit=crop&amp;w=800&amp;q=80" class="gallery-image" alt="Art" vid="23">
+                    <div class="gallery-overlay" vid="24">
+                        <h3 class="project-heading" vid="25">Заказ</h3>
+                        <p class="project-desc" vid="26">Создание уникальных полотен, вдохновленных вашим личным пространством и историей.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-card" vid="27">
+                    <img src="https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&amp;fit=crop&amp;w=800&amp;q=80" class="gallery-image" alt="Art" vid="28">
+                    <div class="gallery-overlay" vid="29">
+                        <h3 class="project-heading" vid="30">Коллекция</h3>
+                        <p class="project-desc" vid="31">Селективная подборка современных работ в классическом исполнении.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-card" vid="32">
+                    <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&amp;fit=crop&amp;w=800&amp;q=80" class="gallery-image" alt="Art" vid="33">
+                    <div class="gallery-overlay" vid="34">
+                        <h3 class="project-heading" vid="35">Эфир</h3>
+                        <p class="project-desc" vid="36">Игра света и тени в масштабных флористических абстракциях.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-card" vid="37">
+                    <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&amp;fit=crop&amp;w=800&amp;q=80" class="gallery-image" alt="Art" vid="38">
+                    <div class="gallery-overlay" vid="39">
+                        <h3 class="project-heading" vid="40">Интерьер</h3>
+                        <p class="project-desc" vid="41">Художественная роспись стен как фундаментальный элемент архитектуры.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-card" vid="42">
+                    <img src="https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?auto=format&amp;fit=crop&amp;w=800&amp;q=80" class="gallery-image" alt="Art" vid="43">
+                    <div class="gallery-overlay" vid="44">
+                        <h3 class="project-heading" vid="45">Архив</h3>
+                        <p class="project-desc" vid="46">Ретроспектива студийных работ и экспериментальных техник живописи.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-card" vid="47">
+                    <img src="https://images.unsplash.com/photo-1515405295579-ba7b45403062?auto=format&amp;fit=crop&amp;w=800&amp;q=80" class="gallery-image" alt="Art" vid="48">
+                    <div class="gallery-overlay" vid="49">
+                        <h3 class="project-heading" vid="50">Стихия</h3>
+                        <p class="project-desc" vid="51">Исследование природных форм через текстуру и глубину масляной краски.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="content-split" vid="52">
+                <div class="statement-block" vid="53">
+                    <h2 vid="54">ВЫСОКОЕ</h2>
+                    <span vid="55">ИСКУССТВО</span>
+                    <p class="statement-desc" vid="56">
+                        Мы создаем атмосферу вечности через призму современного дизайна. 
+                        Студия ZIMA объединяет классические традиции живописи и актуальные интерьерные решения.
+                    </p>
+                </div>
+
+                <div class="info-list" vid="57">
+                    <div class="info-row" vid="58">
+                        <span class="info-label" vid="59">Пн — Пт</span>
+                        <div class="info-value" vid="60">10:00 — 20:00<br vid="61">по записи</div>
+                    </div>
+                    <div class="info-row" vid="62">
+                        <span class="info-label" vid="63">Адрес</span>
+                        <div class="info-value" vid="64">ул. Петровка 12,<br vid="65">Москва</div>
+                    </div>
+                    <div class="info-row" vid="66">
+                        <span class="info-label" vid="67">Связь</span>
+                        <div class="info-value" vid="68">+7 (495) 000-00-00<br vid="69">art@zima.studio</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="frame-footer" vid="70">
+            <div class="logo-group" vid="71">
+                <span class="logo-text" vid="72">ZIMA</span>
+                <div class="divider-v" vid="73"></div>
+                <span class="logo-text" style="font-family: var(--font-display); font-weight: 400;" vid="74">Studio</span>
+            </div>
+            <div class="footer-tag" vid="75">#ZimaArt</div>
+            <div class="footer-tag" vid="76">DESIGN BY ZIMA</div>
+        </footer>
+    </div>
+
+</body></html>

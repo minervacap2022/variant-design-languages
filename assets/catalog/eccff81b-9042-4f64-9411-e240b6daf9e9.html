@@ -1,0 +1,125 @@
+<html vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet" vid="5">
+    <style vid="6">
+        body {
+            font-family: 'Space Mono', monospace;
+        }
+        .profile-card {
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+        }
+        .ticket-bottom {
+            position: relative;
+        }
+        .ticket-bottom:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background-image: linear-gradient(to right, transparent 0%, transparent 50%, #000 50%, #000 100%);
+            background-size: 16px 1px;
+            background-repeat: repeat-x;
+        }
+        .geometric-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Ccircle cx='30' cy='30' r='15' stroke='%23ffffff' stroke-width='1'/%3E%3Ccircle cx='15' cy='30' r='15' stroke='%23ffffff' stroke-width='1'/%3E%3Ccircle cx='45' cy='30' r='15' stroke='%23ffffff' stroke-width='1'/%3E%3Cline x1='0' y1='30' x2='60' y2='30' stroke='%23ffffff' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E");
+        }
+        .barcode {
+            background-image: linear-gradient(to right, #fff 0%, #fff 10%, transparent 10%, transparent 15%, #fff 15%, #fff 20%, transparent 20%, transparent 40%, #fff 40%, #fff 42%, transparent 42%, transparent 45%, #fff 45%, #fff 55%, transparent 55%, transparent 58%, #fff 58%, #fff 60%, transparent 60%, transparent 65%, #fff 65%, #fff 80%, transparent 80%, transparent 82%, #fff 82%, #fff 85%, transparent 85%, transparent 90%, #fff 90%, #fff 100%);
+            height: 40px;
+        }
+    </style>
+
+  <style type="text/css">
+/*! tailwindcss v4.1.11 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-border-style:solid;--tw-leading:initial;--tw-font-weight:initial;--tw-tracking:initial}}}@layer theme{:root,:host{--font-sans:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--color-black:#000;--color-white:#fff;--spacing:.25rem;--container-md:28rem;--text-xs:.75rem;--text-xs--line-height:calc(1/.75);--text-sm:.875rem;--text-sm--line-height:calc(1.25/.875);--text-2xl:1.5rem;--text-2xl--line-height:calc(2/1.5);--text-3xl:1.875rem;--text-3xl--line-height:calc(2.25/1.875);--font-weight-bold:700;--tracking-wider:.05em;--leading-tight:1.25;--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring{outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab,currentcolor 50%,transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.mx-auto{margin-inline:auto}.mt-2{margin-top:calc(var(--spacing)*2)}.mt-4{margin-top:calc(var(--spacing)*4)}.mt-8{margin-top:calc(var(--spacing)*8)}.mb-6{margin-bottom:calc(var(--spacing)*6)}.block{display:block}.flex{display:flex}.h-8{height:calc(var(--spacing)*8)}.h-12{height:calc(var(--spacing)*12)}.h-16{height:calc(var(--spacing)*16)}.h-64{height:calc(var(--spacing)*64)}.min-h-screen{min-height:100vh}.w-8{width:calc(var(--spacing)*8)}.w-12{width:calc(var(--spacing)*12)}.w-16{width:calc(var(--spacing)*16)}.w-full{width:100%}.max-w-md{max-width:var(--container-md)}.items-center{align-items:center}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.rounded-full{border-radius:3.40282e38px}.border{border-style:var(--tw-border-style);border-width:1px}.border-white{border-color:var(--color-white)}.bg-black{background-color:var(--color-black)}.px-4{padding-inline:calc(var(--spacing)*4)}.px-6{padding-inline:calc(var(--spacing)*6)}.py-2{padding-block:calc(var(--spacing)*2)}.py-4{padding-block:calc(var(--spacing)*4)}.py-8{padding-block:calc(var(--spacing)*8)}.text-2xl{font-size:var(--text-2xl);line-height:var(--tw-leading,var(--text-2xl--line-height))}.text-3xl{font-size:var(--text-3xl);line-height:var(--tw-leading,var(--text-3xl--line-height))}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.text-xs{font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height))}.leading-tight{--tw-leading:var(--leading-tight);line-height:var(--leading-tight)}.font-bold{--tw-font-weight:var(--font-weight-bold);font-weight:var(--font-weight-bold)}.tracking-wider{--tw-tracking:var(--tracking-wider);letter-spacing:var(--tracking-wider)}.text-white{color:var(--color-white)}.uppercase{text-transform:uppercase}}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}
+  </style></head>
+<body class="bg-black text-white min-h-screen" vid="7">
+    <div class="max-w-md mx-auto px-4 py-8" vid="8">
+        <!-- Main card -->
+        <div class="profile-card bg-black border border-white mb-6" vid="9">
+            <!-- Top pattern section -->
+            <div class="geometric-pattern h-64 w-full" vid="10"></div>
+            
+            <!-- Profile name section -->
+            <div class="px-6 py-4" vid="11">
+                <h1 class="text-3xl font-bold tracking-wider uppercase" vid="12">COSMIC<br vid="13">CONNECT</h1>
+                <p class="text-sm mt-4 leading-tight" vid="14">
+                    This Zorgon from Andromeda enjoys quantum physics, has 3 tentacles, and can telepathically communicate. Looking for beings who appreciate multidimensional existence.
+                </p>
+            </div>
+            
+            <!-- Date and time section -->
+            <div class="flex justify-between px-6 py-4" vid="15">
+                <div vid="16">
+                    <span class="block" vid="17">AGE</span>
+                    <span class="text-2xl" vid="18">347</span>
+                </div>
+                <div vid="19">
+                    <span class="block" vid="20">DISTANCE</span>
+                    <span class="text-2xl" vid="21">12LY</span>
+                </div>
+                <div vid="22">
+                    <span class="block" vid="23">SPECIES</span>
+                    <span class="text-2xl" vid="24">ZORGON</span>
+                </div>
+            </div>
+            
+            <!-- Ticket tear line -->
+            <div class="ticket-bottom px-6 py-4" vid="25">
+                <div class="flex justify-between items-center mt-2" vid="26">
+                    <div vid="27">
+                        <span class="block text-xs" vid="28">GALACTIC ID: 5839204</span>
+                        <span class="block text-xs" vid="29">SECTOR: ALPHA QUADRANT</span>
+                    </div>
+                    <div class="h-12 w-12 border border-white flex items-center justify-center" vid="30">
+                        <div class="h-8 w-8 border border-white" vid="31"></div>
+                    </div>
+                </div>
+                
+                <!-- Contact info -->
+                <div class="text-xs mt-4" vid="32">
+                    <span class="block" vid="33">T +3742 SUBSPACE FREQUENCY</span>
+                    <span class="block" vid="34">COSMICCONNECT.GALAXY</span>
+                </div>
+                
+                <!-- Barcode -->
+                <div class="barcode w-full mt-4" vid="35"></div>
+            </div>
+        </div>
+        
+        <!-- Action buttons -->
+        <div class="flex justify-between items-center mt-8" vid="36">
+            <button class="h-16 w-16 rounded-full border border-white flex items-center justify-center" vid="37">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="38">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" vid="39"></path>
+                </svg>
+            </button>
+            
+            <button class="h-16 w-16 rounded-full border border-white flex items-center justify-center" vid="40">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="41">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" vid="42"></path>
+                </svg>
+            </button>
+            
+            <button class="h-16 w-16 rounded-full border border-white flex items-center justify-center" vid="43">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="44">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7" vid="45"></path>
+                </svg>
+            </button>
+        </div>
+        
+        <!-- Navigation -->
+        <div class="flex justify-between mt-8 uppercase tracking-wider text-xs" vid="46">
+            <button class="px-4 py-2 border border-white" vid="47">EXPLORE</button>
+            <button class="px-4 py-2" vid="48">MATCHES</button>
+            <button class="px-4 py-2" vid="49">PROFILE</button>
+        </div>
+    </div>
+
+</body></html>

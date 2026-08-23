@@ -1,0 +1,656 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">KIWI — Strategic Vibe Coding</title>
+    
+    <style vid="5">
+        @import url('https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Bungee+Shade&family=Caveat:wght@700&family=Inter:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+
+        :root {
+            --bg-dark: #3E4044;
+            --bg-light: #EEEEEE;
+            --text-dark: #111111;
+            --text-light: #FFFFFF;
+            
+            --c-peach: #F6B86B;
+            --c-rose: #D97793;
+            --c-mint: #36C684;
+            --c-lemon: #EFE449;
+            --c-lilac: #A27BC5;
+            --c-blue: #5787D6;
+
+            --font-ui: 'Inter', sans-serif;
+            --font-mono: 'Space Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            cursor: crosshair;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-dark);
+            font-family: var(--font-ui);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        
+        #noise-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.45;
+            mix-blend-mode: overlay;
+        }
+
+        
+        .poster-hero {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            overflow: hidden;
+            border-bottom: 4px solid var(--text-dark);
+        }
+
+        .floating-vectors {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .vector {
+            position: absolute;
+            fill: var(--text-light);
+            filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.2));
+        }
+
+        
+        .v-cursor { top: 20%; left: 65%; width: 60px; transform: rotate(-15deg); }
+        .v-sparkle-1 { top: 15%; left: 30%; width: 40px; }
+        .v-sparkle-2 { bottom: 30%; right: 20%; width: 50px; }
+        .v-star { top: 40%; left: 15%; width: 70px; transform: rotate(10deg); }
+        .v-blob { bottom: 20%; left: 25%; width: 80px; }
+        .v-box { top: 10%; right: 25%; width: 60px; fill: none; stroke: var(--text-light); stroke-width: 3; }
+        .v-hand { bottom: 35%; right: 10%; width: 65px; transform: rotate(20deg); }
+        .v-kiwi-slice { top: 60%; left: 10%; width: 55px; fill: none; stroke: var(--text-light); stroke-width: 3; transform: rotate(-30deg); }
+        .v-code { bottom: 15%; right: 35%; width: 70px; fill: none; stroke: var(--text-light); stroke-width: 4; }
+        .v-smile { top: 75%; left: 60%; width: 45px; }
+
+        .typographic-center {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .urge-text {
+            color: var(--c-rose);
+            font-family: var(--font-ui);
+            font-weight: 700;
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            letter-spacing: -0.05em;
+            text-transform: lowercase;
+            line-height: 0.9;
+            margin-bottom: -1rem;
+            transform: rotate(-3deg) translateX(-20px);
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.2);
+        }
+
+        .word-kiwi {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            line-height: 0.8;
+            margin-top: 1rem;
+            position: relative;
+        }
+
+        .letter {
+            display: inline-block;
+            text-shadow: 4px 4px 0px rgba(0,0,0,0.25);
+        }
+
+        
+        .l-k {
+            font-family: 'Abril Fatface', serif;
+            color: var(--c-peach);
+            font-size: clamp(10rem, 25vw, 22rem);
+            transform: rotate(-5deg) translateY(20px);
+            z-index: 4;
+        }
+
+        .l-i-1 {
+            font-family: 'Caveat', cursive;
+            color: var(--c-blue);
+            font-size: clamp(12rem, 28vw, 25rem);
+            margin-left: -5vw;
+            margin-right: -2vw;
+            transform: rotate(10deg) translateY(-30px);
+            z-index: 3;
+        }
+
+        .l-w {
+            font-family: 'Bungee Shade', display;
+            color: var(--c-lemon);
+            font-size: clamp(8rem, 20vw, 18rem);
+            margin-left: -2vw;
+            transform: translateY(10px);
+            z-index: 5;
+            
+            text-shadow: 
+                -4px 4px 0 var(--c-mint),
+                -8px 8px 0 var(--c-mint),
+                -12px 12px 0 var(--c-mint);
+        }
+
+        .l-i-2 {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            color: var(--c-lilac);
+            font-size: clamp(9rem, 22vw, 19rem);
+            margin-left: -1vw;
+            transform: rotate(-8deg) translateY(-10px);
+            letter-spacing: -0.1em;
+            z-index: 2;
+        }
+
+        
+        .content-table {
+            background-color: var(--bg-light);
+            position: relative;
+            z-index: 10;
+            padding: 4vw;
+            min-height: 100vh;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1.5fr;
+            gap: 3vw;
+            border-top: 2px solid var(--text-dark);
+            padding-top: 2rem;
+        }
+
+        @media (max-width: 1024px) {
+            .grid-layout {
+                grid-template-columns: 1fr 1fr;
+            }
+            .col-intro {
+                grid-column: 1 / -1;
+                border-bottom: 1px solid var(--text-dark);
+                padding-bottom: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .grid-layout {
+                grid-template-columns: 1fr;
+            }
+            .grid-layout > div {
+                border-bottom: 1px solid var(--text-dark);
+                padding-bottom: 2rem;
+            }
+        }
+
+        .section-header {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-header::before {
+            content: '';
+            display: block;
+            width: 12px;
+            height: 12px;
+            background-color: var(--text-dark);
+        }
+
+        
+        .intro-text {
+            font-size: 1.25rem;
+            line-height: 1.4;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+        }
+        
+        .intro-text p { margin-bottom: 1rem; }
+
+        .tag-list {
+            margin-top: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            border: 1px solid var(--text-dark);
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            font-family: var(--font-mono);
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        
+        .project-list {
+            list-style: none;
+            border-top: 1px solid var(--text-dark);
+        }
+
+        .project-item {
+            display: grid;
+            grid-template-columns: 50px 1fr auto;
+            gap: 1rem;
+            padding: 1.25rem 0;
+            border-bottom: 1px solid var(--text-dark);
+            align-items: baseline;
+            transition: background-color 0.2s;
+        }
+
+        .project-item:hover {
+            background-color: #E0E0E0;
+            cursor: pointer;
+        }
+
+        .proj-year {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .proj-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .proj-desc {
+            font-size: 0.85rem;
+            color: #555;
+            margin-top: 4px;
+        }
+
+        .proj-type {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            padding: 2px 6px;
+            background: var(--text-dark);
+            color: var(--bg-light);
+        }
+
+        
+        .essay-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .essay-item {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            group: essay;
+        }
+
+        .essay-meta {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .essay-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 0.5rem;
+            transition: color 0.2s;
+        }
+
+        .essay-item:hover .essay-title {
+            color: var(--c-blue);
+        }
+
+        .essay-excerpt {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #444;
+        }
+
+        
+        .poster-footer {
+            margin-top: 6rem;
+            padding-top: 1rem;
+            border-top: 4px solid var(--text-dark);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-logo svg {
+            width: 24px;
+            fill: var(--text-dark);
+        }
+
+    </style>
+</head>
+<body vid="6">
+
+    
+    <canvas id="noise-canvas" vid="7"></canvas>
+
+    <header class="poster-hero" vid="8">
+        <div class="floating-vectors" vid="9">
+            
+            
+            <svg class="vector v-cursor" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" vid="10">
+                <path d="M20,10 L80,50 L45,60 L60,90 L40,95 L25,65 L10,80 Z" vid="11"></path>
+            </svg>
+            
+            <svg class="vector v-sparkle-1" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" vid="12">
+                <path d="M50,0 Q50,50 100,50 Q50,50 50,100 Q50,50 0,50 Q50,50 50,0 Z" vid="13"></path>
+            </svg>
+            
+            <svg class="vector v-sparkle-2" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" vid="14">
+                <path d="M50,10 Q50,50 90,50 Q50,50 50,90 Q50,50 10,50 Q50,50 50,10 Z" vid="15"></path>
+            </svg>
+            
+            <svg class="vector v-star" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" vid="16">
+                <polygon points="50,0 60,30 90,20 70,45 100,60 65,70 70,100 45,80 15,95 30,65 0,50 35,40 20,10" vid="17"></polygon>
+            </svg>
+            
+            <svg class="vector v-blob" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" vid="18">
+                <path d="M20,50 C20,20 40,10 60,20 C80,30 90,60 70,80 C50,100 20,80 20,50 Z" vid="19"></path>
+            </svg>
+            
+            <svg class="vector v-box" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" vid="20">
+                <rect x="10" y="10" width="80" height="80" vid="21"></rect>
+                <line x1="10" y1="10" x2="90" y2="90" vid="22"></line>
+                <line x1="90" y1="10" x2="10" y2="90" vid="23"></line>
+            </svg>
+            
+            <svg class="vector v-hand" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" vid="24">
+                <path d="M30,50 Q30,20 40,20 Q50,20 50,40 L50,10 Q50,-10 60,-10 Q70,-10 70,20 L70,30 L80,30 Q90,30 90,50 L90,80 Q90,100 60,100 L40,100 Q10,100 10,70 L30,50 Z" vid="25"></path>
+            </svg>
+            
+            <svg class="vector v-kiwi-slice" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" vid="26">
+                <circle cx="50" cy="50" r="45" vid="27"></circle>
+                <circle cx="50" cy="50" r="20" stroke-dasharray="4,4" vid="28"></circle>
+                <circle cx="50" cy="50" r="5" fill="var(--text-light)" vid="29"></circle>
+            </svg>
+            
+            <svg class="vector v-code" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" vid="30">
+                <polyline points="30,20 10,50 30,80" vid="31"></polyline>
+                <polyline points="70,20 90,50 70,80" vid="32"></polyline>
+                <line x1="60" y1="10" x2="40" y2="90" vid="33"></line>
+            </svg>
+             
+             <svg class="vector v-smile" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" vid="34">
+                <circle cx="50" cy="50" r="40" fill="none" stroke="var(--text-light)" stroke-width="6" vid="35"></circle>
+                <circle cx="35" cy="40" r="6" fill="var(--text-light)" vid="36"></circle>
+                <circle cx="65" cy="40" r="6" fill="var(--text-light)" vid="37"></circle>
+                <path d="M 30 65 Q 50 85 70 65" fill="none" stroke="var(--text-light)" stroke-width="6" stroke-linecap="round" vid="38"></path>
+            </svg>
+        </div>
+
+        <div class="typographic-center" vid="39">
+            <div class="urge-text" vid="40">the strategic urge to</div>
+            <div class="word-kiwi" vid="41">
+                <span class="letter l-k" vid="42">K</span>
+                <span class="letter l-i-1" vid="43">i</span>
+                <span class="letter l-w" vid="44">W</span>
+                <span class="letter l-i-2" vid="45">I</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="content-table" vid="46">
+        <div class="grid-layout" vid="47">
+            
+            
+            <div class="col-intro" vid="48">
+                <div class="section-header" vid="49">01 — Context</div>
+                <div class="intro-text" vid="50">
+                    <p vid="51">I operate at the intersection of rigorous management consulting and unhinged vibe coding.</p>
+                    <p vid="52">Building systems that make logical business sense while possessing an undeniable, idiosyncratic aesthetic pulse.</p>
+                </div>
+                <div class="tag-list" vid="53">
+                    <span class="tag" vid="54">Strategy</span>
+                    <span class="tag" vid="55">Full-Stack</span>
+                    <span class="tag" vid="56">LLM Architecture</span>
+                    <span class="tag" vid="57">Post-Agile</span>
+                    <span class="tag" vid="58">Vibes</span>
+                </div>
+            </div>
+
+            
+            <div class="col-projects" vid="59">
+                <div class="section-header" vid="60">02 — Builds &amp; Consulting</div>
+                <ul class="project-list" vid="61">
+                    <li class="project-item" vid="62">
+                        <span class="proj-year" vid="63">2024</span>
+                        <div vid="64">
+                            <div class="proj-name" vid="65">Algorithmic Market Mapper</div>
+                            <div class="proj-desc" vid="66">Automated competitive intelligence dashboard built for a Tier 1 PE firm.</div>
+                        </div>
+                        <span class="proj-type" vid="67">Data</span>
+                    </li>
+                    <li class="project-item" vid="68">
+                        <span class="proj-year" vid="69">2023</span>
+                        <div vid="70">
+                            <div class="proj-name" vid="71">Project 'Neon'</div>
+                            <div class="proj-desc" vid="72">A highly opinionated, generative UI framework for rapid landing page deployment.</div>
+                        </div>
+                        <span class="proj-type" vid="73">Code</span>
+                    </li>
+                    <li class="project-item" vid="74">
+                        <span class="proj-year" vid="75">2023</span>
+                        <div vid="76">
+                            <div class="proj-name" vid="77">Vibe-Driven Acquisition</div>
+                            <div class="proj-desc" vid="78">Growth strategy consulting relying on aesthetic differentiation over feature parity.</div>
+                        </div>
+                        <span class="proj-type" vid="79">Strategy</span>
+                    </li>
+                    <li class="project-item" vid="80">
+                        <span class="proj-year" vid="81">2022</span>
+                        <div vid="82">
+                            <div class="proj-name" vid="83">LLM Deal Flow Parser</div>
+                            <div class="proj-desc" vid="84">Internal tool scraping and evaluating pitch decks using local language models.</div>
+                        </div>
+                        <span class="proj-type" vid="85">AI/ML</span>
+                    </li>
+                </ul>
+            </div>
+
+            
+            <div class="col-essays" vid="86">
+                <div class="section-header" vid="87">03 — AI / Thoughts</div>
+                <div class="essay-list" vid="88">
+                    <a href="#" class="essay-item" vid="89">
+                        <div class="essay-meta" vid="90">
+                            <span vid="91">No. 04</span>
+                            <span vid="92">Nov. 29</span>
+                        </div>
+                        <h3 class="essay-title" vid="93">The ROI of Vibes in Software</h3>
+                        <p class="essay-excerpt" vid="94">Why quantitative metrics fail to capture the user retention power of a deeply opinionated interface.</p>
+                    </a>
+                    
+                    <a href="#" class="essay-item" vid="95">
+                        <div class="essay-meta" vid="96">
+                            <span vid="97">No. 03</span>
+                            <span vid="98">Oct. 12</span>
+                        </div>
+                        <h3 class="essay-title" vid="99">Code as Corporate Strategy</h3>
+                        <p class="essay-excerpt" vid="100">Treating your internal tooling not as IT overhead, but as an asymmetric competitive moat.</p>
+                    </a>
+
+                    <a href="#" class="essay-item" vid="101">
+                        <div class="essay-meta" vid="102">
+                            <span vid="103">No. 02</span>
+                            <span vid="104">Sep. 05</span>
+                        </div>
+                        <h3 class="essay-title" vid="105">Post-Agile: Managing Chaos</h3>
+                        <p class="essay-excerpt" vid="106">Abandoning strict sprints in favor of instinctual, momentum-based development cycles.</p>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="poster-footer" vid="107">
+            <div class="footer-logo" vid="108">
+                <span vid="109">Kiwi_Corp // Overzealous</span>
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" vid="110">
+                    <path d="M4 4h16v16H4V4zm2 2v12h12V6H6zm4 2h4v8h-4V8z" vid="111"></path>
+                </svg>
+            </div>
+            <div vid="112">Vol. 1 — 2024 Edition</div>
+        </div>
+    </main>
+
+    
+    <script vid="113">
+        const canvas = document.getElementById('noise-canvas');
+        const gl = canvas.getContext('webgl', { alpha: true, antialias: false });
+
+        if (gl) {
+            
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                gl.viewport(0, 0, canvas.width, canvas.height);
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            
+            const vsSource = `
+                attribute vec2 position;
+                void main() {
+                    gl_Position = vec4(position, 0.0, 1.0);
+                }
+            `;
+
+            
+            const fsSource = `
+                precision mediump float;
+                uniform vec2 u_resolution;
+                
+                // Pseudo-random generator
+                float random(vec2 st) {
+                    return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
+                }
+
+                void main() {
+                    vec2 st = gl_FragCoord.xy / u_resolution.xy;
+                    float rnd = random(st * vec2(1000.0, 1000.0)); // High frequency
+                    // Create a grainy black/white texture
+                    vec3 color = vec3(rnd);
+                    // Output with low opacity so mix-blend-mode handles the rest
+                    gl_FragColor = vec4(color, 1.0);
+                }
+            `;
+
+            
+            function compileShader(type, source) {
+                const shader = gl.createShader(type);
+                gl.shaderSource(shader, source);
+                gl.compileShader(shader);
+                if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                    console.error('Shader compile error:', gl.getShaderInfoLog(shader));
+                    gl.deleteShader(shader);
+                    return null;
+                }
+                return shader;
+            }
+
+            const vertexShader = compileShader(gl.VERTEX_SHADER, vsSource);
+            const fragmentShader = compileShader(gl.FRAGMENT_SHADER, fsSource);
+
+            
+            const program = gl.createProgram();
+            gl.attachShader(program, vertexShader);
+            gl.attachShader(program, fragmentShader);
+            gl.linkProgram(program);
+
+            if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+                console.error('Program link error:', gl.getProgramInfoLog(program));
+            }
+
+            gl.useProgram(program);
+
+            
+            const vertices = new Float32Array([
+                -1.0, -1.0,
+                 1.0, -1.0,
+                -1.0,  1.0,
+                -1.0,  1.0,
+                 1.0, -1.0,
+                 1.0,  1.0
+            ]);
+
+            const buffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+            gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
+
+            const positionLocation = gl.getAttribLocation(program, "position");
+            gl.enableVertexAttribArray(positionLocation);
+            gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+
+            const resolutionLocation = gl.getUniformLocation(program, "u_resolution");
+
+            
+            function render() {
+                gl.uniform2f(resolutionLocation, canvas.width, canvas.height);
+                gl.drawArrays(gl.TRIANGLES, 0, 6);
+            }
+
+            render();
+            
+            window.addEventListener('resize', render);
+        } else {
+            console.warn("WebGL not supported, skipping tactile noise overlay.");
+        }
+    </script>
+
+</body></html>

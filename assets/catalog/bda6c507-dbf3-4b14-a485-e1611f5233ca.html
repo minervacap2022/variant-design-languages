@@ -1,0 +1,191 @@
+<html vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    
+    <style vid="5">
+        @import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+        
+        body {
+            font-family: 'VT323', monospace;
+            background: linear-gradient(180deg, #e6e6e6 0%, #d1f5d3 50%, #b8e8ff 100%);
+        }
+        
+        .pixel-border {
+            image-rendering: pixelated;
+        }
+        
+        .repeating-header {
+            background-image: repeating-linear-gradient(to right, transparent, transparent 100px, #e6e6e6 100px, #e6e6e6 200px);
+        }
+        
+        .bubble-text {
+            text-shadow: 1px 1px 0 #000;
+        }
+        
+        .gradient-green {
+            background: linear-gradient(180deg, #ffffff 0%, #00ff00 100%);
+        }
+        
+        .starburst {
+            position: relative;
+            display: inline-block;
+            background: #ff7e7e;
+            clip-path: polygon(
+                50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 
+                50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%
+            );
+            transform: rotate(10deg);
+        }
+    </style>
+
+  <style type="text/css">
+/*! tailwindcss v4.1.11 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-rotate-x:initial;--tw-rotate-y:initial;--tw-rotate-z:initial;--tw-skew-x:initial;--tw-skew-y:initial;--tw-border-style:solid;--tw-gradient-position:initial;--tw-gradient-from:#0000;--tw-gradient-via:#0000;--tw-gradient-to:#0000;--tw-gradient-stops:initial;--tw-gradient-via-stops:initial;--tw-gradient-from-position:0%;--tw-gradient-via-position:50%;--tw-gradient-to-position:100%;--tw-leading:initial;--tw-font-weight:initial;--tw-tracking:initial;--tw-blur:initial;--tw-brightness:initial;--tw-contrast:initial;--tw-grayscale:initial;--tw-hue-rotate:initial;--tw-invert:initial;--tw-opacity:initial;--tw-saturate:initial;--tw-sepia:initial;--tw-drop-shadow:initial;--tw-drop-shadow-color:initial;--tw-drop-shadow-alpha:100%;--tw-drop-shadow-size:initial}}}@layer theme{:root,:host{--font-sans:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--color-black:#000;--spacing:.25rem;--text-xs:.75rem;--text-xs--line-height:calc(1/.75);--text-sm:.875rem;--text-sm--line-height:calc(1.25/.875);--text-4xl:2.25rem;--text-4xl--line-height:calc(2.5/2.25);--text-6xl:3.75rem;--text-6xl--line-height:1;--font-weight-bold:700;--tracking-tight:-.025em;--tracking-wide:.025em;--tracking-widest:.1em;--leading-tight:1.25;--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring{outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab,currentcolor 50%,transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.absolute{position:absolute}.relative{position:relative}.inset-0{inset:calc(var(--spacing)*0)}.top-\[10\%\]{top:10%}.top-\[20\%\]{top:20%}.top-\[30\%\]{top:30%}.top-\[40\%\]{top:40%}.top-\[50\%\]{top:50%}.top-\[60\%\]{top:60%}.right-\[10\%\]{right:10%}.right-\[15\%\]{right:15%}.right-\[25\%\]{right:25%}.left-\[5\%\]{left:5%}.left-\[15\%\]{left:15%}.left-\[25\%\]{left:25%}.z-0{z-index:0}.z-10{z-index:10}.mx-2{margin-inline:calc(var(--spacing)*2)}.mx-4{margin-inline:calc(var(--spacing)*4)}.mt-1{margin-top:calc(var(--spacing)*1)}.mr-2{margin-right:calc(var(--spacing)*2)}.ml-2{margin-left:calc(var(--spacing)*2)}.flex{display:flex}.h-6{height:calc(var(--spacing)*6)}.h-7{height:calc(var(--spacing)*7)}.h-8{height:calc(var(--spacing)*8)}.h-10{height:calc(var(--spacing)*10)}.h-12{height:calc(var(--spacing)*12)}.h-14{height:calc(var(--spacing)*14)}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-6{width:calc(var(--spacing)*6)}.w-7{width:calc(var(--spacing)*7)}.w-8{width:calc(var(--spacing)*8)}.w-10{width:calc(var(--spacing)*10)}.w-12{width:calc(var(--spacing)*12)}.w-14{width:calc(var(--spacing)*14)}.w-full{width:100%}.-rotate-12{rotate:-12deg}.transform{transform:var(--tw-rotate-x,)var(--tw-rotate-y,)var(--tw-rotate-z,)var(--tw-skew-x,)var(--tw-skew-y,)}.items-center{align-items:center}.items-start{align-items:flex-start}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.overflow-hidden{overflow:hidden}.rounded-full{border-radius:3.40282e38px}.border{border-style:var(--tw-border-style);border-width:1px}.border-t{border-top-style:var(--tw-border-style);border-top-width:1px}.border-b{border-bottom-style:var(--tw-border-style);border-bottom-width:1px}.border-black{border-color:var(--color-black)}.bg-gradient-to-b{--tw-gradient-position:to bottom in oklab;background-image:linear-gradient(var(--tw-gradient-stops))}.bg-gradient-to-r{--tw-gradient-position:to right in oklab;background-image:linear-gradient(var(--tw-gradient-stops))}.from-\[\#e6ffe6\]{--tw-gradient-from:#e6ffe6;--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position),var(--tw-gradient-from)var(--tw-gradient-from-position),var(--tw-gradient-to)var(--tw-gradient-to-position))}.to-\[\#ccffcc\]{--tw-gradient-to:#cfc;--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position),var(--tw-gradient-from)var(--tw-gradient-from-position),var(--tw-gradient-to)var(--tw-gradient-to-position))}.to-\[\#f0fff0\]{--tw-gradient-to:#f0fff0;--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position),var(--tw-gradient-from)var(--tw-gradient-from-position),var(--tw-gradient-to)var(--tw-gradient-to-position))}.px-2{padding-inline:calc(var(--spacing)*2)}.px-4{padding-inline:calc(var(--spacing)*4)}.py-1{padding-block:calc(var(--spacing)*1)}.py-4{padding-block:calc(var(--spacing)*4)}.py-6{padding-block:calc(var(--spacing)*6)}.py-8{padding-block:calc(var(--spacing)*8)}.text-center{text-align:center}.text-right{text-align:right}.text-4xl{font-size:var(--text-4xl);line-height:var(--tw-leading,var(--text-4xl--line-height))}.text-6xl{font-size:var(--text-6xl);line-height:var(--tw-leading,var(--text-6xl--line-height))}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.text-xs{font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height))}.text-\[8px\]{font-size:8px}.leading-tight{--tw-leading:var(--leading-tight);line-height:var(--leading-tight)}.font-bold{--tw-font-weight:var(--font-weight-bold);font-weight:var(--font-weight-bold)}.tracking-tight{--tw-tracking:var(--tracking-tight);letter-spacing:var(--tracking-tight)}.tracking-wide{--tw-tracking:var(--tracking-wide);letter-spacing:var(--tracking-wide)}.tracking-widest{--tw-tracking:var(--tracking-widest);letter-spacing:var(--tracking-widest)}.whitespace-nowrap{white-space:nowrap}.text-\[\#00cc00\]{color:#0c0}.text-\[\#00ff00\]{color:#0f0}.italic{font-style:italic}.blur{--tw-blur:blur(8px);filter:var(--tw-blur,)var(--tw-brightness,)var(--tw-contrast,)var(--tw-grayscale,)var(--tw-hue-rotate,)var(--tw-invert,)var(--tw-saturate,)var(--tw-sepia,)var(--tw-drop-shadow,)}.filter{filter:var(--tw-blur,)var(--tw-brightness,)var(--tw-contrast,)var(--tw-grayscale,)var(--tw-hue-rotate,)var(--tw-invert,)var(--tw-saturate,)var(--tw-sepia,)var(--tw-drop-shadow,)}}@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-gradient-position{syntax:"*";inherits:false}@property --tw-gradient-from{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-via{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-to{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-stops{syntax:"*";inherits:false}@property --tw-gradient-via-stops{syntax:"*";inherits:false}@property --tw-gradient-from-position{syntax:"<length-percentage>";inherits:false;initial-value:0%}@property --tw-gradient-via-position{syntax:"<length-percentage>";inherits:false;initial-value:50%}@property --tw-gradient-to-position{syntax:"<length-percentage>";inherits:false;initial-value:100%}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}@property --tw-blur{syntax:"*";inherits:false}@property --tw-brightness{syntax:"*";inherits:false}@property --tw-contrast{syntax:"*";inherits:false}@property --tw-grayscale{syntax:"*";inherits:false}@property --tw-hue-rotate{syntax:"*";inherits:false}@property --tw-invert{syntax:"*";inherits:false}@property --tw-opacity{syntax:"*";inherits:false}@property --tw-saturate{syntax:"*";inherits:false}@property --tw-sepia{syntax:"*";inherits:false}@property --tw-drop-shadow{syntax:"*";inherits:false}@property --tw-drop-shadow-color{syntax:"*";inherits:false}@property --tw-drop-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-drop-shadow-size{syntax:"*";inherits:false}
+  </style></head>
+<body class="min-h-screen" vid="6">
+    <!-- Top repeating header -->
+    <header class="repeating-header py-1 border-b border-black overflow-hidden" vid="7">
+        <div class="flex whitespace-nowrap" vid="8">
+            <div class="animate-marquee flex" vid="9">
+                <span class="mx-2 text-xs tracking-wide" vid="10">TELEPORT NOW</span>
+                <span class="mx-2 text-xs tracking-wide" vid="11">TELEPORT NOW</span>
+                <span class="mx-2 text-xs tracking-wide" vid="12">TELEPORT NOW</span>
+                <span class="mx-2 text-xs tracking-wide" vid="13">TELEPORT NOW</span>
+                <span class="mx-2 text-xs tracking-wide" vid="14">TELEPORT NOW</span>
+                <span class="mx-2 text-xs tracking-wide" vid="15">TELEPORT NOW</span>
+                <span class="mx-2 text-xs tracking-wide" vid="16">TELEPORT NOW</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Logo section -->
+    <div class="px-4 py-6 flex justify-between items-start border-b border-black" vid="17">
+        <div class="text-4xl text-[#00ff00] font-bold tracking-tight" vid="18">
+            <div class="bubble-text" vid="19">瞬移行</div>
+            <div class="text-sm italic tracking-widest text-[#00cc00]" vid="20">TELEPORT NOW</div>
+        </div>
+        <div class="text-[8px] text-right leading-tight mt-1" vid="21">
+            <p vid="22">tap.there.now.com</p>
+            <p vid="23">instant.travel.now</p>
+            <p vid="24">v3.2.1</p>
+        </div>
+    </div>
+
+    <!-- Main content sections -->
+    <section class="border-b border-black py-4 px-2" vid="25">
+        <div class="flex items-center justify-between" vid="26">
+            <h2 class="text-4xl tracking-widest" vid="27">PICKUP</h2>
+            <div class="w-12 h-12" vid="28">
+                <svg viewBox="0 0 24 24" class="w-full h-full" stroke="black" fill="none" stroke-width="1" vid="29">
+                    <circle cx="12" cy="12" r="10" fill="#d4ffe0" vid="30"></circle>
+                    <path d="M12,2 L12,22 M2,12 L22,12" stroke-linecap="square" vid="31"></path>
+                </svg>
+            </div>
+            <h2 class="text-4xl tracking-widest" vid="32">LOCATION</h2>
+        </div>
+    </section>
+
+    <section class="border-b border-black py-4 px-2 bg-gradient-to-r from-[#e6ffe6] to-[#f0fff0]" vid="33">
+        <div class="flex items-center" vid="34">
+            <span class="text-4xl mr-2" vid="35">&amp;</span>
+            <div class="w-12 h-12 mx-2" vid="36">
+                <svg viewBox="0 0 24 24" class="w-full h-full" vid="37">
+                    <path d="M12,21 C16.4183,21 20,17.4183 20,13 C20,8.58172 16.4183,5 12,5 C7.58172,5 4,8.58172 4,13 C4,17.4183 7.58172,21 12,21 Z" fill="#ffcc88" stroke="black" vid="38"></path>
+                    <circle cx="8" cy="11" r="1.5" fill="white" stroke="black" vid="39"></circle>
+                    <circle cx="16" cy="11" r="1.5" fill="white" stroke="black" vid="40"></circle>
+                    <path d="M8,15 C9.33333,16.6667 14.6667,16.6667 16,15" stroke="black" fill="none" vid="41"></path>
+                </svg>
+            </div>
+            <h2 class="text-4xl tracking-widest ml-2" vid="42">DESTINATION</h2>
+            <div class="w-10 h-10 ml-2" vid="43">
+                <svg viewBox="0 0 24 24" class="w-full h-full" vid="44">
+                    <path d="M12,21 C16.4183,21 20,17.4183 20,13 C20,8.58172 16.4183,5 12,5 C7.58172,5 4,8.58172 4,13 C4,17.4183 7.58172,21 12,21 Z" fill="#ffb6c1" stroke="black" vid="45"></path>
+                    <path d="M12,8 L12,18 M7,13 L17,13" stroke="black" stroke-width="2" vid="46"></path>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <section class="border-b border-black py-4 px-2 bg-gradient-to-b from-[#e6ffe6] to-[#ccffcc]" vid="47">
+        <div class="flex items-center justify-center" vid="48">
+            <span class="text-4xl mr-2" vid="49">#</span>
+            <h2 class="text-4xl tracking-widest" vid="50">TELEPORT</h2>
+            <div class="mx-4 starburst w-14 h-14 flex items-center justify-center" vid="51">
+                <span class="text-[8px] font-bold text-center transform -rotate-12" vid="52">INSTANT<br vid="53">TRAVEL</span>
+            </div>
+            <h2 class="text-4xl tracking-widest" vid="54">&nbsp;NOW</h2>
+        </div>
+    </section>
+
+    <!-- Bottom bubbles section -->
+    <section class="py-8 px-4 border-b border-black relative overflow-hidden" vid="55">
+        <div class="absolute inset-0 z-0" vid="56">
+            <!-- Decorative bubbles background -->
+            <div class="absolute top-[10%] left-[5%] w-8 h-8 rounded-full border border-black gradient-green" vid="57"></div>
+            <div class="absolute top-[30%] left-[15%] w-12 h-12 rounded-full border border-black gradient-green" vid="58"></div>
+            <div class="absolute top-[50%] left-[25%] w-6 h-6 rounded-full border border-black gradient-green" vid="59"></div>
+            <div class="absolute top-[20%] right-[15%] w-10 h-10 rounded-full border border-black gradient-green" vid="60"></div>
+            <div class="absolute top-[40%] right-[25%] w-14 h-14 rounded-full border border-black gradient-green" vid="61"></div>
+            <div class="absolute top-[60%] right-[10%] w-7 h-7 rounded-full border border-black gradient-green" vid="62"></div>
+        </div>
+        
+        <div class="relative z-10" vid="63">
+            <div class="text-6xl tracking-widest text-center leading-tight bubble-text" style="filter: url('#gooey');" vid="64">
+                <div vid="65">BEAM</div>
+                <div vid="66">ME</div>
+                <div vid="67">UP</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bottom repeating footer -->
+    <footer class="repeating-header py-1 border-t border-black overflow-hidden" vid="68">
+        <div class="flex whitespace-nowrap" vid="69">
+            <div class="animate-marquee flex" vid="70">
+                <span class="mx-2 text-xs tracking-wide" vid="71">TELEPORT NOW</span>
+                <span class="mx-2 text-xs tracking-wide" vid="72">TELEPORT NOW</span>
+                <span class="mx-2 text-xs tracking-wide" vid="73">TELEPORT NOW</span>
+                <span class="mx-2 text-xs tracking-wide" vid="74">TELEPORT NOW</span>
+                <span class="mx-2 text-xs tracking-wide" vid="75">TELEPORT NOW</span>
+                <span class="mx-2 text-xs tracking-wide" vid="76">TELEPORT NOW</span>
+                <span class="mx-2 text-xs tracking-wide" vid="77">TELEPORT NOW</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SVG Filters -->
+    <svg width="0" height="0" style="position:absolute;" vid="78">
+        <filter id="gooey" vid="79">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur" vid="80"></feGaussianBlur>
+            <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="goo" vid="81"></feColorMatrix>
+            <feComposite in="SourceGraphic" in2="goo" operator="atop" vid="82"></feComposite>
+        </filter>
+    </svg>
+
+    <script vid="83">
+        // Animation for marquee effect
+        document.addEventListener('DOMContentLoaded', () => {
+            const marquees = document.querySelectorAll('.animate-marquee');
+            marquees.forEach(marquee => {
+                const clone = marquee.cloneNode(true);
+                marquee.parentNode.appendChild(clone);
+                
+                let position = 0;
+                const speed = 0.5;
+                
+                function animate() {
+                    position -= speed;
+                    if (position <= -marquee.offsetWidth) {
+                        position = 0;
+                    }
+                    marquee.style.transform = `translateX(${position}px)`;
+                    clone.style.transform = `translateX(${position + marquee.offsetWidth}px)`;
+                    requestAnimationFrame(animate);
+                }
+                
+                animate();
+            });
+        });
+    </script>
+
+</body></html>

@@ -1,0 +1,743 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Chroma - Intelligent Color Architecture</title>
+    
+    
+
+    <style vid="5">
+        :root {
+            --bg-base: #F4F3F0;
+            --text-main: #181818;
+            --text-muted: #666666;
+            
+            --blue: #2060F6;
+            --green: #1D5E34;
+            --orange: #F64A19;
+            --yellow: #F6B819;
+            --purple: #9F75D5;
+            --pink: #F685B5;
+            
+            --grid-gap: 24px;
+            --section-pad: 120px;
+        }
+
+        @font-face {
+            font-family: 'NeueMontreal';
+            src: url('https://fonts.cdnfonts.com/s/72242/PPNeueMontreal-Book.woff') format('woff');
+            font-weight: 400;
+        }
+        @font-face {
+            font-family: 'NeueMontreal';
+            src: url('https://fonts.cdnfonts.com/s/72242/PPNeueMontreal-Medium.woff') format('woff');
+            font-weight: 500;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            font-family: 'NeueMontreal', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
+            line-height: 1.4;
+        }
+
+        
+        #gl-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        
+        .page-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: var(--grid-gap);
+        }
+
+        
+        h1 {
+            font-size: clamp(6rem, 12vw, 14rem);
+            font-weight: 500;
+            letter-spacing: -0.05em;
+            line-height: 0.85;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            font-size: clamp(3rem, 5vw, 5rem);
+            font-weight: 500;
+            letter-spacing: -0.03em;
+            line-height: 1;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+        }
+
+        p.large {
+            font-size: 1.5rem;
+            letter-spacing: -0.01em;
+            line-height: 1.3;
+        }
+
+        .mono-label {
+            font-family: monospace;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 32px;
+            border-radius: 999px;
+            font-weight: 500;
+            font-size: 1.125rem;
+            text-decoration: none;
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--text-main);
+            color: var(--bg-base);
+        }
+
+        .btn-primary:hover {
+            transform: scale(0.98);
+            background-color: #000;
+        }
+
+        .btn-secondary {
+            background-color: rgba(255, 255, 255, 0.8);
+            color: var(--text-main);
+            backdrop-filter: blur(10px);
+        }
+
+        .pill-tag {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 999px;
+            border: 1px solid var(--text-main);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        
+        nav {
+            padding: 24px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            mix-blend-mode: difference;
+            color: white;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .logo-mark {
+            width: 32px;
+            height: 12px;
+            background: currentColor;
+            border-radius: 999px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            color: currentColor;
+            text-decoration: none;
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding-bottom: 80px;
+            position: relative;
+        }
+
+        .hero-content {
+            grid-column: 1 / -1;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            mix-blend-mode: difference;
+            color: white;
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 24px;
+        }
+
+        .hero-meta .data-point {
+            display: flex;
+            flex-direction: column;
+        }
+
+        
+        .content-layer {
+            background-color: var(--bg-base);
+            position: relative;
+            z-index: 10;
+            border-top: 1px solid var(--text-main);
+        }
+
+        .section-features {
+            padding: var(--section-pad) 0;
+            border-bottom: 1px solid var(--text-main);
+        }
+
+        .feature-grid {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px; 
+            background-color: var(--text-main); 
+            border: 1px solid var(--text-main);
+        }
+
+        .feature-card {
+            background-color: var(--bg-base);
+            padding: 48px;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .feature-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .feature-icon-pill {
+            width: 64px;
+            height: 24px;
+            border-radius: 999px;
+        }
+        
+        .c-blue { background-color: var(--blue); }
+        .c-orange { background-color: var(--orange); }
+        .c-purple { background-color: var(--purple); }
+
+        .section-data {
+            padding: var(--section-pad) 0;
+        }
+
+        .data-header {
+            grid-column: 1 / 6;
+        }
+
+        .data-stats {
+            grid-column: 7 / -1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+        }
+
+        .stat-block {
+            border-top: 2px solid var(--text-main);
+            padding-top: 16px;
+        }
+
+        .stat-num {
+            font-size: 5rem;
+            font-weight: 500;
+            letter-spacing: -0.04em;
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        
+        footer {
+            background-color: var(--text-main);
+            color: var(--bg-base);
+            padding: 80px 0 40px;
+        }
+        
+        .footer-grid {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        footer h4 {
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #999;
+            margin-bottom: 24px;
+        }
+
+        footer ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        footer a {
+            color: var(--bg-base);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+
+        footer a:hover {
+            opacity: 1;
+        }
+
+        .capsule-visual {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, var(--green) 0%, var(--blue) 100%);
+            border-radius: 999px;
+            margin-top: 80px;
+            position: relative;
+            overflow: hidden;
+            grid-column: 1 / -1;
+        }
+        
+        .capsule-visual::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.15'/%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        @media (max-width: 1024px) {
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            .data-header { grid-column: 1 / -1; margin-bottom: 48px; }
+            .data-stats { grid-column: 1 / -1; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body vid="6">
+
+    
+    <canvas id="gl-canvas" vid="7"></canvas>
+
+    <div class="page-wrapper" vid="8">
+        
+        <nav vid="9">
+            <div class="logo" vid="10">
+                <div class="logo-mark" vid="11"></div>
+                CHROMA
+            </div>
+            <div class="nav-links" vid="12">
+                <a href="#" vid="13">Platform</a>
+                <a href="#" vid="14">Documentation</a>
+                <a href="#" vid="15">Enterprise</a>
+            </div>
+        </nav>
+
+        <section class="hero container grid" vid="16">
+            <div class="hero-content" vid="17">
+                <div class="hero-meta" vid="18">
+                    <div class="data-point" vid="19">
+                        <span class="mono-label" vid="20">System Status</span>
+                        <span vid="21">V. 2.4.1 — Active</span>
+                    </div>
+                    <div class="data-point" vid="22">
+                        <span class="mono-label" vid="23">Rendering Mode</span>
+                        <span vid="24">Tactile Interpolation</span>
+                    </div>
+                </div>
+                <h1 vid="25">Chromatic<br vid="26">Intelligence.</h1>
+                <div style="display: flex; justify-content: space-between; align-items: flex-end; width: 100%;" vid="27">
+                    <p class="large" style="max-width: 500px;" vid="28">
+                        An API for generative color architecture and geometric structuring. Build interfaces with physical presence.
+                    </p>
+                    <a href="#" class="btn btn-secondary" vid="29">Initialize Engine</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="content-layer" vid="30">
+            
+            <section class="section-features container grid" vid="31">
+                <div class="feature-grid" vid="32">
+                    
+                    <div class="feature-card" vid="33">
+                        <div class="feature-card-header" vid="34">
+                            <span class="mono-label" vid="35">Module 01</span>
+                            <div class="feature-icon-pill c-blue" vid="36"></div>
+                        </div>
+                        <div vid="37">
+                            <h3 vid="38">Fluid Interpolation</h3>
+                            <p style="margin-top: 16px; color: var(--text-muted);" vid="39">Algorithmic blending of disparate color zones using advanced noise maps to create organic, airbrushed transitions that feel physical.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-card" vid="40">
+                        <div class="feature-card-header" vid="41">
+                            <span class="mono-label" vid="42">Module 02</span>
+                            <div class="feature-icon-pill c-orange" vid="43"></div>
+                        </div>
+                        <div vid="44">
+                            <h3 vid="45">Tactile Rendering</h3>
+                            <p style="margin-top: 16px; color: var(--text-muted);" vid="46">Apply cinematic-grade fractal noise at the fragment shader level, ensuring interfaces possess a distinct, print-like materiality across all pixel densities.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-card" vid="47">
+                        <div class="feature-card-header" vid="48">
+                            <span class="mono-label" vid="49">Module 03</span>
+                            <div class="feature-icon-pill c-purple" vid="50"></div>
+                        </div>
+                        <div vid="51">
+                            <h3 vid="52">Structural Geometry</h3>
+                            <p style="margin-top: 16px; color: var(--text-muted);" vid="53">Define layouts through foundational pill and capsule primitives. A strict, brutalist approach to curvature that unifies disparate UI components.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="section-data container grid" vid="54">
+                <div class="data-header" vid="55">
+                    <h2 vid="56">Precision<br vid="57">at scale.</h2>
+                    <p class="large" style="margin-top: 24px; color: var(--text-muted);" vid="58">
+                        Engineered for high-performance visual computing. Chroma processes millions of pixels with sub-millisecond latency.
+                    </p>
+                </div>
+                <div class="data-stats" vid="59">
+                    <div class="stat-block" vid="60">
+                        <div class="stat-num" vid="61">144</div>
+                        <span class="mono-label" vid="62">Frames Per Second</span>
+                        <p vid="63">Sustained render rate on modern GPUs with full noise applied.</p>
+                    </div>
+                    <div class="stat-block" vid="64">
+                        <div class="stat-num" vid="65">0.2ms</div>
+                        <span class="mono-label" vid="66">Processing Latency</span>
+                        <p vid="67">Average time to compute complex gradient intersections.</p>
+                    </div>
+                    <div class="stat-block" vid="68">
+                        <div class="stat-num" vid="69">32b</div>
+                        <span class="mono-label" vid="70">Color Depth</span>
+                        <p vid="71">Floating point color processing for perfectly smooth band-free gradients.</p>
+                    </div>
+                    <div class="stat-block" vid="72">
+                        <div class="stat-num" vid="73">99.9%</div>
+                        <span class="mono-label" vid="74">API Uptime</span>
+                        <p vid="75">Distributed edge infrastructure ensuring constant availability.</p>
+                    </div>
+                </div>
+
+                <div class="capsule-visual" vid="76"></div>
+            </section>
+
+            <footer class="container grid" vid="77">
+                <div class="footer-grid" vid="78">
+                    <div vid="79">
+                        <div class="logo" style="margin-bottom: 24px;" vid="80">
+                            <div class="logo-mark" style="background: var(--bg-base);" vid="81"></div>
+                            CHROMA
+                        </div>
+                        <p style="color: #999; font-size: 0.875rem;" vid="82">© 2024 Chroma Systems Inc.<br vid="83">All rights reserved.</p>
+                    </div>
+                    <div vid="84">
+                        <h4 vid="85">Product</h4>
+                        <ul vid="86">
+                            <li vid="87"><a href="#" vid="88">Engine</a></li>
+                            <li vid="89"><a href="#" vid="90">Studio</a></li>
+                            <li vid="91"><a href="#" vid="92">API Reference</a></li>
+                            <li vid="93"><a href="#" vid="94">Pricing</a></li>
+                        </ul>
+                    </div>
+                    <div vid="95">
+                        <h4 vid="96">Resources</h4>
+                        <ul vid="97">
+                            <li vid="98"><a href="#" vid="99">Documentation</a></li>
+                            <li vid="100"><a href="#" vid="101">Community</a></li>
+                            <li vid="102"><a href="#" vid="103">Case Studies</a></li>
+                            <li vid="104"><a href="#" vid="105">Changelog</a></li>
+                        </ul>
+                    </div>
+                    <div vid="106">
+                        <h4 vid="107">Company</h4>
+                        <ul vid="108">
+                            <li vid="109"><a href="#" vid="110">About</a></li>
+                            <li vid="111"><a href="#" vid="112">Careers</a></li>
+                            <li vid="113"><a href="#" vid="114">Twitter</a></li>
+                            <li vid="115"><a href="#" vid="116">GitHub</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </footer>
+
+        </div>
+    </div>
+
+    
+    <script vid="117">
+        const canvas = document.getElementById('gl-canvas');
+        const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+
+        if (!gl) {
+            console.error('WebGL not supported');
+        }
+
+        
+        const vsSource = `
+            attribute vec2 position;
+            void main() {
+                gl_Position = vec4(position, 0.0, 1.0);
+            }
+        `;
+
+        
+        const fsSource = `
+            precision highp float;
+            
+            uniform vec2 u_resolution;
+            uniform float u_time;
+
+            // Generate pseudorandom noise
+            float hash(vec2 p) {
+                vec3 p3  = fract(vec3(p.xyx) * .1031);
+                p3 += dot(p3, p3.yzx + 33.33);
+                return fract((p3.x + p3.y) * p3.z);
+            }
+
+            // High frequency grain
+            float filmGrain(vec2 uv, float time) {
+                // Add time to uv to animate grain
+                vec2 seed = uv + fract(time);
+                return hash(seed * u_resolution);
+            }
+
+            // Colors based on reference inventory
+            vec3 blue = vec3(0.12, 0.37, 0.96);
+            vec3 green = vec3(0.11, 0.36, 0.20);
+            vec3 orange = vec3(0.96, 0.29, 0.10);
+            vec3 yellow = vec3(0.96, 0.72, 0.10);
+            vec3 pink = vec3(0.96, 0.52, 0.71);
+            vec3 purple = vec3(0.62, 0.45, 0.83);
+            vec3 black = vec3(0.09, 0.09, 0.09);
+            vec3 white = vec3(1.0, 1.0, 1.0);
+
+            // Shape function (SDF for a capsule/pill)
+            float sdCapsule( vec2 p, vec2 a, vec2 b, float r ) {
+                vec2 pa = p - a, ba = b - a;
+                float h = clamp( dot(pa,ba)/dot(ba,ba), 0.0, 1.0 );
+                return length( pa - ba*h ) - r;
+            }
+
+            void main() {
+                // Normalize pixel coordinates (from 0 to 1)
+                vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+                
+                // Aspect ratio correction for shapes
+                vec2 st = uv;
+                st.x *= u_resolution.x / u_resolution.y;
+
+                // Base background color
+                vec3 color = vec3(0.95, 0.95, 0.94); // Off-white
+
+                // Create fluid, overlapping zones inspired by the 'Z' pill shapes
+                // We use sine waves and distance fields to create soft, airbrushed edges
+                
+                // Animate positions slowly
+                float t = u_time * 0.1;
+
+                // Zone 1: Blue / Green top pill
+                vec2 p1a = vec2(0.2, 0.8 + sin(t)*0.05);
+                vec2 p1b = vec2(1.2, 0.8 + cos(t)*0.05);
+                float d1 = sdCapsule(st, p1a, p1b, 0.25);
+                float m1 = smoothstep(0.1, -0.3, d1); // Soft edge for airbrush feel
+                vec3 col1 = mix(green, blue, uv.x + sin(t*2.0)*0.1); // Gradient inside shape
+                color = mix(color, col1, m1);
+
+                // Zone 2: Orange / Yellow diagonal pill
+                vec2 p2a = vec2(-0.2, 0.3 + cos(t*1.2)*0.05);
+                vec2 p2b = vec2(1.5, 1.0 + sin(t*0.8)*0.05);
+                float d2 = sdCapsule(st, p2a, p2b, 0.2);
+                float m2 = smoothstep(0.1, -0.4, d2);
+                vec3 col2 = mix(orange, yellow, uv.y + uv.x);
+                // Blend with previous layer
+                color = mix(color, col2, m2 * 0.9); 
+
+                // Zone 3: Pink / Purple middle pill
+                vec2 p3a = vec2(0.5, 0.1 + sin(t*1.5)*0.05);
+                vec2 p3b = vec2(1.8, 0.9 + cos(t*1.1)*0.05);
+                float d3 = sdCapsule(st, p3a, p3b, 0.25);
+                float m3 = smoothstep(0.1, -0.3, d3);
+                vec3 col3 = mix(pink, purple, uv.x - uv.y);
+                color = mix(color, col3, m3 * 0.85);
+
+                // Zone 4: Bottom black/white anchor
+                vec2 p4a = vec2(0.0, 0.1);
+                vec2 p4b = vec2(0.8, 0.1);
+                float d4 = sdCapsule(st, p4a, p4b, 0.15);
+                float m4 = smoothstep(0.05, -0.1, d4); // Sharper edge
+                vec3 col4 = mix(blue, black, smoothstep(0.2, 0.6, uv.x)); // Blue to black gradient
+                
+                // Add a white block intersection logic
+                if (st.x > 1.2 && st.y < 0.25) {
+                   col4 = white;
+                }
+                
+                color = mix(color, col4, m4);
+
+
+                // --- APPLY GRAIN ---
+                // Generate grain value
+                float grain = filmGrain(uv, u_time);
+                
+                // Map grain to a subtle intensity range (-0.05 to +0.05 roughly)
+                // The reference has heavy grain, so we make it pronounced
+                float grainIntensity = 0.12; 
+                vec3 grainMod = vec3( (grain - 0.5) * grainIntensity );
+                
+                // Apply grain via overlay/addition, keeping it organic
+                color += grainMod;
+                
+                // Subtle vignette
+                float vignette = uv.x * uv.y * (1.0 - uv.x) * (1.0 - uv.y);
+                vignette = clamp(pow(16.0 * vignette, 0.2), 0.0, 1.0);
+                color *= vignette * 0.9 + 0.1; // soften vignette
+
+                gl_FragColor = vec4(color, 1.0);
+            }
+        `;
+
+        function compileShader(gl, sourceCode, type) {
+            const shader = gl.createShader(type);
+            gl.shaderSource(shader, sourceCode);
+            gl.compileShader(shader);
+            
+            if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                console.error('Shader compilation error:', gl.getShaderInfoLog(shader));
+                gl.deleteShader(shader);
+                return null;
+            }
+            return shader;
+        }
+
+        const vertexShader = compileShader(gl, vsSource, gl.VERTEX_SHADER);
+        const fragmentShader = compileShader(gl, fsSource, gl.FRAGMENT_SHADER);
+
+        const program = gl.createProgram();
+        gl.attachShader(program, vertexShader);
+        gl.attachShader(program, fragmentShader);
+        gl.linkProgram(program);
+
+        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+            console.error('Program linking error:', gl.getProgramInfoLog(program));
+        }
+
+        gl.useProgram(program);
+
+        
+        const vertices = new Float32Array([
+            -1.0, -1.0,
+             1.0, -1.0,
+            -1.0,  1.0,
+            -1.0,  1.0,
+             1.0, -1.0,
+             1.0,  1.0
+        ]);
+
+        const positionBuffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+        gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
+
+        const positionLocation = gl.getAttribLocation(program, 'position');
+        gl.enableVertexAttribArray(positionLocation);
+        gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+
+        const resolutionLocation = gl.getUniformLocation(program, 'u_resolution');
+        const timeLocation = gl.getUniformLocation(program, 'u_time');
+
+        function resizeCanvas() {
+            
+            const pixelRatio = window.devicePixelRatio || 1;
+            canvas.width = window.innerWidth * pixelRatio;
+            canvas.height = window.innerHeight * pixelRatio;
+            gl.viewport(0, 0, canvas.width, canvas.height);
+            gl.uniform2f(resolutionLocation, canvas.width, canvas.height);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        let startTime = Date.now();
+
+        function render() {
+            const currentTime = (Date.now() - startTime) / 1000.0;
+            gl.uniform1f(timeLocation, currentTime);
+            
+            gl.drawArrays(gl.TRIANGLES, 0, 6);
+            requestAnimationFrame(render);
+        }
+
+        render();
+    </script>
+
+</body></html>

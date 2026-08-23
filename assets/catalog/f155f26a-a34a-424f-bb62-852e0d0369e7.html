@@ -1,0 +1,154 @@
+<html vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    
+    <style vid="5">
+        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+        
+        body {
+            font-family: 'IBM Plex Mono', monospace;
+            line-height: 1.2;
+        }
+        
+        .timeline-container {
+            perspective: 1000px;
+            transform-style: preserve-3d;
+        }
+        
+        .timeline-grid {
+            transform: rotateY(25deg);
+            transform-origin: left center;
+        }
+        
+        .grid-item {
+            transition: all 0.3s ease;
+        }
+        
+        .grid-item:hover {
+            transform: translateZ(10px);
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        }
+        
+        .year-marker {
+            position: absolute;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #333;
+        }
+    </style>
+
+  <style type="text/css">
+/*! tailwindcss v4.1.11 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-rotate-x:initial;--tw-rotate-y:initial;--tw-rotate-z:initial;--tw-skew-x:initial;--tw-skew-y:initial;--tw-space-x-reverse:0;--tw-border-style:solid;--tw-font-weight:initial;--tw-tracking:initial}}}@layer theme{:root,:host{--font-sans:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--color-purple-200:oklch(90.2% .063 306.703);--color-purple-800:oklch(43.8% .218 303.724);--color-gray-100:oklch(96.7% .003 264.542);--color-gray-200:oklch(92.8% .006 264.531);--color-gray-300:oklch(87.2% .01 258.338);--color-gray-500:oklch(55.1% .027 264.364);--color-white:#fff;--spacing:.25rem;--container-md:28rem;--text-xs:.75rem;--text-xs--line-height:calc(1/.75);--text-sm:.875rem;--text-sm--line-height:calc(1.25/.875);--font-weight-medium:500;--tracking-tight:-.025em;--default-transition-duration:.15s;--default-transition-timing-function:cubic-bezier(.4,0,.2,1);--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring{outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab,currentcolor 50%,transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.absolute{position:absolute}.relative{position:relative}.inset-0{inset:calc(var(--spacing)*0)}.top-0{top:calc(var(--spacing)*0)}.left-4{left:calc(var(--spacing)*4)}.z-10{z-index:10}.mx-auto{margin-inline:auto}.mt-1{margin-top:calc(var(--spacing)*1)}.mt-3{margin-top:calc(var(--spacing)*3)}.flex{display:flex}.grid{display:grid}.aspect-square{aspect-ratio:1}.h-1\/2{height:50%}.h-full{height:100%}.h-screen{height:100vh}.w-full{width:100%}.max-w-md{max-width:var(--container-md)}.flex-1{flex:1}.transform{transform:var(--tw-rotate-x,)var(--tw-rotate-y,)var(--tw-rotate-z,)var(--tw-skew-x,)var(--tw-skew-y,)}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.items-center{align-items:center}.items-start{align-items:flex-start}.justify-between{justify-content:space-between}.gap-1{gap:calc(var(--spacing)*1)}.gap-3{gap:calc(var(--spacing)*3)}:where(.space-x-3>:not(:last-child)){--tw-space-x-reverse:0;margin-inline-start:calc(calc(var(--spacing)*3)*var(--tw-space-x-reverse));margin-inline-end:calc(calc(var(--spacing)*3)*calc(1 - var(--tw-space-x-reverse)))}.overflow-hidden{overflow:hidden}.rounded{border-radius:.25rem}.border{border-style:var(--tw-border-style);border-width:1px}.border-t{border-top-style:var(--tw-border-style);border-top-width:1px}.border-b{border-bottom-style:var(--tw-border-style);border-bottom-width:1px}.border-gray-200{border-color:var(--color-gray-200)}.border-gray-300{border-color:var(--color-gray-300)}.bg-gray-100{background-color:var(--color-gray-100)}.bg-purple-200{background-color:var(--color-purple-200)}.bg-white{background-color:var(--color-white)}.object-cover{object-fit:cover}.p-2{padding:calc(var(--spacing)*2)}.p-4{padding:calc(var(--spacing)*4)}.px-2{padding-inline:calc(var(--spacing)*2)}.px-3{padding-inline:calc(var(--spacing)*3)}.px-4{padding-inline:calc(var(--spacing)*4)}.py-1{padding-block:calc(var(--spacing)*1)}.py-3{padding-block:calc(var(--spacing)*3)}.py-8{padding-block:calc(var(--spacing)*8)}.pl-12{padding-left:calc(var(--spacing)*12)}.text-right{text-align:right}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.text-xs{font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height))}.text-\[10px\]{font-size:10px}.font-medium{--tw-font-weight:var(--font-weight-medium);font-weight:var(--font-weight-medium)}.tracking-tight{--tw-tracking:var(--tracking-tight);letter-spacing:var(--tracking-tight)}.text-gray-500{color:var(--color-gray-500)}.text-purple-800{color:var(--color-purple-800)}.transition{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,opacity,box-shadow,transform,translate,scale,rotate,filter,-webkit-backdrop-filter,backdrop-filter,display,visibility,content-visibility,overlay,pointer-events;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}}@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-space-x-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}
+  </style></head>
+<body class="bg-white" vid="6">
+    <div class="max-w-md mx-auto h-screen flex flex-col" vid="7">
+        <!-- Header with thin border -->
+        <header class="px-4 py-3 border-b border-gray-200 flex justify-between items-center" vid="8">
+            <h1 class="text-sm font-medium tracking-tight" vid="9">JOURNEY MAP</h1>
+            <div class="flex items-center space-x-3" vid="10">
+                <span class="text-xs text-gray-500" vid="11">v1.2</span>
+                <button class="text-xs border border-gray-300 rounded px-2 py-1" vid="12">Menu</button>
+            </div>
+        </header>
+        
+        <!-- Timeline visualization area -->
+        <div class="flex-1 overflow-hidden relative timeline-container" vid="13">
+            <!-- Year markers on left side -->
+            <div class="absolute left-4 top-0 h-full flex flex-col justify-between py-8" vid="14">
+                <span class="year-marker" vid="15">2023</span>
+                <span class="year-marker" vid="16">2022</span>
+                <span class="year-marker" vid="17">2021</span>
+                <span class="year-marker" vid="18">2020</span>
+                <span class="year-marker" vid="19">2019</span>
+            </div>
+            
+            <!-- Connecting lines -->
+            <svg class="absolute inset-0 w-full h-full" style="z-index: 0;" vid="20">
+                <line x1="40" y1="8%" x2="100%" y2="8%" stroke="#ddd" stroke-width="1" vid="21"></line>
+                <line x1="40" y1="29%" x2="100%" y2="29%" stroke="#ddd" stroke-width="1" vid="22"></line>
+                <line x1="40" y1="50%" x2="100%" y2="50%" stroke="#ddd" stroke-width="1" vid="23"></line>
+                <line x1="40" y1="71%" x2="100%" y2="71%" stroke="#ddd" stroke-width="1" vid="24"></line>
+                <line x1="40" y1="92%" x2="100%" y2="92%" stroke="#ddd" stroke-width="1" vid="25"></line>
+            </svg>
+            
+            <!-- 3D Timeline Grid -->
+            <div class="relative z-10 p-4 pl-12 timeline-grid" vid="26">
+                <div class="grid grid-cols-3 gap-3" vid="27">
+                    <!-- First row -->
+                    <div class="grid-item aspect-square bg-gray-100 p-2 flex flex-col" vid="28">
+                        <span class="text-[10px] text-gray-500" vid="29">Tokyo</span>
+                        <img src="https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80" class="w-full h-full object-cover mt-1" alt="Tokyo" vid="30">
+                    </div>
+                    <div class="grid-item aspect-square bg-gray-100 p-2 flex flex-col" vid="31">
+                        <span class="text-[10px] text-gray-500" vid="32">Paris</span>
+                        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80" class="w-full h-full object-cover mt-1" alt="Paris" vid="33">
+                    </div>
+                    <div class="grid-item aspect-square bg-purple-200 p-2" vid="34">
+                        <span class="text-[10px] text-purple-800" vid="35">Rome</span>
+                        <div class="grid grid-cols-2 gap-1 mt-1 h-full" vid="36">
+                            <img src="https://images.unsplash.com/photo-1529260830199-42c24126f198?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80" class="w-full h-1/2 object-cover" alt="Rome" vid="37">
+                            <img src="https://images.unsplash.com/photo-1525874684015-58379d421a52?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80" class="w-full h-1/2 object-cover" alt="Rome" vid="38">
+                            <img src="https://images.unsplash.com/photo-1515542622106-78bda8ba0e5b?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80" class="w-full h-1/2 object-cover" alt="Rome" vid="39">
+                            <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80" class="w-full h-1/2 object-cover" alt="Rome" vid="40">
+                        </div>
+                    </div>
+                    
+                    <!-- Second row -->
+                    <div class="grid-item aspect-square bg-gray-100 p-2 flex flex-col" vid="41">
+                        <span class="text-[10px] text-gray-500" vid="42">New York</span>
+                        <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80" class="w-full h-full object-cover mt-1" alt="New York" vid="43">
+                    </div>
+                    <div class="grid-item aspect-square bg-gray-100 p-2 flex flex-col" vid="44">
+                        <span class="text-[10px] text-gray-500" vid="45">Barcelona</span>
+                        <img src="https://images.unsplash.com/photo-1539037116277-4db20889f2d4?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80" class="w-full h-full object-cover mt-1" alt="Barcelona" vid="46">
+                    </div>
+                    <div class="grid-item aspect-square bg-gray-100 p-2 flex flex-col" vid="47">
+                        <span class="text-[10px] text-gray-500" vid="48">London</span>
+                        <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80" class="w-full h-full object-cover mt-1" alt="London" vid="49">
+                    </div>
+                    
+                    <!-- Third row -->
+                    <div class="grid-item aspect-square bg-gray-100 p-2 flex flex-col" vid="50">
+                        <span class="text-[10px] text-gray-500" vid="51">Bangkok</span>
+                        <img src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80" class="w-full h-full object-cover mt-1" alt="Bangkok" vid="52">
+                    </div>
+                    <div class="grid-item aspect-square bg-gray-100 p-2" vid="53">
+                        <span class="text-[10px] text-gray-500" vid="54">Istanbul</span>
+                        <div class="grid grid-cols-2 gap-1 mt-1 h-full" vid="55">
+                            <img src="https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80" class="w-full h-1/2 object-cover" alt="Istanbul" vid="56">
+                            <img src="https://images.unsplash.com/photo-1527838832700-5059252407fa?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80" class="w-full h-1/2 object-cover" alt="Istanbul" vid="57">
+                            <img src="https://images.unsplash.com/photo-1541432901042-2d8bd64b4a9b?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80" class="w-full h-1/2 object-cover" alt="Istanbul" vid="58">
+                            <img src="https://images.unsplash.com/photo-1542992015-3a1c2a4da074?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80" class="w-full h-1/2 object-cover" alt="Istanbul" vid="59">
+                        </div>
+                    </div>
+                    <div class="grid-item aspect-square bg-gray-100 p-2 flex flex-col" vid="60">
+                        <span class="text-[10px] text-gray-500" vid="61">Sydney</span>
+                        <img src="https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80" class="w-full h-full object-cover mt-1" alt="Sydney" vid="62">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom panel with details -->
+        <div class="border-t border-gray-200 p-4" vid="63">
+            <div class="flex justify-between items-start" vid="64">
+                <div vid="65">
+                    <h2 class="text-xs font-medium" vid="66">DESTINATIONS</h2>
+                    <p class="text-[10px] text-gray-500 mt-1" vid="67">12 cities • 8 countries • 3 continents</p>
+                </div>
+                <div class="text-right" vid="68">
+                    <span class="text-xs font-medium" vid="69">2019-2023</span>
+                    <p class="text-[10px] text-gray-500 mt-1" vid="70">4 years of travel</p>
+                </div>
+            </div>
+            
+            <div class="mt-3 flex justify-between" vid="71">
+                <button class="text-xs border border-gray-300 rounded px-3 py-1" vid="72">Add Trip</button>
+                <button class="text-xs border border-gray-300 rounded px-3 py-1" vid="73">Timeline View</button>
+                <button class="text-xs border border-gray-300 rounded px-3 py-1" vid="74">Export</button>
+            </div>
+        </div>
+    </div>
+
+</body></html>

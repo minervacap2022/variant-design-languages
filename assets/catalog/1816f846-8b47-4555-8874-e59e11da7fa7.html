@@ -1,0 +1,651 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Stochastic Morphologies | Interactive Annex</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        :root {
+            --bg: #ffffff;
+            --ink: #000000;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: 'Space Mono', 'Courier New', Courier, monospace;
+            --hairline: 1px solid var(--ink);
+            --grid-gap: 1px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--ink);
+            font-family: var(--font-sans);
+            line-height: 1.4;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            padding: 2vw;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background: var(--ink);
+            color: var(--bg);
+        }
+
+        
+        .journal-wrapper {
+            border: var(--hairline);
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            position: relative;
+        }
+
+        
+        header {
+            border-bottom: var(--hairline);
+            display: grid;
+            grid-template-columns: 1fr auto auto auto;
+            align-items: end;
+            padding: 1rem;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        .journal-title {
+            font-size: 1.5rem;
+            font-family: var(--font-sans);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1;
+        }
+
+        .meta-datum {
+            padding-left: 2rem;
+            border-left: var(--hairline);
+            margin-left: 2rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .meta-label {
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        
+        main {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            flex-grow: 1;
+            background-color: var(--ink); 
+            gap: var(--grid-gap);
+        }
+
+        
+        .panel {
+            background-color: var(--bg);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        
+        .sidebar {
+            position: relative;
+        }
+
+        .abstract h2 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            border-bottom: var(--hairline);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .abstract p {
+            font-size: 0.85rem;
+            text-align: justify;
+            margin-bottom: 1rem;
+            hyphens: auto;
+        }
+
+        .abstract p:first-of-type::first-letter {
+            font-size: 3rem;
+            float: left;
+            line-height: 0.8;
+            padding-right: 0.5rem;
+            font-weight: 700;
+        }
+
+        .system-controls {
+            margin-top: 2rem;
+            border-top: var(--hairline);
+            padding-top: 1rem;
+        }
+
+        .control-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .control-group label {
+            display: flex;
+            justify-content: space-between;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        
+        input[type=range]:focus {
+            outline: none;
+        }
+        
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 1px;
+            cursor: pointer;
+            background: var(--ink);
+        }
+        
+        input[type=range]::-webkit-slider-thumb {
+            height: 16px;
+            width: 8px;
+            border-radius: 0;
+            background: var(--ink);
+            cursor: pointer;
+            -webkit-appearance: none;
+            margin-top: -7.5px;
+        }
+
+        
+        .figures-arena {
+            display: grid;
+            grid-template-rows: 1fr 1fr;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--grid-gap);
+            background-color: var(--ink);
+            padding: 0; 
+        }
+
+        .figure-wrapper {
+            background-color: var(--bg);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        
+        .figure-wrapper.span-full {
+            grid-column: 1 / -1;
+        }
+
+        .canvas-container {
+            flex-grow: 1;
+            position: relative;
+            cursor: crosshair;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        figcaption {
+            border-top: var(--hairline);
+            padding: 0.75rem;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 1rem;
+            align-items: baseline;
+            background: var(--bg);
+            z-index: 10;
+        }
+
+        .fig-number {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        .fig-desc {
+            font-size: 0.75rem;
+            color: #333; 
+        }
+
+        
+        .data-readout {
+            position: absolute;
+            top: 0.75rem;
+            left: 0.75rem;
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .readout-line {
+            display: block;
+        }
+
+        
+        .marginalia-left {
+            position: absolute;
+            left: -1.5rem;
+            top: 50%;
+            transform: translateY(-50%) rotate(-90deg);
+            transform-origin: left center;
+            font-family: var(--font-mono);
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            white-space: nowrap;
+            letter-spacing: 0.1em;
+        }
+
+        
+        @media (max-width: 1024px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+            header {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .meta-datum {
+                padding-left: 0;
+                border-left: none;
+                margin-left: 0;
+                border-top: var(--hairline);
+                padding-top: 0.5rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .figures-arena {
+                grid-template-columns: 1fr;
+            }
+            .figure-wrapper.span-full {
+                grid-column: 1;
+            }
+        }
+    </style>
+</head>
+<body vid="9">
+
+    <div class="journal-wrapper" vid="10">
+        <div class="marginalia-left" vid="11">ANNEX DOC NO. 8472-A | DEPT. OF ALGORITHMIC MORPHOLOGY</div>
+        
+        <header vid="12">
+            <div class="journal-title" vid="13">JOURNAL OF FIELD CONDITIONS</div>
+            <div class="meta-datum" vid="14">
+                <span class="meta-label" vid="15">VOLUME</span>
+                <span vid="16">42.B</span>
+            </div>
+            <div class="meta-datum" vid="17">
+                <span class="meta-label" vid="18">DATE</span>
+                <span vid="19">OCT. 24</span>
+            </div>
+            <div class="meta-datum" vid="20">
+                <span class="meta-label" vid="21">DOI</span>
+                <span vid="22">10.1038/s41586-023</span>
+            </div>
+        </header>
+
+        <main vid="23">
+            <aside class="panel sidebar" vid="24">
+                <div class="abstract" vid="25">
+                    <h2 vid="26">Abstract. 01</h2>
+                    <p vid="27">Observations on the emergent behaviors of algorithmic morphologies under localized kinetic perturbation. This interactive annex demonstrates three distinct typologies of field conditions: Vectorial alignment grids, stochastic particulate displacement, and topologic stratification interference. </p>
+                    <p vid="28">The diagrams presented herein are not static representations, but operative systems. Interaction via cursor trajectory acts as the localized stimulus, revealing the underlying rulesets governing aggregate forms rather than dictating explicit geometries. Strict adherence to monochrome rendering isolates organizational logic from stylistic artifact.</p>
+                </div>
+
+                <div class="system-controls" vid="29">
+                    <div class="control-group" vid="30">
+                        <label vid="31">
+                            <span vid="32">Perturbation Radius</span>
+                            <span id="radius-val" vid="33">120px</span>
+                        </label>
+                        <input type="range" id="param-radius" min="50" max="300" value="120" step="10" vid="34">
+                    </div>
+                    <div class="control-group" vid="35">
+                        <label vid="36">
+                            <span vid="37">System Entropy</span>
+                            <span id="entropy-val" vid="38">0.5</span>
+                        </label>
+                        <input type="range" id="param-entropy" min="0" max="1" value="0.5" step="0.05" vid="39">
+                    </div>
+                </div>
+            </aside>
+
+            <section class="figures-arena" vid="40">
+                
+                <figure class="figure-wrapper" vid="41">
+                    <div class="canvas-container" id="container-a" vid="42">
+                        <canvas id="canvas-vector" vid="43"></canvas>
+                        <div class="data-readout" vid="44">
+                            <span class="readout-line" vid="45">SYS: ALIGNMENT_GRID</span>
+                            <span class="readout-line" id="readout-a-coord" vid="46">X:000 Y:000</span>
+                        </div>
+                    </div>
+                    <figcaption vid="47">
+                        <span class="fig-number" vid="48">FIG. 1A</span>
+                        <span class="fig-desc" vid="49">Vector field aligning to localized kinetic input. Matrix resolution: 24x24px.</span>
+                    </figcaption>
+                </figure>
+
+                
+                <figure class="figure-wrapper" vid="50">
+                    <div class="canvas-container" id="container-b" vid="51">
+                        <canvas id="canvas-particles" vid="52"></canvas>
+                        <div class="data-readout" vid="53">
+                            <span class="readout-line" vid="54">SYS: STOCHASTIC_DISPERSION</span>
+                            <span class="readout-line" id="readout-b-count" vid="55">N=1200</span>
+                        </div>
+                    </div>
+                    <figcaption vid="56">
+                        <span class="fig-number" vid="57">FIG. 1B</span>
+                        <span class="fig-desc" vid="58">Particulate field exhibiting negative phototaxis-like repulsion from stimulus.</span>
+                    </figcaption>
+                </figure>
+
+                
+                <figure class="figure-wrapper span-full" vid="59">
+                    <div class="canvas-container" id="container-c" vid="60">
+                        <canvas id="canvas-topo" vid="61"></canvas>
+                        <div class="data-readout" vid="62">
+                            <span class="readout-line" vid="63">SYS: STRATIFICATION_WAVES</span>
+                            <span class="readout-line" vid="64">AMPLITUDE MODULATED</span>
+                        </div>
+                    </div>
+                    <figcaption vid="65">
+                        <span class="fig-number" vid="66">FIG. 2</span>
+                        <span class="fig-desc" vid="67">Interference pattern generated across uniform strata. Amplitude correlates to proximity and systemic entropy parameter.</span>
+                    </figcaption>
+                </figure>
+            </section>
+        </main>
+    </div>
+
+    <script vid="68">
+        
+        const mouse = { x: -1000, y: -1000 };
+        let activeCanvas = null;
+        let globalRadius = 120;
+        let globalEntropy = 0.5;
+
+        
+        document.getElementById('param-radius').addEventListener('input', (e) => {
+            globalRadius = parseInt(e.target.value);
+            document.getElementById('radius-val').innerText = globalRadius + 'px';
+        });
+        document.getElementById('param-entropy').addEventListener('input', (e) => {
+            globalEntropy = parseFloat(e.target.value);
+            document.getElementById('entropy-val').innerText = globalEntropy.toFixed(2);
+        });
+
+        function setupCanvas(canvasId, containerId) {
+            const canvas = document.getElementById(canvasId);
+            const container = document.getElementById(containerId);
+            const ctx = canvas.getContext('2d', { alpha: false }); 
+            
+            let width, height;
+
+            function resize() {
+                width = container.clientWidth;
+                height = container.clientHeight;
+                canvas.width = width * window.devicePixelRatio;
+                canvas.height = height * window.devicePixelRatio;
+                ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+
+            container.addEventListener('mousemove', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                mouse.x = e.clientX - rect.left;
+                mouse.y = e.clientY - rect.top;
+                activeCanvas = canvasId;
+            });
+
+            container.addEventListener('mouseleave', () => {
+                mouse.x = -1000;
+                mouse.y = -1000;
+                activeCanvas = null;
+            });
+
+            return { canvas, ctx, getDims: () => ({ width, height }) };
+        }
+
+        
+        const sysA = setupCanvas('canvas-vector', 'container-a');
+        const readoutA = document.getElementById('readout-a-coord');
+        const gridRes = 20;
+        
+        function drawVectorField() {
+            const { ctx, getDims } = sysA;
+            const { width, height } = getDims();
+            
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, width, height);
+            ctx.strokeStyle = '#000000';
+            ctx.lineWidth = 1;
+
+            if (activeCanvas === 'canvas-vector') {
+                readoutA.innerText = `X:${Math.round(mouse.x).toString().padStart(3,'0')} Y:${Math.round(mouse.y).toString().padStart(3,'0')}`;
+            } else {
+                readoutA.innerText = `X:--- Y:---`;
+            }
+
+            const noiseOffset = globalEntropy * 0.5;
+
+            for (let x = gridRes/2; x < width; x += gridRes) {
+                for (let y = gridRes/2; y < height; y += gridRes) {
+                    let dx = mouse.x - x;
+                    let dy = mouse.y - y;
+                    let dist = Math.sqrt(dx*dx + dy*dy);
+                    let angle = 0;
+
+                    
+                    let defaultAngle = (Math.sin(x*0.05) + Math.cos(y*0.05)) * noiseOffset;
+
+                    if (dist < globalRadius * 2 && activeCanvas === 'canvas-vector') {
+                        
+                        let targetAngle = Math.atan2(dy, dx);
+                        let influence = Math.max(0, 1 - dist / (globalRadius * 2));
+                        angle = defaultAngle * (1 - influence) + targetAngle * influence;
+                    } else {
+                        angle = defaultAngle;
+                    }
+
+                    const lineLength = gridRes * 0.6;
+                    
+                    ctx.save();
+                    ctx.translate(x, y);
+                    ctx.rotate(angle);
+                    ctx.beginPath();
+                    ctx.moveTo(-lineLength/2, 0);
+                    ctx.lineTo(lineLength/2, 0);
+                    
+                    if(globalEntropy < 0.2) {
+                        ctx.moveTo(lineLength/2, 0);
+                        ctx.lineTo(lineLength/4, -lineLength/4);
+                    }
+                    ctx.stroke();
+                    ctx.restore();
+                }
+            }
+        }
+
+        
+        const sysB = setupCanvas('canvas-particles', 'container-b');
+        let particles = [];
+        const numParticles = 1000;
+        
+        
+        for(let i=0; i<numParticles; i++) {
+            particles.push({
+                ox: Math.random(), 
+                oy: Math.random(),
+                x: 0, y: 0,
+                vx: 0, vy: 0
+            });
+        }
+
+        function drawParticles() {
+            const { ctx, getDims } = sysB;
+            const { width, height } = getDims();
+            
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, width, height);
+            ctx.fillStyle = '#000000';
+
+            const interactionActive = activeCanvas === 'canvas-particles';
+            const baseJitter = globalEntropy * 2;
+
+            for (let p of particles) {
+                
+                let tx = p.ox * width;
+                let ty = p.oy * height;
+
+                
+                if (interactionActive) {
+                    let dx = p.x - mouse.x;
+                    let dy = p.y - mouse.y;
+                    let dist = Math.sqrt(dx*dx + dy*dy);
+                    
+                    if (dist < globalRadius) {
+                        let force = (globalRadius - dist) / globalRadius;
+                        tx += (dx / dist) * force * 100;
+                        ty += (dy / dist) * force * 100;
+                    }
+                }
+
+                
+                tx += (Math.random() - 0.5) * baseJitter * 10;
+                ty += (Math.random() - 0.5) * baseJitter * 10;
+
+                
+                p.vx += (tx - p.x) * 0.05;
+                p.vy += (ty - p.y) * 0.05;
+                
+                
+                p.vx *= 0.8;
+                p.vy *= 0.8;
+
+                
+                if (p.x === 0 && p.y === 0) {
+                    p.x = tx; p.y = ty;
+                } else {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                }
+
+                
+                ctx.beginPath();
+                if (p.ox % 0.1 < 0.02 && globalEntropy > 0.4) {
+                    
+                    ctx.arc(p.x, p.y, 2 + globalEntropy*3, 0, Math.PI * 2);
+                    ctx.stroke();
+                } else {
+                    
+                    let size = 1 + (p.oy % 0.5) * 2; 
+                    ctx.arc(p.x, p.y, size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+        }
+
+        
+        const sysC = setupCanvas('canvas-topo', 'container-c');
+        let time = 0;
+
+        function drawTopo() {
+            const { ctx, getDims } = sysC;
+            const { width, height } = getDims();
+            
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, width, height);
+            ctx.strokeStyle = '#000000';
+            ctx.lineWidth = 1;
+
+            const interactionActive = activeCanvas === 'canvas-topo';
+            const numLines = 50;
+            const spacing = height / numLines;
+            
+            time += 0.01 + (globalEntropy * 0.05);
+
+            for (let i = 0; i < numLines; i++) {
+                let baseY = i * spacing + spacing/2;
+                
+                ctx.beginPath();
+                for (let x = 0; x <= width; x += 10) {
+                    let y = baseY;
+                    
+                    
+                    let wave = Math.sin(x * 0.01 + time + i*0.1) * (globalEntropy * 15);
+                    y += wave;
+
+                    
+                    if (interactionActive) {
+                        let dx = x - mouse.x;
+                        let dy = y - mouse.y;
+                        let dist = Math.sqrt(dx*dx + dy*dy);
+                        
+                        if (dist < globalRadius * 1.5) {
+                            let influence = Math.max(0, 1 - dist / (globalRadius * 1.5));
+                            
+                            let ripple = Math.sin(dist * 0.1 - time * 5) * 15 * influence;
+                            
+                            if (globalEntropy > 0.7 && Math.random() < 0.1 * influence) {
+                                ctx.stroke();
+                                ctx.beginPath();
+                                ctx.moveTo(x + 10, y + ripple);
+                                continue;
+                            }
+                            y += ripple;
+                        }
+                    }
+
+                    if (x === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+            }
+        }
+
+        
+        function render() {
+            drawVectorField();
+            drawParticles();
+            drawTopo();
+            requestAnimationFrame(render);
+        }
+        
+        requestAnimationFrame(render);
+
+    </script>
+
+</body></html>

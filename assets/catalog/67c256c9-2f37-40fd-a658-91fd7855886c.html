@@ -1,0 +1,192 @@
+<html vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&amp;display=swap" vid="5">
+    <style vid="6">
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background-color: #f5f5f0;
+        }
+        .pill-image {
+            border-radius: 9999px;
+            aspect-ratio: 3/4;
+            object-fit: cover;
+        }
+        .card {
+            background-color: #FFFFFF;
+            border-radius: 32px;
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.05);
+        }
+        .olive-button {
+            background-color: #5A5A40;
+            color: white;
+            border-radius: 9999px;
+            padding: 12px 24px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+        .period-tab {
+            color: #5A5A40;
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+        .period-tab.active {
+            opacity: 1;
+            text-decoration: underline;
+            text-underline-offset: 8px;
+        }
+        .logo-circle {
+            width: 12px;
+            height: 12px;
+            background-color: #5A5A40;
+            border-radius: 50%;
+        }
+    </style>
+
+  <style type="text/css">
+/*! tailwindcss v4.1.11 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-space-x-reverse:0;--tw-font-weight:initial;--tw-tracking:initial}}}@layer theme{:root,:host{--font-sans:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--color-gray-100:oklch(96.7% .003 264.542);--spacing:.25rem;--container-6xl:72rem;--text-xs:.75rem;--text-xs--line-height:calc(1/.75);--text-sm:.875rem;--text-sm--line-height:calc(1.25/.875);--text-lg:1.125rem;--text-lg--line-height:calc(1.75/1.125);--text-xl:1.25rem;--text-xl--line-height:calc(1.75/1.25);--text-2xl:1.5rem;--text-2xl--line-height:calc(2/1.5);--text-5xl:3rem;--text-5xl--line-height:1;--text-8xl:6rem;--text-8xl--line-height:1;--font-weight-light:300;--font-weight-medium:500;--tracking-widest:.1em;--radius-3xl:1.5rem;--default-transition-duration:.15s;--default-transition-timing-function:cubic-bezier(.4,0,.2,1);--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring{outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab,currentcolor 50%,transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.absolute{position:absolute}.relative{position:relative}.-left-4{left:calc(var(--spacing)*-4)}.-z-10{z-index:calc(10*-1)}.mx-auto{margin-inline:auto}.mt-1{margin-top:calc(var(--spacing)*1)}.mt-2{margin-top:calc(var(--spacing)*2)}.mt-8{margin-top:calc(var(--spacing)*8)}.mb-1{margin-bottom:calc(var(--spacing)*1)}.mb-2{margin-bottom:calc(var(--spacing)*2)}.mb-4{margin-bottom:calc(var(--spacing)*4)}.mb-6{margin-bottom:calc(var(--spacing)*6)}.mb-8{margin-bottom:calc(var(--spacing)*8)}.flex{display:flex}.grid{display:grid}.h-5{height:calc(var(--spacing)*5)}.h-40{height:calc(var(--spacing)*40)}.h-64{height:calc(var(--spacing)*64)}.h-\[2px\]{height:2px}.h-auto{height:auto}.w-5{width:calc(var(--spacing)*5)}.w-full{width:100%}.max-w-6xl{max-width:var(--container-6xl)}.rotate-\[15deg\]{rotate:15deg}.rotate-\[30deg\]{rotate:30deg}.rotate-\[45deg\]{rotate:45deg}.rotate-\[330deg\]{rotate:330deg}.rotate-\[345deg\]{rotate:345deg}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.gap-1{gap:calc(var(--spacing)*1)}.gap-4{gap:calc(var(--spacing)*4)}.gap-6{gap:calc(var(--spacing)*6)}.gap-x-4{column-gap:calc(var(--spacing)*4)}:where(.space-x-1>:not(:last-child)){--tw-space-x-reverse:0;margin-inline-start:calc(calc(var(--spacing)*1)*var(--tw-space-x-reverse));margin-inline-end:calc(calc(var(--spacing)*1)*calc(1 - var(--tw-space-x-reverse)))}.gap-y-2{row-gap:calc(var(--spacing)*2)}.self-center{align-self:center}.overflow-hidden{overflow:hidden}.rounded-3xl{border-radius:var(--radius-3xl)}.bg-\[\#5A5A40\]{background-color:#5a5a40}.bg-gray-100{background-color:var(--color-gray-100)}.object-cover{object-fit:cover}.p-8{padding:calc(var(--spacing)*8)}.text-center{text-align:center}.text-2xl{font-size:var(--text-2xl);line-height:var(--tw-leading,var(--text-2xl--line-height))}.text-5xl{font-size:var(--text-5xl);line-height:var(--tw-leading,var(--text-5xl--line-height))}.text-8xl{font-size:var(--text-8xl);line-height:var(--tw-leading,var(--text-8xl--line-height))}.text-lg{font-size:var(--text-lg);line-height:var(--tw-leading,var(--text-lg--line-height))}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.text-xl{font-size:var(--text-xl);line-height:var(--tw-leading,var(--text-xl--line-height))}.text-xs{font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height))}.font-light{--tw-font-weight:var(--font-weight-light);font-weight:var(--font-weight-light)}.font-medium{--tw-font-weight:var(--font-weight-medium);font-weight:var(--font-weight-medium)}.tracking-\[0\.2em\]{--tw-tracking:.2em;letter-spacing:.2em}.tracking-widest{--tw-tracking:var(--tracking-widest);letter-spacing:var(--tracking-widest)}.text-\[\#5A5A40\]{color:#5a5a40}.uppercase{text-transform:uppercase}.opacity-10{opacity:.1}.opacity-70{opacity:.7}.transition{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,opacity,box-shadow,transform,translate,scale,rotate,filter,-webkit-backdrop-filter,backdrop-filter,display,visibility,content-visibility,overlay,pointer-events;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}@media (min-width:64rem){.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}}@property --tw-space-x-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}
+  </style></head>
+<body class="bg-gray-100 p-8" vid="7">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6" vid="8">
+        <!-- Left Card -->
+        <div class="card p-8 flex flex-col items-center" vid="9">
+            <div class="mb-2 flex flex-col items-center" vid="10">
+                <div class="relative mb-1" vid="11">
+                    <div class="text-[#5A5A40] text-xs tracking-widest flex items-center justify-center gap-1" vid="12">
+                        <span class="tracking-[0.2em] uppercase rotate-[330deg]" vid="13">K</span>
+                        <span class="tracking-[0.2em] uppercase rotate-[345deg]" vid="14">i</span>
+                        <span class="tracking-[0.2em] uppercase" vid="15">z</span>
+                        <span class="tracking-[0.2em] uppercase rotate-[15deg]" vid="16">u</span>
+                        <span class="tracking-[0.2em] uppercase rotate-[30deg]" vid="17">n</span>
+                        <span class="tracking-[0.2em] uppercase rotate-[45deg]" vid="18">a</span>
+                    </div>
+                    <div class="logo-circle mx-auto mt-1" vid="19"></div>
+                </div>
+                <p class="text-xs text-[#5A5A40] mt-1" vid="20">Family Connection Service</p>
+            </div>
+            
+            <div class="relative w-full mt-8 mb-4" vid="21">
+                <div class="absolute -z-10 text-8xl font-light text-[#5A5A40] opacity-10 -left-4" vid="22">
+                    KIZUNA
+                </div>
+                <img src="https://images.unsplash.com/photo-1492571350019-22de08371fd3?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Japanese family" class="pill-image w-full h-auto mx-auto" vid="23">
+            </div>
+            
+            <h1 class="text-5xl text-[#5A5A40] font-light mt-8 mb-2" vid="24">KIZUNA</h1>
+            
+            <p class="text-center text-sm text-[#5A5A40] mt-2 mb-8" vid="25">
+                Authentic Family Experiences<br vid="26">For Cultural Immersion
+            </p>
+            
+            <button class="olive-button w-full" vid="27">BROWSE FAMILIES</button>
+        </div>
+        
+        <!-- Middle Card -->
+        <div class="card p-8" vid="28">
+            <div class="flex justify-between items-center mb-8" vid="29">
+                <div class="text-[#5A5A40] text-xl font-light" vid="30">HOME</div>
+                
+                <div class="flex items-center justify-center" vid="31">
+                    <div class="relative" vid="32">
+                        <div class="text-[#5A5A40] text-xs tracking-widest flex items-center justify-center gap-1" vid="33">
+                            <span class="tracking-[0.2em] uppercase rotate-[330deg]" vid="34">K</span>
+                            <span class="tracking-[0.2em] uppercase rotate-[345deg]" vid="35">i</span>
+                            <span class="tracking-[0.2em] uppercase" vid="36">z</span>
+                            <span class="tracking-[0.2em] uppercase rotate-[15deg]" vid="37">u</span>
+                            <span class="tracking-[0.2em] uppercase rotate-[30deg]" vid="38">n</span>
+                            <span class="tracking-[0.2em] uppercase rotate-[45deg]" vid="39">a</span>
+                        </div>
+                        <div class="logo-circle mx-auto mt-1" vid="40"></div>
+                    </div>
+                </div>
+                
+                <div class="text-[#5A5A40] text-xl font-light" vid="41">ABOUT</div>
+            </div>
+            
+            <h2 class="text-center text-2xl text-[#5A5A40] font-medium mb-6" vid="42">FAMILY GALLERY</h2>
+            
+            <div class="flex justify-between mb-8 text-lg" vid="43">
+                <span class="period-tab" vid="44">Osaka</span>
+                <span class="period-tab" vid="45">Tokyo</span>
+                <span class="period-tab active" vid="46">Kyoto</span>
+                <span class="period-tab" vid="47">Nara</span>
+                <div class="flex space-x-1" vid="48">
+                    <div class="w-5 h-[2px] bg-[#5A5A40] self-center" vid="49"></div>
+                    <div class="w-5 h-[2px] bg-[#5A5A40] self-center" vid="50"></div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-4" vid="51">
+                <div class="overflow-hidden" style="border-radius: 9999px;" vid="52">
+                    <img src="https://images.unsplash.com/photo-1528360983277-13d401cdc186?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Family 1" class="w-full h-40 object-cover" vid="53">
+                </div>
+                
+                <div class="overflow-hidden" style="border-radius: 9999px;" vid="54">
+                    <img src="https://images.unsplash.com/photo-1545529468-42764ef8c85f?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Family 2" class="w-full h-40 object-cover" vid="55">
+                </div>
+                
+                <div class="overflow-hidden" style="border-radius: 9999px;" vid="56">
+                    <img src="https://images.unsplash.com/photo-1607326957431-29d25d2b386f?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Family 3" class="w-full h-40 object-cover" vid="57">
+                </div>
+                
+                <div class="overflow-hidden" style="border-radius: 9999px;" vid="58">
+                    <img src="https://images.unsplash.com/photo-1559734840-f9509ee5677f?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Family 4" class="w-full h-40 object-cover" vid="59">
+                </div>
+                
+                <div class="overflow-hidden" style="border-radius: 9999px;" vid="60">
+                    <img src="https://images.unsplash.com/photo-1543157145-f78c636d023d?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Family 5" class="w-full h-40 object-cover" vid="61">
+                </div>
+                
+                <div class="overflow-hidden" style="border-radius: 9999px;" vid="62">
+                    <img src="https://images.unsplash.com/photo-1545529468-42764ef8c85f?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Family 6" class="w-full h-40 object-cover" vid="63">
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Card -->
+        <div class="card p-8" vid="64">
+            <div class="flex justify-between items-center mb-4" vid="65">
+                <div class="text-[#5A5A40] text-lg" vid="66">Tanaka Family</div>
+                <div vid="67">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-[#5A5A40]" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="68">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M14 5l7 7m0 0l-7 7m7-7H3" vid="69"></path>
+                    </svg>
+                </div>
+            </div>
+            
+            <div class="rounded-3xl overflow-hidden mb-6" vid="70">
+                <img src="https://images.unsplash.com/photo-1545529468-42764ef8c85f?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Tanaka Family" class="w-full h-64 object-cover" vid="71">
+            </div>
+            
+            <div class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm mb-6" vid="72">
+                <div class="text-[#5A5A40] opacity-70" vid="73">Location:</div>
+                <div class="text-[#5A5A40]" vid="74">Kyoto, Japan</div>
+                
+                <div class="text-[#5A5A40] opacity-70" vid="75">Members:</div>
+                <div class="text-[#5A5A40]" vid="76">Parents, 2 children</div>
+                
+                <div class="text-[#5A5A40] opacity-70" vid="77">Languages:</div>
+                <div class="text-[#5A5A40]" vid="78">Japanese, Basic English</div>
+                
+                <div class="text-[#5A5A40] opacity-70" vid="79">Activities:</div>
+                <div class="text-[#5A5A40]" vid="80">Tea ceremony, Cooking</div>
+                
+                <div class="text-[#5A5A40] opacity-70" vid="81">Availability:</div>
+                <div class="text-[#5A5A40]" vid="82">Weekends, Holidays</div>
+                
+                <div class="text-[#5A5A40] opacity-70" vid="83">Current Status:</div>
+                <div class="text-[#5A5A40]" vid="84">Available to Book</div>
+            </div>
+            
+            <p class="text-[#5A5A40] text-sm mb-4" vid="85">
+                The Tanaka family offers an authentic glimpse into traditional Kyoto life. With their home near the historic Gion district, they welcome guests to experience daily Japanese customs, participate in tea ceremonies, and learn family recipes passed down through generations. Their warm hospitality creates meaningful cultural connections for travelers seeking authentic experiences.
+                <span class="text-[#5A5A40] font-medium" vid="86"> READ MORE</span>
+            </p>
+            
+            <button class="olive-button w-full" vid="87">BOOK EXPERIENCE</button>
+        </div>
+    </div>
+
+</body></html>

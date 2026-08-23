@@ -1,0 +1,406 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Cosmic Meditation Timer</title>
+    <style vid="5">
+        :root {
+            --bg-color: #050505;
+            --surface-color: #111111;
+            --text-primary: #FFFFFF;
+            --text-secondary: #6B6B6B;
+            --text-tertiary: #444444;
+            --accent-glow: rgba(255, 255, 255, 0.15);
+            --border-color: #1F1F1F;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'Space Mono', 'Roboto Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: #000;
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        
+        .mono { font-family: var(--font-mono); }
+        .label { 
+            font-size: 11px; 
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 500;
+        }
+        .value {
+            font-size: 13px;
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        
+        .app-container {
+            width: 100%;
+            max-width: 400px;
+            height: 100vh;
+            max-height: 850px;
+            background-color: var(--bg-color);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        
+        .header {
+            padding: 24px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            z-index: 10;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .breadcrumb span { color: var(--text-secondary); }
+        .breadcrumb .active { color: var(--text-primary); }
+        .breadcrumb .separator { opacity: 0.5; font-size: 10px; }
+
+        .close-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #1A1A1A;
+            color: #666;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        
+        .visualizer-stage {
+            flex: 1;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 20px 0;
+        }
+
+        
+        .timer-wrapper {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .time-display {
+            font-size: 48px;
+            font-weight: 400;
+            letter-spacing: -2px;
+            margin-bottom: 8px;
+        }
+
+        .session-status {
+            font-size: 12px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            background: #fff;
+            border-radius: 50%;
+            animation: pulse 4s infinite;
+        }
+
+        
+        .cosmic-beam {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 200px;
+            transform: translateY(-50%);
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0.8;
+        }
+
+        .beam-layer {
+            width: 100%;
+            height: 40px;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                rgba(30,30,30,0.8) 20%, 
+                rgba(255,255,255,0.9) 50%, 
+                rgba(30,30,30,0.8) 80%, 
+                transparent 100%);
+            filter: blur(8px);
+            position: absolute;
+            animation: breathe 8s infinite ease-in-out;
+        }
+
+        .beam-layer:nth-child(2) {
+            height: 12px;
+            background: linear-gradient(90deg, transparent, #fff, transparent);
+            filter: blur(4px);
+            opacity: 0.9;
+        }
+
+        .beam-layer:nth-child(3) {
+            height: 120px;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                rgba(20,20,20,0.5) 30%, 
+                rgba(50,50,50,0.4) 50%, 
+                rgba(20,20,20,0.5) 70%, 
+                transparent 100%);
+            filter: blur(20px);
+            z-index: -1;
+            animation: breathe 8s infinite ease-in-out reverse;
+        }
+
+        
+        .floating-tag {
+            background: #E0E0E0;
+            color: #000;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            position: absolute;
+            top: 25%;
+            left: 70%;
+            transform: translateX(-50%);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            z-index: 6;
+        }
+        
+        .floating-tag::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -1px;
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+        }
+
+        
+        .controls-section {
+            padding: 0 20px;
+            z-index: 10;
+            margin-bottom: 100px; 
+        }
+
+        
+        .soundscape-selector {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 32px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .selector-item {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-tertiary);
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .selector-item.active {
+            color: var(--text-primary);
+        }
+
+        
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+        }
+
+        .data-row:last-child { border-bottom: none; }
+
+        
+        .bottom-toolbar {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 40px);
+            height: 56px;
+            background-color: #161616;
+            border-radius: 12px; 
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .toolbar-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border: none;
+            color: #888;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .toolbar-btn:hover { color: #fff; background: rgba(255,255,255,0.05); }
+        .toolbar-btn.active { color: #fff; background: rgba(255,255,255,0.1); }
+        
+        .toolbar-divider {
+            width: 1px;
+            height: 20px;
+            background: #333;
+        }
+
+        
+        svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            fill: none;
+        }
+
+        
+        @keyframes breathe {
+            0%, 100% { transform: scaleX(0.95); opacity: 0.7; }
+            50% { transform: scaleX(1.1); opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+
+    </style>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet" vid="6">
+</head>
+<body vid="7">
+
+    <div class="app-container" vid="8">
+        
+        <header class="header" vid="9">
+            <div class="breadcrumb" vid="10">
+                <span class="mono" vid="11">FOCUS</span>
+                <span class="separator" vid="12">▶</span>
+                <span class="active mono" vid="13">DEEP SPACE</span>
+            </div>
+            <button class="close-btn" vid="14">×</button>
+        </header>
+
+        
+        <div class="visualizer-stage" vid="15">
+            
+            <div class="timer-wrapper" vid="16">
+                <div class="time-display mono" vid="17">15:00</div>
+                <div class="session-status" vid="18">
+                    <span class="status-dot" vid="19"></span>
+                    <span class="mono" vid="20">SESSION ACTIVE (+24Hz)</span>
+                </div>
+            </div>
+
+            <div class="cosmic-beam" vid="21">
+                <div class="beam-layer" vid="22"></div>
+                <div class="beam-layer" vid="23"></div>
+                <div class="beam-layer" vid="24"></div>
+            </div>
+            
+            <div class="floating-tag mono" vid="25">432Hz</div>
+        </div>
+
+        
+        <div class="controls-section" vid="26">
+            
+            <div class="soundscape-selector mono" vid="27">
+                <div class="selector-item" vid="28">VOID</div>
+                <div class="selector-item" vid="29">ORBIT</div>
+                <div class="selector-item active" vid="30">NEBULA</div>
+                <div class="selector-item" vid="31">NOVA</div>
+                <div class="selector-item" vid="32">PULSAR</div>
+            </div>
+
+            
+            <div class="data-row" vid="33">
+                <span class="label" vid="34">BINAURAL BEATS</span>
+                <span class="value mono" vid="35">ON</span>
+            </div>
+            <div class="data-row" vid="36">
+                <span class="label" vid="37">FREQUENCY</span>
+                <span class="value mono" vid="38">40Hz</span>
+            </div>
+            <div class="data-row" vid="39">
+                <span class="label" vid="40">INTENSITY</span>
+                <span class="value mono" vid="41">65%</span>
+            </div>
+        </div>
+
+        
+        <div class="bottom-toolbar" vid="42">
+            <button class="toolbar-btn active" vid="43">
+                <svg viewBox="0 0 24 24" vid="44"><circle cx="12" cy="12" r="10" vid="45"></circle><circle cx="12" cy="12" r="3" vid="46"></circle></svg>
+            </button>
+            <div class="toolbar-divider" vid="47"></div>
+            <button class="toolbar-btn" vid="48">
+                <svg viewBox="0 0 24 24" vid="49"><path d="M11 5L6 9H2v6h4l5 4V5z" vid="50"></path><path d="M19.07 4.93L15.54 8.46a5 5 0 0 1 0 7.07l3.53 3.53" vid="51"></path></svg>
+            </button>
+            <button class="toolbar-btn" vid="52">
+                <svg viewBox="0 0 24 24" vid="53"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" vid="54"></path></svg>
+            </button>
+            <button class="toolbar-btn" vid="55">
+                <svg viewBox="0 0 24 24" vid="56"><circle cx="11" cy="11" r="8" vid="57"></circle><line x1="21" y1="21" x2="16.65" y2="16.65" vid="58"></line></svg>
+            </button>
+            <button class="toolbar-btn" vid="59">
+                <svg viewBox="0 0 24 24" vid="60"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" vid="61"></path><polyline points="16 6 12 2 8 6" vid="62"></polyline><line x1="12" y1="2" x2="12" y2="15" vid="63"></line></svg>
+            </button>
+            <button class="toolbar-btn" vid="64">
+                <svg viewBox="0 0 24 24" vid="65"><polyline points="4 14 10 14 10 20" vid="66"></polyline><polyline points="20 10 14 10 14 4" vid="67"></polyline><line x1="14" y1="10" x2="21" y2="3" vid="68"></line><line x1="3" y1="21" x2="10" y2="14" vid="69"></line></svg>
+            </button>
+        </div>
+    </div>
+
+
+</body></html>

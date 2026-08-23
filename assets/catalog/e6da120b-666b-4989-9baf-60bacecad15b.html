@@ -1,0 +1,489 @@
+<html lang="en" vid="0"><head vid="1">
+<meta charset="UTF-8" vid="2">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+<title vid="4">Weekly Planner</title>
+<style vid="5">
+  :root {
+    
+    --bg-app: #121213;
+    --bg-panel: #232325;
+    --bg-card: rgba(255, 255, 255, 0.04);
+    --bg-card-hover: rgba(255, 255, 255, 0.08);
+    
+    --text-primary: #F2F2F2;
+    --text-secondary: #8E8E92;
+    --text-tertiary: #5A5A5E;
+    
+    --line-grid: #262628;
+    --line-indicator: #E84855; 
+    
+    --accent-dot: #E84855;
+    --accent-ring: #2EAE50; 
+    
+    --grad-start: #230854; 
+    --grad-mid: #7A1966;   
+    --grad-end: #D98868;   
+
+    --radius-panel: 22px;
+    --radius-card: 12px;
+    --radius-pill: 99px;
+    
+    --font-stack: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --hour-height: 70px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    font-family: var(--font-stack);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+  }
+
+  
+  .header-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 16px;
+    padding-top: max(16px, env(safe-area-inset-top));
+    z-index: 100;
+    background: linear-gradient(180deg, var(--bg-app) 70%, transparent);
+  }
+
+  .nav-panel {
+    background-color: var(--bg-panel);
+    border-radius: var(--radius-panel);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  }
+
+  .menu-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    border: none;
+    cursor: pointer;
+  }
+
+  .menu-btn span {
+    display: block;
+    width: 14px;
+    height: 1.5px;
+    background-color: var(--text-primary);
+    border-radius: 2px;
+  }
+
+  .week-selector {
+    display: flex;
+    justify-content: space-between;
+    flex: 1;
+    margin: 0 16px;
+  }
+
+  .day-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .day-label {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+  }
+
+  .day-number {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .day-item.active .day-label,
+  .day-item.active .day-number {
+    color: var(--text-primary);
+  }
+
+  .day-item.active::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    right: -2px;
+    width: 4px;
+    height: 4px;
+    background-color: var(--accent-dot);
+    border-radius: 50%;
+  }
+
+  .metric-ring {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  
+  .metric-ring::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    padding: 2.5px; 
+    background: conic-gradient(var(--accent-ring) 68%, rgba(255,255,255,0.1) 0);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  .metric-value {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  
+  .timeline-container {
+    flex: 1;
+    overflow-y: auto;
+    padding-top: 100px; 
+    padding-bottom: 100px;
+    position: relative;
+  }
+
+  .timeline-grid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding-top: 100px; 
+  }
+
+  .time-slot {
+    height: var(--hour-height);
+    display: flex;
+    position: relative;
+  }
+
+  .time-label {
+    width: 56px;
+    flex-shrink: 0;
+    text-align: right;
+    padding-right: 12px;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    transform: translateY(-6px); 
+    letter-spacing: 0.5px;
+  }
+
+  .time-line {
+    flex: 1;
+    border-top: 1px solid var(--line-grid);
+  }
+
+  
+  .current-time {
+    position: absolute;
+    left: 44px;
+    right: 0;
+    height: 1px;
+    background-color: var(--line-indicator);
+    z-index: 10;
+    top: calc(100px + (var(--hour-height) * 8.5)); 
+  }
+
+  .current-time::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: -3px;
+    width: 2px;
+    height: 7px;
+    background-color: var(--line-indicator);
+  }
+  
+  .current-time-label {
+    position: absolute;
+    left: -40px;
+    top: -7px;
+    font-size: 10px;
+    color: var(--text-primary);
+    font-weight: 500;
+  }
+
+  
+  .events-layer {
+    position: absolute;
+    top: 100px; 
+    left: 56px;
+    right: 16px;
+    bottom: 0;
+    pointer-events: none; 
+  }
+
+  .event-item {
+    position: absolute;
+    left: 12px;
+    right: 0;
+    pointer-events: auto;
+  }
+
+  
+  .event-gradient-bar {
+    width: 14px;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(180deg, var(--grad-start) 0%, var(--grad-mid) 50%, var(--grad-end) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0;
+    
+    top: calc(var(--hour-height) * 2);
+    height: calc(var(--hour-height) * 6.5);
+    left: 0; 
+  }
+
+  
+  .bar-icon {
+    width: 8px;
+    height: 8px;
+    fill: none;
+    stroke: rgba(255,255,255,0.9);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  
+  .event-card {
+    background-color: var(--bg-card);
+    border: 1px solid rgba(255,255,255,0.02);
+    border-radius: var(--radius-card);
+    padding: 10px 12px;
+    left: 28px; 
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .event-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 20%;
+    bottom: 20%;
+    width: 3px;
+    border-radius: 0 4px 4px 0;
+    background-color: var(--text-tertiary);
+  }
+
+  .event-card.type-meeting::before { background-color: var(--grad-mid); }
+  .event-card.type-task::before { background-color: var(--accent-ring); }
+
+  .event-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .event-meta {
+    font-size: 11px;
+    color: var(--text-secondary);
+  }
+
+  
+  .event-annotation {
+    background-color: rgba(255,255,255,0.06);
+    border-radius: 6px;
+    padding: 6px 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+  }
+
+  .annotation-text {
+    font-size: 10px;
+    color: #B0B0B4;
+  }
+
+  
+  .fab {
+    position: fixed;
+    bottom: 32px;
+    right: 24px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background-color: var(--text-primary);
+    color: var(--bg-app);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    border: none;
+    cursor: pointer;
+    z-index: 100;
+  }
+  
+  .fab svg {
+    width: 24px;
+    height: 24px;
+  }
+
+</style>
+</head>
+<body vid="6">
+
+  
+  <header class="header-container" vid="7">
+    <div class="nav-panel" vid="8">
+      <button class="menu-btn" aria-label="Menu" vid="9">
+        <span vid="10"></span>
+        <span vid="11"></span>
+      </button>
+      
+      <div class="week-selector" vid="12">
+        <div class="day-item" vid="13">
+          <span class="day-label" vid="14">M</span>
+          <span class="day-number" vid="15">21</span>
+        </div>
+        <div class="day-item" vid="16">
+          <span class="day-label" vid="17">T</span>
+          <span class="day-number" vid="18">22</span>
+        </div>
+        <div class="day-item active" vid="19">
+          <span class="day-label" vid="20">W</span>
+          <span class="day-number" vid="21">23</span>
+        </div>
+        <div class="day-item" vid="22">
+          <span class="day-label" vid="23">T</span>
+          <span class="day-number" vid="24">24</span>
+        </div>
+        <div class="day-item" vid="25">
+          <span class="day-label" vid="26">F</span>
+          <span class="day-number" vid="27">25</span>
+        </div>
+        <div class="day-item" vid="28">
+          <span class="day-label" vid="29">S</span>
+          <span class="day-number" vid="30">26</span>
+        </div>
+        <div class="day-item" vid="31">
+          <span class="day-label" vid="32">S</span>
+          <span class="day-number" vid="33">27</span>
+        </div>
+      </div>
+
+      <div class="metric-ring" vid="34">
+        <span class="metric-value" vid="35">68</span>
+      </div>
+    </div>
+  </header>
+
+  
+  <main class="timeline-container" vid="36">
+    
+    
+    <div class="timeline-grid" vid="37">
+      
+      <div class="time-slot" vid="38"><div class="time-label" vid="39">1 PM</div><div class="time-line" vid="40"></div></div>
+      <div class="time-slot" vid="41"><div class="time-label" vid="42">2 PM</div><div class="time-line" vid="43"></div></div>
+      <div class="time-slot" vid="44"><div class="time-label" vid="45">3 PM</div><div class="time-line" vid="46"></div></div>
+      <div class="time-slot" vid="47"><div class="time-label" vid="48">4 PM</div><div class="time-line" vid="49"></div></div>
+      <div class="time-slot" vid="50"><div class="time-label" vid="51">5 PM</div><div class="time-line" vid="52"></div></div>
+      <div class="time-slot" vid="53"><div class="time-label" vid="54">6 PM</div><div class="time-line" vid="55"></div></div>
+      <div class="time-slot" vid="56"><div class="time-label" vid="57">7 PM</div><div class="time-line" vid="58"></div></div>
+      <div class="time-slot" vid="59"><div class="time-label" vid="60">8 PM</div><div class="time-line" vid="61"></div></div>
+      <div class="time-slot" vid="62"><div class="time-label" vid="63">9 PM</div><div class="time-line" vid="64"></div></div>
+      <div class="time-slot" vid="65"><div class="time-label" vid="66">10 PM</div><div class="time-line" vid="67"></div></div>
+      <div class="time-slot" vid="68"><div class="time-label" vid="69">11 PM</div><div class="time-line" vid="70"></div></div>
+      <div class="time-slot" vid="71"><div class="time-label" vid="72">12 AM</div><div class="time-line" vid="73"></div></div>
+    </div>
+
+    
+    <div class="events-layer" vid="74">
+      
+      
+      
+      <div class="event-item event-gradient-bar" vid="75">
+        
+        <svg class="bar-icon" viewBox="0 0 24 24" vid="76"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" vid="77"></path></svg>
+        
+        <svg class="bar-icon" viewBox="0 0 24 24" style="margin-top: -40px;" vid="78"><rect x="3" y="11" width="18" height="8" rx="2" ry="2" vid="79"></rect><path d="M5 11l1.5-4.5h11L19 11M9 15h.01M15 15h.01" vid="80"></path></svg>
+        
+        <svg class="bar-icon" viewBox="0 0 24 24" vid="81"><circle cx="12" cy="12" r="5" vid="82"></circle><line x1="12" y1="1" x2="12" y2="3" vid="83"></line><line x1="12" y1="21" x2="12" y2="23" vid="84"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" vid="85"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" vid="86"></line><line x1="1" y1="12" x2="3" y2="12" vid="87"></line><line x1="21" y1="12" x2="23" y2="12" vid="88"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" vid="89"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" vid="90"></line></svg>
+      </div>
+
+      
+      
+      <div class="event-item event-card type-meeting" style="top: calc(var(--hour-height) * 2.5); height: calc(var(--hour-height) * 1);" vid="91">
+        <div class="event-title" vid="92">Design Sync: Mobile Architecture</div>
+        <div class="event-meta" vid="93">3:30 - 4:30 PM</div>
+      </div>
+
+      
+      <div class="event-item event-card type-task" style="top: calc(var(--hour-height) * 4); height: calc(var(--hour-height) * 1.5);" vid="94">
+        <div class="event-title" vid="95">Deep Work: Component Library</div>
+        <div class="event-meta" vid="96">5:00 - 6:30 PM</div>
+      </div>
+
+      
+      <div class="event-item event-annotation" style="top: calc(var(--hour-height) * 7.2); left: 28px;" vid="97">
+        <span class="annotation-text" vid="98">Review PRs</span>
+      </div>
+      
+      
+      <div class="current-time" vid="99">
+        <span class="current-time-label" vid="100">9:30</span>
+      </div>
+
+    </div>
+  </main>
+
+  
+  <button class="fab" aria-label="Add Event" vid="101">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="102">
+      <line x1="12" y1="5" x2="12" y2="19" vid="103"></line>
+      <line x1="5" y1="12" x2="19" y2="12" vid="104"></line>
+    </svg>
+  </button>
+
+
+</body></html>

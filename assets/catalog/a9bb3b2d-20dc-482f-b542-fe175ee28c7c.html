@@ -1,0 +1,470 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Brand Identity System | ARKTOS</title>
+    <style vid="5">
+        
+
+        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Syne:wght@700;800&display=swap');
+
+        :root {
+            
+            --brand-lime: #BFFF00;
+            --brand-lime-hover: #A3D900;
+            
+            --arctic-deep: #0C2D3A; 
+            --arctic-mid: #2C5263;  
+            
+            --stone-beige: #E6E2D6; 
+            --foam-white: #F7F9FB;  
+            
+            --text-main: #0C2D3A;
+            --text-sub: #5A7684;
+
+            
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 32px;
+            --space-lg: 64px;
+            --space-xl: 128px;
+
+            
+            --radius-sm: 12px;
+            --radius-md: 24px;
+            --radius-pill: 999px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--foam-white);
+            color: var(--text-main);
+            font-family: 'Manrope', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        
+        .grid-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--space-lg) var(--space-md);
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: var(--space-md);
+        }
+
+        
+        .section-label {
+            grid-column: span 12;
+            font-family: 'Manrope', sans-serif;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-sub);
+            margin-bottom: var(--space-sm);
+            border-bottom: 1px solid rgba(12, 45, 58, 0.1);
+            padding-bottom: var(--space-xs);
+        }
+
+        
+        .hero-type {
+            grid-column: span 12;
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: clamp(3rem, 8vw, 8rem);
+            line-height: 0.9;
+            letter-spacing: -0.04em;
+            color: var(--arctic-deep);
+            margin-bottom: var(--space-lg);
+            
+        }
+
+        .type-row {
+            grid-column: span 12;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-lg);
+            margin-bottom: var(--space-xl);
+            align-items: baseline;
+        }
+
+        .heading-spec {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            color: var(--arctic-deep);
+            line-height: 1.1;
+        }
+
+        .h1-spec { font-size: 4rem; letter-spacing: -0.03em; margin-bottom: var(--space-sm); }
+        .h2-spec { font-size: 2.5rem; letter-spacing: -0.02em; margin-bottom: var(--space-sm); }
+        .h3-spec { font-size: 1.75rem; letter-spacing: -0.01em; margin-bottom: var(--space-sm); }
+
+        .body-spec {
+            font-family: 'Manrope', sans-serif;
+            font-size: 1.125rem;
+            color: var(--text-sub);
+            max-width: 50ch;
+        }
+
+        
+        .palette-grid {
+            grid-column: span 12;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-md);
+            margin-bottom: var(--space-xl);
+        }
+
+        .swatch {
+            border-radius: var(--radius-md);
+            padding: var(--space-md);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 240px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .swatch:hover {
+            transform: scale(1.02);
+        }
+
+        .swatch-lime {
+            background-color: var(--brand-lime);
+            color: var(--arctic-deep);
+        }
+
+        .swatch-deep {
+            background-color: var(--arctic-deep);
+            color: #FFFFFF;
+        }
+
+        .swatch-stone {
+            background-color: var(--stone-beige);
+            color: var(--arctic-deep);
+        }
+
+        .swatch-bg {
+            background-color: #FFFFFF;
+            border: 1px solid rgba(0,0,0,0.05);
+            color: var(--arctic-deep);
+        }
+
+        .swatch-meta {
+            font-family: 'Manrope', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            z-index: 2;
+        }
+
+        .swatch-hex {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            z-index: 2;
+        }
+
+        
+        .components-grid {
+            grid-column: span 12;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-lg);
+        }
+
+        .component-card {
+            background: #fff;
+            padding: var(--space-lg);
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(12, 45, 58, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+            align-items: flex-start;
+        }
+
+        
+        
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--brand-lime);
+            color: var(--arctic-deep);
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 18px 36px;
+            border-radius: var(--radius-pill);
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 20px rgba(191, 255, 0, 0.3);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--brand-lime-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(191, 255, 0, 0.5);
+        }
+
+        
+        .tag {
+            display: inline-flex;
+            padding: 8px 20px;
+            background-color: rgba(44, 82, 99, 0.05);
+            color: var(--arctic-deep);
+            border-radius: var(--radius-pill);
+            font-weight: 600;
+            font-size: 0.875rem;
+            border: 1px solid rgba(44, 82, 99, 0.1);
+            transition: background 0.2s ease;
+        }
+        
+        .tag:hover {
+            background-color: rgba(44, 82, 99, 0.1);
+        }
+
+        .link-style {
+            color: var(--arctic-deep);
+            font-weight: 700;
+            text-decoration: none;
+            position: relative;
+            font-family: 'Syne', sans-serif;
+        }
+
+        .link-style::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 100%;
+            height: 3px;
+            background-color: var(--brand-lime);
+            transition: height 0.2s ease;
+        }
+
+        .link-style:hover::after {
+            height: 100%;
+            opacity: 0.3;
+            bottom: 0;
+        }
+
+        
+        .interface-mockup {
+            grid-column: span 12;
+            background: var(--arctic-deep);
+            border-radius: var(--radius-md);
+            padding: var(--space-lg);
+            margin-top: var(--space-lg);
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .interface-mockup::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(191,255,0,0.1) 0%, rgba(191,255,0,0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .mock-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-lg);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: var(--space-md);
+        }
+
+        .mock-logo {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: #fff;
+        }
+        
+        .mock-logo span { color: var(--brand-lime); }
+
+        .mock-hero {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: var(--space-lg);
+            align-items: center;
+        }
+
+        .mock-h1 {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 3.5rem;
+            line-height: 1;
+            margin-bottom: var(--space-md);
+        }
+
+        .mock-p {
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: var(--space-md);
+            max-width: 400px;
+        }
+
+        .mock-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: var(--radius-md);
+            padding: var(--space-md);
+            height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        
+        .shape-blob {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: var(--brand-lime);
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            filter: blur(60px);
+            opacity: 0.15;
+            z-index: -1;
+        }
+
+    </style>
+</head>
+<body vid="6">
+
+    <div class="grid-container" vid="7">
+        
+        
+        <div class="section-label" vid="8">Brand Design System v1.0</div>
+        <div class="hero-type" vid="9">
+            ARKTOS<br vid="10">
+            EXPEDITIONS
+        </div>
+
+        
+        <div class="section-label" vid="11">01. Typography Atoms</div>
+        <div class="type-row" vid="12">
+            <div vid="13">
+                <div class="h1-spec heading-spec" vid="14">Heading One</div>
+                <div class="h2-spec heading-spec" vid="15">Heading Two</div>
+                <div class="h3-spec heading-spec" vid="16">Heading Three</div>
+            </div>
+            <div vid="17">
+                <p class="body-spec" vid="18">
+                    <strong vid="19">Body Text (Manrope Regular)</strong><br vid="20">
+                    Efficient and legible. Designed for the high-contrast needs of arctic environments. 
+                    The typography pairs the organic, fluid nature of drifting ice (Syne) with the 
+                    precision of nordic navigation tools (Manrope).
+                </p>
+            </div>
+        </div>
+
+        
+        <div class="section-label" vid="21">02. Chromatic Values</div>
+        <div class="palette-grid" vid="22">
+            <div class="swatch swatch-lime" vid="23">
+                <div class="swatch-meta" vid="24">Primary Brand</div>
+                <div class="swatch-hex" vid="25">#BFFF00<br vid="26">Aurora Lime</div>
+            </div>
+            <div class="swatch swatch-deep" vid="27">
+                <div class="swatch-meta" vid="28">Primary Text / BG</div>
+                <div class="swatch-hex" vid="29">#0C2D3A<br vid="30">Deep Fjord</div>
+            </div>
+            <div class="swatch swatch-stone" vid="31">
+                <div class="swatch-meta" vid="32">Secondary UI</div>
+                <div class="swatch-hex" vid="33">#E6E2D6<br vid="34">Limestone</div>
+            </div>
+            <div class="swatch swatch-bg" vid="35">
+                <div class="swatch-meta" vid="36">Background</div>
+                <div class="swatch-hex" vid="37">#F7F9FB<br vid="38">Glacier Air</div>
+            </div>
+        </div>
+
+        
+        <div class="section-label" vid="39">03. Interactive Atoms</div>
+        <div class="components-grid" vid="40">
+            
+            
+            <div class="component-card" vid="41">
+                <div class="heading-spec h3-spec" style="font-size: 1.2rem;" vid="42">Primary Actions</div>
+                <p class="body-spec" style="font-size: 0.9rem;" vid="43">High-affordance elements using the primary voltage color.</p>
+                <button class="btn-primary" vid="44">Book Expedition</button>
+            </div>
+
+            
+            <div class="component-card" vid="45">
+                <div class="heading-spec h3-spec" style="font-size: 1.2rem;" vid="46">Metadata &amp; Navigation</div>
+                <p class="body-spec" style="font-size: 0.9rem;" vid="47">Subtle indicators for categories and inline navigation.</p>
+                <div style="display: flex; gap: 10px;" vid="48">
+                    <span class="tag" vid="49">Sustainable</span>
+                    <span class="tag" vid="50">Nordic</span>
+                    <span class="tag" vid="51">Tech</span>
+                </div>
+                <br vid="52">
+                <a href="#" class="link-style" vid="53">View Itinerary →</a>
+            </div>
+
+        </div>
+
+        
+        <div class="section-label" vid="54">04. Application Example (Home Hero)</div>
+        <div class="interface-mockup" vid="55">
+            <div class="mock-nav" vid="56">
+                <div class="mock-logo" vid="57">ARKTOS<span vid="58">.</span></div>
+                <div style="display: flex; gap: 20px; font-size: 0.9rem; font-weight: 500;" vid="59">
+                    <span style="opacity: 0.8" vid="60">Destinations</span>
+                    <span style="opacity: 0.8" vid="61">Technology</span>
+                    <span style="opacity: 0.8" vid="62">About</span>
+                </div>
+            </div>
+            <div class="mock-hero" vid="63">
+                <div vid="64">
+                    <h1 class="mock-h1" vid="65">THE INTELLIGENT<br vid="66"><span style="color: var(--brand-lime);" vid="67">NORTH.</span></h1>
+                    <p class="mock-p" vid="68">Seamless travel logic for the modern explorer. Powered by proprietary arctic routing algorithms.</p>
+                    <button class="btn-primary" vid="69">Start Journey</button>
+                </div>
+                <div class="mock-card" vid="70">
+                    <div style="font-family: 'Syne'; font-weight: 700; font-size: 1.5rem; margin-bottom: 5px;" vid="71">Svalbard, NO</div>
+                    <div style="font-size: 0.9rem; opacity: 0.7;" vid="72">78.2232° N, 15.6267° E</div>
+                    <div style="margin-top: 15px;" vid="73">
+                        <span class="tag" style="background: rgba(191,255,0,0.2); color: #BFFF00; border: none;" vid="74">Active Route</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script vid="75">
+        
+        document.querySelectorAll('.swatch').forEach(swatch => {
+            swatch.addEventListener('click', () => {
+                const hex = swatch.querySelector('.swatch-hex').innerText.split('\n')[0];
+                navigator.clipboard.writeText(hex);
+                
+                swatch.style.transform = 'scale(0.95)';
+                setTimeout(() => swatch.style.transform = 'scale(1.02)', 100);
+            });
+        });
+    </script>
+
+</body></html>

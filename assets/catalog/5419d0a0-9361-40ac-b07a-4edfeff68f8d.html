@@ -1,0 +1,531 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">SYSTEM // ARCHIVE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        :root {
+            --bg: #F2F2F0;
+            --fg: #0A0A0A;
+            --font-sans: 'Inter', -apple-system, sans-serif;
+            --font-mono: 'Space Mono', monospace;
+            --grid-gap: 2vw;
+            --edge-pad: 2vw;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            cursor: crosshair; 
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--fg);
+            font-family: var(--font-sans);
+            text-transform: uppercase;
+            line-height: 1.1;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        
+        .mono { font-family: var(--font-mono); }
+        .text-sm { font-size: 0.75rem; line-height: 1.4; letter-spacing: -0.02em; }
+        .text-md { font-size: 1rem; line-height: 1.3; letter-spacing: -0.02em; }
+        .text-lg { font-size: 2vw; font-weight: 700; letter-spacing: -0.04em; }
+        
+        .weight-bold { font-weight: 700; }
+        .weight-black { font-weight: 900; }
+
+        
+        .page-wrapper {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            padding: var(--edge-pad);
+        }
+
+        header.metadata-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--grid-gap);
+            border-bottom: 2px solid var(--fg);
+            padding-bottom: 1vw;
+            margin-bottom: 2vw;
+            align-items: end;
+        }
+
+        .meta-col {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .meta-col.right {
+            text-align: right;
+            align-items: flex-end;
+        }
+
+        .meta-label {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            color: var(--fg);
+            opacity: 0.6;
+            margin-bottom: 0.2rem;
+            display: block;
+        }
+
+        
+        .hero-section {
+            position: relative;
+            width: 100%;
+            height: 60vh; 
+            margin-bottom: 4vw;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--bg);
+            border: 1px solid rgba(10, 10, 10, 0.1);
+        }
+
+        #halftone-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; 
+        }
+
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 5fr 3fr;
+            gap: var(--grid-gap);
+            flex-grow: 1;
+        }
+
+        
+        .index-nav {
+            border-top: 2px solid var(--fg);
+            padding-top: 1vw;
+        }
+
+        .index-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .index-list li {
+            border-bottom: 1px solid rgba(10,10,10,0.2);
+        }
+
+        .index-list a {
+            display: flex;
+            justify-content: space-between;
+            text-decoration: none;
+            color: var(--fg);
+            padding: 0.8rem 0;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            transition: all 0s; 
+        }
+
+        .index-list a:hover {
+            background-color: var(--fg);
+            color: var(--bg);
+            padding-left: 0.5rem;
+            padding-right: 0.5rem;
+        }
+
+        
+        .main-article {
+            border-top: 2px solid var(--fg);
+            padding-top: 1vw;
+        }
+
+        .main-article h2 {
+            font-size: 3vw;
+            line-height: 0.9;
+            letter-spacing: -0.04em;
+            margin-bottom: 2rem;
+            max-width: 90%;
+        }
+
+        .main-article p {
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            max-width: 45ch;
+            margin-bottom: 1.5rem;
+            text-transform: none; 
+        }
+
+        
+        .action-panel {
+            border-top: 2px solid var(--fg);
+            padding-top: 1vw;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .data-block {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            border-bottom: 1px dotted var(--fg);
+            padding-bottom: 0.2rem;
+        }
+
+        .brutalist-form {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .brutalist-form input[type="email"] {
+            appearance: none;
+            background: transparent;
+            border: 2px solid var(--fg);
+            padding: 1rem;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--fg);
+            text-transform: uppercase;
+            width: 100%;
+            outline: none;
+        }
+
+        .brutalist-form input[type="email"]::placeholder {
+            color: var(--fg);
+            opacity: 0.4;
+        }
+
+        .brutalist-form button {
+            appearance: none;
+            background: var(--fg);
+            color: var(--bg);
+            border: 2px solid var(--fg);
+            padding: 1rem;
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-top: -2px; 
+            transition: all 0s;
+        }
+
+        .brutalist-form button:hover {
+            background: var(--bg);
+            color: var(--fg);
+        }
+
+        
+        footer.marquee-footer {
+            margin-top: 4vw;
+            border-top: 2px solid var(--fg);
+            border-bottom: 2px solid var(--fg);
+            padding: 0.5vw 0;
+            overflow: hidden;
+            white-space: nowrap;
+            background: var(--fg);
+            color: var(--bg);
+        }
+
+        .marquee-content {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            animation: marquee 20s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        
+        @media (max-width: 1024px) {
+            header.metadata-grid { grid-template-columns: repeat(2, 1fr); }
+            .content-grid { grid-template-columns: 1fr 2fr; }
+            .action-panel { grid-column: 1 / -1; border-top: none; padding-top: 0; }
+        }
+
+        @media (max-width: 768px) {
+            .content-grid { grid-template-columns: 1fr; }
+            .hero-section { height: 40vh; }
+            header.metadata-grid { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem;}
+            .meta-col.right { text-align: left; align-items: flex-start; }
+            .main-article h2 { font-size: 8vw; }
+        }
+    </style>
+</head>
+<body vid="9">
+
+    <div class="page-wrapper" vid="10">
+        
+        
+        <header class="metadata-grid" vid="11">
+            <div class="meta-col" vid="12">
+                <span class="meta-label" vid="13">SYS.REF</span>
+                <span class="mono text-sm weight-bold" vid="14">ARCHIVE_SERIES // 004</span>
+                <span class="text-md weight-bold" vid="15">STRUCTURAL<br vid="16">INTEGRITY</span>
+            </div>
+            <div class="meta-col" vid="17">
+                <span class="meta-label" vid="18">DIRECTOR</span>
+                <span class="text-sm" vid="19">KIM HYUNG-JU</span>
+                <span class="text-sm" vid="20">SATELLITE BASEMENT</span>
+            </div>
+            <div class="meta-col" vid="21">
+                <span class="meta-label" vid="22">PARAMETERS</span>
+                <span class="mono text-sm" vid="23">X: 144.2 / Y: 87.0</span>
+                <span class="mono text-sm" vid="24">DENSITY: VARIABLE</span>
+            </div>
+            <div class="meta-col right" vid="25">
+                <span class="meta-label" vid="26">TIMESTAMP</span>
+                <span class="mono text-sm" vid="27">2024.10.24.THU</span>
+                <span class="mono text-sm" vid="28">19:00 - 21:40 UTC</span>
+            </div>
+        </header>
+
+        
+        <main class="hero-section" vid="29">
+            <canvas id="halftone-canvas" vid="30"></canvas>
+        </main>
+
+        
+        <section class="content-grid" vid="31">
+            
+            
+            <nav class="index-nav" vid="32">
+                <span class="meta-label" vid="33">INDEX_LOC</span>
+                <ul class="index-list" vid="34">
+                    <li vid="35"><a href="#" vid="36"><span vid="37">01. MANIFESTO</span> <span vid="38">[+]</span></a></li>
+                    <li vid="39"><a href="#" vid="40"><span vid="41">02. EXHIBITION</span> <span vid="42">[+]</span></a></li>
+                    <li vid="43"><a href="#" vid="44"><span vid="45">03. CATALOGUE</span> <span vid="46">[+]</span></a></li>
+                    <li vid="47"><a href="#" vid="48"><span vid="49">04. RESEARCH</span> <span vid="50">[+]</span></a></li>
+                    <li vid="51"><a href="#" vid="52"><span vid="53">05. TRANSMISSION</span> <span vid="54">[+]</span></a></li>
+                </ul>
+            </nav>
+
+            
+            <article class="main-article" vid="55">
+                <span class="meta-label" vid="56">STATEMENT</span>
+                <h2 class="weight-black" vid="57">THE DISINTEGRATION OF FORM IN DIGITAL SPACES.</h2>
+                <p vid="58">This initiative examines the structural decay inherent in data transmission. By exposing the underlying grid and forcing typographical elements to dissolve into pure data points, we confront the illusion of permanence in digital archives.</p>
+                <p vid="59">The visual language is stripped of aesthetic pretense, relying entirely on the mechanical reproduction of forms through algorithmic halftoning. Structure is supreme; decoration is obsolete.</p>
+            </article>
+
+            
+            <aside class="action-panel" vid="60">
+                <div class="data-block" vid="61">
+                    <span class="meta-label" vid="62">SYSTEM_STATUS</span>
+                    <div class="data-row" vid="63"><span vid="64">CORE</span><span vid="65">ONLINE</span></div>
+                    <div class="data-row" vid="66"><span vid="67">LATENCY</span><span vid="68">12ms</span></div>
+                    <div class="data-row" vid="69"><span vid="70">PROTOCOL</span><span vid="71">BRUT-09</span></div>
+                    <div class="data-row" vid="72"><span vid="73">SEC_CLR</span><span vid="74">PUBLIC</span></div>
+                </div>
+
+                <div class="form-container" vid="75">
+                    <span class="meta-label" vid="76">REQ_ACCESS</span>
+                    <form class="brutalist-form" onsubmit="event.preventDefault();" vid="77">
+                        <input type="email" placeholder="ENTER TERMINAL ID (EMAIL)" required="" vid="78">
+                        <button type="submit" vid="79">INITIALIZE CONNECTION</button>
+                    </form>
+                </div>
+            </aside>
+
+        </section>
+
+    </div>
+
+    
+    <footer class="marquee-footer" vid="80">
+        <div class="marquee-content" vid="81">
+            *** INITIATING SEQUENCE // NO SIGNAL DETECTED IN SECTOR 4 // ARCHIVE EXPANSION IN PROGRESS // DATA LOSS ACCEPTABLE // STRUCTURAL INTEGRITY COMPROMISED // RECALIBRATING GRID *** INITIATING SEQUENCE // NO SIGNAL DETECTED IN SECTOR 4 // ARCHIVE EXPANSION IN PROGRESS // DATA LOSS ACCEPTABLE // STRUCTURAL INTEGRITY COMPROMISED // RECALIBRATING GRID ***
+        </div>
+    </footer>
+
+    
+    <script vid="82">
+        const canvas = document.getElementById('halftone-canvas');
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        
+        let width, height;
+        const textToRender = "SYSTEM"; 
+        let dots = [];
+
+        function resize() {
+            
+            const dpr = window.devicePixelRatio || 1;
+            width = canvas.parentElement.clientWidth;
+            height = canvas.parentElement.clientHeight;
+            
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+            
+            ctx.scale(dpr, dpr);
+            
+            generateHalftone();
+        }
+
+        function generateHalftone() {
+            
+            const offscreen = document.createElement('canvas');
+            const oCtx = offscreen.getContext('2d', { willReadFrequently: true });
+            offscreen.width = width;
+            offscreen.height = height;
+
+            
+            oCtx.fillStyle = 'white';
+            oCtx.fillRect(0, 0, width, height);
+
+            
+            const fontSize = width * 0.25; 
+            oCtx.fillStyle = 'black';
+            oCtx.font = `900 ${fontSize}px Inter, sans-serif`;
+            oCtx.textAlign = 'center';
+            oCtx.textBaseline = 'middle';
+            
+            oCtx.fillText(textToRender, width / 2, height / 2.2); 
+
+            
+            const imgData = oCtx.getImageData(0, 0, width, height).data;
+
+            
+            const step = Math.max(6, Math.floor(width / 150)); 
+            const maxRadius = step * 0.6; 
+            
+            dots = [];
+
+            
+            for (let y = 0; y < height; y += step) {
+                for (let x = 0; x < width; x += step) {
+                    const i = (y * width + x) * 4;
+                    
+                    const brightness = imgData[i] / 255; 
+                    
+                    
+                    const isText = 1 - brightness;
+
+                    
+                    const normalizedY = y / height;
+                    
+                    
+                    
+                    
+
+                    let radius = 0;
+                    let drawProbability = 1;
+
+                    if (isText > 0.5) {
+                        
+                        radius = maxRadius * (1 - (normalizedY * 0.8)); 
+                        drawProbability = 1 - (normalizedY * 0.5); 
+                    } else {
+                        
+                        radius = (maxRadius * 0.3) * normalizedY; 
+                        drawProbability = normalizedY * 0.8; 
+                    }
+
+                    
+                    if (Math.random() < drawProbability) {
+                        
+                        const jitterX = (Math.random() - 0.5) * (normalizedY * step * 2);
+                        const jitterY = (Math.random() - 0.5) * (normalizedY * step * 2);
+                        
+                        
+                        if (radius > 0.5) {
+                            dots.push({
+                                x: x + step/2 + jitterX,
+                                y: y + step/2 + jitterY,
+                                r: radius
+                            });
+                        }
+                    }
+                }
+            }
+            drawDots();
+        }
+
+        function drawDots() {
+            ctx.clearRect(0, 0, width, height);
+            ctx.fillStyle = '#0A0A0A'; 
+            ctx.beginPath();
+            for (let i = 0; i < dots.length; i++) {
+                const dot = dots[i];
+                ctx.moveTo(dot.x + dot.r, dot.y);
+                ctx.arc(dot.x, dot.y, dot.r, 0, Math.PI * 2);
+            }
+            ctx.fill();
+        }
+
+        
+        window.addEventListener('resize', () => {
+            
+            clearTimeout(window.resizeTimer);
+            window.resizeTimer = setTimeout(resize, 100);
+        });
+        
+        
+        setTimeout(resize, 100);
+        document.fonts.ready.then(resize);
+
+        
+        canvas.addEventListener('mousemove', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            const mouseX = e.clientX - rect.left;
+            const mouseY = e.clientY - rect.top;
+
+            ctx.clearRect(0, 0, width, height);
+            ctx.fillStyle = '#0A0A0A';
+            ctx.beginPath();
+            
+            for (let i = 0; i < dots.length; i++) {
+                const dot = dots[i];
+                let r = dot.r;
+                
+                
+                const dx = dot.x - mouseX;
+                const dy = dot.y - mouseY;
+                const dist = Math.sqrt(dx*dx + dy*dy);
+                const maxDist = 100;
+
+                let drawX = dot.x;
+                let drawY = dot.y;
+
+                if (dist < maxDist) {
+                    const force = (maxDist - dist) / maxDist;
+                    drawX += (dx / dist) * force * 10;
+                    drawY += (dy / dist) * force * 10;
+                    r *= (1 - force*0.5); 
+                }
+
+                if (r > 0) {
+                    ctx.moveTo(drawX + r, drawY);
+                    ctx.arc(drawX, drawY, r, 0, Math.PI * 2);
+                }
+            }
+            ctx.fill();
+        });
+
+        canvas.addEventListener('mouseleave', drawDots); 
+
+    </script>
+
+</body></html>

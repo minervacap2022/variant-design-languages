@@ -1,0 +1,325 @@
+<html vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">AI/ML Presentation Deck</title>
+    
+    <style vid="6">
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #121212;
+            color: #f5f5f5;
+        }
+        
+        .slide {
+            width: 100%;
+            height: 100vh;
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        
+        .slide.active {
+            display: flex;
+        }
+        
+        .navigation {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            display: flex;
+            gap: 8px;
+        }
+        
+        .nav-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+        }
+        
+        .nav-dot.active {
+            background-color: #FF4D00;
+        }
+        
+        .slide-number {
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .large-text {
+            font-size: 180px;
+            font-weight: 300;
+            line-height: 0.9;
+            color: #FF4D00;
+            position: absolute;
+            z-index: -1;
+            opacity: 0.9;
+        }
+        
+        .arrow-nav {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0.3;
+            transition: opacity 0.3s;
+            color: white;
+        }
+        
+        .arrow-nav:hover {
+            opacity: 1;
+        }
+        
+        .prev {
+            left: 20px;
+        }
+        
+        .next {
+            right: 20px;
+        }
+    </style>
+
+  <style type="text/css">
+/*! tailwindcss v4.1.11 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-rotate-x:initial;--tw-rotate-y:initial;--tw-rotate-z:initial;--tw-skew-x:initial;--tw-skew-y:initial;--tw-space-y-reverse:0;--tw-border-style:solid;--tw-font-weight:initial;--tw-tracking:initial}}}@layer theme{:root,:host{--font-sans:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--color-orange-500:oklch(70.5% .213 47.604);--color-gray-200:oklch(92.8% .006 264.531);--color-gray-300:oklch(87.2% .01 258.338);--color-gray-400:oklch(70.7% .022 261.325);--color-gray-500:oklch(55.1% .027 264.364);--color-gray-700:oklch(37.3% .034 259.733);--color-gray-800:oklch(27.8% .033 256.848);--color-white:#fff;--spacing:.25rem;--text-xs:.75rem;--text-xs--line-height:calc(1/.75);--text-sm:.875rem;--text-sm--line-height:calc(1.25/.875);--text-lg:1.125rem;--text-lg--line-height:calc(1.75/1.125);--text-xl:1.25rem;--text-xl--line-height:calc(1.75/1.25);--text-4xl:2.25rem;--text-4xl--line-height:calc(2.5/2.25);--text-5xl:3rem;--text-5xl--line-height:1;--font-weight-light:300;--tracking-wide:.025em;--default-transition-duration:.15s;--default-transition-timing-function:cubic-bezier(.4,0,.2,1);--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring{outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab,currentcolor 50%,transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.absolute{position:absolute}.relative{position:relative}.inset-0{inset:calc(var(--spacing)*0)}.-top-4{top:calc(var(--spacing)*-4)}.top-1\/4{top:25%}.-right-4{right:calc(var(--spacing)*-4)}.right-1\/4{right:25%}.-bottom-4{bottom:calc(var(--spacing)*-4)}.bottom-1\/4{bottom:25%}.-left-4{left:calc(var(--spacing)*-4)}.left-1\/4{left:25%}.mx-auto{margin-inline:auto}.mt-1{margin-top:calc(var(--spacing)*1)}.mt-auto{margin-top:auto}.mr-3{margin-right:calc(var(--spacing)*3)}.mb-2{margin-bottom:calc(var(--spacing)*2)}.mb-4{margin-bottom:calc(var(--spacing)*4)}.mb-6{margin-bottom:calc(var(--spacing)*6)}.mb-8{margin-bottom:calc(var(--spacing)*8)}.mb-12{margin-bottom:calc(var(--spacing)*12)}.mb-16{margin-bottom:calc(var(--spacing)*16)}.flex{display:flex}.h-3{height:calc(var(--spacing)*3)}.h-3\/4{height:75%}.h-4{height:calc(var(--spacing)*4)}.h-6{height:calc(var(--spacing)*6)}.h-8{height:calc(var(--spacing)*8)}.h-12{height:calc(var(--spacing)*12)}.h-16{height:calc(var(--spacing)*16)}.h-24{height:calc(var(--spacing)*24)}.h-32{height:calc(var(--spacing)*32)}.h-80{height:calc(var(--spacing)*80)}.h-full{height:100%}.w-1\/2{width:50%}.w-1\/3{width:33.3333%}.w-3{width:calc(var(--spacing)*3)}.w-3\/4{width:75%}.w-4{width:calc(var(--spacing)*4)}.w-6{width:calc(var(--spacing)*6)}.w-8{width:calc(var(--spacing)*8)}.w-12{width:calc(var(--spacing)*12)}.w-16{width:calc(var(--spacing)*16)}.w-24{width:calc(var(--spacing)*24)}.w-32{width:calc(var(--spacing)*32)}.w-80{width:calc(var(--spacing)*80)}.w-full{width:100%}.flex-1{flex:1}.rotate-45{rotate:45deg}.transform{transform:var(--tw-rotate-x,)var(--tw-rotate-y,)var(--tw-rotate-z,)var(--tw-skew-x,)var(--tw-skew-y,)}.flex-col{flex-direction:column}.items-center{align-items:center}.items-start{align-items:flex-start}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.gap-2{gap:calc(var(--spacing)*2)}.gap-8{gap:calc(var(--spacing)*8)}.gap-12{gap:calc(var(--spacing)*12)}:where(.space-y-4>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing)*4)*var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing)*4)*calc(1 - var(--tw-space-y-reverse)))}.rounded-full{border-radius:3.40282e38px}.border{border-style:var(--tw-border-style);border-width:1px}.border-2{border-style:var(--tw-border-style);border-width:2px}.border-t{border-top-style:var(--tw-border-style);border-top-width:1px}.border-gray-500{border-color:var(--color-gray-500)}.border-gray-700{border-color:var(--color-gray-700)}.border-orange-500{border-color:var(--color-orange-500)}.bg-gray-700{background-color:var(--color-gray-700)}.bg-gray-800{background-color:var(--color-gray-800)}.bg-orange-500{background-color:var(--color-orange-500)}.p-20{padding:calc(var(--spacing)*20)}.pt-8{padding-top:calc(var(--spacing)*8)}.text-center{text-align:center}.text-4xl{font-size:var(--text-4xl);line-height:var(--tw-leading,var(--text-4xl--line-height))}.text-5xl{font-size:var(--text-5xl);line-height:var(--tw-leading,var(--text-5xl--line-height))}.text-lg{font-size:var(--text-lg);line-height:var(--tw-leading,var(--text-lg--line-height))}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.text-xl{font-size:var(--text-xl);line-height:var(--tw-leading,var(--text-xl--line-height))}.text-xs{font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height))}.font-light{--tw-font-weight:var(--font-weight-light);font-weight:var(--font-weight-light)}.tracking-wide{--tw-tracking:var(--tracking-wide);letter-spacing:var(--tracking-wide)}.text-gray-200{color:var(--color-gray-200)}.text-gray-300{color:var(--color-gray-300)}.text-gray-400{color:var(--color-gray-400)}.text-orange-500{color:var(--color-orange-500)}.text-white{color:var(--color-white)}.transition{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,opacity,box-shadow,transform,translate,scale,rotate,filter,-webkit-backdrop-filter,backdrop-filter,display,visibility,content-visibility,overlay,pointer-events;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}}@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-space-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}
+  </style></head>
+<body vid="7">
+    <!-- Slide 1 -->
+    <div class="slide active" id="slide1" vid="8">
+        <div class="large-text" style="top: 50%; left: 50%; transform: translate(-50%, -50%);" vid="9">01</div>
+        <div class="w-full h-full flex" vid="10">
+            <div class="w-1/2 p-20 flex flex-col justify-center" vid="11">
+                <div class="text-sm tracking-wide mb-2 text-gray-400" vid="12">INTRODUCTION</div>
+                <h1 class="text-5xl font-light mb-6 text-white" vid="13">AI Revolution: <br vid="14">The Next Frontier</h1>
+                <p class="text-lg text-gray-300 mb-8" vid="15">Exploring the transformative impact of AI on startups and society</p>
+                <div class="flex items-center text-sm text-gray-300" vid="16">
+                    <div class="w-6 h-6 rounded-full bg-gray-700 flex items-center justify-center mr-3" vid="17">
+                        <span class="text-xs" vid="18">AK</span>
+                    </div>
+                    <span vid="19">Presented by Andrej Karpathy</span>
+                </div>
+            </div>
+            <div class="w-1/2 flex items-center justify-center" vid="20">
+                <div class="relative" vid="21">
+                    <div class="absolute -right-4 -top-4 w-32 h-32 border border-gray-500" vid="22"></div>
+                    <div class="w-80 h-80 bg-gray-800" vid="23"></div>
+                    <div class="absolute -left-4 -bottom-4 w-32 h-32 border border-gray-500" vid="24"></div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-number" vid="25">01.04</div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide" id="slide2" vid="26">
+        <div class="large-text" style="bottom: -80px; left: -40px;" vid="27">02</div>
+        <div class="w-full h-full flex flex-col p-20" vid="28">
+            <div class="mb-12" vid="29">
+                <div class="text-sm tracking-wide mb-2 text-gray-400" vid="30">CHAPTER ONE</div>
+                <h2 class="text-4xl font-light text-white" vid="31">Key AI/ML Trends</h2>
+            </div>
+            <div class="flex gap-8 flex-1" vid="32">
+                <div class="w-1/3 flex flex-col" vid="33">
+                    <div class="mb-4 w-12 h-12 flex items-center justify-center border border-gray-500" vid="34">
+                        <div class="w-6 h-6 bg-orange-500" vid="35"></div>
+                    </div>
+                    <h3 class="text-xl mb-4 text-white" vid="36">Large Language Models</h3>
+                    <p class="text-gray-300" vid="37">Transformer-based architectures have revolutionized NLP, enabling systems that can understand and generate human-like text with unprecedented capabilities.</p>
+                </div>
+                <div class="w-1/3 flex flex-col" vid="38">
+                    <div class="mb-4 w-12 h-12 flex items-center justify-center border border-gray-500" vid="39">
+                        <div class="w-6 h-6 rounded-full bg-orange-500" vid="40"></div>
+                    </div>
+                    <h3 class="text-xl mb-4 text-white" vid="41">Computer Vision</h3>
+                    <p class="text-gray-300" vid="42">Advanced neural networks are now capable of understanding visual data at human-level performance, enabling applications from autonomous vehicles to medical diagnostics.</p>
+                </div>
+                <div class="w-1/3 flex flex-col" vid="43">
+                    <div class="mb-4 w-12 h-12 flex items-center justify-center border border-gray-500" vid="44">
+                        <div class="w-6 h-6 transform rotate-45 bg-orange-500" vid="45"></div>
+                    </div>
+                    <h3 class="text-xl mb-4 text-white" vid="46">Multimodal Learning</h3>
+                    <p class="text-gray-300" vid="47">Systems that can process and understand multiple types of data simultaneously—text, images, audio—are creating new possibilities for human-computer interaction.</p>
+                </div>
+            </div>
+            <div class="mt-auto pt-8 border-t border-gray-700 flex justify-between items-center" vid="48">
+                <div class="text-sm text-gray-400" vid="49">YC Startup School 2023</div>
+                <div class="text-sm text-gray-300" vid="50">Building the AI-First Company</div>
+            </div>
+        </div>
+        <div class="slide-number" vid="51">02.04</div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide" id="slide3" vid="52">
+        <div class="large-text" style="top: 20%; right: -100px;" vid="53">03</div>
+        <div class="w-full h-full flex" vid="54">
+            <div class="w-1/2 p-20 flex flex-col justify-center" vid="55">
+                <div class="text-sm tracking-wide mb-2 text-gray-400" vid="56">CASE STUDY</div>
+                <h2 class="text-4xl font-light mb-8 text-white" vid="57">AI in Autonomous Systems</h2>
+                <p class="text-gray-300 mb-6" vid="58">Neural networks trained with massive datasets and simulation environments are enabling vehicles to perceive and navigate complex environments.</p>
+                <ul class="space-y-4 text-gray-200" vid="59">
+                    <li class="flex items-start" vid="60">
+                        <div class="w-4 h-4 mt-1 mr-3 border border-gray-500" vid="61"></div>
+                        <span vid="62">End-to-end neural networks for perception and control</span>
+                    </li>
+                    <li class="flex items-start" vid="63">
+                        <div class="w-4 h-4 mt-1 mr-3 border border-gray-500" vid="64"></div>
+                        <span vid="65">Synthetic data generation for training robustness</span>
+                    </li>
+                    <li class="flex items-start" vid="66">
+                        <div class="w-4 h-4 mt-1 mr-3 border border-gray-500" vid="67"></div>
+                        <span vid="68">Hybrid approaches combining classical robotics with deep learning</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="w-1/2 bg-gray-800 flex items-center justify-center" vid="69">
+                <div class="w-3/4 h-3/4 relative" vid="70">
+                    <div class="absolute inset-0 flex items-center justify-center" vid="71">
+                        <div class="w-24 h-24 rounded-full border-2 border-orange-500 flex items-center justify-center" vid="72">
+                            <div class="w-16 h-16 rounded-full bg-gray-700" vid="73"></div>
+                        </div>
+                    </div>
+                    <div class="absolute top-1/4 right-1/4 w-16 h-16 border border-gray-500" vid="74"></div>
+                    <div class="absolute bottom-1/4 left-1/4 w-16 h-16 border border-gray-500" vid="75"></div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-number" vid="76">03.04</div>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="slide" id="slide4" vid="77">
+        <div class="large-text" style="bottom: -100px; right: 100px;" vid="78">04</div>
+        <div class="w-full h-full flex flex-col items-center justify-center p-20" vid="79">
+            <div class="text-sm tracking-wide mb-2 text-gray-400" vid="80">CONCLUSION</div>
+            <h2 class="text-5xl font-light text-center mb-12 text-white" vid="81">Building AI-Native Startups</h2>
+            <div class="flex gap-12 mb-16" vid="82">
+                <div class="text-center" vid="83">
+                    <div class="w-16 h-16 mx-auto mb-4 flex items-center justify-center border border-gray-500" vid="84">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-orange-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="85">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" vid="86"></path>
+                        </svg>
+                    </div>
+                    <div class="text-gray-300" vid="87">Identify AI-solvable problems</div>
+                </div>
+                <div class="text-center" vid="88">
+                    <div class="w-16 h-16 mx-auto mb-4 flex items-center justify-center border border-gray-500" vid="89">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-orange-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="90">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" vid="91"></path>
+                        </svg>
+                    </div>
+                    <div class="text-gray-300" vid="92">Build data moats early</div>
+                </div>
+                <div class="text-center" vid="93">
+                    <div class="w-16 h-16 mx-auto mb-4 flex items-center justify-center border border-gray-500" vid="94">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-orange-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="95">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M13 10V3L4 14h7v7l9-11h-7z" vid="96"></path>
+                        </svg>
+                    </div>
+                    <div class="text-gray-300" vid="97">Focus on deployment and scaling</div>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 text-sm text-gray-400" vid="98">
+                <div class="w-3 h-3 rounded-full bg-orange-500" vid="99"></div>
+                <span vid="100">Contact: karpathy@example.com | @karpathy</span>
+            </div>
+        </div>
+        <div class="slide-number" vid="101">04.04</div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="navigation" vid="102">
+        <div class="nav-dot active" data-slide="1" vid="103"></div>
+        <div class="nav-dot" data-slide="2" vid="104"></div>
+        <div class="nav-dot" data-slide="3" vid="105"></div>
+        <div class="nav-dot" data-slide="4" vid="106"></div>
+    </div>
+
+    <div class="arrow-nav prev" vid="107">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="108">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" vid="109"></path>
+        </svg>
+    </div>
+    <div class="arrow-nav next" vid="110">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="111">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" vid="112"></path>
+        </svg>
+    </div>
+
+    <script vid="113">
+        let currentSlide = 1;
+        const totalSlides = 4;
+
+        function showSlide(slideNumber) {
+            // Hide all slides
+            document.querySelectorAll('.slide').forEach(slide => {
+                slide.classList.remove('active');
+            });
+            
+            // Show the current slide
+            document.getElementById(`slide${slideNumber}`).classList.add('active');
+            
+            // Update navigation dots
+            document.querySelectorAll('.nav-dot').forEach((dot, index) => {
+                if (index + 1 === slideNumber) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+            
+            currentSlide = slideNumber;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                showSlide(currentSlide + 1);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) {
+                showSlide(currentSlide - 1);
+            }
+        }
+
+        // Event listeners
+        document.querySelector('.next').addEventListener('click', nextSlide);
+        document.querySelector('.prev').addEventListener('click', prevSlide);
+        
+        document.querySelectorAll('.nav-dot').forEach(dot => {
+            dot.addEventListener('click', function() {
+                const slideNumber = parseInt(this.getAttribute('data-slide'));
+                showSlide(slideNumber);
+            });
+        });
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight') {
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+    </script>
+
+</body></html>

@@ -1,0 +1,497 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">Fed Intelligence Brief</title>
+    
+    <style vid="5">
+        :root {
+            --bg-base: #030A1A;
+            --bg-surface: #071428;
+            --text-primary: #FFFFFF;
+            --text-secondary: #6B8BA4;
+            --accent: #00D4FF;
+            --accent-glow: rgba(0, 212, 255, 0.4);
+            --border-faint: rgba(0, 212, 255, 0.12);
+            --grid-line: rgba(0, 212, 255, 0.05);
+            
+            --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+            --font-mono: "SF Mono", "Roboto Mono", Menlo, monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden; 
+            display: flex;
+            flex-direction: column;
+        }
+
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: -10%;
+            width: 120%;
+            height: 60%;
+            background: radial-gradient(ellipse at center, rgba(0, 212, 255, 0.08) 0%, rgba(3, 10, 26, 0) 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            padding: 24px 20px;
+        }
+
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            text-transform: uppercase;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--accent-glow);
+        }
+
+        
+        .hero-section {
+            position: relative;
+            flex: 1;
+            min-height: 280px; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        #particle-canvas {
+            position: absolute;
+            top: 50%;
+            left: 0; 
+            transform: translate(-30%, -50%);
+            width: 120%;
+            height: 140%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            padding-left: 10%; 
+        }
+
+        .label-micro {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .hero-value {
+            font-size: 5.5rem; 
+            font-weight: 300;
+            line-height: 1;
+            letter-spacing: -0.04em;
+            margin-bottom: 8px;
+        }
+
+        .hero-value-unit {
+            font-size: 2.5rem;
+            color: var(--text-secondary);
+            vertical-align: super;
+            margin-left: -4px;
+        }
+
+        .hero-subtitle {
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--text-secondary);
+            max-width: 200px;
+            line-height: 1.4;
+        }
+
+        .hero-subtitle strong {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        
+        .module-group {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .module {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-faint);
+            border-radius: 12px;
+            padding: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        
+        .grid-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: linear-gradient(90deg, transparent 95%, var(--grid-line) 100%);
+            background-size: 12.5% 100%; 
+            pointer-events: none;
+        }
+
+        .module-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .module-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+        }
+
+        .tag {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 2px 6px;
+            border: 1px solid var(--border-faint);
+            border-radius: 4px;
+            color: var(--text-secondary);
+        }
+
+        
+        .narrative-text {
+            font-size: 15px;
+            line-height: 1.4;
+            font-weight: 400;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .narrative-text span.highlight {
+            color: var(--accent);
+        }
+
+        .forecast-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .forecast-item {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .forecast-strike {
+            text-decoration: line-through;
+            color: var(--text-secondary);
+        }
+
+        .forecast-arrow {
+            color: var(--accent);
+            font-size: 12px;
+        }
+
+        
+        .yield-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            position: relative;
+            z-index: 1;
+            padding-top: 8px;
+            border-top: 1px solid var(--border-faint);
+        }
+
+        .yield-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .yield-value {
+            font-family: var(--font-mono);
+            font-size: 20px;
+            font-weight: 400;
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .trend-up {
+            width: 0; 
+            height: 0; 
+            border-left: 4px solid transparent;
+            border-right: 4px solid transparent;
+            border-bottom: 6px solid var(--accent);
+        }
+
+        
+        .bottom-bar {
+            margin-top: 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding-bottom: 8px;
+        }
+
+        .indicator-dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background-color: var(--text-secondary);
+            opacity: 0.3;
+        }
+
+        .dot.active {
+            opacity: 1;
+            background-color: var(--accent);
+        }
+    </style>
+</head>
+<body vid="6">
+
+    <div class="container" vid="7">
+        <header class="header" vid="8">
+            <div class="header-left" vid="9">
+                <div class="status-dot" vid="10"></div>
+                <span vid="11">Fed Intelligence</span>
+            </div>
+            <span vid="12">12 Mar 2026</span>
+        </header>
+
+        <main class="hero-section" vid="13">
+            <canvas id="particle-canvas" vid="14"></canvas>
+            <div class="hero-content" vid="15">
+                <span class="label-micro" vid="16">CME FedWatch Consensus</span>
+                <div class="hero-value" vid="17">99.4<span class="hero-value-unit" vid="18">%</span></div>
+                <div class="hero-subtitle" vid="19">Probability of holding target rate at <strong vid="20">3.50% – 3.75%</strong> in March.</div>
+            </div>
+        </main>
+
+        <div class="module-group" vid="21">
+            <div class="module" vid="22">
+                <div class="grid-bg" vid="23"></div>
+                <div class="module-header" vid="24">
+                    <span class="module-title" vid="25">Market Sentiment</span>
+                </div>
+                <div class="narrative-text" vid="26">
+                    Wall Street abandons 1H rate cut expectations. Fed turns <span class="highlight" vid="27">conservative</span> amidst geopolitical pressure.
+                </div>
+                
+                <div class="module-header" style="margin-top: 20px; border-top: 1px solid var(--border-faint); padding-top: 16px;" vid="28">
+                    <span class="module-title" vid="29">GS Revised Forecast</span>
+                    <span class="tag" vid="30">Oil Surge</span>
+                </div>
+                <div class="forecast-row" vid="31">
+                    <span class="forecast-item forecast-strike" vid="32">Jun / Sep</span>
+                    <span class="forecast-arrow" vid="33">→</span>
+                    <span class="forecast-item" vid="34">Sep / Dec</span>
+                </div>
+            </div>
+
+            <div class="module" vid="35">
+                <div class="grid-bg" vid="36"></div>
+                <div class="module-header" vid="37">
+                    <span class="module-title" vid="38">Treasury Yields</span>
+                    <span class="tag" vid="39">Live</span>
+                </div>
+                <div class="yield-grid" vid="40">
+                    <div class="yield-item" vid="41">
+                        <span class="label-micro" vid="42">2-Year</span>
+                        <div class="yield-value" vid="43">3.70% <div class="trend-up" vid="44"></div></div>
+                    </div>
+                    <div class="yield-item" vid="45">
+                        <span class="label-micro" vid="46">10-Year</span>
+                        <div class="yield-value" vid="47">4.21% <div class="trend-up" vid="48"></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-bar" vid="49">
+            <div class="indicator-dots" vid="50">
+                <div class="dot active" vid="51"></div>
+                <div class="dot" vid="52"></div>
+                <div class="dot" vid="53"></div>
+            </div>
+        </div>
+    </div>
+
+    <script vid="54">
+        
+        
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d', { alpha: true });
+
+        let width, height;
+        const particles = [];
+        const numParticles = 2500; 
+        let rotationX = 0;
+        let rotationY = 0;
+
+        
+        const baseR = 0, baseG = 212, baseB = 255;
+
+        function resize() {
+            
+            const dpr = window.devicePixelRatio || 1;
+            const rect = canvas.getBoundingClientRect();
+            width = rect.width;
+            height = rect.height;
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+            ctx.scale(dpr, dpr);
+        }
+
+        function initParticles() {
+            particles.length = 0;
+            
+            const phi = Math.PI * (3 - Math.sqrt(5));
+            for (let i = 0; i < numParticles; i++) {
+                const y = 1 - (i / (numParticles - 1)) * 2; 
+                const radius = Math.sqrt(1 - y * y);
+                const theta = phi * i;
+
+                const x = Math.cos(theta) * radius;
+                const z = Math.sin(theta) * radius;
+
+                
+                const noise = 0.05;
+                
+                particles.push({
+                    x: x + (Math.random() * noise - noise/2),
+                    y: y + (Math.random() * noise - noise/2),
+                    z: z + (Math.random() * noise - noise/2),
+                    baseSize: Math.random() * 1.5 + 0.5,
+                    opacityOffet: Math.random() * 0.5
+                });
+            }
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, width, height);
+
+            rotationY += 0.002; 
+            rotationX = Math.sin(Date.now() * 0.0005) * 0.2; 
+
+            const cx = width / 2;
+            const cy = height / 2;
+            
+            
+            const radius = Math.min(width, height) * 0.45;
+
+            
+            const projected = particles.map(p => {
+                
+                let y1 = p.y * Math.cos(rotationX) - p.z * Math.sin(rotationX);
+                let z1 = p.y * Math.sin(rotationX) + p.z * Math.cos(rotationX);
+
+                
+                let x2 = p.x * Math.cos(rotationY) + z1 * Math.sin(rotationY);
+                let z2 = -p.x * Math.sin(rotationY) + z1 * Math.cos(rotationY);
+                let y2 = y1;
+
+                
+                const scale = 2.5 / (2.5 + z2);
+                
+                return {
+                    x: cx + x2 * radius * scale,
+                    y: cy + y2 * radius * scale,
+                    z: z2,
+                    scale: scale,
+                    baseSize: p.baseSize,
+                    op: p.opacityOffet
+                };
+            });
+
+            projected.sort((a, b) => b.z - a.z);
+
+            
+            for (let i = 0; i < projected.length; i++) {
+                const p = projected[i];
+                
+                
+                
+                let alpha = (1 - p.z) * 0.4 + 0.1; 
+                
+                alpha = Math.min(1, Math.max(0.05, alpha * (1 - p.op + Math.sin(Date.now() * 0.002 + p.x) * 0.3)));
+
+                const size = Math.max(0.1, p.baseSize * p.scale);
+
+                ctx.fillStyle = `rgba(${baseR}, ${baseG}, ${baseB}, ${alpha})`;
+                
+                
+                ctx.fillRect(p.x - size/2, p.y - size/2, size, size);
+            }
+
+            requestAnimationFrame(draw);
+        }
+
+        window.addEventListener('resize', () => {
+            resize();
+        });
+
+        
+        resize();
+        initParticles();
+        draw();
+    </script>
+
+</body></html>

@@ -1,0 +1,455 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Minimal Web Radio</title>
+    <style vid="5">
+        :root {
+            --bg-color: #030303;
+            --text-main: #e0e0e0;
+            --text-dim: #555555;
+            --accent: #ffffff;
+            --spine-height: 40px;
+            --card-width: 380px;
+            --card-height: 380px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 1500px; 
+        }
+
+        
+        .ambient-light {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 50% 50%, rgba(30, 30, 30, 0.4), transparent 60%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        
+        .radio-interface {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            width: 90vw;
+            max-width: 1200px;
+            height: 80vh;
+            z-index: 10;
+            gap: 60px;
+            align-items: center;
+        }
+
+        
+        .now-playing-stage {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            perspective: 2000px;
+        }
+
+        .vinyl-sleeve {
+            width: var(--card-width);
+            height: var(--card-height);
+            position: relative;
+            transform-style: preserve-3d;
+            transform: rotateX(15deg) rotateY(-15deg) rotateZ(2deg);
+            transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
+            cursor: pointer;
+            box-shadow: 
+                -20px 30px 60px rgba(0,0,0,0.8),
+                -2px 2px 0px rgba(255,255,255,0.05) inset; 
+        }
+
+        
+        .vinyl-sleeve:hover {
+            transform: rotateX(5deg) rotateY(-5deg) scale(1.02);
+            box-shadow: -10px 15px 40px rgba(0,0,0,0.6);
+        }
+
+        
+        .art-surface {
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?q=80&w=1000&auto=format&fit=crop'); 
+            background-size: cover;
+            background-position: center;
+            border-radius: 2px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            
+            overflow: hidden;
+        }
+        
+        .art-surface::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0) 40%, rgba(0,0,0,0.2) 100%);
+            pointer-events: none;
+        }
+
+        
+        .sleeve-spine-left {
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: #111;
+            transform-origin: left;
+            transform: rotateY(-90deg);
+        }
+        
+        .sleeve-spine-bottom {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 4px;
+            background: #111;
+            transform-origin: bottom;
+            transform: rotateX(-90deg);
+        }
+
+        
+        .player-controls {
+            margin-top: 60px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 1s ease 0.5s forwards;
+            width: 100%;
+            max-width: var(--card-width);
+        }
+
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .track-info h1 {
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: var(--accent);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        .track-info p {
+            font-size: 12px;
+            color: var(--text-dim);
+            letter-spacing: 0.5px;
+        }
+
+        .scrubber {
+            width: 100%;
+            height: 2px;
+            background: #1a1a1a;
+            margin: 24px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 35%;
+            background: var(--text-main);
+        }
+
+        .btn-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 10px;
+        }
+
+        .btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-main);
+            opacity: 0.6;
+            transition: opacity 0.2s;
+        }
+        
+        .btn:hover { opacity: 1; }
+        .btn svg { width: 16px; height: 16px; fill: currentColor; }
+        .btn.play-btn svg { width: 24px; height: 24px; }
+
+
+        
+        
+        .stack-container {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .stack-header {
+            font-size: 10px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+            padding-left: 10px;
+        }
+
+        .record-spine {
+            height: 48px;
+            width: 100%;
+            position: relative;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            background: linear-gradient(90deg, #111, #0a0a0a);
+            border-left: 2px solid #222;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            transform-origin: center left;
+            
+            
+            transform: rotateY(15deg) translateX(0);
+            box-shadow: 5px 5px 15px rgba(0,0,0,0.5);
+        }
+
+        .record-spine:hover {
+            transform: rotateY(0deg) translateX(-20px) scale(1.05);
+            background: #151515;
+            z-index: 10;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            border-left: 2px solid #fff;
+        }
+
+        
+        .record-spine.active-track {
+            border-left: 2px solid var(--accent);
+            background: #141414;
+            transform: rotateY(10deg) translateX(-10px);
+        }
+
+        .spine-meta {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+            color: #666;
+            pointer-events: none;
+        }
+
+        .record-spine:hover .spine-meta {
+            color: #fff;
+        }
+
+        .spine-artist {
+            font-weight: 400;
+        }
+
+        .spine-title {
+            font-weight: 600;
+            color: #888;
+        }
+        
+        .record-spine:hover .spine-title {
+            color: #fff;
+        }
+
+        
+        .grain {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+            z-index: 100;
+        }
+
+    </style>
+</head>
+<body vid="6">
+
+    <div class="grain" vid="7"></div>
+    <div class="ambient-light" vid="8"></div>
+
+    <main class="radio-interface" vid="9">
+        
+        
+        <section class="now-playing-stage" vid="10">
+            <div class="vinyl-sleeve" id="activeRecord" vid="11">
+                <div class="art-surface" vid="12"></div>
+                <div class="sleeve-spine-left" vid="13"></div>
+                <div class="sleeve-spine-bottom" vid="14"></div>
+            </div>
+
+            <div class="player-controls" vid="15">
+                <div class="track-info" vid="16">
+                    <h1 vid="17">Analog Frequency</h1>
+                    <p vid="18">Station 94.2 • Live Broadcast</p>
+                </div>
+
+                <div class="scrubber" vid="19">
+                    <div class="progress" vid="20"></div>
+                </div>
+
+                <div class="btn-row" vid="21">
+                    <button class="btn" vid="22">
+                        <svg viewBox="0 0 24 24" vid="23"><path d="M11 5L6 9H2V15H6L11 19V5Z" vid="24"></path></svg>
+                    </button>
+                    <button class="btn" vid="25">
+                        <svg viewBox="0 0 24 24" vid="26"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" vid="27"></path></svg>
+                    </button>
+                    <button class="btn play-btn" vid="28">
+                        <svg viewBox="0 0 24 24" vid="29"><path d="M8 5v14l11-7z" vid="30"></path></svg>
+                    </button>
+                    <button class="btn" vid="31">
+                        <svg viewBox="0 0 24 24" vid="32"><path d="M5.59 7.41L10.18 12l-4.59 4.59L7 18l6-6-6-6zM16 6h2v12h-2z" vid="33"></path></svg>
+                    </button>
+                    <button class="btn" vid="34">
+                        <svg viewBox="0 0 24 24" vid="35"><path d="M12 21a9 9 0 0 0 9-9c0-4.97-4.03-9-9-9-5 0-9 4.03-9 9 0 0 0 9 9zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm0-4h-2V7h2v8z" vid="36"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        
+        <aside class="stack-container" vid="37">
+            <div class="stack-header" vid="38">Up Next</div>
+            
+            <div class="record-spine active-track" vid="39">
+                <div class="spine-meta" vid="40">
+                    <span class="spine-title" vid="41">Midnight Tokyo</span>
+                    <span class="spine-artist" vid="42">Akira System</span>
+                </div>
+            </div>
+            
+            <div class="record-spine" vid="43">
+                <div class="spine-meta" vid="44">
+                    <span class="spine-title" vid="45">Concrete Waves</span>
+                    <span class="spine-artist" vid="46">Brutalist.fm</span>
+                </div>
+            </div>
+
+            <div class="record-spine" vid="47">
+                <div class="spine-meta" vid="48">
+                    <span class="spine-title" vid="49">Static Interference</span>
+                    <span class="spine-artist" vid="50">Null Object</span>
+                </div>
+            </div>
+
+            <div class="record-spine" vid="51">
+                <div class="spine-meta" vid="52">
+                    <span class="spine-title" vid="53">Deep Space Echo</span>
+                    <span class="spine-artist" vid="54">Voyager 1</span>
+                </div>
+            </div>
+
+            <div class="record-spine" vid="55">
+                <div class="spine-meta" vid="56">
+                    <span class="spine-title" vid="57">Rain on Glass</span>
+                    <span class="spine-artist" vid="58">Ambient Loop</span>
+                </div>
+            </div>
+
+            <div class="record-spine" vid="59">
+                <div class="spine-meta" vid="60">
+                    <span class="spine-title" vid="61">Neon Noir</span>
+                    <span class="spine-artist" vid="62">Synth Collective</span>
+                </div>
+            </div>
+             <div class="record-spine" vid="63">
+                <div class="spine-meta" vid="64">
+                    <span class="spine-title" vid="65">Subway Jazz</span>
+                    <span class="spine-artist" vid="66">Underground</span>
+                </div>
+            </div>
+        </aside>
+
+    </main>
+
+    <script vid="67">
+        
+        const container = document.querySelector('.radio-interface');
+        const record = document.getElementById('activeRecord');
+
+        document.addEventListener('mousemove', (e) => {
+            const x = (window.innerWidth / 2 - e.pageX) / 50;
+            const y = (window.innerHeight / 2 - e.pageY) / 50;
+
+            
+            
+            record.style.transform = `rotateX(${15 + y}deg) rotateY(${-15 + x}deg) rotateZ(2deg)`;
+        });
+
+        
+        const playBtn = document.querySelector('.play-btn');
+        let isPlaying = false;
+        
+        playBtn.addEventListener('click', () => {
+            isPlaying = !isPlaying;
+            if(isPlaying) {
+                playBtn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>';
+                record.style.transform = `rotateX(5deg) rotateY(-5deg) scale(1.02)`; 
+            } else {
+                playBtn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+                 record.style.transform = `rotateX(15deg) rotateY(-15deg) rotateZ(2deg)`; 
+            }
+        });
+
+        
+        const spines = document.querySelectorAll('.record-spine');
+        spines.forEach(spine => {
+            spine.addEventListener('click', function() {
+                
+                spines.forEach(s => s.classList.remove('active-track'));
+                
+                this.classList.add('active-track');
+                
+                
+                const newTitle = this.querySelector('.spine-title').innerText;
+                const newArtist = this.querySelector('.spine-artist').innerText;
+                
+                const trackInfo = document.querySelector('.track-info');
+                trackInfo.style.opacity = '0';
+                
+                setTimeout(() => {
+                    trackInfo.querySelector('h1').innerText = newTitle;
+                    trackInfo.querySelector('p').innerText = newArtist;
+                    trackInfo.style.opacity = '1';
+                    trackInfo.style.transition = 'opacity 0.5s';
+                }, 300);
+            });
+        });
+    </script>
+
+</body></html>

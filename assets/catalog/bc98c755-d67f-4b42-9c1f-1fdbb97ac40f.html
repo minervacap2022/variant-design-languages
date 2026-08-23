@@ -1,0 +1,170 @@
+<html vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Travel App</title>
+    
+    <style vid="6">
+        @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@300;400;500&display=swap');
+        
+        body {
+            font-family: 'Roboto Mono', monospace;
+            background-color: #f0f0eb;
+            color: #121212;
+            letter-spacing: -0.01em;
+        }
+        
+        .grid-pattern {
+            background-image: 
+                linear-gradient(to right, #c8c8c0 1px, transparent 1px),
+                linear-gradient(to bottom, #c8c8c0 1px, transparent 1px);
+            background-size: 11.11% 11.11%;
+        }
+        
+        .item-number {
+            font-size: 0.75rem;
+            color: #555;
+        }
+    </style>
+
+  <style type="text/css">
+/*! tailwindcss v4.1.11 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-space-y-reverse:0;--tw-border-style:solid;--tw-leading:initial;--tw-font-weight:initial}}}@layer theme{:root,:host{--font-sans:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--color-gray-300:oklch(87.2% .01 258.338);--color-gray-800:oklch(27.8% .033 256.848);--spacing:.25rem;--container-md:28rem;--text-xs:.75rem;--text-xs--line-height:calc(1/.75);--text-sm:.875rem;--text-sm--line-height:calc(1.25/.875);--text-xl:1.25rem;--text-xl--line-height:calc(1.75/1.25);--font-weight-medium:500;--leading-tight:1.25;--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring{outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab,currentcolor 50%,transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.fixed{position:fixed}.relative{position:relative}.inset-0{inset:calc(var(--spacing)*0)}.right-0{right:calc(var(--spacing)*0)}.bottom-0{bottom:calc(var(--spacing)*0)}.left-0{left:calc(var(--spacing)*0)}.z-50{z-index:50}.mx-auto{margin-inline:auto}.mt-1{margin-top:calc(var(--spacing)*1)}.mt-2{margin-top:calc(var(--spacing)*2)}.mt-auto{margin-top:auto}.mb-10{margin-bottom:calc(var(--spacing)*10)}.ml-auto{margin-left:auto}.flex{display:flex}.grid{display:grid}.hidden{display:none}.inline-block{display:inline-block}.h-auto{height:auto}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-full{width:100%}.max-w-\[180px\]{max-width:180px}.max-w-md{max-width:var(--container-md)}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.items-center{align-items:center}.items-start{align-items:flex-start}.justify-between{justify-content:space-between}.justify-end{justify-content:flex-end}.gap-5{gap:calc(var(--spacing)*5)}:where(.space-y-4>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing)*4)*var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing)*4)*calc(1 - var(--tw-space-y-reverse)))}.border{border-style:var(--tw-border-style);border-width:1px}.border-b{border-bottom-style:var(--tw-border-style);border-bottom-width:1px}.border-gray-300{border-color:var(--color-gray-300)}.border-gray-800{border-color:var(--color-gray-800)}.bg-\[\#f0f0eb\]{background-color:#f0f0eb}.p-3{padding:calc(var(--spacing)*3)}.p-4{padding:calc(var(--spacing)*4)}.p-5{padding:calc(var(--spacing)*5)}.px-3{padding-inline:calc(var(--spacing)*3)}.py-1{padding-block:calc(var(--spacing)*1)}.py-2{padding-block:calc(var(--spacing)*2)}.text-right{text-align:right}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.text-xl{font-size:var(--text-xl);line-height:var(--tw-leading,var(--text-xl--line-height))}.text-xs{font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height))}.text-\[0\.65rem\]{font-size:.65rem}.leading-tight{--tw-leading:var(--leading-tight);line-height:var(--leading-tight)}.font-medium{--tw-font-weight:var(--font-weight-medium);font-weight:var(--font-weight-medium)}.uppercase{text-transform:uppercase}}@property --tw-space-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}
+  </style></head>
+<body class="grid-pattern min-h-screen" vid="7">
+    <div class="p-3 max-w-md mx-auto" vid="8">
+        <!-- Header -->
+        <header class="flex justify-between items-start text-xs uppercase mb-10 mt-2" vid="9">
+            <div vid="10">
+                <div class="font-medium" vid="11">NOMAD°</div>
+                <div vid="12">SPRING / SUMMER 2024</div>
+                <div vid="13">TRAVEL</div>
+                <div vid="14">LOCATION 21</div>
+                <div vid="15">GPS N 22.05°</div>
+            </div>
+            <div class="text-right" vid="16">
+                <div vid="17">DESTINATIONS</div>
+                <div class="max-w-[180px] text-[0.65rem] leading-tight mt-1" vid="18">
+                    ASIA · EUROPE · SOUTH AMERICA · NORTH AMERICA · OUR LEGACY · HIDDEN PLACES · HIKING · ON 
+                    BUDGET · CITY TRIPS · RURAL · ISLAND · SOLO TRIPS · REMOTE PROJECTS · MOUNTAIN 
+                    GUIDE · ARTS · NOMAD MAPMAKER · REMOTE SCHEME · DOTS, PATHS AND MINI. YOUR ODYSSEY.
+                    DISTINCT VISION
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Grid -->
+        <div class="grid grid-cols-3 gap-5" vid="19">
+            <!-- Row 1 -->
+            <div class="item-number" vid="20">(01)</div>
+            <div vid="21"></div>
+            <div vid="22"></div>
+            
+            <!-- Row 2 -->
+            <div class="item-number" vid="23">(02)</div>
+            <div class="relative" vid="24">
+                <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Traveler" class="w-full h-auto" vid="25">
+            </div>
+            <div class="relative" vid="26">
+                <img src="https://images.unsplash.com/photo-1596394516093-501ba68a0ba6?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Hotel entrance" class="w-full h-auto" vid="27">
+            </div>
+            
+            <!-- Row 3 -->
+            <div class="item-number" vid="28">(03)</div>
+            <div vid="29"></div>
+            <div vid="30"></div>
+            
+            <!-- Row 4 -->
+            <div class="item-number" vid="31">(04)</div>
+            <div class="text-xs uppercase" vid="32">
+                <div vid="33">DESTINATIONS</div>
+                <div vid="34">LIFESTYLE GUIDES</div>
+                <div vid="35">ESSENTIALS</div>
+            </div>
+            <div class="relative" vid="36">
+                <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Travel gear" class="w-full h-auto" vid="37">
+            </div>
+            
+            <!-- Row 5 -->
+            <div class="item-number" vid="38">(05)</div>
+            <div vid="39"></div>
+            <div vid="40"></div>
+            
+            <!-- Row 6 -->
+            <div class="item-number" vid="41">(06)</div>
+            <div vid="42"></div>
+            <div vid="43"></div>
+            
+            <!-- Row 7 -->
+            <div class="item-number" vid="44">(07)</div>
+            <div vid="45"></div>
+            <div vid="46"></div>
+            
+            <!-- Row 8 -->
+            <div class="item-number" vid="47">(08)</div>
+            <div class="relative" vid="48">
+                <img src="https://images.unsplash.com/photo-1528127269322-539801943592?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Dark pathway" class="w-full h-auto" vid="49">
+            </div>
+            <div class="text-xs text-right max-w-[180px] ml-auto" vid="50">
+                NOMAD WORKS TOWARDS DEVELOPING DISTINCT
+                EXPERIENCES AT THE INTERSECTION OF WORK, FORMAL
+                EXPLORATION AND ADVENTURE.
+            </div>
+            
+            <!-- Row 9 -->
+            <div class="item-number" vid="51">(09)</div>
+            <div vid="52"></div>
+            <div vid="53"></div>
+            
+            <!-- Row 10 -->
+            <div class="item-number" vid="54">(10)</div>
+            <div vid="55"></div>
+            <div class="text-xs text-right max-w-[180px] ml-auto" vid="56">
+                NOMAD SEEKS TO OPTIMIZE THE DISCOVERY AND
+                CREATIVITY SEEN EVERY DAY IN THE SURROUNDINGS
+            </div>
+        </div>
+        
+        <!-- Navigation Menu - Hidden by default -->
+        <div id="menu" class="fixed inset-0 bg-[#f0f0eb] z-50 hidden" vid="57">
+            <div class="p-5 flex flex-col h-full" vid="58">
+                <div class="flex justify-end mb-10" vid="59">
+                    <button id="closeMenu" class="text-xl" vid="60">×</button>
+                </div>
+                <div class="flex flex-col space-y-4 text-sm uppercase" vid="61">
+                    <a href="#" class="py-2 border-b border-gray-300" vid="62">Destinations</a>
+                    <a href="#" class="py-2 border-b border-gray-300" vid="63">Guides</a>
+                    <a href="#" class="py-2 border-b border-gray-300" vid="64">Itineraries</a>
+                    <a href="#" class="py-2 border-b border-gray-300" vid="65">Bookings</a>
+                    <a href="#" class="py-2 border-b border-gray-300" vid="66">Profile</a>
+                </div>
+                <div class="mt-auto" vid="67">
+                    <div class="inline-block px-3 py-1 border border-gray-800 text-xs uppercase" vid="68">
+                        ENG
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Fixed Bottom Navigation -->
+        <div class="fixed bottom-0 left-0 right-0 bg-[#f0f0eb] p-4 flex justify-between items-center text-xs uppercase" vid="69">
+            <button id="openMenu" vid="70">Menu</button>
+            <div vid="71">Explore</div>
+            <div vid="72">Saved</div>
+        </div>
+    </div>
+
+    <script vid="73">
+        const menuButton = document.getElementById('openMenu');
+        const closeButton = document.getElementById('closeMenu');
+        const menu = document.getElementById('menu');
+        
+        menuButton.addEventListener('click', () => {
+            menu.classList.remove('hidden');
+        });
+        
+        closeButton.addEventListener('click', () => {
+            menu.classList.add('hidden');
+        });
+    </script>
+
+</body></html>

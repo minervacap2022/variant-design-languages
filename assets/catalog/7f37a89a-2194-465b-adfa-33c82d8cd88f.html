@@ -1,0 +1,638 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Julian Vance — Algorithmic Portfolio</title>
+    
+    
+
+    <style vid="5">
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap');
+
+        :root {
+            --bg-black: #000000;
+            --surface-1: #161618;
+            --surface-2: #1C1C1E;
+            --border-subtle: #2C2C2E;
+            --border-active: #38383A;
+            --text-main: #FFFFFF;
+            --text-muted: #8E8E93;
+            --text-inverse: #000000;
+            
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            
+            --radius-pill: 999px;
+            --radius-panel: 32px;
+            --radius-card: 20px;
+            
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        
+        #webgl-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        
+        #ui-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            display: grid;
+            grid-template-columns: 420px 1fr;
+            grid-template-rows: 1fr auto;
+            padding: var(--space-xl);
+            gap: var(--space-xl);
+            pointer-events: none; 
+        }
+
+        
+        .interactive {
+            pointer-events: auto;
+        }
+
+        
+        .side-panel {
+            grid-column: 1;
+            grid-row: 1 / span 2;
+            background-color: var(--surface-1);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-panel);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5); 
+        }
+
+        
+        .label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .sys-code {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            letter-spacing: -0.02em;
+        }
+
+        
+        .header-section {
+            padding: var(--space-xl);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .identity {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: var(--space-xl);
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+        }
+
+        .title-role {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: var(--space-xs);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #32D74B; 
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(50, 215, 75, 0.4);
+        }
+
+        .bio-text {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #D1D1D6;
+            margin-bottom: var(--space-lg);
+        }
+
+        
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-sm);
+        }
+
+        .tag {
+            padding: 4px 12px;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--border-active);
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: #E5E5EA;
+            background: transparent;
+        }
+
+        
+        .projects-section {
+            padding: var(--space-xl);
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+        
+        
+        .projects-section::-webkit-scrollbar { width: 4px; }
+        .projects-section::-webkit-scrollbar-track { background: transparent; }
+        .projects-section::-webkit-scrollbar-thumb { background: var(--border-active); border-radius: 4px; }
+
+        .projects-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-lg);
+        }
+
+        .project-card {
+            background-color: var(--surface-2);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-card);
+            padding: var(--space-lg);
+            margin-bottom: var(--space-md);
+            transition: border-color 0.2s ease;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            border-color: #55555A;
+        }
+
+        .project-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: var(--space-sm);
+        }
+
+        .project-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .project-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+            margin-bottom: var(--space-md);
+        }
+
+        .project-metrics {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-sm);
+            padding-top: var(--space-md);
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .metric {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .metric-val {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-main);
+        }
+
+        
+        .control-rig-wrapper {
+            grid-column: 2;
+            grid-row: 2;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            padding-bottom: var(--space-md); 
+        }
+
+        .control-panel {
+            background-color: var(--surface-2);
+            border-radius: var(--radius-panel);
+            padding: var(--space-xl);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+            width: fit-content;
+            max-width: 100%;
+        }
+
+        
+        .drag-indicator {
+            width: 32px;
+            height: 4px;
+            background-color: #48484A;
+            border-radius: 99px;
+            margin: -12px auto 16px auto;
+        }
+
+        .controls-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+
+        .pill-list {
+            display: flex;
+            gap: var(--space-sm);
+            overflow-x: auto;
+            -ms-overflow-style: none;  
+            scrollbar-width: none;  
+        }
+        
+        .pill-list::-webkit-scrollbar {
+            display: none;
+        }
+
+        .control-btn {
+            background: transparent;
+            border: 1px solid var(--border-active);
+            color: var(--text-main);
+            padding: 8px 16px;
+            border-radius: var(--radius-pill);
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+        }
+
+        .control-btn:hover {
+            border-color: #666;
+        }
+
+        
+        .control-btn.active {
+            background: var(--text-main);
+            color: var(--text-inverse);
+            border-color: var(--text-main);
+            font-weight: 600;
+        }
+
+        
+        .data-hud {
+            position: absolute;
+            top: var(--space-xl);
+            right: var(--space-xl);
+            text-align: right;
+        }
+        
+        .hud-line {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: #666;
+            margin-bottom: 4px;
+        }
+
+    </style>
+</head>
+<body vid="6">
+
+    
+    <div id="webgl-container" vid="7"></div>
+
+    
+    <div id="ui-layer" vid="8">
+        
+        
+        <div class="side-panel interactive" vid="9">
+            <div class="header-section" vid="10">
+                <div class="identity" vid="11">
+                    <div vid="12">
+                        <h1 vid="13">Julian Vance</h1>
+                        <div class="title-role" vid="14">Computer Science / Systems Architecture</div>
+                    </div>
+                    <div class="status-dot" vid="15"></div>
+                </div>
+                <p class="bio-text" vid="16">Focusing on high-performance computing, rendering pipelines, and distributed systems architecture. Building tools closer to the metal.</p>
+                <div class="label" style="margin-bottom: var(--space-sm)" vid="17">Core Capabilities</div>
+                <div class="tech-stack" vid="18">
+                    <div class="tag" vid="19">C++17 / Rust</div>
+                    <div class="tag" vid="20">CUDA / GPU Compute</div>
+                    <div class="tag" vid="21">WebGL / Three.js</div>
+                    <div class="tag" vid="22">Systems Design</div>
+                </div>
+            </div>
+
+            <div class="projects-section" vid="23">
+                <div class="projects-header" vid="24">
+                    <div class="label" vid="25">Primary Projects</div>
+                    <div class="sys-code" vid="26">IDX-02</div>
+                </div>
+
+                
+                <div class="project-card" vid="27">
+                    <div class="project-top" vid="28">
+                        <div class="project-title" vid="29">Neural Lattice</div>
+                        <div class="sys-code" vid="30">v1.4.0</div>
+                    </div>
+                    <p class="project-desc" vid="31">A distributed training visualizer rendering tensor operations in real-time across multiple nodes. Reduces debugging overhead for complex ML architectures.</p>
+                    <div class="tech-stack" style="margin-bottom: var(--space-md)" vid="32">
+                        <div class="tag" style="border-color:#333; color:#888;" vid="33">C++</div>
+                        <div class="tag" style="border-color:#333; color:#888;" vid="34">OpenGL</div>
+                        <div class="tag" style="border-color:#333; color:#888;" vid="35">MPI</div>
+                    </div>
+                    <div class="project-metrics" vid="36">
+                        <div class="metric" vid="37">
+                            <span class="label" vid="38">Nodes</span>
+                            <span class="metric-val" vid="39">128 max</span>
+                        </div>
+                        <div class="metric" vid="40">
+                            <span class="label" vid="41">Latency</span>
+                            <span class="metric-val" vid="42">&lt;4ms</span>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="project-card" vid="43">
+                    <div class="project-top" vid="44">
+                        <div class="project-title" vid="45">Voxel Pipeline</div>
+                        <div class="sys-code" vid="46">v0.9.beta</div>
+                    </div>
+                    <p class="project-desc" vid="47">Custom rendering engine implementing sparse voxel octrees for highly efficient memory management and real-time global illumination.</p>
+                    <div class="tech-stack" style="margin-bottom: var(--space-md)" vid="48">
+                        <div class="tag" style="border-color:#333; color:#888;" vid="49">Rust</div>
+                        <div class="tag" style="border-color:#333; color:#888;" vid="50">Vulkan</div>
+                        <div class="tag" style="border-color:#333; color:#888;" vid="51">WGPU</div>
+                    </div>
+                    <div class="project-metrics" vid="52">
+                        <div class="metric" vid="53">
+                            <span class="label" vid="54">Throughput</span>
+                            <span class="metric-val" vid="55">60M vox/s</span>
+                        </div>
+                        <div class="metric" vid="56">
+                            <span class="label" vid="57">Memory</span>
+                            <span class="metric-val" vid="58">O(N log N)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="data-hud" vid="59">
+            <div class="hud-line" vid="60">SYS.LOAD [||||||....] 64%</div>
+            <div class="hud-line" vid="61">MEM.ALLOC 0x7FFF00</div>
+            <div class="hud-line" id="fps-counter" vid="62">RENDER 60.0 FPS</div>
+        </div>
+
+        
+        <div class="control-rig-wrapper interactive" vid="63">
+            <div class="control-panel" vid="64">
+                <div class="drag-indicator" vid="65"></div>
+                <div class="controls-header" vid="66">
+                    <div class="label" vid="67">Pattern Modulator</div>
+                </div>
+                <div class="pill-list" vid="68">
+                    <button class="control-btn active" data-mode="1" vid="69">Wave</button>
+                    <button class="control-btn" data-mode="2" vid="70">Pulse</button>
+                    <button class="control-btn" data-mode="3" vid="71">Spiral</button>
+                    <button class="control-btn" data-mode="4" vid="72">Noise</button>
+                    <button class="control-btn" data-mode="5" vid="73">Interference</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" vid="74"></script>
+    
+    <script vid="75">
+        
+        
+        
+        
+        const container = document.getElementById('webgl-container');
+        const scene = new THREE.Scene();
+        
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.z = 80;
+        camera.position.x = 20; 
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        container.appendChild(renderer.domElement);
+
+        
+        const gridSizeX = 180;
+        const gridSizeY = 120;
+        const spacing = 1.2;
+        const particleCount = gridSizeX * gridSizeY;
+
+        const positions = new Float32Array(particleCount * 3);
+        const basePositions = new Float32Array(particleCount * 3); 
+        
+        let i = 0;
+        for (let ix = 0; ix < gridSizeX; ix++) {
+            for (let iy = 0; iy < gridSizeY; iy++) {
+                
+                const x = (ix - gridSizeX / 2) * spacing;
+                const y = (iy - gridSizeY / 2) * spacing;
+                const z = 0;
+
+                positions[i] = x;
+                positions[i+1] = y;
+                positions[i+2] = z;
+                
+                basePositions[i] = x;
+                basePositions[i+1] = y;
+                basePositions[i+2] = z;
+
+                i += 3;
+            }
+        }
+
+        const geometry = new THREE.BufferGeometry();
+        geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        geometry.setAttribute('basePosition', new THREE.BufferAttribute(basePositions, 3));
+
+        
+        const material = new THREE.ShaderMaterial({
+            uniforms: {
+                uTime: { value: 0.0 },
+                uMode: { value: 1.0 }, 
+                uColor: { value: new THREE.Color('#FFFFFF') }
+            },
+            vertexShader: `
+                uniform float uTime;
+                uniform float uMode;
+                attribute vec3 basePosition;
+                varying float vZ;
+
+                // Simple pseudo-random noise function
+                float random(vec2 st) {
+                    return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
+                }
+
+                void main() {
+                    vec3 pos = basePosition;
+                    float t = uTime * 1.5;
+
+                    if (uMode == 1.0) {
+                        // Wave
+                        pos.z = sin(pos.x * 0.1 + t) * 6.0 + cos(pos.y * 0.1 + t) * 4.0;
+                    } else if (uMode == 2.0) {
+                        // Pulse (Ripple from center)
+                        float dist = length(pos.xy);
+                        pos.z = sin(dist * 0.2 - t * 2.0) * 8.0;
+                    } else if (uMode == 3.0) {
+                        // Spiral
+                        float angle = atan(pos.y, pos.x);
+                        float dist = length(pos.xy);
+                        pos.z = sin(angle * 4.0 + dist * 0.2 - t * 2.0) * 6.0;
+                    } else if (uMode == 4.0) {
+                        // Noise (Digital static)
+                        float noise = random(pos.xy + t*0.1);
+                        pos.z = noise * 10.0 - 5.0;
+                    } else if (uMode == 5.0) {
+                        // Interference pattern
+                        float w1 = sin(pos.x * 0.15 + t);
+                        float w2 = sin(pos.y * 0.15 - t * 0.5);
+                        float w3 = sin((pos.x + pos.y) * 0.1 + t);
+                        pos.z = (w1 * w2 + w3) * 5.0;
+                    }
+
+                    vZ = pos.z;
+                    vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+                    
+                    // Point size scaling based on depth and base size
+                    gl_PointSize = 2.5 * (100.0 / -mvPosition.z);
+                    gl_Position = projectionMatrix * mvPosition;
+                }
+            `,
+            fragmentShader: `
+                uniform vec3 uColor;
+                varying float vZ;
+
+                void main() {
+                    // Create perfect circle
+                    vec2 circCoord = 2.0 * gl_PointCoord - 1.0;
+                    if (dot(circCoord, circCoord) > 1.0) {
+                        discard; // Throw away pixels outside circle radius
+                    }
+
+                    // Calculate opacity based on Z depth (closer = brighter, further = dimmer)
+                    // and apply a base subtle opacity to match the reference's muted technical feel.
+                    float depthOpacity = smoothstep(-10.0, 10.0, vZ);
+                    float finalOpacity = 0.1 + (depthOpacity * 0.6); // Base 0.1, max 0.7
+
+                    gl_FragColor = vec4(uColor, finalOpacity);
+                }
+            `,
+            transparent: true,
+            depthWrite: false
+        });
+
+        const particles = new THREE.Points(geometry, material);
+        scene.add(particles);
+
+        
+        const clock = new THREE.Clock();
+        
+        
+        let frames = 0;
+        let prevTime = performance.now();
+        const fpsElement = document.getElementById('fps-counter');
+
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            const elapsedTime = clock.getElapsedTime();
+            material.uniforms.uTime.value = elapsedTime;
+
+            
+            camera.position.x = 20 + Math.sin(elapsedTime * 0.2) * 5;
+            camera.position.y = Math.cos(elapsedTime * 0.15) * 5;
+            camera.lookAt(20, 0, 0);
+
+            renderer.render(scene, camera);
+
+            
+            frames++;
+            const time = performance.now();
+            if (time >= prevTime + 1000) {
+                fpsElement.textContent = `RENDER ${(frames * 1000 / (time - prevTime)).toFixed(1)} FPS`;
+                prevTime = time;
+                frames = 0;
+            }
+        }
+        animate();
+
+        
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        
+        
+        
+        const buttons = document.querySelectorAll('.control-btn');
+        
+        buttons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                
+                buttons.forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+
+                
+                const mode = parseFloat(e.target.getAttribute('data-mode'));
+                
+                
+                
+                material.uniforms.uMode.value = mode;
+            });
+        });
+
+    </script>
+
+</body></html>

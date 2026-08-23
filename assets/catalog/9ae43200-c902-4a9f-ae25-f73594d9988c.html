@@ -1,0 +1,372 @@
+<html lang="en" vid="0"><head vid="1">
+<meta charset="UTF-8" vid="2">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+<title vid="4">3D Camera Control Component</title>
+<style vid="5">
+    
+
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+    :root {
+        --bg-color: #F2F2F2; 
+        --panel-bg: #FCFCFC; 
+        --text-main: #000000;
+        --text-muted: #7A7A7A;
+        --btn-surface: #F5F5F5;
+        --btn-border: rgba(0, 0, 0, 0.06);
+        --btn-depth: #E0E0E0;
+        --btn-highlight: #FFFFFF;
+        
+        --radius-panel: 16px; 
+        --radius-btn: 10px;
+        --radius-btn-inner: 6px;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        background-color: var(--bg-color);
+        font-family: 'Inter', -apple-system, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        -webkit-font-smoothing: antialiased;
+        color: var(--text-main);
+    }
+
+    
+    .cam-controller {
+        background: var(--panel-bg);
+        border-radius: var(--radius-panel);
+        padding: 20px;
+        width: 320px;
+        box-shadow: 
+            0 4px 24px rgba(0, 0, 0, 0.04),
+            0 1px 2px rgba(0, 0, 0, 0.02),
+            inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        border: 1px solid rgba(0, 0, 0, 0.03);
+    }
+
+    
+    .cam-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 24px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .cam-header-title {
+        font-size: 10px;
+        color: var(--text-muted);
+        text-transform: capitalize; 
+    }
+
+    .cam-header-status {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--text-main);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .status-dot {
+        width: 6px;
+        height: 6px;
+        background-color: #000;
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+        0% { opacity: 1; }
+        50% { opacity: 0.3; }
+        100% { opacity: 1; }
+    }
+
+    
+    .control-group {
+        margin-bottom: 24px;
+    }
+
+    .control-group:last-child {
+        margin-bottom: 0;
+    }
+
+    .group-label {
+        font-size: 10px;
+        color: var(--text-muted);
+        margin-bottom: 12px;
+        display: flex;
+        justify-content: space-between;
+    }
+
+    
+    .btn-3d {
+        appearance: none;
+        outline: none;
+        background: var(--btn-surface);
+        border: 1px solid var(--btn-border);
+        border-radius: var(--radius-btn);
+        color: var(--text-main);
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        font-family: inherit;
+        position: relative;
+        transition: transform 0.05s ease, box-shadow 0.05s ease;
+        
+        
+        box-shadow: 
+            inset 0 1px 0px var(--btn-highlight), 
+            inset 1px 0 0px rgba(255,255,255,0.4),
+            inset -1px 0 0px rgba(0,0,0,0.02),
+            0 1px 0px rgba(0, 0, 0, 0.05),
+            0 3px 0px var(--btn-depth),
+            0 4px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .btn-3d:active {
+        transform: translateY(3px);
+        box-shadow: 
+            inset 0 1px 2px rgba(0,0,0,0.05), 
+            inset 1px 0 0px rgba(255,255,255,0.2),
+            inset -1px 0 0px rgba(0,0,0,0.01),
+            0 0 0px rgba(0, 0, 0, 0.05),
+            0 0 0px var(--btn-depth),
+            0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    .btn-3d svg {
+        width: 16px;
+        height: 16px;
+        stroke: currentColor;
+        stroke-width: 1.5;
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .btn-label {
+        font-size: 9px;
+        font-weight: 500;
+        letter-spacing: 0.02em;
+    }
+
+    
+    
+    
+    .d-pad-wrapper {
+        background: rgba(0,0,0,0.02);
+        border-radius: calc(var(--radius-panel) - 4px);
+        padding: 12px;
+        display: flex;
+        justify-content: center;
+        border: 1px solid rgba(0,0,0,0.03);
+        box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+    }
+
+    .d-pad {
+        display: grid;
+        grid-template-columns: 44px 44px 44px;
+        grid-template-rows: 44px 44px 44px;
+        gap: 6px;
+    }
+
+    .d-pad .btn-3d { width: 100%; height: 100%; }
+    .d-pad .up { grid-column: 2; grid-row: 1; border-radius: var(--radius-btn) var(--radius-btn) var(--radius-btn-inner) var(--radius-btn-inner); }
+    .d-pad .left { grid-column: 1; grid-row: 2; border-radius: var(--radius-btn) var(--radius-btn-inner) var(--radius-btn-inner) var(--radius-btn); }
+    .d-pad .center { 
+        grid-column: 2; grid-row: 2; 
+        border-radius: var(--radius-btn-inner);
+        background: #ECECEC; 
+        box-shadow: 
+            inset 0 1px 0px rgba(255,255,255,0.5), 
+            0 1px 0px rgba(0, 0, 0, 0.05),
+            0 2px 0px #D8D8D8,
+            0 3px 4px rgba(0, 0, 0, 0.03);
+    }
+    .d-pad .center:active {
+        transform: translateY(2px);
+        box-shadow: 
+            inset 0 1px 2px rgba(0,0,0,0.05), 
+            0 0 0px rgba(0, 0, 0, 0.05),
+            0 0 0px #D8D8D8,
+            0 1px 2px rgba(0, 0, 0, 0.02);
+    }
+    .d-pad .center svg { width: 12px; height: 12px; }
+    .d-pad .right { grid-column: 3; grid-row: 2; border-radius: var(--radius-btn-inner) var(--radius-btn) var(--radius-btn) var(--radius-btn-inner); }
+    .d-pad .down { grid-column: 2; grid-row: 3; border-radius: var(--radius-btn-inner) var(--radius-btn-inner) var(--radius-btn) var(--radius-btn); }
+
+    
+    .rocker-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+    }
+
+    .rocker-container {
+        display: flex;
+        flex-direction: column;
+        background: var(--btn-surface);
+        border-radius: var(--radius-btn);
+        padding: 4px;
+        
+        box-shadow: 
+            inset 0 2px 4px rgba(0,0,0,0.04),
+            0 1px 0 rgba(255,255,255,1);
+        border: 1px solid rgba(0,0,0,0.04);
+    }
+
+    .rocker-container .btn-3d {
+        height: 36px;
+        box-shadow: 
+            inset 0 1px 0px var(--btn-highlight), 
+            0 1px 0px rgba(0, 0, 0, 0.05),
+            0 2px 0px var(--btn-depth),
+            0 2px 4px rgba(0, 0, 0, 0.03);
+    }
+
+    .rocker-container .btn-3d:active {
+        transform: translateY(2px);
+        box-shadow: 
+            inset 0 1px 2px rgba(0,0,0,0.05), 
+            0 0 0px var(--btn-depth);
+    }
+
+    .rocker-container .btn-3d.top {
+        border-bottom-left-radius: 2px;
+        border-bottom-right-radius: 2px;
+        margin-bottom: 2px;
+    }
+
+    .rocker-container .btn-3d.bottom {
+        border-top-left-radius: 2px;
+        border-top-right-radius: 2px;
+    }
+
+    .rocker-label {
+        font-size: 9px;
+        color: var(--text-muted);
+        text-align: center;
+        margin-bottom: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    
+    .action-row {
+        display: flex;
+        gap: 8px;
+        margin-top: 24px;
+        padding-top: 16px;
+        border-top: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .action-row .btn-3d {
+        flex: 1;
+        flex-direction: row;
+        height: 36px;
+    }
+
+    .btn-dark {
+        background: #111 !important;
+        color: white !important;
+        --btn-highlight: rgba(255,255,255,0.15);
+        --btn-depth: #000;
+        --btn-border: #000;
+    }
+    
+    .btn-dark svg { stroke: white; }
+
+</style>
+</head>
+<body vid="6">
+
+<div class="cam-controller" vid="7">
+    <div class="cam-header" vid="8">
+        <span class="cam-header-title" vid="9">Camera System</span>
+        <div class="cam-header-status" vid="10">
+            <div class="status-dot" vid="11"></div>
+            Online
+        </div>
+    </div>
+
+    
+    <div class="control-group" vid="12">
+        <div class="group-label" vid="13">
+            <span vid="14">Pan / Tilt</span>
+            <span vid="15">Local</span>
+        </div>
+        <div class="d-pad-wrapper" vid="16">
+            <div class="d-pad" vid="17">
+                <button class="btn-3d up" aria-label="Tilt Up" vid="18">
+                    <svg viewBox="0 0 24 24" vid="19"><path d="M18 15l-6-6-6 6" vid="20"></path></svg>
+                </button>
+                <button class="btn-3d left" aria-label="Pan Left" vid="21">
+                    <svg viewBox="0 0 24 24" vid="22"><path d="M15 18l-6-6 6-6" vid="23"></path></svg>
+                </button>
+                <button class="btn-3d center" aria-label="Recenter" vid="24">
+                    <svg viewBox="0 0 24 24" vid="25"><circle cx="12" cy="12" r="3" vid="26"></circle></svg>
+                </button>
+                <button class="btn-3d right" aria-label="Pan Right" vid="27">
+                    <svg viewBox="0 0 24 24" vid="28"><path d="M9 18l6-6-6-6" vid="29"></path></svg>
+                </button>
+                <button class="btn-3d down" aria-label="Tilt Down" vid="30">
+                    <svg viewBox="0 0 24 24" vid="31"><path d="M6 9l6 6 6-6" vid="32"></path></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="control-group rocker-grid" vid="33">
+        <div vid="34">
+            <div class="rocker-label" vid="35">Zoom</div>
+            <div class="rocker-container" vid="36">
+                <button class="btn-3d top" aria-label="Zoom In" vid="37">
+                    <svg viewBox="0 0 24 24" vid="38"><path d="M12 5v14M5 12h14" vid="39"></path></svg>
+                </button>
+                <button class="btn-3d bottom" aria-label="Zoom Out" vid="40">
+                    <svg viewBox="0 0 24 24" vid="41"><path d="M5 12h14" vid="42"></path></svg>
+                </button>
+            </div>
+        </div>
+        <div vid="43">
+            <div class="rocker-label" vid="44">Focus</div>
+            <div class="rocker-container" vid="45">
+                <button class="btn-3d top" aria-label="Focus Near" vid="46">
+                    <svg viewBox="0 0 24 24" vid="47"><circle cx="12" cy="12" r="7" vid="48"></circle></svg>
+                </button>
+                <button class="btn-3d bottom" aria-label="Focus Far" vid="49">
+                    <svg viewBox="0 0 24 24" vid="50"><circle cx="12" cy="12" r="3" vid="51"></circle></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="action-row" vid="52">
+        <button class="btn-3d" vid="53">
+            <svg viewBox="0 0 24 24" style="width: 14px; height: 14px;" vid="54"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" vid="55"></path></svg>
+            <span class="btn-label" vid="56">Save Pos</span>
+        </button>
+        <button class="btn-3d btn-dark" vid="57">
+            <svg viewBox="0 0 24 24" style="width: 14px; height: 14px;" vid="58"><path d="M23 7l-7 5 7 5V7z" vid="59"></path><rect x="1" y="5" width="15" height="14" rx="2" ry="2" vid="60"></rect></svg>
+            <span class="btn-label" vid="61">Snapshot</span>
+        </button>
+    </div>
+</div>
+
+
+</body></html>

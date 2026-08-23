@@ -1,0 +1,467 @@
+<html lang="zh-CN" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Fitness Tracker</title>
+    <style vid="5">
+        :root {
+            --bg-color: #000000;
+            --text-primary: #FFFFFF;
+            --text-secondary: #888888;
+            --border-color: #333333;
+            --accent-color: #FFFFFF;
+            --surface-hover: #111111;
+            
+            --spacing-xs: 4px;
+            --spacing-s: 8px;
+            --spacing-m: 16px;
+            --spacing-l: 24px;
+            --spacing-xl: 32px;
+            
+            --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'Space Mono', 'Roboto Mono', monospace;
+            
+            --radius-pill: 999px;
+            --radius-s: 12px;
+            
+            --stroke-width: 1px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .device-wrapper {
+            width: 100%;
+            max-width: 414px; 
+            background-color: var(--bg-color);
+            padding: var(--spacing-m);
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-l);
+            position: relative;
+            padding-bottom: 80px; 
+        }
+
+        
+        .text-hero {
+            font-size: 64px;
+            font-weight: 300;
+            line-height: 1;
+            letter-spacing: -2px;
+        }
+
+        .text-h1 {
+            font-size: 24px;
+            font-weight: 400;
+            letter-spacing: -0.5px;
+        }
+
+        .text-label {
+            font-family: var(--font-main);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .text-mono {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .text-value {
+            font-size: 18px;
+            font-weight: 400;
+        }
+
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: var(--spacing-s);
+        }
+
+        .date-badge {
+            border: var(--stroke-width) solid var(--text-primary);
+            border-radius: var(--radius-pill);
+            padding: 6px 12px;
+            font-size: 11px;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .icon-btn {
+            width: 32px;
+            height: 32px;
+            border: var(--stroke-width) solid var(--text-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        
+        .hero-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            padding: var(--spacing-m) 0;
+        }
+
+        .progress-container {
+            position: relative;
+            width: 240px;
+            height: 240px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .progress-ring {
+            position: absolute;
+            transform: rotate(-90deg);
+        }
+
+        .progress-ring circle {
+            fill: transparent;
+            stroke-width: 1.5;
+        }
+
+        .progress-ring-bg {
+            stroke: #222;
+        }
+
+        .progress-ring-fill {
+            stroke: white;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 0.5s ease;
+        }
+
+        .hero-content {
+            text-align: center;
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero-sub {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-m);
+            border-top: var(--stroke-width) solid var(--border-color);
+            padding-top: var(--spacing-m);
+        }
+
+        .stat-card {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xs);
+        }
+
+        .pill-bar {
+            width: 100%;
+            height: 24px;
+            border: var(--stroke-width) solid var(--border-color);
+            border-radius: var(--radius-pill);
+            position: relative;
+            overflow: hidden;
+            margin-top: var(--spacing-s);
+        }
+
+        .pill-fill {
+            height: 100%;
+            background-color: var(--text-primary);
+            border-radius: var(--radius-pill);
+        }
+
+        
+        .workout-section {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-m);
+            margin-top: var(--spacing-s);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .table-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .table-row {
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            align-items: center;
+            padding: 16px 0;
+            border-top: var(--stroke-width) solid var(--border-color);
+            gap: var(--spacing-m);
+        }
+
+        .table-row:last-child {
+            border-bottom: var(--stroke-width) solid var(--border-color);
+        }
+
+        .row-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .row-title {
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+
+        .row-meta {
+            font-size: 11px;
+            color: var(--text-secondary);
+            font-family: var(--font-mono);
+        }
+
+        .status-pill {
+            border: var(--stroke-width) solid var(--text-secondary);
+            border-radius: var(--radius-pill);
+            padding: 4px 10px;
+            font-size: 10px;
+            color: var(--text-secondary);
+        }
+
+        .status-pill.active {
+            border-color: var(--text-primary);
+            color: var(--text-primary);
+            background: rgba(255,255,255,0.1);
+        }
+
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 414px;
+            background: linear-gradient(to top, black 80%, transparent);
+            padding: 20px 32px 32px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            opacity: 0.5;
+            transition: opacity 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-item.active {
+            opacity: 1;
+        }
+
+        .nav-icon {
+            width: 24px;
+            height: 24px;
+            border: 1px solid currentColor;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .nav-icon svg {
+            width: 12px;
+            height: 12px;
+        }
+
+        
+        .tech-marker {
+            font-family: var(--font-mono);
+            font-size: 9px;
+            color: #333;
+            position: absolute;
+        }
+
+        .tm-1 { top: 10px; right: 10px; }
+        .tm-2 { bottom: 10px; left: 10px; }
+
+    </style>
+</head>
+<body vid="6">
+
+    <div class="device-wrapper" vid="7">
+        
+        <header vid="8">
+            <div class="date-badge" vid="9">
+                <span vid="10">10月27日</span>
+            </div>
+            <div class="icon-btn" vid="11">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" vid="12">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" vid="13"></path>
+                    <circle cx="12" cy="7" r="4" vid="14"></circle>
+                </svg>
+            </div>
+        </header>
+
+        
+        <section class="hero-section" vid="15">
+            <span class="tech-marker tm-1" vid="16">DAT_V1.0</span>
+            
+            <div class="progress-container" vid="17">
+                
+                <svg class="progress-ring" width="240" height="240" vid="18">
+                    <circle class="progress-ring-bg" stroke="#1a1a1a" fill="transparent" r="110" cx="120" cy="120" vid="19"></circle>
+                    <circle class="progress-ring-fill" stroke-dasharray="691" stroke-dashoffset="172" stroke="white" fill="transparent" r="110" cx="120" cy="120" vid="20"></circle>
+                </svg>
+                
+                
+                <svg class="progress-ring" width="180" height="180" style="position: absolute;" vid="21">
+                    <circle class="progress-ring-bg" stroke="#1a1a1a" fill="transparent" r="80" cx="90" cy="90" vid="22"></circle>
+                    <circle class="progress-ring-fill" stroke-dasharray="502" stroke-dashoffset="100" stroke="#666" fill="transparent" r="80" cx="90" cy="90" vid="23"></circle>
+                </svg>
+
+                <div class="hero-content" vid="24">
+                    <div class="text-label" vid="25">今日活动</div>
+                    <div class="text-hero" vid="26">78<span style="font-size: 24px" vid="27">%</span></div>
+                    <div class="hero-sub" vid="28">目标达成</div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="stats-grid" vid="29">
+            <div class="stat-card" vid="30">
+                <div class="text-label" vid="31">CALORIES • 消耗</div>
+                <div class="text-value" vid="32">1,240 <span style="font-size: 12px; color: #888" vid="33">KCAL</span></div>
+                <div class="pill-bar" vid="34">
+                    <div class="pill-fill" style="width: 65%" vid="35"></div>
+                </div>
+                <div class="text-mono" style="margin-top: 4px; font-size: 10px;" vid="36">TARGET: 2000</div>
+            </div>
+            
+            <div class="stat-card" vid="37">
+                <div class="text-label" vid="38">HEART RATE • 心率</div>
+                <div class="text-value" vid="39">122 <span style="font-size: 12px; color: #888" vid="40">BPM</span></div>
+                <div class="pill-bar" style="border-color: #333;" vid="41">
+                    
+                    <div class="pill-fill" style="width: 12px; position: absolute; left: 60%; background: #666" vid="42"></div>
+                </div>
+                <div class="text-mono" style="margin-top: 4px; font-size: 10px;" vid="43">ZONE 3 • AEROBIC</div>
+            </div>
+        </section>
+
+        
+        <section class="workout-section" vid="44">
+            <div class="section-header" vid="45">
+                <div vid="46">
+                    <div class="text-label" vid="47">RECORD • 记录</div>
+                    <div class="text-h1" vid="48">最近锻炼</div>
+                </div>
+                <div class="icon-btn" style="width: 24px; height: 24px; border-color: #333;" vid="49">
+                    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" vid="50">
+                        <line x1="12" y1="5" x2="12" y2="19" vid="51"></line>
+                        <line x1="5" y1="12" x2="19" y2="12" vid="52"></line>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="table-container" vid="53">
+                
+                <div class="table-row" vid="54">
+                    <div class="row-info" vid="55">
+                        <span class="row-title" vid="56">晨间跑步</span>
+                        <span class="row-meta" vid="57">06:30 AM • 5.2 KM</span>
+                    </div>
+                    <div class="row-info" style="align-items: flex-end" vid="58">
+                        <span class="text-value" style="font-size: 14px;" vid="59">420</span>
+                        <span class="row-meta" vid="60">KCAL</span>
+                    </div>
+                    <div class="status-pill active" vid="61">
+                        COMPLETED
+                    </div>
+                </div>
+
+                
+                <div class="table-row" vid="62">
+                    <div class="row-info" vid="63">
+                        <span class="row-title" vid="64">力量训练</span>
+                        <span class="row-meta" vid="65">YESTERDAY • 45 MIN</span>
+                    </div>
+                    <div class="row-info" style="align-items: flex-end" vid="66">
+                        <span class="text-value" style="font-size: 14px;" vid="67">310</span>
+                        <span class="row-meta" vid="68">KCAL</span>
+                    </div>
+                    <div class="status-pill" vid="69">
+                        DONE
+                    </div>
+                </div>
+
+                
+                <div class="table-row" vid="70">
+                    <div class="row-info" vid="71">
+                        <span class="row-title" vid="72">HIIT 核心</span>
+                        <span class="row-meta" vid="73">20 OCT • 30 MIN</span>
+                    </div>
+                    <div class="row-info" style="align-items: flex-end" vid="74">
+                        <span class="text-value" style="font-size: 14px;" vid="75">280</span>
+                        <span class="row-meta" vid="76">KCAL</span>
+                    </div>
+                    <div class="status-pill" vid="77">
+                        DONE
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    
+    <nav class="bottom-nav" vid="78">
+        <div class="nav-item active" vid="79">
+            <div class="nav-icon" vid="80"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" vid="81"><rect x="3" y="3" width="7" height="7" vid="82"></rect><rect x="14" y="3" width="7" height="7" vid="83"></rect><rect x="14" y="14" width="7" height="7" vid="84"></rect><rect x="3" y="14" width="7" height="7" vid="85"></rect></svg></div>
+        </div>
+        <div class="nav-item" vid="86">
+            <div class="nav-icon" style="border-color: #444; color: #444" vid="87"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" vid="88"><circle cx="12" cy="12" r="10" vid="89"></circle><polyline points="12 6 12 12 16 14" vid="90"></polyline></svg></div>
+        </div>
+        <div class="nav-item" vid="91">
+            <div class="nav-icon" style="border-color: #444; color: #444" vid="92"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" vid="93"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" vid="94"></path><circle cx="12" cy="7" r="4" vid="95"></circle></svg></div>
+        </div>
+    </nav>
+
+
+</body></html>

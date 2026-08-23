@@ -1,0 +1,345 @@
+<html vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Sonora</title>
+    <style vid="5">
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f4f1ed;
+            color: #b23a1d;
+            width: 100%;
+            height: 100vh;
+        }
+        
+        .app-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            padding: 16px;
+            border-bottom: 1px solid #b23a1d;
+        }
+        
+        .logo {
+            font-size: 14px;
+            font-weight: bold;
+        }
+        
+        .page-indicator {
+            font-size: 14px;
+            font-weight: normal;
+        }
+        
+        .main-title {
+            padding: 20px 16px;
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1;
+            border-bottom: 1px solid #b23a1d;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 16px;
+            font-size: 12px;
+            border-bottom: 1px solid #b23a1d;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .nav-links a {
+            color: #b23a1d;
+            text-decoration: none;
+        }
+        
+        .action-links {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .action-links a {
+            color: #b23a1d;
+            text-decoration: none;
+        }
+        
+        .tagline {
+            padding: 24px 16px;
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1.2;
+            text-align: center;
+            border-bottom: 1px solid #b23a1d;
+        }
+        
+        .featured-album {
+            padding: 16px;
+            border-bottom: 1px solid #b23a1d;
+        }
+        
+        .featured-album img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+        
+        .album-info {
+            position: absolute;
+            background: #f4f1ed;
+            padding: 12px;
+            border: 1px solid #b23a1d;
+            width: 150px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+        
+        .album-info h3 {
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+        
+        .album-info p {
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+        
+        .album-info .year {
+            font-size: 16px;
+            margin: 8px 0;
+        }
+        
+        .album-info button {
+            background: none;
+            border: none;
+            color: #b23a1d;
+            text-decoration: underline;
+            font-size: 12px;
+            cursor: pointer;
+            padding: 4px 0;
+        }
+        
+        .section-title {
+            padding: 16px;
+            font-size: 16px;
+            font-weight: bold;
+            text-align: center;
+            border-bottom: 1px solid #b23a1d;
+        }
+        
+        .artists-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+            padding: 2px;
+        }
+        
+        .artist-card {
+            position: relative;
+            aspect-ratio: 1;
+        }
+        
+        .artist-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .artist-card:nth-child(1), .artist-card:nth-child(2), .artist-card:nth-child(3) {
+            border: 1px solid #b23a1d;
+        }
+        
+        .artist-card:nth-child(4), .artist-card:nth-child(5), .artist-card:nth-child(6) {
+            border: 1px solid #b23a1d;
+        }
+        
+        .artist-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 4px;
+            font-size: 10px;
+            color: #b23a1d;
+            background-color: #f4f1ed;
+        }
+        
+        .artist-name {
+            font-weight: bold;
+        }
+        
+        .artist-genre {
+            font-size: 8px;
+        }
+        
+        .now-playing {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #f4f1ed;
+            border-top: 1px solid #b23a1d;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .track-info {
+            flex: 1;
+        }
+        
+        .track-title {
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .track-artist {
+            font-size: 12px;
+        }
+        
+        .controls {
+            display: flex;
+            gap: 16px;
+        }
+        
+        .control-btn {
+            background: none;
+            border: none;
+            color: #b23a1d;
+            cursor: pointer;
+        }
+        
+        .featured-container {
+            position: relative;
+        }
+    </style>
+
+  <style type="text/css">
+/*! tailwindcss v4.1.11 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-rotate-x:initial;--tw-rotate-y:initial;--tw-rotate-z:initial;--tw-skew-x:initial;--tw-skew-y:initial;--tw-border-style:solid}}}@layer theme{:root,:host{--font-sans:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring{outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab,currentcolor 50%,transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.flex{display:flex}.transform{transform:var(--tw-rotate-x,)var(--tw-rotate-y,)var(--tw-rotate-z,)var(--tw-skew-x,)var(--tw-skew-y,)}.border{border-style:var(--tw-border-style);border-width:1px}}@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}
+  </style></head>
+<body vid="6">
+    <div class="app-container" vid="7">
+        <header class="header" vid="8">
+            <div class="logo" vid="9">[ HOME ]</div>
+            <div class="page-indicator" vid="10">[ 01 / 06 ]</div>
+        </header>
+        
+        <h1 class="main-title" vid="11">Sonora</h1>
+        
+        <nav class="navigation" vid="12">
+            <div class="nav-links" vid="13">
+                <a href="#" vid="14">ARTISTS</a> / 
+                <a href="#" vid="15">PLAYLISTS</a> / 
+                <a href="#" vid="16">ABOUT</a> / 
+                <a href="#" vid="17">CATEGORIES</a>
+            </div>
+            <div class="action-links" vid="18">
+                <a href="#" vid="19">CONTACT</a> / 
+                <a href="#" vid="20">SEARCH</a>
+            </div>
+        </nav>
+        
+        <div class="tagline" vid="21">
+            [ WE'RE A MUSIC DISCOVERY PLATFORM THAT CHAMPIONS INDEPENDENT ARTISTS, UNIQUE SOUNDS AND MUSICAL CRAFTSMANSHIP ]
+        </div>
+        
+        <div class="featured-container" vid="22">
+            <div class="featured-album" vid="23">
+                <img src="https://images.unsplash.com/photo-1511735111819-9a3f7709049c?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Featured Album" vid="24">
+                <div class="album-info" vid="25">
+                    <h3 vid="26">ALBUM SPOTLIGHT</h3>
+                    <p vid="27">[ 04 ]</p>
+                    <p class="year" vid="28">2023</p>
+                    <button vid="29">LISTEN NOW</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section-title" vid="30">ARTISTS</div>
+        
+        <div class="artists-grid" vid="31">
+            <div class="artist-card" vid="32">
+                <img src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80" alt="Artist 1" vid="33">
+                <div class="artist-info" vid="34">
+                    <div class="artist-name" vid="35">LUNA WAVES</div>
+                    <div class="artist-genre" vid="36">• DREAM POP •</div>
+                </div>
+            </div>
+            <div class="artist-card" vid="37">
+                <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80" alt="Artist 2" vid="38">
+                <div class="artist-info" vid="39">
+                    <div class="artist-name" vid="40">MOUNTAIN ECHO</div>
+                    <div class="artist-genre" vid="41">• FOLK •</div>
+                </div>
+            </div>
+            <div class="artist-card" vid="42">
+                <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80" alt="Artist 3" vid="43">
+                <div class="artist-info" vid="44">
+                    <div class="artist-name" vid="45">NEON PULSE</div>
+                    <div class="artist-genre" vid="46">• SYNTH •</div>
+                </div>
+            </div>
+            <div class="artist-card" vid="47">
+                <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80" alt="Artist 4" vid="48">
+                <div class="artist-info" vid="49">
+                    <div class="artist-name" vid="50">MARBLE TONES</div>
+                    <div class="artist-genre" vid="51">• AMBIENT •</div>
+                </div>
+            </div>
+            <div class="artist-card" vid="52">
+                <img src="https://images.unsplash.com/photo-1501612780327-45045538702b?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80" alt="Artist 5" vid="53">
+                <div class="artist-info" vid="54">
+                    <div class="artist-name" vid="55">VELVET HOURS</div>
+                    <div class="artist-genre" vid="56">• INDIE ROCK •</div>
+                </div>
+            </div>
+            <div class="artist-card" vid="57">
+                <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=500&amp;q=80" alt="Artist 6" vid="58">
+                <div class="artist-info" vid="59">
+                    <div class="artist-name" vid="60">AZURE MIST</div>
+                    <div class="artist-genre" vid="61">• ELECTRONIC •</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="now-playing" vid="62">
+            <div class="track-info" vid="63">
+                <div class="track-title" vid="64">Midnight Cascade</div>
+                <div class="track-artist" vid="65">Luna Waves</div>
+            </div>
+            <div class="controls" vid="66">
+                <button class="control-btn" vid="67">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" vid="68">
+                        <polygon points="19 20 9 12 19 4 19 20" vid="69"></polygon>
+                        <line x1="5" y1="19" x2="5" y2="5" vid="70"></line>
+                    </svg>
+                </button>
+                <button class="control-btn" vid="71">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" vid="72">
+                        <polygon points="5 4 15 12 5 20 5 4" vid="73"></polygon>
+                        <line x1="19" y1="5" x2="19" y2="19" vid="74"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+</body></html>

@@ -1,0 +1,183 @@
+<html vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    
+    <style vid="5">
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0.03em;
+        }
+        
+        .gradient-1 {
+            background: linear-gradient(90deg, rgba(255,139,56,0.4) 0%, rgba(209,87,87,0.4) 100%);
+        }
+        
+        .gradient-2 {
+            background: linear-gradient(90deg, rgba(255,105,180,0.4) 0%, rgba(73,197,182,0.4) 100%);
+        }
+        
+        .gradient-3 {
+            background: linear-gradient(90deg, rgba(255,165,0,0.4) 0%, rgba(255,99,71,0.4) 100%);
+        }
+        
+        .gradient-4 {
+            background: linear-gradient(90deg, rgba(138,43,226,0.4) 0%, rgba(75,0,130,0.4) 100%);
+        }
+        
+        .sound-dot {
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+        
+        .sound-dot:active {
+            transform: scale(1.5);
+            opacity: 0.8;
+        }
+        
+        .path-line {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: dash 2s linear forwards;
+        }
+        
+        @keyframes dash {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+    </style>
+
+  <style type="text/css">
+/*! tailwindcss v4.1.11 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-rotate-x:initial;--tw-rotate-y:initial;--tw-rotate-z:initial;--tw-skew-x:initial;--tw-skew-y:initial;--tw-space-y-reverse:0;--tw-space-x-reverse:0;--tw-border-style:solid;--tw-font-weight:initial;--tw-tracking:initial}}}@layer theme{:root,:host{--font-sans:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--color-gray-200:oklch(92.8% .006 264.531);--color-gray-300:oklch(87.2% .01 258.338);--color-gray-500:oklch(55.1% .027 264.364);--color-gray-700:oklch(37.3% .034 259.733);--color-white:#fff;--spacing:.25rem;--container-md:28rem;--text-xs:.75rem;--text-xs--line-height:calc(1/.75);--text-sm:.875rem;--text-sm--line-height:calc(1.25/.875);--text-lg:1.125rem;--text-lg--line-height:calc(1.75/1.125);--font-weight-medium:500;--tracking-wider:.05em;--radius-sm:.25rem;--default-transition-duration:.15s;--default-transition-timing-function:cubic-bezier(.4,0,.2,1);--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring{outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab,currentcolor 50%,transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.absolute{position:absolute}.relative{position:relative}.top-0{top:calc(var(--spacing)*0)}.left-0{left:calc(var(--spacing)*0)}.mx-auto{margin-inline:auto}.mb-1{margin-bottom:calc(var(--spacing)*1)}.mb-6{margin-bottom:calc(var(--spacing)*6)}.flex{display:flex}.h-5{height:calc(var(--spacing)*5)}.h-6{height:calc(var(--spacing)*6)}.h-10{height:calc(var(--spacing)*10)}.h-12{height:calc(var(--spacing)*12)}.h-24{height:calc(var(--spacing)*24)}.h-full{height:100%}.h-screen{height:100vh}.min-h-screen{min-height:100vh}.w-5{width:calc(var(--spacing)*5)}.w-6{width:calc(var(--spacing)*6)}.w-10{width:calc(var(--spacing)*10)}.w-12{width:calc(var(--spacing)*12)}.w-full{width:100%}.max-w-md{max-width:var(--container-md)}.flex-1{flex:1}.transform{transform:var(--tw-rotate-x,)var(--tw-rotate-y,)var(--tw-rotate-z,)var(--tw-skew-x,)var(--tw-skew-y,)}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-between{justify-content:space-between}.justify-center{justify-content:center}:where(.space-y-8>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing)*8)*var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing)*8)*calc(1 - var(--tw-space-y-reverse)))}:where(.space-x-4>:not(:last-child)){--tw-space-x-reverse:0;margin-inline-start:calc(calc(var(--spacing)*4)*var(--tw-space-x-reverse));margin-inline-end:calc(calc(var(--spacing)*4)*calc(1 - var(--tw-space-x-reverse)))}.overflow-auto{overflow:auto}.overflow-hidden{overflow:hidden}.rounded-full{border-radius:3.40282e38px}.rounded-sm{border-radius:var(--radius-sm)}.border{border-style:var(--tw-border-style);border-width:1px}.border-t{border-top-style:var(--tw-border-style);border-top-width:1px}.border-b{border-bottom-style:var(--tw-border-style);border-bottom-width:1px}.border-gray-200{border-color:var(--color-gray-200)}.border-gray-300{border-color:var(--color-gray-300)}.bg-white{background-color:var(--color-white)}.p-4{padding:calc(var(--spacing)*4)}.p-5{padding:calc(var(--spacing)*5)}.px-2{padding-inline:calc(var(--spacing)*2)}.px-5{padding-inline:calc(var(--spacing)*5)}.py-1{padding-block:calc(var(--spacing)*1)}.py-4{padding-block:calc(var(--spacing)*4)}.text-center{text-align:center}.text-lg{font-size:var(--text-lg);line-height:var(--tw-leading,var(--text-lg--line-height))}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.text-xs{font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height))}.font-medium{--tw-font-weight:var(--font-weight-medium);font-weight:var(--font-weight-medium)}.tracking-wider{--tw-tracking:var(--tracking-wider);letter-spacing:var(--tracking-wider)}.text-gray-500{color:var(--color-gray-500)}.text-gray-700{color:var(--color-gray-700)}.uppercase{text-transform:uppercase}.transition{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,opacity,box-shadow,transform,translate,scale,rotate,filter,-webkit-backdrop-filter,backdrop-filter,display,visibility,content-visibility,overlay,pointer-events;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}}@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-space-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-space-x-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}
+  </style></head>
+<body class="bg-white min-h-screen" vid="6">
+    <div class="max-w-md mx-auto h-screen flex flex-col" vid="7">
+        <!-- Header -->
+        <header class="border-b border-gray-200 py-4 px-5" vid="8">
+            <h1 class="text-center text-lg tracking-wider font-medium uppercase" vid="9">CHROMATIC SOUND</h1>
+        </header>
+        
+        <!-- Main Content -->
+        <main class="flex-1 overflow-auto p-5" vid="10">
+            <!-- Instruction Text -->
+            <div class="mb-6" vid="11">
+                <p class="text-xs uppercase tracking-wider text-gray-500 mb-1" vid="12">CREATE WITH COLOR</p>
+                <p class="text-sm text-gray-700" vid="13">Touch and drag across gradients to create sound patterns</p>
+            </div>
+            
+            <!-- Sound Panels -->
+            <div class="space-y-8" vid="14">
+                <!-- Panel 1: Texture -->
+                <div class="border border-gray-200 rounded-sm" vid="15">
+                    <div class="flex justify-between px-2 py-1 border-b border-gray-200" vid="16">
+                        <span class="text-xs uppercase tracking-wider" vid="17">TEXTURE</span>
+                        <span class="text-xs uppercase tracking-wider" vid="18">SMOOTH</span>
+                    </div>
+                    <div class="relative h-24 gradient-1 overflow-hidden" vid="19">
+                        <svg class="w-full h-full absolute top-0 left-0" viewBox="0 0 400 100" vid="20">
+                            <path class="path-line" d="M 0,50 C 100,20 150,80 400,30" fill="none" stroke="black" stroke-width="1" vid="21"></path>
+                            <circle class="sound-dot" cx="300" cy="35" r="5" fill="black" vid="22"></circle>
+                        </svg>
+                    </div>
+                </div>
+                
+                <!-- Panel 2: Rhythm -->
+                <div class="border border-gray-200 rounded-sm" vid="23">
+                    <div class="flex justify-between px-2 py-1 border-b border-gray-200" vid="24">
+                        <span class="text-xs uppercase tracking-wider" vid="25">SPARSE</span>
+                        <span class="text-xs uppercase tracking-wider" vid="26">DENSE</span>
+                    </div>
+                    <div class="relative h-24 gradient-2 overflow-hidden" vid="27">
+                        <svg class="w-full h-full absolute top-0 left-0" viewBox="0 0 400 100" vid="28">
+                            <circle class="sound-dot" cx="50" cy="30" r="4" fill="black" vid="29"></circle>
+                            <circle class="sound-dot" cx="150" cy="70" r="4" fill="black" vid="30"></circle>
+                            <circle class="sound-dot" cx="220" cy="40" r="4" fill="black" vid="31"></circle>
+                            <circle class="sound-dot" cx="270" cy="60" r="4" fill="black" vid="32"></circle>
+                            <circle class="sound-dot" cx="290" cy="30" r="4" fill="black" vid="33"></circle>
+                            <circle class="sound-dot" cx="320" cy="50" r="4" fill="black" vid="34"></circle>
+                            <circle class="sound-dot" cx="350" cy="40" r="4" fill="black" vid="35"></circle>
+                        </svg>
+                    </div>
+                </div>
+                
+                <!-- Panel 3: Harmony -->
+                <div class="border border-gray-200 rounded-sm" vid="36">
+                    <div class="flex justify-between px-2 py-1 border-b border-gray-200" vid="37">
+                        <span class="text-xs uppercase tracking-wider" vid="38">CONSONANT</span>
+                        <span class="text-xs uppercase tracking-wider" vid="39">DISSONANT</span>
+                    </div>
+                    <div class="relative h-24 gradient-3 overflow-hidden" vid="40">
+                        <svg class="w-full h-full absolute top-0 left-0" viewBox="0 0 400 100" vid="41">
+                            <ellipse cx="100" cy="50" rx="50" ry="20" fill="none" stroke="black" stroke-width="1" vid="42"></ellipse>
+                            <path class="path-line" d="M 250,50 C 270,30 290,70 320,50" fill="none" stroke="black" stroke-width="1" stroke-dasharray="5,5" vid="43"></path>
+                        </svg>
+                    </div>
+                </div>
+                
+                <!-- Panel 4: Motion -->
+                <div class="border border-gray-200 rounded-sm" vid="44">
+                    <div class="flex justify-between px-2 py-1 border-b border-gray-200" vid="45">
+                        <span class="text-xs uppercase tracking-wider" vid="46">STATIC</span>
+                        <span class="text-xs uppercase tracking-wider" vid="47">FLOWING</span>
+                    </div>
+                    <div class="relative h-24 gradient-4 overflow-hidden" vid="48">
+                        <svg class="w-full h-full absolute top-0 left-0" viewBox="0 0 400 100" vid="49">
+                            <line x1="20" y1="50" x2="120" y2="50" stroke="black" stroke-width="1" vid="50"></line>
+                            <circle class="sound-dot" cx="70" cy="50" r="5" fill="black" vid="51"></circle>
+                            <path class="path-line" d="M 200,50 C 220,30 240,70 260,30 C 280,10 300,50 350,40" fill="none" stroke="black" stroke-width="1" stroke-dasharray="3,3" vid="52"></path>
+                            <circle class="sound-dot" cx="350" cy="40" r="5" fill="black" vid="53"></circle>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Control Bar -->
+        <footer class="border-t border-gray-200 p-4" vid="54">
+            <div class="flex justify-between items-center" vid="55">
+                <button class="w-12 h-12 rounded-full border border-gray-300 flex items-center justify-center" vid="56">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="57">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" vid="58"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" vid="59"></path>
+                    </svg>
+                </button>
+                
+                <div class="flex space-x-4" vid="60">
+                    <button class="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center" vid="61">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="62">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4v16m8-8H4" vid="63"></path>
+                        </svg>
+                    </button>
+                    <button class="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center" vid="64">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="65">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" vid="66"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <script vid="67">
+        // Simple interaction for demo purposes
+        document.addEventListener('DOMContentLoaded', function() {
+            const gradients = document.querySelectorAll('.gradient-1, .gradient-2, .gradient-3, .gradient-4');
+            
+            gradients.forEach(gradient => {
+                gradient.addEventListener('touchmove', function(e) {
+                    e.preventDefault();
+                    // Would implement actual sound generation here
+                });
+                
+                gradient.addEventListener('mousemove', function(e) {
+                    if (e.buttons === 1) {
+                        // Would implement actual sound generation here
+                    }
+                });
+            });
+        });
+    </script>
+
+</body></html>

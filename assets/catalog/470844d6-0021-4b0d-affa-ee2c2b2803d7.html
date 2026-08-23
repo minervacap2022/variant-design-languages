@@ -1,0 +1,556 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Aura - Sticker Drawer</title>
+    
+    <style vid="5">
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+
+        :root {
+            --bg-paper: #F2EBE3;
+            --text-dark: #3E312B;
+            --text-muted: #8A7A71;
+            --text-faint: #C4B9B1;
+            
+            --accent-terra: #C18C74;
+            --accent-sand: #D4C3B3;
+            --accent-sage: #B4B9A6;
+            --accent-dusty-blue: #A9B7C0;
+            --accent-rose: #D9A7A7;
+            --accent-mustard: #D9B382;
+            --accent-olive: #9A9E81;
+            --accent-blush: #E6C5C5;
+            
+            --card-white: #FAF8F5;
+            --pure-white: #FFFFFF;
+            
+            --shadow-soft: 0 8px 24px rgba(62, 49, 43, 0.06);
+            --shadow-crisp: 0 2px 8px rgba(62, 49, 43, 0.08);
+            --shadow-float: 0 20px 40px rgba(62, 49, 43, 0.12);
+            
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Inter', sans-serif;
+            --font-script: 'Caveat', cursive;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: #E5E0D8; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: var(--font-sans);
+            color: var(--text-dark);
+            margin: 0;
+        }
+
+        #app-container {
+            width: 375px; 
+            height: 812px;
+            background-color: var(--bg-paper);
+            position: relative;
+            overflow: hidden;
+            border-radius: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        
+        .paper-texture {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.45;
+            mix-blend-mode: multiply;
+            z-index: 0;
+        }
+
+        .canvas-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: linear-gradient(to bottom, rgba(138, 122, 113, 0.08) 1px, transparent 1px);
+            background-size: 100% 32px;
+            z-index: 1;
+        }
+
+        .background-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 60px 24px;
+            z-index: 2;
+        }
+
+        .bg-polaroid {
+            position: absolute;
+            top: 80px;
+            left: 30px;
+            background: var(--pure-white);
+            padding: 10px 10px 32px 10px;
+            width: 180px;
+            box-shadow: var(--shadow-soft);
+            transform: rotate(-4deg);
+            opacity: 0.8;
+        }
+        
+        .bg-polaroid img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            filter: sepia(0.1) contrast(0.9);
+        }
+
+        .bg-text {
+            position: absolute;
+            top: 280px;
+            right: 40px;
+            font-family: var(--font-script);
+            font-size: 22px;
+            color: var(--text-dark);
+            transform: rotate(2deg);
+            opacity: 0.7;
+        }
+
+        .canvas-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(62, 49, 43, 0.15);
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+            z-index: 10;
+            transition: opacity 0.3s ease;
+        }
+
+        
+        .bottom-sheet {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 65%;
+            background: rgba(250, 248, 245, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 32px 32px 0 0;
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-float);
+            border-top: 1px solid rgba(255, 255, 255, 0.8);
+            border-left: 1px solid rgba(255, 255, 255, 0.4);
+            border-right: 1px solid rgba(255, 255, 255, 0.4);
+            transform: translateY(0); 
+        }
+
+        
+        .sheet-header {
+            padding: 16px 20px 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .drag-handle {
+            width: 40px;
+            height: 4px;
+            background: rgba(138, 122, 113, 0.3);
+            border-radius: 2px;
+            margin-bottom: 20px;
+        }
+
+        
+        .category-tabs {
+            display: flex;
+            gap: 8px;
+            width: 100%;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            scrollbar-width: none; 
+        }
+        .category-tabs::-webkit-scrollbar {
+            display: none; 
+        }
+
+        .tab-pill {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-muted);
+            white-space: nowrap;
+            cursor: pointer;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .tab-pill.active {
+            background: var(--pure-white);
+            color: var(--text-dark);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .tab-pill:not(.active):hover {
+            background: rgba(255,255,255,0.4);
+        }
+
+        
+        .sticker-scroll-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px 24px;
+            scrollbar-width: none;
+        }
+        .sticker-scroll-area::-webkit-scrollbar {
+            display: none;
+        }
+
+        .sticker-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px 12px;
+            padding-bottom: 20px;
+        }
+
+        .sticker-cell {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            cursor: grab;
+            border-radius: 12px;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .sticker-cell:hover {
+            background: rgba(255,255,255,0.5);
+            transform: scale(1.05);
+        }
+
+        
+        
+        
+        .blob {
+            width: 54px;
+            height: 54px;
+            mix-blend-mode: multiply;
+            opacity: 0.9;
+            transition: transform 0.2s ease;
+            position: absolute;
+        }
+        
+        .blob-1 { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; }
+        .blob-2 { border-radius: 50% 50% 30% 70% / 60% 40% 70% 40%; }
+        .blob-3 { border-radius: 60% 40% 50% 50% / 40% 60% 50% 50%; }
+        .blob-4 { border-radius: 30% 70% 50% 50% / 50% 40% 60% 50%; }
+        .blob-5 { border-radius: 45% 55% 40% 60% / 55% 45% 60% 40%; }
+
+        .bg-terra { background-color: var(--accent-terra); }
+        .bg-sage { background-color: var(--accent-sage); }
+        .bg-blue { background-color: var(--accent-dusty-blue); }
+        .bg-rose { background-color: var(--accent-rose); }
+        .bg-mustard { background-color: var(--accent-mustard); }
+        .bg-olive { background-color: var(--accent-olive); }
+        .bg-blush { background-color: var(--accent-blush); }
+
+        
+        .icon-overlay {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            stroke: var(--pure-white);
+            stroke-width: 1.5;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            z-index: 2;
+        }
+
+        .icon-dark {
+            stroke: var(--text-dark);
+            opacity: 0.8;
+        }
+
+        .icon-solid {
+            fill: var(--pure-white);
+            stroke: none;
+        }
+
+        
+        .torn-scrap {
+            width: 56px;
+            height: 56px;
+            background: var(--pure-white);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .scrap-1 {
+            clip-path: polygon(5% 0%, 95% 5%, 100% 90%, 90% 100%, 0% 95%, 5% 50%);
+            background: #FDFBF7;
+        }
+        
+        .scrap-2 {
+            clip-path: polygon(0% 10%, 100% 0%, 95% 100%, 5% 90%);
+            background: var(--card-white);
+            width: 48px;
+            height: 60px;
+        }
+
+        .scrap-text {
+            font-family: var(--font-script);
+            font-size: 14px;
+            color: var(--text-dark);
+            transform: rotate(-10deg);
+        }
+
+        
+        .masking-tape {
+            height: 18px;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(0,0,0,0.03);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tape-1 {
+            width: 64px;
+            background: rgba(212, 195, 179, 0.4); 
+            clip-path: polygon(0% 0%, 100% 5%, 98% 100%, 2% 95%);
+        }
+
+        .tape-2 {
+            width: 50px;
+            background-image: repeating-linear-gradient(45deg, transparent, transparent 5px, rgba(193, 140, 116, 0.15) 5px, rgba(193, 140, 116, 0.15) 10px);
+            clip-path: polygon(5% 0%, 100% 0%, 95% 100%, 0% 100%);
+        }
+        
+        .tape-3 {
+            width: 56px;
+            height: 24px;
+            background: rgba(180, 185, 166, 0.4); 
+            clip-path: polygon(2% 5%, 98% 0%, 100% 95%, 0% 100%);
+        }
+
+        
+        .mini-polaroid {
+            width: 44px;
+            height: 52px;
+            background: var(--pure-white);
+            padding: 3px 3px 10px 3px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        .mini-polaroid-img {
+            width: 100%;
+            height: 100%;
+            background: var(--accent-sand);
+        }
+
+        
+        .sheet-footer {
+            padding: 16px 24px 32px;
+            background: linear-gradient(to top, rgba(250, 248, 245, 0.95) 50%, rgba(250, 248, 245, 0));
+            flex-shrink: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .btn-close {
+            background-color: var(--text-dark);
+            color: var(--pure-white);
+            border: none;
+            padding: 14px 32px;
+            border-radius: 24px;
+            font-family: var(--font-sans);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(62, 49, 43, 0.15);
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: 100%;
+            max-width: 200px;
+        }
+
+        .btn-close:active {
+            transform: scale(0.96);
+            box-shadow: 0 2px 6px rgba(62, 49, 43, 0.1);
+        }
+
+    </style>
+</head>
+<body vid="6">
+
+    <div id="app-container" vid="7">
+        
+        
+        <svg class="paper-texture" vid="8">
+            <filter id="noise-filter" vid="9">
+                <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" vid="10"></feTurbulence>
+                <feColorMatrix type="matrix" values="1 0 0 0 0, 0 1 0 0 0, 0 0 1 0 0, 0 0 0 0.04 0" vid="11"></feColorMatrix>
+            </filter>
+            <rect width="100%" height="100%" filter="url(#noise-filter)" vid="12"></rect>
+        </svg>
+        <div class="canvas-lines" vid="13"></div>
+
+        
+        <div class="background-content" vid="14">
+            <div class="bg-polaroid" vid="15">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500&amp;q=80" alt="Beach memory" vid="16">
+            </div>
+            <div class="bg-text" vid="17">
+                Summer breeze...
+            </div>
+        </div>
+
+        
+        <div class="canvas-overlay" vid="18"></div>
+
+        
+        <div class="bottom-sheet" vid="19">
+            
+            
+            <div class="sheet-header" vid="20">
+                <div class="drag-handle" vid="21"></div>
+                <div class="category-tabs" vid="22">
+                    <div class="tab-pill active" vid="23">감정 &amp; 에셋</div>
+                    <div class="tab-pill" vid="24">테이프</div>
+                    <div class="tab-pill" vid="25">조각 메모</div>
+                    <div class="tab-pill" vid="26">프레임</div>
+                </div>
+            </div>
+
+            
+            <div class="sticker-scroll-area" vid="27">
+                <div class="sticker-grid" vid="28">
+                    
+                    
+                    <div class="sticker-cell" vid="29">
+                        <div class="blob blob-1 bg-terra" style="transform: rotate(15deg) scale(0.9);" vid="30"></div>
+                    </div>
+                    <div class="sticker-cell" vid="31">
+                        <div class="blob blob-2 bg-sage" style="transform: rotate(-10deg);" vid="32"></div>
+                        <svg class="icon-overlay" viewBox="0 0 24 24" vid="33">
+                            <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" vid="34"></path>
+                            <path d="M9 10h.01M15 10h.01" vid="35"></path>
+                            <path d="M9.5 15a3.5 3.5 0 0 0 5 0" vid="36"></path>
+                        </svg>
+                    </div>
+                    <div class="sticker-cell" vid="37">
+                        <div class="blob blob-3 bg-blue" style="transform: rotate(45deg);" vid="38"></div>
+                        <svg class="icon-overlay" viewBox="0 0 24 24" vid="39">
+                            <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" vid="40"></path>
+                            <path d="M8 14s1.5 2 4 2 4-2 4-2" vid="41"></path>
+                            <line x1="9" y1="9" x2="9.01" y2="9" vid="42"></line>
+                            <line x1="15" y1="9" x2="15.01" y2="9" vid="43"></line>
+                        </svg>
+                    </div>
+                    <div class="sticker-cell" vid="44">
+                        <div class="blob blob-4 bg-rose" style="transform: rotate(-25deg) scale(0.85);" vid="45"></div>
+                        <svg class="icon-overlay icon-solid" viewBox="0 0 24 24" style="fill: rgba(255,255,255,0.7);" vid="46">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" vid="47"></path>
+                        </svg>
+                    </div>
+
+                    
+                    <div class="sticker-cell" vid="48">
+                        <div class="blob blob-5 bg-mustard" style="transform: rotate(60deg);" vid="49"></div>
+                        <svg class="icon-overlay icon-dark" viewBox="0 0 24 24" vid="50">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" vid="51"></polygon>
+                        </svg>
+                    </div>
+                    <div class="sticker-cell" vid="52">
+                        <div class="blob blob-1 bg-olive" style="transform: rotate(-5deg) scale(0.9);" vid="53"></div>
+                        <svg class="icon-overlay" viewBox="0 0 24 24" vid="54">
+                            <path d="M12 2L3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" vid="55"></path>
+                        </svg>
+                    </div>
+                    <div class="sticker-cell" vid="56">
+                        <div class="blob blob-2 bg-blush" style="transform: rotate(80deg);" vid="57"></div>
+                        <svg class="icon-overlay" viewBox="0 0 24 24" vid="58">
+                            <path d="M17.5 19c2.5 0 4.5-2 4.5-4.5a4.5 4.5 0 0 0-8.25-2.5A5.5 5.5 0 0 0 3 13.5C3 16.5 5.5 19 8.5 19h9z" vid="59"></path>
+                        </svg>
+                    </div>
+                    <div class="sticker-cell" vid="60">
+                        <div class="blob blob-3 bg-sand" style="transform: rotate(-40deg) scale(1.1); opacity: 0.5;" vid="61"></div>
+                        <svg class="icon-overlay icon-dark" viewBox="0 0 24 24" vid="62">
+                            <circle cx="12" cy="12" r="10" vid="63"></circle>
+                            <line x1="12" y1="8" x2="12" y2="16" vid="64"></line>
+                            <line x1="8" y1="12" x2="16" y2="12" vid="65"></line>
+                        </svg>
+                    </div>
+
+                    
+                    <div class="sticker-cell" vid="66">
+                        <div class="torn-scrap scrap-1" style="transform: rotate(5deg);" vid="67">
+                            <span class="scrap-text" vid="68">hi.</span>
+                        </div>
+                    </div>
+                    <div class="sticker-cell" vid="69">
+                        <div class="masking-tape tape-1" style="transform: rotate(-15deg);" vid="70"></div>
+                    </div>
+                    <div class="sticker-cell" vid="71">
+                        <div class="blob blob-4 bg-terra" style="transform: rotate(110deg) scale(0.7); opacity: 0.6;" vid="72"></div>
+                        <div class="masking-tape tape-2" style="transform: rotate(20deg); position: absolute;" vid="73"></div>
+                    </div>
+                    <div class="sticker-cell" vid="74">
+                        <div class="mini-polaroid" style="transform: rotate(-8deg);" vid="75">
+                            <div class="mini-polaroid-img" style="background-color: var(--accent-blue);" vid="76"></div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="sticker-cell" vid="77">
+                        <div class="blob blob-5 bg-sage" style="transform: rotate(30deg) scale(0.8);" vid="78"></div>
+                        <svg class="icon-overlay icon-solid" viewBox="0 0 24 24" style="fill: rgba(255,255,255,0.6);" vid="79">
+                            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" vid="80"></path>
+                        </svg>
+                    </div>
+                    <div class="sticker-cell" vid="81">
+                        <div class="torn-scrap scrap-2" style="transform: rotate(-6deg);" vid="82">
+                            <div style="width: 24px; height: 1px; background: rgba(0,0,0,0.1); margin-bottom: 4px;" vid="83"></div>
+                            <div style="width: 16px; height: 1px; background: rgba(0,0,0,0.1);" vid="84"></div>
+                        </div>
+                    </div>
+                    <div class="sticker-cell" vid="85">
+                        <div class="masking-tape tape-3" style="transform: rotate(-5deg);" vid="86"></div>
+                    </div>
+                    <div class="sticker-cell" vid="87">
+                        <div class="blob blob-2 bg-rose" style="transform: rotate(-100deg) scale(0.85);" vid="88"></div>
+                        <svg class="icon-overlay" viewBox="0 0 24 24" vid="89">
+                            <path d="M12 2L14.09 9.91L22 12L14.09 14.09L12 22L9.91 14.09L2 12L9.91 9.91L12 2Z" vid="90"></path>
+                        </svg>
+                    </div>
+
+                </div>
+            </div>
+
+            
+            <div class="sheet-footer" vid="91">
+                <button class="btn-close" vid="92">서랍 닫기</button>
+            </div>
+
+        </div>
+    </div>
+
+
+</body></html>

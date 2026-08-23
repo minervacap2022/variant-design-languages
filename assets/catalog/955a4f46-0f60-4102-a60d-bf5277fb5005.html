@@ -1,0 +1,409 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Portfolio | Trade &amp; Industrial Policy Strategist</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@300;400;600;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        
+
+        :root {
+            --red: #BC002D;
+            --white: #FFFFFF;
+            --black: #1A1A1A;
+            --grey: #888888;
+            --border: #E5E5E5;
+            --bg: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: crosshair;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--black);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.4;
+        }
+
+        
+        .hinomaru-container {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            pointer-events: none;
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .sun {
+            width: 420px;
+            height: 420px;
+            background-color: var(--red);
+            border-radius: 50%;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        
+        .wrapper {
+            position: relative;
+            z-index: 10;
+            min-height: 400vh;
+            padding: 40px;
+        }
+
+        header {
+            position: fixed;
+            top: 40px;
+            left: 40px;
+            right: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            mix-blend-mode: difference;
+            color: white;
+            z-index: 100;
+        }
+
+        .branding {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2rem;
+            line-height: 0.9;
+            text-transform: uppercase;
+        }
+
+        .meta-nav {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            display: flex;
+            gap: 40px;
+        }
+
+        
+        section {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
+            margin-bottom: 20vh;
+        }
+
+        .intro {
+            height: 100vh;
+            align-items: center;
+        }
+
+        .hero-text {
+            grid-column: 2 / span 6;
+            font-family: 'Instrument Serif', serif;
+            font-size: 5.5rem;
+            line-height: 1;
+            font-style: italic;
+            letter-spacing: -0.02em;
+        }
+
+        .journalism-section {
+            grid-column: 1 / -1;
+        }
+
+        .section-label {
+            grid-column: 1 / span 12;
+            border-top: 1px solid var(--black);
+            padding-top: 10px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        
+        .article-card {
+            grid-column: span 4;
+            padding-bottom: 60px;
+            transition: transform 0.4s ease;
+        }
+
+        .article-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .article-meta {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: var(--grey);
+            margin-bottom: 12px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .article-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2.2rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .article-excerpt {
+            font-size: 0.9rem;
+            color: #444;
+            max-width: 90%;
+        }
+
+        
+        .strategy-grid {
+            grid-column: 7 / span 6;
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            background: var(--border);
+            border: 1px solid var(--border);
+        }
+
+        .strategy-item {
+            background: white;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .sector-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            background: var(--red);
+            color: white;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9px;
+            width: fit-content;
+        }
+
+        .strategy-item h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+        }
+
+        
+        .ticker {
+            position: fixed;
+            bottom: 40px;
+            left: 40px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            color: var(--black);
+            z-index: 100;
+            display: flex;
+            gap: 30px;
+        }
+
+        .ticker-item span {
+            color: var(--red);
+            margin-right: 5px;
+        }
+
+        
+        body.is-scrolled .sun {
+            transform: scale(0.2);
+            opacity: 0.1;
+        }
+
+        .scroll-indicator {
+            position: fixed;
+            right: 40px;
+            bottom: 40px;
+            height: 100px;
+            width: 1px;
+            background: var(--border);
+            overflow: hidden;
+        }
+
+        .scroll-bar {
+            width: 100%;
+            height: 0%;
+            background: var(--red);
+            transition: height 0.1s linear;
+        }
+
+        
+        .red-dot { color: var(--red); }
+        .thin { font-weight: 300; }
+
+        @media (max-width: 1024px) {
+            .hero-text { font-size: 3.5rem; grid-column: 1 / -1; }
+            .article-card { grid-column: span 6; }
+            .strategy-grid { grid-column: 1 / -1; }
+        }
+    </style>
+</head>
+<body vid="9">
+
+    <header vid="10">
+        <div class="branding" vid="11">
+            West African <br vid="12">Industrial Policy <span class="red-dot" vid="13">.</span>
+        </div>
+        <nav class="meta-nav" vid="14">
+            <div vid="15">Archive_2024</div>
+            <div vid="16">Dossiers</div>
+            <div vid="17">Connect</div>
+        </nav>
+    </header>
+
+    <div class="hinomaru-container" id="visualNode" vid="18">
+        <div class="sun" vid="19"></div>
+    </div>
+
+    <div class="wrapper" vid="20">
+        
+        <section class="intro" vid="21">
+            <h1 class="hero-text" vid="22">
+                Shaping the <span class="thin" vid="23">economic architecture</span> of the ECOWAS corridor through <span class="thin" vid="24">narrative precision</span> and strategic foresight.
+            </h1>
+        </section>
+
+        
+        <section id="journalism" vid="25">
+            <div class="section-label" vid="26">
+                <span vid="27">[COLL-01] SELECTED JOURNALISM &amp; ECONOMIC ANALYSIS</span>
+                <span vid="28">LAGOS / ABUJA / ACCRA</span>
+            </div>
+            
+            <div class="article-card" vid="29">
+                <div class="article-meta" vid="30"><span vid="31">2024.03.12</span> <span vid="32">//</span> <span vid="33">TRADE LOGISTICS</span></div>
+                <h2 class="article-title" vid="34">The AfCFTA Paradox: Why Border Realities Defy Continental Dreams</h2>
+                <p class="article-excerpt" vid="35">A deep dive into the physical and bureaucratic friction points at the Seme border, and how micro-policy shifts are hindering macro-economic goals.</p>
+            </div>
+
+            <div class="article-card" vid="36">
+                <div class="article-meta" vid="37"><span vid="38">2024.01.05</span> <span vid="39">//</span> <span vid="40">INDUSTRIALIZATION</span></div>
+                <h2 class="article-title" vid="41">Beyond Extraction: The Case for a Nigerian Silicon Foundry</h2>
+                <p class="article-excerpt" vid="42">Evaluating the feasibility of semiconductor assembly within the Lagos Free Trade Zone using local energy surplus models.</p>
+            </div>
+
+            <div class="article-card" vid="43">
+                <div class="article-meta" vid="44"><span vid="45">2023.11.20</span> <span vid="46">//</span> <span vid="47">FINANCE</span></div>
+                <h2 class="article-title" vid="48">De-risking the Delta: New Credit Models for Agritech</h2>
+                <p class="article-excerpt" vid="49">How decentralised finance structures are providing a safety net for small-scale rice processors in Northern Nigeria.</p>
+            </div>
+        </section>
+
+        
+        <section id="strategy" vid="50">
+            <div class="section-label" vid="51">
+                <span vid="52">[STRAT-02] COMMUNICATIONS &amp; INDUSTRIAL STRATEGY</span>
+                <span vid="53">SECTORIAL INTERVENTIONS</span>
+            </div>
+
+            <div class="hero-text" style="grid-column: 1 / span 5; font-size: 3.5rem;" vid="54">
+                Translating <span class="thin" vid="55">complexity</span> into <span class="thin" vid="56">competitive advantage</span>.
+            </div>
+
+            <div class="strategy-grid" vid="57">
+                <div class="strategy-item" vid="58">
+                    <div class="sector-badge" vid="59">SEC-AGRO</div>
+                    <h3 vid="60">Supply Chain Narrative for Cashew Value-Addition</h3>
+                    <p class="article-excerpt" vid="61">Designed a multi-stakeholder comms framework for a $50M processing facility, securing local buy-in and export credit guarantees.</p>
+                </div>
+                <div class="strategy-item" vid="62">
+                    <div class="sector-badge" vid="63">SEC-FIN</div>
+                    <h3 vid="64">Neobank Market Entry: The Trust Deficit</h3>
+                    <p class="article-excerpt" vid="65">Strategic advisory for a Tier-1 Fintech on navigating the regulatory landscape of Nigeria's revised CBN payment guidelines.</p>
+                </div>
+                <div class="strategy-item" vid="66">
+                    <div class="sector-badge" vid="67">SEC-HOUSING</div>
+                    <h3 vid="68">Urban Density Policy Advocacy</h3>
+                    <p class="article-excerpt" vid="69">Crafting the industrial argument for modular housing units to address the 28 million unit deficit in West African hubs.</p>
+                </div>
+            </div>
+        </section>
+
+        
+        <section style="min-height: 60vh; align-items: flex-end;" vid="70">
+            <div class="section-label" vid="71">
+                <span vid="72">[CON-04] ESTABLISH CONTACT</span>
+                <span vid="73">OPEN FOR ADVISORY</span>
+            </div>
+            <div class="hero-text" style="grid-column: 1 / -1;" vid="74">
+                Let’s build <span class="thin" vid="75">sovereign industrial capacity</span>. 
+                <br vid="76">
+                <a href="#" style="color: var(--red); text-decoration: none;" vid="77">info@strategy-wa.com</a>
+            </div>
+        </section>
+    </div>
+
+    <div class="ticker" vid="78">
+        <div class="ticker-item" vid="79"><span vid="80">NGN/USD</span> 1,450.22</div>
+        <div class="ticker-item" vid="81"><span vid="82">GDP GROWTH</span> +3.1%</div>
+        <div class="ticker-item" vid="83"><span vid="84">INFLATION</span> 29.9%</div>
+        <div class="ticker-item" vid="85"><span vid="86">STATUS</span> LOCAL_OPS_ACTIVE</div>
+    </div>
+
+    <div class="scroll-indicator" vid="87">
+        <div class="scroll-bar" id="scrollBar" vid="88"></div>
+    </div>
+
+    <script vid="89">
+        const sun = document.querySelector('.sun');
+        const visualNode = document.getElementById('visualNode');
+        const scrollBar = document.getElementById('scrollBar');
+
+        window.addEventListener('scroll', () => {
+            const scrollPercent = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+            scrollBar.style.height = `${scrollPercent}%`;
+
+            
+            if (window.scrollY > 100) {
+                document.body.classList.add('is-scrolled');
+                
+                const moveAmount = window.scrollY * 0.1;
+                visualNode.style.transform = `translate(-50%, calc(-50% + ${moveAmount}px)) scale(${1 - (scrollPercent/200)})`;
+                
+                
+                if (scrollPercent > 40 && scrollPercent < 70) {
+                    sun.style.backgroundColor = '#1a1a1a'; 
+                } else {
+                    sun.style.backgroundColor = '#BC002D';
+                }
+            } else {
+                document.body.classList.remove('is-scrolled');
+                visualNode.style.transform = `translate(-50%, -50%) scale(1)`;
+            }
+        });
+
+        
+        document.querySelectorAll('.article-card').forEach((card, index) => {
+            window.addEventListener('scroll', () => {
+                const speed = 0.05 * (index + 1);
+                const yPos = -(window.scrollY * speed);
+                card.style.transform = `translateY(${yPos}px)`;
+            });
+        });
+
+        
+        document.addEventListener('mousemove', (e) => {
+            const mouseX = e.clientX;
+            const mouseY = e.clientY;
+            
+            
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+            const dx = (mouseX - centerX) / 40;
+            const dy = (mouseY - centerY) / 40;
+            
+            if (!document.body.classList.contains('is-scrolled')) {
+                sun.style.transform = `translate(${dx}px, ${dy}px)`;
+            }
+        });
+    </script>
+
+</body></html>

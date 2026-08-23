@@ -1,0 +1,182 @@
+<html lang="en" vid="0"><head vid="1">
+  <meta charset="UTF-8" vid="2">
+  <meta name="viewport" content="width=375, initial-scale=1, maximum-scale=1, user-scalable=no" vid="3">
+  <title vid="4">TransitNovel — mobile</title>
+  
+  <!-- Evidence: reference uses a condensed grotesk with tight tracking and crisp black ink. Closest freely hosted pair:
+       - "Archivo Narrow" for utilitarian caps (weights 400/600) to echo the industrial typographic voice.
+       - "Neue Machina" or similar stencil not necessary; we keep one family to avoid generic mixing.
+       Exact font choice: Archivo Narrow via Google, used at small sizes (11–14px) and oversized display (56–72px). -->
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;600;700&amp;display=swap" rel="stylesheet" vid="6">
+  <style vid="7">
+    /* Evidence: reference background = near-black (#0A0A0A) with high contrast tiles in a cool mid-gray (~#B3B3B3).
+       Exact tokens derived visually:
+       - Paper/tiles: #B3B3B3
+       - Ink: #0B0B0B
+       - App chrome (outer black): #000000
+       - Hairline grid lines inside the poster at ~20% white; we echo with rgba(255,255,255,0.16) */
+    :root{
+      --ink:#0B0B0B;
+      --tile:#B3B3B3;
+      --outer:#000000;
+      --hair:rgba(255,255,255,0.16);
+    }
+    html,body{height:100%;}
+    body{background:var(--outer); font-family:'Archivo Narrow', ui-sans-serif, system-ui; color:var(--ink);}
+
+    /* Evidence: user requested specific mobile dimensions 375x812 and corner radius 8px.
+       We build a single device-sized canvas, overflow hidden, without any drop shadows because the reference is flat. */
+    .device{width:375px; height:812px; border-radius:8px; overflow:hidden; margin:0 auto; background:#0A0A0A;}
+
+    /* Evidence: reference is full-bleed with very tight internal gutters (≈4px) and no "cards".
+       We set a fixed internal padding of 12px (observed from left mock’s poster margin) and 4px grid gaps. */
+    .canvas{padding:12px;}
+
+    /* Evidence: the right mock shows a strict three-column masonry of square tiles with 4px gutters, sharp corners (≈6px),
+       images edge-to-edge, and gray text tiles. We implement exact: gap:4px; border-radius:6px. */
+    .masonry{display:grid; grid-template-columns:repeat(3, 1fr); grid-auto-rows:112px; gap:4px;}
+
+    .tile{background:var(--tile); border-radius:6px; position:relative; overflow:hidden;}
+    .tile img{width:100%; height:100%; object-fit:cover; display:block;}
+
+    /* Evidence: captions in the mock are small, uppercase, left-aligned, with tight line-height.
+       Exact values: 12px size, 14px line-height, letter-spacing 0.02em, 1px inset padding band similar to the captions area.
+       We render captions as absolute labels with 8px inset. */
+    .cap{position:absolute; left:8px; right:8px; bottom:8px; font-size:12px; line-height:14px; letter-spacing:.02em; text-transform:uppercase;}
+
+    /* Evidence: left mock has a typographic announcement bar at top with a hairline column grid.
+       We reproduce a thin-grid poster header: 12px padding, 1px hairlines at 25% opacity, tile-gray background, 6px radius.
+       Type scale: 14px body, with a second line set in 12px. */
+    .poster{background:var(--tile); border-radius:6px; padding:12px; position:relative;}
+    .poster::before{
+      content:""; position:absolute; inset:0;
+      background:
+        linear-gradient(#0000 0, #0000 calc(100% - 1px), var(--hair) calc(100% - 1px)),
+        linear-gradient(90deg, #0000 0, #0000 calc(100% - 1px), var(--hair) calc(100% - 1px));
+      background-size:25% 33.333%,33.333% 25%;
+      pointer-events:none;
+      mix-blend-mode:multiply;
+      border-radius:6px;
+    }
+    .poster h1{font-size:14px; line-height:18px; letter-spacing:.01em; text-transform:uppercase; font-weight:600;}
+    .poster p{font-size:12px; line-height:16px; letter-spacing:.01em; margin-top:6px;}
+
+    /* Evidence: large ultra-wide logo type in left mock (CARGO/CULT) with expansive tracking and rounded geometry.
+       We avoid brand but echo the proportion: 56px size, 100% width, negative letter-spacing for wide shapes.
+       No shadow, pure black ink. */
+    .wordmark{font-size:56px; line-height:0.9; letter-spacing:-0.02em; color:var(--ink); text-transform:uppercase; font-weight:700;}
+
+    /* Evidence: tiny system bar-like nav absent in reference; we keep UI minimal.
+       We add a slim tab bar at bottom made of plain text on black with 12px top border (hairline) to keep brutalist feel. */
+    .tabbar{display:grid; grid-template-columns:repeat(3,1fr); gap:0; border-top:1px solid rgba(255,255,255,0.14); background:#0A0A0A;}
+    .tab{color:#E5E5E5; text-align:center; font-size:11px; letter-spacing:.03em; text-transform:uppercase; padding:12px 0;}
+    .tab--active{color:#FFFFFF; background:transparent;}
+
+    /* Evidence: gutters are tight and blocks touch edges—no drop shadows, no blurs. */
+  </style>
+
+  <style type="text/css">
+/*! tailwindcss v4.1.12 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-space-y-reverse:0;--tw-border-style:solid}}}@layer theme{:root,:host{--font-sans:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--spacing:.25rem;--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring{outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab,currentcolor 50%,transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}::-webkit-calendar-picker-indicator{line-height:1}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.absolute{position:absolute}.fixed{position:fixed}.right-0{right:calc(var(--spacing)*0)}.bottom-0{bottom:calc(var(--spacing)*0)}.left-0{left:calc(var(--spacing)*0)}.block{display:block}.flex{display:flex}.grid{display:grid}.items-start{align-items:flex-start}:where(.space-y-3>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing)*3)*var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing)*3)*calc(1 - var(--tw-space-y-reverse)))}.rounded{border-radius:.25rem}.border{border-style:var(--tw-border-style);border-width:1px}.uppercase{text-transform:uppercase}.select-none{-webkit-user-select:none;user-select:none}}@property --tw-space-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}* {
+      -ms-overflow-style: none !important;
+      scrollbar-width: none !important;
+    }
+    
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+  </style></head>
+<body vid="8">
+  <!-- Evidence: device wrapper to honor exact dimension 375x812 and corner radius 8px per user JSON. -->
+  <div class="device" vid="9">
+    <!-- Evidence: internal canvas padding = 12px which mirrors the left poster margin in reference. -->
+    <div class="canvas space-y-3" vid="10">
+      <!-- Evidence: top typographic announcement block with hairline grid and gray slab background like the left screen. -->
+      <section class="poster" vid="11">
+        <!-- Evidence: uppercase compact sans, dense line wrapping at ~18px leading; we set exact metrics. -->
+        <h1 vid="12">WELCOME TO TRANSITNOVEL — A TRAVEL STORIES LAB</h1>
+        <!-- Evidence: a second smaller line in the poster, set at 12px with 16px leading. -->
+        <p vid="13">Pop‑up chapters across cities. Tap a square to open a story scene; long‑press to queue for offline reading.</p>
+      </section>
+
+      <!-- Evidence: we echo the giant wide logotype slab as a divider—pure text, no card container. Exact size 56px. -->
+      <div class="wordmark select-none" vid="14">NOVEL</div>
+
+      <!-- Evidence: the mosaic layout from the right screen: 3 columns, square modules, 4px gutters, mixed image and text tiles. -->
+      <section class="masonry" vid="15">
+        <!-- Evidence: image-first tile; caption in bottom-left, uppercase 12/14 with 8px inset. -->
+        <article class="tile" vid="16">
+          <img src="https://images.unsplash.com/photo-1508057198894-247b23fe5ade?q=80&amp;w=800&amp;auto=format&amp;fit=crop" alt="Kyoto alley at dusk" vid="17">
+          <div class="cap" vid="18">Kyoto Alley — Chapter 01</div>
+        </article>
+
+        <!-- Evidence: text-only module (gray slab) like reference's name tiles; keeps same radius and no borders. -->
+        <article class="tile flex items-start" vid="19">
+          <div class="cap" style="top:8px; bottom:auto;" vid="20">Reader Queue</div>
+        </article>
+
+        <!-- Evidence: tall module spanning two rows; the right mock shows occasional vertical tiles; we implement grid-row: span 2. -->
+        <article class="tile" style="grid-row:span 2;" vid="21">
+          <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&amp;w=800&amp;auto=format&amp;fit=crop" alt="Metro lines" vid="22">
+          <div class="cap" vid="23">Metro Labyrinth — Berlin</div>
+        </article>
+
+        <article class="tile" vid="24">
+          <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?q=80&amp;w=800&amp;auto=format&amp;fit=crop" alt="Desert highway" vid="25">
+          <div class="cap" vid="26">Nevada Mile — Audio</div>
+        </article>
+
+        <article class="tile flex items-start" vid="27">
+          <div class="cap" style="top:8px; bottom:auto;" vid="28">Download City</div>
+        </article>
+
+        <article class="tile" vid="29">
+          <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&amp;w=800&amp;auto=format&amp;fit=crop" alt="Istanbul market" vid="30">
+          <div class="cap" vid="31">Spice Passage — Istanbul</div>
+        </article>
+
+        <!-- Evidence: small caption-only tag tile like “JAE/BLACK BOX” in reference; two-line stack inside. -->
+        <article class="tile flex items-start" vid="32">
+          <div class="cap" style="top:8px; bottom:auto;" vid="33">
+            Featured<br vid="34">This Week
+          </div>
+        </article>
+
+        <article class="tile" vid="35">
+          <img src="https://images.unsplash.com/photo-1526481280698-8fcc13fd87c1?q=80&amp;w=800&amp;auto=format&amp;fit=crop" alt="Nordic ferry" vid="36">
+          <div class="cap" vid="37">Fjord Crossing — Oslo</div>
+        </article>
+
+        <article class="tile" style="grid-row:span 2;" vid="38">
+          <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&amp;w=800&amp;auto=format&amp;fit=crop" alt="Night train" vid="39">
+          <div class="cap" vid="40">Night Rail — Sleeper</div>
+        </article>
+
+        <article class="tile" vid="41">
+          <img src="https://images.unsplash.com/photo-1549641220-5fa8663f72b0?q=80&amp;w=800&amp;auto=format&amp;fit=crop" alt="Coastal cliff" vid="42">
+          <div class="cap" vid="43">Cliff Road — Algarve</div>
+        </article>
+
+        <article class="tile flex items-start" vid="44">
+          <div class="cap" style="top:8px; bottom:auto;" vid="45">Random Chapter</div>
+        </article>
+
+        <article class="tile" vid="46">
+          <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?q=80&amp;w=800&amp;auto=format&amp;fit=crop" alt="Shibuya crossing" vid="47">
+          <div class="cap" vid="48">Shibuya — Crowd Notes</div>
+        </article>
+      </section>
+    </div>
+
+    <!-- Evidence: the reference avoids heavy chrome; we add a very slim text-only tab bar pinned to the bottom,
+         with 11px uppercase labels, hairline top border, zero shadows. -->
+    <nav class="tabbar absolute left-0 right-0 bottom-0" vid="49">
+      <button class="tab tab--active" vid="50">Stories</button>
+      <button class="tab" vid="51">Map</button>
+      <button class="tab" vid="52">Queue</button>
+    </nav>
+  </div>
+
+</body></html>

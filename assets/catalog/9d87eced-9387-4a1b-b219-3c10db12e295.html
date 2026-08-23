@@ -1,0 +1,807 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Aura - Generative Soundscape</title>
+    
+    
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet" vid="7">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" vid="8"></script>
+
+    <style vid="9">
+        :root {
+            --bg-color: #FFFFFF;
+            --panel-bg: #F5F5F7;
+            --text-main: #1D1D1F;
+            --text-muted: #86868B;
+            --text-light: #A1A1A6;
+            --pill-bg: #EAEAEB;
+            --pill-active: #FFFFFF;
+            --accent-color: #000000;
+            
+            --font-serif: 'Newsreader', serif;
+            --font-sans: 'Inter', sans-serif;
+            
+            --radius-card: 28px;
+            --radius-pill: 999px;
+            
+            --shadow-subtle: 0 2px 12px rgba(0, 0, 0, 0.04);
+            --shadow-float: 0 8px 32px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+        }
+
+        
+        #canvas-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+        }
+
+        
+        .ui-layer {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            pointer-events: none; 
+        }
+
+        .sidebar {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-right: 1px solid rgba(0,0,0,0.03);
+            padding: 48px 32px;
+            display: flex;
+            flex-direction: column;
+            pointer-events: auto; 
+            overflow-y: auto;
+        }
+
+        
+        .header {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .title {
+            font-family: var(--font-serif);
+            font-size: 42px;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            color: var(--text-main);
+            margin-bottom: 24px;
+        }
+
+        
+        .segmented-control {
+            display: inline-flex;
+            background-color: var(--panel-bg);
+            padding: 4px;
+            border-radius: var(--radius-pill);
+            margin: 0 auto;
+        }
+
+        .pill {
+            font-family: var(--font-sans);
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-muted);
+            padding: 8px 20px;
+            border-radius: var(--radius-pill);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .pill.active {
+            background-color: var(--pill-active);
+            color: var(--text-main);
+            box-shadow: var(--shadow-subtle);
+        }
+
+        
+        .status-card {
+            background-color: var(--panel-bg);
+            border-radius: var(--radius-card);
+            padding: 28px;
+            margin-bottom: 32px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        
+        .status-card::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255, 182, 193, 0.8) 0%, rgba(255, 182, 193, 0) 70%);
+            filter: blur(30px);
+            opacity: 0.6;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .status-card-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 4px;
+            letter-spacing: -0.01em;
+        }
+
+        .card-subtitle {
+            font-size: 15px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        
+        .param-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .param-item {
+            display: flex;
+            align-items: center;
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .param-icon {
+            width: 16px;
+            height: 16px;
+            background-color: #BDBDBD;
+            border-radius: 50%;
+            margin-right: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 10px;
+        }
+        
+        .param-item.active .param-icon {
+            background-color: var(--text-muted);
+        }
+
+        .param-icon svg {
+            width: 10px;
+            height: 10px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        
+        .param-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 32px;
+        }
+
+        .grid-item {
+            background-color: var(--panel-bg);
+            border-radius: 20px;
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            text-align: center;
+            height: 140px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        
+        .grid-visual {
+            position: absolute;
+            top: 20px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            filter: blur(12px);
+            opacity: 0.7;
+        }
+
+        .v1 { background: radial-gradient(circle, #E63946, transparent); }
+        .v2 { background: radial-gradient(circle, #7B2CBF, transparent); }
+        .v3 { background: radial-gradient(circle, #2A9D8F, transparent); }
+        .v4 { background: radial-gradient(circle, #D8E2DC, transparent); }
+
+        .grid-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.4;
+            position: relative;
+            z-index: 1;
+        }
+
+        .grid-value {
+            font-family: var(--font-serif);
+            font-size: 16px;
+            color: var(--text-main);
+            margin-bottom: 4px;
+            position: relative;
+            z-index: 1;
+        }
+
+        
+        .action-container {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 20;
+            pointer-events: auto;
+        }
+
+        .btn-primary {
+            background-color: #000000;
+            color: #FFFFFF;
+            font-family: var(--font-sans);
+            font-size: 16px;
+            font-weight: 500;
+            padding: 16px 32px;
+            border-radius: var(--radius-pill);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: var(--shadow-float);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.02);
+            background-color: #1a1a1a;
+        }
+
+        .btn-primary svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        
+        .meta-footer {
+            margin-top: auto;
+            padding-top: 32px;
+            font-size: 11px;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        
+        #cursor-indicator {
+            position: fixed;
+            pointer-events: none;
+            font-family: var(--font-sans);
+            font-size: 12px;
+            color: var(--text-muted);
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(4px);
+            padding: 4px 8px;
+            border-radius: 6px;
+            transform: translate(-50%, -200%);
+            opacity: 0;
+            transition: opacity 0.2s;
+            z-index: 100;
+            box-shadow: var(--shadow-subtle);
+        }
+
+    </style>
+</head>
+<body vid="10">
+
+    
+    <div id="canvas-container" vid="11"></div>
+
+    
+    <div class="ui-layer" vid="12">
+        
+        
+        <div class="sidebar" vid="13">
+            
+            <div class="header" vid="14">
+                <h1 class="title" vid="15">Sculpt sound</h1>
+                <div class="segmented-control" vid="16">
+                    <div class="pill active" onclick="switchMode(this)" vid="17">Ambient</div>
+                    <div class="pill" onclick="switchMode(this)" vid="18">Granular</div>
+                    <div class="pill" onclick="switchMode(this)" vid="19">Resonance</div>
+                </div>
+            </div>
+
+            
+            <div class="status-card" vid="20">
+                <div class="status-card-content" vid="21">
+                    <div class="card-title" vid="22">Ethereal Organism</div>
+                    <div class="card-subtitle" vid="23">Active / Morphing</div>
+                    
+                    <ul class="param-list" vid="24">
+                        <li class="param-item active" vid="25">
+                            <div class="param-icon" vid="26">
+                                <svg viewBox="0 0 24 24" vid="27"><polyline points="20 6 9 17 4 12" vid="28"></polyline></svg>
+                            </div>
+                            Real-time particle emission
+                        </li>
+                        <li class="param-item active" vid="29">
+                            <div class="param-icon" vid="30">
+                                <svg viewBox="0 0 24 24" vid="31"><polyline points="20 6 9 17 4 12" vid="32"></polyline></svg>
+                            </div>
+                            Fluid dynamic spatial audio
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            
+            <div class="param-grid" vid="33">
+                <div class="grid-item" vid="34">
+                    <div class="grid-visual v1" vid="35"></div>
+                    <div class="grid-value" vid="36">Density</div>
+                    <div class="grid-label" vid="37">Affects grain volume and weight</div>
+                </div>
+                <div class="grid-item" vid="38">
+                    <div class="grid-visual v2" vid="39"></div>
+                    <div class="grid-value" vid="40">Viscosity</div>
+                    <div class="grid-label" vid="41">Controls shape fluidity</div>
+                </div>
+                <div class="grid-item" vid="42">
+                    <div class="grid-visual v3" vid="43"></div>
+                    <div class="grid-value" vid="44">Bloom</div>
+                    <div class="grid-label" vid="45">High frequency harmonics</div>
+                </div>
+                <div class="grid-item" vid="46">
+                    <div class="grid-visual v4" vid="47"></div>
+                    <div class="grid-value" vid="48">Decay</div>
+                    <div class="grid-label" vid="49">Reverb tail length</div>
+                </div>
+            </div>
+
+            
+            <div class="meta-footer" vid="50">
+                <span vid="51">SYS.STAT. // 60 FPS</span>
+                <span vid="52">AUDIO ENGINE // WEB AUDIO API</span>
+            </div>
+        </div>
+
+        
+        <div vid="53"></div>
+    </div>
+
+    
+    <div class="action-container" vid="54">
+        <button class="btn-primary" vid="55">
+            
+            <svg viewBox="0 0 24 24" vid="56">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none" vid="57"></circle>
+                <circle cx="12" cy="12" r="4" fill="currentColor" vid="58"></circle>
+            </svg>
+            Commence Recording
+        </button>
+    </div>
+
+    <div id="cursor-indicator" vid="59">Interact to sculpt</div>
+
+    
+    <script id="vertexShader" type="x-shader/x-vertex" vid="60">
+        
+        
+        vec4 permute(vec4 x){return mod(((x*34.0)+1.0)*x, 289.0);}
+        vec4 taylorInvSqrt(vec4 r){return 1.79284291400159 - 0.85373472095314 * r;}
+
+        float snoise(vec3 v){ 
+            const vec2  C = vec2(1.0/6.0, 1.0/3.0) ;
+            const vec4  D = vec4(0.0, 0.5, 1.0, 2.0);
+
+            
+            vec3 i  = floor(v + dot(v, C.yyy) );
+            vec3 x0 = v - i + dot(i, C.xxx) ;
+
+            
+            vec3 g = step(x0.yzx, x0.xyz);
+            vec3 l = 1.0 - g;
+            vec3 i1 = min( g.xyz, l.zxy );
+            vec3 i2 = max( g.xyz, l.zxy );
+
+            
+            vec3 x1 = x0 - i1 + 1.0 * C.xxx;
+            vec3 x2 = x0 - i2 + 2.0 * C.xxx;
+            vec3 x3 = x0 - 1.0 + 3.0 * C.xxx;
+
+            
+            i = mod(i, 289.0 ); 
+            vec4 p = permute( permute( permute( 
+                        i.z + vec4(0.0, i1.z, i2.z, 1.0 ))
+                    + i.y + vec4(0.0, i1.y, i2.y, 1.0 )) 
+                    + i.x + vec4(0.0, i1.x, i2.x, 1.0 ));
+
+            
+            
+            float n_ = 1.0/7.0; 
+            vec3  ns = n_ * D.wyz - D.xzx;
+
+            vec4 j = p - 49.0 * floor(p * ns.z *ns.z);  
+
+            vec4 x_ = floor(j * ns.z);
+            vec4 y_ = floor(j - 7.0 * x_ );    
+
+            vec4 x = x_ *ns.x + ns.yyyy;
+            vec4 y = y_ *ns.x + ns.yyyy;
+            vec4 h = 1.0 - abs(x) - abs(y);
+
+            vec4 b0 = vec4( x.xy, y.xy );
+            vec4 b1 = vec4( x.zw, y.zw );
+
+            vec4 s0 = floor(b0)*2.0 + 1.0;
+            vec4 s1 = floor(b1)*2.0 + 1.0;
+            vec4 sh = -step(h, vec4(0.0));
+
+            vec4 a0 = b0.xzyw + s0.xzyw*sh.xxyy ;
+            vec4 a1 = b1.xzyw + s1.xzyw*sh.zzww ;
+
+            vec3 p0 = vec3(a0.xy,h.x);
+            vec3 p1 = vec3(a0.zw,h.y);
+            vec3 p2 = vec3(a1.xy,h.z);
+            vec3 p3 = vec3(a1.zw,h.w);
+
+            
+            vec4 norm = taylorInvSqrt(vec4(dot(p0,p0), dot(p1,p1), dot(p2, p2), dot(p3,p3)));
+            p0 *= norm.x;
+            p1 *= norm.y;
+            p2 *= norm.z;
+            p3 *= norm.w;
+
+            
+            vec4 m = max(0.6 - vec4(dot(x0,x0), dot(x1,x1), dot(x2,x2), dot(x3,x3)), 0.0);
+            m = m * m;
+            return 42.0 * dot( m*m, vec4( dot(p0,x0), dot(p1,x1), 
+                                        dot(p2,x2), dot(p3,x3) ) );
+        }
+
+        uniform float uTime;
+        uniform vec2 uMouse;
+        uniform float uInteraction;
+        
+        varying vec2 vUv;
+        varying vec3 vNormal;
+        varying vec3 vPosition;
+        varying float vNoise;
+
+        void main() {
+            vUv = uv;
+            vNormal = normal;
+            
+            
+            float noiseAmount = snoise(vec3(position.x * 1.5, position.y * 1.5, position.z * 1.5 + uTime * 0.2));
+            
+            
+            
+            float interactiveNoise = noiseAmount * (1.0 + uInteraction * 1.5);
+            
+            vNoise = interactiveNoise;
+
+            
+            vec3 displacedPosition = position + normal * (interactiveNoise * 0.4);
+            
+            vPosition = displacedPosition;
+            
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(displacedPosition, 1.0);
+        }
+    </script>
+
+    <script id="fragmentShader" type="x-shader/x-fragment" vid="61">
+        uniform float uTime;
+        uniform vec3 uColor1; 
+        uniform vec3 uColor2; 
+        uniform vec3 uColor3; 
+        
+        varying vec2 vUv;
+        varying vec3 vNormal;
+        varying vec3 vPosition;
+        varying float vNoise;
+
+        
+        float random(vec2 st) {
+            return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
+        }
+
+        void main() {
+            
+            vec3 viewDirection = normalize(cameraPosition - vPosition);
+            float dotProduct = dot(vNormal, viewDirection);
+            
+            float edgeSoftness = smoothstep(0.0, 0.6, dotProduct);
+
+            
+            float mix1 = smoothstep(-1.0, 1.0, vNoise + sin(uTime * 0.5));
+            float mix2 = smoothstep(-1.0, 1.0, vPosition.y + cos(uTime * 0.3));
+            
+            vec3 baseColor = mix(uColor1, uColor2, mix1);
+            baseColor = mix(baseColor, uColor3, mix2 * 0.5);
+
+            
+            
+            float grain = random(vUv * 500.0 + uTime);
+            
+            
+            
+            vec3 texturedColor = baseColor + (grain * 0.15);
+
+            
+            
+            float alphaNoise = random(vUv * 200.0 - uTime);
+            float alphaThreshold = 0.2 + (alphaNoise * 0.3);
+            
+            
+            float finalAlpha = edgeSoftness - (alphaThreshold * (1.0 - edgeSoftness));
+            
+            
+            finalAlpha *= 0.9;
+
+            if (finalAlpha < 0.05) discard;
+
+            gl_FragColor = vec4(texturedColor, finalAlpha);
+        }
+    </script>
+
+    <script vid="62">
+        
+        function switchMode(element) {
+            document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+            element.classList.add('active');
+            
+            
+            const modes = ['Ambient', 'Granular', 'Resonance'];
+            const index = modes.indexOf(element.innerText);
+            
+            
+            if (material) {
+                gsap.to(material.uniforms.uColor1.value, {
+                    r: index === 0 ? 1.0 : (index === 1 ? 0.9 : 0.4),
+                    g: index === 0 ? 0.71 : (index === 1 ? 0.22 : 0.17),
+                    b: index === 0 ? 0.75 : (index === 1 ? 0.27 : 0.75),
+                    duration: 1
+                });
+            }
+        }
+
+        
+        const indicator = document.getElementById('cursor-indicator');
+        const rightArea = document.querySelector('.ui-layer > div:last-child'); 
+
+        document.addEventListener('mousemove', (e) => {
+            
+            if (e.clientX > 400) {
+                indicator.style.left = e.clientX + 'px';
+                indicator.style.top = e.clientY + 'px';
+                indicator.style.opacity = 1;
+            } else {
+                indicator.style.opacity = 0;
+            }
+        });
+
+        document.addEventListener('mousedown', (e) => {
+            if (e.clientX > 400) {
+                indicator.innerText = "Morphing frequency...";
+                indicator.style.transform = "translate(-50%, -200%) scale(0.95)";
+            }
+        });
+
+        document.addEventListener('mouseup', () => {
+            indicator.innerText = "Interact to sculpt";
+            indicator.style.transform = "translate(-50%, -200%) scale(1)";
+        });
+
+        
+        const container = document.getElementById('canvas-container');
+        const scene = new THREE.Scene();
+        
+        
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.z = 5;
+        
+        camera.position.x = -1.5; 
+
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); 
+        container.appendChild(renderer.domElement);
+
+        
+        const geometry = new THREE.IcosahedronGeometry(1.8, 64);
+
+        
+        const uniforms = {
+            uTime: { value: 0.0 },
+            uMouse: { value: new THREE.Vector2(0, 0) },
+            uInteraction: { value: 0.0 },
+            
+            uColor1: { value: new THREE.Color('#FFB6C1') }, 
+            uColor2: { value: new THREE.Color('#7B2CBF') }, 
+            uColor3: { value: new THREE.Color('#E63946') }  
+        };
+
+        const material = new THREE.ShaderMaterial({
+            vertexShader: document.getElementById('vertexShader').textContent,
+            fragmentShader: document.getElementById('fragmentShader').textContent,
+            uniforms: uniforms,
+            transparent: true,
+            side: THREE.DoubleSide,
+            depthWrite: false 
+        });
+
+        const organism = new THREE.Mesh(geometry, material);
+        scene.add(organism);
+
+        
+        const particleCount = 1000;
+        const particleGeo = new THREE.BufferGeometry();
+        const particlePos = new Float32Array(particleCount * 3);
+        const particleVelocity = [];
+        
+        for(let i=0; i<particleCount; i++) {
+            particlePos[i*3] = (Math.random() - 0.5) * 0.1;
+            particlePos[i*3+1] = (Math.random() - 0.5) * 0.1;
+            particlePos[i*3+2] = (Math.random() - 0.5) * 0.1;
+            particleVelocity.push({
+                x: (Math.random() - 0.5) * 0.02,
+                y: (Math.random() - 0.5) * 0.02,
+                z: (Math.random() - 0.5) * 0.02
+            });
+        }
+        particleGeo.setAttribute('position', new THREE.BufferAttribute(particlePos, 3));
+        
+        
+        const particleMat = new THREE.PointsMaterial({
+            color: 0xE63946,
+            size: 0.02,
+            transparent: true,
+            opacity: 0.0, 
+            blending: THREE.AdditiveBlending
+        });
+        
+        const particles = new THREE.Points(particleGeo, particleMat);
+        scene.add(particles);
+
+        
+        let targetInteraction = 0.0;
+        let isDragging = false;
+        const raycaster = new THREE.Raycaster();
+        const mouse = new THREE.Vector2();
+
+        window.addEventListener('mousedown', (e) => {
+            if(e.clientX > 400) { 
+                isDragging = true;
+                targetInteraction = 1.0;
+                particleMat.opacity = 0.6; 
+            }
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            
+            mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+            mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+            
+            
+            uniforms.uMouse.value.x = e.clientX;
+            uniforms.uMouse.value.y = e.clientY;
+
+            if(isDragging) {
+                
+                raycaster.setFromCamera(mouse, camera);
+                const intersects = raycaster.intersectObject(organism);
+                if(intersects.length > 0) {
+                    particles.position.copy(intersects[0].point);
+                }
+            }
+        });
+
+        window.addEventListener('mouseup', () => {
+            isDragging = false;
+            targetInteraction = 0.0;
+        });
+
+        
+        function lerp(start, end, amt) {
+            return (1 - amt) * start + amt * end;
+        }
+
+        
+        const clock = new THREE.Clock();
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            const elapsedTime = clock.getElapsedTime();
+            uniforms.uTime.value = elapsedTime;
+
+            
+            uniforms.uInteraction.value = lerp(uniforms.uInteraction.value, targetInteraction, 0.05);
+
+            
+            organism.rotation.y = elapsedTime * 0.05;
+            organism.rotation.z = elapsedTime * 0.02;
+
+            
+            if (particleMat.opacity > 0) {
+                const positions = particles.geometry.attributes.position.array;
+                for(let i=0; i<particleCount; i++) {
+                    positions[i*3] += particleVelocity[i].x;
+                    positions[i*3+1] += particleVelocity[i].y;
+                    positions[i*3+2] += particleVelocity[i].z;
+                    
+                    
+                    if(Math.abs(positions[i*3]) > 2) positions[i*3] = 0;
+                    if(Math.abs(positions[i*3+1]) > 2) positions[i*3+1] = 0;
+                    if(Math.abs(positions[i*3+2]) > 2) positions[i*3+2] = 0;
+                }
+                particles.geometry.attributes.position.needsUpdate = true;
+                
+                
+                if(!isDragging) {
+                    particleMat.opacity -= 0.02;
+                }
+            }
+
+            renderer.render(scene, camera);
+        }
+
+        animate();
+
+        
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+
+</body></html>

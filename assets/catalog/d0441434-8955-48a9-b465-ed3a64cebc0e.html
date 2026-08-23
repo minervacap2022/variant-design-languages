@@ -1,0 +1,912 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">Pretext Terrain - Cartography Engine</title>
+    
+    <style vid="6">
+        :root {
+            --bg: #030303;
+            --fg-dim: #52525b;
+            --fg-mid: #a1a1aa;
+            --fg-bright: #fafafa;
+            --font-mono: ui-monospace, SFMono-Regular, "Menlo", "Consolas", monospace;
+        }
+
+        
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background-color: var(--bg);
+            color: var(--fg-bright);
+            font-family: var(--font-mono);
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none;
+            overscroll-behavior: none;
+        }
+
+        canvas {
+            display: block;
+            width: 100vw;
+            height: 100vh;
+            cursor: grab;
+            touch-action: none;
+        }
+
+        canvas:active {
+            cursor: grabbing;
+        }
+
+        #ui {
+            position: absolute;
+            top: 24px;
+            left: 24px;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        .hud-line {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--fg-mid);
+            display: flex;
+            gap: 16px;
+        }
+
+        .hud-val {
+            color: var(--fg-bright);
+        }
+
+        .crosshair {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 40px;
+            height: 40px;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            mix-blend-mode: difference;
+            z-index: 5;
+        }
+
+        .crosshair::before, .crosshair::after {
+            content: '';
+            position: absolute;
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .crosshair::before { top: 50%; left: 0; right: 0; height: 1px; }
+        .crosshair::after { left: 50%; top: 0; bottom: 0; width: 1px; }
+
+        .legend {
+            position: absolute;
+            bottom: 24px;
+            left: 24px;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            z-index: 10;
+        }
+
+        .legend-item {
+            font-size: 9px;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--fg-mid);
+        }
+
+        .legend-color {
+            width: 8px;
+            height: 8px;
+            display: inline-block;
+        }
+    </style>
+
+  <style type="text/css">
+*, ::before, ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}
+
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}/*
+! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com
+*//*
+1. Prevent padding and border from affecting element width. (https://github.com/mozdevs/cssremedy/issues/4)
+2. Allow adding a border to an element by just adding a border-width. (https://github.com/tailwindcss/tailwindcss/pull/116)
+*/
+
+*,
+::before,
+::after {
+  box-sizing: border-box; /* 1 */
+  border-width: 0; /* 2 */
+  border-style: solid; /* 2 */
+  border-color: #e5e7eb; /* 2 */
+}
+
+::before,
+::after {
+  --tw-content: '';
+}
+
+/*
+1. Use a consistent sensible line-height in all browsers.
+2. Prevent adjustments of font size after orientation changes in iOS.
+3. Use a more readable tab size.
+4. Use the user's configured `sans` font-family by default.
+5. Use the user's configured `sans` font-feature-settings by default.
+6. Use the user's configured `sans` font-variation-settings by default.
+7. Disable tap highlights on iOS
+*/
+
+html,
+:host {
+  line-height: 1.5; /* 1 */
+  -webkit-text-size-adjust: 100%; /* 2 */
+  -moz-tab-size: 4; /* 3 */
+  tab-size: 4; /* 3 */
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; /* 4 */
+  font-feature-settings: normal; /* 5 */
+  font-variation-settings: normal; /* 6 */
+  -webkit-tap-highlight-color: transparent; /* 7 */
+}
+
+/*
+1. Remove the margin in all browsers.
+2. Inherit line-height from `html` so users can set them as a class directly on the `html` element.
+*/
+
+body {
+  margin: 0; /* 1 */
+  line-height: inherit; /* 2 */
+}
+
+/*
+1. Add the correct height in Firefox.
+2. Correct the inheritance of border color in Firefox. (https://bugzilla.mozilla.org/show_bug.cgi?id=190655)
+3. Ensure horizontal rules are visible by default.
+*/
+
+hr {
+  height: 0; /* 1 */
+  color: inherit; /* 2 */
+  border-top-width: 1px; /* 3 */
+}
+
+/*
+Add the correct text decoration in Chrome, Edge, and Safari.
+*/
+
+abbr:where([title]) {
+  text-decoration: underline dotted;
+}
+
+/*
+Remove the default font size and weight for headings.
+*/
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/*
+Reset links to optimize for opt-in styling instead of opt-out.
+*/
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+/*
+Add the correct font weight in Edge and Safari.
+*/
+
+b,
+strong {
+  font-weight: bolder;
+}
+
+/*
+1. Use the user's configured `mono` font-family by default.
+2. Use the user's configured `mono` font-feature-settings by default.
+3. Use the user's configured `mono` font-variation-settings by default.
+4. Correct the odd `em` font sizing in all browsers.
+*/
+
+code,
+kbd,
+samp,
+pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; /* 1 */
+  font-feature-settings: normal; /* 2 */
+  font-variation-settings: normal; /* 3 */
+  font-size: 1em; /* 4 */
+}
+
+/*
+Add the correct font size in all browsers.
+*/
+
+small {
+  font-size: 80%;
+}
+
+/*
+Prevent `sub` and `sup` elements from affecting the line height in all browsers.
+*/
+
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+sup {
+  top: -0.5em;
+}
+
+/*
+1. Remove text indentation from table contents in Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=999088, https://bugs.webkit.org/show_bug.cgi?id=201297)
+2. Correct table border color inheritance in all Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=935729, https://bugs.webkit.org/show_bug.cgi?id=195016)
+3. Remove gaps between table borders by default.
+*/
+
+table {
+  text-indent: 0; /* 1 */
+  border-color: inherit; /* 2 */
+  border-collapse: collapse; /* 3 */
+}
+
+/*
+1. Change the font styles in all browsers.
+2. Remove the margin in Firefox and Safari.
+3. Remove default padding in all browsers.
+*/
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: inherit; /* 1 */
+  font-feature-settings: inherit; /* 1 */
+  font-variation-settings: inherit; /* 1 */
+  font-size: 100%; /* 1 */
+  font-weight: inherit; /* 1 */
+  line-height: inherit; /* 1 */
+  letter-spacing: inherit; /* 1 */
+  color: inherit; /* 1 */
+  margin: 0; /* 2 */
+  padding: 0; /* 3 */
+}
+
+/*
+Remove the inheritance of text transform in Edge and Firefox.
+*/
+
+button,
+select {
+  text-transform: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Remove default button styles.
+*/
+
+button,
+input:where([type='button']),
+input:where([type='reset']),
+input:where([type='submit']) {
+  -webkit-appearance: button; /* 1 */
+  background-color: transparent; /* 2 */
+  background-image: none; /* 2 */
+}
+
+/*
+Use the modern Firefox focus style for all focusable elements.
+*/
+
+:-moz-focusring {
+  outline: auto;
+}
+
+/*
+Remove the additional `:invalid` styles in Firefox. (https://github.com/mozilla/gecko-dev/blob/2f9eacd9d3d995c937b4251a5557d95d494c9be1/layout/style/res/forms.css#L728-L737)
+*/
+
+:-moz-ui-invalid {
+  box-shadow: none;
+}
+
+/*
+Add the correct vertical alignment in Chrome and Firefox.
+*/
+
+progress {
+  vertical-align: baseline;
+}
+
+/*
+Correct the cursor style of increment and decrement buttons in Safari.
+*/
+
+::-webkit-inner-spin-button,
+::-webkit-outer-spin-button {
+  height: auto;
+}
+
+/*
+1. Correct the odd appearance in Chrome and Safari.
+2. Correct the outline style in Safari.
+*/
+
+[type='search'] {
+  -webkit-appearance: textfield; /* 1 */
+  outline-offset: -2px; /* 2 */
+}
+
+/*
+Remove the inner padding in Chrome and Safari on macOS.
+*/
+
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Change font properties to `inherit` in Safari.
+*/
+
+::-webkit-file-upload-button {
+  -webkit-appearance: button; /* 1 */
+  font: inherit; /* 2 */
+}
+
+/*
+Add the correct display in Chrome and Safari.
+*/
+
+summary {
+  display: list-item;
+}
+
+/*
+Removes the default spacing and border for appropriate elements.
+*/
+
+blockquote,
+dl,
+dd,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+hr,
+figure,
+p,
+pre {
+  margin: 0;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+ol,
+ul,
+menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+Reset default styling for dialogs.
+*/
+dialog {
+  padding: 0;
+}
+
+/*
+Prevent resizing textareas horizontally by default.
+*/
+
+textarea {
+  resize: vertical;
+}
+
+/*
+1. Reset the default placeholder opacity in Firefox. (https://github.com/tailwindlabs/tailwindcss/issues/3300)
+2. Set the default placeholder color to the user's configured gray 400 color.
+*/
+
+input::placeholder,
+textarea::placeholder {
+  opacity: 1; /* 1 */
+  color: #9ca3af; /* 2 */
+}
+
+/*
+Set the default cursor for buttons.
+*/
+
+button,
+[role="button"] {
+  cursor: pointer;
+}
+
+/*
+Make sure disabled buttons don't get the pointer cursor.
+*/
+:disabled {
+  cursor: default;
+}
+
+/*
+1. Make replaced elements `display: block` by default. (https://github.com/mozdevs/cssremedy/issues/14)
+2. Add `vertical-align: middle` to align replaced elements more sensibly by default. (https://github.com/jensimmons/cssremedy/issues/14#issuecomment-634934210)
+   This can trigger a poorly considered lint error in some tools but is included by design.
+*/
+
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block; /* 1 */
+  vertical-align: middle; /* 2 */
+}
+
+/*
+Constrain images and videos to the parent width and preserve their intrinsic aspect ratio. (https://github.com/mozdevs/cssremedy/issues/14)
+*/
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Make elements with the HTML hidden attribute stay hidden by default */
+[hidden]:where(:not([hidden="until-found"])) {
+  display: none;
+}
+.absolute {
+  position: absolute;
+}
+.block {
+  display: block;
+}
+.flex {
+  display: flex;
+}
+.hidden {
+  display: none;
+}
+.transform {
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.resize {
+  resize: both;
+}
+.uppercase {
+  text-transform: uppercase;
+}* {
+      -ms-overflow-style: none !important;
+      scrollbar-width: none !important;
+    }
+
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+  </style></head>
+<body vid="7">
+
+    <div id="ui" vid="8">
+        <div class="hud-line" vid="9">LATITUDE <span class="hud-val" id="val-lat" vid="10">0.0000</span></div>
+        <div class="hud-line" vid="11">LONGITUDE <span class="hud-val" id="val-lon" vid="12">0.0000</span></div>
+        <div class="hud-line" vid="13">ZOOM SCALE <span class="hud-val" id="val-scale" vid="14">1.000X</span></div>
+    </div>
+
+    <div class="legend" id="legend-container" vid="15">
+        
+    </div>
+
+    <div class="crosshair" vid="16"></div>
+    <canvas id="map" vid="17"></canvas>
+
+    <script type="module" vid="18">
+        import * as Pretext from "https://esm.sh/@chenglou/pretext@0.0.3";
+
+        const canvas = document.getElementById('map');
+        const ctx = canvas.getContext('2d', { alpha: false });
+        
+        const uiLat = document.getElementById('val-lat');
+        const uiLon = document.getElementById('val-lon');
+        const uiScale = document.getElementById('val-scale');
+        const legendContainer = document.getElementById('legend-container');
+
+        let width, height;
+        const FONT_SIZE = 10;
+        const LINE_HEIGHT = 14;
+        const FONT_STR = `${FONT_SIZE}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
+        const SCAN_STEP = 3; 
+
+        let targetPanX = 0;
+        let targetPanY = 0;
+        let targetZoom = 1.0;
+        
+        let panX = targetPanX;
+        let panY = targetPanY;
+        let zoom = targetZoom;
+
+        let isDragging = false;
+        let lastMouseX = 0;
+        let lastMouseY = 0;
+
+        const contourDefs = [
+            {
+                min: 0.15, max: 0.22,
+                color: '#3f3f46', 
+                text: "TRENCH SECTOR. MAXIMUM DEPTH DETECTED. HIGH PRESSURE ENVIRONMENT. ANOMALOUS SONAR RETURNS. "
+            },
+            {
+                min: 0.35, max: 0.42,
+                color: '#71717a', 
+                text: "ABYSSAL PLAIN. FLAT TOPOGRAPHY. SEDIMENT ACCUMULATION NOMINAL. LOW BIOMASS DENSITY. "
+            },
+            {
+                min: 0.55, max: 0.62,
+                color: '#a1a1aa', 
+                text: "CONTINENTAL SHELF. MODERATE INCLINE. INCREASED TEMPERATURE FLUCTUATIONS. CURRENT SHEAR ZONES. "
+            },
+            {
+                min: 0.75, max: 0.82,
+                color: '#e4e4e7', 
+                text: "EXPOSED LANDMASS. BAROMETRIC INTERFACE. STRUCTURAL MINERAL DEPOSITS. HABITABLE ZONE. "
+            }
+        ];
+
+        const contours = contourDefs.map(def => {
+            const longText = def.text.repeat(20);
+            return {
+                ...def,
+                prepared: Pretext.prepareWithSegments(longText, FONT_STR),
+                cursor: { segmentIndex: 0, graphemeIndex: 0 }
+            };
+        });
+
+        contours.forEach(c => {
+            const el = document.createElement('div');
+            el.className = 'legend-item';
+            el.innerHTML = `<span class="legend-color" style="background: ${c.color}"></span> <span style="color: ${c.color}">${c.text.split('.')[0]}</span>`;
+            legendContainer.appendChild(el);
+        });
+
+        function resize() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+            ctx.scale(dpr, dpr);
+            ctx.font = FONT_STR;
+            ctx.textBaseline = 'top';
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+
+        function getElevation(x, y) {
+            let e = 0;
+            let amp = 1.0;
+            let freq = 0.003; 
+            
+            for(let i = 0; i < 4; i++) {
+                e += Math.sin(x * freq + Math.cos(y * freq * 0.8)) * amp;
+                e += Math.cos(y * freq + Math.sin(x * freq * 1.2)) * amp;
+                amp *= 0.5;
+                freq *= 2.0;
+            }
+            
+            return (e + 2.5) / 5.0; 
+        }
+
+        
+        canvas.addEventListener('pointerdown', (e) => {
+            isDragging = true;
+            lastMouseX = e.clientX;
+            lastMouseY = e.clientY;
+            canvas.setPointerCapture(e.pointerId);
+        });
+
+        window.addEventListener('pointermove', (e) => {
+            if (isDragging) {
+                const dx = e.clientX - lastMouseX;
+                const dy = e.clientY - lastMouseY;
+                targetPanX += dx;
+                targetPanY += dy;
+                lastMouseX = e.clientX;
+                lastMouseY = e.clientY;
+            }
+        });
+
+        window.addEventListener('pointerup', (e) => {
+            isDragging = false;
+            canvas.releasePointerCapture(e.pointerId);
+        });
+
+        
+        
+        
+        canvas.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+        }, { passive: false });
+        
+        document.body.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+        }, { passive: false });
+
+        
+        document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
+        document.addEventListener('gesturechange', (e) => e.preventDefault(), { passive: false });
+        document.addEventListener('gestureend', (e) => e.preventDefault(), { passive: false });
+
+        
+        window.addEventListener('wheel', (e) => {
+            e.preventDefault(); 
+            
+            const zoomSpeed = 0.002;
+            
+            const delta = e.ctrlKey ? -e.deltaY * zoomSpeed * 2 : -e.deltaY * zoomSpeed;
+            const newZoom = Math.max(0.1, Math.min(targetZoom * (1 + delta), 15.0));
+            
+            const mouseX = e.clientX;
+            const mouseY = e.clientY;
+            
+            const mapX = (mouseX - targetPanX) / targetZoom;
+            const mapY = (mouseY - targetPanY) / targetZoom;
+            
+            targetZoom = newZoom;
+            
+            targetPanX = mouseX - mapX * targetZoom;
+            targetPanY = mouseY - mapY * targetZoom;
+        }, { passive: false }); 
+
+        
+        window.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && (e.key === '=' || e.key === '-' || e.key === '0')) {
+                e.preventDefault();
+            }
+        });
+
+        function updateUI() {
+            const centerMapX = (width / 2 - panX) / zoom;
+            const centerMapY = (height / 2 - panY) / zoom;
+            
+            uiLat.innerText = centerMapY.toFixed(4);
+            uiLon.innerText = centerMapX.toFixed(4);
+            uiScale.innerText = zoom.toFixed(3) + 'X';
+        }
+
+        function render() {
+            panX += (targetPanX - panX) * 0.15;
+            panY += (targetPanY - panY) * 0.15;
+            zoom += (targetZoom - zoom) * 0.15;
+
+            updateUI();
+
+            ctx.fillStyle = '#030303';
+            ctx.fillRect(0, 0, width, height);
+
+            const batches = contours.map(() => []);
+
+            contours.forEach(c => c.cursor = { segmentIndex: 0, graphemeIndex: 0 });
+
+            for (let y = 0; y < height; y += LINE_HEIGHT) {
+                const mapY = (y - panY) / zoom;
+                let activeContourIdx = -1;
+                let segmentStartX = 0;
+
+                for (let x = 0; x <= width; x += SCAN_STEP) {
+                    const mapX = (x - panX) / zoom;
+                    const elev = getElevation(mapX, mapY);
+
+                    let foundIdx = -1;
+                    for (let i = 0; i < contours.length; i++) {
+                        if (elev >= contours[i].min && elev <= contours[i].max) {
+                            foundIdx = i;
+                            break;
+                        }
+                    }
+
+                    if (foundIdx !== activeContourIdx) {
+                        if (activeContourIdx !== -1) {
+                            const segmentWidth = x - segmentStartX;
+                            if (segmentWidth > 20) { 
+                                requestTextLayout(activeContourIdx, segmentStartX, y, segmentWidth, batches);
+                            }
+                        }
+                        activeContourIdx = foundIdx;
+                        segmentStartX = x;
+                    }
+                }
+                
+                if (activeContourIdx !== -1) {
+                    const segmentWidth = width - segmentStartX;
+                    if (segmentWidth > 20) {
+                        requestTextLayout(activeContourIdx, segmentStartX, y, segmentWidth, batches);
+                    }
+                }
+            }
+
+            batches.forEach((batch, idx) => {
+                if (batch.length === 0) return;
+                ctx.fillStyle = contours[idx].color;
+                batch.forEach(item => {
+                    ctx.fillText(item.text, item.x, item.y);
+                });
+            });
+
+            requestAnimationFrame(render);
+        }
+
+        function requestTextLayout(contourIdx, x, y, availableWidth, batches) {
+            const contour = contours[contourIdx];
+            
+            let line = Pretext.layoutNextLine(contour.prepared, contour.cursor, availableWidth);
+            
+            if (!line) {
+                contour.cursor = { segmentIndex: 0, graphemeIndex: 0 };
+                line = Pretext.layoutNextLine(contour.prepared, contour.cursor, availableWidth);
+            }
+
+            if (line) {
+                batches[contourIdx].push({ text: line.text, x: x, y: y });
+                contour.cursor = line.end; 
+            }
+        }
+
+        requestAnimationFrame(render);
+    </script>
+
+</body></html>

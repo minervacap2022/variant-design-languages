@@ -1,0 +1,756 @@
+<html lang="en" vid="0"><head vid="1">
+<meta charset="UTF-8" vid="2">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+<title vid="4">Star Wish Jar</title>
+<style vid="5">
+  @import url('https://fonts.googleapis.com/css2?family=Codystar:wght@300;400&family=Dancing+Script:wght@400;700&family=Great+Vibes&display=swap');
+
+  :root {
+    
+    --c-pink-bg: #ffdbe8;
+    --c-pink-beam: #ffc4db;
+    --c-yellow-star: #ffff99;
+    --c-yellow-beam: #ffeca8;
+    --c-blue-beam: #c4f0ff;
+    --c-green-beam: #d1ffd9;
+    
+    --c-text-primary: #855f74;
+    --c-text-muted: #b592a5;
+    
+    --c-glass: rgba(255, 255, 255, 0.45);
+    --c-glass-border: rgba(255, 255, 255, 0.8);
+    
+    --shadow-soft: 0 12px 36px rgba(255, 173, 204, 0.3);
+    --shadow-glow: 0 0 24px rgba(255, 255, 255, 0.9);
+    --shadow-inner: inset 0 -10px 30px rgba(255, 173, 204, 0.2);
+
+    --radius-pill: 999px;
+    --radius-card: 32px;
+    
+    --font-main: 'M PLUS Rounded 1c', 'Varela Round', system-ui, sans-serif;
+    --font-title: 'Codystar', cursive;
+    --font-brush: 'Dancing Script', 'Great Vibes', cursive;
+    --font-brush: 'Dancing Script', 'Great Vibes', cursive;
+    
+    --transition-bounce: 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    --transition-smooth: 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: var(--font-main);
+    color: var(--c-text-primary);
+    background-color: var(--c-pink-bg);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+    
+    background-image: 
+      radial-gradient(circle at 30% 50%, rgba(255,255,255,0.8) 0%, transparent 40%),
+      conic-gradient(from 0deg at 50% 50%, 
+        var(--c-pink-beam) 0deg 20deg, 
+        var(--c-yellow-beam) 40deg 60deg, 
+        var(--c-blue-beam) 80deg 100deg, 
+        var(--c-pink-beam) 120deg 140deg, 
+        var(--c-green-beam) 160deg 180deg, 
+        var(--c-yellow-beam) 200deg 220deg, 
+        var(--c-blue-beam) 240deg 260deg, 
+        var(--c-pink-beam) 280deg 300deg, 
+        var(--c-green-beam) 320deg 340deg, 
+        var(--c-pink-beam) 360deg
+      );
+    background-size: 100% 100%, 200vw 200vw;
+    background-position: center, center;
+    /* background is now static */
+  }
+
+  
+  body::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 40% 50%, transparent 10%, var(--c-pink-bg) 90%);
+    backdrop-filter: blur(12px);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* static background */
+
+  
+  .sparkle {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: white;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    border-radius: 50%;
+    filter: drop-shadow(0 0 8px white);
+    animation: twinkle var(--duration) ease-in-out infinite alternate;
+    z-index: 0;
+  }
+
+  @keyframes twinkle {
+    0% { opacity: 0.2; transform: scale(0.8) rotate(0deg); }
+    100% { opacity: 1; transform: scale(1.2) rotate(45deg); box-shadow: 0 0 10px white; }
+  }
+
+  .app-container {
+    position: relative;
+    z-index: 10;
+    width: 1100px;
+    max-width: 92vw;
+    height: 700px;
+    display: flex;
+    gap: 80px;
+    align-items: center;
+  }
+
+  
+  .visual-area {
+    flex: 1.2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    position: relative;
+    padding-bottom: 40px;
+  }
+
+  .jar-container {
+    position: relative;
+    width: 380px;
+    height: 520px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    filter: drop-shadow(0 20px 40px rgba(133, 95, 116, 0.15));
+  }
+
+  .jar-lid {
+    width: 130px;
+    height: 36px;
+    background: linear-gradient(180deg, #f5f5f5 0%, #d0d0d0 50%, #e0e0e0 100%);
+    border: 2px solid rgba(255,255,255,0.8);
+    border-radius: 8px 8px 6px 6px;
+    margin-bottom: 0px;
+    position: relative;
+    z-index: 3;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1), inset 0 2px 4px rgba(255,255,255,0.8);
+    transition: transform var(--transition-bounce);
+    transform-origin: center bottom;
+    overflow: hidden;
+  }
+  
+  .jar-lid::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 15%;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.7) 50%, transparent 100%);
+    border-radius: 8px;
+  }
+
+  .jar-container.is-open .jar-lid {
+    transform: translateY(-100px) rotate(-15deg);
+  }
+
+  .jar-neck {
+    width: 110px;
+    height: 24px;
+    background: rgba(255,255,255,0.2);
+    border-left: 2px solid rgba(255,255,255,0.6);
+    border-right: 2px solid rgba(255,255,255,0.6);
+    border-top: 2px solid rgba(255,255,255,0.6);
+    z-index: 2;
+    backdrop-filter: blur(6px);
+    border-radius: 4px 4px 0 0;
+  }
+
+  .jar-body {
+    width: 100%;
+    height: 440px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 2px solid rgba(255,255,255,0.6);
+    border-top: none;
+    border-radius: 20px 20px 80px 80px;
+    box-shadow: 
+      inset 0 10px 30px rgba(255,255,255,0.4),
+      inset 0 -20px 40px rgba(255,173,204,0.15),
+      0 20px 50px rgba(133,95,116,0.1);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 10px;
+  }
+
+  
+  .jar-body::after {
+    content: '';
+    position: absolute;
+    top: 5%;
+    left: 8%;
+    width: 25px;
+    height: 60%;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.9), rgba(255,255,255,0.2));
+    border-radius: 20px;
+    transform: rotate(10deg);
+    pointer-events: none;
+    filter: blur(2px);
+  }
+
+  .jar-body::before {
+    content: '';
+    position: absolute;
+    top: 8%;
+    right: 12%;
+    width: 10px;
+    height: 25%;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.7), transparent);
+    border-radius: 10px;
+    transform: rotate(-5deg);
+    pointer-events: none;
+    filter: blur(1px);
+  }
+
+  .stars-container {
+    position: relative;
+    width: 82%;
+    height: 88%;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-end;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 8px;
+    gap: 0px;
+    overflow: hidden;
+    border-radius: 16px 16px 70px 70px;
+  }
+
+  .star-item {
+    position: relative;
+    flex-shrink: 0;
+    transition: all var(--transition-bounce);
+    filter: drop-shadow(0 0 14px currentColor) drop-shadow(0 4px 8px rgba(0,0,0,0.05));
+    margin: -4px;
+  }
+
+  .star-item svg {
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+  }
+
+  
+  /* stars now have a 3D soft glow, no faces */
+
+  @keyframes gentleFloat {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(-4px) rotate(2deg); }
+  }
+
+  @keyframes gentleFloat {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(-4px) rotate(2deg); }
+  }
+
+  /* stars follow gravity - no floating */
+
+  
+  .control-panel {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 2px solid white;
+    border-radius: var(--radius-card);
+    padding: 48px;
+    box-shadow: var(--shadow-soft), inset 0 0 0 2px rgba(255,255,255,0.5);
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    
+  }
+
+  .panel-header h1 {
+    font-size: 42px;
+    font-weight: 400;
+    margin-bottom: 12px;
+    letter-spacing: 6px;
+    font-family: 'Codystar', cursive;
+    color: var(--c-text-primary);
+    text-shadow: 2px 2px 0px rgba(255,255,255,0.8);
+    text-transform: uppercase;
+  }
+
+  .panel-header p {
+    font-size: 24px;
+    color: var(--c-text-muted);
+    font-weight: 400;
+    font-family: var(--font-brush);
+  }
+
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  label {
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: var(--c-text-muted);
+    padding-left: 4px;
+    font-family: var(--font-brush);
+    text-transform: none;
+  }
+
+  textarea {
+    width: 100%;
+    height: 120px;
+    background: rgba(255, 255, 255, 0.8);
+    border: 2px solid transparent;
+    border-radius: 20px;
+    padding: 16px;
+    font-family: var(--font-brush);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--c-text-primary);
+    resize: none;
+    transition: all var(--transition-smooth);
+    box-shadow: inset 0 4px 10px rgba(255, 173, 204, 0.1);
+  }
+  
+  textarea:focus {
+    outline: none;
+    border-color: white;
+    background: white;
+    box-shadow: 0 4px 20px rgba(255, 173, 204, 0.2), inset 0 2px 4px rgba(0,0,0,0.02);
+  }
+  textarea::placeholder {
+    color: #d1b8c6;
+  }
+
+  .color-picker {
+    display: flex;
+    gap: 12px;
+  }
+
+  .color-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 3px solid white;
+    cursor: pointer;
+    transition: all var(--transition-bounce);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    position: relative;
+  }
+  
+  .color-btn.active {
+    transform: scale(1.2);
+    box-shadow: 0 4px 12px rgba(255, 173, 204, 0.4);
+  }
+  .color-btn.active::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    opacity: 0.3;
+  }
+
+  .actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  button.primary {
+    flex: none;
+    width: 220px;
+    height: 220px;
+    background: white;
+    color: var(--c-text-primary);
+    border: none;
+    padding: 0;
+    border-radius: 0;
+    font-size: 14px;
+    font-family: var(--font-brush);
+    font-weight: 700;
+    cursor: pointer;
+    transition: all var(--transition-bounce);
+    box-shadow: 0 8px 24px rgba(255, 173, 204, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    flex-direction: column;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    aspect-ratio: 1;
+    line-height: 1.3;
+  }
+
+  button.primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(255, 173, 204, 0.4);
+  }
+  button.primary:active {
+    transform: translateY(2px);
+    box-shadow: 0 4px 12px rgba(255, 173, 204, 0.2);
+  }
+
+  button.secondary {
+    background: transparent;
+    color: var(--c-text-primary);
+    border: 2px solid white;
+    padding: 16px 32px;
+    border-radius: var(--radius-pill);
+    font-size: 26px;
+    font-family: var(--font-brush);
+    font-weight: 400;
+    cursor: pointer;
+    transition: all var(--transition-bounce);
+  }
+  button.secondary:hover {
+    background: rgba(255,255,255,0.5);
+  }
+
+  
+  .reveal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 219, 232, 0.8);
+    backdrop-filter: blur(10px);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+  }
+  .reveal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .reveal-star-container {
+    position: relative;
+    width: 0;
+    height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .giant-star {
+    position: absolute;
+    width: 60px; 
+    height: 60px;
+    transition: all 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+    filter: drop-shadow(var(--shadow-glow));
+    opacity: 0;
+    transform: scale(0.5) rotate(-45deg);
+  }
+
+  .reveal-overlay.active .giant-star {
+    opacity: 1;
+    width: 600px;
+    height: 600px;
+    transform: scale(1) rotate(0deg);
+  }
+  
+  .giant-star svg {
+    width: 100%;
+    height: 100%;
+    fill: currentColor;
+  }
+
+  .wish-content {
+    position: absolute;
+    z-index: 10;
+    text-align: center;
+    width: 320px;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.5s ease 0.6s; 
+    color: var(--c-text-primary);
+  }
+
+  .reveal-overlay.active .wish-content {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .wish-text {
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.4;
+    margin-bottom: 24px;
+    font-family: var(--font-brush);
+  }
+
+  .close-reveal {
+    background: rgba(255,255,255,0.5);
+    border: 2px solid white;
+    border-radius: var(--radius-pill);
+    padding: 10px 28px;
+    font-family: var(--font-brush);
+    font-size: 20px;
+    font-weight: 400;
+    color: inherit;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .close-reveal:hover {
+    background: white;
+  }
+
+  
+  @keyframes fallIn {
+    0% { transform: translateY(-300px) scale(0) rotate(180deg); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(0) scale(1) rotate(0deg); }
+  }
+  
+</style>
+</head>
+<body vid="6">
+
+  
+  <div id="sparkles-bg" vid="7"></div>
+
+  <div class="app-container" vid="8">
+    
+    
+    <div class="visual-area" vid="9">
+      <div class="jar-container" id="jar" vid="10">
+        <div class="jar-lid" vid="11"></div>
+        <div class="jar-neck" vid="12"></div>
+        <div class="jar-body" vid="13">
+          <div class="stars-container" id="stars-container" vid="14">
+            
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="control-panel" vid="15">
+      <div class="panel-header" vid="16">
+        <h1 vid="17">Wish Jar</h1>
+
+      </div>
+
+      <div class="input-group" vid="18">
+        <label vid="19">Your Wish</label>
+        <textarea id="wish-input" placeholder="i wish for..." vid="20"></textarea>
+      </div>
+
+      <div class="input-group" vid="21">
+        <label vid="22">Star Color</label>
+        <div class="color-picker" id="color-picker" vid="23">
+          <button class="color-btn active" data-color="var(--c-yellow-star)" style="background: var(--c-yellow-star); color: var(--c-yellow-star)" vid="24"></button>
+          <button class="color-btn" data-color="var(--c-pink-beam)" style="background: var(--c-pink-beam); color: var(--c-pink-beam)" vid="25"></button>
+          <button class="color-btn" data-color="var(--c-blue-beam)" style="background: var(--c-blue-beam); color: var(--c-blue-beam)" vid="26"></button>
+          <button class="color-btn" data-color="var(--c-green-beam)" style="background: var(--c-green-beam); color: var(--c-green-beam)" vid="27"></button>
+        </div>
+      </div>
+
+      <div class="actions" vid="28">
+        <button class="primary" id="btn-add" vid="29">✦<br vid="30">Add Note</button>
+        <button class="secondary" id="btn-open" vid="31">
+          Open Jar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="reveal-overlay" id="reveal-modal" vid="32">
+    <div class="reveal-star-container" vid="33">
+      <div class="giant-star" id="giant-star" vid="34">
+        
+      </div>
+      <div class="wish-content" vid="35">
+        <div class="wish-text" id="reveal-text" vid="36"></div>
+        <button class="close-reveal" id="btn-close-reveal" vid="37">Close</button>
+      </div>
+    </div>
+  </div>
+
+<script vid="38">
+  
+  const starSVG = `
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <path d="M50 5 C 52 25, 65 35, 85 38 C 95 40, 95 45, 85 47 C 65 50, 52 60, 50 80 C 48 90, 43 90, 41 80 C 39 60, 26 50, 6 47 C -4 45, -4 40, 6 38 C 26 35, 39 25, 41 5 C 43 -5, 48 -5, 50 5 Z" />
+    </svg>
+  `;
+
+  
+  let wishes = [
+    { text: "I wish to see the northern lights.", color: "var(--c-yellow-star)", user: false },
+    { text: "I hope my cat lives forever.", color: "var(--c-pink-beam)", user: false },
+    { text: "Pass the exams next week!", color: "var(--c-blue-beam)", user: false },
+    ...Array.from({ length: 150 }, (_, i) => ({
+      text: `Wish ${i+4}`,
+      color: ["var(--c-yellow-star)", "var(--c-pink-beam)", "var(--c-blue-beam)", "var(--c-green-beam)"][Math.floor(Math.random() * 4)],
+      user: false
+    }))
+  ];
+  let selectedColor = "var(--c-yellow-star)";
+
+  
+  const container = document.getElementById('stars-container');
+  const input = document.getElementById('wish-input');
+  const colorBtns = document.querySelectorAll('.color-btn');
+  const btnAdd = document.getElementById('btn-add');
+  const btnOpen = document.getElementById('btn-open');
+  const jar = document.getElementById('jar');
+  
+  const revealModal = document.getElementById('reveal-modal');
+  const giantStar = document.getElementById('giant-star');
+  const revealText = document.getElementById('reveal-text');
+  const btnCloseReveal = document.getElementById('btn-close-reveal');
+  const sparklesBg = document.getElementById('sparkles-bg');
+
+  
+  function initSparkles() {
+    for(let i=0; i<30; i++) {
+      const sp = document.createElement('div');
+      sp.className = 'sparkle';
+      sp.style.left = Math.random() * 100 + 'vw';
+      sp.style.top = Math.random() * 100 + 'vh';
+      sp.style.setProperty('--duration', (Math.random() * 2 + 1) + 's');
+      sp.style.animationDelay = (Math.random() * 2) + 's';
+      sparklesBg.appendChild(sp);
+    }
+  }
+
+  
+  function createStarElement(wish, animateIn = false) {
+    const el = document.createElement('div');
+    el.className = 'star-item';
+    el.style.color = wish.color;
+    
+    const size = 14 + Math.random() * 18;
+    const rot = Math.random() * 360;
+    
+    el.style.width = `${size}px`;
+    el.style.height = `${size}px`;
+    
+    el.innerHTML = `
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="transform: rotate(${rot}deg); width: 100%; height: 100%; display: block;">
+        <path d="M50 5 C 52 25, 65 35, 85 38 C 95 40, 95 45, 85 47 C 65 50, 52 60, 50 80 C 48 90, 43 90, 41 80 C 39 60, 26 50, 6 47 C -4 45, -4 40, 6 38 C 26 35, 39 25, 41 5 C 43 -5, 48 -5, 50 5 Z" />
+      </svg>
+    `;
+
+    if (animateIn) {
+      el.style.animation = 'fallIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards';
+    } else {
+      el.style.animation = 'gentleFloat 3s ease-in-out infinite alternate';
+      el.style.animationDelay = (Math.random() * 2) + 's';
+    }
+
+    return el;
+  }
+
+  
+  function renderStars() {
+    container.innerHTML = '';
+    wishes.forEach(wish => {
+      container.appendChild(createStarElement(wish));
+    });
+  }
+
+  
+  colorBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      colorBtns.forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      selectedColor = e.target.getAttribute('data-color');
+    });
+  });
+
+  
+  btnAdd.addEventListener('click', () => {
+    const text = input.value.trim();
+    if (!text) {
+      input.focus();
+      return;
+    }
+
+    const newWish = { text, color: selectedColor, user: true };
+    wishes.push(newWish);
+    
+    const starEl = createStarElement(newWish, true);
+    container.appendChild(starEl);
+    
+    input.value = '';
+  });
+
+  
+  btnOpen.addEventListener('click', () => {
+    const userWishes = wishes.filter(w => w.user);
+    if (userWishes.length === 0) return;
+
+    const randomIndex = Math.floor(Math.random() * userWishes.length);
+    const chosenWish = userWishes[randomIndex];
+    const chosenIndex = wishes.indexOf(chosenWish);
+    const chosenStarEl = container.children[chosenIndex];
+
+    
+    jar.classList.add('is-open');
+
+    
+    setTimeout(() => {
+      if(chosenStarEl) chosenStarEl.style.opacity = '0';
+      
+      
+      giantStar.style.color = chosenWish.color;
+      giantStar.innerHTML = starSVG;
+      revealText.innerText = chosenWish.text;
+      revealModal.classList.add('active');
+    }, 400); 
+  });
+
+  
+  btnCloseReveal.addEventListener('click', () => {
+    revealModal.classList.remove('active');
+    
+    setTimeout(() => {
+      jar.classList.remove('is-open');
+      
+      Array.from(container.children).forEach(el => el.style.opacity = '1');
+    }, 500);
+  });
+
+  
+  initSparkles();
+  renderStars();
+
+</script>
+
+</body></html>

@@ -1,0 +1,396 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Tidal Phase Artifact</title>
+    <style vid="5">
+        :root {
+            --ink: #180085; 
+            --paper: #F7F7F2; 
+            --grid-line: rgba(24, 0, 133, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: #e0e0e0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: "Times New Roman", Times, serif;
+            overflow: hidden;
+        }
+
+        
+        .artifact-widget {
+            width: 380px;
+            height: 520px;
+            background-color: var(--paper);
+            color: var(--ink);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+            position: relative;
+            display: grid;
+            grid-template-rows: 1fr auto;
+            overflow: hidden;
+            
+            border-radius: 0px; 
+        }
+
+        
+        .grid-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(var(--grid-line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+            background-size: 20px 20px;
+            pointer-events: none;
+            z-index: 10;
+            mix-blend-mode: multiply;
+        }
+
+        
+        #noise-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            image-rendering: pixelated; 
+        }
+
+        .visual-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            border-bottom: 2px solid var(--ink);
+        }
+
+        
+        .badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 80px;
+            height: 60px;
+            background-color: var(--ink);
+            color: var(--paper);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 10px;
+            line-height: 1.1;
+            font-style: italic;
+            z-index: 20;
+            transform: rotate(-15deg);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            
+            clip-path: ellipse(50% 40% at 50% 50%); 
+            
+             clip-path: path('M 0 50 Q 40 0 80 50 L 80 60 L 0 60 Z');
+             height: 50px;
+        }
+
+        .badge:hover {
+            transform: rotate(0deg) scale(1.1);
+        }
+
+        
+        .info-panel {
+            padding: 24px;
+            background: var(--paper);
+            position: relative;
+            z-index: 15;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .header-group {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 1px solid var(--ink);
+            padding-bottom: 16px;
+        }
+
+        h1 {
+            font-size: 42px;
+            margin: 0;
+            font-weight: 400;
+            letter-spacing: -1px;
+            line-height: 0.9;
+        }
+
+        .meta-data {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            flex-direction: column;
+            text-align: right;
+            gap: 4px;
+        }
+
+        .data-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            padding-top: 8px;
+        }
+
+        .data-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .label {
+            font-size: 9px;
+            opacity: 0.7;
+            font-style: italic;
+        }
+
+        .value {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        
+        .ticker {
+            font-size: 10px;
+            white-space: nowrap;
+            overflow: hidden;
+            border-top: 1px solid var(--ink);
+            padding-top: 12px;
+            display: flex;
+        }
+        
+        .ticker span {
+            display: inline-block;
+            padding-right: 20px;
+            animation: marquee 10s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        
+        .cursor-tracker {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+
+    </style>
+</head>
+<body vid="6">
+
+    
+    <div class="artifact-widget" vid="7">
+        
+        
+        <div class="visual-container" vid="8">
+            <div class="grid-overlay" vid="9"></div>
+            <div class="badge" id="scan-btn" vid="10">
+                Scanning<br vid="11">Wait...
+            </div>
+            <canvas id="noise-canvas" vid="12"></canvas>
+            
+            <div class="cursor-tracker" id="tracker" vid="13"></div>
+        </div>
+
+        
+        <div class="info-panel" vid="14">
+            <div class="header-group" vid="15">
+                <h1 vid="16">Tidal<br vid="17">Shift</h1>
+                <div class="meta-data" vid="18">
+                    <span vid="19">Lat: 45.02° N</span>
+                    <span vid="20">Lon: 12.34° W</span>
+                    <span id="timestamp" vid="21">12:00:00</span>
+                </div>
+            </div>
+
+            <div class="data-grid" vid="22">
+                <div class="data-item" vid="23">
+                    <span class="label" vid="24">Current Velocity</span>
+                    <span class="value" id="velocity" vid="25">12.4 kn</span>
+                </div>
+                <div class="data-item" vid="26">
+                    <span class="label" vid="27">Swell Direction</span>
+                    <span class="value" vid="28">NW 320°</span>
+                </div>
+            </div>
+
+            <div class="ticker" vid="29">
+                <span vid="30">SEAS ARE RISING — DATA STREAM 04-B — MONITORING STATION ALPHA — NO ANOMALIES DETECTED —</span>
+                <span vid="31">SEAS ARE RISING — DATA STREAM 04-B — MONITORING STATION ALPHA — NO ANOMALIES DETECTED —</span>
+            </div>
+        </div>
+    </div>
+
+    <script vid="32">
+        
+        const canvas = document.getElementById('noise-canvas');
+        const ctx = canvas.getContext('2d');
+        const tracker = document.getElementById('tracker');
+        const badge = document.getElementById('scan-btn');
+        const velocityText = document.getElementById('velocity');
+
+        
+        const scale = 4; 
+        let w, h, columns, rows;
+
+        
+        const colorInk = '#180085';
+        const colorPaper = '#F7F7F2';
+
+        function resize() {
+            w = canvas.offsetWidth;
+            h = canvas.offsetHeight;
+            canvas.width = w;
+            canvas.height = h;
+            columns = Math.ceil(w / scale);
+            rows = Math.ceil(h / scale);
+        }
+        resize();
+
+        
+        let mouseX = 0;
+        let mouseY = 0;
+        let time = 0;
+        let mode = 'flow'; 
+
+        tracker.addEventListener('mousemove', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            mouseX = e.clientX - rect.left;
+            mouseY = e.clientY - rect.top;
+            
+            
+            let vel = (mouseX / w * 20).toFixed(1);
+            velocityText.innerText = vel + " kn";
+        });
+
+        badge.addEventListener('click', () => {
+            mode = mode === 'flow' ? 'glitch' : 'flow';
+            badge.innerHTML = mode === 'flow' ? "Scanning<br>Wait..." : "Error<br>404";
+        });
+
+        
+        setInterval(() => {
+            const now = new Date();
+            document.getElementById('timestamp').innerText = now.toLocaleTimeString('en-US', { hour12: false });
+        }, 1000);
+
+        
+        function draw() {
+            ctx.fillStyle = colorPaper;
+            ctx.fillRect(0, 0, w, h);
+            
+            ctx.fillStyle = colorInk;
+
+            
+            for (let y = 0; y < rows; y++) {
+                for (let x = 0; x < columns; x++) {
+                    
+                    
+                    let nx = x / columns;
+                    let ny = y / rows;
+                    
+                    
+                    let mx = mouseX / w;
+                    let my = mouseY / h;
+                    
+                    let threshold = 0.5;
+                    let value = 0;
+
+                    if (mode === 'flow') {
+                        
+                        
+                        let dist = Math.sqrt((nx - mx)**2 + (ny - my)**2);
+                        let wave = Math.sin((nx * 10) + (ny * 10) + (time * 0.05));
+                        let wave2 = Math.cos((ny * 20) - (time * 0.1));
+                        
+                        
+                        
+                        let checker = (x + y) % 2 === 0 ? 1 : 0;
+                        
+                        
+                        value = (wave + wave2) * 0.5 - (dist * 0.5);
+                        
+                        
+                        if (Math.random() > 0.98) value = 1;
+
+                    } else if (mode === 'glitch') {
+                        
+                        
+                        let noiseX = Math.floor(nx * 10 + time * 0.1);
+                        let noiseY = Math.floor(ny * 10);
+                        value = Math.sin(noiseX * noiseY * 43758.5453) > 0 ? 1 : -1;
+                        
+                        
+                        if (ny > my) value = -1;
+                    }
+
+                    
+                    if (value > 0) {
+                        ctx.fillRect(x * scale, y * scale, scale, scale);
+                    }
+                }
+            }
+
+            
+            
+            const cx = w * 0.7;
+            const cy = h * 0.3;
+            const radius = 80;
+            
+            for (let y = 0; y < rows; y++) {
+                for (let x = 0; x < columns; x++) {
+                     let px = x * scale;
+                     let py = y * scale;
+                     let dx = px - cx;
+                     let dy = py - cy;
+                     let dist = Math.sqrt(dx*dx + dy*dy);
+
+                     if (dist < radius) {
+                         
+                         
+                         
+                         if ((x + y) % 3 === 0) { 
+                             ctx.clearRect(px, py, scale, scale); 
+                         } else {
+                             ctx.fillRect(px, py, scale, scale); 
+                         }
+                     }
+                }
+            }
+            
+            time++;
+            requestAnimationFrame(draw);
+        }
+
+        draw();
+
+        
+        window.addEventListener('resize', resize);
+
+    </script>
+
+</body></html>

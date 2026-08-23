@@ -1,0 +1,233 @@
+<html lang="en" vid="0"><head vid="1">
+  <meta charset="UTF-8" vid="2">
+  <meta name="viewport" content="width=device-width, initial-scale=1" vid="3">
+  <title vid="4">Nómada — Novel Traveling</title>
+  
+  <!-- Typography: the reference shows a high-contrast editorial serif for large titles and a neutral modern sans for small captions. 
+       Closest web choices: "Newsreader" (sharp, high contrast, elegant) and "Manrope" (clean geometric sans).
+       Both preserve the refined, print-poster feeling. -->
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&amp;family=Newsreader:opsz,wght@24..72,400;24..72,700;24..72,800&amp;display=swap" rel="stylesheet" vid="6">
+  <style vid="7">
+    :root{
+      /* Palette extracted by visual sampling of the reference posters:
+         - bone paper (#EDE6D9) and warmer sand (#D2BBA5)
+         - kraft tan (#B88E74)
+         - blush rose (#E7B0B9)
+         - dusty pink (#E8A7B2)
+         - leaf green (#5F8B64)
+         - cobalt ink (#2E4BFF) seen in the blue serif posters
+         - sunset orange (#FF6A2A) for the solid disc
+         - soft gray for shadows (#000000 with 12% opacity)
+      */
+      --paper:#EDE6D9;
+      --sand:#D2BBA5;
+      --kraft:#B88E74;
+      --blush:#E7B0B9;
+      --dusty:#E8A7B2;
+      --leaf:#5F8B64;
+      --cobalt:#2743D3;
+      --disc:#FF6A2A;
+      --ink:#2D2A26;
+      --shadow: rgba(0,0,0,0.12);
+      --shadow2: rgba(0,0,0,0.06);
+      /* Card corner radius in the reference is tight and consistent; measured against the poster grid it reads as ~12px on a 375px canvas. */
+      --r:12px;
+      /* Tight poster gutters in the reference ~12–14px on mobile scale; we use 12px for compactness. */
+      --g:12px;
+    }
+    html,body{height:100%;}
+    body{background:#FFFFFF; color:var(--ink); font-family:'Manrope', system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;}
+    /* The grid posters sit on a white surface with soft ambient shadows around each tile.
+       Shadow uses two layered blurs similar to the photographed mock: a wide 30px faint + a close 6px faint. */
+    .tile{
+      border-radius: var(--r);
+      box-shadow: 0 22px 30px var(--shadow), 0 3px 8px var(--shadow2);
+      overflow:hidden;
+      background:var(--paper);
+    }
+    /* Serif headline style mirrors the tall display serif seen on “STOP AND SMELL THE ROSES”, “CREATE MAKE CURATE”.
+       High contrast, tracking slightly negative to feel typographic rather than UI. */
+    .serif{ font-family:'Newsreader', serif; letter-spacing:-0.2px; }
+    /* Small uppercase captions mimic the tiny poster footers. */
+    .caption{ font-size:10px; letter-spacing:0.18em; text-transform:uppercase; }
+    /* Gradient backgrounds replicate the soft duotone gradients (pink->blue) seen in multiple posters. */
+    .soft-grad{ background: linear-gradient(180deg, #F6C6D2 0%, #BFD8F6 100%); }
+    .soft-grad-2{ background: linear-gradient(180deg, #F5E0B7 0%, #D7E6F3 100%); }
+    /* Subtle paper noise to avoid flat digital look; opacity kept very low like the reference print texture. */
+    .noise::after{
+      content:""; position:absolute; inset:0; pointer-events:none;
+      background-image:url('https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1200&auto=format&fit=crop');
+      mix-blend-mode:multiply; opacity:0.06; filter:grayscale(1) contrast(1.1);
+    }
+    /* Circular text treatment from reference (curved phrases). We approximate with radial layout using CSS rotates. */
+    .circle-text span{ position:absolute; left:50%; top:50%; transform-origin:0 0; }
+    /* Tight line length similar to posters (35–45ch). */
+    .narrow{ max-width:45ch; }
+  </style>
+
+  <style type="text/css">
+/*! tailwindcss v4.1.12 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-translate-x:0;--tw-translate-y:0;--tw-translate-z:0;--tw-rotate-x:initial;--tw-rotate-y:initial;--tw-rotate-z:initial;--tw-skew-x:initial;--tw-skew-y:initial;--tw-border-style:solid;--tw-leading:initial;--tw-font-weight:initial;--tw-tracking:initial;--tw-shadow:0 0 #0000;--tw-shadow-color:initial;--tw-shadow-alpha:100%;--tw-inset-shadow:0 0 #0000;--tw-inset-shadow-color:initial;--tw-inset-shadow-alpha:100%;--tw-ring-color:initial;--tw-ring-shadow:0 0 #0000;--tw-inset-ring-color:initial;--tw-inset-ring-shadow:0 0 #0000;--tw-ring-inset:initial;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-offset-shadow:0 0 #0000}}}@layer theme{:root,:host{--font-sans:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--color-white:#fff;--spacing:.25rem;--font-weight-extrabold:800;--tracking-wider:.05em;--leading-tight:1.25;--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring{outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab,currentcolor 50%,transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}::-webkit-calendar-picker-indicator{line-height:1}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.absolute{position:absolute}.relative{position:relative}.inset-0{inset:calc(var(--spacing)*0)}.top-\[22px\]{top:22px}.left-1\/2{left:50%}.container{width:100%}@media (min-width:40rem){.container{max-width:40rem}}@media (min-width:48rem){.container{max-width:48rem}}@media (min-width:64rem){.container{max-width:64rem}}@media (min-width:80rem){.container{max-width:80rem}}@media (min-width:96rem){.container{max-width:96rem}}.mt-\[6px\]{margin-top:6px}.mt-\[10px\]{margin-top:10px}.block{display:block}.flex{display:flex}.grid{display:grid}.inline-block{display:inline-block}.h-\[96px\]{height:96px}.h-\[110px\]{height:110px}.h-\[122px\]{height:122px}.h-\[180px\]{height:180px}.min-h-screen{min-height:100vh}.w-\[96px\]{width:96px}.w-\[110px\]{width:110px}.w-\[122px\]{width:122px}.w-full{width:100%}.flex-1{flex:1}.-translate-x-1\/2{--tw-translate-x:calc(calc(1/2*100%)*-1);translate:var(--tw-translate-x)var(--tw-translate-y)}.transform{transform:var(--tw-rotate-x,)var(--tw-rotate-y,)var(--tw-rotate-z,)var(--tw-skew-x,)var(--tw-skew-y,)}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.items-center{align-items:center}.items-end{align-items:flex-end}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.gap-\[12px\]{gap:12px}.rounded{border-radius:.25rem}.rounded-\[6px\]{border-radius:6px}.rounded-full{border-radius:3.40282e38px}.border{border-style:var(--tw-border-style);border-width:1px}.bg-white{background-color:var(--color-white)}.bg-white\/90{background-color:#ffffffe6}@supports (color:color-mix(in lab, red, red)){.bg-white\/90{background-color:color-mix(in oklab,var(--color-white)90%,transparent)}}.p-\[14px\]{padding:14px}.px-4{padding-inline:calc(var(--spacing)*4)}.px-\[8px\]{padding-inline:8px}.px-\[14px\]{padding-inline:14px}.py-\[4px\]{padding-block:4px}.pt-4{padding-top:calc(var(--spacing)*4)}.pb-3{padding-bottom:calc(var(--spacing)*3)}.pb-4{padding-bottom:calc(var(--spacing)*4)}.pb-6{padding-bottom:calc(var(--spacing)*6)}.pb-\[18px\]{padding-bottom:18px}.pb-\[22px\]{padding-bottom:22px}.pl-\[14px\]{padding-left:14px}.text-center{text-align:center}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[12px\]{font-size:12px}.text-\[13px\]{font-size:13px}.text-\[15px\]{font-size:15px}.text-\[16px\]{font-size:16px}.text-\[17px\]{font-size:17px}.text-\[18px\]{font-size:18px}.text-\[20px\]{font-size:20px}.text-\[22px\]{font-size:22px}.leading-5{--tw-leading:calc(var(--spacing)*5);line-height:calc(var(--spacing)*5)}.leading-\[14px\]{--tw-leading:14px;line-height:14px}.leading-\[16px\]{--tw-leading:16px;line-height:16px}.leading-\[20px\]{--tw-leading:20px;line-height:20px}.leading-\[22px\]{--tw-leading:22px;line-height:22px}.leading-\[27px\]{--tw-leading:27px;line-height:27px}.leading-tight{--tw-leading:var(--leading-tight);line-height:var(--leading-tight)}.font-extrabold{--tw-font-weight:var(--font-weight-extrabold);font-weight:var(--font-weight-extrabold)}.tracking-wider{--tw-tracking:var(--tracking-wider);letter-spacing:var(--tracking-wider)}.text-\[color\:var\(--ink\)\]{color:var(--ink)}.text-white{color:var(--color-white)}.uppercase{text-transform:uppercase}.underline{text-decoration-line:underline}.underline-offset-2{text-underline-offset:2px}.opacity-70{opacity:.7}.opacity-90{opacity:.9}.ring{--tw-ring-shadow:var(--tw-ring-inset,)0 0 0 calc(1px + var(--tw-ring-offset-width))var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}}@property --tw-translate-x{syntax:"*";inherits:false;initial-value:0}@property --tw-translate-y{syntax:"*";inherits:false;initial-value:0}@property --tw-translate-z{syntax:"*";inherits:false;initial-value:0}@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}@property --tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:"*";inherits:false}@property --tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:"*";inherits:false}@property --tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:"*";inherits:false}@property --tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:"*";inherits:false}@property --tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:"*";inherits:false}@property --tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}* {
+      -ms-overflow-style: none !important;
+      scrollbar-width: none !important;
+    }
+    
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+  </style></head>
+
+<!-- Full-screen mobile-first layout. 
+     IMPORTANT: The reference is a compact, fixed-density poster grid with minimal outer margins.
+     We keep outer padding at 16px (close to the reference edges) and very tight 12px internal gutters. -->
+<body class="min-h-screen w-full flex flex-col" vid="8">
+
+  <!-- HEADER -->
+  <!-- Why: Reference has no conventional app chrome; it’s a print composition. 
+       We keep a lean typographic header with serif wordmark sized 22px, tight spacing, and no heavy bars or separators, to retain the airy art-board feeling. -->
+  <header class="px-4 pt-4 pb-3" style="padding-left:16px; padding-right:16px;" vid="9">
+    <div class="flex items-center justify-between" vid="10">
+      <!-- Wordmark uses the blue from reference (#2743D3) and editorial serif; exact size 22px/700 to echo poster titling. -->
+      <div class="serif text-[22px] font-extrabold" style="color:var(--cobalt)" vid="11">Nómada</div>
+      <!-- Micro caption mirrors the tiny poster footers; size 10px uppercase with letter-spacing 0.18em -->
+      <div class="caption opacity-70" vid="12">novel traveling</div>
+    </div>
+  </header>
+
+  <!-- INTRO COPY -->
+  <!-- Why: Several posters feature centered, short quips with large leading. We present a single-line invitation with serif, not a generic hero. 
+       Size 18px with 150% leading keeps it refined; no background or card to preserve full-bleed typographic look. -->
+  <section class="px-4" style="padding-left:16px; padding-right:16px;" vid="13">
+    <p class="serif text-[18px] leading-[27px] narrow" vid="14">
+      Wander cities through stories. Pick a mood, and we’ll map chapters to neighborhoods.
+    </p>
+  </section>
+
+  <!-- POSTER GRID -->
+  <!-- Why: The reference’s uniqueness is the tight 5xN poster matrix with consistent rounded tiles, mixed typographic experiments, and subtle shadows.
+       We translate that to a 2-column mobile grid (each tile ~ (375 - paddings - gutter)/2 ≈ 165px wide).
+       Gutter: 12px (var(--g)). Row spacing also 12px. -->
+  <main class="grid grid-cols-2 gap-[12px] px-4 pt-4 pb-6 flex-1" style="padding-left:16px; padding-right:16px;" vid="15">
+    
+    <!-- TILE A: Beige with centered serif ring title (inspired by “Here Comes The Sun” with a thin circular rule). -->
+    <article class="tile relative h-[180px] flex items-center justify-center" style="background:#E7DFCF;" vid="16">
+      <!-- Thin circle rule: 1px border radius 999px exactly; diameter chosen 122px to leave 16px breathing room around text. -->
+      <div class="relative h-[122px] w-[122px] rounded-full" style="border:1px solid rgba(0,0,0,0.35);" vid="17">
+        <div class="absolute inset-0 flex flex-col items-center justify-center" vid="18">
+          <h2 class="serif text-[16px] leading-tight text-center" vid="19">Lisbon</h2>
+          <div class="caption mt-[6px] opacity-70" vid="20">sunlit hills</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- TILE B: Solid orange disc on warm neutral, taken directly from the orange circle poster. -->
+    <article class="tile relative h-[180px] flex items-end justify-center pb-[22px]" style="background:#E3DACE;" vid="21">
+      <!-- Circle: exact 96px to feel bold within 180px tile, offset slightly upward like the reference. -->
+      <div class="absolute top-[22px] left-1/2 -translate-x-1/2 h-[96px] w-[96px] rounded-full" style="background:var(--disc);" vid="22"></div>
+      <div class="serif text-[13px]" vid="23">Kyoto at Dawn</div>
+    </article>
+
+    <!-- TILE C: Soft pink→blue gradient with tiny centered sans line, echoing the gradient posters with micro center caption. -->
+    <article class="tile relative h-[180px] soft-grad noise flex items-end justify-center pb-[18px]" vid="24">
+      <div class="text-[11px] opacity-90" vid="25">read by the river</div>
+    </article>
+
+    <!-- TILE D: Kraft tan background with black upper-left title and a small tag box, following the tan text-heavy posters. -->
+    <article class="tile relative h-[180px]" style="background:var(--kraft);" vid="26">
+      <div class="p-[14px]" vid="27">
+        <div class="serif text-[15px] leading-5 text-white" vid="28">Havana</div>
+        <!-- Small inset tag: 1px border, 6px radius exactly, matching the minimal labels in the reference. -->
+        <div class="mt-[10px] inline-block rounded-[6px] px-[8px] py-[4px] text-[10px] bg-white/90 text-[color:var(--ink)]" vid="29">boleros &amp; books</div>
+      </div>
+    </article>
+
+    <!-- TILE E: Circular text path inspired by the spiral/curved posters. We place 24 glyphs around a 110px circle. -->
+    <article class="tile relative h-[180px] flex items-center justify-center" style="background:#EAD6A6;" vid="30">
+      <div class="relative h-[110px] w-[110px]" vid="31">
+        <div class="circle-text serif text-[10px]" vid="32">
+          <!-- 24 characters laid around the circle at 15° increments (24*15=360). -->
+          <script vid="33">
+            // injected later to avoid clutter here
+          </script>
+        </div>
+      </div>
+    </article>
+
+    <!-- TILE F: Blue serif statement, left aligned, on pale paper, matching “You are just so very precious” style with cobalt text. -->
+    <article class="tile relative h-[180px] flex items-center" style="background:#F6EEDD;" vid="34">
+      <div class="px-[14px]" vid="35">
+        <div class="serif text-[18px] leading-[22px]" style="color:var(--cobalt)" vid="36">Read under <br vid="37">the Arcades</div>
+      </div>
+    </article>
+
+    <!-- TILE G: Heavy stacked sans in red on off-white copied from “you are so lovely” tone and weight. -->
+    <article class="tile relative h-[180px] flex items-end p-[14px]" style="background:#F3E9E1;" vid="38">
+      <div class="text-[20px] font-extrabold leading-[20px]" style="color:#E1483D" vid="39">Markets <br vid="40">at Midnight</div>
+    </article>
+
+    <!-- TILE H: Minimal cream with a vertical centered serif title like “Have less do more (simplicité)”. -->
+    <article class="tile relative h-[180px] flex items-center justify-center" style="background:#F5EDD9;" vid="41">
+      <div class="serif text-[17px] text-center" vid="42">Venetian <br vid="43">Passages</div>
+    </article>
+
+    <!-- TILE I: Repeated “HEARTS ON FIRE”-like stacked column using tight leading and left alignment. -->
+    <article class="tile relative h-[180px] flex items-center" style="background:#FFFFFF;" vid="44">
+      <div class="pl-[14px]" vid="45">
+        <div class="text-[12px] leading-[16px] tracking-wider" vid="46">STATIONS<br vid="47">ON<br vid="48">WATER<br vid="49">STATIONS<br vid="50">ON<br vid="51">WATER</div>
+      </div>
+    </article>
+
+    <!-- TILE J: Soft radial gradient like the “Kindness” poster with a single word. -->
+    <article class="tile relative h-[180px] noise flex items-center justify-center soft-grad-2" vid="52">
+      <div class="serif text-[16px] opacity-90" vid="53">Drift</div>
+    </article>
+
+    <!-- TILE K: White with wavy vertical poem similar to the sinuous text poster. -->
+    <article class="tile relative h-[180px] flex items-center justify-center bg-white" vid="54">
+      <div class="serif text-[11px] leading-[14px] text-center narrow" style="width:120px;" vid="55">
+        <span style="display:inline-block; transform:rotate(-6deg)" vid="56">walk</span> the alleys <span style="display:inline-block; transform:rotate(8deg)" vid="57">and</span> let the story <span style="display:inline-block; transform:rotate(-7deg)" vid="58">bend</span> you
+      </div>
+    </article>
+
+    <!-- TILE L: Strong serif block on blush, matching the pink “Today is a Good Day…” poster. -->
+    <article class="tile relative h-[180px] flex items-end p-[14px]" style="background:var(--blush);" vid="59">
+      <div vid="60">
+        <div class="serif text-[18px] leading-[20px]" vid="61">Today is a <br vid="62">Good Day to <br vid="63">Miss the Train</div>
+        <div class="caption mt-[6px] opacity-70" vid="64">Aoyama</div>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- BOTTOM ACTION STRIP -->
+  <!-- Why: Posters don’t have UI chrome; to stay true we keep a slim, single-row call-to-action with no heavy bars, using small caps and thin separators. -->
+  <footer class="px-4 pb-4" vid="65">
+    <div class="flex items-center justify-between" vid="66">
+      <div class="caption opacity-70" vid="67">picked • 6</div>
+      <button class="serif text-[15px] underline underline-offset-2" vid="68">Start wandering</button>
+    </div>
+  </footer>
+
+  <script vid="69">
+    // Populate the circular text tile (E) with evenly rotated glyphs to emulate curved copy posters.
+    (function(){
+      const container = document.querySelectorAll('.circle-text')[0];
+      if(!container) return;
+      const text = " follow the stories around the square • ";
+      const N = 24; // exact count chosen above
+      const step = 360 / N;
+      for(let i=0;i<N;i++){
+        const s = document.createElement('span');
+        s.textContent = text[i % text.length];
+        // radius 55px (half of 110), push glyphs outwards 55px then rotate tangentially.
+        s.style.transform = `rotate(${i*step}deg) translate(55px) rotate(${90}deg)`;
+        s.style.fontFamily = 'Newsreader, serif';
+        s.style.fontSize = '10px';
+        container.appendChild(s);
+      }
+    })();
+  </script>
+
+</body></html>

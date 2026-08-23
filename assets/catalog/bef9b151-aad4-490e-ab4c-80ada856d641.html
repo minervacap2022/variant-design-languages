@@ -1,0 +1,131 @@
+<html vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" vid="5">
+    <style vid="6">
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #e9e9e9;
+            color: #1a1a1a;
+        }
+        .input-field {
+            border: none;
+            border-bottom: 1px solid #1a1a1a;
+            background-color: transparent;
+            padding: 0.5rem 0;
+            width: 100%;
+            outline: none;
+        }
+        .numbered-item {
+            display: grid;
+            grid-template-columns: 3rem 1fr 1.5rem;
+            align-items: center;
+        }
+    </style>
+
+  <style type="text/css">
+/*! tailwindcss v4.1.11 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-border-style:solid;--tw-font-weight:initial;--tw-outline-style:solid}}}@layer theme{:root,:host{--font-sans:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--color-gray-400:oklch(70.7% .022 261.325);--color-gray-600:oklch(44.6% .03 256.802);--color-black:#000;--color-white:#fff;--spacing:.25rem;--container-md:28rem;--text-xs:.75rem;--text-xs--line-height:calc(1/.75);--text-sm:.875rem;--text-sm--line-height:calc(1.25/.875);--text-xl:1.25rem;--text-xl--line-height:calc(1.75/1.25);--font-weight-medium:500;--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring{outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab,currentcolor 50%,transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.mx-auto{margin-inline:auto}.mb-1{margin-bottom:calc(var(--spacing)*1)}.mb-2{margin-bottom:calc(var(--spacing)*2)}.mb-4{margin-bottom:calc(var(--spacing)*4)}.mb-6{margin-bottom:calc(var(--spacing)*6)}.mb-8{margin-bottom:calc(var(--spacing)*8)}.grid{display:grid}.min-h-screen{min-height:100vh}.w-full{width:100%}.max-w-md{max-width:var(--container-md)}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.border{border-style:var(--tw-border-style);border-width:1px}.border-r{border-right-style:var(--tw-border-style);border-right-width:1px}.border-b{border-bottom-style:var(--tw-border-style);border-bottom-width:1px}.border-gray-400{border-color:var(--color-gray-400)}.bg-black{background-color:var(--color-black)}.p-2{padding:calc(var(--spacing)*2)}.p-4{padding:calc(var(--spacing)*4)}.py-3{padding-block:calc(var(--spacing)*3)}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.text-xl{font-size:var(--text-xl);line-height:var(--tw-leading,var(--text-xl--line-height))}.text-xs{font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height))}.font-medium{--tw-font-weight:var(--font-weight-medium);font-weight:var(--font-weight-medium)}.text-gray-600{color:var(--color-gray-600)}.text-white{color:var(--color-white)}.outline{outline-style:var(--tw-outline-style);outline-width:1px}}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-outline-style{syntax:"*";inherits:false;initial-value:solid}
+  </style></head>
+<body class="min-h-screen" vid="7">
+    <div class="max-w-md mx-auto p-4" vid="8">
+        <!-- Header with single letter -->
+        <div class="grid grid-cols-1 border border-gray-400 mb-4" vid="9">
+            <div class="p-2 border-b border-gray-400" vid="10">
+                <div class="text-sm font-medium" vid="11">S</div>
+            </div>
+            
+            <!-- Title section -->
+            <div class="grid grid-cols-2 border-b border-gray-400" vid="12">
+                <div class="p-2 border-r border-gray-400" vid="13">
+                    <div class="text-sm" vid="14">Create. Account. Access.</div>
+                </div>
+                <div class="p-2" vid="15">
+                    <div class="text-sm font-medium" vid="16">Sign Up</div>
+                    <div class="text-xs" vid="17">Join our platform</div>
+                </div>
+            </div>
+            
+            <!-- Main content -->
+            <div class="p-4" vid="18">
+                <div class="mb-8" vid="19">
+                    <div class="text-xl font-medium mb-1" vid="20">001.</div>
+                    <div class="text-xl font-medium mb-4" vid="21">New Account</div>
+                    
+                    <p class="text-sm mb-6" vid="22">
+                        Complete the form below to create your account. 
+                        All fields are required for registration.
+                    </p>
+                    
+                    <form vid="23">
+                        <div class="mb-6" vid="24">
+                            <input type="text" placeholder="Full Name" class="input-field" vid="25">
+                        </div>
+                        <div class="mb-6" vid="26">
+                            <input type="email" placeholder="Email Address" class="input-field" vid="27">
+                        </div>
+                        <div class="mb-6" vid="28">
+                            <input type="password" placeholder="Password" class="input-field" vid="29">
+                        </div>
+                        <div class="mb-6" vid="30">
+                            <input type="password" placeholder="Confirm Password" class="input-field" vid="31">
+                        </div>
+                    </form>
+                </div>
+                
+                <div vid="32">
+                    <div class="text-xs text-gray-600 mb-2" vid="33">Terms</div>
+                    <p class="text-xs mb-6" vid="34">
+                        By creating an account, you agree to our Terms of Service and Privacy Policy.
+                        Your data will be handled according to our data protection guidelines.
+                    </p>
+                    
+                    <button class="w-full bg-black text-white py-3 text-sm font-medium" vid="35">
+                        Create Account
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Numbered list section -->
+        <div class="border border-gray-400" vid="36">
+            <div class="border-b border-gray-400 p-2" vid="37">
+                <div class="text-sm font-medium" vid="38">Options</div>
+            </div>
+            
+            <div vid="39">
+                <div class="numbered-item p-2 border-b border-gray-400 bg-black text-white" vid="40">
+                    <div class="text-sm" vid="41">001.</div>
+                    <div class="text-sm" vid="42">Create Account</div>
+                    <div class="text-sm" vid="43">→</div>
+                </div>
+                
+                <div class="numbered-item p-2 border-b border-gray-400" vid="44">
+                    <div class="text-sm" vid="45">002.</div>
+                    <div class="text-sm" vid="46">Sign In</div>
+                    <div class="text-sm" vid="47">→</div>
+                </div>
+                
+                <div class="numbered-item p-2 border-b border-gray-400" vid="48">
+                    <div class="text-sm" vid="49">003.</div>
+                    <div class="text-sm" vid="50">Reset Password</div>
+                    <div class="text-sm" vid="51">→</div>
+                </div>
+                
+                <div class="numbered-item p-2 border-b border-gray-400" vid="52">
+                    <div class="text-sm" vid="53">004.</div>
+                    <div class="text-sm" vid="54">Help Center</div>
+                    <div class="text-sm" vid="55">→</div>
+                </div>
+                
+                <div class="numbered-item p-2" vid="56">
+                    <div class="text-sm" vid="57">005.</div>
+                    <div class="text-sm" vid="58">Contact Support</div>
+                    <div class="text-sm" vid="59">→</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body></html>

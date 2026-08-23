@@ -1,0 +1,441 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">RESTAURANT CURATOR - VOL. 04</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        :root {
+            --bg: #EDF0E8;
+            --fg: #000000;
+            --accent-purple: #C28ED1;
+            --accent-blue: #BCCBEA;
+            --accent-green: #BECFBB;
+            --accent-sand: #E1DCCB;
+            --border: 0.8px solid #000000;
+            --radius-lg: 28px;
+            --radius-md: 14px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--fg);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            padding-bottom: 80px;
+        }
+
+        
+        header {
+            padding: 24px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: var(--border);
+        }
+
+        .brand-block h1 {
+            font-family: 'Instrument Serif', serif;
+            font-size: 48px;
+            line-height: 0.9;
+            text-transform: capitalize;
+            letter-spacing: -1px;
+        }
+
+        .brand-block p {
+            font-size: 14px;
+            font-weight: 500;
+            margin-top: 8px;
+            word-spacing: 12px;
+        }
+
+        .meta-block {
+            text-align: right;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            line-height: 1.4;
+        }
+
+        .meta-block b {
+            font-size: 16px;
+            display: block;
+        }
+
+        
+        nav {
+            padding: 16px 20px;
+            overflow-x: auto;
+            white-space: nowrap;
+            display: flex;
+            gap: 8px;
+            scrollbar-width: none;
+        }
+        nav::-webkit-scrollbar { display: none; }
+
+        .nav-pill {
+            padding: 8px 16px;
+            border: var(--border);
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .nav-pill.active {
+            background: var(--fg);
+            color: var(--bg);
+        }
+
+        
+        .section-title {
+            padding: 24px 20px 12px;
+            font-family: 'Instrument Serif', serif;
+            font-size: 32px;
+            font-weight: 400;
+        }
+
+        
+        .card {
+            margin: 0 20px 32px;
+            position: relative;
+        }
+
+        .image-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            background: #e0e0e0;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .badge-stamp {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 64px;
+            height: 64px;
+            background: var(--accent-blue);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            border: var(--border);
+            transform: rotate(12deg);
+        }
+
+        .badge-stamp span {
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .card-details {
+            margin-top: 12px;
+            border-bottom: var(--border);
+            display: grid;
+            grid-template-columns: 1fr 60px;
+        }
+
+        .text-zone {
+            padding: 4px 0 16px;
+            border-right: var(--border);
+        }
+
+        .text-zone h3 {
+            font-family: 'Instrument Serif', serif;
+            font-size: 26px;
+            margin-bottom: 4px;
+        }
+
+        .text-zone p {
+            font-size: 13px;
+            color: #444;
+            line-height: 1.4;
+            max-width: 90%;
+        }
+
+        .action-zone {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-bottom: 12px;
+        }
+
+        .heart-btn {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+        }
+
+        
+        .recommendation-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            background: var(--fg);
+            border-top: var(--border);
+            border-bottom: var(--border);
+        }
+
+        .grid-item {
+            background: var(--bg);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .grid-item.accent-purple { background: var(--accent-purple); }
+        .grid-item.accent-sand { background: var(--accent-sand); }
+        .grid-item.accent-green { background: var(--accent-green); }
+
+        .grid-item .title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 22px;
+            max-width: 60%;
+            line-height: 1;
+        }
+
+        .grid-item .count {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+        }
+
+        
+        .vibe-curation {
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .bubble-cluster {
+            height: 180px;
+            position: relative;
+            margin-bottom: 24px;
+        }
+
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: var(--border);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .bubble:hover { transform: scale(1.1); }
+
+        .b1 { width: 100px; height: 100px; background: var(--accent-purple); top: 10px; left: 15%; z-index: 2; }
+        .b2 { width: 120px; height: 120px; background: var(--accent-blue); top: 40px; left: 40%; z-index: 1; }
+        .b3 { width: 90px; height: 90px; background: var(--accent-green); bottom: 10px; left: 10%; z-index: 3; }
+        .b4 { width: 60px; height: 60px; background: var(--accent-sand); top: 0; right: 10%; }
+
+        .vibe-label {
+            font-family: 'Instrument Serif', serif;
+            font-size: 38px;
+            line-height: 1;
+        }
+
+        .vibe-sublabel {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 12px;
+            opacity: 0.6;
+        }
+
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background: var(--bg);
+            border-top: var(--border);
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-right: var(--border);
+            cursor: pointer;
+        }
+        .nav-item:last-child { border-right: none; }
+
+        .nav-item svg { width: 22px; height: 22px; }
+
+        
+        .squiggle {
+            position: absolute;
+            width: 100px;
+            pointer-events: none;
+        }
+
+        @media (min-width: 600px) {
+            body { max-width: 450px; margin: 0 auto; border-left: var(--border); border-right: var(--border); min-height: 100vh; }
+        }
+    </style>
+</head>
+<body vid="9">
+
+    <header vid="10">
+        <div class="brand-block" vid="11">
+            <h1 vid="12">Curation</h1>
+            <p vid="13">EAT / DRINK / EXPERIENCE</p>
+        </div>
+        <div class="meta-block" vid="14">
+            <b vid="15">NO.04</b>
+            2024 / 05 / 12<br vid="16">
+            MUNICH, DE
+        </div>
+    </header>
+
+    <nav vid="17">
+        <div class="nav-pill active" vid="18">All Places</div>
+        <div class="nav-pill" vid="19">Fine Dining</div>
+        <div class="nav-pill" vid="20">Boulangerie</div>
+        <div class="nav-pill" vid="21">Wine Bars</div>
+        <div class="nav-pill" vid="22">Minimalist</div>
+    </nav>
+
+    <h2 class="section-title" vid="23">New Additions</h2>
+
+    
+    <div class="card" vid="24">
+        <div class="image-container" vid="25">
+            <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&amp;fit=crop&amp;q=80&amp;w=1000" alt="Restaurant Interior" vid="26">
+            <div class="badge-stamp" vid="27">
+                <span vid="28">4.8</span>
+                9-12 MIN
+            </div>
+        </div>
+        <div class="card-details" vid="29">
+            <div class="text-zone" vid="30">
+                <h3 vid="31">Oyster &amp; Petals</h3>
+                <p vid="32">Seasonal seafood paired with organic botanicals. A masterclass in simplicity.</p>
+            </div>
+            <div class="action-zone" vid="33">
+                <svg class="heart-btn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" vid="34">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l8.84-8.84 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" vid="35"></path>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="card" vid="36">
+        <div class="image-container" vid="37">
+            <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&amp;fit=crop&amp;q=80&amp;w=1000" alt="Cocktails" vid="38">
+            <div class="badge-stamp" style="background: var(--accent-purple);" vid="39">
+                <span vid="40">4.9</span>
+                5-8 MIN
+            </div>
+        </div>
+        <div class="card-details" vid="41">
+            <div class="text-zone" vid="42">
+                <h3 vid="43">The Lavender Room</h3>
+                <p vid="44">Hidden speakeasy specializing in floral-infused spirits and rare vinyl.</p>
+            </div>
+            <div class="action-zone" vid="45">
+                <svg class="heart-btn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" vid="46">
+                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l8.84-8.84 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" vid="47"></path>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="section-title" vid="48">Recommended</h2>
+
+    <div class="recommendation-grid" vid="49">
+        <div class="grid-item accent-sand" vid="50">
+            <div class="title" vid="51">For a long afternoon</div>
+            <div class="count" vid="52">24</div>
+        </div>
+        <div class="grid-item accent-purple" vid="53">
+            <div class="title" vid="54">Late night bites</div>
+            <div class="count" vid="55">12</div>
+        </div>
+        <div class="grid-item accent-green" vid="56">
+            <div class="title" vid="57">Breakfast ritual</div>
+            <div class="count" vid="58">08</div>
+        </div>
+    </div>
+
+    <div class="vibe-curation" vid="59">
+        <div class="bubble-cluster" vid="60">
+            <div class="bubble b1" title="Floral" vid="61"></div>
+            <div class="bubble b2" title="Marine" vid="62"></div>
+            <div class="bubble b3" title="Earthy" vid="63"></div>
+            <div class="bubble b4" title="Zesty" vid="64"></div>
+            <svg class="squiggle" style="top: 130px; left: 60px;" viewBox="0 0 100 20" vid="65">
+                <path d="M0,10 Q25,0 50,10 T100,10" fill="none" stroke="var(--accent-purple)" stroke-width="2" vid="66"></path>
+            </svg>
+        </div>
+        <div class="vibe-label" vid="67">Design in<br vid="68">pastel colors</div>
+        <div class="vibe-sublabel" vid="69">Selection by vibe</div>
+    </div>
+
+    <footer class="bottom-nav" vid="70">
+        <div class="nav-item" vid="71">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="72"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" vid="73"></path><polyline points="9 22 9 12 15 12 15 22" vid="74"></polyline></svg>
+        </div>
+        <div class="nav-item" vid="75">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="76"><line x1="3" y1="12" x2="21" y2="12" vid="77"></line><line x1="3" y1="6" x2="21" y2="6" vid="78"></line><line x1="3" y1="18" x2="21" y2="18" vid="79"></line></svg>
+        </div>
+        <div class="nav-item" vid="80">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="81"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" vid="82"></path><line x1="3" y1="6" x2="21" y2="6" vid="83"></line><path d="M16 10a4 4 0 0 1-8 0" vid="84"></path></svg>
+        </div>
+    </footer>
+
+    <script vid="85">
+        
+        const bubbles = document.querySelectorAll('.bubble');
+        bubbles.forEach(b => {
+            b.addEventListener('touchstart', () => {
+                b.style.transform = 'scale(1.2) rotate(5deg)';
+            });
+            b.addEventListener('touchend', () => {
+                b.style.transform = 'scale(1) rotate(0deg)';
+            });
+        });
+
+        
+        const hearts = document.querySelectorAll('.heart-btn');
+        hearts.forEach(h => {
+            h.addEventListener('click', function() {
+                const isFilled = this.getAttribute('fill') !== 'none';
+                this.setAttribute('fill', isFilled ? 'none' : 'currentColor');
+                this.style.transform = 'scale(1.2)';
+                setTimeout(() => this.style.transform = 'scale(1)', 200);
+            });
+        });
+    </script>
+
+</body></html>

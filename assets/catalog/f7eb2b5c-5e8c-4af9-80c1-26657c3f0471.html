@@ -1,0 +1,712 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Obsidian | High-Fidelity Media Player</title>
+    
+    
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" vid="7">
+
+    <style vid="8">
+        :root {
+            --bg-desk: #0a0a0b;
+            --hw-chassis-top: #2a2a2c;
+            --hw-chassis-bottom: #151516;
+            --hw-edge-highlight: rgba(255, 255, 255, 0.08);
+            --hw-edge-shadow: rgba(0, 0, 0, 0.8);
+            
+            --screen-black: #000000;
+            --surface-grey: #1c1c1e;
+            --surface-grey-hover: #2c2c2e;
+            
+            --text-primary: #ffffff;
+            --text-secondary: #8a8a8e;
+            --accent-red: #ff3b30;
+            --accent-glow: rgba(255, 255, 255, 0.15);
+
+            --radius-hw: 40px;
+            --radius-screen: 24px;
+            --radius-btn: 12px;
+            --radius-pill: 99px;
+            
+            --font-stack: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            background-color: var(--bg-desk);
+            color: var(--text-primary);
+            font-family: var(--font-stack);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            
+            background: radial-gradient(circle at 50% 0%, #1a1a1c 0%, #050505 100%);
+        }
+
+        
+        .device-chassis {
+            width: 960px;
+            height: 540px;
+            background: linear-gradient(180deg, var(--hw-chassis-top) 0%, var(--hw-chassis-bottom) 100%);
+            border-radius: var(--radius-hw);
+            padding: 32px;
+            display: flex;
+            gap: 32px;
+            position: relative;
+            
+            
+            box-shadow: 
+                0 0 0 1px #000, 
+                inset 0 1px 1px var(--hw-edge-highlight), 
+                inset 0 -2px 4px var(--hw-edge-shadow), 
+                0 40px 80px -20px rgba(0,0,0,0.9), 
+                0 20px 40px rgba(0,0,0,0.6);
+        }
+
+        
+        .panel-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        
+        .oled-screen-bezel {
+            flex: 1;
+            background: #000;
+            border-radius: var(--radius-screen);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            
+            
+            box-shadow: 
+                inset 0 4px 12px rgba(0,0,0,1),
+                inset 0 1px 3px rgba(0,0,0,0.8),
+                0 1px 1px var(--hw-edge-highlight);
+        }
+
+        
+        .oled-screen-bezel::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 50%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, transparent 100%);
+            pointer-events: none;
+        }
+
+        .screen-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .status-indicators {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--text-secondary);
+            border-radius: 50%;
+            box-shadow: 0 0 8px rgba(255,255,255,0.2);
+        }
+        .status-dot.active {
+            background: #fff;
+            box-shadow: 0 0 8px #fff;
+        }
+
+        
+        .analyzer-container {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        canvas {
+            width: 100%;
+            height: 120px;
+            
+            filter: drop-shadow(0 0 12px var(--accent-glow));
+        }
+
+        
+        .now-playing {
+            margin-top: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .track-title-large {
+            font-size: 32px;
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            color: var(--text-primary);
+            line-height: 1.1;
+        }
+
+        .track-meta-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .meta-tag {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255,255,255,0.1);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+
+        
+        .transport-deck {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .hw-btn {
+            background: linear-gradient(180deg, #2a2a2c 0%, #1c1c1e 100%);
+            border: none;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            
+            
+            box-shadow: 
+                inset 0 1px 1px rgba(255,255,255,0.1), 
+                inset 0 -1px 2px rgba(0,0,0,0.5), 
+                0 4px 6px rgba(0,0,0,0.4), 
+                0 0 0 1px #000; 
+        }
+        
+        .hw-btn:active {
+            background: #1c1c1e;
+            box-shadow: 
+                inset 0 2px 4px rgba(0,0,0,0.8),
+                0 1px 2px rgba(0,0,0,0.2),
+                0 0 0 1px #000;
+            transform: translateY(1px);
+        }
+
+        .btn-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+        }
+
+        .btn-play {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+        }
+
+        .hw-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+            
+            filter: drop-shadow(0 -1px 1px rgba(0,0,0,0.8));
+        }
+        .btn-play svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            width: 180px;
+        }
+
+        .volume-track {
+            flex: 1;
+            height: 8px;
+            background: #000;
+            border-radius: 4px;
+            position: relative;
+            box-shadow: 
+                inset 0 1px 3px rgba(0,0,0,0.8),
+                0 1px 1px var(--hw-edge-highlight);
+        }
+
+        .volume-fill {
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 60%;
+            background: #fff;
+            border-radius: 4px;
+            box-shadow: 0 0 10px rgba(255,255,255,0.3);
+        }
+
+        .volume-thumb {
+            position: absolute;
+            left: 60%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(180deg, #3a3a3c 0%, #1c1c1e 100%);
+            box-shadow: 
+                inset 0 1px 1px rgba(255,255,255,0.2),
+                0 2px 4px rgba(0,0,0,0.6),
+                0 0 0 1px #000;
+            cursor: pointer;
+            
+            background-image: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 2px,
+                rgba(0,0,0,0.3) 2px,
+                rgba(0,0,0,0.3) 3px
+            );
+        }
+
+        
+        .panel-side {
+            width: 340px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .side-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 8px;
+        }
+
+        .side-title {
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .btn-icon-small {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--surface-grey);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255,255,255,0.05);
+            cursor: pointer;
+        }
+
+        
+        .btn-add-queue {
+            width: 100%;
+            height: 52px;
+            background: rgba(44, 44, 46, 0.4);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text-primary);
+            cursor: pointer;
+            box-shadow: inset 0 1px 1px rgba(255,255,255,0.03);
+            border: 1px solid rgba(0,0,0,0.5);
+            transition: background 0.2s;
+        }
+        .btn-add-queue:hover { background: rgba(44, 44, 46, 0.6); }
+
+        .queue-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            overflow-y: auto;
+            
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .queue-list::-webkit-scrollbar { display: none; }
+
+        
+        .queue-item {
+            background: linear-gradient(180deg, #1c1c1e 0%, #151516 100%);
+            border-radius: 16px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            position: relative;
+            box-shadow: 
+                inset 0 1px 1px rgba(255,255,255,0.05),
+                0 2px 4px rgba(0,0,0,0.2),
+                0 0 0 1px #000;
+            cursor: pointer;
+        }
+
+        .queue-item.active {
+            background: linear-gradient(180deg, #242426 0%, #1c1c1e 100%);
+            box-shadow: 
+                inset 0 1px 1px rgba(255,255,255,0.08),
+                0 0 0 1px #000;
+        }
+
+        .queue-thumb {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: #000;
+            overflow: hidden;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1);
+        }
+        
+        .queue-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+            filter: grayscale(100%) contrast(1.2); 
+            transition: opacity 0.3s, filter 0.3s;
+        }
+        .queue-item.active .queue-thumb img {
+            opacity: 1;
+            filter: grayscale(0%) contrast(1);
+        }
+
+        .queue-details {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .queue-title {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+        }
+        .queue-item:not(.active) .queue-title {
+            color: var(--text-secondary);
+        }
+
+        .queue-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .meta-item svg {
+            width: 12px;
+            height: 12px;
+            fill: currentColor;
+            opacity: 0.7;
+        }
+
+        
+        .accent-warning {
+            color: var(--accent-red);
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 1px;
+            font-family: monospace;
+        }
+        
+        
+        .sf-text {
+            font-feature-settings: "tnum", "cv08", "cv05"; 
+        }
+
+    </style>
+</head>
+<body vid="9">
+
+    <div class="device-chassis sf-text" vid="10">
+        
+        
+        <div class="panel-main" vid="11">
+            
+            <div class="oled-screen-bezel" vid="12">
+                <div class="screen-header" vid="13">
+                    <span vid="14">ANLZR_SYS_V2.1</span>
+                    <div class="status-indicators" vid="15">
+                        <span class="status-dot" vid="16"></span>
+                        <span class="status-dot active" vid="17"></span>
+                    </div>
+                </div>
+
+                <div class="analyzer-container" vid="18">
+                    <canvas id="visualizer" vid="19"></canvas>
+                </div>
+
+                <div class="now-playing" vid="20">
+                    <div class="track-title-large" vid="21">Aetherial_Scan.flac</div>
+                    <div class="track-meta-row" vid="22">
+                        <span vid="23">Jon Hopkins</span>
+                        <span vid="24">·</span>
+                        <span vid="25">Singularity</span>
+                        <div style="flex:1" vid="26"></div>
+                        <div class="meta-tag" vid="27">
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" vid="28"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 14.5c-2.49 0-4.5-2.01-4.5-4.5S9.51 7.5 12 7.5s4.5 2.01 4.5 4.5-2.01 4.5-4.5 4.5zm0-7.5c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" vid="29"></path></svg>
+                            HQ
+                        </div>
+                        <div class="meta-tag" style="color: #4cd964; background: rgba(76, 217, 100, 0.1);" vid="30">
+                            Direct
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="transport-deck" vid="31">
+                <div class="button-group" vid="32">
+                    <button class="hw-btn btn-circle" vid="33">
+                        <svg viewBox="0 0 24 24" vid="34"><path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6 1.41-1.41z" vid="35"></path></svg>
+                    </button>
+                    <button class="hw-btn btn-play" vid="36">
+                        <svg viewBox="0 0 24 24" vid="37"><path d="M8 5v14l11-7z" vid="38"></path></svg>
+                    </button>
+                    <button class="hw-btn btn-circle" vid="39">
+                        <svg viewBox="0 0 24 24" vid="40"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z" vid="41"></path></svg>
+                    </button>
+                </div>
+
+                <div class="volume-control" vid="42">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="var(--text-secondary)" vid="43"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" vid="44"></path></svg>
+                    <div class="volume-track" vid="45">
+                        <div class="volume-fill" vid="46"></div>
+                        <div class="volume-thumb" vid="47"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        
+        <div class="panel-side" vid="48">
+            
+            <div class="side-header-row" vid="49">
+                <div class="side-title" vid="50">Queue</div>
+                <div class="btn-icon-small" vid="51">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" vid="52"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" vid="53"></path></svg>
+                </div>
+            </div>
+
+            <div class="btn-add-queue" vid="54">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" vid="55"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" vid="56"></path></svg>
+                Load Sequence
+            </div>
+
+            <div class="queue-list" vid="57">
+                
+                <div class="queue-item active" vid="58">
+                    <div class="queue-thumb" vid="59">
+                        <img src="https://images.pexels.com/photos/2088203/pexels-photo-2088203.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=100&amp;h=100&amp;dpr=2" alt="Album Art" vid="60">
+                    </div>
+                    <div class="queue-details" vid="61">
+                        <div class="queue-title" vid="62">Aetherial_Scan</div>
+                        <div class="queue-meta" vid="63">
+                            <span class="meta-item" vid="64">
+                                <svg viewBox="0 0 24 24" vid="65"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" vid="66"></path></svg>
+                                Ambient
+                            </span>
+                            <span class="meta-item" vid="67">
+                                <svg viewBox="0 0 24 24" vid="68"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14z" vid="69"></path></svg>
+                                CH-1
+                            </span>
+                        </div>
+                    </div>
+                    <div class="accent-warning" vid="70">!!</div>
+                </div>
+
+                
+                <div class="queue-item" vid="71">
+                    <div class="queue-thumb" vid="72">
+                        <img src="https://images.pexels.com/photos/1036856/pexels-photo-1036856.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=100&amp;h=100&amp;dpr=2" alt="Album Art" vid="73">
+                    </div>
+                    <div class="queue-details" vid="74">
+                        <div class="queue-title" vid="75">Sub_Harmonics_B</div>
+                        <div class="queue-meta" vid="76">
+                            <span class="meta-item" vid="77">
+                                <svg viewBox="0 0 24 24" vid="78"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" vid="79"></path></svg>
+                                Bass
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="queue-item" vid="80">
+                    <div class="queue-thumb" vid="81">
+                        <img src="https://images.pexels.com/photos/236148/pexels-photo-236148.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=100&amp;h=100&amp;dpr=2" alt="Album Art" vid="82">
+                    </div>
+                    <div class="queue-details" vid="83">
+                        <div class="queue-title" vid="84">Kinetic_Friction</div>
+                        <div class="queue-meta" vid="85">
+                            <span class="meta-item" vid="86">
+                                <svg viewBox="0 0 24 24" vid="87"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" vid="88"></path></svg>
+                                Industrial
+                            </span>
+                            <span class="meta-item" style="color: var(--text-primary)" vid="89">
+                                +3
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                 
+                 <div class="queue-item" vid="90">
+                    <div class="queue-thumb" vid="91">
+                        <img src="https://images.pexels.com/photos/3100835/pexels-photo-3100835.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=100&amp;h=100&amp;dpr=2" alt="Album Art" vid="92">
+                    </div>
+                    <div class="queue-details" vid="93">
+                        <div class="queue-title" vid="94">Void_Resonance</div>
+                        <div class="queue-meta" vid="95">
+                            <span class="meta-item" vid="96">
+                                <svg viewBox="0 0 24 24" vid="97"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" vid="98"></path></svg>
+                                Drone
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script vid="99">
+        
+        
+        const canvas = document.getElementById('visualizer');
+        const ctx = canvas.getContext('2d');
+        
+        let width, height;
+        const numBars = 64; 
+        let bars = [];
+
+        function resize() {
+            
+            const rect = canvas.parentElement.getBoundingClientRect();
+            
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            ctx.scale(dpr, dpr);
+            width = rect.width;
+            height = rect.height;
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+
+        
+        for(let i = 0; i < numBars; i++) {
+            bars.push({
+                val: Math.random() * height * 0.2,
+                target: Math.random() * height * 0.8
+            });
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, width, height);
+            
+            const barWidth = width / numBars;
+            const gap = 2; 
+            const drawWidth = barWidth - gap;
+
+            
+            ctx.fillStyle = 'rgba(255,255,255,0.1)';
+            ctx.fillRect(0, height - 1, width, 1);
+
+            for(let i = 0; i < numBars; i++) {
+                let bar = bars[i];
+                
+                
+                bar.val += (bar.target - bar.val) * 0.1;
+                
+                
+                if(Math.random() < 0.05) {
+                    
+                    const distFromCenter = Math.abs((numBars/2) - i) / (numBars/2);
+                    const multiplier = 1 - (distFromCenter * 0.6); 
+                    bar.target = Math.random() * height * multiplier;
+                }
+
+                const x = i * barWidth + (gap/2);
+                const y = height - bar.val;
+                
+                
+                ctx.fillStyle = '#FFFFFF';
+                
+                
+                let gradient = ctx.createLinearGradient(0, height, 0, y);
+                gradient.addColorStop(0, 'rgba(255,255,255,0.2)');
+                gradient.addColorStop(1, '#FFFFFF');
+                
+                ctx.fillStyle = gradient;
+                
+                
+                ctx.beginPath();
+                ctx.roundRect(x, y, drawWidth, bar.val, [2, 2, 0, 0]);
+                ctx.fill();
+            }
+
+            requestAnimationFrame(draw);
+        }
+
+        draw();
+    </script>
+
+</body></html>

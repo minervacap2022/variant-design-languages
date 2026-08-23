@@ -1,0 +1,511 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">VitaFlow | Health OS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        :root {
+            
+            --bg-charcoal: #050505;
+            --light-cloud: #F0F2F5;
+            --accent-sage: #A3BFA8;
+            --accent-amber: #E6C288;
+            --accent-slate: #8DA3BA;
+            --glass-edge: rgba(255, 255, 255, 0.25);
+            --glass-surface: rgba(255, 255, 255, 0.03);
+            
+            
+            --app-padding: 24px;
+            --radius-outer: 4px; 
+            --radius-inner: 2px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-charcoal);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            height: 100vh;
+            width: 100vw;
+            position: relative;
+        }
+
+        
+        .ambient-light {
+            position: fixed;
+            top: -20%;
+            right: -20%;
+            width: 80vw;
+            height: 80vw;
+            background: radial-gradient(circle, rgba(240, 242, 245, 0.15) 0%, rgba(5, 5, 5, 0) 70%);
+            filter: blur(60px);
+            z-index: 0;
+            pointer-events: none;
+            animation: drift 20s infinite alternate ease-in-out;
+        }
+
+        @keyframes drift {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.8; }
+            100% { transform: translate(-10px, 10px) scale(1.1); opacity: 0.6; }
+        }
+
+        
+        .app-container {
+            position: relative;
+            z-index: 1;
+            padding: var(--app-padding);
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            height: 100%;
+            overflow-y: auto;
+        }
+
+        
+        h1, h2, h3 {
+            font-weight: 400;
+            letter-spacing: -0.02em;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            opacity: 0.7;
+        }
+
+        .data-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 500;
+        }
+
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .brand {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .status-pill {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 6px 12px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            backdrop-filter: blur(10px);
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            background-color: var(--accent-sage);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--accent-sage);
+            animation: pulse-dot 2s infinite;
+        }
+
+        
+        .sphere-container {
+            height: 35vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .vitasphere {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            
+            background: radial-gradient(
+                circle at 35% 35%,
+                rgba(255, 255, 255, 0.05) 0%,
+                rgba(255, 255, 255, 0.01) 40%,
+                rgba(255, 255, 255, 0.0) 100%
+            );
+            
+            box-shadow: 
+                inset 10px 10px 20px rgba(255, 255, 255, 0.15),
+                inset -5px -5px 15px rgba(0, 0, 0, 0.5),
+                0 20px 50px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(255, 255, 255, 0.1);
+            
+            backdrop-filter: blur(6px) brightness(1.2);
+            -webkit-backdrop-filter: blur(6px) brightness(1.2);
+            position: relative;
+            animation: breathe 6s ease-in-out infinite;
+            z-index: 10;
+        }
+
+        
+        .vitasphere::after {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 10%;
+            right: 10%;
+            bottom: 10%;
+            border-radius: 50%;
+            background: radial-gradient(circle at 70% 70%, var(--accent-sage), transparent 60%);
+            opacity: 0.2;
+            filter: blur(20px);
+            animation: shift-color 12s infinite alternate;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes shift-color {
+            0% { background: radial-gradient(circle at 70% 70%, var(--accent-sage), transparent 60%); }
+            50% { background: radial-gradient(circle at 30% 70%, var(--accent-slate), transparent 60%); }
+            100% { background: radial-gradient(circle at 70% 30%, var(--accent-amber), transparent 60%); }
+        }
+
+        .sphere-caption {
+            margin-top: 24px;
+            text-align: center;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.85rem;
+            letter-spacing: 0.02em;
+        }
+
+        
+        .bento-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto auto; 
+            gap: 16px;
+            width: 100%;
+        }
+
+        .card-large {
+            grid-column: span 2;
+        }
+
+        
+        .glass-block {
+            position: relative;
+            background: linear-gradient(160deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.01) 100%);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-radius: var(--radius-outer);
+            padding: 20px;
+            overflow: hidden;
+            
+            
+            border-top: 1px solid rgba(255,255,255,0.3);
+            border-left: 1px solid rgba(255,255,255,0.15);
+            border-right: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(0,0,0,0.2);
+            
+            box-shadow: 
+                0 20px 40px -10px rgba(0,0,0,0.5),
+                inset 0 0 0 1px rgba(255,255,255,0.02);
+            
+            transition: transform 0.3s ease;
+        }
+
+        .glass-block:active {
+            transform: scale(0.98);
+        }
+
+        
+        .glow-sage::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(circle at top left, var(--accent-sage), transparent 70%);
+            top: -50%;
+            left: -50%;
+            opacity: 0.15;
+            filter: blur(40px);
+        }
+
+        .glow-slate::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(circle at bottom right, var(--accent-slate), transparent 60%);
+            bottom: -50%;
+            right: -50%;
+            opacity: 0.2;
+            filter: blur(40px);
+        }
+
+        .glow-amber::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(circle at center, var(--accent-amber), transparent 60%);
+            top: 20%;
+            left: 20%;
+            opacity: 0.12;
+            filter: blur(40px);
+        }
+
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card-title {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.9);
+            font-weight: 500;
+        }
+
+        .metric-big {
+            font-size: 2.5rem;
+            font-weight: 300;
+            color: white;
+            position: relative;
+            z-index: 2;
+            line-height: 1;
+        }
+
+        .metric-unit {
+            font-size: 1rem;
+            opacity: 0.6;
+            margin-left: 4px;
+        }
+
+        .metric-sub {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.6);
+            margin-top: 8px;
+            position: relative;
+            z-index: 2;
+        }
+
+        
+        .chart-line {
+            width: 100%;
+            height: 40px;
+            margin-top: 16px;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: flex-end;
+            gap: 4px;
+        }
+
+        .bar {
+            flex: 1;
+            background: rgba(255,255,255,0.2);
+            border-radius: 1px;
+            transition: height 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .bar.active {
+            background: white;
+            box-shadow: 0 0 10px rgba(255,255,255,0.3);
+        }
+
+        
+        .sleep-ring {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 4px solid rgba(255,255,255,0.1);
+            border-top: 4px solid var(--accent-slate);
+            border-right: 4px solid var(--accent-slate);
+            transform: rotate(-45deg);
+            box-shadow: 0 0 15px rgba(141, 163, 186, 0.2);
+        }
+
+        
+        .nav-dock {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            right: 24px;
+            height: 64px;
+            background: rgba(10, 10, 10, 0.6);
+            backdrop-filter: blur(20px);
+            border-radius: 32px;
+            border: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 100;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 0.5;
+            transition: 0.3s;
+        }
+
+        .nav-item.active {
+            opacity: 1;
+        }
+
+        .nav-dot {
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            margin-top: 4px;
+            opacity: 0;
+            transition: 0.3s;
+        }
+        
+        .nav-item.active .nav-dot {
+            opacity: 1;
+            box-shadow: 0 0 5px white;
+        }
+
+        
+        @keyframes pulse-dot {
+            0% { opacity: 0.6; transform: scale(0.9); }
+            50% { opacity: 1; transform: scale(1.1); }
+            100% { opacity: 0.6; transform: scale(0.9); }
+        }
+
+    </style>
+</head>
+<body vid="9">
+
+    
+    <div class="ambient-light" vid="10"></div>
+
+    <div class="app-container" vid="11">
+        
+        <header vid="12">
+            <div class="brand" vid="13">
+                <span style="opacity:0.6;" vid="14">VITA</span>FLOW
+            </div>
+            <div class="status-pill mono" vid="15">
+                <div class="status-dot" vid="16"></div>
+                SYNCED
+            </div>
+        </header>
+
+        
+        <div class="sphere-container" vid="17">
+            <div class="vitasphere" vid="18"></div>
+            <div class="sphere-caption mono" vid="19">
+                Biometric Synthesis<br vid="20">
+                <span style="color: var(--accent-sage)" vid="21">Optimizing</span>
+            </div>
+        </div>
+
+        
+        <div class="bento-grid" vid="22">
+            
+            
+            <div class="glass-block card-large glow-sage" vid="23">
+                <div class="card-header" vid="24">
+                    <span class="card-title" vid="25">Heart Rate Variability</span>
+                    <span class="mono" vid="26">R-R INTERVAL</span>
+                </div>
+                <div class="data-value metric-big" vid="27">
+                    142<span class="metric-unit" vid="28">ms</span>
+                </div>
+                <div class="chart-line" vid="29">
+                    <div class="bar" style="height: 40%" vid="30"></div>
+                    <div class="bar" style="height: 60%" vid="31"></div>
+                    <div class="bar" style="height: 45%" vid="32"></div>
+                    <div class="bar" style="height: 80%" vid="33"></div>
+                    <div class="bar active" style="height: 95%" vid="34"></div>
+                    <div class="bar" style="height: 70%" vid="35"></div>
+                    <div class="bar" style="height: 50%" vid="36"></div>
+                </div>
+                <div class="metric-sub mono" vid="37">+12% vs Baseline</div>
+            </div>
+
+            
+            <div class="glass-block glow-slate" vid="38">
+                <div class="card-header" vid="39">
+                    <span class="card-title" vid="40">Sleep</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center;" vid="41">
+                    <div vid="42">
+                        <div class="data-value metric-big" style="font-size: 1.8rem;" vid="43">8<span class="metric-unit" vid="44">h</span>12</div>
+                        <div class="metric-sub mono" vid="45">Deep Phase</div>
+                    </div>
+                    <div class="sleep-ring" vid="46"></div>
+                </div>
+            </div>
+
+            
+            <div class="glass-block glow-amber" vid="47">
+                <div class="card-header" vid="48">
+                    <span class="card-title" vid="49">Energy</span>
+                </div>
+                <div class="data-value metric-big" style="font-size: 1.8rem;" vid="50">94<span class="metric-unit" vid="51">%</span></div>
+                <div class="metric-sub mono" vid="52">Peak State</div>
+                <div style="width: 100%; height: 2px; background: rgba(255,255,255,0.1); margin-top: 12px;" vid="53">
+                    <div style="width: 94%; height: 100%; background: var(--accent-amber); box-shadow: 0 0 10px var(--accent-amber);" vid="54"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    
+    <div class="nav-dock" vid="55">
+        <div class="nav-item active" vid="56">
+            <span class="mono" vid="57">Dash</span>
+            <div class="nav-dot" vid="58"></div>
+        </div>
+        <div class="nav-item" vid="59">
+            <span class="mono" vid="60">Data</span>
+            <div class="nav-dot" vid="61"></div>
+        </div>
+        <div class="nav-item" vid="62">
+            <span class="mono" vid="63">Body</span>
+            <div class="nav-dot" vid="64"></div>
+        </div>
+    </div>
+
+    <script vid="65">
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.glass-block');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    card.style.transition = 'opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1)';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 100 * index + 200);
+            });
+        });
+    </script>
+
+</body></html>

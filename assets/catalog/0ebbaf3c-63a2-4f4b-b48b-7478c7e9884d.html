@@ -1,0 +1,481 @@
+<html lang="en" vid="0"><head vid="1">
+<meta charset="UTF-8" vid="2">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+<title vid="4">Musician Dashboard</title>
+<style vid="5">
+    :root {
+        
+        --bg-app: #121212;
+        --bg-card: #1D1D1D;
+        --bg-table-header: #262626;
+        
+        --text-primary: #FFFFFF;
+        --text-secondary: #9CA3AF;
+        --text-tertiary: #6B7280;
+        
+        --accent-orange: #E05D3A;
+        --accent-yellow: #F2CC8F;
+        --accent-teal: #00C49F;
+        --accent-blue: #4EA8DE;
+        --accent-purple: #9D65C9;
+        
+        --radius-card: 20px;
+        --radius-sm: 8px;
+        --radius-full: 999px;
+        
+        --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        background-color: var(--bg-app);
+        color: var(--text-primary);
+        font-family: var(--font-family);
+        -webkit-font-smoothing: antialiased;
+        padding-bottom: 80px; 
+    }
+
+    
+    .h1 { font-size: 24px; font-weight: 600; letter-spacing: -0.5px; }
+    .h2 { font-size: 18px; font-weight: 500; letter-spacing: -0.3px; }
+    .h3 { font-size: 16px; font-weight: 500; }
+    .label { font-size: 13px; color: var(--text-secondary); font-weight: 400; }
+    .label-xs { font-size: 11px; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
+    .num-lg { font-size: 28px; font-weight: 600; letter-spacing: -0.5px; }
+    .num-md { font-size: 20px; font-weight: 500; }
+    .num-sm { font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+    
+    .container {
+        padding: 20px 16px;
+        max-width: 600px;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+        padding-top: 10px;
+    }
+
+    .icon-btn {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        color: white;
+        cursor: pointer;
+    }
+    
+    .icon-btn svg { width: 16px; height: 16px; stroke-width: 2.5; }
+
+    
+    .card {
+        background-color: var(--bg-card);
+        border-radius: var(--radius-card);
+        padding: 20px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 20px;
+    }
+
+    .card-title-group {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .info-icon {
+        display: inline-flex;
+        margin-left: 6px;
+        opacity: 0.4;
+        vertical-align: middle;
+    }
+
+    
+    .chart-container {
+        height: 140px;
+        width: 100%;
+        position: relative;
+        margin-top: 10px;
+    }
+
+    .line-chart-svg {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+    }
+
+    .chart-line {
+        fill: none;
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .chart-line.orange { stroke: var(--accent-orange); }
+    .chart-line.yellow { stroke: var(--accent-yellow); }
+    .chart-line.blue { stroke: var(--accent-blue); }
+
+    .chart-grid line {
+        stroke: #333;
+        stroke-width: 1;
+        stroke-dasharray: 4 4;
+    }
+
+    .donut-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+    }
+
+    .donut-chart {
+        width: 120px;
+        height: 120px;
+        position: relative;
+        flex-shrink: 0;
+    }
+    
+    .donut-ring {
+        fill: none;
+        stroke-width: 16;
+    }
+
+    .legend {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+    }
+
+    .legend-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+
+    .legend-label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        border: 2px solid transparent; 
+    }
+    .dot.solid { background-color: currentColor; border: none; }
+    .dot.hollow { background-color: transparent; border-color: currentColor; box-shadow: inset 0 0 0 10px transparent; } 
+
+    
+    .table-row {
+        display: grid;
+        grid-template-columns: 24px 1fr auto;
+        gap: 12px;
+        padding: 12px 0;
+        align-items: center;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    
+    .table-row:last-child { border-bottom: none; }
+    
+    .table-header {
+        background-color: var(--bg-table-header);
+        margin: 0 -20px;
+        padding: 10px 20px;
+        display: grid;
+        grid-template-columns: 24px 1fr auto;
+        gap: 12px;
+        margin-bottom: 10px;
+    }
+
+    .track-info {
+        display: flex;
+        flex-direction: column;
+    }
+
+    
+    .stat-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+
+    .mini-stat {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    
+    .bottom-nav {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 70px;
+        background-color: rgba(18, 18, 18, 0.95);
+        backdrop-filter: blur(10px);
+        border-top: 1px solid rgba(255,255,255,0.08);
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        padding-bottom: 10px; 
+        z-index: 100;
+    }
+
+    .nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        color: var(--text-secondary);
+        font-size: 10px;
+        text-decoration: none;
+    }
+
+    .nav-item.active {
+        color: var(--text-primary);
+    }
+    
+    .nav-icon {
+        width: 24px;
+        height: 24px;
+        stroke: currentColor;
+        stroke-width: 2;
+        fill: none;
+    }
+
+    
+    .text-orange { color: var(--accent-orange); }
+    .text-teal { color: var(--accent-teal); }
+    .text-yellow { color: var(--accent-yellow); }
+    .text-blue { color: var(--accent-blue); }
+    .text-white { color: white; }
+    
+</style>
+</head>
+<body vid="6">
+
+    <div class="container" vid="7">
+        
+        <header class="header" vid="8">
+            <div vid="9">
+                <h1 class="h1" vid="10">Dashboard</h1>
+                <div class="label" style="margin-top: 4px;" vid="11">Oct 24 - Nov 23</div>
+            </div>
+            <button class="icon-btn" vid="12">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" vid="13"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" vid="14"></path><circle cx="12" cy="7" r="4" vid="15"></circle></svg>
+            </button>
+        </header>
+
+        
+        <div class="card" vid="16">
+            <div class="card-header" vid="17">
+                <div class="card-title-group" vid="18">
+                    <div class="h2" vid="19">Total Streams <span class="info-icon" vid="20"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" vid="21"><circle cx="12" cy="12" r="10" vid="22"></circle><path d="M12 16v-4" vid="23"></path><path d="M12 8h.01" vid="24"></path></svg></span></div>
+                    <div class="label" vid="25">Last 30 days</div>
+                </div>
+                <button class="icon-btn" vid="26">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" vid="27"><line x1="12" y1="5" x2="12" y2="19" vid="28"></line><line x1="5" y1="12" x2="19" y2="12" vid="29"></line></svg>
+                </button>
+            </div>
+
+            <div style="display: flex; gap: 24px; margin-bottom: 12px;" vid="30">
+                <div vid="31">
+                    <div class="label-xs text-orange" style="display:flex; align-items:center; gap:6px;" vid="32"><span class="dot solid text-orange" vid="33"></span> This Period</div>
+                    <div class="num-lg" style="margin-top:4px;" vid="34">842.5k</div>
+                </div>
+                <div vid="35">
+                    <div class="label-xs text-yellow" style="display:flex; align-items:center; gap:6px;" vid="36"><span class="dot solid text-yellow" vid="37"></span> Previous</div>
+                    <div class="num-lg" style="margin-top:4px; opacity: 0.6;" vid="38">610.2k</div>
+                </div>
+            </div>
+
+            <div class="chart-container" vid="39">
+                <svg class="line-chart-svg" viewBox="0 0 300 140" preserveAspectRatio="none" vid="40">
+                    
+                    <line x1="0" y1="140" x2="300" y2="140" stroke="#333" stroke-width="1" vid="41"></line>
+                    <line x1="0" y1="70" x2="300" y2="70" stroke="#333" stroke-width="1" stroke-dasharray="4 4" opacity="0.3" vid="42"></line>
+                    
+                    
+                    <path d="M0,100 C30,95 50,110 80,90 C110,70 140,85 170,75 C200,65 230,80 260,60 C280,45 300,50 300,50" class="chart-line yellow" opacity="0.5" vid="43"></path>
+                    
+                    
+                    <path d="M0,80 C30,70 50,90 80,60 C110,40 140,50 170,35 C200,20 230,40 260,25 C280,15 300,10 300,10" class="chart-line orange" vid="44"></path>
+                </svg>
+            </div>
+            <div style="display: flex; justify-content: space-between; margin-top: 8px;" vid="45">
+                <span class="label-xs" vid="46">OCT 24</span>
+                <span class="label-xs" vid="47">TODAY</span>
+            </div>
+        </div>
+
+        
+        <div class="stat-grid" vid="48">
+            <div class="card" vid="49">
+                <div class="mini-stat" vid="50">
+                    <div class="h3" vid="51">Revenue</div>
+                    <div class="label-xs" style="margin-bottom: 4px;" vid="52">ESTIMATED</div>
+                    <div class="num-md" vid="53">$3,240</div>
+                    <div class="label-xs text-teal" style="margin-top: 4px;" vid="54">+12% vs last mo</div>
+                </div>
+            </div>
+            <div class="card" vid="55">
+                <div class="mini-stat" vid="56">
+                    <div class="h3" vid="57">Listeners</div>
+                    <div class="label-xs" style="margin-bottom: 4px;" vid="58">MONTHLY</div>
+                    <div class="num-md" vid="59">124.8k</div>
+                    <div class="label-xs text-orange" style="margin-top: 4px;" vid="60">-2.4% vs last mo</div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="card" vid="61">
+            <div class="card-header" vid="62">
+                <div class="card-title-group" vid="63">
+                    <div class="h2" vid="64">Demographics</div>
+                    <div class="label" vid="65">Top regions</div>
+                </div>
+                <button class="icon-btn" vid="66">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" vid="67"><line x1="12" y1="5" x2="12" y2="19" vid="68"></line><line x1="5" y1="12" x2="19" y2="12" vid="69"></line></svg>
+                </button>
+            </div>
+
+            <div class="donut-container" vid="70">
+                <div class="donut-chart" vid="71">
+                    <svg viewBox="0 0 100 100" style="transform: rotate(-90deg);" vid="72">
+                        
+                        <circle cx="50" cy="50" r="40" stroke="#333" stroke-width="12" fill="none" vid="73"></circle>
+                        
+                        <circle cx="50" cy="50" r="40" stroke="var(--accent-teal)" stroke-width="12" fill="none" stroke-dasharray="100 251" stroke-dashoffset="0" vid="74"></circle>
+                        <circle cx="50" cy="50" r="40" stroke="var(--accent-orange)" stroke-width="12" fill="none" stroke-dasharray="70 251" stroke-dashoffset="-100" vid="75"></circle>
+                        <circle cx="50" cy="50" r="40" stroke="var(--accent-yellow)" stroke-width="12" fill="none" stroke-dasharray="40 251" stroke-dashoffset="-170" vid="76"></circle>
+                    </svg>
+                </div>
+                <div class="legend" vid="77">
+                    <div class="legend-item" vid="78">
+                        <div class="legend-label" vid="79">
+                            <span class="dot solid text-teal" vid="80"></span>
+                            <span class="label" vid="81">North America</span>
+                        </div>
+                        <span class="num-sm" vid="82">45%</span>
+                    </div>
+                    <div class="legend-item" vid="83">
+                        <div class="legend-label" vid="84">
+                            <span class="dot solid text-orange" vid="85"></span>
+                            <span class="label" vid="86">Europe</span>
+                        </div>
+                        <span class="num-sm" vid="87">30%</span>
+                    </div>
+                    <div class="legend-item" vid="88">
+                        <div class="legend-label" vid="89">
+                            <span class="dot solid text-yellow" vid="90"></span>
+                            <span class="label" vid="91">South America</span>
+                        </div>
+                        <span class="num-sm" vid="92">15%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="card" style="padding: 20px;" vid="93">
+            <div class="card-header" style="margin-bottom: 10px;" vid="94">
+                <div class="h2" vid="95">Top Tracks</div>
+                <div class="label" style="display:flex; align-items:center; gap:4px;" vid="96">
+                    View All <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" vid="97"><path d="M9 18l6-6-6-6" vid="98"></path></svg>
+                </div>
+            </div>
+
+            <div class="table-header" vid="99">
+                <div class="label-xs" vid="100">#</div>
+                <div class="label-xs" vid="101">TRACK</div>
+                <div class="label-xs" style="text-align: right;" vid="102">STREAMS</div>
+            </div>
+
+            <div class="table-row" vid="103">
+                <div class="label" vid="104">01</div>
+                <div class="track-info" vid="105">
+                    <div class="num-sm" vid="106">Midnight City</div>
+                    <div class="label-xs text-tertiary" vid="107">Radio Edit</div>
+                </div>
+                <div class="num-sm" vid="108">142k</div>
+            </div>
+            
+            <div class="table-row" vid="109">
+                <div class="label" vid="110">02</div>
+                <div class="track-info" vid="111">
+                    <div class="num-sm" vid="112">Neon Lights</div>
+                    <div class="label-xs text-tertiary" vid="113">Original Mix</div>
+                </div>
+                <div class="num-sm" vid="114">98k</div>
+            </div>
+
+            <div class="table-row" vid="115">
+                <div class="label" vid="116">03</div>
+                <div class="track-info" vid="117">
+                    <div class="num-sm" vid="118">Echoes</div>
+                    <div class="label-xs text-tertiary" vid="119">Remix</div>
+                </div>
+                <div class="num-sm" vid="120">76k</div>
+            </div>
+             <div class="table-row" vid="121">
+                <div class="label" vid="122">04</div>
+                <div class="track-info" vid="123">
+                    <div class="num-sm" vid="124">Sunset Drive</div>
+                    <div class="label-xs text-tertiary" vid="125">Instrumental</div>
+                </div>
+                <div class="num-sm" vid="126">54k</div>
+            </div>
+        </div>
+
+    </div>
+
+    
+    <nav class="bottom-nav" vid="127">
+        <a href="#" class="nav-item active" vid="128">
+            <svg class="nav-icon" viewBox="0 0 24 24" vid="129"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" vid="130"></path><polyline points="9 22 9 12 15 12 15 22" vid="131"></polyline></svg>
+            <span vid="132">Home</span>
+        </a>
+        <a href="#" class="nav-item" vid="133">
+            <svg class="nav-icon" viewBox="0 0 24 24" vid="134"><path d="M9 18V5l12-2v13" vid="135"></path><circle cx="6" cy="18" r="3" vid="136"></circle><circle cx="18" cy="16" r="3" vid="137"></circle></svg>
+            <span vid="138">Music</span>
+        </a>
+        <a href="#" class="nav-item" vid="139">
+            <svg class="nav-icon" viewBox="0 0 24 24" vid="140"><line x1="18" y1="20" x2="18" y2="10" vid="141"></line><line x1="12" y1="20" x2="12" y2="4" vid="142"></line><line x1="6" y1="20" x2="6" y2="14" vid="143"></line></svg>
+            <span vid="144">Stats</span>
+        </a>
+        <a href="#" class="nav-item" vid="145">
+            <svg class="nav-icon" viewBox="0 0 24 24" vid="146"><rect x="2" y="7" width="20" height="14" rx="2" ry="2" vid="147"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" vid="148"></path></svg>
+            <span vid="149">Wallet</span>
+        </a>
+    </nav>
+
+
+</body></html>

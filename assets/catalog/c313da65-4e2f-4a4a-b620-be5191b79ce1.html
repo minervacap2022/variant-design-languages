@@ -1,0 +1,716 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Interactive Field Conditions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&amp;family=Inter:wght@400;500;600&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        :root {
+            --bg: #ffffff;
+            --fg: #000000;
+            --border: 1px solid var(--fg);
+            --font-serif: 'EB Garamond', serif;
+            --font-sans: 'Inter', sans-serif;
+            --font-mono: 'Space Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            cursor: crosshair; 
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--fg);
+            font-family: var(--font-serif);
+            font-size: 16px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+        }
+
+        
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+            border-left: var(--border);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--fg);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1600px;
+            display: grid;
+            grid-template-columns: 80px 1fr 1fr;
+            min-height: 100vh;
+        }
+
+        
+        .margin-col {
+            border-right: var(--border);
+            position: relative;
+            padding: 40px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .page-number {
+            font-family: var(--font-sans);
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .system-status {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            font-family: var(--font-mono);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            display: flex;
+            gap: 20px;
+        }
+
+        
+        .text-col {
+            padding: 60px 80px 80px 60px;
+            border-right: var(--border);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            margin-bottom: 60px;
+        }
+
+        .journal-meta {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        h1 {
+            font-family: var(--font-sans);
+            font-size: 28px;
+            font-weight: 600;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+        }
+
+        .abstract {
+            font-size: 18px;
+            line-height: 1.4;
+            font-style: italic;
+            margin-bottom: 40px;
+        }
+
+        .body-text p {
+            margin-bottom: 24px;
+            text-align: justify;
+            hyphens: auto;
+        }
+
+        .figure-ref {
+            font-family: var(--font-sans);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--fg);
+            padding-bottom: 1px;
+            transition: all 0.2s;
+        }
+        
+        .figure-ref:hover {
+            background-color: var(--fg);
+            color: var(--bg);
+            border-bottom: 1px solid transparent;
+        }
+
+        .data-readout {
+            margin-top: auto;
+            border-top: var(--border);
+            padding-top: 20px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+        }
+
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            border-bottom: 1px dotted #ccc;
+        }
+
+        .data-row span:last-child {
+            font-weight: 700;
+        }
+
+        
+        .diagram-col {
+            padding: 60px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-auto-rows: min-content;
+            gap: 60px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(0,0,0,0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0,0,0,0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .figure {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .figure-canvas-container {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            border: var(--border);
+            position: relative;
+            background: var(--bg);
+            overflow: hidden;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            
+            image-rendering: pixelated;
+        }
+
+        .figure-caption {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .fig-label {
+            font-family: var(--font-sans);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .fig-desc {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            text-align: right;
+            max-width: 60%;
+        }
+
+        
+        .canvas-overlay {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            font-family: var(--font-mono);
+            font-size: 9px;
+            pointer-events: none;
+        }
+
+        
+        @media (max-width: 1200px) {
+            .container {
+                grid-template-columns: 60px 1fr;
+            }
+            .diagram-col {
+                grid-column: 2;
+            }
+            .text-col {
+                border-right: none;
+                border-bottom: var(--border);
+            }
+        }
+
+        @media (max-width: 800px) {
+            .diagram-col {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                grid-template-columns: 40px 1fr;
+            }
+            .text-col, .diagram-col {
+                padding: 40px 20px;
+            }
+        }
+    </style>
+</head>
+<body vid="9">
+
+    <div class="container" vid="10">
+        
+        
+        <aside class="margin-col" vid="11">
+            <div class="page-number" vid="12">98</div>
+            <div class="system-status" vid="13">
+                <span vid="14">INTERACTIVE MONOGRAPH — VOL 4</span>
+                <span vid="15">SYS.RDY: TRUE</span>
+            </div>
+        </aside>
+
+        
+        <main class="text-col" vid="16">
+            <div class="header" vid="17">
+                <span class="journal-meta" vid="18">Journal of Morphological Computation · Issue 11</span>
+                <h1 vid="19">Interactive Conditions:<br vid="20">Agitation &amp; Topology</h1>
+            </div>
+
+            <div class="abstract" vid="21">
+                This interactive sheet explores the behavior of local elements operating within strict systemic boundaries, demonstrating how aggregate phenomena emerge from individual constraints.
+            </div>
+
+            <div class="body-text" vid="22">
+                <p vid="23">
+                    Unlike traditional top-down structural models, a field condition is defined by the localized interactions of its constituent parts. We observe in <span class="figure-ref" id="ref-fig1" vid="24">Fig A</span> a stochastic distribution where elements are bound by mutual repulsion, creating a fluid, agitated state that reorganizes instantaneously to external vectors (cursor position). 
+                </p>
+                <p vid="25">
+                    Conversely, the grid deformation shown in <span class="figure-ref" id="ref-fig2" vid="26">Fig B</span> illustrates structural plasticity. The Cartesian coordinate system is subjected to a spatial warp, revealing the elasticity inherent in presumably rigid frameworks. The structural lines do not break; they accommodate the anomaly.
+                </p>
+                <p vid="27">
+                    Phenomena of interference are modeled in <span class="figure-ref" id="ref-fig3" vid="28">Fig C</span>, where superimposed linear arrays calculate Moiré fringes in real-time based on rotational displacement. Finally, <span class="figure-ref" id="ref-fig4" vid="29">Fig D</span> simulates topographic emergence through continuous noise generation, mapping scalar fields as undulating contours.
+                </p>
+            </div>
+
+            <div class="data-readout" vid="30">
+                <div class="data-row" vid="31"><span vid="32">Cursor Vector [X,Y]</span> <span id="cursor-pos" vid="33">0.00, 0.00</span></div>
+                <div class="data-row" vid="34"><span vid="35">Active Field Node</span> <span id="active-node" vid="36">NULL</span></div>
+                <div class="data-row" vid="37"><span vid="38">Compute Cycle</span> <span id="cycle-count" vid="39">0</span></div>
+            </div>
+        </main>
+
+        
+        <section class="diagram-col" vid="40">
+            
+            
+            <div class="figure" vid="41">
+                <div class="figure-canvas-container" vid="42">
+                    <canvas id="canvas-swarm" vid="43"></canvas>
+                    <div class="canvas-overlay" id="swarm-data" vid="44">N=400</div>
+                </div>
+                <div class="figure-caption" vid="45">
+                    <span class="fig-label" vid="46">A. Stochastic</span>
+                    <span class="fig-desc" vid="47">Agitated particle distribution; mutual repulsion.</span>
+                </div>
+            </div>
+
+            
+            <div class="figure" vid="48">
+                <div class="figure-canvas-container" vid="49">
+                    <canvas id="canvas-grid" vid="50"></canvas>
+                    <div class="canvas-overlay" id="grid-data" vid="51">Δ=0.00</div>
+                </div>
+                <div class="figure-caption" vid="52">
+                    <span class="fig-label" vid="53">B. Deformation</span>
+                    <span class="fig-desc" vid="54">Cartesian elasticity under localized mass.</span>
+                </div>
+            </div>
+
+            
+            <div class="figure" vid="55">
+                <div class="figure-canvas-container" vid="56">
+                    <canvas id="canvas-moire" vid="57"></canvas>
+                    <div class="canvas-overlay" id="moire-data" vid="58">θ=0.0rad</div>
+                </div>
+                <div class="figure-caption" vid="59">
+                    <span class="fig-label" vid="60">C. Interference</span>
+                    <span class="fig-desc" vid="61">Phase shifting of parallel striations.</span>
+                </div>
+            </div>
+
+            
+            <div class="figure" vid="62">
+                <div class="figure-canvas-container" vid="63">
+                    <canvas id="canvas-topo" vid="64"></canvas>
+                    <div class="canvas-overlay" id="topo-data" vid="65">Z=ƒ(x,y,t)</div>
+                </div>
+                <div class="figure-caption" vid="66">
+                    <span class="fig-label" vid="67">D. Topography</span>
+                    <span class="fig-desc" vid="68">Continuous wave superposition mapping.</span>
+                </div>
+            </div>
+
+        </section>
+    </div>
+
+    <script vid="69">
+        
+        let globalMouseX = 0;
+        let globalMouseY = 0;
+        let cycle = 0;
+        const cursorPosUI = document.getElementById('cursor-pos');
+        const activeNodeUI = document.getElementById('active-node');
+        const cycleCountUI = document.getElementById('cycle-count');
+
+        document.addEventListener('mousemove', (e) => {
+            globalMouseX = e.clientX;
+            globalMouseY = e.clientY;
+            cursorPosUI.innerText = `${(e.clientX/window.innerWidth).toFixed(3)}, ${(e.clientY/window.innerHeight).toFixed(3)}`;
+        });
+
+        setInterval(() => {
+            cycle++;
+            cycleCountUI.innerText = cycle;
+        }, 100);
+
+        
+        function setupCanvas(canvas) {
+            const ctx = canvas.getContext('2d');
+            const dpr = window.devicePixelRatio || 1;
+            const rect = canvas.parentElement.getBoundingClientRect();
+            
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            ctx.scale(dpr, dpr);
+            
+            return { ctx, width: rect.width, height: rect.height };
+        }
+
+        
+        
+        
+        function initSwarm() {
+            const canvas = document.getElementById('canvas-swarm');
+            const container = canvas.parentElement;
+            let { ctx, width, height } = setupCanvas(canvas);
+            
+            const numParticles = 400;
+            let particles = [];
+            let mouseX = width / 2;
+            let mouseY = height / 2;
+            let isHovering = false;
+
+            container.addEventListener('mousemove', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                mouseX = e.clientX - rect.left;
+                mouseY = e.clientY - rect.top;
+            });
+            container.addEventListener('mouseenter', () => { isHovering = true; activeNodeUI.innerText = 'FIG.A_SWARM'; });
+            container.addEventListener('mouseleave', () => { isHovering = false; activeNodeUI.innerText = 'NULL'; });
+
+            for (let i = 0; i < numParticles; i++) {
+                particles.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    originX: Math.random() * width,
+                    originY: Math.random() * height,
+                    size: Math.random() * 2 + 1,
+                    vx: 0, vy: 0
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                ctx.fillStyle = '#000';
+
+                particles.forEach(p => {
+                    
+                    let dx = p.originX - p.x;
+                    let dy = p.originY - p.y;
+                    p.vx += dx * 0.01;
+                    p.vy += dy * 0.01;
+
+                    
+                    if (isHovering) {
+                        let mdx = mouseX - p.x;
+                        let mdy = mouseY - p.y;
+                        let dist = Math.sqrt(mdx * mdx + mdy * mdy);
+                        if (dist < 80) {
+                            let force = (80 - dist) / 80;
+                            p.vx -= (mdx / dist) * force * 2;
+                            p.vy -= (mdy / dist) * force * 2;
+                        }
+                    }
+
+                    
+                    p.vx *= 0.85;
+                    p.vy *= 0.85;
+
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                requestAnimationFrame(animate);
+            }
+            animate();
+            
+            
+            window.addEventListener('resize', () => {
+                let setup = setupCanvas(canvas);
+                ctx = setup.ctx; width = setup.width; height = setup.height;
+                particles.forEach(p => {
+                    p.originX = Math.random() * width;
+                    p.originY = Math.random() * height;
+                });
+            });
+        }
+
+        
+        
+        
+        function initGrid() {
+            const canvas = document.getElementById('canvas-grid');
+            const container = canvas.parentElement;
+            const dataUI = document.getElementById('grid-data');
+            let { ctx, width, height } = setupCanvas(canvas);
+
+            let mouseX = width / 2;
+            let mouseY = height / 2;
+            let targetMouseX = width / 2;
+            let targetMouseY = height / 2;
+            let isHovering = false;
+            const spacing = 20;
+
+            container.addEventListener('mousemove', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                targetMouseX = e.clientX - rect.left;
+                targetMouseY = e.clientY - rect.top;
+            });
+            container.addEventListener('mouseenter', () => { isHovering = true; activeNodeUI.innerText = 'FIG.B_DEFORM'; });
+            container.addEventListener('mouseleave', () => { isHovering = false; activeNodeUI.innerText = 'NULL'; });
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                ctx.strokeStyle = '#000';
+                ctx.lineWidth = 1;
+
+                
+                mouseX += (targetMouseX - mouseX) * 0.1;
+                mouseY += (targetMouseY - mouseY) * 0.1;
+
+                let maxDeform = 0;
+
+                ctx.beginPath();
+                
+                for (let x = 0; x <= width; x += spacing) {
+                    ctx.moveTo(x, 0);
+                    for (let y = 0; y <= height; y += 10) {
+                        let dx = mouseX - x;
+                        let dy = mouseY - y;
+                        let dist = Math.sqrt(dx * dx + dy * dy);
+                        let push = 0;
+                        if (isHovering && dist < 120) {
+                            push = Math.sin((1 - dist/120) * Math.PI) * 30;
+                            if (push > maxDeform) maxDeform = push;
+                        }
+                        let angle = Math.atan2(dy, dx);
+                        ctx.lineTo(x - Math.cos(angle) * push, y - Math.sin(angle) * push);
+                    }
+                }
+                
+                
+                for (let y = 0; y <= height; y += spacing) {
+                    ctx.moveTo(0, y);
+                    for (let x = 0; x <= width; x += 10) {
+                        let dx = mouseX - x;
+                        let dy = mouseY - y;
+                        let dist = Math.sqrt(dx * dx + dy * dy);
+                        let push = 0;
+                        if (isHovering && dist < 120) {
+                            push = Math.sin((1 - dist/120) * Math.PI) * 30;
+                        }
+                        let angle = Math.atan2(dy, dx);
+                        ctx.lineTo(x - Math.cos(angle) * push, y - Math.sin(angle) * push);
+                    }
+                }
+                ctx.stroke();
+
+                dataUI.innerText = `Δ=${(maxDeform/30).toFixed(2)}`;
+                requestAnimationFrame(animate);
+            }
+            animate();
+
+            window.addEventListener('resize', () => {
+                let setup = setupCanvas(canvas);
+                ctx = setup.ctx; width = setup.width; height = setup.height;
+            });
+        }
+
+        
+        
+        
+        function initMoire() {
+            const canvas = document.getElementById('canvas-moire');
+            const container = canvas.parentElement;
+            const dataUI = document.getElementById('moire-data');
+            let { ctx, width, height } = setupCanvas(canvas);
+
+            let rotation = 0;
+            let targetRotation = 0;
+
+            container.addEventListener('mousemove', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                targetRotation = ((x / width) - 0.5) * 0.2; 
+            });
+            container.addEventListener('mouseenter', () => { activeNodeUI.innerText = 'FIG.C_INTERFERE'; });
+            container.addEventListener('mouseleave', () => { targetRotation = 0; activeNodeUI.innerText = 'NULL'; });
+
+            function drawLines(angle) {
+                ctx.save();
+                ctx.translate(width/2, height/2);
+                ctx.rotate(angle);
+                ctx.beginPath();
+                
+                const diagonal = Math.sqrt(width*width + height*height);
+                for(let y = -diagonal/2; y < diagonal/2; y += 4) {
+                    ctx.moveTo(-diagonal/2, y);
+                    ctx.lineTo(diagonal/2, y);
+                }
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                ctx.strokeStyle = '#000';
+                ctx.lineWidth = 1;
+
+                rotation += (targetRotation - rotation) * 0.05;
+
+                
+                drawLines(0);
+                
+                drawLines(rotation);
+
+                dataUI.innerText = `θ=${rotation.toFixed(3)}rad`;
+                requestAnimationFrame(animate);
+            }
+            animate();
+
+            window.addEventListener('resize', () => {
+                let setup = setupCanvas(canvas);
+                ctx = setup.ctx; width = setup.width; height = setup.height;
+            });
+        }
+
+        
+        
+        
+        function initTopo() {
+            const canvas = document.getElementById('canvas-topo');
+            const container = canvas.parentElement;
+            let { ctx, width, height } = setupCanvas(canvas);
+
+            let time = 0;
+            let mouseInfluence = 0;
+            let targetInfluence = 0;
+            let mx = 0, my = 0;
+
+            container.addEventListener('mousemove', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                mx = e.clientX - rect.left;
+                my = e.clientY - rect.top;
+            });
+            container.addEventListener('mouseenter', () => { targetInfluence = 1; activeNodeUI.innerText = 'FIG.D_TOPO'; });
+            container.addEventListener('mouseleave', () => { targetInfluence = 0; activeNodeUI.innerText = 'NULL'; });
+
+            function fakeNoise(x, y, t) {
+                return (Math.sin(x * 0.02 + t) + 
+                        Math.sin(y * 0.03 - t * 0.8) + 
+                        Math.sin((x+y) * 0.015 + t * 1.2)) / 3;
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                ctx.strokeStyle = '#000';
+                ctx.lineWidth = 1;
+
+                time += 0.02;
+                mouseInfluence += (targetInfluence - mouseInfluence) * 0.05;
+
+                const resolution = 8;
+                const levels = 8;
+
+                
+                
+                
+                ctx.beginPath();
+                for (let y = 0; y <= height; y += 12) {
+                    ctx.moveTo(0, y);
+                    for (let x = 0; x <= width; x += resolution) {
+                        let val = fakeNoise(x, y, time);
+                        
+                        
+                        if (mouseInfluence > 0) {
+                            let dx = x - mx;
+                            let dy = y - my;
+                            let dist = Math.sqrt(dx*dx + dy*dy);
+                            if (dist < 100) {
+                                val += Math.sin((1 - dist/100) * Math.PI) * mouseInfluence;
+                            }
+                        }
+
+                        
+                        let contourDistortion = Math.floor(val * levels) * 4;
+                        ctx.lineTo(x, y - contourDistortion);
+                    }
+                }
+                ctx.stroke();
+
+                requestAnimationFrame(animate);
+            }
+            animate();
+
+            window.addEventListener('resize', () => {
+                let setup = setupCanvas(canvas);
+                ctx = setup.ctx; width = setup.width; height = setup.height;
+            });
+        }
+
+        
+        window.onload = () => {
+            initSwarm();
+            initGrid();
+            initMoire();
+            initTopo();
+        };
+
+        
+        const refs = {
+            'ref-fig1': 'canvas-swarm',
+            'ref-fig2': 'canvas-grid',
+            'ref-fig3': 'canvas-moire',
+            'ref-fig4': 'canvas-topo'
+        };
+
+        for (let [refId, canvasId] of Object.entries(refs)) {
+            const refEl = document.getElementById(refId);
+            const canvasContainer = document.getElementById(canvasId).parentElement;
+            
+            refEl.addEventListener('mouseenter', () => {
+                canvasContainer.style.outline = '2px solid #000';
+                canvasContainer.style.outlineOffset = '2px';
+            });
+            
+            refEl.addEventListener('mouseleave', () => {
+                canvasContainer.style.outline = 'none';
+            });
+        }
+
+    </script>
+
+</body></html>

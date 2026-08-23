@@ -1,0 +1,201 @@
+<html lang="en" vid="0"><head vid="1">
+<meta charset="UTF-8" vid="2">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+<title vid="4">Glass Search Component</title>
+<style vid="5">
+    :root {
+        
+        --bg-gradient-top: #1A222E;
+        --bg-gradient-bottom: #546B84;
+        
+        
+        --glass-bg-base: rgba(255, 255, 255, 0.08);
+        --glass-bg-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.02) 100%);
+        --glass-border: rgba(255, 255, 255, 0.15);
+        --glass-highlight: inset 0 1.5px 1px rgba(255, 255, 255, 0.45); 
+        --glass-shadow-inner: inset 0 -2px 6px rgba(0, 0, 0, 0.15); 
+        --glass-shadow-drop: 0 10px 30px rgba(0, 0, 0, 0.25);
+        
+        
+        --text-primary: rgba(255, 255, 255, 0.95);
+        --text-secondary: rgba(255, 255, 255, 0.5);
+        --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        
+        
+        --glow-color: rgba(140, 190, 255, 0.4);
+        --glow-color-subtle: rgba(140, 190, 255, 0.15);
+        --transition-speed: 0.4s;
+        --transition-easing: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    
+    body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(180deg, var(--bg-gradient-top) 0%, var(--bg-gradient-bottom) 100%);
+        font-family: var(--font-family);
+        -webkit-font-smoothing: antialiased;
+        padding: 24px;
+    }
+
+    
+    .search-container {
+        display: flex;
+        align-items: center;
+        height: 52px;
+        padding: 0 8px;
+        border-radius: 999px; 
+        background: var(--glass-bg-gradient);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid var(--glass-border);
+        box-shadow: 
+            var(--glass-highlight),
+            var(--glass-shadow-inner),
+            var(--glass-shadow-drop);
+        
+        
+        width: 280px;
+        transition: 
+            width var(--transition-speed) var(--transition-easing),
+            box-shadow var(--transition-speed) var(--transition-easing),
+            border-color var(--transition-speed) var(--transition-easing),
+            background var(--transition-speed) var(--transition-easing);
+    }
+
+    
+    .search-container:focus-within {
+        width: 420px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
+        border-color: rgba(140, 190, 255, 0.3);
+        box-shadow: 
+            inset 0 1.5px 1px rgba(255, 255, 255, 0.6), 
+            var(--glass-shadow-inner),
+            0 10px 40px rgba(0, 0, 0, 0.3),
+            0 0 20px var(--glow-color-subtle), 
+            inset 0 0 12px var(--glow-color-subtle); 
+    }
+
+    
+    .icon-btn {
+        background: transparent;
+        border: none;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-secondary);
+        cursor: pointer;
+        transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+        flex-shrink: 0;
+    }
+
+    .icon-btn svg {
+        width: 18px;
+        height: 18px;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        fill: none;
+    }
+
+    .icon-btn:hover {
+        color: var(--text-primary);
+        background: rgba(255, 255, 255, 0.08);
+    }
+
+    .icon-btn:active {
+        transform: scale(0.92);
+    }
+
+    
+    .search-input {
+        flex-grow: 1;
+        height: 100%;
+        background: transparent;
+        border: none;
+        outline: none;
+        padding: 0 12px;
+        color: var(--text-primary);
+        font-family: inherit;
+        font-size: 15px; 
+        font-weight: 400;
+        width: 100%; 
+    }
+
+    .search-input::placeholder {
+        color: var(--text-secondary);
+        transition: color 0.3s ease;
+    }
+
+    .search-container:focus-within .search-input::placeholder {
+        color: rgba(255, 255, 255, 0.3);
+    }
+
+    
+    .divider {
+        width: 1px;
+        height: 20px;
+        background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.15) 50%, rgba(255,255,255,0) 100%);
+        margin: 0 4px;
+    }
+
+    
+    @media (max-width: 480px) {
+        .search-container {
+            width: 100%;
+            max-width: 320px;
+        }
+        .search-container:focus-within {
+            width: 100%;
+            max-width: 100%;
+        }
+    }
+</style>
+</head>
+<body vid="6">
+
+    
+    <div class="search-container" vid="7">
+        
+        <button class="icon-btn" aria-label="Filters" vid="8">
+            <svg viewBox="0 0 24 24" vid="9">
+                <line x1="4" y1="21" x2="4" y2="14" vid="10"></line>
+                <line x1="4" y1="10" x2="4" y2="3" vid="11"></line>
+                <line x1="12" y1="21" x2="12" y2="12" vid="12"></line>
+                <line x1="12" y1="8" x2="12" y2="3" vid="13"></line>
+                <line x1="20" y1="21" x2="20" y2="16" vid="14"></line>
+                <line x1="20" y1="12" x2="20" y2="3" vid="15"></line>
+                <line x1="1" y1="14" x2="7" y2="14" vid="16"></line>
+                <line x1="9" y1="8" x2="15" y2="8" vid="17"></line>
+                <line x1="17" y1="16" x2="23" y2="16" vid="18"></line>
+            </svg>
+        </button>
+
+        <div class="divider" vid="19"></div>
+
+        
+        <input type="text" class="search-input" placeholder="Search commands, files..." autocomplete="off" spellcheck="false" vid="20">
+
+        
+        <button class="icon-btn" aria-label="Search" vid="21">
+            <svg viewBox="0 0 24 24" vid="22">
+                <circle cx="11" cy="11" r="8" vid="23"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65" vid="24"></line>
+            </svg>
+        </button>
+    </div>
+
+
+</body></html>

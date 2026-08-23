@@ -1,0 +1,648 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">Ephemera - Where transits become stories</title>
+
+    
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&amp;family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet" vid="7">
+
+    <style vid="8">
+        :root {
+            --text-primary: #f4f0e6;
+            --text-secondary: rgba(244, 240, 230, 0.5);
+            --border-delicate: rgba(244, 240, 230, 0.15);
+            --font-display: 'Cormorant Garamond', serif;
+            --font-ui: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #050506; 
+            color: var(--text-primary);
+        }
+
+        
+        #webgl-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+        }
+
+        
+        .ui-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 40px 24px 60px 24px;
+            pointer-events: none; 
+        }
+
+        
+        .brand-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            opacity: 0;
+            animation: fadeIn 2s ease-out 0.5s forwards;
+        }
+
+        .system-code {
+            font-family: var(--font-ui);
+            font-size: 10px;
+            letter-spacing: 0.3em;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .system-code::before, .system-code::after {
+            content: '';
+            display: block;
+            width: 20px;
+            height: 1px;
+            background-color: var(--border-delicate);
+        }
+
+        h1.app-title {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 12vw, 5rem);
+            font-weight: 300;
+            letter-spacing: 0.05em;
+            line-height: 1;
+            margin-bottom: 16px;
+            background: linear-gradient(180deg, #ffffff 0%, #b8b3a7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            
+            filter: drop-shadow(0px 0px 20px rgba(244, 240, 230, 0.1));
+        }
+
+        p.tagline {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.02em;
+        }
+
+        
+        .action-footer {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            width: 100%;
+            max-width: 340px;
+            margin: 0 auto;
+            pointer-events: auto; 
+            opacity: 0;
+            animation: fadeIn 2s ease-out 1.5s forwards;
+        }
+
+        .btn {
+            appearance: none;
+            background: transparent;
+            border: none;
+            width: 100%;
+            padding: 18px 24px;
+            font-family: var(--font-ui);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+
+        .btn-primary {
+            border: 1px solid rgba(244, 240, 230, 0.3);
+            color: var(--text-primary);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--text-primary);
+            transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+            z-index: -1;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        
+        @media (hover: hover) {
+            .btn-primary:hover {
+                color: #050506;
+                border-color: var(--text-primary);
+            }
+            .btn-primary:hover::before {
+                transform: translateY(0);
+            }
+            .btn-secondary:hover {
+                color: var(--text-primary);
+            }
+        }
+
+        .btn-secondary {
+            border: 1px solid transparent;
+            color: var(--text-secondary);
+        }
+
+        
+        .frame-lines {
+            position: absolute;
+            top: 24px;
+            left: 24px;
+            right: 24px;
+            bottom: 24px;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .corner {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-color: var(--border-delicate);
+            border-style: solid;
+        }
+
+        .tl { top: 0; left: 0; border-width: 1px 0 0 1px; }
+        .tr { top: 0; right: 0; border-width: 1px 1px 0 0; }
+        .bl { bottom: 0; left: 0; border-width: 0 0 1px 1px; }
+        .br { bottom: 0; right: 0; border-width: 0 1px 1px 0; }
+
+        .reticle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            pointer-events: none;
+            opacity: 0.2;
+        }
+        
+        .reticle::before, .reticle::after {
+            content: '';
+            position: absolute;
+            background: var(--text-primary);
+        }
+        
+        .reticle::before { top: 50%; left: 0; width: 100%; height: 1px; transform: translateY(-50%); }
+        .reticle::after { left: 50%; top: 0; height: 100%; width: 1px; transform: translateX(-50%); }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+<body vid="9">
+
+    
+    <div id="webgl-container" vid="10"></div>
+
+    
+    <div class="ui-layer" vid="11">
+        
+        <div class="frame-lines" vid="12">
+            <div class="corner tl" vid="13"></div>
+            <div class="corner tr" vid="14"></div>
+            <div class="corner bl" vid="15"></div>
+            <div class="corner br" vid="16"></div>
+        </div>
+
+        <header class="brand-header" vid="17">
+            <div class="system-code" vid="18">Seq. 01 — Init</div>
+            <h1 class="app-title" vid="19">Ephemera</h1>
+            <p class="tagline" vid="20">Where transits become stories</p>
+        </header>
+
+        <div class="reticle" vid="21"></div>
+
+        <footer class="action-footer" vid="22">
+            <button class="btn btn-primary" onclick="alert('Initiating Sequence...')" vid="23">Begin Journey</button>
+            <button class="btn btn-secondary" onclick="alert('Accessing Archives...')" vid="24">Sign In</button>
+        </footer>
+    </div>
+
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" vid="25"></script>
+
+    
+    <script vid="26">
+        
+        const noiseChunk = `
+            // Simplex 3D Noise 
+            // by Ian McEwan, Ashima Arts
+            vec4 permute(vec4 x){return mod(((x*34.0)+1.0)*x, 289.0);}
+            vec4 taylorInvSqrt(vec4 r){return 1.79284291400159 - 0.85373472095314 * r;}
+
+            float snoise(vec3 v){ 
+                const vec2  C = vec2(1.0/6.0, 1.0/3.0) ;
+                const vec4  D = vec4(0.0, 0.5, 1.0, 2.0);
+
+                // First corner
+                vec3 i  = floor(v + dot(v, C.yyy) );
+                vec3 x0 = v - i + dot(i, C.xxx) ;
+
+                // Other corners
+                vec3 g = step(x0.yzx, x0.xyz);
+                vec3 l = 1.0 - g;
+                vec3 i1 = min( g.xyz, l.zxy );
+                vec3 i2 = max( g.xyz, l.zxy );
+
+                //  x0 = x0 - 0.0 + 0.0 * C 
+                vec3 x1 = x0 - i1 + 1.0 * C.xxx;
+                vec3 x2 = x0 - i2 + 2.0 * C.xxx;
+                vec3 x3 = x0 - 1.0 + 3.0 * C.xxx;
+
+                // Permutations
+                i = mod(i, 289.0 ); 
+                vec4 p = permute( permute( permute( 
+                            i.z + vec4(0.0, i1.z, i2.z, 1.0 ))
+                        + i.y + vec4(0.0, i1.y, i2.y, 1.0 )) 
+                        + i.x + vec4(0.0, i1.x, i2.x, 1.0 ));
+
+                // Gradients
+                // ( N*N points uniformly over a square, mapped onto an octahedron.)
+                float n_ = 1.0/7.0; // N=7
+                vec3  ns = n_ * D.wyz - D.xzx;
+
+                vec4 j = p - 49.0 * floor(p * ns.z *ns.z);  //  mod(p,N*N)
+
+                vec4 x_ = floor(j * ns.z);
+                vec4 y_ = floor(j - 7.0 * x_ );    // mod(j,N)
+
+                vec4 x = x_ *ns.x + ns.yyyy;
+                vec4 y = y_ *ns.x + ns.yyyy;
+                vec4 h = 1.0 - abs(x) - abs(y);
+
+                vec4 b0 = vec4( x.xy, y.xy );
+                vec4 b1 = vec4( x.zw, y.zw );
+
+                vec4 s0 = floor(b0)*2.0 + 1.0;
+                vec4 s1 = floor(b1)*2.0 + 1.0;
+                vec4 sh = -step(h, vec4(0.0));
+
+                vec4 a0 = b0.xzyw + s0.xzyw*sh.xxyy ;
+                vec4 a1 = b1.xzyw + s1.xzyw*sh.zzww ;
+
+                vec3 p0 = vec3(a0.xy,h.x);
+                vec3 p1 = vec3(a0.zw,h.y);
+                vec3 p2 = vec3(a1.xy,h.z);
+                vec3 p3 = vec3(a1.zw,h.w);
+
+                //Normalise gradients
+                vec4 norm = taylorInvSqrt(vec4(dot(p0,p0), dot(p1,p1), dot(p2, p2), dot(p3,p3)));
+                p0 *= norm.x;
+                p1 *= norm.y;
+                p2 *= norm.z;
+                p3 *= norm.w;
+
+                // Mix final noise value
+                vec4 m = max(0.6 - vec4(dot(x0,x0), dot(x1,x1), dot(x2,x2), dot(x3,x3)), 0.0);
+                m = m * m;
+                return 42.0 * dot( m*m, vec4( dot(p0,x0), dot(p1,x1), 
+                                            dot(p2,x2), dot(p3,x3) ) );
+            }
+
+            // Fractal Brownian Motion for fluid marbling effect
+            float fbm(vec3 x) {
+                float v = 0.0;
+                float a = 0.5;
+                vec3 shift = vec3(100);
+                for (int i = 0; i < 5; ++i) {
+                    v += a * snoise(x);
+                    x = x * 2.0 + shift;
+                    a *= 0.5;
+                }
+                return v;
+            }
+        `;
+
+        
+        const bgVertexShader = `
+            varying vec2 vUv;
+            void main() {
+                vUv = uv;
+                gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            }
+        `;
+
+        const bgFragmentShader = `
+            varying vec2 vUv;
+            uniform float time;
+            
+            ${noiseChunk}
+
+            // Random function for fine grain
+            float random(vec2 st) {
+                return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
+            }
+
+            void main() {
+                // Base colors: Deep navy to off-black gradient
+                vec3 topColor = vec3(0.08, 0.09, 0.12);
+                vec3 bottomColor = vec3(0.02, 0.02, 0.03);
+                vec3 color = mix(bottomColor, topColor, vUv.y);
+
+                // Macro texture (uneven paper surface)
+                float macroNoise = snoise(vec3(vUv * 3.0, 0.0)) * 0.03;
+                
+                // Micro texture (heavy paper tooth/grain)
+                float grain = random(gl_FragCoord.xy) * 0.04;
+
+                color += macroNoise;
+                color -= grain;
+
+                // Very subtle vignette
+                float dist = distance(vUv, vec2(0.5));
+                color -= dist * 0.15;
+
+                gl_FragColor = vec4(color, 1.0);
+            }
+        `;
+
+        
+        const planetVertexShader = `
+            varying vec2 vUv;
+            varying vec3 vNormal;
+            varying vec3 vPosition;
+            
+            void main() {
+                vUv = uv;
+                vNormal = normalize(normalMatrix * normal);
+                vPosition = (modelViewMatrix * vec4(position, 1.0)).xyz;
+                gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            }
+        `;
+
+        const planetFragmentShader = `
+            varying vec2 vUv;
+            varying vec3 vNormal;
+            varying vec3 vPosition;
+            
+            uniform float time;
+            uniform vec3 color1;
+            uniform vec3 color2;
+            uniform vec3 color3;
+            uniform float scaleX;
+            uniform float scaleY;
+            uniform float scaleZ;
+            
+            ${noiseChunk}
+
+            void main() {
+                // Directional Light Setup (matching the single-source shadowed reference)
+                vec3 lightPos = vec3(10.0, 10.0, 5.0);
+                vec3 l = normalize(lightPos - vPosition);
+                vec3 n = normalize(vNormal);
+                
+                // Diffuse lighting
+                float ndotl = max(dot(n, l), 0.0);
+                // Soft wrap around for the shadow to not be pitch black immediately
+                float diffuse = smoothstep(0.0, 0.7, ndotl + 0.1); 
+                
+                // Subtle rim light to separate from dark background
+                vec3 viewDir = normalize(-vPosition);
+                float rim = 1.0 - max(dot(viewDir, n), 0.0);
+                rim = smoothstep(0.6, 1.0, rim);
+
+                // Domain warping for acrylic pour effect
+                vec3 pos = vec3(vUv.x * scaleX, vUv.y * scaleY, time * 0.05);
+                
+                vec3 q = vec3(fbm(pos + vec3(0.0,0.0,0.0)),
+                              fbm(pos + vec3(5.2,1.3,2.8)),
+                              fbm(pos + vec3(1.3,2.8,5.2)));
+
+                vec3 r = vec3(fbm(pos + 4.0*q + vec3(1.7,9.2,3.3)),
+                              fbm(pos + 4.0*q + vec3(8.3,2.8,1.4)),
+                              fbm(pos + 4.0*q + vec3(2.4,5.1,8.9)));
+
+                float f = fbm(pos + 4.0*r);
+
+                // Map noise value to color palette
+                vec3 color = mix(color1, color2, clamp((f*f)*4.0,0.0,1.0));
+                color = mix(color, color3, clamp(length(q),0.0,1.0));
+                
+                // Add physical texture to the planet surface
+                float surfaceTooth = snoise(vec3(vUv * 50.0, 1.0)) * 0.05;
+                color += surfaceTooth;
+
+                // Apply lighting
+                vec3 finalColor = color * diffuse;
+                
+                // Add tiny amount of ambient light simulating bounce from paper
+                finalColor += color * 0.05; 
+                
+                // Add rim light
+                finalColor += vec3(0.1, 0.1, 0.15) * rim * diffuse;
+
+                gl_FragColor = vec4(finalColor, 1.0);
+            }
+        `;
+
+        
+        function initApp() {
+            const container = document.getElementById('webgl-container');
+            const scene = new THREE.Scene();
+            
+            
+            const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+            camera.position.z = 10;
+
+            const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); 
+            container.appendChild(renderer.domElement);
+
+            const clock = new THREE.Clock();
+
+            
+            const bgGeometry = new THREE.PlaneGeometry(2, 2);
+            const bgMaterial = new THREE.ShaderMaterial({
+                vertexShader: bgVertexShader,
+                fragmentShader: bgFragmentShader,
+                uniforms: {
+                    time: { value: 0.0 }
+                },
+                depthWrite: false,
+                depthTest: false
+            });
+            const bgMesh = new THREE.Mesh(bgGeometry, bgMaterial);
+            
+            const bgScene = new THREE.Scene();
+            const bgCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+            bgScene.add(bgMesh);
+
+
+            
+            const planets = [];
+            const sphereGeo = new THREE.SphereGeometry(1, 64, 64);
+
+            function createPlanet(radius, position, colors, scales) {
+                const material = new THREE.ShaderMaterial({
+                    vertexShader: planetVertexShader,
+                    fragmentShader: planetFragmentShader,
+                    uniforms: {
+                        time: { value: Math.random() * 100 }, 
+                        color1: { value: new THREE.Color(colors[0]) },
+                        color2: { value: new THREE.Color(colors[1]) },
+                        color3: { value: new THREE.Color(colors[2]) },
+                        scaleX: { value: scales[0] },
+                        scaleY: { value: scales[1] }
+                    }
+                });
+                
+                const mesh = new THREE.Mesh(sphereGeo, material);
+                mesh.scale.set(radius, radius, radius);
+                mesh.position.copy(position);
+                
+                
+                mesh.rotation.z = Math.random() * Math.PI;
+                mesh.rotation.x = Math.random() * 0.5;
+
+                scene.add(mesh);
+                planets.push({
+                    mesh: mesh,
+                    rotSpeed: (Math.random() * 0.002) + 0.001
+                });
+            }
+
+            
+            
+            createPlanet(
+                3.5, 
+                new THREE.Vector3(-3.0, -1.5, -2.0), 
+                ['#2a3754', '#5c7b99', '#c8c2d6'], 
+                [3.0, 3.0]
+            );
+
+            
+            createPlanet(
+                2.2, 
+                new THREE.Vector3(2.5, 3.0, -4.0), 
+                ['#4a383b', '#b09598', '#c59281'], 
+                [4.0, 4.0]
+            );
+
+            
+            createPlanet(
+                1.5, 
+                new THREE.Vector3(2.0, -4.0, -1.0), 
+                ['#3a1a15', '#b85e4a', '#8b3a2b'], 
+                [5.0, 5.0]
+            );
+
+            
+            createPlanet(
+                0.8, 
+                new THREE.Vector3(-2.5, 4.0, -6.0), 
+                ['#2b2724', '#6e6255', '#4a443e'], 
+                [6.0, 6.0]
+            );
+
+             
+             createPlanet(
+                0.4, 
+                new THREE.Vector3(1.2, 0.2, -1.0), 
+                ['#5c5d5e', '#939697', '#d0d2d3'], 
+                [10.0, 10.0]
+            );
+
+            
+            window.addEventListener('resize', onWindowResize, false);
+            function onWindowResize() {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            }
+
+            
+            function animate() {
+                requestAnimationFrame(animate);
+                
+                const elapsedTime = clock.getElapsedTime();
+
+                
+                bgMaterial.uniforms.time.value = elapsedTime * 0.1;
+                
+                planets.forEach(p => {
+                    p.mesh.material.uniforms.time.value += 0.01;
+                    
+                    p.mesh.rotation.y += p.rotSpeed;
+                    
+                    p.mesh.position.y += Math.sin(elapsedTime * p.rotSpeed * 100) * 0.001;
+                });
+
+                
+                renderer.autoClear = false;
+                renderer.clear();
+                renderer.render(bgScene, bgCamera);
+                renderer.render(scene, camera);
+            }
+
+            
+            function adjustForScreen() {
+                 if(window.innerWidth < 768) {
+                    camera.position.z = 14; 
+                    
+                    planets[0].mesh.position.y = -0.5; 
+                 } else {
+                    camera.position.z = 10;
+                 }
+            }
+            
+            adjustForScreen();
+            window.addEventListener('resize', adjustForScreen);
+
+            animate();
+        }
+
+        
+        document.addEventListener('DOMContentLoaded', initApp);
+
+    </script>
+
+</body></html>

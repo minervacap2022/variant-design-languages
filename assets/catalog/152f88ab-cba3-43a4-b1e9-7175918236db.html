@@ -1,0 +1,612 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">Scribe - Family Story AI</title>
+    
+    
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&amp;display=swap" rel="stylesheet" vid="7">
+
+    <style vid="8">
+        :root {
+            --paper: #f2ece0;
+            --ink: #1e1d1b;
+            --ink-faded: rgba(30, 29, 27, 0.5);
+            --font-main: 'Nanum Pen Script', cursive;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--paper);
+            color: var(--ink);
+            font-family: var(--font-main);
+            overflow: hidden; 
+        }
+
+        
+        #texture-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        
+        .wiggle-stroke {
+            filter: url(#handdrawn-filter);
+        }
+
+        .app-container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            padding: 2rem 1.5rem;
+        }
+
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.7;
+        }
+
+        .status {
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .recording-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--ink);
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .recording-dot.active {
+            opacity: 1;
+            animation: pulse 2s infinite;
+        }
+
+        
+        .stage {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-top: -2rem; 
+        }
+
+        
+        .mascot-container {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 2rem;
+            position: relative;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .mascot-svg {
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: var(--ink);
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        
+        .dialogue-box {
+            max-width: 280px;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quote {
+            font-size: 2.2rem;
+            line-height: 1.1;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transform: rotate(-1deg); 
+            transition: opacity 0.4s ease;
+        }
+
+        .quote span {
+            display: block;
+        }
+
+        .quote .small {
+            font-size: 1.5rem;
+            margin-top: 1rem;
+            opacity: 0.8;
+            transform: rotate(1deg);
+        }
+
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 3rem;
+            height: 80px;
+        }
+
+        .record-btn {
+            background: none;
+            border: none;
+            color: var(--ink);
+            font-family: var(--font-main);
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100px;
+            height: 100px;
+            outline: none;
+        }
+
+        .record-btn svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: var(--ink);
+            stroke-width: 1.5;
+            transition: all 0.3s ease;
+        }
+
+        .record-btn:active {
+            transform: scale(0.95);
+        }
+
+        .record-btn.recording svg circle {
+            stroke-dasharray: 4 6;
+            animation: rotate-dashed 10s linear infinite;
+        }
+
+        
+        .topic-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem 1rem;
+            justify-items: center;
+            align-items: center;
+            padding: 0 1rem 1rem 1rem;
+        }
+
+        .topic-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            opacity: 0.6;
+            transition: opacity 0.3s;
+        }
+
+        .topic-item:hover, .topic-item.active {
+            opacity: 1;
+        }
+
+        .topic-icon {
+            width: 45px;
+            height: 45px;
+            fill: none;
+            stroke: var(--ink);
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .topic-label {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: none; 
+        }
+
+        
+        .waveform {
+            position: absolute;
+            width: 150%;
+            height: 40px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        
+        .waveform path {
+            fill: none;
+            stroke: var(--ink);
+            stroke-width: 1;
+        }
+
+        .recording .waveform {
+            opacity: 0.4;
+        }
+
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(1deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(0.8); opacity: 0.5; }
+        }
+
+        @keyframes rotate-dashed {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes scribble-appear {
+            to { stroke-dashoffset: 0; }
+        }
+        
+        
+        @media (max-width: 380px) {
+            .quote { font-size: 1.8rem; }
+            .topic-icon { width: 35px; height: 35px; }
+            .mascot-container { width: 100px; height: 100px; }
+        }
+
+    </style>
+</head>
+<body vid="9">
+
+    
+    <canvas id="texture-canvas" vid="10"></canvas>
+
+    
+    <svg style="width:0;height:0;position:absolute;" aria-hidden="true" focusable="false" vid="11">
+        <defs vid="12">
+            <filter id="handdrawn-filter" x="-20%" y="-20%" width="140%" height="140%" vid="13">
+                <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise" vid="14"></feTurbulence>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.5" xChannelSelector="R" yChannelSelector="G" vid="15"></feDisplacementMap>
+            </filter>
+            <filter id="heavy-handdrawn-filter" x="-20%" y="-20%" width="140%" height="140%" vid="16">
+                <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" result="noise" vid="17"></feTurbulence>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G" vid="18"></feDisplacementMap>
+            </filter>
+        </defs>
+    </svg>
+
+    <div class="app-container" vid="19">
+        <header vid="20">
+            <div class="brand" vid="21">Scribe</div>
+            <div class="status" vid="22">
+                <div class="recording-dot" id="status-dot" vid="23"></div>
+                <span id="status-text" vid="24">Idle</span>
+            </div>
+        </header>
+
+        <main class="stage" vid="25">
+            
+            <div class="mascot-container" vid="26">
+                <svg class="mascot-svg wiggle-stroke" viewBox="0 0 100 100" vid="27">
+                    
+                    <path d="M 50 15 C 25 15, 15 40, 20 65 C 25 85, 45 90, 50 90 C 55 90, 75 85, 80 65 C 85 40, 75 15, 50 15 Z" vid="28"></path>
+                    
+                    <circle cx="40" cy="45" r="2.5" fill="var(--ink)" stroke="none" vid="29"></circle>
+                    <circle cx="60" cy="45" r="2.5" fill="var(--ink)" stroke="none" vid="30"></circle>
+                    
+                    <path d="M 45 55 Q 50 58 55 55" vid="31"></path>
+                    
+                    <path d="M 32 50 L 36 48 M 33 53 L 37 51" stroke-width="1" vid="32"></path>
+                    <path d="M 68 50 L 64 48 M 67 53 L 63 51" stroke-width="1" vid="33"></path>
+                </svg>
+            </div>
+
+            <div class="dialogue-box" vid="34">
+                <div class="quote" id="question-text" vid="35">
+                    "Tell me about<br vid="36">the home you<br vid="37">grew up in."
+                    <span class="small" vid="38">Take your time.</span>
+                </div>
+            </div>
+        </main>
+
+        <div class="controls" vid="39">
+            <button class="record-btn" id="record-btn" vid="40">
+                <svg class="wiggle-stroke" viewBox="0 0 100 100" vid="41">
+                    <circle cx="50" cy="50" r="45" vid="42"></circle>
+                    <circle cx="50" cy="50" r="38" stroke-width="0.5" stroke-dasharray="2 4" vid="43"></circle>
+                </svg>
+                
+                <svg class="waveform wiggle-stroke" viewBox="0 0 200 40" preserveAspectRatio="none" vid="44">
+                    <path id="wave-path" d="M 0 20 Q 10 5, 20 20 T 40 20 T 60 20 T 80 20 T 100 20 T 120 20 T 140 20 T 160 20 T 180 20 T 200 20" vid="45"></path>
+                </svg>
+                <span id="btn-label" style="position:relative; z-index:2;" vid="46">Start</span>
+            </button>
+        </div>
+
+        
+        <div class="topic-grid" vid="47">
+            <div class="topic-item" data-question="&quot;What did you<br>want to be<br>when you grew up?&quot;" vid="48">
+                <svg class="topic-icon wiggle-stroke" viewBox="0 0 50 50" vid="49">
+                    
+                    <path d="M 25 5 L 31 18 L 45 20 L 35 30 L 38 45 L 25 38 L 12 45 L 15 30 L 5 20 L 19 18 Z" vid="50"></path>
+                </svg>
+            </div>
+            <div class="topic-item" data-question="&quot;Tell me about<br>a trip that<br>changed you.&quot;" vid="51">
+                <svg class="topic-icon wiggle-stroke" viewBox="0 0 50 50" vid="52">
+                    
+                    <path d="M 10 30 C 15 20, 30 15, 40 25 C 45 30, 40 35, 30 35 C 20 35, 10 40, 10 30 Z" vid="53"></path>
+                    <path d="M 40 25 L 45 23 L 43 28" vid="54"></path> 
+                    <path d="M 25 35 Q 20 45 15 45" vid="55"></path> 
+                    <circle cx="35" cy="24" r="1" fill="var(--ink)" stroke="none" vid="56"></circle>
+                </svg>
+            </div>
+            <div class="topic-item" data-question="&quot;What was the<br>best meal you<br>ever had?&quot;" vid="57">
+                <svg class="topic-icon wiggle-stroke" viewBox="0 0 50 50" vid="58">
+                    
+                    <path d="M 15 15 L 35 15 L 35 35 C 35 42, 15 42, 15 35 Z" vid="59"></path>
+                    <path d="M 35 20 C 42 20, 42 30, 35 30" vid="60"></path> 
+                    <path d="M 20 10 Q 22 5 25 10" stroke-width="1" vid="61"></path> 
+                    <path d="M 30 12 Q 32 7 35 12" stroke-width="1" vid="62"></path>
+                </svg>
+            </div>
+            <div class="topic-item" data-question="&quot;Who was your<br>first love?&quot;" vid="63">
+                <svg class="topic-icon wiggle-stroke" viewBox="0 0 50 50" vid="64">
+                    
+                    <path d="M 25 25 Q 15 15 25 5 Q 35 15 25 25" vid="65"></path>
+                    <path d="M 25 25 Q 35 15 45 25 Q 35 35 25 25" vid="66"></path>
+                    <path d="M 25 25 Q 15 35 25 45 Q 35 35 25 25" vid="67"></path>
+                    <path d="M 25 25 Q 5 25 15 35 Q 25 45 25 25" vid="68"></path>
+                    <path d="M 25 25 L 25 48" vid="69"></path> 
+                    <circle cx="25" cy="25" r="3" fill="var(--paper)" vid="70"></circle>
+                </svg>
+            </div>
+            <div class="topic-item" data-question="&quot;Tell me about<br>a rebellious<br>moment.&quot;" vid="71">
+                <svg class="topic-icon wiggle-stroke" viewBox="0 0 50 50" vid="72">
+                    
+                    <circle cx="15" cy="35" r="8" vid="73"></circle>
+                    <circle cx="35" cy="35" r="8" vid="74"></circle>
+                    <path d="M 15 35 L 25 20 L 35 35" vid="75"></path>
+                    <path d="M 25 20 L 10 20" vid="76"></path>
+                    <path d="M 35 35 L 30 15 L 35 12" vid="77"></path>
+                </svg>
+            </div>
+            <div class="topic-item" data-question="&quot;Tell me about<br>a pet you<br>loved.&quot;" vid="78">
+                <svg class="topic-icon wiggle-stroke" viewBox="0 0 50 50" vid="79">
+                    
+                    <path d="M 15 20 L 12 8 L 22 15 C 24 14, 26 14, 28 15 L 38 8 L 35 20 C 40 25, 40 35, 25 38 C 10 35, 10 25, 15 20 Z" vid="80"></path>
+                    <circle cx="20" cy="22" r="1.5" fill="var(--ink)" stroke="none" vid="81"></circle>
+                    <circle cx="30" cy="22" r="1.5" fill="var(--ink)" stroke="none" vid="82"></circle>
+                    <path d="M 25 26 L 23 28 M 25 26 L 27 28" vid="83"></path> 
+                    <path d="M 10 28 L 15 29 M 8 32 L 14 31" stroke-width="0.8" vid="84"></path> 
+                    <path d="M 40 28 L 35 29 M 42 32 L 36 31" stroke-width="0.8" vid="85"></path>
+                </svg>
+            </div>
+            <div class="topic-item" data-question="&quot;Who do you<br>miss the most?&quot;" vid="86">
+                <svg class="topic-icon wiggle-stroke" viewBox="0 0 50 50" vid="87">
+                    
+                    <path d="M 15 45 L 15 30 C 15 20, 25 20, 25 30 L 25 45" vid="88"></path>
+                    <circle cx="20" cy="15" r="4" vid="89"></circle>
+                    <path d="M 35 45 L 35 25 C 35 15, 20 20, 20 25" vid="90"></path>
+                    <circle cx="30" cy="12" r="3.5" vid="91"></circle>
+                    <path d="M 15 28 C 25 32, 35 28, 35 28" vid="92"></path> 
+                </svg>
+            </div>
+            <div class="topic-item active" data-question="&quot;Tell me about<br>the home you<br>grew up in.&quot;" vid="93">
+                <svg class="topic-icon wiggle-stroke" viewBox="0 0 50 50" vid="94">
+                    
+                    <path d="M 10 25 L 25 10 L 40 25" vid="95"></path>
+                    <path d="M 15 20 L 15 45 L 35 45 L 35 20" vid="96"></path>
+                    <path d="M 22 45 L 22 30 L 28 30 L 28 45" vid="97"></path> 
+                    <path d="M 30 15 L 30 8 L 34 8 L 34 19" vid="98"></path> 
+                </svg>
+            </div>
+            <div class="topic-item" data-question="&quot;What music<br>defined your<br>youth?&quot;" vid="99">
+                <svg class="topic-icon wiggle-stroke" viewBox="0 0 50 50" vid="100">
+                    
+                    <path d="M 15 35 C 10 30, 10 20, 18 18 C 22 17, 25 12, 30 15 C 35 18, 35 25, 28 28 C 25 30, 20 35, 15 35 Z" vid="101"></path>
+                    <path d="M 28 16 L 45 5 L 48 8 L 31 19" vid="102"></path> 
+                    <circle cx="22" cy="24" r="3" vid="103"></circle> 
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    
+    <script vid="104">
+        const canvas = document.getElementById('texture-canvas');
+        const gl = canvas.getContext('webgl', { alpha: false, depth: false, antialias: false });
+
+        if (gl) {
+            const resize = () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                gl.viewport(0, 0, canvas.width, canvas.height);
+            };
+            window.addEventListener('resize', resize);
+            resize();
+
+            const vsSource = `
+                attribute vec4 aVertexPosition;
+                void main() {
+                    gl_Position = aVertexPosition;
+                }
+            `;
+
+            
+            const fsSource = `
+                precision lowp float;
+                uniform vec2 uResolution;
+                
+                // Classic random function
+                float random (vec2 st) {
+                    return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
+                }
+
+                void main() {
+                    vec2 st = gl_FragCoord.xy / uResolution;
+                    float n = random(st * 100.0); // scale up for finer grain
+                    
+                    // Base cream color: #f2ece0 -> 242, 236, 224
+                    vec3 baseColor = vec3(242.0/255.0, 236.0/255.0, 224.0/255.0);
+                    
+                    // Subtract tiny amount of noise to create speckles
+                    vec3 finalColor = baseColor - (n * 0.05);
+                    
+                    gl_FragColor = vec4(finalColor, 1.0);
+                }
+            `;
+
+            const compileShader = (type, source) => {
+                const shader = gl.createShader(type);
+                gl.shaderSource(shader, source);
+                gl.compileShader(shader);
+                return shader;
+            };
+
+            const program = gl.createProgram();
+            gl.attachShader(program, compileShader(gl.VERTEX_SHADER, vsSource));
+            gl.attachShader(program, compileShader(gl.FRAGMENT_SHADER, fsSource));
+            gl.linkProgram(program);
+            gl.useProgram(program);
+
+            const positionBuffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+            const positions = [-1.0, -1.0, 1.0, -1.0, -1.0,  1.0, 1.0,  1.0];
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(positions), gl.STATIC_DRAW);
+
+            const positionLocation = gl.getAttribLocation(program, 'aVertexPosition');
+            gl.enableVertexAttribArray(positionLocation);
+            gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+
+            const resLocation = gl.getUniformLocation(program, 'uResolution');
+
+            const render = () => {
+                gl.uniform2f(resLocation, canvas.width, canvas.height);
+                gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+            };
+            
+            
+            render();
+        }
+    </script>
+
+    
+    <script vid="105">
+        document.addEventListener('DOMContentLoaded', () => {
+            const recordBtn = document.getElementById('record-btn');
+            const btnLabel = document.getElementById('btn-label');
+            const statusDot = document.getElementById('status-dot');
+            const statusText = document.getElementById('status-text');
+            const wavePath = document.getElementById('wave-path');
+            const questionText = document.getElementById('question-text');
+            const topics = document.querySelectorAll('.topic-item');
+            
+            let isRecording = false;
+            let animationFrameId;
+
+            
+            function animateWave(time) {
+                if(!isRecording) return;
+                
+                const speed = time * 0.005;
+                const amplitude = 15;
+                let d = `M 0 20`;
+                
+                for(let i = 1; i <= 10; i++) {
+                    const x = i * 20;
+                    
+                    const yOffset = Math.sin(speed + i) * amplitude * (i%2 === 0 ? 1 : -1);
+                    d += ` Q ${x - 10} ${20 + yOffset}, ${x} 20`;
+                }
+                
+                wavePath.setAttribute('d', d);
+                animationFrameId = requestAnimationFrame(animateWave);
+            }
+
+            recordBtn.addEventListener('click', () => {
+                isRecording = !isRecording;
+                
+                if (isRecording) {
+                    recordBtn.classList.add('recording');
+                    btnLabel.textContent = 'Listen';
+                    statusDot.classList.add('active');
+                    statusText.textContent = 'Recording';
+                    animateWave(0);
+                    
+                    
+                    const smallText = questionText.querySelector('.small');
+                    if(smallText) smallText.style.opacity = '0';
+                } else {
+                    recordBtn.classList.remove('recording');
+                    btnLabel.textContent = 'Start';
+                    statusDot.classList.remove('active');
+                    statusText.textContent = 'Idle';
+                    cancelAnimationFrame(animationFrameId);
+                    
+                    
+                    wavePath.setAttribute('d', 'M 0 20 Q 10 5, 20 20 T 40 20 T 60 20 T 80 20 T 100 20 T 120 20 T 140 20 T 160 20 T 180 20 T 200 20');
+                    
+                    const smallText = questionText.querySelector('.small');
+                    if(smallText) smallText.style.opacity = '0.8';
+                }
+            });
+
+            
+            topics.forEach(topic => {
+                topic.addEventListener('click', () => {
+                    if(isRecording) return; 
+
+                    topics.forEach(t => t.classList.remove('active'));
+                    topic.classList.add('active');
+
+                    
+                    questionText.style.opacity = 0;
+                    setTimeout(() => {
+                        const newQuote = topic.getAttribute('data-question');
+                        questionText.innerHTML = `${newQuote} <span class="small">Take your time.</span>`;
+                        questionText.style.opacity = 1;
+                        
+                        
+                        const rotation = (Math.random() * 2 - 1).toFixed(1);
+                        questionText.style.transform = `rotate(${rotation}deg)`;
+                    }, 400);
+                });
+            });
+        });
+    </script>
+
+</body></html>

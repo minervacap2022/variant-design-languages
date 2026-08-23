@@ -1,0 +1,801 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Chroma | Generative System Control</title>
+    
+    
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet" vid="7">
+
+    <style vid="8">
+        :root {
+            
+            --bg-base: #f4f1eb;
+            --cursor-x: 0.5;
+            --cursor-y: 0.5;
+            --c-blue: #1e5fce;
+            --c-green: #235c34;
+            --c-orange: #ed5a14;
+            --c-yellow: #d99d21;
+            --c-pink: #f29fc8;
+            --c-purple: #7a42b8;
+            --c-sky: #5692f0;
+            --c-black: #111111;
+            --c-white: #ffffff;
+
+            
+            --font-display: 'Space Grotesk', sans-serif;
+            --font-ui: 'Inter', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            
+            --border-thin: 1px solid var(--c-black);
+            --border-light: 1px solid rgba(17, 17, 17, 0.15);
+            
+            --pill-radius: 9999px;
+            --panel-radius: 24px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--c-black);
+            font-family: var(--font-ui);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        
+        #noise-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: overlay;
+            opacity: 0.6; 
+        }
+
+        
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 2rem 4rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-display);
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+        }
+
+        .text-mono {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+            border-bottom: var(--border-light);
+            margin-bottom: 4rem;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--c-black);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-mark {
+            width: 24px;
+            height: 24px;
+            border-radius: var(--pill-radius);
+            background: linear-gradient(135deg, var(--c-blue), var(--c-orange));
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--c-black);
+            font-weight: 500;
+            font-size: 0.875rem;
+            transition: opacity 0.2s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.6;
+        }
+
+        .btn-primary {
+            background-color: var(--c-black);
+            color: var(--c-white);
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--pill-radius);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.875rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+            border: 1px solid var(--c-black);
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--c-black);
+        }
+
+        
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            min-height: 80vh;
+            align-items: center;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            z-index: 20;
+        }
+
+        .hero h1 {
+            font-size: clamp(3.5rem, 6vw, 6rem);
+            font-weight: 700;
+            max-width: 14ch;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            line-height: 1.6;
+            max-width: 480px;
+            color: rgba(17, 17, 17, 0.8);
+        }
+
+        .hero-data-strip {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: var(--border-light);
+        }
+
+        .data-point {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+
+        .data-value {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        
+        
+        .hero-graphic {
+            position: relative;
+            width: 100%;
+            height: 700px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .hero-graphic::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                circle 350px at calc(var(--cursor-x) * 100%) calc(var(--cursor-y) * 100%),
+                transparent 0%,
+                var(--bg-base) 55%
+            );
+            z-index: 50;
+            pointer-events: none;
+            transition: background 0.1s ease-out;
+        }
+
+        .hero-graphic:hover::after {
+            background: radial-gradient(
+                circle 450px at calc(var(--cursor-x) * 100%) calc(var(--cursor-y) * 100%),
+                transparent 0%,
+                var(--bg-base) 50%
+            );
+        }
+
+        
+        
+        .shape-pill {
+            position: absolute;
+            border-radius: var(--pill-radius);
+            mix-blend-mode: normal; 
+            transition: transform 0.2s ease-out;
+        }
+
+        .pill-1 {
+            width: 80%;
+            height: 180px;
+            top: 10%;
+            right: 0;
+            background: linear-gradient(90deg, var(--c-blue) 0%, var(--c-green) 100%);
+            z-index: 3;
+            transform-origin: right center;
+            transform: translate(calc((var(--cursor-x) - 0.5) * -50px), calc((var(--cursor-y) - 0.5) * -50px));
+        }
+
+        .pill-2 {
+            width: 70%;
+            height: 180px;
+            top: 25%;
+            right: 15%;
+            background: linear-gradient(135deg, var(--c-green) 0%, var(--c-orange) 60%, var(--c-yellow) 100%);
+            transform: rotate(-35deg) translate(calc((var(--cursor-x) - 0.5) * -35px), calc((var(--cursor-y) - 0.5) * -35px));
+            z-index: 2;
+        }
+
+        .pill-3 {
+            width: 90%;
+            height: 180px;
+            top: 45%;
+            left: 5%;
+            background: linear-gradient(90deg, var(--c-orange) 0%, var(--c-pink) 50%, var(--c-purple) 100%);
+            z-index: 4;
+            transform: translate(calc((var(--cursor-x) - 0.5) * -60px), calc((var(--cursor-y) - 0.5) * -60px));
+        }
+
+        .pill-4 {
+            width: 75%;
+            height: 180px;
+            top: 60%;
+            left: 20%;
+            background: linear-gradient(-45deg, var(--c-purple) 0%, var(--c-blue) 70%, var(--c-orange) 100%);
+            transform: rotate(35deg) translate(calc((var(--cursor-x) - 0.5) * -40px), calc((var(--cursor-y) - 0.5) * -40px));
+            z-index: 3;
+        }
+
+        .pill-5 {
+            width: 85%;
+            height: 180px;
+            bottom: 5%;
+            right: 5%;
+            background: linear-gradient(90deg, var(--c-orange) 0%, var(--c-black) 40%, var(--c-white) 70%);
+            z-index: 5;
+            transform: translate(calc((var(--cursor-x) - 0.5) * -45px), calc((var(--cursor-y) - 0.5) * -45px));
+            display: flex;
+            justify-content: flex-end;
+            overflow: hidden; 
+        }
+
+        
+        .checkerboard-end {
+            width: 180px;
+            height: 100%;
+            background-image: 
+                conic-gradient(var(--c-black) 90deg, var(--c-white) 90deg 180deg, var(--c-black) 180deg 270deg, var(--c-white) 270deg);
+            background-size: 90px 90px;
+            border-left: var(--border-thin); 
+        }
+
+        
+        
+
+        .system-panel-container {
+            margin-top: 8rem;
+            position: relative;
+            padding-bottom: 8rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 3rem;
+            border-bottom: var(--border-thin);
+            padding-bottom: 1rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+        }
+
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 1px; 
+            background-color: var(--c-black); 
+            border: var(--border-thin);
+            border-radius: var(--panel-radius);
+            overflow: hidden;
+            box-shadow: 0 24px 48px rgba(0,0,0,0.05);
+        }
+
+        .dash-panel {
+            background-color: var(--bg-base); 
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .dash-panel.dark {
+            background-color: var(--c-black);
+            color: var(--c-white);
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: var(--border-light);
+            padding-bottom: 0.5rem;
+        }
+
+        .dash-panel.dark .panel-header {
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        
+        .data-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .data-list li {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.875rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px dashed rgba(17, 17, 17, 0.1);
+        }
+
+        .dash-panel.dark .data-list li {
+            border-bottom-color: rgba(255,255,255,0.1);
+        }
+
+        .status-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--c-orange);
+            margin-right: 0.5rem;
+        }
+        
+        .status-dot.active { background-color: var(--c-green); }
+        .status-dot.idle { background-color: var(--c-blue); }
+
+        
+        .ui-viz {
+            height: 200px;
+            width: 100%;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 19px,
+                rgba(255, 255, 255, 0.05) 19px,
+                rgba(255, 255, 255, 0.05) 20px
+            ),
+            repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 19px,
+                rgba(255, 255, 255, 0.05) 19px,
+                rgba(255, 255, 255, 0.05) 20px
+            );
+        }
+
+        
+        .viz-graph {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            background: rgba(255,255,255,0.1);
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+        }
+
+        
+        
+        .big-cta {
+            margin-top: 4rem;
+            padding: 6rem 4rem;
+            background-color: var(--c-black);
+            color: var(--c-white);
+            border-radius: var(--panel-radius);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .big-cta h2 {
+            font-size: 4rem;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn-large {
+            background-color: var(--c-white);
+            color: var(--c-black);
+            padding: 1.25rem 3rem;
+            border-radius: var(--pill-radius);
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            z-index: 2;
+            transition: transform 0.2s;
+        }
+
+        .btn-large:hover {
+            transform: scale(1.02);
+        }
+
+        
+        .cta-bg-pattern {
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            border-radius: var(--pill-radius);
+            background-image: 
+                conic-gradient(rgba(255,255,255,0.05) 90deg, transparent 90deg 180deg, rgba(255,255,255,0.05) 180deg 270deg, transparent 270deg);
+            background-size: 100px 100px;
+            transform: rotate(15deg);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        
+        @media (max-width: 1024px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-graphic {
+                height: 500px;
+            }
+            .container {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body vid="9">
+
+    
+    <canvas id="noise-canvas" vid="10"></canvas>
+
+    <div class="container" vid="11">
+        
+        
+        <nav vid="12">
+            <a href="#" class="logo" vid="13">
+                <div class="logo-mark" vid="14"></div>
+                CHROMA
+            </a>
+            <div class="nav-links" vid="15">
+                <a href="#" vid="16">Platform</a>
+                <a href="#" vid="17">Generators</a>
+                <a href="#" vid="18">Documentation</a>
+            </div>
+            <a href="#" class="btn-primary" vid="19">
+                Open App
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="20"><line x1="5" y1="12" x2="19" y2="12" vid="21"></line><polyline points="12 5 19 12 12 19" vid="22"></polyline></svg>
+            </a>
+        </nav>
+
+        
+        <main class="hero" vid="23">
+            <div class="hero-content" vid="24">
+                <span class="text-mono" style="color: var(--c-orange);" vid="25">v2.4 Engine Live</span>
+                <h1 vid="26">Systematize the Abstract.</h1>
+                <p vid="27">Chroma is a programmatic design environment for generating, managing, and exporting complex color architectures and vector logic for enterprise UI systems.</p>
+                
+                <div class="hero-data-strip" vid="28">
+                    <div class="data-point" vid="29">
+                        <span class="text-mono" vid="30">Render Latency</span>
+                        <span class="data-value" vid="31">12<span style="font-size: 0.5em; opacity: 0.5;" vid="32">ms</span></span>
+                    </div>
+                    <div class="data-point" vid="33">
+                        <span class="text-mono" vid="34">Active Nodes</span>
+                        <span class="data-value" vid="35">8,402</span>
+                    </div>
+                    <div class="data-point" vid="36">
+                        <span class="text-mono" vid="37">System Status</span>
+                        <span class="data-value" style="color: var(--c-green);" vid="38">Optimal</span>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="hero-graphic" vid="39">
+                <div class="shape-pill pill-1" vid="40"></div>
+                <div class="shape-pill pill-2" vid="41"></div>
+                <div class="shape-pill pill-3" vid="42"></div>
+                <div class="shape-pill pill-4" vid="43"></div>
+                <div class="shape-pill pill-5" vid="44">
+                    
+                    <div class="checkerboard-end" vid="45"></div>
+                </div>
+            </div>
+        </main>
+
+        
+        <section class="system-panel-container" vid="46">
+            <div class="section-header" vid="47">
+                <h2 vid="48">Workflow Orchestration</h2>
+                <span class="text-mono" vid="49">Module 01 // Logic Routing</span>
+            </div>
+
+            <div class="dashboard-grid" vid="50">
+                
+                <div class="dash-panel" vid="51">
+                    <div class="panel-header" vid="52">
+                        <span class="text-mono" style="font-weight: 600;" vid="53">Active Streams</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" vid="54"><circle cx="12" cy="12" r="10" vid="55"></circle><line x1="12" y1="8" x2="12" y2="16" vid="56"></line><line x1="8" y1="12" x2="16" y2="12" vid="57"></line></svg>
+                    </div>
+                    <ul class="data-list" vid="58">
+                        <li vid="59">
+                            <span vid="60"><span class="status-dot active" vid="61"></span>Gradient Mesh Alpha</span>
+                            <span class="text-mono" vid="62">0x4F</span>
+                        </li>
+                        <li vid="63">
+                            <span vid="64"><span class="status-dot idle" vid="65"></span>Vector Transformation</span>
+                            <span class="text-mono" vid="66">0x8A</span>
+                        </li>
+                        <li vid="67">
+                            <span vid="68"><span class="status-dot active" vid="69"></span>Noise Generation</span>
+                            <span class="text-mono" vid="70">0x12</span>
+                        </li>
+                        <li vid="71">
+                            <span vid="72"><span class="status-dot" vid="73"></span>Export Queue</span>
+                            <span class="text-mono" vid="74">0x00</span>
+                        </li>
+                    </ul>
+
+                    <div style="margin-top: auto;" vid="75">
+                        <span class="text-mono" style="display: block; margin-bottom: 0.5rem; opacity: 0.6;" vid="76">Resource Load</span>
+                        <div style="width: 100%; height: 4px; background: rgba(17,17,17,0.1); border-radius: 2px;" vid="77">
+                            <div style="width: 65%; height: 100%; background: var(--c-orange); border-radius: 2px;" vid="78"></div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="dash-panel dark" vid="79">
+                    <div class="panel-header" vid="80">
+                        <div style="display: flex; gap: 1rem; align-items: center;" vid="81">
+                            <span class="text-mono" vid="82">Graph Inspector</span>
+                            <span class="badge" vid="83">LIVE</span>
+                        </div>
+                        <div style="display: flex; gap: 0.5rem;" vid="84">
+                            <span class="badge" style="border: 1px solid rgba(255,255,255,0.2);" vid="85">X</span>
+                            <span class="badge" style="border: 1px solid rgba(255,255,255,0.2);" vid="86">Y</span>
+                            <span class="badge" style="border: 1px solid rgba(255,255,255,0.2);" vid="87">Z</span>
+                        </div>
+                    </div>
+                    
+                    <div class="ui-viz" vid="88">
+                        
+                        <svg class="viz-graph" preserveAspectRatio="none" viewBox="0 0 1000 200" vid="89">
+                            
+                            <defs vid="90">
+                                <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%" vid="91">
+                                    <stop offset="0%" stop-color="#1e5fce" vid="92"></stop>
+                                    <stop offset="50%" stop-color="#f29fc8" vid="93"></stop>
+                                    <stop offset="100%" stop-color="#ed5a14" vid="94"></stop>
+                                </linearGradient>
+                            </defs>
+                            
+                            
+                            <line x1="0" y1="50" x2="1000" y2="50" stroke="rgba(255,255,255,0.1)" stroke-width="1" vid="95"></line>
+                            <line x1="0" y1="100" x2="1000" y2="100" stroke="rgba(255,255,255,0.1)" stroke-width="1" vid="96"></line>
+                            <line x1="0" y1="150" x2="1000" y2="150" stroke="rgba(255,255,255,0.1)" stroke-width="1" vid="97"></line>
+
+                            
+                            <path d="M 0,100 C 150,150 250,20 400,80 S 600,180 750,120 S 900,40 1000,90" stroke="url(#lineGrad)" stroke-width="4" stroke-linecap="round" vid="98"></path>
+                            
+                            
+                            <circle cx="400" cy="80" r="4" fill="#ffffff" vid="99"></circle>
+                            <circle cx="750" cy="120" r="4" fill="#ffffff" vid="100"></circle>
+                        </svg>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; font-size: 0.875rem; color: rgba(255,255,255,0.6);" vid="101">
+                        <span class="text-mono" vid="102">T-0.00ms</span>
+                        <span class="text-mono" vid="103">T-500.00ms</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <footer class="big-cta" vid="104">
+            <div class="cta-bg-pattern" vid="105"></div>
+            <h2 vid="106">Ready to compile?</h2>
+            <a href="#" class="btn-large" vid="107">Initialize Workspace</a>
+            <p style="margin-top: 2rem; font-family: var(--font-mono); font-size: 0.75rem; opacity: 0.5;" vid="108">
+                NO CREDIT CARD REQUIRED. OPEN SOURCE CORE.
+            </p>
+        </footer>
+
+    </div>
+
+    
+    <script vid="109">
+        
+        
+        
+        
+        const canvas = document.getElementById('noise-canvas');
+        const gl = canvas.getContext('webgl', { alpha: true, depth: false, antialias: false });
+
+        if (gl) {
+            
+            const vsSource = `
+                attribute vec2 position;
+                void main() {
+                    gl_Position = vec4(position, 0.0, 1.0);
+                }
+            `;
+
+            
+            const fsSource = `
+                precision highp float;
+                
+                // Hash function for noise generation
+                float hash(vec2 p) {
+                    return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+                }
+
+                void main() {
+                    // Generate noise based on fragment coordinate
+                    float n = hash(gl_FragCoord.xy);
+                    
+                    // Output grayscale noise. 
+                    // The CSS mix-blend-mode will handle the integration.
+                    gl_FragColor = vec4(vec3(n), 1.0);
+                }
+            `;
+
+            
+            const vertexShader = gl.createShader(gl.VERTEX_SHADER);
+            gl.shaderSource(vertexShader, vsSource);
+            gl.compileShader(vertexShader);
+
+            const fragmentShader = gl.createShader(gl.FRAGMENT_SHADER);
+            gl.shaderSource(fragmentShader, fsSource);
+            gl.compileShader(fragmentShader);
+
+            
+            const program = gl.createProgram();
+            gl.attachShader(program, vertexShader);
+            gl.attachShader(program, fragmentShader);
+            gl.linkProgram(program);
+            gl.useProgram(program);
+
+            
+            const buffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+                -1.0, -1.0,
+                 1.0, -1.0,
+                -1.0,  1.0,
+                 1.0,  1.0
+            ]), gl.STATIC_DRAW);
+
+            const positionLocation = gl.getAttribLocation(program, "position");
+            gl.enableVertexAttribArray(positionLocation);
+            gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+
+            
+            function render() {
+                
+                const width = window.innerWidth;
+                const height = window.innerHeight;
+                if (canvas.width !== width || canvas.height !== height) {
+                    canvas.width = width;
+                    canvas.height = height;
+                    gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
+                }
+
+                gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+                
+                
+            }
+
+            window.addEventListener('resize', render);
+            render(); 
+        } else {
+            console.warn("WebGL not supported, falling back to clean gradients.");
+        }
+    </script>
+
+    <script vid="110">
+        // Dramatic Cursor-controlled Image Reveal
+        const heroGraphic = document.querySelector('.hero-graphic');
+        let cursorX = 0.5, cursorY = 0.5;
+        let targetX = 0.5, targetY = 0.5;
+        
+        document.addEventListener('mousemove', (e) => {
+            if (heroGraphic) {
+                const rect = heroGraphic.getBoundingClientRect();
+                targetX = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+                targetY = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+            }
+        });
+        
+        function animateCursor() {
+            const ease = 0.08;
+            cursorX += (targetX - cursorX) * ease;
+            cursorY += (targetY - cursorY) * ease;
+            
+            document.documentElement.style.setProperty('--cursor-x', cursorX);
+            document.documentElement.style.setProperty('--cursor-y', cursorY);
+            
+            requestAnimationFrame(animateCursor);
+        }
+        
+        animateCursor();
+    </script>
+
+</body></html>

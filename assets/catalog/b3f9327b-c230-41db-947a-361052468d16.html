@@ -1,0 +1,475 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">The Archivist | Bespoke Stationery</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Manrope:wght@300;400;500&amp;family=JetBrains+Mono:wght@100;300&amp;display=swap" rel="stylesheet" vid="7">
+    
+    <style vid="8">
+        :root {
+            --paper: #F3F2EE;
+            --paper-shade: #EAE9E4;
+            --ink: #161615;
+            --ink-light: #5A5A58;
+            --binder: #282928;
+            --binder-dark: #1A1A1A;
+            --tab-text: #A0A09C;
+            --desk: #111111;
+            
+            --font-display: 'Cormorant Garamond', serif;
+            --font-sans: 'Manrope', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            
+            --border-light: rgba(22, 22, 21, 0.12);
+            --border-dark: rgba(22, 22, 21, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            background-color: var(--desk);
+            color: var(--ink);
+            font-family: var(--font-sans);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            
+            background-image: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #0a0a0a 100%);
+        }
+
+        
+        .folio-wrapper {
+            width: 90vw;
+            max-width: 1600px;
+            height: 85vh;
+            display: flex;
+            position: relative;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6), 0 0 100px rgba(0,0,0,0.4) inset;
+        }
+
+        
+        .binder-backing {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--binder);
+            border-radius: 4px 12px 12px 4px;
+            box-shadow: inset -5px 0 20px rgba(0,0,0,0.5);
+        }
+
+        
+        .tabs-container {
+            position: absolute;
+            right: -38px;
+            top: 50px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            z-index: 10;
+        }
+
+        .tab {
+            background-color: var(--binder);
+            color: var(--tab-text);
+            width: 40px;
+            padding: 24px 0;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            transform: rotate(180deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 5px 0 10px rgba(0,0,0,0.3);
+            
+            clip-path: polygon(100% 0, 100% 100%, 0 calc(100% - 8px), 0 8px);
+            border-left: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .tab:hover, .tab.active {
+            color: var(--paper);
+            background-color: var(--binder-dark);
+            transform: rotate(180deg) translateX(4px);
+        }
+
+        
+        .page-spread {
+            position: relative;
+            z-index: 5;
+            display: flex;
+            width: calc(100% - 20px); 
+            height: calc(100% - 10px); 
+            margin: 5px 0 5px 5px;
+            background-color: var(--paper);
+            box-shadow: -2px 0 10px rgba(0,0,0,0.2);
+            border-radius: 2px 6px 6px 2px;
+            overflow: hidden;
+        }
+
+        
+        .gutter {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 40px;
+            transform: translateX(-50%);
+            background: linear-gradient(to right, 
+                rgba(0,0,0,0) 0%, 
+                rgba(0,0,0,0.04) 40%, 
+                rgba(0,0,0,0.08) 50%, 
+                rgba(0,0,0,0.04) 60%, 
+                rgba(0,0,0,0) 100%);
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        
+        .page {
+            flex: 1;
+            height: 100%;
+            position: relative;
+        }
+
+        .page-left {
+            border-right: 1px solid var(--border-light);
+            padding: 3vw;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page-right {
+            padding: 4vw 5vw 4vw 4vw;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            
+            scrollbar-width: none; 
+        }
+        .page-right::-webkit-scrollbar { display: none; }
+
+        
+        .brand-mark {
+            font-family: var(--font-display);
+            font-size: 14px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .brand-mark span {
+            font-family: var(--font-sans);
+            font-size: 9px;
+            letter-spacing: 0.1em;
+            color: var(--ink-light);
+        }
+
+        .hero-image-container {
+            flex: 1;
+            width: 100%;
+            position: relative;
+            background-color: var(--paper-shade);
+            overflow: hidden;
+            border: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: contrast(1.05) saturate(0.85);
+        }
+
+        .image-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(243, 242, 238, 0.9);
+            backdrop-filter: blur(4px);
+            border-top: 1px solid var(--border-light);
+            font-family: var(--font-mono);
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        
+        .over-label {
+            font-family: var(--font-sans);
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            color: var(--ink-light);
+            margin-bottom: 3rem;
+            display: block;
+        }
+
+        .hero-headline {
+            font-family: var(--font-display);
+            font-size: clamp(3.5rem, 6vw, 5.5rem);
+            font-weight: 400;
+            line-height: 0.85;
+            text-transform: uppercase;
+            margin-bottom: 3rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-headline .italic {
+            font-style: italic;
+            font-weight: 300;
+            text-transform: none;
+            font-size: 1.1em;
+            display: inline-block;
+            transform: translateY(4px);
+            padding-right: 8px;
+        }
+
+        .content-split {
+            display: flex;
+            gap: 4rem;
+            margin-bottom: 4rem;
+            align-items: flex-start;
+        }
+
+        .body-text {
+            flex: 1;
+            font-size: 11px;
+            line-height: 1.8;
+            text-align: justify;
+            color: var(--ink);
+            font-weight: 400;
+        }
+
+        .body-text::first-line {
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .signature-block {
+            flex: 0 0 120px;
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--ink-light);
+            border-left: 1px solid var(--border-dark);
+            padding-left: 1.5rem;
+        }
+
+        
+        .section-divider {
+            width: 100%;
+            height: 1px;
+            background-color: var(--border-dark);
+            margin: 2rem 0;
+            position: relative;
+        }
+        
+        .section-divider::before {
+            content: "THE INVENTORY";
+            position: absolute;
+            top: -24px;
+            left: 0;
+            font-size: 9px;
+            letter-spacing: 0.2em;
+            color: var(--ink-light);
+        }
+
+        .inventory-table {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .inventory-row {
+            display: grid;
+            grid-template-columns: 60px 2fr 1.5fr 80px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-light);
+            font-size: 10px;
+            align-items: center;
+            transition: background-color 0.2s;
+            cursor: pointer;
+        }
+
+        .inventory-row:hover {
+            background-color: rgba(0,0,0,0.03);
+        }
+
+        .inv-sku {
+            font-family: var(--font-mono);
+            color: var(--ink-light);
+        }
+
+        .inv-name {
+            font-family: var(--font-display);
+            font-size: 14px;
+            font-style: italic;
+            letter-spacing: 0.02em;
+        }
+
+        .inv-specs {
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--ink-light);
+            font-size: 9px;
+        }
+
+        .inv-action {
+            text-align: right;
+            font-family: var(--font-mono);
+            font-size: 9px;
+            text-transform: uppercase;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .inv-action::after {
+            content: "→";
+            position: absolute;
+            right: -15px;
+            opacity: 0;
+            transition: all 0.2s;
+            transform: translateX(-5px);
+        }
+        
+        .inventory-row:hover .inv-action::after {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        
+        @media (max-width: 1024px) {
+            .hero-headline { font-size: 3.5rem; }
+            .content-split { flex-direction: column; gap: 2rem; }
+            .signature-block { border-left: none; border-top: 1px solid var(--border-dark); padding-left: 0; padding-top: 1rem; }
+            .inventory-row { grid-template-columns: 50px 1fr 60px; }
+            .inv-specs { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .folio-wrapper { width: 100vw; height: 100vh; border-radius: 0; }
+            .page-spread { flex-direction: column; margin: 0; width: 100%; height: 100%; border-radius: 0; overflow-y: auto; }
+            .binder-backing, .tabs-container, .gutter { display: none; }
+            .page { flex: none; height: auto; }
+            .page-left { height: 50vh; border-right: none; border-bottom: 1px solid var(--border-dark); }
+            body { padding: 0; }
+        }
+    </style>
+</head>
+<body vid="9">
+
+    <div class="folio-wrapper" vid="10">
+        <div class="binder-backing" vid="11"></div>
+        
+        <div class="tabs-container" vid="12">
+            <div class="tab" vid="13">The Vision</div>
+            <div class="tab" vid="14">Collections</div>
+            <div class="tab" vid="15">Bespoke</div>
+            <div class="tab active" vid="16">Archive</div>
+        </div>
+
+        <div class="page-spread" vid="17">
+            <div class="gutter" vid="18"></div>
+            
+            
+            <div class="page page-left" vid="19">
+                <div class="brand-mark" vid="20">
+                    The Archivist <span vid="21">Est. 2024</span>
+                </div>
+                
+                <div class="hero-image-container" vid="22">
+                    
+                    <img src="https://images.pexels.com/photos/4055532/pexels-photo-4055532.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Bespoke stationery tools" class="hero-image" vid="23">
+                    <div class="image-caption" vid="24">
+                        <span vid="25">Plate IV. — The Writer's Instrument</span>
+                        <span vid="26">Brass &amp; Carbon</span>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="page page-right" vid="27">
+                <span class="over-label" vid="28">Curated Selection • Series N° 04</span>
+                
+                <h1 class="hero-headline" vid="29">
+                    Where<br vid="30">
+                    <span class="italic" vid="31">Thought &amp;</span><br vid="32">
+                    Paper Meet
+                </h1>
+
+                <div class="content-split" vid="33">
+                    <p class="body-text" vid="34">
+                        Discover a curated collection of tactile instruments and substrates designed for the deliberate act of writing. In an era defined by ephemeral digital exchanges, the physical weight of a heavy cotton stock and the precise glide of a finely machined nib offer an anchor. Every item in this archive has been rigorously selected for its materiality, its provenance, and its structural integrity. We believe that the tools we use to capture our thoughts inevitably shape the thoughts themselves.
+                    </p>
+                    <div class="signature-block" vid="35">
+                        Forma,<br vid="36">Substantia.
+                    </div>
+                </div>
+
+                <div class="section-divider" vid="37"></div>
+
+                <div class="inventory-table" vid="38">
+                    <div class="inventory-row" vid="39">
+                        <span class="inv-sku" vid="40">04.01</span>
+                        <span class="inv-name" vid="41">Cotton Rag Folio</span>
+                        <span class="inv-specs" vid="42">320gsm • Kyoto, JP</span>
+                        <span class="inv-action" vid="43">Details</span>
+                    </div>
+                    <div class="inventory-row" vid="44">
+                        <span class="inv-sku" vid="45">04.02</span>
+                        <span class="inv-name" vid="46">Machined Brass Pen</span>
+                        <span class="inv-specs" vid="47">0.5mm • Zurich, CH</span>
+                        <span class="inv-action" vid="48">Details</span>
+                    </div>
+                    <div class="inventory-row" vid="49">
+                        <span class="inv-sku" vid="50">04.03</span>
+                        <span class="inv-name" vid="51">Archival Ink Pot</span>
+                        <span class="inv-specs" vid="52">Iron Gall • Paris, FR</span>
+                        <span class="inv-action" vid="53">Details</span>
+                    </div>
+                    <div class="inventory-row" vid="54">
+                        <span class="inv-sku" vid="55">04.04</span>
+                        <span class="inv-name" vid="56">Saddle-stitched Ledger</span>
+                        <span class="inv-specs" vid="57">120 Pages • Milan, IT</span>
+                        <span class="inv-action" vid="58">Details</span>
+                    </div>
+                    <div class="inventory-row" vid="59">
+                        <span class="inv-sku" vid="60">04.05</span>
+                        <span class="inv-name" vid="61">Bone Folder</span>
+                        <span class="inv-specs" vid="62">Natural • London, UK</span>
+                        <span class="inv-action" vid="63">Details</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+</body></html>

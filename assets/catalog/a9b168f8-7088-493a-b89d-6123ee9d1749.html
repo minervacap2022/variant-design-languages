@@ -1,0 +1,327 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Stephanie - Portfolio</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet" vid="6">
+    <style vid="7">
+        :root {
+            --bg-blue: #0044CC; 
+            --grid-color: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            background-color: var(--bg-blue);
+            color: #ffffff;
+            font-family: 'Space Mono', monospace;
+            overflow: hidden; 
+        }
+
+        .font-serif-italic {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        
+        .bg-grid {
+            background-size: 60px 60px;
+            background-image: 
+                linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+            mask-image: radial-gradient(circle at center, black 60%, transparent 100%);
+            -webkit-mask-image: radial-gradient(circle at center, black 60%, transparent 100%);
+        }
+
+        
+        @keyframes float-slow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes float-medium {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        @keyframes float-fast {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .animate-float-slow { animation: float-slow 6s ease-in-out infinite; }
+        .animate-float-medium { animation: float-medium 5s ease-in-out infinite; }
+        .animate-float-fast { animation: float-fast 4s ease-in-out infinite; }
+        
+        
+        .delay-100 { animation-delay: 100ms; }
+        .delay-300 { animation-delay: 300ms; }
+        .delay-500 { animation-delay: 500ms; }
+        .delay-700 { animation-delay: 700ms; }
+        .delay-1000 { animation-delay: 1000ms; }
+
+        
+        .pixel-art {
+            image-rendering: pixelated;
+            shape-rendering: crispEdges;
+        }
+    </style>
+
+  <style type="text/css">
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{border:0 solid #e5e7eb;box-sizing:border-box}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-tap-highlight-color:transparent}body{line-height:inherit;margin:0}hr{border-top-width:1px;color:inherit;height:0}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-size:1em;font-variation-settings:normal}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-collapse:collapse;border-color:inherit;text-indent:0}button,input,optgroup,select,textarea{color:inherit;font-family:inherit;font-feature-settings:inherit;font-size:100%;font-variation-settings:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{color:#9ca3af;opacity:1}input::placeholder,textarea::placeholder{color:#9ca3af;opacity:1}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{height:auto;max-width:100%}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.invisible{visibility:hidden}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.-bottom-4{bottom:-1rem}.-top-8{top:-2rem}.bottom-0{bottom:0}.bottom-\[20\%\]{bottom:20%}.bottom-\[25\%\]{bottom:25%}.left-0{left:0}.left-4{left:1rem}.left-\[10\%\]{left:10%}.left-\[25\%\]{left:25%}.left-\[8\%\]{left:8%}.right-4{right:1rem}.right-\[15\%\]{right:15%}.right-\[20\%\]{right:20%}.right-\[8\%\]{right:8%}.top-\[15\%\]{top:15%}.top-\[20\%\]{top:20%}.top-\[40\%\]{top:40%}.top-\[60\%\]{top:60%}.top-\[8\%\]{top:8%}.top-full{top:100%}.z-0{z-index:0}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-50{z-index:50}.mx-\[0\.5vw\]{margin-left:.5vw;margin-right:.5vw}.mb-2{margin-bottom:.5rem}.mt-2{margin-top:.5rem}.block{display:block}.flex{display:flex}.hidden{display:none}.h-0\.5{height:.125rem}.h-10{height:2.5rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-\[15vw\]{height:15vw}.h-full{height:100%}.h-screen{height:100vh}.w-0{width:0}.w-10{width:2.5rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-\[4vw\]{width:4vw}.w-full{width:100%}.min-w-\[200px\]{min-width:200px}.flex-1{flex:1 1 0%}.flex-grow{flex-grow:1}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.animate-\[fadeIn_1s_ease-out_1\.5s_forwards\]{animation:fadeIn 1s ease-out 1.5s forwards}.animate-\[fadeIn_1s_ease-out_1s_forwards\]{animation:fadeIn 1s ease-out 1s forwards}@keyframes bounce{0%,to{animation-timing-function:cubic-bezier(.8,0,1,1);transform:translateY(-25%)}50%{animation-timing-function:cubic-bezier(0,0,.2,1);transform:none}}.animate-bounce{animation:bounce 1s infinite}.cursor-default{cursor:default}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.flex-col{flex-direction:column}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-2{gap:.5rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.overflow-hidden{overflow:hidden}.overflow-visible{overflow:visible}.rounded-sm{border-radius:.125rem}.border{border-width:1px}.border-white\/10{border-color:hsla(0,0%,100%,.1)}.bg-\[\#003399\]{--tw-bg-opacity:1;background-color:rgb(0 51 153/var(--tw-bg-opacity,1))}.bg-yellow-300{--tw-bg-opacity:1;background-color:rgb(253 224 71/var(--tw-bg-opacity,1))}.p-6{padding:1.5rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1{padding-bottom:.25rem;padding-top:.25rem}.py-3{padding-bottom:.75rem;padding-top:.75rem}.py-8{padding-bottom:2rem;padding-top:2rem}.pb-20{padding-bottom:5rem}.text-right{text-align:right}.text-\[15vw\]{font-size:15vw}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-none{line-height:1}.tracking-\[0\.2em\]{letter-spacing:.2em}.tracking-tighter{letter-spacing:-.05em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.opacity-0{opacity:0}.opacity-60{opacity:.6}.opacity-70{opacity:.7}.opacity-80{opacity:.8}.opacity-85{opacity:.85}.opacity-90{opacity:.9}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.drop-shadow-2xl{--tw-drop-shadow:drop-shadow(0 25px 25px rgba(0,0,0,.15))}.drop-shadow-2xl,.drop-shadow-lg{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-lg{--tw-drop-shadow:drop-shadow(0 10px 8px rgba(0,0,0,.04)) drop-shadow(0 4px 3px rgba(0,0,0,.1))}.transition-all{transition-duration:.15s;transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-colors{transition-duration:.15s;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1)}.delay-100{transition-delay:.1s}.delay-1000{transition-delay:1s}.delay-200{transition-delay:.2s}.delay-300{transition-delay:.3s}.delay-500{transition-delay:.5s}.delay-700{transition-delay:.7s}.duration-300{transition-duration:.3s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.selection\:bg-yellow-400 ::-moz-selection{--tw-bg-opacity:1;background-color:rgb(250 204 21/var(--tw-bg-opacity,1))}.selection\:bg-yellow-400 ::selection{--tw-bg-opacity:1;background-color:rgb(250 204 21/var(--tw-bg-opacity,1))}.selection\:text-blue-900 ::-moz-selection{--tw-text-opacity:1;color:rgb(30 58 138/var(--tw-text-opacity,1))}.selection\:text-blue-900 ::selection{--tw-text-opacity:1;color:rgb(30 58 138/var(--tw-text-opacity,1))}.selection\:bg-yellow-400::-moz-selection{--tw-bg-opacity:1;background-color:rgb(250 204 21/var(--tw-bg-opacity,1))}.selection\:bg-yellow-400::selection{--tw-bg-opacity:1;background-color:rgb(250 204 21/var(--tw-bg-opacity,1))}.selection\:text-blue-900::-moz-selection{--tw-text-opacity:1;color:rgb(30 58 138/var(--tw-text-opacity,1))}.selection\:text-blue-900::selection{--tw-text-opacity:1;color:rgb(30 58 138/var(--tw-text-opacity,1))}.hover\:bg-yellow-300:hover{--tw-bg-opacity:1;background-color:rgb(253 224 71/var(--tw-bg-opacity,1))}.hover\:text-blue-900:hover{--tw-text-opacity:1;color:rgb(30 58 138/var(--tw-text-opacity,1))}.hover\:text-yellow-300:hover{--tw-text-opacity:1;color:rgb(253 224 71/var(--tw-text-opacity,1))}.group:hover .group-hover\:visible{visibility:visible}.group:hover .group-hover\:w-full{width:100%}.group:hover .group-hover\:text-yellow-300{--tw-text-opacity:1;color:rgb(253 224 71/var(--tw-text-opacity,1))}.group:hover .group-hover\:opacity-100{opacity:1}@media (min-width:768px){.md\:left-12{left:3rem}.md\:right-12{right:3rem}.md\:block{display:block}.md\:flex{display:flex}.md\:gap-12{gap:3rem}.md\:px-12{padding-left:3rem;padding-right:3rem}.md\:text-\[16vw\]{font-size:16vw}.md\:text-base{font-size:1rem;line-height:1.5rem}.md\:text-sm{font-size:.875rem;line-height:1.25rem}}* {
+      -ms-overflow-style: none !important;
+      scrollbar-width: none !important;
+    }
+    
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+  </style></head>
+<body class="h-screen w-full relative flex flex-col selection:bg-yellow-400 selection:text-blue-900" vid="8">
+
+    
+    <div class="absolute inset-0 z-0 bg-grid pointer-events-none" vid="9"></div>
+
+    
+    
+    <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none" vid="10">
+        
+        
+        <div class="absolute top-[15%] left-[10%] w-8 h-8 animate-float-medium delay-100 opacity-90" vid="11">
+            
+            <svg viewBox="0 0 12 16" class="w-full h-full drop-shadow-lg pixel-art" vid="12">
+                <rect x="4" y="0" width="4" height="4" fill="#FF3333" vid="13"></rect> 
+                <rect x="4" y="8" width="4" height="4" fill="#FF3333" vid="14"></rect> 
+                <rect x="0" y="4" width="4" height="4" fill="#FF3333" vid="15"></rect> 
+                <rect x="8" y="4" width="4" height="4" fill="#FF3333" vid="16"></rect> 
+                <rect x="4" y="4" width="4" height="4" fill="#FFD700" vid="17"></rect> 
+                <rect x="4" y="12" width="4" height="4" fill="#228B22" vid="18"></rect> 
+            </svg>
+        </div>
+        
+        <div class="absolute top-[8%] left-[25%] w-6 h-6 animate-float-slow delay-500 opacity-80" vid="19">
+            
+            <svg viewBox="0 0 12 16" class="w-full h-full drop-shadow-lg pixel-art" vid="20">
+                <rect x="4" y="0" width="4" height="4" fill="#FFD700" vid="21"></rect>
+                <rect x="4" y="8" width="4" height="4" fill="#FFD700" vid="22"></rect>
+                <rect x="0" y="4" width="4" height="4" fill="#FFD700" vid="23"></rect>
+                <rect x="8" y="4" width="4" height="4" fill="#FFD700" vid="24"></rect>
+                <rect x="4" y="4" width="4" height="4" fill="#8B4513" vid="25"></rect>
+                <rect x="4" y="12" width="4" height="4" fill="#228B22" vid="26"></rect>
+            </svg>
+        </div>
+
+        
+        <div class="absolute top-[20%] right-[15%] w-10 h-10 animate-float-fast delay-300 opacity-85" vid="27">
+            
+            <svg viewBox="0 0 12 20" class="w-full h-full drop-shadow-lg pixel-art" vid="28">
+                <rect x="4" y="0" width="4" height="4" fill="#FF3333" vid="29"></rect>
+                <rect x="4" y="8" width="4" height="4" fill="#FF3333" vid="30"></rect>
+                <rect x="0" y="4" width="4" height="4" fill="#FF3333" vid="31"></rect>
+                <rect x="8" y="4" width="4" height="4" fill="#FF3333" vid="32"></rect>
+                <rect x="4" y="4" width="4" height="4" fill="#FFD700" vid="33"></rect>
+                <rect x="4" y="12" width="4" height="8" fill="#228B22" vid="34"></rect> 
+            </svg>
+        </div>
+
+        
+        <div class="absolute bottom-[20%] left-[8%] w-7 h-7 animate-float-slow delay-700 opacity-80" vid="35">
+            
+            <svg viewBox="0 0 12 16" class="w-full h-full drop-shadow-lg pixel-art" vid="36">
+                <rect x="4" y="0" width="4" height="4" fill="#FFD700" vid="37"></rect>
+                <rect x="4" y="8" width="4" height="4" fill="#FFD700" vid="38"></rect>
+                <rect x="0" y="4" width="4" height="4" fill="#FFD700" vid="39"></rect>
+                <rect x="8" y="4" width="4" height="4" fill="#FFD700" vid="40"></rect>
+                <rect x="4" y="4" width="4" height="4" fill="#8B4513" vid="41"></rect>
+                <rect x="4" y="12" width="4" height="4" fill="#228B22" vid="42"></rect>
+            </svg>
+        </div>
+
+        
+        <div class="absolute bottom-[25%] right-[20%] w-9 h-9 animate-float-medium delay-1000 opacity-90" vid="43">
+             
+            <svg viewBox="0 0 12 20" class="w-full h-full drop-shadow-lg pixel-art" vid="44">
+                <rect x="4" y="0" width="4" height="4" fill="#FF3333" vid="45"></rect>
+                <rect x="4" y="8" width="4" height="4" fill="#FF3333" vid="46"></rect>
+                <rect x="0" y="4" width="4" height="4" fill="#FF3333" vid="47"></rect>
+                <rect x="8" y="4" width="4" height="4" fill="#FF3333" vid="48"></rect>
+                <rect x="4" y="4" width="4" height="4" fill="#FFD700" vid="49"></rect>
+                <rect x="4" y="12" width="4" height="8" fill="#228B22" vid="50"></rect>
+                <rect x="8" y="14" width="2" height="2" fill="#228B22" vid="51"></rect> 
+            </svg>
+        </div>
+        
+        
+        <div class="absolute top-[40%] left-[10%] w-4 h-4 animate-float-slow opacity-60" vid="52">
+             <svg viewBox="0 0 12 16" class="w-full h-full drop-shadow-lg pixel-art" vid="53">
+                <rect x="4" y="0" width="4" height="4" fill="#FFD700" vid="54"></rect>
+                <rect x="4" y="8" width="4" height="4" fill="#FFD700" vid="55"></rect>
+                <rect x="0" y="4" width="4" height="4" fill="#FFD700" vid="56"></rect>
+                <rect x="8" y="4" width="4" height="4" fill="#FFD700" vid="57"></rect>
+                <rect x="4" y="4" width="4" height="4" fill="#8B4513" vid="58"></rect>
+                <rect x="4" y="12" width="4" height="4" fill="#228B22" vid="59"></rect>
+            </svg>
+        </div>
+
+        <div class="absolute top-[60%] right-[8%] w-5 h-5 animate-float-slow delay-200 opacity-70" vid="60">
+             <svg viewBox="0 0 12 16" class="w-full h-full drop-shadow-lg pixel-art" vid="61">
+                <rect x="4" y="0" width="4" height="4" fill="#FF3333" vid="62"></rect>
+                <rect x="4" y="8" width="4" height="4" fill="#FF3333" vid="63"></rect>
+                <rect x="0" y="4" width="4" height="4" fill="#FF3333" vid="64"></rect>
+                <rect x="8" y="4" width="4" height="4" fill="#FF3333" vid="65"></rect>
+                <rect x="4" y="4" width="4" height="4" fill="#FFD700" vid="66"></rect>
+                <rect x="4" y="12" width="4" height="4" fill="#228B22" vid="67"></rect>
+            </svg>
+        </div>
+
+    </div>
+
+    
+    <nav class="relative z-50 w-full px-6 py-8 md:px-12 flex justify-between items-center" vid="68">
+        
+        <div class="hidden md:block" vid="69">
+            <span class="text-xs uppercase tracking-[0.2em] opacity-70" vid="70">Portfolio 2024</span>
+        </div>
+
+        
+        <div class="flex-1 flex justify-center items-center gap-6 md:gap-12 text-sm md:text-base font-bold tracking-wide" vid="71">
+            <div class="group relative py-1" vid="72">
+                <a href="#" class="flex items-center gap-1" vid="73">
+                    <span class="relative z-10 group-hover:text-yellow-300 transition-colors duration-300" vid="74">WORKS</span>
+                    <span class="text-xs group-hover:text-yellow-300 transition-colors duration-300" vid="75">▼</span>
+                    <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-yellow-300 group-hover:w-full transition-all duration-300" vid="76"></span>
+                </a>
+                <div class="absolute top-full left-0 mt-2 bg-[#003399] border border-white/10 rounded-sm shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 min-w-[200px]" vid="77">
+                    <a href="#" class="block px-5 py-3 hover:bg-yellow-300 hover:text-blue-900 transition-colors text-sm font-bold" vid="78">ALL</a>
+                    <a href="#" class="block px-5 py-3 hover:bg-yellow-300 hover:text-blue-900 transition-colors text-sm font-bold" vid="79">DIGITAL ILLUSTRATION</a>
+                    <a href="#" class="block px-5 py-3 hover:bg-yellow-300 hover:text-blue-900 transition-colors text-sm font-bold" vid="80">3D/GAME ASSETS</a>
+                    <a href="#" class="block px-5 py-3 hover:bg-yellow-300 hover:text-blue-900 transition-colors text-sm font-bold" vid="81">MOTION</a>
+                </div>
+            </div>
+            <a href="#" class="group relative py-1" vid="82">
+                <span class="relative z-10 group-hover:text-yellow-300 transition-colors duration-300" vid="83">ABOUT</span>
+                <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-yellow-300 group-hover:w-full transition-all duration-300" vid="84"></span>
+            </a>
+            <a href="#" class="group relative py-1" vid="85">
+                <span class="relative z-10 group-hover:text-yellow-300 transition-colors duration-300" vid="86">CONTACT</span>
+                <span class="absolute bottom-0 left-0 w-0 h-0.5 bg-yellow-300 group-hover:w-full transition-all duration-300" vid="87"></span>
+            </a>
+        </div>
+
+        
+        <div class="hidden md:flex gap-4 opacity-70" vid="88">
+            <a href="#" class="hover:text-yellow-300 transition-colors" vid="89">IG</a>
+            <a href="#" class="hover:text-yellow-300 transition-colors" vid="90">LI</a>
+            <a href="#" class="hover:text-yellow-300 transition-colors" vid="91">TW</a>
+        </div>
+    </nav>
+
+    
+    <main class="flex-grow flex flex-col items-center justify-center relative z-20 pb-20" vid="92">
+        
+        
+        <div class="relative group cursor-default" vid="93">
+            <h1 class="font-serif-italic text-[15vw] md:text-[16vw] leading-none text-white tracking-tighter flex items-end select-none drop-shadow-2xl" vid="94">
+                <span vid="95">stephan</span>
+                
+                
+                <div class="relative flex flex-col justify-end items-center mx-[0.5vw] w-[4vw] h-[15vw]" vid="96">
+                    
+                    
+                    <svg viewBox="0 0 24 60" class="w-full h-full pixel-art overflow-visible" preserveAspectRatio="xMidYMax" vid="97">
+                        
+                        
+                        <rect x="10" y="24" width="4" height="36" fill="#008000" vid="98"></rect> 
+                        
+                        
+                        
+                        <rect x="6" y="44" width="4" height="4" fill="#006400" vid="99"></rect>
+                        <rect x="2" y="40" width="4" height="4" fill="#006400" vid="100"></rect>
+                        
+                        
+                        <rect x="14" y="36" width="4" height="4" fill="#006400" vid="101"></rect>
+                        <rect x="18" y="32" width="4" height="4" fill="#006400" vid="102"></rect>
+                        
+                        
+                        
+                        <rect x="8" y="8" width="8" height="8" fill="#5C3317" vid="103"></rect> 
+                        
+                        
+                        
+                        <rect x="8" y="0" width="8" height="8" fill="#FFD700" vid="104"></rect>
+                        
+                        <rect x="8" y="16" width="8" height="8" fill="#FFD700" vid="105"></rect>
+                        
+                        <rect x="0" y="8" width="8" height="8" fill="#FFD700" vid="106"></rect>
+                        
+                        <rect x="16" y="8" width="8" height="8" fill="#FFD700" vid="107"></rect>
+                        
+                        
+                        <rect x="4" y="4" width="4" height="4" fill="#FFD700" opacity="0.8" vid="108"></rect>
+                        <rect x="16" y="4" width="4" height="4" fill="#FFD700" opacity="0.8" vid="109"></rect>
+                        <rect x="4" y="16" width="4" height="4" fill="#FFD700" opacity="0.8" vid="110"></rect>
+                        <rect x="16" y="16" width="4" height="4" fill="#FFD700" opacity="0.8" vid="111"></rect>
+                        
+                    </svg>
+                </div>
+                <span vid="112">e</span>
+            </h1>
+
+            
+            <div class="absolute -top-8 left-4 md:left-12 text-xs md:text-sm font-bold tracking-widest opacity-0 animate-[fadeIn_1s_ease-out_1s_forwards]" vid="113">
+                CREATIVE DEVELOPER
+            </div>
+            
+            <div class="absolute -bottom-4 right-4 md:right-12 text-xs md:text-sm font-bold tracking-widest opacity-0 animate-[fadeIn_1s_ease-out_1.5s_forwards]" vid="114">
+                BASED IN PARIS
+            </div>
+        </div>
+
+    </main>
+
+    
+    <footer class="absolute bottom-0 left-0 w-full p-6 flex justify-between items-end z-30 text-xs font-bold tracking-wider opacity-60" vid="115">
+        <div class="flex flex-col gap-2" vid="116">
+            <span vid="117">AVAILABLE FOR FREELANCE</span>
+            <span vid="118">JUL 2024</span>
+        </div>
+        
+        <div class="animate-bounce mb-2" vid="119">
+            ↓ SCROLL
+        </div>
+        
+        <div class="text-right flex flex-col gap-2" vid="120">
+            <span vid="121">© 2024 STEPHANIE</span>
+            <span vid="122">ALL RIGHTS RESERVED</span>
+        </div>
+    </footer>
+
+    
+    <style vid="123">
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 0.8; transform: translateY(0); }
+        }
+    </style>
+
+    <script vid="124">
+        
+        const flowerContainer = document.querySelector('main');
+        const flower = document.querySelector('main svg');
+        
+        document.addEventListener('mousemove', (e) => {
+            const x = (window.innerWidth / 2 - e.pageX) / 50;
+            const y = (window.innerHeight / 2 - e.pageY) / 50;
+            
+            
+            const bgFlowers = document.querySelectorAll('.absolute.inset-0 > div');
+            bgFlowers.forEach((f, index) => {
+                const speed = (index + 1) * 0.5;
+                f.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
+        });
+    </script>
+
+</body></html>

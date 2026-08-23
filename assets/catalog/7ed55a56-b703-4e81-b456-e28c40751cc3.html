@@ -1,0 +1,421 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">AETHER | The Algorithmic Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        :root {
+            --bg: #0F0F0F;
+            --card: #181818;
+            --border: #2A2A2A;
+            --blue: #B9C9E1;
+            --pink: #E3B6D8;
+            --text-pri: #FFFFFF;
+            --text-sec: #8C8C8C;
+            --radius: 32px;
+            --font-main: 'Inter', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-pri);
+            font-family: var(--font-main);
+            overflow-x: hidden;
+            padding: 40px;
+        }
+
+        
+        .dot-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(var(--border) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+            opacity: 0.4;
+        }
+
+        
+        nav {
+            position: fixed;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(26, 26, 26, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            padding: 8px;
+            border-radius: 100px;
+            display: flex;
+            gap: 8px;
+            z-index: 1000;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-sec);
+            font-size: 14px;
+            font-weight: 500;
+            padding: 10px 24px;
+            border-radius: 100px;
+            transition: 0.2s ease;
+        }
+
+        nav a.active {
+            background: var(--blue);
+            color: #000;
+        }
+
+        nav a:hover:not(.active) {
+            color: var(--text-pri);
+        }
+
+        
+        .container {
+            max-width: 1200px;
+            margin: 100px auto 0;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-gap: 24px;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 32px;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        
+        .label {
+            font-size: 12px;
+            color: var(--text-sec);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .hero-title {
+            font-size: 84px;
+            font-weight: 800;
+            letter-spacing: -0.05em;
+            line-height: 0.9;
+            margin-bottom: 24px;
+        }
+
+        .big-number {
+            font-size: 64px;
+            font-weight: 600;
+            letter-spacing: -0.04em;
+            margin: 12px 0;
+        }
+
+        .pill-btn {
+            background: #252525;
+            color: var(--text-pri);
+            padding: 12px 24px;
+            border-radius: 100px;
+            border: 1px solid var(--border);
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .pill-btn:hover {
+            border-color: var(--text-sec);
+        }
+
+        
+        .card-blue { background: var(--blue); color: #000; }
+        .card-pink { background: var(--pink); color: #000; }
+        
+        .card-blue .label, .card-pink .label { color: rgba(0,0,0,0.5); }
+        .card-blue .big-number, .card-pink .big-number { color: #000; }
+
+        .chart-container {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            height: 120px;
+            margin-top: 32px;
+        }
+
+        .bar {
+            flex: 1;
+            background: rgba(0,0,0,0.1);
+            border-radius: 100px;
+            min-height: 20px;
+        }
+
+        .bar.active {
+            background: #000;
+        }
+
+        .bar-alt {
+            background: var(--text-sec);
+            opacity: 0.2;
+        }
+
+        .hash-box {
+            background: repeating-linear-gradient(
+                45deg,
+                rgba(0,0,0,0.1),
+                rgba(0,0,0,0.1) 10px,
+                transparent 10px,
+                transparent 20px
+            );
+            border-radius: 20px;
+            height: 80px;
+            width: 100%;
+        }
+
+        .list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .list-item:last-child { border-bottom: none; }
+
+        .tag {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            padding: 4px 8px;
+            background: #252525;
+            border-radius: 4px;
+            color: var(--blue);
+        }
+
+        
+        .hero-section {
+            grid-column: span 8;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .side-stats {
+            grid-column: span 4;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .bento-wide { grid-column: span 7; }
+        .bento-small { grid-column: span 5; }
+
+        
+        .circle-icon {
+            width: 48px;
+            height: 48px;
+            border: 1px solid rgba(0,0,0,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #4ADE80;
+            border-radius: 50%;
+            box-shadow: 0 0 12px #4ADE80;
+        }
+
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .pulsing { animation: pulse 2s infinite ease-in-out; }
+
+    </style>
+</head>
+<body vid="9">
+
+    <div class="dot-grid" vid="10"></div>
+
+    <nav vid="11">
+        <a href="#" class="active" vid="12">Platform</a>
+        <a href="#" vid="13">Solutions</a>
+        <a href="#" vid="14">Integrations</a>
+        <a href="#" vid="15">Pricing</a>
+    </nav>
+
+    <main class="container" vid="16">
+        
+        
+        <section class="hero-section" vid="17">
+            <div vid="18">
+                <div class="label" style="width: fit-content; gap: 12px; margin-bottom: 40px;" vid="19">
+                    <span class="status-dot" vid="20"></span>
+                    SYSTEMS OPERATIONAL • v4.2.0
+                </div>
+                <h1 class="hero-title" vid="21">Cognitive<br vid="22">Intelligence<br vid="23">For Scale.</h1>
+                <p style="color: var(--text-sec); max-width: 400px; line-height: 1.6; margin-bottom: 40px;" vid="24">
+                    Aether automates complex data pipelines and customer interactions with human-like reasoning and sub-100ms latency.
+                </p>
+                <div style="display: flex; gap: 16px;" vid="25">
+                    <a href="#" class="pill-btn" style="background: var(--text-pri); color: #000; font-weight: 600;" vid="26">Deploy Assistant</a>
+                    <a href="#" class="pill-btn" vid="27">Documentation →</a>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="side-stats" vid="28">
+            <div class="card card-blue" vid="29">
+                <div class="label" vid="30">
+                    <span vid="31">Performance index</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" vid="32"><rect x="3" y="3" width="18" height="18" rx="2" ry="2" vid="33"></rect><line x1="3" y1="10" x2="21" y2="10" vid="34"></line></svg>
+                </div>
+                <div class="big-number" vid="35">99.8%</div>
+                <div class="chart-container" vid="36">
+                    <div class="bar" style="height: 40%" vid="37"></div>
+                    <div class="bar" style="height: 60%" vid="38"></div>
+                    <div class="bar" style="height: 50%" vid="39"></div>
+                    <div class="bar active" style="height: 90%" vid="40"></div>
+                    <div class="bar active" style="height: 100%" vid="41"></div>
+                    <div class="bar active" style="height: 85%" vid="42"></div>
+                    <div class="bar" style="height: 30%" vid="43"></div>
+                    <div class="bar" style="height: 20%" vid="44"></div>
+                </div>
+            </div>
+            
+            <div class="card" vid="45">
+                <div class="label" vid="46">
+                    <span vid="47">Active Sessions</span>
+                    <span vid="48">Live</span>
+                </div>
+                <div class="big-number" vid="49">12,402</div>
+                <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: 10px;" vid="50">
+                    <span style="color: #4ADE80; font-size: 14px; font-weight: 600;" vid="51">+12.4% vs prev. hour</span>
+                    <div class="hash-box" style="width: 120px; height: 40px;" vid="52"></div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="card bento-wide" vid="53">
+            <div class="label" vid="54">
+                <span vid="55">Model Latency Distribution</span>
+                <span class="tag" vid="56">US-EAST-1</span>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;" vid="57">
+                <div vid="58">
+                    <h2 style="font-size: 42px; font-weight: 700; margin-bottom: 8px;" vid="59">34ms</h2>
+                    <p style="color: var(--text-sec); font-size: 14px;" vid="60">Average inference speed across global nodes. Optimized for real-time voice and chat.</p>
+                    
+                    <div style="margin-top: 40px;" vid="61">
+                        <div class="list-item" vid="62">
+                            <span vid="63">GPT-4o Optimized</span>
+                            <span style="font-family: var(--font-mono);" vid="64">12ms</span>
+                        </div>
+                        <div class="list-item" vid="65">
+                            <span vid="66">Claude 3.5 Sonnet</span>
+                            <span style="font-family: var(--font-mono);" vid="67">22ms</span>
+                        </div>
+                        <div class="list-item" vid="68">
+                            <span vid="69">Aether Native (Local)</span>
+                            <span style="font-family: var(--font-mono); color: var(--blue);" vid="70">08ms</span>
+                        </div>
+                    </div>
+                </div>
+                <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; background: #202020; border-radius: 20px; padding: 20px;" vid="71">
+                    
+                    <svg width="160" height="160" viewBox="0 0 100 100" vid="72">
+                        <circle cx="50" cy="50" r="45" fill="none" stroke="#2A2A2A" stroke-width="8" vid="73"></circle>
+                        <circle cx="50" cy="50" r="45" fill="none" stroke="var(--blue)" stroke-width="8" stroke-dasharray="210 280" stroke-linecap="round" vid="74"></circle>
+                        <text x="50" y="55" text-anchor="middle" fill="white" font-size="16" font-weight="bold" vid="75">8.2x</text>
+                        <text x="50" y="70" text-anchor="middle" fill="var(--text-sec)" font-size="6" vid="76">EFFICIENCY</text>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <section class="card card-pink bento-small" vid="77">
+            <div class="label" vid="78">
+                <span vid="79">Cost Savings</span>
+                <div class="circle-icon" vid="80">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" vid="81"><path d="M7 17l9.2-9.2M17 17V7H7" vid="82"></path></svg>
+                </div>
+            </div>
+            <div class="big-number" style="font-size: 72px;" vid="83">-$42k</div>
+            <p style="font-weight: 500; margin-bottom: 24px;" vid="84">Monthly compute overhead reduction since integration.</p>
+            <div style="background: rgba(0,0,0,0.05); height: 80px; border-radius: 16px; display: flex; align-items: center; padding: 0 20px; gap: 12px;" vid="85">
+                <div style="width: 40px; height: 40px; background: #000; border-radius: 50%;" vid="86"></div>
+                <div style="width: 40px; height: 40px; background: #000; border-radius: 50%; opacity: 0.5;" vid="87"></div>
+                <div style="width: 40px; height: 40px; background: #000; border-radius: 50%; opacity: 0.2;" vid="88"></div>
+                <span style="font-size: 12px; font-weight: 600;" vid="89">+14 more teams</span>
+            </div>
+        </section>
+
+        
+        <section class="card" style="grid-column: span 12; display: flex; justify-content: space-between; align-items: center; padding: 20px 32px; border-radius: 100px;" vid="90">
+            <div style="display: flex; align-items: center; gap: 32px;" vid="91">
+                <span style="font-weight: 800; letter-spacing: -1px; font-size: 20px;" vid="92">AETHER</span>
+                <div style="height: 20px; width: 1px; background: var(--border);" vid="93"></div>
+                <div style="display: flex; gap: 24px; color: var(--text-sec); font-size: 13px;" vid="94">
+                    <span vid="95">Terms</span>
+                    <span vid="96">Privacy</span>
+                    <span vid="97">Security</span>
+                </div>
+            </div>
+            <div style="display: flex; gap: 12px;" vid="98">
+                <div class="pill-btn" style="padding: 8px 16px; font-size: 12px;" vid="99">Twitter</div>
+                <div class="pill-btn" style="padding: 8px 16px; font-size: 12px;" vid="100">GitHub</div>
+                <div class="pill-btn" style="padding: 8px 16px; font-size: 12px;" vid="101">Status: All Clear</div>
+            </div>
+        </section>
+
+    </main>
+
+    <script vid="102">
+        
+        document.querySelectorAll('.bar').forEach((bar, i) => {
+            const finalHeight = bar.style.height;
+            bar.style.height = '0%';
+            setTimeout(() => {
+                bar.style.transition = 'height 1s cubic-bezier(0.2, 0.8, 0.2, 1)';
+                bar.style.height = finalHeight;
+            }, i * 50);
+        });
+
+        
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.boxShadow = '0 10px 30px rgba(0,0,0,0.5)';
+            } else {
+                nav.style.boxShadow = 'none';
+            }
+        });
+    </script>
+
+</body></html>

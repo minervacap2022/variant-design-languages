@@ -1,0 +1,558 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Terra e Pedra - Alentejo Development</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&amp;family=Inter:wght@300;400;500&amp;family=Playfair+Display:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet" vid="7">
+    
+    <style vid="8">
+        :root {
+            --bg-color: #EFEDE5;
+            --text-color: #1a1a1a;
+            --accent-color: #8C7B6C; 
+            --border-width: 1px;
+            --line-color: #a0a0a0;
+            
+            --font-display: 'Playfair Display', serif; 
+            --font-body: 'Inter', sans-serif;
+            
+            --spacing-unit: 8px;
+            --container-padding: 4vw;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-body);
+            font-size: 14px;
+            line-height: 1.5;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
+            padding: var(--container-padding);
+            max-width: 1800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        
+        .display-text {
+            font-family: var(--font-display);
+            font-weight: 400;
+            color: #000;
+            line-height: 0.85;
+            letter-spacing: -0.02em;
+        }
+
+        .display-huge {
+            font-size: clamp(4rem, 18vw, 24rem); 
+            grid-column: 1 / -1;
+            text-transform: uppercase;
+            border-bottom: 1px solid transparent; 
+            margin-bottom: 40px;
+            margin-left: -0.5vw; 
+            position: relative;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .serif-quote {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            line-height: 1.2;
+            margin-bottom: 24px;
+        }
+
+        .body-small {
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #555;
+            display: flex;
+            align-items: center;
+        }
+
+        
+        .index-line {
+            display: flex;
+            align-items: center;
+            font-family: var(--font-body);
+            font-size: 0.65rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #666;
+            white-space: nowrap;
+        }
+
+        .index-line::after {
+            content: "";
+            height: 1px;
+            background-color: #666;
+            flex-grow: 1;
+            margin-left: 12px;
+            margin-right: 12px;
+            min-width: 40px;
+        }
+
+        
+        .photo-frame {
+            background-color: #fff;
+            padding: 12px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            position: relative;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .photo-frame img {
+            display: block;
+            width: 100%;
+            height: auto;
+            filter: grayscale(100%) contrast(1.1); 
+            transition: filter 0.6s ease;
+        }
+
+        .photo-frame:hover img {
+            filter: grayscale(0%) contrast(1);
+        }
+
+        .photo-frame:hover {
+            transform: translateY(-5px);
+            z-index: 10;
+        }
+
+        
+        .header-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px var(--container-padding);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            mix-blend-mode: difference;
+            color: white; 
+        }
+        
+        .brand-logo {
+            font-family: var(--font-body);
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+        }
+
+        .nav-links span {
+            margin-left: 30px;
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .nav-links span::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: currentColor;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links span:hover::after {
+            width: 100%;
+        }
+
+        
+        .hero-section {
+            padding-top: 20vh;
+            min-height: 100vh;
+        }
+
+        .hero-image-block {
+            grid-column: 1 / 6;
+            margin-top: -100px;
+            z-index: 1;
+        }
+
+        .hero-text-block {
+            grid-column: 7 / 13;
+            padding-top: 100px;
+            position: relative;
+        }
+
+        .pill-note {
+            display: inline-block;
+            border: 1px solid currentColor;
+            border-radius: 50%; 
+            padding: 20px 10px; 
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            text-align: center;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            position: absolute;
+            left: -60px;
+            top: 110px;
+            transform: rotate(180deg);
+        }
+
+        
+        .plots-section {
+            margin-top: 150px;
+            margin-bottom: 100px;
+        }
+
+        .section-header {
+            grid-column: 1 / 4;
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .plots-list {
+            grid-column: 5 / 13;
+            border-top: 1px solid #ccc;
+        }
+
+        .plot-row {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr 1fr;
+            padding: 30px 0;
+            border-bottom: 1px solid #ccc;
+            align-items: center;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            position: relative;
+        }
+
+        .plot-row:hover {
+            background-color: rgba(0,0,0,0.02);
+        }
+
+        .plot-number {
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            color: #888;
+        }
+
+        .plot-name {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-style: italic;
+        }
+
+        .plot-details {
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #555;
+        }
+
+        .plot-action {
+            justify-self: end;
+        }
+
+        
+        .plot-preview {
+            position: absolute;
+            width: 250px;
+            top: 50%;
+            left: -100px;
+            transform: translateY(-50%) scale(0.8);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 10;
+        }
+
+        .plot-row:hover .plot-preview {
+            opacity: 1;
+            transform: translateY(-50%) scale(1) rotate(-3deg);
+            left: -150px;
+        }
+
+        
+        .btn-oval {
+            padding: 10px 24px;
+            border: 1px solid #1a1a1a;
+            border-radius: 50px;
+            background: transparent;
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-oval:hover {
+            background: #1a1a1a;
+            color: #fff;
+        }
+
+        
+        .footer-grid {
+            margin-top: 100px;
+            padding-top: 60px;
+            border-top: 1px solid #000;
+        }
+
+        .footer-col {
+            grid-column: span 3;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 20px;
+            opacity: 0.6;
+        }
+
+        
+        @keyframes revealUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .reveal {
+            animation: revealUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+        }
+
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+
+        
+        @media (max-width: 1024px) {
+            .hero-image-block { grid-column: 1 / 13; order: 2; margin-top: 40px; }
+            .hero-text-block { grid-column: 1 / 13; order: 1; padding-top: 0; }
+            .section-header { grid-column: 1 / 13; position: relative; margin-bottom: 40px; }
+            .plots-list { grid-column: 1 / 13; }
+            .plot-row { grid-template-columns: 1fr 3fr; grid-gap: 10px; }
+            .plot-details { display: none; }
+            .plot-action { display: none; }
+            .display-huge { font-size: 16vw; }
+        }
+
+        
+        .justify-text {
+            text-align: justify;
+            text-justify: inter-word;
+        }
+        
+        .floating-accent {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            width: 200px;
+            z-index: 0;
+            opacity: 0.8;
+        }
+
+    </style>
+</head>
+<body vid="9">
+
+    
+    <nav class="header-nav" vid="10">
+        <div class="brand-logo" vid="11">TERRA E PEDRA</div>
+        <div class="nav-links" vid="12">
+            <span vid="13">The Concept</span>
+            <span vid="14">Available Plots</span>
+            <span vid="15">History</span>
+            <span vid="16">Inquire</span>
+        </div>
+    </nav>
+
+    
+    <main class="grid-container hero-section" vid="17">
+        
+        <h1 class="display-huge reveal" vid="18">ALENTEJO</h1>
+
+        
+        <div class="hero-image-block reveal delay-1" vid="19">
+            <div class="photo-frame" style="transform: rotate(-1deg); width: 85%;" vid="20">
+                
+                <img src="https://images.unsplash.com/photo-1516455590571-18256e5bb9ff?q=80&amp;w=2184&amp;auto=format&amp;fit=crop" alt="Portuguese Landscape" vid="21">
+            </div>
+            <div class="index-line" style="margin-top: 20px; width: 100px;" vid="22">NO ———— 1</div>
+        </div>
+
+        
+        <div class="hero-text-block reveal delay-2" vid="23">
+            
+            <div class="pill-note" vid="24">MANIFESTO</div>
+
+            <p class="serif-quote" vid="25">
+                This is your sanctuary. <br vid="26">
+                A return to earth for anyone, anywhere who believes in the architectural silence of the plains.
+            </p>
+
+            <div style="column-count: 2; column-gap: 40px; margin-top: 60px;" vid="27">
+                <p class="body-small justify-text" style="line-height: 1.8; margin-bottom: 20px; text-transform: none; color: #333;" vid="28">
+                    Terra e Pedra is a development of twelve exclusive plots set within the ancient cork oak forests of Alentejo. We offer the canvas; you bring the vision. Rooted in the heritage of Portuguese modernism, this collection of land parcels is designed for those seeking to build something permanent in a transient world.
+                </p>
+                <p class="body-small justify-text" style="line-height: 1.8; text-transform: none; color: #333;" vid="29">
+                    Strict architectural guidelines ensure harmony with the landscape. Natural materials—local stone, rammed earth, and whitewash—form the vernacular language of this community. Here, time slows down to the rhythm of the seasons.
+                </p>
+            </div>
+            
+            <div style="margin-top: 80px; display: flex; align-items: center; gap: 20px;" vid="30">
+                <span class="index-line" style="width: 60px;" vid="31">NO — 2</span>
+                <span class="body-small" vid="32">SCROLL TO EXPLORE</span>
+            </div>
+        </div>
+    </main>
+
+    
+    <section class="grid-container plots-section" vid="33">
+        <div class="section-header reveal" vid="34">
+            <h2 class="display-text" style="font-size: 4rem; margin-bottom: 30px;" vid="35">THE<br vid="36">PLOTS</h2>
+            <p class="body-small" style="max-width: 250px; line-height: 1.6; text-transform: none;" vid="37">
+                Twelve parcels ranging from 2,000 to 5,000 square meters. Each offers unique topography and orientation.
+            </p>
+            
+            
+            <div class="photo-frame" style="width: 180px; margin-top: 60px; margin-left: 40px; transform: rotate(2deg);" vid="38">
+                <img src="https://images.unsplash.com/photo-1545642412-2d4493a38a71?q=80&amp;w=2000&amp;auto=format&amp;fit=crop" alt="Olive branch detail" vid="39">
+            </div>
+            <div class="index-line" style="margin-top: 15px; margin-left: 40px; width: 80px;" vid="40">NO — 3</div>
+        </div>
+
+        <div class="plots-list reveal delay-1" vid="41">
+            
+            
+            
+            <div class="plot-row" vid="42">
+                <div class="plot-preview photo-frame" vid="43">
+                    <img src="https://images.unsplash.com/photo-1518182170546-07661fd94140?q=80&amp;w=1974&amp;auto=format&amp;fit=crop" alt="Plot view" vid="44">
+                </div>
+                <div class="plot-number" vid="45">PLOT 01 — AVAILABLE</div>
+                <div class="plot-name" vid="46">The Old Oak</div>
+                <div class="plot-details" vid="47">2,400 SQM / €180,000</div>
+                <div class="plot-action" vid="48"><button class="btn-oval" vid="49">Details</button></div>
+            </div>
+
+            
+            <div class="plot-row" vid="50">
+                <div class="plot-preview photo-frame" vid="51">
+                    <img src="https://images.unsplash.com/photo-1464254786740-b97e5420c299?q=80&amp;w=2072&amp;auto=format&amp;fit=crop" alt="Plot view" vid="52">
+                </div>
+                <div class="plot-number" vid="53">PLOT 02 — RESERVED</div>
+                <div class="plot-name" vid="54">River Bend</div>
+                <div class="plot-details" vid="55">3,100 SQM / RESERVED</div>
+                <div class="plot-action" vid="56"><button class="btn-oval" disabled="" style="opacity: 0.5;" vid="57">Waitlist</button></div>
+            </div>
+
+            
+            <div class="plot-row" vid="58">
+                <div class="plot-preview photo-frame" vid="59">
+                    <img src="https://images.unsplash.com/photo-1522851508215-6807827e8a93?q=80&amp;w=2070&amp;auto=format&amp;fit=crop" alt="Plot view" vid="60">
+                </div>
+                <div class="plot-number" vid="61">PLOT 03 — AVAILABLE</div>
+                <div class="plot-name" vid="62">Hilltop Ruin</div>
+                <div class="plot-details" vid="63">5,000 SQM / €245,000</div>
+                <div class="plot-action" vid="64"><button class="btn-oval" vid="65">Details</button></div>
+            </div>
+
+            
+            <div class="plot-row" vid="66">
+                <div class="plot-preview photo-frame" vid="67">
+                    <img src="https://images.unsplash.com/photo-1505566635235-9c9480a40d5d?q=80&amp;w=2128&amp;auto=format&amp;fit=crop" alt="Plot view" vid="68">
+                </div>
+                <div class="plot-number" vid="69">PLOT 04 — AVAILABLE</div>
+                <div class="plot-name" vid="70">Stone Valley</div>
+                <div class="plot-details" vid="71">2,200 SQM / €195,000</div>
+                <div class="plot-action" vid="72"><button class="btn-oval" vid="73">Details</button></div>
+            </div>
+
+        </div>
+    </section>
+
+    
+    <section class="grid-container" style="margin-bottom: 100px;" vid="74">
+        <div style="grid-column: 2 / 7; position: relative;" vid="75">
+            <div class="photo-frame" style="padding: 20px;" vid="76">
+                 <img src="https://images.unsplash.com/photo-1533090161767-e6ffed986c88?q=80&amp;w=2069&amp;auto=format&amp;fit=crop" alt="Interior mood" vid="77">
+            </div>
+            <p class="serif-quote" style="position: absolute; right: -200px; bottom: 40px; width: 400px; text-align: left; z-index: 2;" vid="78">
+                "Light, shadow, and silence. <br vid="79">The ingredients of a life well lived."
+            </p>
+        </div>
+    </section>
+
+    
+    <footer class="grid-container footer-grid" vid="80">
+        <div class="footer-col" vid="81">
+            <div class="footer-label" vid="82">NO ————— 4</div>
+            <div class="brand-logo" vid="83">TERRA E PEDRA</div>
+            <div class="body-small" style="text-transform: none; margin-top: 10px;" vid="84">
+                Estrada Nacional 2,<br vid="85">
+                Alentejo, Portugal
+            </div>
+        </div>
+
+        <div class="footer-col" vid="86">
+            <div class="footer-label" vid="87">INQUIRIES</div>
+            <a href="#" class="body-small" style="text-decoration: none; color: inherit;" vid="88">SALES@TERRAEPEDRA.PT</a>
+            <a href="#" class="body-small" style="text-decoration: none; color: inherit;" vid="89">+351 21 000 0000</a>
+        </div>
+
+        <div class="footer-col" vid="90">
+            <div class="footer-label" vid="91">SOCIAL</div>
+            <a href="#" class="body-small" style="text-decoration: none; color: inherit;" vid="92">INSTAGRAM</a>
+            <a href="#" class="body-small" style="text-decoration: none; color: inherit;" vid="93">ARCHDAILY</a>
+        </div>
+
+        <div class="footer-col" style="align-items: flex-end;" vid="94">
+             <div class="body-small" style="opacity: 0.4;" vid="95">
+                 © 2023 TERRA E PEDRA<br vid="96">
+                 DESIGN BY SYSTEM
+             </div>
+        </div>
+    </footer>
+
+
+</body></html>

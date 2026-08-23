@@ -1,0 +1,1862 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Mosaic — The ad intelligence layer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet" vid="7">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" vid="8"></script>
+    
+    <style vid="10">
+        :root {
+            --bg: #FFFEF2;
+            --ink: #191918;
+            --ink-dim: rgba(25,25,24,0.45);
+            --ink-faint: rgba(25,25,24,0.12);
+            --accent: #FCAA2D;
+            --sans: 'Geist', -apple-system, sans-serif;
+            --mono: 'Geist Mono', monospace;
+        }
+        
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: var(--sans);
+            -webkit-font-smoothing: antialiased;
+            margin: 0;
+        }
+
+        
+        .font-geist { font-family: var(--sans); }
+
+        /* Arrow animation */
+        .btn-arrow-icon {
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: inline-flex;
+        }
+        button:hover .btn-arrow-icon,
+        a:hover .btn-arrow-icon {
+            transform: translateX(4px);
+        }
+        .font-mono { font-family: var(--mono); }
+        
+        
+        .panel-gradient {
+            background: linear-gradient(180deg, #8ba5bb 0%, #e1c4a9 45%, #c48c5a 50%, #525333 65%, #2a2a1c 100%);
+        }
+
+        
+        .glass-nav {
+            background: rgba(255, 254, 242, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(25, 25, 24, 0.05);
+        }
+
+        
+        @keyframes pulse-green {
+            0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(40,200,64,0.5); }
+            50% { opacity: 0.5; box-shadow: 0 0 0 4px rgba(40,200,64,0); }
+        }
+        .animate-pulse-green {
+            animation: pulse-green 2.5s ease-in-out infinite;
+        }
+
+
+
+        
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(25, 25, 24, 0.1);
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(25, 25, 24, 0.2);
+        }
+
+        .cat-changelog { background: rgba(252,170,45,0.15); color: #a06e00; }
+        .cat-blog { background: rgba(25,25,24,0.07); color: var(--ink-dim); }
+
+        /* ── Layout shell ── */
+        .layout-shell {
+            display: flex;
+            min-height: 100vh;
+        }
+        html, body {
+            overflow: hidden;
+            height: 100%;
+        }
+        .layout-aside {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 420px;
+            height: 100vh;
+            z-index: 50;
+            flex-shrink: 0;
+        }
+        .layout-main {
+            margin-left: 420px;
+            width: calc(100% - 420px);
+            height: 100vh;
+            overflow-y: auto;
+            background: var(--bg);
+            position: relative;
+        }
+
+        /* ── Right panel content ── */
+        .content-wrap {
+            padding: 5rem 4rem;
+            max-width: 760px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 5.5rem;
+        }
+
+        /* ── Mobile nav (hidden on desktop) ── */
+        .mobile-nav {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.25rem;
+            background: var(--bg);
+            border-bottom: 1px solid var(--ink-faint);
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+        .mobile-nav-logo {
+            font-family: var(--sans);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+        .mobile-nav-links {
+            display: flex;
+            gap: 1.25rem;
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            color: var(--ink-dim);
+        }
+        .mobile-nav-links a:hover { color: var(--ink); }
+
+        /* ── Responsive breakpoint ── */
+        @media (max-width: 860px) {
+            .layout-aside {
+                display: none;
+            }
+            .layout-main {
+                margin-left: 0;
+                width: 100%;
+            }
+            .mobile-nav {
+                display: flex;
+            }
+            .desktop-nav {
+                display: none;
+            }
+            .content-wrap {
+                padding: 2rem 1.25rem 4rem;
+                gap: 3.5rem;
+            }
+            .feature-grid {
+                grid-template-columns: 1fr !important;
+            }
+            .feature-grid-item:nth-child(2n) { border-right: none !important; }
+            .feature-grid-item:nth-last-child(-n+2) { border-bottom: none !important; }
+        }
+
+        /* Feature card grid - 2 col */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            border: 1px solid var(--ink-faint);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .feature-grid-item {
+            padding: 1.75rem;
+            border-right: 1px solid var(--ink-faint);
+            border-bottom: 1px solid var(--ink-faint);
+            position: relative;
+            transition: background 0.18s ease;
+        }
+        .feature-grid-item:hover {
+            background: rgba(25,25,24,0.025);
+        }
+        .feature-grid-item:nth-child(2n) { border-right: none; }
+        .feature-grid-item:nth-last-child(-n+2) { border-bottom: none; }
+        .feature-grid-item:nth-child(n+5) { border-bottom: none; }
+        .feature-num {
+            font-family: var(--mono);
+            font-size: 0.6rem;
+            color: var(--ink-dim);
+            letter-spacing: 0.08em;
+            margin-bottom: 0.5rem;
+        }
+        .feature-label {
+            font-family: var(--mono);
+            font-size: 0.6rem;
+            color: var(--ink-dim);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+        }
+        .feature-grid-headline {
+            font-family: var(--sans);
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--ink);
+            line-height: 1.35;
+            margin-bottom: 0.5rem;
+        }
+        .feature-grid-body {
+            font-family: var(--sans);
+            font-size: 0.8rem;
+            color: var(--ink-dim);
+            line-height: 1.65;
+            margin-bottom: 1.25rem;
+        }
+        .feature-ui-demo {
+            border-radius: 6px;
+            overflow: hidden;
+            background: rgba(25,25,24,0.04);
+            border: 1px solid var(--ink-faint);
+        }
+        .feature-arrow {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.25rem;
+            opacity: 0;
+            transform: translateY(-4px);
+            transition: opacity 0.18s ease, transform 0.18s ease;
+            color: var(--ink-dim);
+        }
+        .feature-grid-item:hover .feature-arrow { opacity: 1; transform: translateY(0); }
+        /* managed badge */
+        .badge-managed {
+            display: inline-flex;
+            align-items: center;
+            border: 1px dashed var(--ink-faint);
+            border-radius: 3px;
+            font-family: var(--mono);
+            font-size: 0.55rem;
+            letter-spacing: 0.06em;
+            color: var(--ink-dim);
+            padding: 0.1rem 0.4rem;
+            margin-left: 0.4rem;
+            vertical-align: middle;
+        }
+
+        /* Agent access strip */
+        .agent-access-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border: 1px solid var(--ink-faint);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .agent-access-item {
+            padding: 1rem 1.25rem;
+            border-right: 1px solid var(--ink-faint);
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+        .agent-access-item:last-child { border-right: none; }
+        .agent-access-key {
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            font-weight: 500;
+            color: var(--ink);
+            letter-spacing: 0.06em;
+        }
+        .agent-access-val {
+            font-family: var(--mono);
+            font-size: 0.62rem;
+            color: var(--ink-dim);
+            line-height: 1.5;
+        }
+        @media (max-width: 860px) {
+            .agent-access-strip {
+                grid-template-columns: 1fr;
+            }
+            .agent-access-item {
+                border-right: none;
+                border-bottom: 1px solid var(--ink-faint);
+            }
+            .agent-access-item:last-child { border-bottom: none; }
+        }
+
+        /* API tabs */
+        .api-tabs {
+            display: flex;
+            gap: 0;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            padding: 0 1rem;
+        }
+        .api-tab {
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            color: rgba(255,255,255,0.35);
+            padding: 0.6rem 0.85rem;
+            cursor: pointer;
+            position: relative;
+            transition: color 0.15s;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -1px;
+            user-select: none;
+        }
+        .api-tab.active {
+            color: rgba(255,255,255,0.85);
+            border-bottom-color: var(--accent);
+        }
+        .api-tab:hover:not(.active) { color: rgba(255,255,255,0.6); }
+        .api-pane { display: none; }
+        .api-pane.active { display: block; }
+
+        /* Audience split */
+        .audience-split {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 0;
+            border: 1px solid var(--ink-faint);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .audience-col {
+            padding: 1.5rem 1.75rem;
+        }
+        .audience-divider {
+            width: 1px;
+            background: var(--ink-faint);
+            align-self: stretch;
+        }
+        .audience-label {
+            font-family: var(--mono);
+            font-size: 0.62rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--ink-dim);
+            margin-bottom: 0.85rem;
+        }
+        .audience-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+        .audience-list li {
+            font-family: var(--sans);
+            font-size: 0.82rem;
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+        }
+        .audience-list li::before {
+            content: '';
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--accent);
+            flex-shrink: 0;
+        }
+        @media (max-width: 860px) {
+            .audience-split {
+                grid-template-columns: 1fr;
+            }
+            .audience-divider {
+                width: auto;
+                height: 1px;
+            }
+        }
+
+        /* Trusted by strip */
+        .trusted-strip {
+            border-top: 1px solid var(--ink-faint);
+            border-bottom: 1px solid var(--ink-faint);
+            padding: 1.25rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0;
+            margin-top: 2.5rem;
+        }
+        .trusted-label {
+            font-family: var(--mono);
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--ink-dim);
+            flex-shrink: 0;
+            padding-right: 2rem;
+            border-right: 1px solid var(--ink-faint);
+            margin-right: 2rem;
+        }
+        .trusted-names {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            font-weight: 500;
+            color: var(--ink);
+            opacity: 0.55;
+            letter-spacing: 0.04em;
+        }
+
+        /* API snippet */
+        .api-snippet {
+            background: #18181a;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.06);
+            overflow: hidden;
+        }
+        .api-snippet-bar {
+            background: rgba(255,255,255,0.04);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            padding: 0.55rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .api-dot { width: 8px; height: 8px; border-radius: 50%; }
+        .api-snippet pre {
+            margin: 0;
+            padding: 1.1rem 1.25rem;
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            line-height: 1.9;
+            color: rgba(255,255,255,0.7);
+            overflow-x: auto;
+        }
+        .api-snippet .token-method { color: #FCAA2D; }
+        .api-snippet .token-url { color: #a5c8ff; }
+        .api-snippet .token-param { color: rgba(255,255,255,0.4); }
+        .api-snippet .token-key { color: #98d9a4; }
+        .api-snippet .token-val { color: #f0a97a; }
+        .api-snippet .token-comment { color: rgba(255,255,255,0.25); }
+
+        /* Testimonials */
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+        .testimonial-item:last-child {
+            grid-column: 1 / -1;
+        }
+        @media (max-width: 860px) {
+            .testimonial-grid { grid-template-columns: 1fr; }
+            .testimonial-item:last-child { grid-column: auto; }
+        }
+        .testimonial-item {
+            padding: 1.75rem 2rem;
+            background: rgba(25,25,24,0.018);
+            border: 1px solid var(--ink-faint);
+            border-radius: 8px;
+            position: relative;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+        .testimonial-item:hover {
+            border-color: rgba(25,25,24,0.22);
+            background: rgba(25,25,24,0.035);
+        }
+        .testimonial-quote {
+            font-family: var(--sans);
+            font-size: 0.9rem;
+            line-height: 1.8;
+            color: rgba(25,25,24,0.72);
+            margin-bottom: 1.25rem;
+            font-style: normal;
+            font-weight: 400;
+        }
+        .testimonial-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .testimonial-avatar {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: rgba(25,25,24,0.07);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--mono);
+            font-size: 0.6rem;
+            color: var(--ink-dim);
+            flex-shrink: 0;
+            border: 1px solid var(--ink-faint);
+        }
+        .testimonial-name {
+            font-family: var(--sans);
+            font-weight: 500;
+            font-size: 0.78rem;
+            color: var(--ink);
+        }
+        .testimonial-role {
+            font-family: var(--mono);
+            font-size: 0.62rem;
+            color: var(--ink-dim);
+            letter-spacing: 0.03em;
+        }
+        .testimonial-logo {
+            margin-left: auto;
+            font-family: var(--mono);
+            font-size: 0.62rem;
+            color: var(--ink-dim);
+            opacity: 0.5;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+    </style>
+
+  <style type="text/css">
+*, ::before, ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}
+
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}/*
+! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com
+*//*
+1. Prevent padding and border from affecting element width. (https://github.com/mozdevs/cssremedy/issues/4)
+2. Allow adding a border to an element by just adding a border-width. (https://github.com/tailwindcss/tailwindcss/pull/116)
+*/
+
+*,
+::before,
+::after {
+  box-sizing: border-box; /* 1 */
+  border-width: 0; /* 2 */
+  border-style: solid; /* 2 */
+  border-color: #e5e7eb; /* 2 */
+}
+
+::before,
+::after {
+  --tw-content: '';
+}
+
+/*
+1. Use a consistent sensible line-height in all browsers.
+2. Prevent adjustments of font size after orientation changes in iOS.
+3. Use a more readable tab size.
+4. Use the user's configured `sans` font-family by default.
+5. Use the user's configured `sans` font-feature-settings by default.
+6. Use the user's configured `sans` font-variation-settings by default.
+7. Disable tap highlights on iOS
+*/
+
+html,
+:host {
+  line-height: 1.5; /* 1 */
+  -webkit-text-size-adjust: 100%; /* 2 */
+  -moz-tab-size: 4; /* 3 */
+  tab-size: 4; /* 3 */
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; /* 4 */
+  font-feature-settings: normal; /* 5 */
+  font-variation-settings: normal; /* 6 */
+  -webkit-tap-highlight-color: transparent; /* 7 */
+}
+
+/*
+1. Remove the margin in all browsers.
+2. Inherit line-height from `html` so users can set them as a class directly on the `html` element.
+*/
+
+body {
+  margin: 0; /* 1 */
+  line-height: inherit; /* 2 */
+}
+
+/*
+1. Add the correct height in Firefox.
+2. Correct the inheritance of border color in Firefox. (https://bugzilla.mozilla.org/show_bug.cgi?id=190655)
+3. Ensure horizontal rules are visible by default.
+*/
+
+hr {
+  height: 0; /* 1 */
+  color: inherit; /* 2 */
+  border-top-width: 1px; /* 3 */
+}
+
+/*
+Add the correct text decoration in Chrome, Edge, and Safari.
+*/
+
+abbr:where([title]) {
+  text-decoration: underline dotted;
+}
+
+/*
+Remove the default font size and weight for headings.
+*/
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/*
+Reset links to optimize for opt-in styling instead of opt-out.
+*/
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+/*
+Add the correct font weight in Edge and Safari.
+*/
+
+b,
+strong {
+  font-weight: bolder;
+}
+
+/*
+1. Use the user's configured `mono` font-family by default.
+2. Use the user's configured `mono` font-feature-settings by default.
+3. Use the user's configured `mono` font-variation-settings by default.
+4. Correct the odd `em` font sizing in all browsers.
+*/
+
+code,
+kbd,
+samp,
+pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; /* 1 */
+  font-feature-settings: normal; /* 2 */
+  font-variation-settings: normal; /* 3 */
+  font-size: 1em; /* 4 */
+}
+
+/*
+Add the correct font size in all browsers.
+*/
+
+small {
+  font-size: 80%;
+}
+
+/*
+Prevent `sub` and `sup` elements from affecting the line height in all browsers.
+*/
+
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+sup {
+  top: -0.5em;
+}
+
+/*
+1. Remove text indentation from table contents in Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=999088, https://bugs.webkit.org/show_bug.cgi?id=201297)
+2. Correct table border color inheritance in all Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=935729, https://bugs.webkit.org/show_bug.cgi?id=195016)
+3. Remove gaps between table borders by default.
+*/
+
+table {
+  text-indent: 0; /* 1 */
+  border-color: inherit; /* 2 */
+  border-collapse: collapse; /* 3 */
+}
+
+/*
+1. Change the font styles in all browsers.
+2. Remove the margin in Firefox and Safari.
+3. Remove default padding in all browsers.
+*/
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: inherit; /* 1 */
+  font-feature-settings: inherit; /* 1 */
+  font-variation-settings: inherit; /* 1 */
+  font-size: 100%; /* 1 */
+  font-weight: inherit; /* 1 */
+  line-height: inherit; /* 1 */
+  letter-spacing: inherit; /* 1 */
+  color: inherit; /* 1 */
+  margin: 0; /* 2 */
+  padding: 0; /* 3 */
+}
+
+/*
+Remove the inheritance of text transform in Edge and Firefox.
+*/
+
+button,
+select {
+  text-transform: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Remove default button styles.
+*/
+
+button,
+input:where([type='button']),
+input:where([type='reset']),
+input:where([type='submit']) {
+  -webkit-appearance: button; /* 1 */
+  background-color: transparent; /* 2 */
+  background-image: none; /* 2 */
+}
+
+/*
+Use the modern Firefox focus style for all focusable elements.
+*/
+
+:-moz-focusring {
+  outline: auto;
+}
+
+/*
+Remove the additional `:invalid` styles in Firefox. (https://github.com/mozilla/gecko-dev/blob/2f9eacd9d3d995c937b4251a5557d95d494c9be1/layout/style/res/forms.css#L728-L737)
+*/
+
+:-moz-ui-invalid {
+  box-shadow: none;
+}
+
+/*
+Add the correct vertical alignment in Chrome and Firefox.
+*/
+
+progress {
+  vertical-align: baseline;
+}
+
+/*
+Correct the cursor style of increment and decrement buttons in Safari.
+*/
+
+::-webkit-inner-spin-button,
+::-webkit-outer-spin-button {
+  height: auto;
+}
+
+/*
+1. Correct the odd appearance in Chrome and Safari.
+2. Correct the outline style in Safari.
+*/
+
+[type='search'] {
+  -webkit-appearance: textfield; /* 1 */
+  outline-offset: -2px; /* 2 */
+}
+
+/*
+Remove the inner padding in Chrome and Safari on macOS.
+*/
+
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Change font properties to `inherit` in Safari.
+*/
+
+::-webkit-file-upload-button {
+  -webkit-appearance: button; /* 1 */
+  font: inherit; /* 2 */
+}
+
+/*
+Add the correct display in Chrome and Safari.
+*/
+
+summary {
+  display: list-item;
+}
+
+/*
+Removes the default spacing and border for appropriate elements.
+*/
+
+blockquote,
+dl,
+dd,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+hr,
+figure,
+p,
+pre {
+  margin: 0;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+ol,
+ul,
+menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+Reset default styling for dialogs.
+*/
+dialog {
+  padding: 0;
+}
+
+/*
+Prevent resizing textareas horizontally by default.
+*/
+
+textarea {
+  resize: vertical;
+}
+
+/*
+1. Reset the default placeholder opacity in Firefox. (https://github.com/tailwindlabs/tailwindcss/issues/3300)
+2. Set the default placeholder color to the user's configured gray 400 color.
+*/
+
+input::placeholder,
+textarea::placeholder {
+  opacity: 1; /* 1 */
+  color: #9ca3af; /* 2 */
+}
+
+/*
+Set the default cursor for buttons.
+*/
+
+button,
+[role="button"] {
+  cursor: pointer;
+}
+
+/*
+Make sure disabled buttons don't get the pointer cursor.
+*/
+:disabled {
+  cursor: default;
+}
+
+/*
+1. Make replaced elements `display: block` by default. (https://github.com/mozdevs/cssremedy/issues/14)
+2. Add `vertical-align: middle` to align replaced elements more sensibly by default. (https://github.com/jensimmons/cssremedy/issues/14#issuecomment-634934210)
+   This can trigger a poorly considered lint error in some tools but is included by design.
+*/
+
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block; /* 1 */
+  vertical-align: middle; /* 2 */
+}
+
+/*
+Constrain images and videos to the parent width and preserve their intrinsic aspect ratio. (https://github.com/mozdevs/cssremedy/issues/14)
+*/
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Make elements with the HTML hidden attribute stay hidden by default */
+[hidden]:where(:not([hidden="until-found"])) {
+  display: none;
+}
+.fixed {
+  position: fixed;
+}
+.absolute {
+  position: absolute;
+}
+.relative {
+  position: relative;
+}
+.sticky {
+  position: sticky;
+}
+.right-10 {
+  right: 2.5rem;
+}
+.top-0 {
+  top: 0px;
+}
+.top-10 {
+  top: 2.5rem;
+}
+.z-10 {
+  z-index: 10;
+}
+.z-40 {
+  z-index: 40;
+}
+.mb-1 {
+  margin-bottom: 0.25rem;
+}
+.mb-10 {
+  margin-bottom: 2.5rem;
+}
+.mb-12 {
+  margin-bottom: 3rem;
+}
+.mb-2 {
+  margin-bottom: 0.5rem;
+}
+.mb-3 {
+  margin-bottom: 0.75rem;
+}
+.mb-5 {
+  margin-bottom: 1.25rem;
+}
+.mb-6 {
+  margin-bottom: 1.5rem;
+}
+.mr-8 {
+  margin-right: 2rem;
+}
+.mt-10 {
+  margin-top: 2.5rem;
+}
+.block {
+  display: block;
+}
+.flex {
+  display: flex;
+}
+.table {
+  display: table;
+}
+.grid {
+  display: grid;
+}
+.hidden {
+  display: none;
+}
+.h-1\.5 {
+  height: 0.375rem;
+}
+.h-3 {
+  height: 0.75rem;
+}
+.w-1\.5 {
+  width: 0.375rem;
+}
+.w-3 {
+  width: 0.75rem;
+}
+.w-\[100px\] {
+  width: 100px;
+}
+.w-\[90px\] {
+  width: 90px;
+}
+.w-full {
+  width: 100%;
+}
+.max-w-2xl {
+  max-width: 42rem;
+}
+.max-w-lg {
+  max-width: 32rem;
+}
+.max-w-sm {
+  max-width: 24rem;
+}
+.flex-shrink {
+  flex-shrink: 1;
+}
+.border-collapse {
+  border-collapse: collapse;
+}
+.transform {
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.resize {
+  resize: both;
+}
+.flex-col {
+  flex-direction: column;
+}
+.flex-wrap {
+  flex-wrap: wrap;
+}
+.items-start {
+  align-items: flex-start;
+}
+.items-center {
+  align-items: center;
+}
+.items-baseline {
+  align-items: baseline;
+}
+.justify-end {
+  justify-content: flex-end;
+}
+.justify-center {
+  justify-content: center;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.gap-1\.5 {
+  gap: 0.375rem;
+}
+.gap-2 {
+  gap: 0.5rem;
+}
+.gap-3 {
+  gap: 0.75rem;
+}
+.gap-4 {
+  gap: 1rem;
+}
+.gap-6 {
+  gap: 1.5rem;
+}
+.gap-8 {
+  gap: 2rem;
+}
+.space-y-5 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(1.25rem * var(--tw-space-y-reverse));
+}
+.whitespace-nowrap {
+  white-space: nowrap;
+}
+.rounded-\[2px\] {
+  border-radius: 2px;
+}
+.rounded-full {
+  border-radius: 9999px;
+}
+.rounded-md {
+  border-radius: 0.375rem;
+}
+.border {
+  border-width: 1px;
+}
+.border-b {
+  border-bottom-width: 1px;
+}
+.border-l {
+  border-left-width: 1px;
+}
+.border-t {
+  border-top-width: 1px;
+}
+.border-\[rgba\(25\2c 25\2c 24\2c 0\.06\)\] {
+  border-color: rgba(25,25,24,0.06);
+}
+.border-\[var\(--ink-faint\)\] {
+  border-color: var(--ink-faint);
+}
+.border-white\/40 {
+  border-color: rgb(255 255 255 / 0.4);
+}
+.bg-\[\#28C840\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(40 200 64 / var(--tw-bg-opacity, 1));
+}
+.bg-\[var\(--accent\)\] {
+  background-color: var(--accent);
+}
+.bg-\[var\(--ink\)\] {
+  background-color: var(--ink);
+}
+.bg-transparent {
+  background-color: transparent;
+}
+.p-10 {
+  padding: 2.5rem;
+}
+.px-2 {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+.px-3\.5 {
+  padding-left: 0.875rem;
+  padding-right: 0.875rem;
+}
+.px-5 {
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+.px-8 {
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+.py-1 {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+.py-1\.5 {
+  padding-top: 0.375rem;
+  padding-bottom: 0.375rem;
+}
+.py-3 {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+.py-4 {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+.py-5 {
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+}
+.pb-0\.5 {
+  padding-bottom: 0.125rem;
+}
+.pb-4 {
+  padding-bottom: 1rem;
+}
+.pb-px {
+  padding-bottom: 1px;
+}
+.pr-6 {
+  padding-right: 1.5rem;
+}
+.pr-8 {
+  padding-right: 2rem;
+}
+.pt-10 {
+  padding-top: 2.5rem;
+}
+.text-right {
+  text-align: right;
+}
+.align-middle {
+  vertical-align: middle;
+}
+.font-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+.text-\[0\.62rem\] {
+  font-size: 0.62rem;
+}
+.text-\[0\.65rem\] {
+  font-size: 0.65rem;
+}
+.text-\[0\.68rem\] {
+  font-size: 0.68rem;
+}
+.text-\[0\.6rem\] {
+  font-size: 0.6rem;
+}
+.text-\[0\.72rem\] {
+  font-size: 0.72rem;
+}
+.text-\[0\.7rem\] {
+  font-size: 0.7rem;
+}
+.text-\[0\.84rem\] {
+  font-size: 0.84rem;
+}
+.text-\[0\.95rem\] {
+  font-size: 0.95rem;
+}
+.text-\[0\.9rem\] {
+  font-size: 0.9rem;
+}
+.text-\[1rem\] {
+  font-size: 1rem;
+}
+.text-\[2\.5rem\] {
+  font-size: 2.5rem;
+}
+.text-lg {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+.font-bold {
+  font-weight: 700;
+}
+.font-light {
+  font-weight: 300;
+}
+.font-medium {
+  font-weight: 500;
+}
+.font-semibold {
+  font-weight: 600;
+}
+.uppercase {
+  text-transform: uppercase;
+}
+.leading-\[1\.1\] {
+  line-height: 1.1;
+}
+.leading-\[1\.65\] {
+  line-height: 1.65;
+}
+.leading-relaxed {
+  line-height: 1.625;
+}
+.tracking-tight {
+  letter-spacing: -0.025em;
+}
+.tracking-wide {
+  letter-spacing: 0.025em;
+}
+.tracking-widest {
+  letter-spacing: 0.1em;
+}
+.text-\[\#005A9C\] {
+  --tw-text-opacity: 1;
+  color: rgb(0 90 156 / var(--tw-text-opacity, 1));
+}
+.text-\[rgba\(25\2c 25\2c 24\2c 0\.72\)\] {
+  color: rgba(25,25,24,0.72);
+}
+.text-\[rgba\(25\2c 25\2c 24\2c 0\.82\)\] {
+  color: rgba(25,25,24,0.82);
+}
+.text-\[var\(--bg\)\] {
+  color: var(--bg);
+}
+.text-\[var\(--ink\)\] {
+  color: var(--ink);
+}
+.text-\[var\(--ink-dim\)\] {
+  color: var(--ink-dim);
+}
+.text-white {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}
+.text-white\/15 {
+  color: rgb(255 255 255 / 0.15);
+}
+.text-white\/30 {
+  color: rgb(255 255 255 / 0.3);
+}
+.text-white\/50 {
+  color: rgb(255 255 255 / 0.5);
+}
+.text-white\/70 {
+  color: rgb(255 255 255 / 0.7);
+}
+.antialiased {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.shadow-2xl {
+  --tw-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  --tw-shadow-colored: 0 25px 50px -12px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.blur {
+  --tw-blur: blur(8px);
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+.filter {
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+.backdrop-filter {
+  -webkit-backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+  backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+}
+.transition {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.transition-colors {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.transition-opacity {
+  transition-property: opacity;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.ease-in-out {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+.hover\:border-\[var\(--ink\)\]:hover {
+  border-color: var(--ink);
+}
+.hover\:border-white:hover {
+  --tw-border-opacity: 1;
+  border-color: rgb(255 255 255 / var(--tw-border-opacity, 1));
+}
+.hover\:text-\[var\(--ink\)\]:hover {
+  color: var(--ink);
+}
+.hover\:opacity-60:hover {
+  opacity: 0.6;
+}
+.hover\:opacity-80:hover {
+  opacity: 0.8;
+}
+.hover\:brightness-105:hover {
+  --tw-brightness: brightness(1.05);
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}* {
+      -ms-overflow-style: none !important;
+      scrollbar-width: none !important;
+    }
+
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+  </style></head>
+<body vid="11">
+
+    
+    <aside class="layout-aside flex flex-col justify-between p-10 shadow-2xl text-white" vid="12">
+        <canvas id="left-panel-noise" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:multiply;z-index:0;opacity:0.85;" vid="13"></canvas>
+        <div class="panel-gradient" style="position:absolute;inset:0;z-index:-1;" vid="14"></div>
+        
+        <div class="flex items-center gap-2 relative z-10" vid="15">
+            <span class="font-geist font-semibold text-[0.95rem] tracking-tight" vid="16">Mosaic</span>
+        </div>
+        <!-- stat strip -->
+        <div class="absolute top-10 right-10 z-10 flex items-center gap-2" vid="17">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#28C840] animate-pulse-green" vid="18"></span>
+            <span class="font-mono text-[0.65rem] text-white/50 tracking-wide" vid="19">All systems operational</span>
+        </div>
+
+        
+        <div class="flex flex-col justify-center mb-12 relative z-10" vid="20">
+            <h1 class="font-geist font-bold text-[2.5rem] leading-[1.1] mb-6 tracking-tight" vid="21">
+                Mosaic builds datasets for humans and agents.
+            </h1>
+            <p class="font-geist text-lg leading-relaxed font-light mb-10 text-white/70 max-w-sm" vid="22">
+                Most AI outputs are only as good as the data behind them. We're building the layer that fixes that — one domain at a time.
+            </p>
+            
+            <div class="flex flex-col items-start gap-4" vid="23">
+                <div class="flex items-center gap-4 w-full" vid="24">
+                    <button class="bg-[var(--accent)] text-[var(--ink)] px-5 py-3 rounded-md font-mono text-[0.7rem] font-medium uppercase tracking-wide hover:brightness-105 transition-all flex items-center gap-2 group" vid="25">
+                        Dashboard
+                        <i data-lucide="arrow-right" class="w-3 h-3 btn-arrow-icon" vid="26"></i>
+                    </button>
+                    <button class="bg-transparent border-b border-white/40 text-white pb-0.5 font-mono text-[0.7rem] font-medium uppercase tracking-wide hover:border-white transition-colors" vid="27">
+                        Read the docs
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="relative z-10" vid="28">
+            <div class="flex items-center gap-3 font-mono text-[0.62rem] text-white/30 tracking-widest uppercase" vid="29">
+                <span vid="30">mosaic.dev</span>
+                <span class="text-white/15" vid="31">—</span>
+                <span vid="32">Est. 2024</span>
+            </div>
+        </div>
+    </aside>
+    <script vid="33">
+    (function(){
+        const canvas = document.getElementById('left-panel-noise');
+        if (!canvas) return;
+        const gl = canvas.getContext('webgl', { alpha: true });
+        if (!gl) return;
+        const resize = () => {
+            const dpr = window.devicePixelRatio || 1;
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            gl.viewport(0, 0, canvas.width, canvas.height);
+            draw();
+        };
+        const vsSource = `attribute vec2 position; void main() { gl_Position = vec4(position, 0.0, 1.0); }`;
+        const fsSource = `precision lowp float; uniform vec2 u_resolution; float rand(vec2 co){ return fract(sin(dot(co.xy ,vec2(12.9898,78.233))) * 43758.5453); } void main() { vec2 st = gl_FragCoord.xy / u_resolution.xy; float n = rand(st); gl_FragColor = vec4(vec3(n), 0.38); }`;
+        const createShader = (gl, type, source) => { const s = gl.createShader(type); gl.shaderSource(s, source); gl.compileShader(s); return s; };
+        const vs = createShader(gl, gl.VERTEX_SHADER, vsSource);
+        const fs = createShader(gl, gl.FRAGMENT_SHADER, fsSource);
+        const program = gl.createProgram();
+        gl.attachShader(program, vs); gl.attachShader(program, fs);
+        gl.linkProgram(program); gl.useProgram(program);
+        const buffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
+        const pos = gl.getAttribLocation(program, 'position');
+        gl.enableVertexAttribArray(pos); gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+        const res = gl.getUniformLocation(program, 'u_resolution');
+        const draw = () => { gl.uniform2f(res, canvas.width, canvas.height); gl.drawArrays(gl.TRIANGLES, 0, 6); };
+        window.addEventListener('resize', resize);
+        resize();
+    })();
+    </script>
+
+    
+    <!-- Mobile nav -->
+    <nav class="mobile-nav" aria-label="Mobile navigation" vid="34">
+        <span class="mobile-nav-logo" vid="35">Mosaic</span>
+        <div class="mobile-nav-links" vid="36">
+            <a href="#" vid="37">Ads</a>
+            <a href="#" vid="38">Docs</a>
+            <a href="#" vid="39">Pricing</a>
+        </div>
+    </nav>
+
+    <main class="layout-main" vid="40">
+        
+        <nav class="desktop-nav sticky top-0 z-40 glass-nav px-8 py-5 flex items-center justify-end border-l border-[rgba(25,25,24,0.06)]" vid="41">
+            <div class="flex items-center gap-8 font-mono text-[0.72rem] tracking-wide text-[var(--ink-dim)] mr-8" vid="42">
+                <a href="#" class="hover:text-[var(--ink)] transition-colors" vid="43">Ads</a>
+                <a href="#" class="hover:text-[var(--ink)] transition-colors" vid="44">Docs</a>
+                <a href="#" class="hover:text-[var(--ink)] transition-colors" vid="45">Pricing</a>
+            </div>
+            
+            <a href="#" class="font-mono text-[0.7rem] uppercase tracking-wide bg-[var(--ink)] text-[var(--bg)] rounded-md px-3.5 py-1.5 hover:opacity-80 transition-opacity flex items-center gap-2" vid="46">
+                Sign in <i data-lucide="arrow-right" class="w-3 h-3 btn-arrow-icon" vid="47"></i>
+            </a>
+        </nav>
+
+        <div class="content-wrap" vid="48">
+
+            
+            <section class="max-w-2xl" vid="49">
+                <div class="space-y-5 text-[1rem] leading-[1.65] text-[rgba(25,25,24,0.82)] font-geist" vid="50">
+                    <p vid="51">
+                        Mosaic builds <strong class="text-[var(--ink)] font-medium" vid="52">high-fidelity datasets</strong> for the people and systems that run modern marketing. Agents are only as good as their context — most are working with thin, generic data. We fix that.
+                    </p>
+                    <p vid="53">
+                        We go deep on one domain before the next. Our first dataset, <strong class="text-[var(--ink)] font-medium" vid="54">Ads</strong>, gives you a live view of what competitors are running — and gives your agents real market copy to work with at generation time.
+                    </p>
+                </div>
+
+                <!-- For Humans / For Agents split -->
+                <div class="audience-split mt-10 mb-6" vid="55">
+                    <div class="audience-col" vid="56">
+                        <div class="audience-label" vid="57">For Humans</div>
+                        <ul class="audience-list" vid="58">
+                            <li vid="59">Live competitor intelligence</li>
+                            <li vid="60">Trend signals &amp; benchmarks</li>
+                            <li vid="61">Dashboard + export</li>
+                        </ul>
+                    </div>
+                    <div class="audience-divider" vid="62"></div>
+                    <div class="audience-col" vid="63">
+                        <div class="audience-label" vid="64">For AI Agents</div>
+                        <ul class="audience-list" vid="65">
+                            <li vid="66">Structured corpus for RAG</li>
+                            <li vid="67">MCP · API · CLI access</li>
+                            <li vid="68">Clean schema, zero hallucination</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Trusted by strip -->
+                <div class="trusted-strip" style="margin-top:2rem;margin-bottom:0;" vid="69">
+                    <span class="trusted-label" vid="70">Trusted by</span>
+                    <div class="trusted-names" vid="71">
+                        <span vid="72">Ogilvy</span>
+                        <span vid="73">Publicis</span>
+                        <span vid="74">Monks</span>
+                        <span vid="75">R/GA</span>
+                        <span vid="76">TBWA</span>
+                    </div>
+                </div>
+
+            </section>
+
+            
+            <section vid="77">
+                <div class="flex items-baseline justify-between mb-6" vid="78">
+                    <span class="font-mono text-[0.68rem] uppercase tracking-widest text-[var(--ink-dim)]" vid="79">Datasets</span>
+                </div>
+
+                <!-- First product: Ads -->
+                <div style="border:1px solid var(--ink-faint);border-radius:10px;overflow:hidden;margin-bottom:1.5rem;" vid="80">
+                    <div style="padding:1.75rem 2rem;border-bottom:1px solid var(--ink-faint);display:flex;align-items:flex-start;justify-content:space-between;gap:2rem;" vid="81">
+                        <div style="flex:1;" vid="82">
+                            <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:0.75rem;" vid="83">
+                                <span style="font-family:var(--sans);font-weight:600;font-size:1rem;color:var(--ink);" vid="84">Mosaic Ads</span>
+                                <span style="display:inline-flex;align-items:center;gap:0.35rem;font-family:var(--mono);font-size:0.58rem;letter-spacing:0.06em;text-transform:uppercase;padding:0.2rem 0.6rem;border-radius:2px;background:rgba(40,200,64,0.1);color:#1a8a2e;" vid="85">
+                                    <span style="width:5px;height:5px;border-radius:50%;background:#28C840;display:inline-block;" class="animate-pulse-green" vid="86"></span>
+                                    Public Beta
+                                </span>
+                            </div>
+                            <p style="font-family:var(--sans);font-size:0.88rem;line-height:1.7;color:rgba(25,25,24,0.65);max-width:480px;margin:0 0 1.25rem;" vid="87">A live dataset of competitor ads — copy, creative, platform, and format — updated daily. For humans who need market intelligence and agents who need real copy to draw from.</p>
+                            <a href="https://mosaic.dev/ads" style="display:inline-flex;align-items:center;gap:0.4rem;font-family:var(--mono);font-size:0.68rem;font-weight:500;color:var(--ink);background:var(--accent);padding:0.55rem 1.1rem;border-radius:5px;text-decoration:none;transition:filter 0.15s;letter-spacing:0.04em;" onmouseover="this.style.filter='brightness(1.06)'" onmouseout="this.style.filter='brightness(1)'" vid="88">Explore Ads dataset →</a>
+                        </div>
+                        <div style="flex-shrink:0;background:rgba(25,25,24,0.03);border:1px solid var(--ink-faint);border-radius:7px;padding:1rem 1.25rem;min-width:180px;" vid="89">
+                            <div style="font-family:var(--mono);font-size:0.58rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink-dim);margin-bottom:0.75rem;" vid="90">Live stats</div>
+                            <div style="display:flex;flex-direction:column;gap:0.6rem;" vid="91">
+                                <div vid="92"><span style="font-family:var(--mono);font-size:1.1rem;font-weight:500;color:var(--ink);" vid="93">2.4M+</span><div style="font-family:var(--mono);font-size:0.58rem;color:var(--ink-dim);margin-top:0.1rem;" vid="94">ads indexed</div></div>
+                                <div style="border-top:1px solid var(--ink-faint);padding-top:0.6rem;" vid="95"><span style="font-family:var(--mono);font-size:1.1rem;font-weight:500;color:var(--ink);" vid="96">14K+</span><div style="font-family:var(--mono);font-size:0.58rem;color:var(--ink-dim);margin-top:0.1rem;" vid="97">brands tracked</div></div>
+                                <div style="border-top:1px solid var(--ink-faint);padding-top:0.6rem;" vid="98"><span style="font-family:var(--mono);font-size:1.1rem;font-weight:500;color:var(--ink);" vid="99">Daily</span><div style="font-family:var(--mono);font-size:0.58rem;color:var(--ink-dim);margin-top:0.1rem;" vid="100">refresh cadence</div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </section>
+
+            <section vid="101">
+                <div class="flex items-baseline justify-between mb-3" vid="102">
+                    <span class="font-mono text-[0.68rem] uppercase tracking-widest text-[var(--ink-dim)]" vid="103">Agent Access</span>
+                    <a href="#" class="font-mono text-[0.65rem] text-[var(--ink-dim)] border-b border-[var(--ink-faint)] pb-px tracking-wide hover:text-[var(--ink)] hover:border-[var(--ink)] transition-colors" vid="104">View docs →</a>
+                </div>
+                <p class="text-[0.9rem] leading-[1.65] text-[rgba(25,25,24,0.72)] max-w-lg mb-5 font-geist" vid="105">Three surfaces. One data layer. Agents retrieve real ad context at generation time — so output is accurate, grounded, and on-brand.</p>
+
+                <!-- Access method strip -->
+                <div class="agent-access-strip mb-6" vid="106">
+                    <div class="agent-access-item" vid="107">
+                        <span class="agent-access-key" vid="108">MCP</span>
+                        <span class="agent-access-val" vid="109">Native tool for Claude, GPT, Cursor</span>
+                    </div>
+                    <div class="agent-access-item" vid="110">
+                        <span class="agent-access-key" vid="111">API</span>
+                        <span class="agent-access-val" vid="112">REST endpoint, structured JSON</span>
+                    </div>
+                    <div class="agent-access-item" vid="113">
+                        <span class="agent-access-key" vid="114">CLI</span>
+                        <span class="agent-access-val" vid="115">mosaic pull --brand nike --limit 50</span>
+                    </div>
+                </div>
+                <div class="api-snippet" vid="116">
+                    <div class="api-snippet-bar" style="padding-bottom:0;" vid="117">
+                        <span class="api-dot" style="background:#ff5f57" vid="118"></span>
+                        <span class="api-dot" style="background:#febc2e" vid="119"></span>
+                        <span class="api-dot" style="background:#28c840" vid="120"></span>
+                        <div class="api-tabs" style="margin-left:0.75rem;flex:1;border-bottom:none;" id="apiTabs" vid="121">
+                            <button class="api-tab active" data-pane="request" onclick="switchTab(this,'request')" vid="122">Request</button>
+                            <button class="api-tab" data-pane="response" onclick="switchTab(this,'response')" vid="123">Response</button>
+                            <button class="api-tab" data-pane="schema" onclick="switchTab(this,'schema')" vid="124">Schema</button>
+                        </div>
+                    </div>
+                    <div class="api-pane active" id="pane-request" vid="125">
+                    <pre vid="126"><span class="token-comment" vid="127"># Retrieve competitor ads by brand</span>
+<span class="token-method" vid="128">curl</span> <span class="token-url" vid="129">https://api.mosaic.so/v1/ads</span> <span class="token-param" vid="130">\</span>
+  -H <span class="token-val" vid="131">"Authorization: Bearer &lt;token&gt;"</span> <span class="token-param" vid="132">\</span>
+  -d <span class="token-key" vid="133">brand</span>=<span class="token-val" vid="134">"nike"</span> <span class="token-param" vid="135">\</span>
+  -d <span class="token-key" vid="136">format</span>=<span class="token-val" vid="137">"video,image"</span> <span class="token-param" vid="138">\</span>
+  -d <span class="token-key" vid="139">limit</span>=<span class="token-val" vid="140">50</span></pre>
+                    </div>
+                    <div class="api-pane" id="pane-response" vid="141">
+                    <pre vid="142"><span class="token-comment" vid="143"># 200 OK — structured ad object</span>
+<span class="token-key" vid="144">{</span>
+  <span class="token-key" vid="145">"id"</span>: <span class="token-val" vid="146">"ad_8xkP2mNv"</span>,
+  <span class="token-key" vid="147">"brand"</span>: <span class="token-val" vid="148">"nike"</span>,
+  <span class="token-key" vid="149">"copy"</span>: <span class="token-val" vid="150">"Just Do It. Summer Edition."</span>,
+  <span class="token-key" vid="151">"hook"</span>: <span class="token-val" vid="152">"Built for the heat."</span>,
+  <span class="token-key" vid="153">"cta"</span>: <span class="token-val" vid="154">"Shop Now"</span>,
+  <span class="token-key" vid="155">"platform"</span>: <span class="token-val" vid="156">"meta"</span>,
+  <span class="token-key" vid="157">"format"</span>: <span class="token-val" vid="158">"video"</span>,
+  <span class="token-key" vid="159">"first_seen"</span>: <span class="token-val" vid="160">"2025-06-01"</span>,
+  <span class="token-key" vid="161">"creative_url"</span>: <span class="token-val" vid="162">"https://cdn.mosaic.so/…"</span>
+<span class="token-key" vid="163">}</span></pre>
+                    </div>
+                    <div class="api-pane" id="pane-schema" vid="164">
+                    <pre vid="165"><span class="token-comment" vid="166"># Ad object schema (TypeScript)</span>
+<span class="token-key" vid="167">type</span> <span class="token-url" vid="168">Ad</span> <span class="token-param" vid="169">=</span> <span class="token-key" vid="170">{</span>
+  id:           <span class="token-val" vid="171">string</span>       <span class="token-comment" vid="172">// unique ad identifier</span>
+  brand:        <span class="token-val" vid="173">string</span>       <span class="token-comment" vid="174">// normalized brand slug</span>
+  copy:         <span class="token-val" vid="175">string</span>       <span class="token-comment" vid="176">// full ad body text</span>
+  hook:         <span class="token-val" vid="177">string</span>       <span class="token-comment" vid="178">// opening line / hook</span>
+  cta:          <span class="token-val" vid="179">string</span>       <span class="token-comment" vid="180">// call to action text</span>
+  platform:     <span class="token-val" vid="181">Platform</span>     <span class="token-comment" vid="182">// meta | tiktok | youtube</span>
+  format:       <span class="token-val" vid="183">Format</span>       <span class="token-comment" vid="184">// video | image | carousel</span>
+  first_seen:   <span class="token-val" vid="185">ISODate</span>      <span class="token-comment" vid="186">// when first observed</span>
+  creative_url: <span class="token-val" vid="187">string</span>       <span class="token-comment" vid="188">// CDN asset URL</span>
+<span class="token-key" vid="189">}</span></pre>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testimonials -->
+            <section vid="190">
+                <span class="font-mono text-[0.68rem] uppercase tracking-widest text-[var(--ink-dim)] block mb-6" vid="191">What people are saying</span>
+                <div class="testimonial-grid" vid="192">
+                    <div class="testimonial-item" vid="193">
+                        <p class="testimonial-quote" vid="194">“Mosaic cut our competitive research time in half. We actually know what’s working in market before we brief creative.”</p>
+                        <div class="testimonial-meta" vid="195">
+                            <div class="testimonial-avatar" vid="196">SC</div>
+                            <div vid="197">
+                                <div class="testimonial-name" vid="198">Sarah Chen</div>
+                                <div class="testimonial-role" vid="199">Head of Growth</div>
+                            </div>
+                            <span class="testimonial-logo" vid="200">Ogilvy</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-item" vid="201">
+                        <p class="testimonial-quote" vid="202">“The corpus quality is unlike anything else we’ve used. Our copy agents finally have real signal to draw from.”</p>
+                        <div class="testimonial-meta" vid="203">
+                            <div class="testimonial-avatar" vid="204">MW</div>
+                            <div vid="205">
+                                <div class="testimonial-name" vid="206">Marcus Webb</div>
+                                <div class="testimonial-role" vid="207">AI Lead</div>
+                            </div>
+                            <span class="testimonial-logo" vid="208">Monks</span>
+                        </div>
+                    </div>
+                    <div class="testimonial-item" vid="209">
+                        <p class="testimonial-quote" vid="210">“Clean API, honest docs, fast support. Rare for a data product at this stage. We’re building our entire intel stack on it.”</p>
+                        <div class="testimonial-meta" vid="211">
+                            <div class="testimonial-avatar" vid="212">PN</div>
+                            <div vid="213">
+                                <div class="testimonial-name" vid="214">Priya Nair</div>
+                                <div class="testimonial-role" vid="215">Strategy Director</div>
+                            </div>
+                            <span class="testimonial-logo" vid="216">TBWA</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            
+            <section vid="217" style="margin-top: 0;">
+                <div class="flex justify-between items-baseline mb-5" vid="218">
+                    <span class="font-mono text-[0.68rem] uppercase tracking-widest text-[var(--ink-dim)]" vid="219">Blog</span>
+                    <a href="#" class="font-mono text-[0.65rem] text-[var(--ink-dim)] border-b border-[var(--ink-faint)] pb-px tracking-wide hover:text-[var(--ink)] hover:border-[var(--ink)] transition-colors" vid="220">All posts →</a>
+                </div>
+
+                <table class="w-full border-collapse" vid="221">
+                    <tbody vid="222">
+                        <tr class="border-t border-[var(--ink-faint)]" vid="223">
+                            <td class="py-4 font-mono text-[0.65rem] text-[var(--ink-dim)] pr-6 w-[90px] whitespace-nowrap" vid="224">Jun 2025</td>
+                            <td class="py-4 text-[0.84rem] font-medium text-[var(--ink)] pr-8" vid="225">
+                                <a href="#" class="hover:opacity-60 transition-opacity" vid="226">Why we started with ads: the case for domain-specific data</a>
+                            </td>
+                            <td class="py-4 text-right align-middle w-[100px]" vid="227">
+                                <span class="cat-badge cat-blog px-2 py-1 rounded-[2px] font-mono text-[0.6rem] uppercase tracking-wide" vid="228">Blog</span>
+                            </td>
+                        </tr>
+                        <tr class="border-t border-[var(--ink-faint)]" vid="229">
+                            <td class="py-4 font-mono text-[0.65rem] text-[var(--ink-dim)] pr-6 w-[90px] whitespace-nowrap" vid="230">May 2025</td>
+                            <td class="py-4 text-[0.84rem] font-medium text-[var(--ink)] pr-8" vid="231">
+                                <a href="#" class="hover:opacity-60 transition-opacity" vid="232">Introducing the v2.0 Ads Dataset Schema</a>
+                            </td>
+                            <td class="py-4 text-right align-middle w-[100px]" vid="233">
+                                <span class="cat-badge cat-changelog px-2 py-1 rounded-[2px] font-mono text-[0.6rem] uppercase tracking-wide" vid="234">Changelog</span>
+                            </td>
+                        </tr>
+                        <tr class="border-t border-[var(--ink-faint)]" vid="235">
+                            <td class="py-4 font-mono text-[0.65rem] text-[var(--ink-dim)] pr-6 w-[90px] whitespace-nowrap" vid="236">Apr 2025</td>
+                            <td class="py-4 text-[0.84rem] font-medium text-[var(--ink)] pr-8" vid="237">
+                                <a href="#" class="hover:opacity-60 transition-opacity" vid="238">Why we built our own tokenizer for ad creative</a>
+                            </td>
+                            <td class="py-4 text-right align-middle w-[100px]" vid="239">
+                                <span class="cat-badge cat-blog px-2 py-1 rounded-[2px] font-mono text-[0.6rem] uppercase tracking-wide" vid="240">Blog</span>
+                            </td>
+                        </tr>
+                        <tr class="border-t border-[var(--ink-faint)]" vid="241">
+                            <td class="py-4 font-mono text-[0.65rem] text-[var(--ink-dim)] pr-6 w-[90px] whitespace-nowrap" vid="242">Mar 2025</td>
+                            <td class="py-4 text-[0.84rem] font-medium text-[var(--ink)] pr-8" vid="243">
+                                <a href="#" class="hover:opacity-60 transition-opacity" vid="244">How AI agents use structured ad corpora for better copy generation</a>
+                            </td>
+                            <td class="py-4 text-right align-middle w-[100px]" vid="245">
+                                <span class="cat-badge cat-blog px-2 py-1 rounded-[2px] font-mono text-[0.6rem] uppercase tracking-wide" vid="246">Blog</span>
+                            </td>
+                        </tr>
+                        <tr class="border-t border-b border-[var(--ink-faint)]" vid="247">
+                            <td class="py-4 font-mono text-[0.65rem] text-[var(--ink-dim)] pr-6 w-[90px] whitespace-nowrap" vid="248">Feb 2025</td>
+                            <td class="py-4 text-[0.84rem] font-medium text-[var(--ink)] pr-8" vid="249">
+                                <a href="#" class="hover:opacity-60 transition-opacity" vid="250">Mosaic Ads: public beta now open</a>
+                            </td>
+                            <td class="py-4 text-right align-middle w-[100px]" vid="251">
+                                <span class="cat-badge cat-changelog px-2 py-1 rounded-[2px] font-mono text-[0.6rem] uppercase tracking-wide" vid="252">Changelog</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <footer class="pb-4 border-t border-[var(--ink-faint)] pt-10" vid="253">
+<div class="flex flex-wrap gap-6 justify-between items-center" vid="254">
+                    <div vid="255">
+                        <div class="font-geist font-semibold text-[0.95rem] tracking-tight mb-1" vid="256">Mosaic</div>
+                        <div class="font-mono text-[0.7rem] text-[var(--ink-dim)] tracking-wide mb-2" vid="257">
+                            Made with <span class="text-[#005A9C]" vid="258">♥</span> in LA
+                        </div>
+                        <div class="flex items-center gap-1.5 font-mono text-[0.68rem] text-[var(--ink-dim)]" vid="259">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#28C840] animate-pulse-green" vid="260"></span>
+                            All systems operational
+                        </div>
+                    </div>
+                    <div class="flex gap-8 font-mono text-[0.7rem] text-[var(--ink-dim)]" vid="261">
+                    <a href="#" class="hover:text-[var(--ink)] transition-colors" vid="262">Ads</a>
+                    <a href="#" class="hover:text-[var(--ink)] transition-colors" vid="263">Docs</a>
+                    <a href="#" class="hover:text-[var(--ink)] transition-colors" vid="264">Pricing</a>
+                        <a href="#" class="hover:text-[var(--ink)] transition-colors" vid="265">Contact</a>
+                    </div>
+                </div>
+            </footer>
+
+        </div>
+    </main>
+    <!-- /.layout-shell -->
+
+    <script vid="266">
+        lucide.createIcons();
+
+        function switchTab(btn, pane) {
+            const snippet = btn.closest('.api-snippet');
+            snippet.querySelectorAll('.api-tab').forEach(t => t.classList.remove('active'));
+            snippet.querySelectorAll('.api-pane').forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('pane-' + pane).classList.add('active');
+        }
+    </script>
+
+</body></html>

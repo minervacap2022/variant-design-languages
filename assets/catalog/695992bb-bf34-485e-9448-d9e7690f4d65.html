@@ -1,0 +1,1577 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">XHS Tech Background Generator</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@300;400;500;700&amp;display=swap" rel="stylesheet" vid="6">
+    <style vid="7">
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f0f0f;
+            color: #e5e5e5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .canvas-wrapper {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 3/4;
+            overflow: hidden;
+            border-radius: 2px;
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
+            background: #222;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        
+        .grain {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+            opacity: 0.08;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        .tech-border {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 20;
+            border: 1px solid rgba(128, 128, 128, 0.1);
+        }
+
+        .corner-mark {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-color: currentColor;
+            z-index: 30;
+        }
+        
+        .c-tl { top: 16px; left: 16px; border-top: 1px solid; border-left: 1px solid; }
+        .c-tr { top: 16px; right: 16px; border-top: 1px solid; border-right: 1px solid; }
+        .c-bl { bottom: 16px; left: 16px; border-bottom: 1px solid; border-left: 1px solid; }
+        .c-br { bottom: 16px; right: 16px; border-bottom: 1px solid; border-right: 1px solid; }
+
+        
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f0f0f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 3px;
+        }
+    </style>
+
+  <style type="text/css">
+*, ::before, ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}
+
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}/*
+! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com
+*//*
+1. Prevent padding and border from affecting element width. (https://github.com/mozdevs/cssremedy/issues/4)
+2. Allow adding a border to an element by just adding a border-width. (https://github.com/tailwindcss/tailwindcss/pull/116)
+*/
+
+*,
+::before,
+::after {
+  box-sizing: border-box; /* 1 */
+  border-width: 0; /* 2 */
+  border-style: solid; /* 2 */
+  border-color: #e5e7eb; /* 2 */
+}
+
+::before,
+::after {
+  --tw-content: '';
+}
+
+/*
+1. Use a consistent sensible line-height in all browsers.
+2. Prevent adjustments of font size after orientation changes in iOS.
+3. Use a more readable tab size.
+4. Use the user's configured `sans` font-family by default.
+5. Use the user's configured `sans` font-feature-settings by default.
+6. Use the user's configured `sans` font-variation-settings by default.
+7. Disable tap highlights on iOS
+*/
+
+html,
+:host {
+  line-height: 1.5; /* 1 */
+  -webkit-text-size-adjust: 100%; /* 2 */
+  -moz-tab-size: 4; /* 3 */
+  tab-size: 4; /* 3 */
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; /* 4 */
+  font-feature-settings: normal; /* 5 */
+  font-variation-settings: normal; /* 6 */
+  -webkit-tap-highlight-color: transparent; /* 7 */
+}
+
+/*
+1. Remove the margin in all browsers.
+2. Inherit line-height from `html` so users can set them as a class directly on the `html` element.
+*/
+
+body {
+  margin: 0; /* 1 */
+  line-height: inherit; /* 2 */
+}
+
+/*
+1. Add the correct height in Firefox.
+2. Correct the inheritance of border color in Firefox. (https://bugzilla.mozilla.org/show_bug.cgi?id=190655)
+3. Ensure horizontal rules are visible by default.
+*/
+
+hr {
+  height: 0; /* 1 */
+  color: inherit; /* 2 */
+  border-top-width: 1px; /* 3 */
+}
+
+/*
+Add the correct text decoration in Chrome, Edge, and Safari.
+*/
+
+abbr:where([title]) {
+  text-decoration: underline dotted;
+}
+
+/*
+Remove the default font size and weight for headings.
+*/
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/*
+Reset links to optimize for opt-in styling instead of opt-out.
+*/
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+/*
+Add the correct font weight in Edge and Safari.
+*/
+
+b,
+strong {
+  font-weight: bolder;
+}
+
+/*
+1. Use the user's configured `mono` font-family by default.
+2. Use the user's configured `mono` font-feature-settings by default.
+3. Use the user's configured `mono` font-variation-settings by default.
+4. Correct the odd `em` font sizing in all browsers.
+*/
+
+code,
+kbd,
+samp,
+pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; /* 1 */
+  font-feature-settings: normal; /* 2 */
+  font-variation-settings: normal; /* 3 */
+  font-size: 1em; /* 4 */
+}
+
+/*
+Add the correct font size in all browsers.
+*/
+
+small {
+  font-size: 80%;
+}
+
+/*
+Prevent `sub` and `sup` elements from affecting the line height in all browsers.
+*/
+
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+sup {
+  top: -0.5em;
+}
+
+/*
+1. Remove text indentation from table contents in Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=999088, https://bugs.webkit.org/show_bug.cgi?id=201297)
+2. Correct table border color inheritance in all Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=935729, https://bugs.webkit.org/show_bug.cgi?id=195016)
+3. Remove gaps between table borders by default.
+*/
+
+table {
+  text-indent: 0; /* 1 */
+  border-color: inherit; /* 2 */
+  border-collapse: collapse; /* 3 */
+}
+
+/*
+1. Change the font styles in all browsers.
+2. Remove the margin in Firefox and Safari.
+3. Remove default padding in all browsers.
+*/
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: inherit; /* 1 */
+  font-feature-settings: inherit; /* 1 */
+  font-variation-settings: inherit; /* 1 */
+  font-size: 100%; /* 1 */
+  font-weight: inherit; /* 1 */
+  line-height: inherit; /* 1 */
+  letter-spacing: inherit; /* 1 */
+  color: inherit; /* 1 */
+  margin: 0; /* 2 */
+  padding: 0; /* 3 */
+}
+
+/*
+Remove the inheritance of text transform in Edge and Firefox.
+*/
+
+button,
+select {
+  text-transform: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Remove default button styles.
+*/
+
+button,
+input:where([type='button']),
+input:where([type='reset']),
+input:where([type='submit']) {
+  -webkit-appearance: button; /* 1 */
+  background-color: transparent; /* 2 */
+  background-image: none; /* 2 */
+}
+
+/*
+Use the modern Firefox focus style for all focusable elements.
+*/
+
+:-moz-focusring {
+  outline: auto;
+}
+
+/*
+Remove the additional `:invalid` styles in Firefox. (https://github.com/mozilla/gecko-dev/blob/2f9eacd9d3d995c937b4251a5557d95d494c9be1/layout/style/res/forms.css#L728-L737)
+*/
+
+:-moz-ui-invalid {
+  box-shadow: none;
+}
+
+/*
+Add the correct vertical alignment in Chrome and Firefox.
+*/
+
+progress {
+  vertical-align: baseline;
+}
+
+/*
+Correct the cursor style of increment and decrement buttons in Safari.
+*/
+
+::-webkit-inner-spin-button,
+::-webkit-outer-spin-button {
+  height: auto;
+}
+
+/*
+1. Correct the odd appearance in Chrome and Safari.
+2. Correct the outline style in Safari.
+*/
+
+[type='search'] {
+  -webkit-appearance: textfield; /* 1 */
+  outline-offset: -2px; /* 2 */
+}
+
+/*
+Remove the inner padding in Chrome and Safari on macOS.
+*/
+
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Change font properties to `inherit` in Safari.
+*/
+
+::-webkit-file-upload-button {
+  -webkit-appearance: button; /* 1 */
+  font: inherit; /* 2 */
+}
+
+/*
+Add the correct display in Chrome and Safari.
+*/
+
+summary {
+  display: list-item;
+}
+
+/*
+Removes the default spacing and border for appropriate elements.
+*/
+
+blockquote,
+dl,
+dd,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+hr,
+figure,
+p,
+pre {
+  margin: 0;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+ol,
+ul,
+menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+Reset default styling for dialogs.
+*/
+dialog {
+  padding: 0;
+}
+
+/*
+Prevent resizing textareas horizontally by default.
+*/
+
+textarea {
+  resize: vertical;
+}
+
+/*
+1. Reset the default placeholder opacity in Firefox. (https://github.com/tailwindlabs/tailwindcss/issues/3300)
+2. Set the default placeholder color to the user's configured gray 400 color.
+*/
+
+input::placeholder,
+textarea::placeholder {
+  opacity: 1; /* 1 */
+  color: #9ca3af; /* 2 */
+}
+
+/*
+Set the default cursor for buttons.
+*/
+
+button,
+[role="button"] {
+  cursor: pointer;
+}
+
+/*
+Make sure disabled buttons don't get the pointer cursor.
+*/
+:disabled {
+  cursor: default;
+}
+
+/*
+1. Make replaced elements `display: block` by default. (https://github.com/mozdevs/cssremedy/issues/14)
+2. Add `vertical-align: middle` to align replaced elements more sensibly by default. (https://github.com/jensimmons/cssremedy/issues/14#issuecomment-634934210)
+   This can trigger a poorly considered lint error in some tools but is included by design.
+*/
+
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block; /* 1 */
+  vertical-align: middle; /* 2 */
+}
+
+/*
+Constrain images and videos to the parent width and preserve their intrinsic aspect ratio. (https://github.com/mozdevs/cssremedy/issues/14)
+*/
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Make elements with the HTML hidden attribute stay hidden by default */
+[hidden]:where(:not([hidden="until-found"])) {
+  display: none;
+}
+.pointer-events-none {
+  pointer-events: none;
+}
+.absolute {
+  position: absolute;
+}
+.relative {
+  position: relative;
+}
+.sticky {
+  position: sticky;
+}
+.inset-0 {
+  inset: 0px;
+}
+.bottom-0 {
+  bottom: 0px;
+}
+.left-0 {
+  left: 0px;
+}
+.left-1\/2 {
+  left: 50%;
+}
+.left-8 {
+  left: 2rem;
+}
+.right-0 {
+  right: 0px;
+}
+.top-0 {
+  top: 0px;
+}
+.top-1\/2 {
+  top: 50%;
+}
+.top-\[20\%\] {
+  top: 20%;
+}
+.z-20 {
+  z-index: 20;
+}
+.z-50 {
+  z-index: 50;
+}
+.mb-2 {
+  margin-bottom: 0.5rem;
+}
+.mb-3 {
+  margin-bottom: 0.75rem;
+}
+.mb-4 {
+  margin-bottom: 1rem;
+}
+.mt-1 {
+  margin-top: 0.25rem;
+}
+.mt-3 {
+  margin-top: 0.75rem;
+}
+.block {
+  display: block;
+}
+.flex {
+  display: flex;
+}
+.grid {
+  display: grid;
+}
+.hidden {
+  display: none;
+}
+.h-1 {
+  height: 0.25rem;
+}
+.h-1\/2 {
+  height: 50%;
+}
+.h-2 {
+  height: 0.5rem;
+}
+.h-2\/3 {
+  height: 66.666667%;
+}
+.h-3 {
+  height: 0.75rem;
+}
+.h-32 {
+  height: 8rem;
+}
+.h-4 {
+  height: 1rem;
+}
+.h-5 {
+  height: 1.25rem;
+}
+.h-8 {
+  height: 2rem;
+}
+.h-full {
+  height: 100%;
+}
+.h-px {
+  height: 1px;
+}
+.min-h-screen {
+  min-height: 100vh;
+}
+.w-1 {
+  width: 0.25rem;
+}
+.w-2 {
+  width: 0.5rem;
+}
+.w-32 {
+  width: 8rem;
+}
+.w-4 {
+  width: 1rem;
+}
+.w-full {
+  width: 100%;
+}
+.w-px {
+  width: 1px;
+}
+.max-w-2xl {
+  max-width: 42rem;
+}
+.max-w-\[200px\] {
+  max-width: 200px;
+}
+.-translate-x-1\/2 {
+  --tw-translate-x: -50%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.-translate-y-1\/2 {
+  --tw-translate-y: -50%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+@keyframes pulse {
+
+  50% {
+    opacity: .5;
+  }
+}
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+.grid-cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.flex-col {
+  flex-direction: column;
+}
+.items-start {
+  align-items: flex-start;
+}
+.items-end {
+  align-items: flex-end;
+}
+.items-center {
+  align-items: center;
+}
+.justify-center {
+  justify-content: center;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.gap-0\.5 {
+  gap: 0.125rem;
+}
+.gap-1 {
+  gap: 0.25rem;
+}
+.gap-2 {
+  gap: 0.5rem;
+}
+.gap-4 {
+  gap: 1rem;
+}
+.space-y-12 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(3rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(3rem * var(--tw-space-y-reverse));
+}
+.rounded {
+  border-radius: 0.25rem;
+}
+.rounded-full {
+  border-radius: 9999px;
+}
+.border {
+  border-width: 1px;
+}
+.border-b {
+  border-bottom-width: 1px;
+}
+.border-t {
+  border-top-width: 1px;
+}
+.border-black\/10 {
+  border-color: rgb(0 0 0 / 0.1);
+}
+.border-black\/30 {
+  border-color: rgb(0 0 0 / 0.3);
+}
+.border-gray-800 {
+  --tw-border-opacity: 1;
+  border-color: rgb(31 41 55 / var(--tw-border-opacity, 1));
+}
+.border-white\/10 {
+  border-color: rgb(255 255 255 / 0.1);
+}
+.border-white\/20 {
+  border-color: rgb(255 255 255 / 0.2);
+}
+.bg-\[\#0f0f0f\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(15 15 15 / var(--tw-bg-opacity, 1));
+}
+.bg-black {
+  --tw-bg-opacity: 1;
+  background-color: rgb(0 0 0 / var(--tw-bg-opacity, 1));
+}
+.bg-black\/20 {
+  background-color: rgb(0 0 0 / 0.2);
+}
+.bg-black\/40 {
+  background-color: rgb(0 0 0 / 0.4);
+}
+.bg-green-500 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(34 197 94 / var(--tw-bg-opacity, 1));
+}
+.bg-white {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+}
+.bg-white\/50 {
+  background-color: rgb(255 255 255 / 0.5);
+}
+.bg-opacity-80 {
+  --tw-bg-opacity: 0.8;
+}
+.bg-gradient-to-b {
+  background-image: linear-gradient(to bottom, var(--tw-gradient-stops));
+}
+.bg-gradient-to-r {
+  background-image: linear-gradient(to right, var(--tw-gradient-stops));
+}
+.from-transparent {
+  --tw-gradient-from: transparent var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(0 0 0 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+.from-white {
+  --tw-gradient-from: #fff var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(255 255 255 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+.via-white\/30 {
+  --tw-gradient-to: rgb(255 255 255 / 0)  var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), rgb(255 255 255 / 0.3) var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+.to-gray-700 {
+  --tw-gradient-to: #374151 var(--tw-gradient-to-position);
+}
+.to-transparent {
+  --tw-gradient-to: transparent var(--tw-gradient-to-position);
+}
+.bg-clip-text {
+  background-clip: text;
+}
+.p-6 {
+  padding: 1.5rem;
+}
+.p-8 {
+  padding: 2rem;
+}
+.px-1 {
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
+}
+.px-1\.5 {
+  padding-left: 0.375rem;
+  padding-right: 0.375rem;
+}
+.px-2 {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+.px-6 {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+.py-0\.5 {
+  padding-top: 0.125rem;
+  padding-bottom: 0.125rem;
+}
+.py-1 {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+.py-8 {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+.pb-2 {
+  padding-bottom: 0.5rem;
+}
+.pb-24 {
+  padding-bottom: 6rem;
+}
+.pb-4 {
+  padding-bottom: 1rem;
+}
+.pt-4 {
+  padding-top: 1rem;
+}
+.text-center {
+  text-align: center;
+}
+.text-right {
+  text-align: right;
+}
+.font-serif {
+  font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+}
+.text-2xl {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+.text-3xl {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+}
+.text-5xl {
+  font-size: 3rem;
+  line-height: 1;
+}
+.text-\[10px\] {
+  font-size: 10px;
+}
+.text-\[9px\] {
+  font-size: 9px;
+}
+.text-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.text-xl {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+.text-xs {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+.font-bold {
+  font-weight: 700;
+}
+.font-light {
+  font-weight: 300;
+}
+.font-medium {
+  font-weight: 500;
+}
+.uppercase {
+  text-transform: uppercase;
+}
+.italic {
+  font-style: italic;
+}
+.leading-tight {
+  line-height: 1.25;
+}
+.tracking-\[0\.4em\] {
+  letter-spacing: 0.4em;
+}
+.tracking-tight {
+  letter-spacing: -0.025em;
+}
+.tracking-tighter {
+  letter-spacing: -0.05em;
+}
+.tracking-wide {
+  letter-spacing: 0.025em;
+}
+.tracking-widest {
+  letter-spacing: 0.1em;
+}
+.text-black {
+  --tw-text-opacity: 1;
+  color: rgb(0 0 0 / var(--tw-text-opacity, 1));
+}
+.text-black\/40 {
+  color: rgb(0 0 0 / 0.4);
+}
+.text-gray-300 {
+  --tw-text-opacity: 1;
+  color: rgb(209 213 219 / var(--tw-text-opacity, 1));
+}
+.text-gray-500 {
+  --tw-text-opacity: 1;
+  color: rgb(107 114 128 / var(--tw-text-opacity, 1));
+}
+.text-gray-600 {
+  --tw-text-opacity: 1;
+  color: rgb(75 85 99 / var(--tw-text-opacity, 1));
+}
+.text-transparent {
+  color: transparent;
+}
+.text-white {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}
+.text-white\/40 {
+  color: rgb(255 255 255 / 0.4);
+}
+.text-white\/50 {
+  color: rgb(255 255 255 / 0.5);
+}
+.antialiased {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.opacity-20 {
+  opacity: 0.2;
+}
+.opacity-40 {
+  opacity: 0.4;
+}
+.opacity-50 {
+  opacity: 0.5;
+}
+.opacity-60 {
+  opacity: 0.6;
+}
+.opacity-70 {
+  opacity: 0.7;
+}
+.opacity-80 {
+  opacity: 0.8;
+}
+.opacity-90 {
+  opacity: 0.9;
+}
+.mix-blend-multiply {
+  mix-blend-mode: multiply;
+}
+.filter {
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+.backdrop-blur-md {
+  --tw-backdrop-blur: blur(12px);
+  -webkit-backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+  backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+}
+.transition-colors {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.hover\:text-white:hover {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}
+@media (min-width: 640px) {
+
+  .sm\:block {
+    display: block;
+  }
+}* {
+      -ms-overflow-style: none !important;
+      scrollbar-width: none !important;
+    }
+
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+  </style></head>
+<body class="min-h-screen w-full flex flex-col items-center" vid="8">
+
+    
+    <header class="w-full max-w-2xl px-6 py-8 flex justify-between items-end border-b border-white/10 bg-[#0f0f0f] sticky top-0 z-50 backdrop-blur-md bg-opacity-80" vid="9">
+        <div vid="10">
+            <div class="flex items-center gap-2 mb-2" vid="11">
+                <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse" vid="12"></div>
+                <span class="mono text-[10px] text-gray-500 tracking-widest uppercase" vid="13">System_Online // V.4.0.1</span>
+            </div>
+            <h1 class="text-xl font-medium tracking-tight text-white" vid="14">XHS Tech Assets</h1>
+            <p class="text-xs text-gray-500 mt-1 max-w-[200px]" vid="15">Generative abstract backgrounds. Ratio 3:4.</p>
+        </div>
+        <div class="text-right hidden sm:block" vid="16">
+            <div class="mono text-[10px] text-gray-600" vid="17">BATCH_ID</div>
+            <div class="mono text-xs text-white" vid="18">#8829_A</div>
+        </div>
+    </header>
+
+    
+    <main class="w-full max-w-2xl p-6 space-y-12 pb-24" vid="19">
+
+        
+        <div class="group" vid="20">
+            <div class="flex justify-between items-end mb-3 px-1" vid="21">
+                <h2 class="mono text-xs font-bold text-white flex items-center gap-2" vid="22">
+                    <span class="text-gray-600" vid="23">01</span>
+                    NEURAL_NETWORK
+                </h2>
+                <span class="mono text-[10px] text-gray-500 border border-gray-800 px-1.5 py-0.5 rounded" vid="24">LIGHT_MODE</span>
+            </div>
+            
+            <div class="canvas-wrapper" vid="25">
+                <canvas id="canvas-1" width="1200" height="1600" vid="26"></canvas>
+                <div class="grain mix-blend-multiply" vid="27"></div>
+                
+                
+                <div class="absolute inset-0 p-8 flex flex-col justify-between pointer-events-none z-20 text-black" vid="28">
+                    <div class="flex justify-between items-start opacity-70" vid="29">
+                        <div class="mono text-[10px] leading-tight" vid="30">
+                            FIG. 1.0 // NODES<br vid="31">
+                            LATENCY: 12ms
+                        </div>
+                        <div class="w-4 h-4 border border-black/30 rounded-full flex items-center justify-center" vid="32">
+                            <div class="w-1 h-1 bg-black rounded-full" vid="33"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-between items-end" vid="34">
+                        <div class="mono text-[10px] opacity-50" vid="35">
+                            X: 882.12<br vid="36">
+                            Y: 102.33
+                        </div>
+                        <div class="text-3xl font-bold tracking-tighter opacity-80" vid="37">01</div>
+                    </div>
+                </div>
+                
+                
+                <div class="corner-mark c-tl text-black/40" vid="38"></div>
+                <div class="corner-mark c-tr text-black/40" vid="39"></div>
+                <div class="corner-mark c-bl text-black/40" vid="40"></div>
+                <div class="corner-mark c-br text-black/40" vid="41"></div>
+            </div>
+
+            <div class="mt-3 flex justify-between items-center text-gray-500" vid="42">
+                <div class="mono text-[10px]" vid="43">1200 x 1600 px</div>
+                <button onclick="downloadCanvas('canvas-1', 'xhs_tech_01.png')" class="mono text-[10px] hover:text-white transition-colors flex items-center gap-1" vid="44">
+                    [ DOWNLOAD_PNG ]
+                </button>
+            </div>
+        </div>
+
+        
+        <div class="group" vid="45">
+            <div class="flex justify-between items-end mb-3 px-1" vid="46">
+                <h2 class="mono text-xs font-bold text-white flex items-center gap-2" vid="47">
+                    <span class="text-gray-600" vid="48">02</span>
+                    TOPOGRAPHY_MAP
+                </h2>
+                <span class="mono text-[10px] text-gray-500 border border-gray-800 px-1.5 py-0.5 rounded" vid="49">LIGHT_MODE</span>
+            </div>
+            
+            <div class="canvas-wrapper" vid="50">
+                <canvas id="canvas-2" width="1200" height="1600" vid="51"></canvas>
+                <div class="grain mix-blend-multiply" vid="52"></div>
+
+                <div class="absolute inset-0 p-8 flex flex-col justify-between pointer-events-none z-20 text-black" vid="53">
+                     <div class="w-full border-b border-black/10 pb-4 flex justify-between items-center" vid="54">
+                        <span class="mono text-[10px] tracking-widest" vid="55">FREQ_MOD</span>
+                        <div class="flex gap-0.5" vid="56">
+                            <div class="w-1 h-3 bg-black/20" vid="57"></div>
+                            <div class="w-1 h-5 bg-black" vid="58"></div>
+                            <div class="w-1 h-2 bg-black/40" vid="59"></div>
+                        </div>
+                    </div>
+
+                    <div class="absolute top-1/2 left-8 -translate-y-1/2 flex flex-col gap-1 opacity-40" vid="60">
+                         <div class="w-1 h-1 bg-black rounded-full" vid="61"></div>
+                         <div class="w-1 h-1 bg-black rounded-full" vid="62"></div>
+                         <div class="w-1 h-1 bg-black rounded-full" vid="63"></div>
+                    </div>
+
+                    <div class="flex justify-between items-end border-t border-black/10 pt-4" vid="64">
+                        <h2 class="text-2xl font-light tracking-tighter opacity-80" vid="65">SURFACE<br vid="66">SCAN</h2>
+                        <div class="mono text-[9px] text-right opacity-60" vid="67">
+                            SECTOR 7<br vid="68">
+                            ELEVATION: +200
+                        </div>
+                    </div>
+                </div>
+
+                <div class="corner-mark c-tl text-black/40" vid="69"></div>
+                <div class="corner-mark c-tr text-black/40" vid="70"></div>
+                <div class="corner-mark c-bl text-black/40" vid="71"></div>
+                <div class="corner-mark c-br text-black/40" vid="72"></div>
+            </div>
+
+            <div class="mt-3 flex justify-between items-center text-gray-500" vid="73">
+                <div class="mono text-[10px]" vid="74">1200 x 1600 px</div>
+                <button onclick="downloadCanvas('canvas-2', 'xhs_tech_02.png')" class="mono text-[10px] hover:text-white transition-colors flex items-center gap-1" vid="75">
+                    [ DOWNLOAD_PNG ]
+                </button>
+            </div>
+        </div>
+
+        
+        <div class="group" vid="76">
+            <div class="flex justify-between items-end mb-3 px-1" vid="77">
+                <h2 class="mono text-xs font-bold text-white flex items-center gap-2" vid="78">
+                    <span class="text-gray-600" vid="79">03</span>
+                    VOID_PARTICLES
+                </h2>
+                <span class="mono text-[10px] text-gray-500 border border-gray-800 px-1.5 py-0.5 rounded" vid="80">DARK_MODE</span>
+            </div>
+            
+            <div class="canvas-wrapper" vid="81">
+                <canvas id="canvas-3" width="1200" height="1600" vid="82"></canvas>
+                <div class="grain opacity-20" vid="83"></div>
+
+                <div class="absolute inset-0 p-8 flex flex-col justify-between pointer-events-none z-20 text-white" vid="84">
+                    <div class="flex justify-between items-start" vid="85">
+                        <div class="text-3xl font-serif italic tracking-wide opacity-90" vid="86">Flow</div>
+                        <div class="mono text-[10px] text-white/50 border border-white/20 px-2 py-1" vid="87">
+                            REC ●
+                        </div>
+                    </div>
+
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 border border-white/10 rounded-full flex items-center justify-center" vid="88">
+                        <div class="w-1 h-1 bg-white" vid="89"></div>
+                        <div class="absolute top-0 w-px h-2 bg-white/50" vid="90"></div>
+                        <div class="absolute bottom-0 w-px h-2 bg-white/50" vid="91"></div>
+                        <div class="absolute left-0 w-2 h-px bg-white/50" vid="92"></div>
+                        <div class="absolute right-0 w-2 h-px bg-white/50" vid="93"></div>
+                    </div>
+
+                    <div class="w-full" vid="94">
+                        <div class="w-full h-px bg-gradient-to-r from-transparent via-white/30 to-transparent mb-4" vid="95"></div>
+                        <div class="flex justify-between text-[10px] mono text-white/40" vid="96">
+                            <span vid="97">DATA_STREAM_03</span>
+                            <span vid="98">BUFFER_SIZE: 1024</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="corner-mark c-tl text-white/40" vid="99"></div>
+                <div class="corner-mark c-tr text-white/40" vid="100"></div>
+                <div class="corner-mark c-bl text-white/40" vid="101"></div>
+                <div class="corner-mark c-br text-white/40" vid="102"></div>
+            </div>
+
+            <div class="mt-3 flex justify-between items-center text-gray-500" vid="103">
+                <div class="mono text-[10px]" vid="104">1200 x 1600 px</div>
+                <button onclick="downloadCanvas('canvas-3', 'xhs_tech_03.png')" class="mono text-[10px] hover:text-white transition-colors flex items-center gap-1" vid="105">
+                    [ DOWNLOAD_PNG ]
+                </button>
+            </div>
+        </div>
+
+        
+        <div class="group" vid="106">
+            <div class="flex justify-between items-end mb-3 px-1" vid="107">
+                <h2 class="mono text-xs font-bold text-white flex items-center gap-2" vid="108">
+                    <span class="text-gray-600" vid="109">04</span>
+                    CYBER_METRICS
+                </h2>
+                <span class="mono text-[10px] text-gray-500 border border-gray-800 px-1.5 py-0.5 rounded" vid="110">DARK_MODE</span>
+            </div>
+            
+            <div class="canvas-wrapper" vid="111">
+                <canvas id="canvas-4" width="1200" height="1600" vid="112"></canvas>
+                <div class="grain opacity-20" vid="113"></div>
+
+                <div class="absolute inset-0 p-8 flex flex-col justify-between pointer-events-none z-20 text-gray-300" vid="114">
+                    <div class="grid grid-cols-3 gap-4 text-[9px] mono uppercase border-b border-white/10 pb-2" vid="115">
+                        <div vid="116">SYS.OP</div>
+                        <div class="text-center" vid="117">MEM.99%</div>
+                        <div class="text-right" vid="118">NET.ON</div>
+                    </div>
+
+                    <div class="absolute top-[20%] left-8" vid="119">
+                        <h1 class="text-5xl font-bold tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-700" vid="120">GRID</h1>
+                        <p class="text-sm tracking-[0.4em] uppercase mt-1 text-gray-500" vid="121">System</p>
+                    </div>
+
+                    <div class="flex items-end justify-between" vid="122">
+                         <div class="flex gap-1 h-8 items-end opacity-60" vid="123">
+                            <div class="w-1 h-full bg-white" vid="124"></div>
+                            <div class="w-px h-2/3 bg-white" vid="125"></div>
+                            <div class="w-2 h-1/2 bg-white" vid="126"></div>
+                            <div class="w-px h-full bg-white" vid="127"></div>
+                        </div>
+                        <div class="text-right" vid="128">
+                            <div class="mono text-[9px] text-gray-500" vid="129">COORDINATES</div>
+                            <div class="mono text-xs" vid="130">N 34° 03'</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="corner-mark c-tl text-white/40" vid="131"></div>
+                <div class="corner-mark c-tr text-white/40" vid="132"></div>
+                <div class="corner-mark c-bl text-white/40" vid="133"></div>
+                <div class="corner-mark c-br text-white/40" vid="134"></div>
+            </div>
+
+            <div class="mt-3 flex justify-between items-center text-gray-500" vid="135">
+                <div class="mono text-[10px]" vid="136">1200 x 1600 px</div>
+                <button onclick="downloadCanvas('canvas-4', 'xhs_tech_04.png')" class="mono text-[10px] hover:text-white transition-colors flex items-center gap-1" vid="137">
+                    [ DOWNLOAD_PNG ]
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    
+    <footer class="w-full border-t border-white/10 py-8 bg-[#0f0f0f] text-center" vid="138">
+        <p class="mono text-[10px] text-gray-600" vid="139">GENERATED FOR XIAOHONGSHU // 2024</p>
+    </footer>
+
+    <script vid="140">
+        const rand = (min, max) => Math.random() * (max - min) + min;
+        const randInt = (min, max) => Math.floor(Math.random() * (max - min) + min);
+
+        
+        function renderDesign1() {
+            const canvas = document.getElementById('canvas-1');
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+
+            
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, w, h);
+
+            
+            ctx.strokeStyle = '#f5f5f5';
+            ctx.lineWidth = 1;
+            const gridSize = 100;
+            for(let x=0; x<w; x+=gridSize) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,h); ctx.stroke(); }
+            for(let y=0; y<h; y+=gridSize) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke(); }
+
+            
+            const cx = w/2;
+            const cy = h/2;
+            const nodes = [];
+            const count = 150; 
+            const maxDist = 350;
+
+            for(let i=0; i<count; i++) {
+                const angle = rand(0, Math.PI * 2);
+                const r = rand(0, maxDist) * Math.sqrt(rand(0, 1)); 
+                const x = cx + Math.cos(angle) * r;
+                const y = cy + Math.sin(angle) * r;
+                nodes.push({x, y});
+            }
+
+            
+            ctx.strokeStyle = 'rgba(0,0,0,0.1)';
+            ctx.lineWidth = 0.8;
+            for(let i=0; i<nodes.length; i++) {
+                for(let j=i+1; j<nodes.length; j++) {
+                    const d = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y);
+                    if(d < 70) {
+                        ctx.beginPath();
+                        ctx.moveTo(nodes[i].x, nodes[i].y);
+                        ctx.lineTo(nodes[j].x, nodes[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            
+            ctx.fillStyle = '#111';
+            nodes.forEach(n => {
+                ctx.beginPath();
+                ctx.arc(n.x, n.y, rand(1.5, 3), 0, Math.PI*2);
+                ctx.fill();
+            });
+
+            
+            ctx.strokeStyle = '#333';
+            ctx.lineWidth = 1;
+            ctx.setLineDash([4, 8]);
+            ctx.beginPath();
+            ctx.arc(cx, cy, 400, 0, Math.PI*2);
+            ctx.stroke();
+            ctx.setLineDash([]);
+        }
+
+        
+        function renderDesign2() {
+            const canvas = document.getElementById('canvas-2');
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+
+            ctx.fillStyle = '#f8f9fa';
+            ctx.fillRect(0, 0, w, h);
+
+            ctx.lineWidth = 1.2;
+            const numLines = 60;
+            const spacing = 15;
+            const startY = h * 0.25;
+
+            for(let i=0; i<numLines; i++) {
+                const yBase = startY + i * spacing;
+                
+                ctx.beginPath();
+                ctx.strokeStyle = `rgba(0,0,0,${Math.max(0.1, 1 - i/numLines)})`;
+                
+                for(let x=0; x<=w; x+=10) {
+                    const nx = x * 0.005;
+                    const ny = i * 0.1;
+                    
+                    
+                    const n = Math.sin(nx * 3 + ny) * Math.cos(nx * 5) * 60;
+                    
+                    
+                    const centerFactor = Math.exp(-Math.pow((x - w/2)/400, 2));
+                    
+                    const y = yBase - n * centerFactor;
+                    
+                    if(x===0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+            }
+
+            
+            ctx.strokeStyle = 'rgba(0,0,0,0.1)';
+            ctx.setLineDash([2, 4]);
+            ctx.beginPath();
+            ctx.moveTo(w/2, 100); ctx.lineTo(w/2, h-100);
+            ctx.moveTo(w/4, 200); ctx.lineTo(w/4, h-200);
+            ctx.moveTo(w*0.75, 200); ctx.lineTo(w*0.75, h-200);
+            ctx.stroke();
+            ctx.setLineDash([]);
+        }
+
+        
+        function renderDesign3() {
+            const canvas = document.getElementById('canvas-3');
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+
+            ctx.fillStyle = '#050505';
+            ctx.fillRect(0, 0, w, h);
+
+            const cx = w/2;
+            const cy = h/2;
+            const particles = 4000;
+
+            
+            const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, w*0.8);
+            g.addColorStop(0, '#111');
+            g.addColorStop(1, '#000');
+            ctx.fillStyle = g;
+            ctx.fillRect(0,0,w,h);
+
+            
+            for(let i=0; i<particles; i++) {
+                let x = rand(0, w);
+                let y = rand(0, h);
+                
+                
+                const dx = x - cx;
+                const dy = y - cy;
+                const dist = Math.sqrt(dx*dx + dy*dy);
+                const angle = Math.atan2(dy, dx);
+                
+                const spiral = angle + dist * 0.005;
+                
+                
+                const rx = x + Math.cos(spiral) * 20;
+                const ry = y + Math.sin(spiral) * 20;
+                
+                const alpha = rand(0.1, 0.8) * Math.max(0, 1 - dist/(w*0.6));
+                
+                ctx.fillStyle = `rgba(255, 255, 255, ${alpha})`;
+                const size = rand(0.5, 1.5);
+                ctx.fillRect(rx, ry, size, size);
+            }
+
+            
+            ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.arc(cx, cy, 300, 0, Math.PI*2);
+            ctx.stroke();
+            
+            ctx.beginPath();
+            ctx.moveTo(cx-320, cy); ctx.lineTo(cx-280, cy);
+            ctx.moveTo(cx+320, cy); ctx.lineTo(cx+280, cy);
+            ctx.moveTo(cx, cy-320); ctx.lineTo(cx, cy-280);
+            ctx.moveTo(cx, cy+320); ctx.lineTo(cx, cy+280);
+            ctx.stroke();
+        }
+
+        
+        function renderDesign4() {
+            const canvas = document.getElementById('canvas-4');
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+
+            ctx.fillStyle = '#080808';
+            ctx.fillRect(0, 0, w, h);
+
+            
+            ctx.strokeStyle = '#222';
+            ctx.lineWidth = 1;
+            const horizon = h * 0.6;
+            
+            
+            for(let x=-w; x<w*2; x+=80) {
+                ctx.beginPath();
+                ctx.moveTo(x, h);
+                ctx.lineTo(w/2, h*0.3); 
+                ctx.stroke();
+            }
+            
+            
+            for(let y=h*0.3; y<h; y+= Math.pow((y)/20, 1.4)) {
+                 ctx.beginPath();
+                 ctx.moveTo(0, y);
+                 ctx.lineTo(w, y);
+                 ctx.stroke();
+            }
+            
+            
+            const cx = w/2;
+            const cy = h/2;
+            const r = 350;
+
+            
+            ctx.fillStyle = 'rgba(8,8,8,0.9)';
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI*2);
+            ctx.fill();
+
+            
+            ctx.strokeStyle = '#fff';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.arc(cx, cy, r, 0, Math.PI*2);
+            ctx.stroke();
+
+            
+            ctx.strokeStyle = '#444';
+            ctx.setLineDash([10, 15]);
+            ctx.beginPath();
+            ctx.arc(cx, cy, r - 40, 0, Math.PI*2);
+            ctx.stroke();
+            
+            ctx.strokeStyle = '#333';
+            ctx.setLineDash([2, 5]);
+            ctx.beginPath();
+            ctx.arc(cx, cy, r - 80, 0, Math.PI*2);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            
+            ctx.strokeStyle = 'rgba(255,255,255,0.3)';
+            ctx.beginPath();
+            ctx.moveTo(cx - r - 20, cy); ctx.lineTo(cx + r + 20, cy);
+            ctx.moveTo(cx, cy - r - 20); ctx.lineTo(cx, cy + r + 20);
+            ctx.stroke();
+
+            
+            ctx.fillStyle = '#fff';
+            for(let i=0; i<30; i++) {
+                const angle = rand(0, Math.PI*2);
+                const dist = rand(r-80, r);
+                const x = cx + Math.cos(angle) * dist;
+                const y = cy + Math.sin(angle) * dist;
+                ctx.fillRect(x, y, 2, 2);
+            }
+        }
+
+        function downloadCanvas(id, filename) {
+            const canvas = document.getElementById(id);
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+
+        window.onload = () => {
+            renderDesign1();
+            renderDesign2();
+            renderDesign3();
+            renderDesign4();
+        };
+    </script>
+
+</body></html>

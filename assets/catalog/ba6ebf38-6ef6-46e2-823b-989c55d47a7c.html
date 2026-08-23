@@ -1,0 +1,312 @@
+<html lang="en" vid="0"><head vid="1">
+  <meta charset="utf-8" vid="2">
+  <meta name="viewport" content="width=device-width, initial-scale=1" vid="3">
+  <title vid="4">SaaS Landing — Band Grammar</title>
+  
+  <style vid="6">
+    
+    :root{
+      
+      --color-ink:#111216; 
+      --color-ink-soft:#2A2B31;
+      --band-1:#F2DC6C; 
+      --band-2:#F3C784; 
+      --band-3:#EC8A6A; 
+      --band-4:#E25757; 
+      --band-5:#C35686; 
+      --band-6:#8D5AB4; 
+      --band-7:#6C58A8; 
+      
+      --font-sans:"InterVariable","Inter",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+      
+      --rhythm-band:56px;
+      --gutter:6vw; 
+      
+      --track-micro:0.08em; 
+      --track-head:-0.01em; 
+    }
+    html, body { background:#000; }
+    body{
+      font-family:var(--font-sans);
+      color:var(--color-ink);
+      line-height:1.45;
+      
+      min-width:1024px; 
+    }
+
+    
+    .band{
+      padding: var(--rhythm-band) 0;
+    }
+    .inset{
+      padding-left: var(--gutter);
+      padding-right: var(--gutter);
+    }
+    .rail{
+      display:grid;
+      grid-template-columns: [label] 10ch [content] minmax(0, 1fr) [cta] auto;
+      gap: 24px; 
+      align-items:start;
+    }
+    .label{
+      font-size:12px; line-height:1.2; letter-spacing:var(--track-micro);
+      text-transform:uppercase;
+      color: rgba(17,18,22,0.8);
+      padding-top: 4px; 
+    }
+    .cta-rail{
+      font-size:12px; letter-spacing:var(--track-micro);
+      color: rgba(17,18,22,0.72);
+      white-space:nowrap;
+      align-self:start;
+    }
+    .cta-rail a{
+      border-bottom:1px solid rgba(17,18,22,0.35); 
+      padding-bottom:1px;
+    }
+    .cta-rail a:hover{ color:#111; border-color:#111;}
+
+    
+    .head{
+      font-weight:700;
+      font-size:42px; 
+      line-height:1.1;
+      letter-spacing:var(--track-head);
+      max-width: 28ch; 
+    }
+    .body{
+      margin-top: 8px;
+      font-size:14px; line-height:1.5; color:var(--color-ink-soft);
+      max-width: 58ch;
+    }
+
+    
+    .metrics{
+      display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+      gap: 24px; margin-top: 16px;
+    }
+    .stat{
+      display:flex; flex-direction:column;
+    }
+    .stat .value{
+      font-weight:700; font-size:36px; line-height:1.05; letter-spacing:-0.01em;
+    }
+    .stat .caption{
+      font-size:12px; letter-spacing:var(--track-micro); text-transform:uppercase;
+      color: rgba(17,18,22,0.7);
+      margin-top:6px;
+    }
+
+    
+    .inline-cta{
+      display:inline-flex; align-items:center; gap:10px;
+      border-bottom:1px solid rgba(17,18,22,0.35); padding-bottom:2px;
+      font-weight:600; font-size:14px;
+    }
+    .inline-cta:hover{ border-color:#111; color:#111; }
+
+    
+    .b1{ background:var(--band-1); }
+    .b2{ background:var(--band-2); }
+    .b3{ background:var(--band-3); }
+    .b4{ background:var(--band-4); }
+    .b5{ background:var(--band-5); color:#1b0f17; }
+    .b6{ background:var(--band-6); color:#0e0a17; }
+    .b7{ background:var(--band-7); color:#0e0a17; }
+
+    
+    .b5 a, .b6 a, .b7 a{ color: rgba(17,18,22,0.85); border-color: rgba(17,18,22,0.45); }
+    .b5 .label, .b6 .label, .b7 .label { color: rgba(17,18,22,0.75); }
+    .b5 .body, .b6 .body, .b7 .body { color: rgba(17,18,22,0.82); }
+
+    
+    
+  </style>
+
+  <style type="text/css">
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{border:0 solid #e5e7eb;box-sizing:border-box}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-tap-highlight-color:transparent}body{line-height:inherit;margin:0}hr{border-top-width:1px;color:inherit;height:0}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-size:1em;font-variation-settings:normal}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-collapse:collapse;border-color:inherit;text-indent:0}button,input,optgroup,select,textarea{color:inherit;font-family:inherit;font-feature-settings:inherit;font-size:100%;font-variation-settings:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{color:#9ca3af;opacity:1}input::placeholder,textarea::placeholder{color:#9ca3af;opacity:1}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{height:auto;max-width:100%}[hidden]:where(:not([hidden=until-found])){display:none}.mt-4{margin-top:1rem}.inline{display:inline}* {
+      -ms-overflow-style: none !important;
+      scrollbar-width: none !important;
+    }
+    
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+  </style></head>
+<body vid="7">
+
+  
+  <section id="overview" class="band b1" vid="8">
+    <div class="inset" vid="9">
+      <div class="rail" vid="10">
+        <div class="label" vid="11">Overview</div>
+        <div vid="12">
+          <h1 class="head" vid="13">
+            Operate your product data from one fast, reliable pane
+          </h1>
+          <p class="body" vid="14">
+            A focused platform to model, schedule, and monitor your data workflows. Built for teams who prefer clarity over ceremony, with versioned changes, instant previews, and observability that speaks human.
+          </p>
+        </div>
+        <div class="cta-rail" vid="15"><a href="#cta" vid="16">Try it now →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="value" class="band b2" vid="17">
+    <div class="inset" vid="18">
+      <div class="rail" vid="19">
+        <div class="label" vid="20">Value</div>
+        <div vid="21">
+          <h2 class="head" vid="22">
+            Ship changes safely without pausing the pipeline
+          </h2>
+          <p class="body" vid="23">
+            Draft updates in isolation, compare runs, and merge with confidence. Our diff engine highlights impact across models and alerts the right people before anything reaches production.
+          </p>
+        </div>
+        <div class="cta-rail" vid="24"><a href="#security" vid="25">See safeguards</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="capabilities" class="band b3" vid="26">
+    <div class="inset" vid="27">
+      <div class="rail" vid="28">
+        <div class="label" vid="29">Capabilities</div>
+        <div vid="30">
+          <h2 class="head" vid="31">
+            Model, orchestrate, and document in one place
+          </h2>
+          <p class="body" vid="32">
+            Compose models in SQL or Python, schedule jobs with dependency-aware runs, and keep docs living beside your code. Everything is searchable and linked, so context is never more than one click away.
+          </p>
+        </div>
+        <div class="cta-rail" vid="33"><a href="#workflow" vid="34">Explore workflow</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="workflow" class="band b4" vid="35">
+    <div class="inset" vid="36">
+      <div class="rail" vid="37">
+        <div class="label" vid="38">Workflow</div>
+        <div vid="39">
+          <h2 class="head" vid="40">
+            Reviews that feel like conversation, not ceremony
+          </h2>
+          <p class="body" vid="41">
+            Request input from domain owners, respond inline, and resolve with a keystroke. Approvals remain fast because the system summarizes risk, lineage, and historic behavior for you.
+          </p>
+          <div class="body mt-4" vid="42">
+            <a class="inline-cta" href="#demo" vid="43">Watch a 90‑second edit →</a>
+          </div>
+        </div>
+        <div class="cta-rail" vid="44"><a href="#metrics" vid="45">Outcomes</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="security" class="band b5" vid="46">
+    <div class="inset" vid="47">
+      <div class="rail" vid="48">
+        <div class="label" vid="49">Security</div>
+        <div vid="50">
+          <h2 class="head" vid="51">
+            Least‑privilege by default, with transparent audit trails
+          </h2>
+          <p class="body" vid="52">
+            SSO, granular roles, and environment scoping ensure every action is intentional. We log every change with full context so you can answer who, what, and why in seconds.
+          </p>
+        </div>
+        <div class="cta-rail" vid="53"><a href="#contact" vid="54">Request details</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="metrics" class="band b6" vid="55">
+    <div class="inset" vid="56">
+      <div class="rail" vid="57">
+        <div class="label" vid="58">Metrics</div>
+        <div vid="59">
+          <h2 class="head" vid="60">
+            Teams ship more with fewer interruptions
+          </h2>
+          <div class="metrics" vid="61">
+            <div class="stat" vid="62">
+              <div class="value" vid="63">-47%</div>
+              <div class="caption" vid="64">Failed runs</div>
+            </div>
+            <div class="stat" vid="65">
+              <div class="value" vid="66">+32%</div>
+              <div class="caption" vid="67">Cycle throughput</div>
+            </div>
+            <div class="stat" vid="68">
+              <div class="value" vid="69">8 min</div>
+              <div class="caption" vid="70">Median recovery</div>
+            </div>
+          </div>
+          <p class="body" vid="71">
+            Numbers based on aggregate customer cohorts over their first 90 days post‑adoption. Your mileage may vary—but our approach stays the same: remove friction, surface context, and automate the boring parts.
+          </p>
+        </div>
+        <div class="cta-rail" vid="72"><a href="#cta" vid="73">Start in minutes</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cta" class="band b7" vid="74">
+    <div class="inset" vid="75">
+      <div class="rail" vid="76">
+        <div class="label" vid="77">Get started</div>
+        <div vid="78">
+          <h2 class="head" vid="79">
+            Spin up a project and invite your team today
+          </h2>
+          <p class="body" vid="80">
+            Works with your warehouse out of the box. No credit card required to evaluate. Keep your stack; bring your own repo; leave the glue code behind.
+          </p>
+          <div class="body mt-4" vid="81">
+            <a class="inline-cta" href="#contact" vid="82">Create a workspace →</a>
+          </div>
+        </div>
+        <div class="cta-rail" vid="83"><a href="#overview" vid="84">Back to top ↑</a></div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact" class="band b6" vid="85">
+    
+    <div class="inset" vid="86">
+      <div class="rail" vid="87">
+        <div class="label" vid="88">Contact</div>
+        <div vid="89">
+          <p class="body" vid="90">
+            Say hello and request a sandbox: hello@exampleproduct.dev · Office hours each Thursday.
+          </p>
+        </div>
+        <div class="cta-rail" vid="91"><a href="#overview" vid="92">Email us</a></div>
+      </div>
+    </div>
+  </footer>
+
+  
+  <script vid="93">
+    
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el){
+          e.preventDefault();
+          window.scrollTo({ top: el.offsetTop, behavior:'smooth' });
+        }
+      });
+    });
+  </script>
+
+  
+
+</body></html>

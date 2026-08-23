@@ -1,0 +1,646 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">SYS.PORTFOLIO // USER:DESIGNER</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet" vid="7">
+    
+    
+
+    <style vid="8">
+        :root {
+            --cream: #f4f4f0;
+            --blue: #1144c2;
+            --blue-light: #b5c6f0;
+            
+            --border-w: 2px;
+            --border: var(--border-w) solid var(--blue);
+            
+            --font-display: 'Space Grotesk', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+
+            --z-noise: 9999;
+            --z-chrome: 100;
+            --z-window: 10;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            cursor: crosshair;
+        }
+
+        body {
+            background-color: var(--cream);
+            color: var(--blue);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            line-height: 1.2;
+            overflow-x: hidden;
+            -webkit-font-smoothing: none; 
+        }
+
+        ::selection {
+            background: var(--blue);
+            color: var(--cream);
+        }
+
+        
+        #noise-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: var(--z-noise);
+            opacity: 0.8; 
+            mix-blend-mode: multiply;
+        }
+
+        
+        .pattern-checker {
+            background: repeating-conic-gradient(var(--blue) 0% 25%, transparent 0% 50%) 50% / 12px 12px;
+        }
+        
+        .pattern-grid {
+            background-image: 
+                linear-gradient(var(--blue) 1px, transparent 1px),
+                linear-gradient(90deg, var(--blue) 1px, transparent 1px);
+            background-size: 16px 16px;
+            background-position: -1px -1px;
+        }
+
+        
+        #os-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 32px;
+            background: var(--cream);
+            border-bottom: var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 12px;
+            z-index: var(--z-chrome);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+        }
+
+        .os-menu { display: flex; gap: 16px; }
+        .os-menu span:hover { background: var(--blue); color: var(--cream); }
+
+        main {
+            padding: 50px 16px 80px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px; 
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        
+        .window {
+            background: var(--cream);
+            border: var(--border);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 0 1px var(--cream); 
+        }
+
+        .title-bar {
+            background: var(--blue-light);
+            border-bottom: var(--border);
+            height: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-left: 8px;
+            font-weight: 700;
+            font-size: 10px;
+            text-transform: uppercase;
+        }
+
+        .controls {
+            display: flex;
+            height: 100%;
+            border-left: var(--border);
+        }
+
+        .ctrl-btn {
+            width: 24px;
+            height: 100%;
+            border-left: var(--border);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 10px;
+            background: var(--blue-light);
+        }
+        .ctrl-btn:first-child { border-left: none; }
+        .ctrl-btn:hover, .ctrl-btn:active {
+            background: var(--blue);
+            color: var(--cream);
+        }
+
+        .win-content {
+            padding: 16px;
+            position: relative;
+            flex-grow: 1;
+        }
+
+        
+        .bounding-box {
+            border: 1px solid var(--blue);
+            position: relative;
+            padding: 24px 16px;
+        }
+        
+        .handle {
+            width: 6px;
+            height: 6px;
+            background: var(--cream);
+            border: 1px solid var(--blue);
+            position: absolute;
+        }
+        .handle.tl { top: -3px; left: -3px; }
+        .handle.tr { top: -3px; right: -3px; }
+        .handle.bl { bottom: -3px; left: -3px; }
+        .handle.br { bottom: -3px; right: -3px; }
+        .handle.tc { top: -3px; left: calc(50% - 3px); }
+        .handle.bc { bottom: -3px; left: calc(50% - 3px); }
+        .handle.ml { top: calc(50% - 3px); left: -3px; }
+        .handle.mr { top: calc(50% - 3px); right: -3px; }
+
+        
+
+        
+        .w-checker {
+            height: 64px;
+            margin-bottom: -12px;
+            z-index: 1;
+            width: 80%;
+            align-self: flex-end;
+        }
+
+        
+        .w-hero {
+            z-index: 2;
+        }
+        
+        .hero-text-wrap {
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-text {
+            font-family: var(--font-display);
+            font-size: 48px;
+            font-weight: 700;
+            letter-spacing: -2px;
+            color: var(--blue);
+            line-height: 1;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 40px;
+            background-color: var(--blue);
+            margin-left: 4px;
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        
+        .tool-palette {
+            position: absolute;
+            top: -2px;
+            right: -32px;
+            width: 28px;
+            background: var(--cream);
+            border: var(--border);
+            display: flex;
+            flex-direction: column;
+            z-index: 3;
+        }
+        .tool-palette .title-bar { height: 16px; padding: 0; justify-content: center; font-size: 8px;}
+        .tool-btn {
+            height: 24px;
+            border-bottom: var(--border);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 10px;
+            font-weight: bold;
+        }
+        .tool-btn:last-child { border-bottom: none; }
+        .tool-btn.active { background: var(--blue); color: var(--blue-light); }
+        .tool-btn:hover { background: var(--blue-light); }
+
+        
+        .w-identity {
+            width: 90%;
+            margin-top: -32px;
+            margin-left: -8px;
+            z-index: 3;
+        }
+        .w-identity .win-content {
+            padding: 0;
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .pixel-graphic {
+            width: 120px;
+            height: 120px;
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            grid-template-rows: repeat(10, 1fr);
+            gap: 0;
+            border: 2px solid var(--blue);
+            background: var(--cream);
+            position: relative;
+        }
+        
+        .pixel { background: var(--blue); }
+        
+        .pixel-graphic .p1 { grid-area: 3 / 4 / 4 / 7; }
+        .pixel-graphic .p2 { grid-area: 4 / 3 / 5 / 4; }
+        .pixel-graphic .p3 { grid-area: 4 / 7 / 6 / 8; }
+        .pixel-graphic .p4 { grid-area: 6 / 4 / 7 / 8; }
+        .pixel-graphic .p5 { grid-area: 7 / 3 / 9 / 4; }
+        .pixel-graphic .p6 { grid-area: 7 / 7 / 9 / 8; }
+        .pixel-graphic .p7 { grid-area: 9 / 4 / 10 / 7; }
+        .pixel-graphic .p8 { grid-area: 9 / 8 / 10 / 9; }
+
+        
+        .w-skills {
+            z-index: 1;
+            margin-top: 16px;
+        }
+        .skill-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .skill-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .skill-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            text-transform: uppercase;
+        }
+        .progress-track {
+            height: 12px;
+            border: 1px solid var(--blue);
+            background: var(--blue-light);
+            padding: 1px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: var(--blue);
+        }
+
+        
+        .w-scribble {
+            width: 75%;
+            align-self: flex-end;
+            margin-top: -24px;
+            z-index: 4;
+        }
+        .w-scribble .win-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            background: var(--cream);
+        }
+        .scribble-svg {
+            width: 100%;
+            height: auto;
+            stroke: var(--blue);
+            stroke-width: 6;
+            stroke-linecap: square;
+            stroke-linejoin: miter;
+            fill: none;
+        }
+
+        
+        .w-action {
+            margin-top: 24px;
+        }
+        .action-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .btn-large {
+            border: var(--border);
+            background: var(--cream);
+            color: var(--blue);
+            padding: 16px;
+            text-align: center;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 16px;
+            text-transform: uppercase;
+            text-decoration: none;
+            display: block;
+            position: relative;
+        }
+        .btn-large::after {
+            content: '';
+            position: absolute;
+            top: 4px; left: 4px; right: -6px; bottom: -6px;
+            background: var(--blue-light);
+            z-index: -1;
+            border: var(--border);
+        }
+        .btn-large:hover, .btn-large:active {
+            background: var(--blue);
+            color: var(--cream);
+        }
+        .btn-large:hover::after {
+            background: var(--blue);
+        }
+
+        
+        .metadata {
+            margin-top: 32px;
+            font-size: 9px;
+            display: flex;
+            justify-content: space-between;
+            border-top: 1px solid var(--blue);
+            padding-top: 8px;
+        }
+
+    </style>
+</head>
+<body vid="9">
+
+    
+    <canvas id="noise-canvas" vid="10"></canvas>
+
+    <div id="os-bar" vid="11">
+        <div class="os-menu" vid="12">
+            <span vid="13">FILE</span>
+            <span vid="14">EDIT</span>
+            <span vid="15">VIEW</span>
+        </div>
+        <div vid="16">SYS.PORTFOLIO V1.0</div>
+    </div>
+
+    <main vid="17">
+        
+        <div class="window w-checker pattern-checker" vid="18"></div>
+
+        
+        <article class="window w-hero" vid="19">
+            <div class="title-bar" vid="20">
+                <span vid="21">greet.exe</span>
+                <div class="controls" vid="22">
+                    <div class="ctrl-btn" vid="23">_</div>
+                    <div class="ctrl-btn" vid="24">x</div>
+                </div>
+            </div>
+            
+            <div class="win-content" vid="25">
+                <div class="bounding-box" vid="26">
+                    <div class="handle tl" vid="27"></div><div class="handle tc" vid="28"></div><div class="handle tr" vid="29"></div>
+                    <div class="handle ml" vid="30"></div><div class="handle mr" vid="31"></div>
+                    <div class="handle bl" vid="32"></div><div class="handle bc" vid="33"></div><div class="handle br" vid="34"></div>
+                    
+                    <div class="hero-text-wrap" vid="35">
+                        <span class="hero-text" vid="36">Hello</span><span class="cursor" vid="37"></span>
+                    </div>
+                    <div style="margin-top: 16px; max-width: 80%; font-size: 11px;" vid="38">
+                        &gt; LOAD "DESIGNER",8,1<br vid="39">
+                        &gt; READY.<br vid="40">
+                        &gt; RUN<br vid="41"><br vid="42">
+                        BUILDING SYSTEMS &amp; INTERFACES.
+                    </div>
+                </div>
+
+                
+                <div class="tool-palette" vid="43">
+                    <div class="title-bar" vid="44">_</div>
+                    <div class="tool-btn" vid="45">Aa</div>
+                    <div class="tool-btn" vid="46">|↔|</div>
+                    <div class="tool-btn" vid="47"></div>
+                    <div class="tool-btn active" vid="48">▨</div>
+                    <div class="tool-btn" vid="49">⊕</div>
+                </div>
+            </div>
+        </article>
+
+        
+        <article class="window w-identity" vid="50">
+            <div class="title-bar" vid="51">
+                <span vid="52">glyph_viewer.app</span>
+                <div class="controls" vid="53">
+                    <div class="ctrl-btn" vid="54">_</div>
+                    <div class="ctrl-btn" vid="55">[]</div>
+                    <div class="ctrl-btn" vid="56">x</div>
+                </div>
+            </div>
+            <div class="win-content pattern-grid" vid="57">
+                <div class="pixel-graphic" vid="58">
+                    
+                    <div class="pixel p1" vid="59"></div>
+                    <div class="pixel p2" vid="60"></div>
+                    <div class="pixel p3" vid="61"></div>
+                    <div class="pixel p4" vid="62"></div>
+                    <div class="pixel p5" vid="63"></div>
+                    <div class="pixel p6" vid="64"></div>
+                    <div class="pixel p7" vid="65"></div>
+                    <div class="pixel p8" vid="66"></div>
+                </div>
+            </div>
+            
+            <div style="border-top: var(--border); padding: 4px 8px; font-size: 9px; display: flex; justify-content: space-between; background: var(--cream);" vid="67">
+                <span vid="68">SEL: 10x10px</span>
+                <span vid="69">ZOOM: 800%</span>
+            </div>
+        </article>
+
+        
+        <article class="window w-scribble" vid="70">
+            <div class="title-bar" vid="71">
+                <span vid="72">sketch_01.tmp</span>
+                <div class="controls" vid="73">
+                    <div class="ctrl-btn" vid="74">x</div>
+                </div>
+            </div>
+            <div class="win-content" vid="75">
+                
+                <svg class="scribble-svg" viewBox="0 0 100 100" vid="76">
+                    <path d="M10,40 L25,50 L20,30 L60,10 L30,90 L80,50 L75,65 L90,55" vid="77"></path>
+                </svg>
+            </div>
+        </article>
+
+        
+        <article class="window w-skills" vid="78">
+            <div class="title-bar" vid="79">
+                <span vid="80">sys_resources.dat</span>
+                <div class="controls" vid="81">
+                    <div class="ctrl-btn" vid="82">_</div>
+                    <div class="ctrl-btn" vid="83">x</div>
+                </div>
+            </div>
+            <div class="win-content" vid="84">
+                <div class="skill-list" vid="85">
+                    <div class="skill-item" vid="86">
+                        <div class="skill-label" vid="87"><span vid="88">INTERFACE.SYS</span> <span vid="89">85%</span></div>
+                        <div class="progress-track" vid="90"><div class="progress-fill" style="width: 85%;" vid="91"></div></div>
+                    </div>
+                    <div class="skill-item" vid="92">
+                        <div class="skill-label" vid="93"><span vid="94">SYSTEM_ARCH.DLL</span> <span vid="95">70%</span></div>
+                        <div class="progress-track" vid="96"><div class="progress-fill" style="width: 70%;" vid="97"></div></div>
+                    </div>
+                    <div class="skill-item" vid="98">
+                        <div class="skill-label" vid="99"><span vid="100">INTERACTION.EXE</span> <span vid="101">95%</span></div>
+                        <div class="progress-track" vid="102"><div class="progress-fill" style="width: 95%;" vid="103"></div></div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        
+        <div class="w-action" vid="104">
+            <div class="action-grid" vid="105">
+                <a href="#" class="btn-large" vid="106">INIT<br vid="107">CONTACT</a>
+                <div class="window" style="padding: 12px; display: flex; flex-direction: column; justify-content: space-between;" vid="108">
+                    <div style="font-size: 10px; border-bottom: 1px solid var(--blue); padding-bottom: 4px; margin-bottom: 4px;" vid="109">STATUS: ONLINE</div>
+                    <div class="pattern-checker" style="height: 30px; width: 100%; border: 1px solid var(--blue);" vid="110"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="metadata" vid="111">
+            <span vid="112">MEM: 640K OK</span>
+            <span vid="113">RENDERED: LOCALHOST</span>
+        </div>
+
+    </main>
+
+    
+    <script vid="114">
+        const canvas = document.getElementById('noise-canvas');
+        const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+
+        if (gl) {
+            
+            function resize() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+                gl.viewport(0, 0, canvas.width, canvas.height);
+            }
+            window.addEventListener('resize', resize);
+            resize();
+
+            
+            const vsSource = `
+                attribute vec2 position;
+                void main() {
+                    gl_Position = vec4(position, 0.0, 1.0);
+                }
+            `;
+
+            
+            const fsSource = `
+                precision mediump float;
+                uniform vec2 u_resolution;
+                uniform float u_time;
+
+                float random(vec2 st) {
+                    return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
+                }
+
+                void main() {
+                    vec2 st = gl_FragCoord.xy / u_resolution.xy;
+                    // Scale coordinates for finer/coarser grain
+                    st *= 800.0; 
+                    
+                    // Generate noise based on position and time
+                    float noise = random(floor(st) + u_time);
+                    
+                    // Create a subtle blue/gray noise to emulate riso ink scatter
+                    // Map noise (0 to 1) to a slight tint
+                    vec3 noiseColor = vec3(noise * 0.8, noise * 0.8, noise); 
+                    
+                    // Output with low opacity
+                    gl_FragColor = vec4(noiseColor, 0.08); 
+                }
+            `;
+
+            function createShader(gl, type, source) {
+                const shader = gl.createShader(type);
+                gl.shaderSource(shader, source);
+                gl.compileShader(shader);
+                if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                    console.error(gl.getShaderInfoLog(shader));
+                    gl.deleteShader(shader);
+                    return null;
+                }
+                return shader;
+            }
+
+            const vertexShader = createShader(gl, gl.VERTEX_SHADER, vsSource);
+            const fragmentShader = createShader(gl, gl.FRAGMENT_SHADER, fsSource);
+
+            const program = gl.createProgram();
+            gl.attachShader(program, vertexShader);
+            gl.attachShader(program, fragmentShader);
+            gl.linkProgram(program);
+            gl.useProgram(program);
+
+            
+            const vertices = new Float32Array([
+                -1, -1,  1, -1,  -1,  1,
+                -1,  1,  1, -1,   1,  1
+            ]);
+            const buffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+            gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
+
+            const positionLocation = gl.getAttribLocation(program, "position");
+            gl.enableVertexAttribArray(positionLocation);
+            gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+
+            const timeLocation = gl.getUniformLocation(program, "u_time");
+            const resolutionLocation = gl.getUniformLocation(program, "u_resolution");
+
+            
+            function render(time) {
+                gl.uniform1f(timeLocation, time * 0.001); 
+                gl.uniform2f(resolutionLocation, canvas.width, canvas.height);
+                
+                gl.drawArrays(gl.TRIANGLES, 0, 6);
+                requestAnimationFrame(render);
+            }
+            requestAnimationFrame(render);
+        } else {
+            console.warn("WebGL not supported. Noise layer disabled.");
+        }
+    </script>
+
+</body></html>

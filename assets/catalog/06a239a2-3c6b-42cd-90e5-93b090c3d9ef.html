@@ -1,0 +1,705 @@
+<html lang="en" vid="0"><head vid="1">
+<meta charset="UTF-8" vid="2">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+<title vid="4">Meteorological Instrument</title>
+<style vid="5">
+  :root {
+    
+    --chassis-base: #242528;
+    --chassis-dark: #1a1a1c;
+    --chassis-highlight: #3a3b3f;
+    --metal-light: #e6e7e9;
+    --metal-mid: #b0b2b5;
+    --metal-dark: #7a7c7f;
+    
+    
+    --screen-bg: #050605;
+    --phosphor-amber: #f25b29;
+    --phosphor-dim: #5c2615;
+    --text-dim: #77797c;
+    
+    
+    --radius-outer: 24px;
+    --radius-inner: 8px;
+  }
+
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 30%, #4a4b4e 0%, #151516 100%);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    overflow: hidden;
+  }
+
+  
+  .instrument {
+    position: relative;
+    width: 680px;
+    height: 320px;
+    background: var(--chassis-base);
+    border-radius: var(--radius-outer);
+    display: grid;
+    grid-template-columns: 320px 180px 100px;
+    gap: 20px;
+    padding: 24px;
+    align-items: stretch;
+    
+    
+    box-shadow: 
+      0 60px 100px -20px rgba(0,0,0,0.8),
+      0 12px 0 #111112,
+      0 13px 4px rgba(0,0,0,0.5),
+      inset 0 1px 1px rgba(255,255,255,0.15),
+      inset 0 -1px 2px rgba(0,0,0,0.4);
+  }
+
+  
+  #body-noise {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-outer);
+    pointer-events: none;
+    mix-blend-mode: overlay;
+    opacity: 0.4;
+    z-index: 1;
+  }
+
+  
+  .engraving {
+    position: absolute;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: var(--chassis-dark);
+    text-shadow: 0 1px 0 rgba(255,255,255,0.08);
+    font-weight: 700;
+    z-index: 2;
+  }
+  .engraving.top-left { top: 12px; left: 24px; }
+  .engraving.top-right { top: 12px; right: 24px; }
+  .engraving.bottom-center { bottom: 12px; left: 50%; transform: translateX(-50%); }
+
+  
+  .display-module {
+    position: relative;
+    background: var(--chassis-dark);
+    border-radius: var(--radius-inner);
+    
+    box-shadow: 
+      inset 0 4px 12px rgba(0,0,0,0.9),
+      inset 0 0 0 1px #000,
+      0 1px 1px rgba(255,255,255,0.1);
+    padding: 12px;
+    z-index: 5;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .screen-glass {
+    position: absolute;
+    inset: 2px;
+    border-radius: 6px;
+    background: var(--screen-bg);
+    overflow: hidden;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+  }
+
+  #crt-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+
+  .screen-content {
+    position: absolute;
+    inset: 16px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: var(--phosphor-amber);
+    text-shadow: 0 0 6px rgba(242, 91, 41, 0.4);
+    pointer-events: none;
+  }
+
+  .screen-top, .screen-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .label-small {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--phosphor-dim);
+  }
+
+  .value-large {
+    font-size: 42px;
+    font-weight: 300;
+    letter-spacing: -2px;
+    line-height: 1;
+  }
+
+  .value-medium {
+    font-size: 20px;
+    font-weight: 400;
+  }
+
+  
+  .screen-glass::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 50%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0) 100%);
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  
+  .dial-module {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+  }
+
+  .dial-well {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: #18191a;
+    
+    box-shadow: 
+      inset 0 3px 8px rgba(0,0,0,0.8),
+      inset 0 -1px 2px rgba(255,255,255,0.08),
+      0 1px 1px rgba(255,255,255,0.05);
+    position: relative;
+    padding: 6px;
+  }
+
+  .dial-rotator {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    position: absolute;
+    top: 0; left: 0;
+    transform: rotate(var(--rotation, 0deg));
+    
+    background: repeating-radial-gradient(
+      circle at 50% 50%,
+      var(--metal-light) 0,
+      var(--metal-light) 1px,
+      var(--metal-mid) 1.5px,
+      var(--metal-mid) 2.5px
+    );
+    cursor: grab;
+  }
+
+  .dial-rotator:active {
+    cursor: grabbing;
+  }
+
+  .dial-indicator {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--chassis-dark);
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.8);
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .dial-indicator::after {
+    content: '';
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--phosphor-amber);
+  }
+
+  
+  .dial-static-lighting {
+    position: absolute;
+    inset: 6px; 
+    border-radius: 50%;
+    pointer-events: none;
+    
+    
+    background: 
+      linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 40%, rgba(0,0,0,0.6) 100%),
+      conic-gradient(from 180deg at 50% 50%, rgba(255,255,255,0) 0deg, rgba(255,255,255,0.4) 45deg, rgba(255,255,255,0) 90deg, rgba(255,255,255,0.2) 180deg, rgba(255,255,255,0) 270deg, rgba(255,255,255,0.4) 315deg, rgba(255,255,255,0) 360deg);
+    mix-blend-mode: overlay;
+    
+    
+    box-shadow: 
+      -4px -4px 8px rgba(255,255,255,0.3),
+      12px 16px 20px rgba(0,0,0,0.7),
+      inset 0 2px 3px rgba(255,255,255,0.8); 
+  }
+
+  .dial-label {
+    margin-top: 20px;
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+    text-align: center;
+  }
+
+  
+  .controls-module {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    z-index: 5;
+  }
+
+  .status-cluster {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    padding-top: 8px;
+  }
+
+  .led {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #111;
+    box-shadow: 
+      inset 0 1px 3px rgba(0,0,0,0.9),
+      0 1px 0 rgba(255,255,255,0.05);
+    transition: all 0.1s;
+  }
+
+  .led.active {
+    background: var(--phosphor-amber);
+    box-shadow: 
+      inset 0 1px 2px rgba(255,255,255,0.5),
+      0 0 10px var(--phosphor-amber);
+  }
+
+  .button-group {
+    background: #1b1c1e;
+    padding: 6px;
+    border-radius: 12px;
+    box-shadow: 
+      inset 0 2px 6px rgba(0,0,0,0.6),
+      0 1px 1px rgba(255,255,255,0.05);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .btn {
+    height: 44px;
+    background: var(--chassis-base);
+    border: none;
+    border-radius: 6px;
+    color: var(--text-dim);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 
+      0 3px 6px rgba(0,0,0,0.4),
+      inset 0 1px 1px rgba(255,255,255,0.1),
+      inset 0 -1px 2px rgba(0,0,0,0.2);
+    transition: all 0.05s linear;
+  }
+
+  .btn:active {
+    transform: translateY(2px);
+    box-shadow: 
+      0 1px 2px rgba(0,0,0,0.4),
+      inset 0 2px 4px rgba(0,0,0,0.3);
+  }
+
+  .btn.selected {
+    color: var(--phosphor-amber);
+    background: var(--chassis-dark);
+    box-shadow: 
+      inset 0 2px 6px rgba(0,0,0,0.8),
+      inset 0 0 0 1px #000;
+    transform: translateY(1px);
+  }
+
+</style>
+</head>
+<body vid="6">
+
+<div class="instrument" vid="7">
+  <canvas id="body-noise" vid="8"></canvas>
+  
+  <div class="engraving top-left" vid="9">METEOROLOGICAL SYS.</div>
+  <div class="engraving top-right" vid="10">MOD-04 / TERMINAL</div>
+  <div class="engraving bottom-center" vid="11">PRECISION DATA LINK</div>
+
+  
+  <div class="display-module" vid="12">
+    <div class="screen-glass" vid="13">
+      <canvas id="crt-canvas" vid="14"></canvas>
+      <div class="screen-content" vid="15">
+        <div class="screen-top" vid="16">
+          <div class="label-small" vid="17">LOC. TOKYO_JP</div>
+          <div class="label-small" id="val-day" vid="18">MON</div>
+        </div>
+        
+        <div class="screen-middle" style="margin-top: auto; margin-bottom: 20px;" vid="19">
+          <div class="value-large" vid="20"><span id="val-temp" vid="21">22</span>°</div>
+          <div class="label-small" id="val-cond" vid="22">CLEAR/STABLE</div>
+        </div>
+
+        <div class="screen-bottom" vid="23">
+          <div vid="24">
+            <div class="label-small" vid="25">WIND</div>
+            <div class="value-medium" vid="26"><span id="val-wind" vid="27">14</span><span style="font-size:10px; color:var(--phosphor-dim)" vid="28">KPH</span></div>
+          </div>
+          <div style="text-align: right;" vid="29">
+            <div class="label-small" vid="30">PRECIP</div>
+            <div class="value-medium" vid="31"><span id="val-precip" vid="32">0</span><span style="font-size:10px; color:var(--phosphor-dim)" vid="33">%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="dial-module" vid="34">
+    <div class="dial-well" vid="35">
+      
+      <div class="dial-rotator" id="main-dial" style="--rotation: 0deg;" vid="36">
+        <div class="dial-indicator" vid="37"></div>
+      </div>
+      
+      <div class="dial-static-lighting" vid="38"></div>
+    </div>
+    <div class="dial-label" vid="39">FORECAST SCRUBBER</div>
+  </div>
+
+  
+  <div class="controls-module" vid="40">
+    <div class="status-cluster" vid="41">
+      <div class="led" id="status-led" vid="42"></div>
+    </div>
+    <div class="button-group" vid="43">
+      <button class="btn selected" vid="44">TMP</button>
+      <button class="btn" vid="45">RAD</button>
+      <button class="btn" vid="46">SYS</button>
+    </div>
+  </div>
+
+</div>
+
+<script vid="47">
+
+const weatherData = [
+  { day: 'MON', temp: 22, wind: 14, precip: 0,  cond: 'CLEAR/STABLE', amp: 0.1, freq: 8.0 },
+  { day: 'TUE', temp: 24, wind: 8,  precip: 0,  cond: 'SUNNY/HIGH',   amp: 0.05, freq: 4.0 },
+  { day: 'WED', temp: 19, wind: 28, precip: 10, cond: 'WINDY/GUSTS',  amp: 0.4, freq: 15.0 },
+  { day: 'THU', temp: 16, wind: 35, precip: 80, cond: 'RAIN/HEAVY',   amp: 0.8, freq: 25.0 },
+  { day: 'FRI', temp: 15, wind: 12, precip: 40, cond: 'RAIN/LIGHT',   amp: 0.3, freq: 10.0 },
+  { day: 'SAT', temp: 20, wind: 5,  precip: 0,  cond: 'PARTIAL/CLD',  amp: 0.15, freq: 6.0 },
+  { day: 'SUN', temp: 23, wind: 10, precip: 0,  cond: 'CLEAR/STABLE', amp: 0.1, freq: 8.0 },
+];
+
+let currentIndex = 0;
+let targetAmp = weatherData[0].amp;
+let targetFreq = weatherData[0].freq;
+let currentAmp = targetAmp;
+let currentFreq = targetFreq;
+let glitchAmount = 0.0;
+
+
+const elDay = document.getElementById('val-day');
+const elTemp = document.getElementById('val-temp');
+const elCond = document.getElementById('val-cond');
+const elWind = document.getElementById('val-wind');
+const elPrecip = document.getElementById('val-precip');
+const led = document.getElementById('status-led');
+const dial = document.getElementById('main-dial');
+
+function updateDOMData(index) {
+  const d = weatherData[index];
+  elDay.innerText = d.day;
+  elTemp.innerText = d.temp;
+  elCond.innerText = d.cond;
+  elWind.innerText = d.wind;
+  elPrecip.innerText = d.precip;
+  targetAmp = d.amp;
+  targetFreq = d.freq;
+  
+  
+  glitchAmount = 1.0;
+  led.classList.add('active');
+  setTimeout(() => led.classList.remove('active'), 150);
+}
+
+
+
+let isDragging = false;
+let startAngle = 0;
+let currentRotation = 0;
+
+function calculateAngle(e, element) {
+  const rect = element.getBoundingClientRect();
+  const centerX = rect.left + rect.width / 2;
+  const centerY = rect.top + rect.height / 2;
+  const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+  const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+  return Math.atan2(clientY - centerY, clientX - centerX) * (180 / Math.PI);
+}
+
+function onDragStart(e) {
+  isDragging = true;
+  startAngle = calculateAngle(e, dial) - currentRotation;
+  document.body.style.cursor = 'grabbing';
+}
+
+function onDragMove(e) {
+  if (!isDragging) return;
+  const angle = calculateAngle(e, dial);
+  currentRotation = angle - startAngle;
+  dial.style.setProperty('--rotation', `${currentRotation}deg`);
+  
+  
+  let normalized = currentRotation % 360;
+  if (normalized < 0) normalized += 360;
+  const segmentSize = 360 / 7;
+  const newIndex = Math.floor(normalized / segmentSize);
+  
+  if (newIndex !== currentIndex) {
+    currentIndex = newIndex;
+    updateDOMData(currentIndex);
+  }
+}
+
+function onDragEnd() {
+  isDragging = false;
+  document.body.style.cursor = 'default';
+}
+
+dial.addEventListener('mousedown', onDragStart);
+document.addEventListener('mousemove', onDragMove);
+document.addEventListener('mouseup', onDragEnd);
+dial.addEventListener('touchstart', onDragStart, {passive: false});
+document.addEventListener('touchmove', onDragMove, {passive: false});
+document.addEventListener('touchend', onDragEnd);
+
+
+document.querySelectorAll('.btn').forEach(b => {
+  b.addEventListener('click', (e) => {
+    document.querySelectorAll('.btn').forEach(btn => btn.classList.remove('selected'));
+    e.target.classList.add('selected');
+    glitchAmount = 0.5;
+  });
+});
+
+
+function createShader(gl, type, source) {
+  const shader = gl.createShader(type);
+  gl.shaderSource(shader, source);
+  gl.compileShader(shader);
+  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+    console.error(gl.getShaderInfoLog(shader));
+    gl.deleteShader(shader);
+    return null;
+  }
+  return shader;
+}
+
+function createProgram(gl, vsSource, fsSource) {
+  const vShader = createShader(gl, gl.VERTEX_SHADER, vsSource);
+  const fShader = createShader(gl, gl.FRAGMENT_SHADER, fsSource);
+  const prog = gl.createProgram();
+  gl.attachShader(prog, vShader);
+  gl.attachShader(prog, fShader);
+  gl.linkProgram(prog);
+  return prog;
+}
+
+const standardVS = `
+  attribute vec2 position;
+  varying vec2 vUv;
+  void main() {
+    gl_Position = vec4(position, 0.0, 1.0);
+    vUv = position * 0.5 + 0.5;
+  }
+`;
+
+const quadBufferData = new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]);
+
+
+
+function initBodyNoise() {
+  const canvas = document.getElementById('body-noise');
+  const gl = canvas.getContext('webgl');
+  if (!gl) return;
+  
+  
+  canvas.width = canvas.clientWidth * 2;
+  canvas.height = canvas.clientHeight * 2;
+  gl.viewport(0, 0, canvas.width, canvas.height);
+
+  const fs = `
+    precision highp float;
+    varying vec2 vUv;
+    float random(vec2 st) { return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123); }
+    void main() {
+      float n = random(vUv * 10.0);
+      gl_FragColor = vec4(vec3(0.0), n * 0.5); // Black noise with alpha
+    }
+  `;
+
+  const prog = createProgram(gl, standardVS, fs);
+  gl.useProgram(prog);
+
+  const buffer = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  gl.bufferData(gl.ARRAY_BUFFER, quadBufferData, gl.STATIC_DRAW);
+  
+  const posLoc = gl.getAttribLocation(prog, "position");
+  gl.enableVertexAttribArray(posLoc);
+  gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+}
+initBodyNoise();
+
+
+
+
+function initCRT() {
+  const canvas = document.getElementById('crt-canvas');
+  const gl = canvas.getContext('webgl', { alpha: true });
+  if (!gl) return;
+
+  canvas.width = canvas.clientWidth * 2;
+  canvas.height = canvas.clientHeight * 2;
+
+  const fs = `
+    precision highp float;
+    varying vec2 vUv;
+    uniform float u_time;
+    uniform float u_glitch;
+    uniform float u_amp;
+    uniform float u_freq;
+
+    float random(vec2 st) { return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123); }
+
+    void main() {
+      vec2 uv = vUv;
+
+      // Glitch displacement
+      if (u_glitch > 0.0) {
+        float gOffset = (random(vec2(uv.y * 5.0, u_time)) - 0.5) * u_glitch * 0.1;
+        uv.x += gOffset;
+      }
+
+      // Base phosphor background (very dark green/amber tint)
+      vec3 color = vec3(0.02, 0.015, 0.01);
+
+      // Background Grid
+      float gridX = step(0.98, fract(uv.x * 15.0));
+      float gridY = step(0.98, fract(uv.y * 10.0));
+      color += vec3(0.1, 0.04, 0.02) * max(gridX, gridY) * (1.0 - u_glitch);
+
+      // Oscilloscope Waveform based on weather data
+      // Distort time slightly with glitch
+      float t = u_time * 0.5 + u_glitch * random(uv)*0.1;
+      float waveY = sin((uv.x * u_freq) + t) * u_amp;
+      
+      // Calculate distance to wave line
+      float waveDist = abs((uv.y - 0.5) - waveY);
+      float lineThick = 0.005 + (u_glitch * 0.02);
+      float waveGlow = smoothstep(lineThick * 4.0, 0.0, waveDist);
+      float waveCore = smoothstep(lineThick, 0.0, waveDist);
+
+      // Amber colored wave (#f25b29 approx)
+      vec3 waveColor = vec3(0.95, 0.35, 0.16);
+      color += waveColor * waveCore;
+      color += waveColor * 0.4 * waveGlow;
+
+      // Scanlines (Animated via time)
+      float scanline = sin(uv.y * 800.0 - u_time * 10.0) * 0.04;
+      color -= scanline;
+
+      // Animated Noise
+      float noise = random(uv + u_time) * 0.08;
+      color += noise;
+
+      // Vignette
+      float dist = distance(vUv, vec2(0.5));
+      float vig = smoothstep(0.8, 0.4, dist);
+      color *= vig;
+
+      // Edge darkening
+      color *= smoothstep(0.0, 0.02, vUv.x) * smoothstep(1.0, 0.98, vUv.x);
+      color *= smoothstep(0.0, 0.05, vUv.y) * smoothstep(1.0, 0.95, vUv.y);
+
+      gl_FragColor = vec4(color, 1.0);
+    }
+  `;
+
+  const prog = createProgram(gl, standardVS, fs);
+  gl.useProgram(prog);
+
+  const buffer = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  gl.bufferData(gl.ARRAY_BUFFER, quadBufferData, gl.STATIC_DRAW);
+  
+  const posLoc = gl.getAttribLocation(prog, "position");
+  gl.enableVertexAttribArray(posLoc);
+  gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+  const uTime = gl.getUniformLocation(prog, "u_time");
+  const uGlitch = gl.getUniformLocation(prog, "u_glitch");
+  const uAmp = gl.getUniformLocation(prog, "u_amp");
+  const uFreq = gl.getUniformLocation(prog, "u_freq");
+
+  let startTime = Date.now();
+
+  function render() {
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    
+    
+    currentAmp += (targetAmp - currentAmp) * 0.1;
+    currentFreq += (targetFreq - currentFreq) * 0.1;
+    glitchAmount *= 0.85; 
+
+    gl.uniform1f(uTime, (Date.now() - startTime) / 1000);
+    gl.uniform1f(uGlitch, glitchAmount);
+    gl.uniform1f(uAmp, currentAmp);
+    gl.uniform1f(uFreq, currentFreq);
+
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  
+  render();
+}
+initCRT();
+
+</script>
+
+</body></html>

@@ -1,0 +1,368 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">BetSmarter Platform Performance</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet" vid="6">
+    <style vid="7">
+        :root {
+            --bg-color: #063e2e; 
+            --line-color: #1a5c48;
+            --text-primary: #ffffff;
+            --text-secondary: #94a3b8;
+            --highlight-yellow: #facc15;
+            --highlight-text: #000000;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .font-grotesk {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        
+        .grid-lines {
+            border: 1px solid var(--line-color);
+        }
+        .grid-lines-r {
+            border-right: 1px solid var(--line-color);
+        }
+        .grid-lines-b {
+            border-bottom: 1px solid var(--line-color);
+        }
+        .grid-lines-t {
+            border-top: 1px solid var(--line-color);
+        }
+        .grid-lines-l {
+            border-left: 1px solid var(--line-color);
+        }
+
+        
+        .card-image {
+            filter: grayscale(20%) contrast(110%);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .card-container:hover .card-image {
+            filter: grayscale(0%) contrast(100%);
+            transform: scale(1.02);
+        }
+
+        
+        .highlight-cell {
+            background-color: var(--highlight-yellow);
+            color: var(--highlight-text);
+        }
+        .highlight-cell .label-text {
+            color: rgba(0,0,0,0.6);
+        }
+        .highlight-cell .value-text {
+            color: #000000;
+        }
+        .highlight-cell .grid-lines,
+        .highlight-cell .grid-lines-b,
+        .highlight-cell .grid-lines-r {
+            border-color: rgba(0,0,0,0.1);
+        }
+
+        
+        ::-webkit-scrollbar {
+            width: 8px;
+            background: var(--bg-color);
+            border-left: 1px solid var(--line-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--line-color);
+        }
+
+        
+        .archive-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            opacity: 0.7;
+        }
+
+        
+        @keyframes drawLine {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        @keyframes drawLineVert {
+            from { height: 0; }
+            to { height: 100%; }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+        }
+        
+        
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        .delay-5 { animation-delay: 0.5s; }
+        .delay-6 { animation-delay: 0.6s; }
+
+        .blend-overlay {
+            mix-blend-mode: overlay;
+        }
+    </style>
+
+  <style type="text/css">
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{border:0 solid #e5e7eb;box-sizing:border-box}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-tap-highlight-color:transparent}body{line-height:inherit;margin:0}hr{border-top-width:1px;color:inherit;height:0}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-size:1em;font-variation-settings:normal}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-collapse:collapse;border-color:inherit;text-indent:0}button,input,optgroup,select,textarea{color:inherit;font-family:inherit;font-feature-settings:inherit;font-size:100%;font-variation-settings:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{color:#9ca3af;opacity:1}input::placeholder,textarea::placeholder{color:#9ca3af;opacity:1}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{height:auto;max-width:100%}[hidden]:where(:not([hidden=until-found])){display:none}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.-bottom-4{bottom:-1rem}.bottom-4{bottom:1rem}.left-0{left:0}.left-6{left:1.5rem}.top-0{top:0}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.mb-1{margin-bottom:.25rem}.mb-4{margin-bottom:1rem}.ml-2{margin-left:.5rem}.mt-1{margin-top:.25rem}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-16{height:4rem}.h-2{height:.5rem}.h-80{height:20rem}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-64{width:16rem}.w-full{width:100%}.w-px{width:1px}.max-w-2xl{max-width:42rem}.max-w-xs{max-width:20rem}.flex-shrink-0{flex-shrink:0}.flex-grow{flex-grow:1}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.auto-rows-fr{grid-auto-rows:minmax(0,1fr)}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.space-x-12>:not([hidden])~:not([hidden]){--tw-space-x-reverse:0;margin-left:calc(3rem*(1 - var(--tw-space-x-reverse)));margin-right:calc(3rem*var(--tw-space-x-reverse))}.space-y-0>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(0px*var(--tw-space-y-reverse));margin-top:calc(0px*(1 - var(--tw-space-y-reverse)))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.rounded-sm{border-radius:.125rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l{border-left-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-\[\#1a5c48\]{--tw-border-opacity:1;border-color:rgb(26 92 72/var(--tw-border-opacity,1))}.border-black\/30{border-color:rgba(0,0,0,.3)}.border-white\/20{border-color:hsla(0,0%,100%,.2)}.border-white\/30{border-color:hsla(0,0%,100%,.3)}.bg-\[\#063e2e\]{--tw-bg-opacity:1;background-color:rgb(6 62 46/var(--tw-bg-opacity,1))}.bg-\[\#0d4a38\]{--tw-bg-opacity:1;background-color:rgb(13 74 56/var(--tw-bg-opacity,1))}.bg-\[\#1a5c48\]{--tw-bg-opacity:1;background-color:rgb(26 92 72/var(--tw-bg-opacity,1))}.bg-black\/40{background-color:rgba(0,0,0,.4)}.bg-black\/50{background-color:rgba(0,0,0,.5)}.bg-black\/60{background-color:rgba(0,0,0,.6)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.object-cover{-o-object-fit:cover;object-fit:cover}.p-0{padding:0}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1{padding-bottom:.25rem;padding-top:.25rem}.py-3{padding-bottom:.75rem;padding-top:.75rem}.pb-12{padding-bottom:3rem}.pt-2{padding-top:.5rem}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-6xl{font-size:3.75rem;line-height:1}.text-\[0\.65rem\]{font-size:.65rem}.text-\[0\.6rem\]{font-size:.6rem}.text-\[10px\]{font-size:10px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-light{font-weight:300}.font-medium{font-weight:500}.uppercase{text-transform:uppercase}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-tighter{letter-spacing:-.05em}.tracking-wide{letter-spacing:.025em}.tracking-widest{letter-spacing:.1em}.text-\[\#1a5c48\]{--tw-text-opacity:1;color:rgb(26 92 72/var(--tw-text-opacity,1))}.text-black{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.text-black\/60{color:rgba(0,0,0,.6)}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175/var(--tw-text-opacity,1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128/var(--tw-text-opacity,1))}.text-green-400{--tw-text-opacity:1;color:rgb(74 222 128/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-40{opacity:.4}.opacity-50{opacity:.5}.opacity-60{opacity:.6}.opacity-80{opacity:.8}.mix-blend-multiply{mix-blend-mode:multiply}.grayscale{--tw-grayscale:grayscale(100%)}.filter,.grayscale{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-duration:.15s;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-colors{transition-duration:.15s;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1)}.duration-300{transition-duration:.3s}.hover\:bg-white\/5:hover{background-color:hsla(0,0%,100%,.05)}.group:hover .group-hover\:bg-black\/20{background-color:rgba(0,0,0,.2)}@media (min-width:768px){.md\:block{display:block}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:text-6xl{font-size:3.75rem;line-height:1}}@media (min-width:1024px){.lg\:h-auto{height:auto}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:text-5xl{font-size:3rem;line-height:1}}@media (min-width:1280px){.xl\:flex{display:flex}.xl\:text-6xl{font-size:3.75rem;line-height:1}}* {
+      -ms-overflow-style: none !important;
+      scrollbar-width: none !important;
+    }
+    
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+  </style></head>
+<body class="min-h-screen flex flex-col" vid="8">
+
+    
+    <header class="h-16 w-full flex border-b border-[#1a5c48] relative z-20" vid="9">
+        <div class="w-64 flex-shrink-0 border-r border-[#1a5c48] flex items-center px-6 bg-[#063e2e]" vid="10">
+            <span class="font-grotesk font-bold text-lg tracking-tight" vid="11">BETSMARTER</span>
+            <span class="text-[0.6rem] ml-2 mt-1 opacity-50 border border-white/20 px-1 rounded-sm" vid="12">ARCHIVE 2.0</span>
+        </div>
+        <div class="flex-grow flex items-center justify-between px-6 overflow-hidden" vid="13">
+            
+            <div class="flex space-x-12 text-xs font-mono text-[#1a5c48] w-full" vid="14">
+                <span class="relative top-0" vid="15">T-001 <span class="absolute -bottom-4 left-0 h-2 w-px bg-[#1a5c48]" vid="16"></span></span>
+                <span class="relative top-0" vid="17">T-002 <span class="absolute -bottom-4 left-0 h-2 w-px bg-[#1a5c48]" vid="18"></span></span>
+                <span class="relative top-0" vid="19">T-003 <span class="absolute -bottom-4 left-0 h-2 w-px bg-[#1a5c48]" vid="20"></span></span>
+                <span class="relative top-0 text-white opacity-80" vid="21">REAL RESULTS <span class="absolute -bottom-4 left-0 h-2 w-px bg-white" vid="22"></span></span>
+                <span class="relative top-0" vid="23">T-005 <span class="absolute -bottom-4 left-0 h-2 w-px bg-[#1a5c48]" vid="24"></span></span>
+                <span class="relative top-0" vid="25">T-006 <span class="absolute -bottom-4 left-0 h-2 w-px bg-[#1a5c48]" vid="26"></span></span>
+                <span class="relative top-0" vid="27">T-007 <span class="absolute -bottom-4 left-0 h-2 w-px bg-[#1a5c48]" vid="28"></span></span>
+                <span class="relative top-0" vid="29">T-008 <span class="absolute -bottom-4 left-0 h-2 w-px bg-[#1a5c48]" vid="30"></span></span>
+                <span class="relative top-0" vid="31">T-009 <span class="absolute -bottom-4 left-0 h-2 w-px bg-[#1a5c48]" vid="32"></span></span>
+            </div>
+        </div>
+        
+        <div class="w-64 flex-shrink-0 border-l border-[#1a5c48] flex flex-col justify-center px-4 bg-[#063e2e]" vid="33">
+            <div class="text-[0.6rem] uppercase tracking-widest opacity-60" vid="34">Status</div>
+            <div class="text-xs font-mono text-green-400" vid="35">● LIVE SYSTEM</div>
+        </div>
+    </header>
+
+    <main class="flex-grow flex relative" vid="36">
+        
+        <div class="flex-grow flex flex-col relative z-10" vid="37">
+            
+            
+            <div class="p-8 pb-12 border-b border-[#1a5c48] animate-fade-in" vid="38">
+                <h1 class="text-5xl md:text-6xl font-grotesk font-medium leading-tight tracking-tight mb-4" vid="39">
+                    Resultados Reales y<br vid="40">
+                    Rendimiento de la Plataforma
+                </h1>
+                <p class="text-xl text-gray-400 max-w-2xl font-light" vid="41">
+                    Exclusive performance metrics and validated returns for BetSmarter tier-one members. Historical data verified on-chain.
+                </p>
+            </div>
+
+            
+            <div class="flex-grow grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 auto-rows-fr w-full h-full" vid="42">
+                
+                
+                <article class="card-container group relative border-r border-b border-[#1a5c48] h-80 lg:h-auto overflow-hidden animate-fade-in delay-1" vid="43">
+                    <div class="absolute inset-0 bg-black/40 z-10 group-hover:bg-black/20 transition-colors duration-300" vid="44"></div>
+                    <img src="https://images.unsplash.com/photo-1531651008558-ed1740375b39?q=80&amp;w=2574&amp;auto=format&amp;fit=crop" class="card-image absolute inset-0 w-full h-full object-cover opacity-60" alt="Crowd" vid="45">
+                    
+                    <div class="relative z-20 p-6 h-full flex flex-col justify-between" vid="46">
+                        <div class="flex justify-between items-start" vid="47">
+                            <span class="archive-label border border-white/30 px-2 py-1" vid="48">METRIC_01</span>
+                            <span class="text-xs font-mono opacity-50" vid="49">/USERS</span>
+                        </div>
+                        <div vid="50">
+                            <div class="text-6xl font-grotesk font-bold tracking-tighter mb-1" vid="51">450</div>
+                            <div class="text-sm font-medium uppercase tracking-wide border-t border-white/30 pt-2 inline-block" vid="52">Active Members</div>
+                        </div>
+                    </div>
+                </article>
+
+                
+                <article class="card-container group relative border-r border-b border-[#1a5c48] h-80 lg:h-auto overflow-hidden animate-fade-in delay-2" vid="53">
+                    <div class="absolute inset-0 bg-black/50 z-10" vid="54"></div>
+                    <img src="https://images.unsplash.com/photo-1580519542036-c47de6196ba5?q=80&amp;w=2671&amp;auto=format&amp;fit=crop" class="card-image absolute inset-0 w-full h-full object-cover opacity-50" alt="Money" vid="55">
+                    
+                    <div class="relative z-20 p-6 h-full flex flex-col justify-between" vid="56">
+                        <div class="flex justify-between items-start" vid="57">
+                            <span class="archive-label border border-white/30 px-2 py-1" vid="58">METRIC_02</span>
+                            <span class="text-xs font-mono opacity-50" vid="59">/YIELD</span>
+                        </div>
+                        <div vid="60">
+                            <div class="text-6xl font-grotesk font-bold tracking-tighter mb-1" vid="61">2,500€</div>
+                            <div class="text-sm font-medium uppercase tracking-wide border-t border-white/30 pt-2 inline-block" vid="62">Avg. Monthly Benefit</div>
+                        </div>
+                    </div>
+                </article>
+
+                
+                <article class="card-container group relative border-b border-[#1a5c48] h-80 lg:h-auto overflow-hidden animate-fade-in delay-3" vid="63">
+                    <div class="absolute inset-0 bg-black/40 z-10" vid="64"></div>
+                    <img src="https://images.unsplash.com/photo-1552674605-5d226a5beb38?q=80&amp;w=2669&amp;auto=format&amp;fit=crop" class="card-image absolute inset-0 w-full h-full object-cover opacity-60 grayscale" alt="Runners" vid="65">
+                    
+                    <div class="relative z-20 p-6 h-full flex flex-col justify-between" vid="66">
+                        <div class="flex justify-between items-start" vid="67">
+                            <span class="archive-label border border-white/30 px-2 py-1" vid="68">METRIC_03</span>
+                            <span class="text-xs font-mono opacity-50" vid="69">/VELOCITY</span>
+                        </div>
+                        <div vid="70">
+                            <div class="text-6xl font-grotesk font-bold tracking-tighter mb-1" vid="71">1 Day</div>
+                            <div class="text-sm font-medium uppercase tracking-wide border-t border-white/30 pt-2 inline-block" vid="72">Until First Benefit</div>
+                        </div>
+                    </div>
+                </article>
+
+                
+                <article class="card-container group relative border-r border-b border-[#1a5c48] h-80 lg:h-auto overflow-hidden animate-fade-in delay-4" vid="73">
+                    <div class="absolute inset-0 bg-black/50 z-10" vid="74"></div>
+                    <img src="https://images.unsplash.com/photo-1506784365847-bbad939e9335?q=80&amp;w=2668&amp;auto=format&amp;fit=crop" class="card-image absolute inset-0 w-full h-full object-cover opacity-50" alt="Stairs" vid="75">
+                    
+                    <div class="relative z-20 p-6 h-full flex flex-col justify-between" vid="76">
+                        <div class="flex justify-between items-start" vid="77">
+                            <span class="archive-label border border-white/30 px-2 py-1" vid="78">METRIC_04</span>
+                            <span class="text-xs font-mono opacity-50" vid="79">/GROWTH</span>
+                        </div>
+                        <div vid="80">
+                            <div class="text-6xl font-grotesk font-bold tracking-tighter mb-1 text-green-400" vid="81">100%</div>
+                            <div class="text-sm font-medium uppercase tracking-wide border-t border-white/30 pt-2 inline-block" vid="82">Avg. Monthly ROI</div>
+                        </div>
+                    </div>
+                </article>
+
+                
+                <article class="card-container highlight-cell group relative border-r border-b border-[#1a5c48] h-80 lg:h-auto overflow-hidden animate-fade-in delay-5" vid="83">
+                    
+                    <img src="https://images.unsplash.com/photo-1475087542963-13dd5c3c6297?q=80&amp;w=2670&amp;auto=format&amp;fit=crop" class="absolute inset-0 w-full h-full object-cover opacity-40 mix-blend-multiply grayscale" alt="Landscape" vid="84">
+                    
+                    <div class="relative z-20 p-6 h-full flex flex-col justify-between" vid="85">
+                        <div class="flex justify-between items-start" vid="86">
+                            <span class="text-[0.65rem] uppercase tracking-widest border border-black/30 px-2 py-1 text-black font-bold" vid="87">KEY_PERFORMANCE</span>
+                            <span class="text-xs font-mono text-black/60" vid="88">/TOTAL_NET</span>
+                        </div>
+                        <div vid="89">
+                            
+                            <div class="text-4xl lg:text-5xl xl:text-6xl font-grotesk font-bold tracking-tighter mb-1 text-black" vid="90">8,950,000€</div>
+                            <div class="text-sm font-bold uppercase tracking-wide border-t border-black/30 pt-2 inline-block text-black" vid="91">Total Generated Benefit</div>
+                        </div>
+                    </div>
+                </article>
+
+                
+                <article class="card-container group relative border-b border-[#1a5c48] h-80 lg:h-auto overflow-hidden animate-fade-in delay-6" vid="92">
+                    <div class="absolute inset-0 bg-black/60 z-10" vid="93"></div>
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&amp;w=2670&amp;auto=format&amp;fit=crop" class="card-image absolute inset-0 w-full h-full object-cover opacity-50" alt="Bank" vid="94">
+                    
+                    <div class="relative z-20 p-6 h-full flex flex-col justify-between" vid="95">
+                        <div class="flex justify-between items-start" vid="96">
+                            <span class="archive-label border border-white/30 px-2 py-1" vid="97">METRIC_06</span>
+                            <span class="text-xs font-mono opacity-50" vid="98">/ENTRY</span>
+                        </div>
+                        <div vid="99">
+                            <div class="text-6xl font-grotesk font-bold tracking-tighter mb-1" vid="100">1,500€</div>
+                            <div class="text-sm font-medium uppercase tracking-wide border-t border-white/30 pt-2 inline-block" vid="101">Rec. Initial Bankroll</div>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+
+        
+        <aside class="hidden xl:flex w-64 flex-col border-l border-[#1a5c48] bg-[#063e2e] relative z-20 animate-fade-in" vid="102">
+            <div class="p-4 border-b border-[#1a5c48]" vid="103">
+                <h3 class="font-grotesk font-bold text-sm uppercase" vid="104">Recent Activity</h3>
+                <p class="text-[10px] text-gray-400 mt-1" vid="105">(Participants)</p>
+            </div>
+            
+            <div class="flex-grow overflow-y-auto custom-scrollbar p-0" vid="106">
+                <ul class="text-xs space-y-0" vid="107">
+                    
+                    <li class="border-b border-[#1a5c48] px-4 py-3 hover:bg-white/5 cursor-pointer flex justify-between" vid="108">
+                        <span vid="109">L. Cruz</span>
+                        <span class="text-green-400" vid="110">+450€</span>
+                    </li>
+                    <li class="border-b border-[#1a5c48] px-4 py-3 hover:bg-white/5 cursor-pointer flex justify-between" vid="111">
+                        <span vid="112">D. Engström</span>
+                        <span class="text-green-400" vid="113">+1200€</span>
+                    </li>
+                    <li class="border-b border-[#1a5c48] px-4 py-3 hover:bg-white/5 cursor-pointer flex justify-between" vid="114">
+                        <span vid="115">I. Gers</span>
+                        <span class="text-green-400" vid="116">+340€</span>
+                    </li>
+                    <li class="border-b border-[#1a5c48] px-4 py-3 hover:bg-white/5 cursor-pointer flex justify-between" vid="117">
+                        <span vid="118">Y. Gorlovotsky</span>
+                        <span class="text-green-400" vid="119">+890€</span>
+                    </li>
+                    <li class="border-b border-[#1a5c48] px-4 py-3 hover:bg-white/5 cursor-pointer flex justify-between" vid="120">
+                        <span vid="121">E. Grazzi</span>
+                        <span class="text-green-400" vid="122">+2200€</span>
+                    </li>
+                    <li class="border-b border-[#1a5c48] px-4 py-3 hover:bg-white/5 cursor-pointer flex justify-between" vid="123">
+                        <span vid="124">S. De Haan</span>
+                        <span class="text-green-400" vid="125">+150€</span>
+                    </li>
+                    <li class="border-b border-[#1a5c48] px-4 py-3 hover:bg-white/5 cursor-pointer flex justify-between" vid="126">
+                        <span vid="127">F. Harb</span>
+                        <span class="text-green-400" vid="128">+900€</span>
+                    </li>
+                    <li class="border-b border-[#1a5c48] px-4 py-3 hover:bg-white/5 cursor-pointer flex justify-between" vid="129">
+                        <span vid="130">C. Hoffelner</span>
+                        <span class="text-green-400" vid="131">+3100€</span>
+                    </li>
+                    <li class="border-b border-[#1a5c48] px-4 py-3 hover:bg-white/5 cursor-pointer flex justify-between" vid="132">
+                        <span vid="133">M. Kneebone</span>
+                        <span class="text-green-400" vid="134">+600€</span>
+                    </li>
+                    <li class="border-b border-[#1a5c48] px-4 py-3 hover:bg-white/5 cursor-pointer flex justify-between" vid="135">
+                        <span vid="136">I. Marengo</span>
+                        <span class="text-green-400" vid="137">+440€</span>
+                    </li>
+                    <li class="bg-[#1a5c48] text-white font-bold px-4 py-3 border-b border-[#1a5c48] flex justify-between" vid="138">
+                        <span vid="139">N. Mihaljevic</span>
+                        <span vid="140">+5500€</span>
+                    </li>
+                    <li class="border-b border-[#1a5c48] px-4 py-3 hover:bg-white/5 cursor-pointer flex justify-between" vid="141">
+                        <span vid="142">P. Milicki</span>
+                        <span class="text-green-400" vid="143">+200€</span>
+                    </li>
+                    <li class="border-b border-[#1a5c48] px-4 py-3 hover:bg-white/5 cursor-pointer flex justify-between" vid="144">
+                        <span vid="145">P. Moraes</span>
+                        <span class="text-green-400" vid="146">+120€</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="p-4 border-t border-[#1a5c48] bg-[#0d4a38]" vid="147">
+                <div class="text-[0.6rem] uppercase text-gray-400 mb-1" vid="148">(Supervisors)</div>
+                <div class="text-xs font-bold" vid="149">Karel Martens</div>
+                <div class="text-xs" vid="150">Armand Mevis</div>
+            </div>
+        </aside>
+    </main>
+    
+    
+    <div class="absolute bottom-4 left-6 text-[0.6rem] text-gray-500 max-w-xs z-30 hidden md:block" vid="151">
+        This dashboard was designed and developed for BetSmarter. Not an official website of ISIA Urbino. Data is for demonstration purposes only.
+    </div>
+
+
+</body></html>

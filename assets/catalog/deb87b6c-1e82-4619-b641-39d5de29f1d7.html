@@ -1,0 +1,518 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">Heirloom - AI Family Interviewer</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet" vid="7">
+    
+    <style vid="8">
+        :root {
+            --canvas: #F6F3EC;
+            --ink-text: #1A1A20;
+            --ink-faded: rgba(26, 26, 32, 0.5);
+            --ink-very-faded: rgba(26, 26, 32, 0.3);
+            
+            --wc-blue: #0A1172;
+            --wc-magenta: #E42575;
+            --wc-cyan: #70B6D1;
+            --wc-yellow: #E2C44B;
+            --wc-lavender: #A9A0D0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--canvas);
+            color: var(--ink-text);
+            font-family: 'Inter', sans-serif;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            position: relative;
+        }
+
+        
+        .artwork-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 45%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        
+        .svg-filters {
+            position: absolute;
+            width: 0;
+            height: 0;
+        }
+
+        .watercolor-canvas {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            
+            clip-path: url(#torn-edge-clip);
+            background: var(--canvas);
+            filter: drop-shadow(2px 0px 0px rgba(10, 17, 114, 0.8)); 
+        }
+
+        .pigment-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            mix-blend-mode: multiply;
+            filter: blur(20px);
+            opacity: 0.9;
+        }
+
+        
+        .bleed-1 {
+            position: absolute;
+            top: 5%;
+            left: -20%;
+            width: 140%;
+            height: 15%;
+            background: linear-gradient(to right, var(--wc-lavender), var(--wc-magenta) 70%, var(--wc-yellow));
+            border-radius: 50%;
+            animation: breathe 8s infinite alternate ease-in-out;
+        }
+
+        .bleed-2 {
+            position: absolute;
+            top: 25%;
+            left: -30%;
+            width: 150%;
+            height: 20%;
+            background: linear-gradient(to right, var(--wc-lavender), var(--wc-yellow) 40%, var(--wc-lavender) 80%);
+            border-radius: 50%;
+            opacity: 0.7;
+            animation: breathe 10s infinite alternate-reverse ease-in-out;
+        }
+
+        .bleed-3 {
+            position: absolute;
+            top: 45%;
+            left: -10%;
+            width: 120%;
+            height: 10%;
+            background: linear-gradient(to right, transparent, var(--wc-magenta));
+            border-radius: 50%;
+            animation: breathe 7s infinite alternate ease-in-out;
+        }
+
+        .bleed-4 {
+            position: absolute;
+            top: 55%;
+            left: -20%;
+            width: 130%;
+            height: 25%;
+            background: linear-gradient(to right, var(--wc-lavender) 20%, var(--wc-magenta) 60%, var(--wc-blue));
+            border-radius: 50%;
+            animation: breathe 12s infinite alternate ease-in-out;
+        }
+
+        .bleed-5 {
+            position: absolute;
+            bottom: -5%;
+            left: -10%;
+            width: 120%;
+            height: 20%;
+            background: linear-gradient(to right, transparent, var(--wc-yellow) 50%, var(--wc-blue));
+            border-radius: 50%;
+            animation: breathe 9s infinite alternate-reverse ease-in-out;
+        }
+
+        
+        .watermark-ring {
+            position: absolute;
+            top: 40%;
+            right: -20px;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 1px solid var(--wc-cyan);
+            opacity: 0.4;
+            mix-blend-mode: multiply;
+            z-index: 2;
+            pointer-events: none;
+            
+            clip-path: inset(0 40px 0 0); 
+        }
+
+        @keyframes breathe {
+            0% { transform: scale(1) translate(0, 0); opacity: 0.8; }
+            100% { transform: scale(1.05) translate(5px, 2px); opacity: 1; }
+        }
+
+        
+        .app-container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            padding-left: clamp(120px, 35vw, 200px); 
+            padding-right: 24px;
+        }
+
+        
+        .header {
+            padding-top: 48px;
+            padding-bottom: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .meta-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .session-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 500;
+            color: var(--ink-faded);
+        }
+
+        .session-subject {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--ink-text);
+        }
+
+        .recording-status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--wc-magenta);
+            font-weight: 500;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: var(--wc-magenta);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(228, 37, 117, 0.4); }
+            70% { box-shadow: 0 0 0 6px rgba(228, 37, 117, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(228, 37, 117, 0); }
+        }
+
+        
+        .conversation-flow {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding-bottom: 120px; 
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+        .conversation-flow::-webkit-scrollbar {
+            display: none;
+        }
+
+        .dialogue-block {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            position: relative;
+        }
+
+        .ai-prompt {
+            position: relative;
+        }
+
+        .ai-prompt::before {
+            content: "AI Guide";
+            position: absolute;
+            left: -40px;
+            top: 6px;
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--ink-very-faded);
+            transform: rotate(-90deg);
+            transform-origin: left top;
+        }
+
+        .ai-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 26px;
+            line-height: 1.2;
+            font-weight: 500;
+            color: var(--ink-text);
+            margin-bottom: 16px;
+        }
+
+        .ai-text i {
+            font-style: italic;
+            color: var(--wc-blue);
+        }
+
+        .user-response {
+            position: relative;
+            padding-left: 16px;
+            border-left: 1px solid rgba(10, 17, 114, 0.1);
+        }
+
+        .timestamp {
+            position: absolute;
+            left: -48px;
+            top: 2px;
+            font-size: 10px;
+            color: var(--ink-very-faded);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .transcription {
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--ink-faded);
+            font-weight: 300;
+        }
+
+        .transcription.active {
+            color: var(--ink-text);
+        }
+
+        
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1em;
+            background-color: var(--wc-magenta);
+            vertical-align: middle;
+            margin-left: 2px;
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        
+        .controls-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 24px clamp(24px, 5vw, 48px);
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            background: linear-gradient(to top, var(--canvas) 40%, transparent);
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        .action-area {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            pointer-events: auto;
+        }
+
+        .btn-secondary {
+            background: none;
+            border: none;
+            font-size: 13px;
+            color: var(--ink-faded);
+            font-family: 'Inter', sans-serif;
+            padding: 8px 16px;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        
+        .btn-secondary:hover {
+            color: var(--ink-text);
+        }
+
+        .record-btn {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            border: none;
+            background: var(--canvas);
+            position: relative;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05),
+                        inset 0 0 0 1px rgba(0,0,0,0.05);
+            overflow: hidden;
+            transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .record-btn:active {
+            transform: scale(0.95);
+        }
+
+        
+        .ink-pool {
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(circle at center, var(--wc-magenta) 0%, var(--wc-yellow) 40%, var(--wc-cyan) 80%);
+            mix-blend-mode: multiply;
+            opacity: 0.8;
+            filter: blur(10px);
+            animation: rotate-ink 10s linear infinite;
+        }
+
+        .record-btn::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background-color: var(--canvas);
+            border-radius: 3px;
+            z-index: 2;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        @keyframes rotate-ink {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        
+        @media (max-width: 380px) {
+            .app-container {
+                padding-left: 90px;
+            }
+            .ai-text {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body vid="9">
+
+    
+    <svg class="svg-filters" vid="10">
+        <defs vid="11">
+            
+            <filter id="torn-edge-filter" vid="12">
+                <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" result="noise" vid="13"></feTurbulence>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="15" xChannelSelector="R" yChannelSelector="G" vid="14"></feDisplacementMap>
+            </filter>
+
+            
+            <clipPath id="torn-edge-clip" vid="15">
+                <path d="M0,0 L0,1000 L85,1000 
+                         Q95,900 85,800 T90,600 T80,400 T95,200 T85,0 Z" filter="url(#torn-edge-filter)" vid="16"></path>
+            </clipPath>
+        </defs>
+    </svg>
+
+    
+    <div class="artwork-container" vid="17">
+        <div class="watercolor-canvas" vid="18">
+            <div class="pigment-layer" vid="19">
+                <div class="bleed-1" vid="20"></div>
+                <div class="bleed-2" vid="21"></div>
+                <div class="bleed-3" vid="22"></div>
+                <div class="bleed-4" vid="23"></div>
+                <div class="bleed-5" vid="24"></div>
+            </div>
+        </div>
+    </div>
+    
+    
+    <div class="watermark-ring" vid="25"></div>
+
+    
+    <main class="app-container" vid="26">
+        
+        <header class="header" vid="27">
+            <div class="meta-info" vid="28">
+                <span class="session-title" vid="29">Chapter II: Early Years</span>
+                <h1 class="session-subject" vid="30">Eleanor's Kitchen</h1>
+            </div>
+            <div class="recording-status" vid="31">
+                <div class="status-dot" vid="32"></div>
+                <span vid="33">42:15</span>
+            </div>
+        </header>
+
+        <div class="conversation-flow" vid="34">
+            
+            
+            <div class="dialogue-block" vid="35">
+                <div class="ai-prompt" vid="36">
+                    <p class="ai-text" vid="37">You mentioned moving to the house on Elm Street when you were six. <i vid="38">What is your first clear memory</i> of walking through the front door?</p>
+                </div>
+                <div class="user-response" vid="39">
+                    <span class="timestamp" vid="40">40:12</span>
+                    <p class="transcription" vid="41">It smelled like pine needles. My father had laid down fresh floorboards that week. I remember tracing the knots in the wood with my shoes. It felt immense, like a cathedral, even though looking back, it was just a tiny bungalow.</p>
+                </div>
+            </div>
+
+            
+            <div class="dialogue-block" vid="42">
+                <div class="ai-prompt" vid="43">
+                    <p class="ai-text" vid="44">And what did the kitchen smell like on a <i vid="45">Sunday morning?</i></p>
+                </div>
+                <div class="user-response" vid="46">
+                    <span class="timestamp" vid="47">42:05</span>
+                    <p class="transcription active" vid="48">Well, my mother always woke up early. Before the sun. She'd be baking bread. It was a tiny kitchen, yellow floral wallpaper peeling at the corners. I remember the flour dust catching the morning light, swirling around...<span class="cursor" vid="49"></span></p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="controls-overlay" vid="50">
+            <div class="action-area" vid="51">
+                <button class="btn-secondary" vid="52">Add Note</button>
+                <button class="record-btn" aria-label="Stop Recording" vid="53">
+                    <div class="ink-pool" vid="54"></div>
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <script vid="55">
+        
+        function adjustClipPath() {
+            const path = document.querySelector('#torn-edge-clip path');
+            const h = window.innerHeight;
+            
+            path.setAttribute('d', `M0,0 L0,${h} L85,${h} 
+                Q100,${h*0.8} 85,${h*0.6} T90,${h*0.4} T80,${h*0.2} T95,0 Z`);
+        }
+        
+        window.addEventListener('resize', adjustClipPath);
+        adjustClipPath();
+    </script>
+
+</body></html>

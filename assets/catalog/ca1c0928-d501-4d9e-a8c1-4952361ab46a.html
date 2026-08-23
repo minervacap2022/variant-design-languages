@@ -1,0 +1,131 @@
+<html vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    
+    <style vid="5">
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #00382A;
+            color: #ffffff;
+        }
+        .progress-bar {
+            height: 2px;
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        .progress-fill {
+            height: 100%;
+            background-color: #00B67A;
+        }
+        .tick-marks {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            padding: 0 16px;
+        }
+        .tick {
+            width: 1px;
+            height: 12px;
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        .tick.tall {
+            height: 20px;
+        }
+        .btn-back {
+            background-color: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+        .btn-next {
+            background-color: #00B67A;
+            border: none;
+            color: white;
+        }
+    </style>
+
+  <style type="text/css">
+/*! tailwindcss v4.1.11 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-border-style:solid;--tw-leading:initial;--tw-font-weight:initial}}}@layer theme{:root,:host{--font-sans:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--color-gray-400:oklch(70.7% .022 261.325);--color-gray-600:oklch(44.6% .03 256.802);--color-white:#fff;--spacing:.25rem;--text-xl:1.25rem;--text-xl--line-height:calc(1.75/1.25);--text-2xl:1.5rem;--text-2xl--line-height:calc(2/1.5);--text-3xl:1.875rem;--text-3xl--line-height:calc(2.25/1.875);--font-weight-light:300;--font-weight-normal:400;--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring{outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab,currentcolor 50%,transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.my-12{margin-block:calc(var(--spacing)*12)}.mt-2{margin-top:calc(var(--spacing)*2)}.mt-auto{margin-top:auto}.mb-4{margin-bottom:calc(var(--spacing)*4)}.mb-6{margin-bottom:calc(var(--spacing)*6)}.mb-10{margin-bottom:calc(var(--spacing)*10)}.flex{display:flex}.h-1{height:calc(var(--spacing)*1)}.h-6{height:calc(var(--spacing)*6)}.min-h-screen{min-height:100vh}.w-1\/3{width:33.3333%}.w-6{width:calc(var(--spacing)*6)}.w-full{width:100%}.flex-1{flex:1}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.gap-4{gap:calc(var(--spacing)*4)}.rounded-full{border-radius:3.40282e38px}.border{border-style:var(--tw-border-style);border-width:1px}.bg-gray-600{background-color:var(--color-gray-600)}.p-6{padding:calc(var(--spacing)*6)}.px-6{padding-inline:calc(var(--spacing)*6)}.py-4{padding-block:calc(var(--spacing)*4)}.pb-4{padding-bottom:calc(var(--spacing)*4)}.pb-10{padding-bottom:calc(var(--spacing)*10)}.text-center{text-align:center}.text-right{text-align:right}.text-2xl{font-size:var(--text-2xl);line-height:var(--tw-leading,var(--text-2xl--line-height))}.text-3xl{font-size:var(--text-3xl);line-height:var(--tw-leading,var(--text-3xl--line-height))}.text-xl{font-size:var(--text-xl);line-height:var(--tw-leading,var(--text-xl--line-height))}.text-\[8rem\]{font-size:8rem}.leading-none{--tw-leading:1;line-height:1}.font-light{--tw-font-weight:var(--font-weight-light);font-weight:var(--font-weight-light)}.font-normal{--tw-font-weight:var(--font-weight-normal);font-weight:var(--font-weight-normal)}.text-gray-400{color:var(--color-gray-400)}.text-white{color:var(--color-white)}}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}
+  </style></head>
+<body class="min-h-screen flex flex-col" vid="6">
+    <div class="flex-1 flex flex-col p-6" vid="7">
+        <!-- Progress bar -->
+        <div class="progress-bar w-full mt-2 mb-10" vid="8">
+            <div class="progress-fill" style="width: 66%;" vid="9"></div>
+        </div>
+        
+        <!-- Page indicator -->
+        <div class="text-2xl font-light mb-10" vid="10">
+            <span class="text-white" vid="11">04</span>
+            <span class="text-gray-400" vid="12"> / 06</span>
+        </div>
+        
+        <!-- Main content -->
+        <div class="mb-10" vid="13">
+            <h1 class="text-3xl font-normal mb-4" vid="14">User activity overview</h1>
+            <p class="text-xl text-gray-400 font-light" vid="15">
+                Track your team's active and inactive users to optimize engagement and resource allocation.
+            </p>
+        </div>
+        
+        <!-- User count display -->
+        <div class="text-center my-12" vid="16">
+            <div class="text-[8rem] font-light leading-none" vid="17">
+                1,248
+            </div>
+            <div class="text-gray-400 text-xl mt-2" vid="18">
+                Total registered users
+            </div>
+        </div>
+        
+        <!-- Activity breakdown -->
+        <div class="flex justify-between items-center mb-6" vid="19">
+            <div vid="20">
+                <div class="text-3xl font-light" vid="21">924</div>
+                <div class="text-gray-400" vid="22">Active users</div>
+            </div>
+            <div class="text-right" vid="23">
+                <div class="text-3xl font-light" vid="24">324</div>
+                <div class="text-gray-400" vid="25">Inactive users</div>
+            </div>
+        </div>
+        
+        <!-- Visual tick marks -->
+        <div class="tick-marks mt-auto mb-10" vid="26">
+            <div class="tick tall" vid="27"></div>
+            <div class="tick" vid="28"></div>
+            <div class="tick" vid="29"></div>
+            <div class="tick" vid="30"></div>
+            <div class="tick tall" vid="31"></div>
+            <div class="tick" vid="32"></div>
+            <div class="tick" vid="33"></div>
+            <div class="tick" vid="34"></div>
+            <div class="tick tall" vid="35"></div>
+            <div class="tick" vid="36"></div>
+            <div class="tick" vid="37"></div>
+            <div class="tick" vid="38"></div>
+            <div class="tick tall" vid="39"></div>
+            <div class="tick" vid="40"></div>
+            <div class="tick" vid="41"></div>
+            <div class="tick" vid="42"></div>
+            <div class="tick tall" vid="43"></div>
+        </div>
+    </div>
+    
+    <!-- Bottom navigation -->
+    <div class="px-6 pb-10 flex gap-4" vid="44">
+        <button class="btn-back rounded-full py-4 px-6 flex-1 flex justify-center items-center" vid="45">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="46">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" vid="47"></path>
+            </svg>
+        </button>
+        <button class="btn-next rounded-full py-4 px-6 flex-1" vid="48">
+            Next
+        </button>
+    </div>
+    
+    <!-- Bottom indicator -->
+    <div class="w-full flex justify-center pb-4" vid="49">
+        <div class="w-1/3 h-1 bg-gray-600 rounded-full" vid="50"></div>
+    </div>
+
+</body></html>

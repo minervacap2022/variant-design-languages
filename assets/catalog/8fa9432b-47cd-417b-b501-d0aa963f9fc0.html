@@ -1,0 +1,463 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">GLP-1 Companion App</title>
+    <style vid="5">
+        :root {
+            
+            --c-cream: #F7F5F1;
+            --c-peach: #FF9E7D;
+            --c-sage: #C5DEA7;
+            --c-periwinkle: #D3DEEA;
+            --c-dark: #1A1A1A;
+            --c-dark-green: #4A634A;
+            --c-white: #FFFFFF;
+            
+            
+            --font-serif: "Playfair Display", Georgia, serif;
+            --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+            
+            
+            --radius-lg: 32px;
+            --radius-md: 24px;
+            --radius-sm: 12px;
+            --radius-pill: 999px;
+            
+            
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 32px;
+            --space-xl: 48px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--c-cream);
+            color: var(--c-dark);
+            font-family: var(--font-sans);
+            line-height: 1.5;
+            min-height: 100vh;
+            padding-bottom: 100px; 
+        }
+
+        
+        h1, h2, h3 {
+            font-family: var(--font-serif);
+            font-weight: 400;
+            letter-spacing: -0.02em;
+        }
+
+        .text-hero {
+            font-size: 36px;
+            line-height: 1.1;
+            margin-bottom: var(--space-xs);
+        }
+
+        .text-sub {
+            font-family: var(--font-sans);
+            font-size: 15px;
+            color: var(--c-dark);
+            opacity: 0.7;
+        }
+
+        .text-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+            opacity: 0.6;
+        }
+
+        
+        .container {
+            padding: 0 var(--space-md);
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .header {
+            padding: var(--space-xl) var(--space-md) var(--space-md);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .avatar-blob {
+            width: 48px;
+            height: 48px;
+            background-color: var(--c-sage);
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            border: 1px solid var(--c-dark);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .avatar-blob img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        
+        .card {
+            border-radius: var(--radius-md);
+            padding: var(--space-md);
+            margin-bottom: var(--space-sm);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s ease;
+        }
+
+        .card:active {
+            transform: scale(0.98);
+        }
+
+        .card-peach {
+            background-color: var(--c-peach);
+            color: var(--c-dark);
+        }
+
+        .card-sage {
+            background-color: var(--c-sage);
+            color: var(--c-dark);
+        }
+
+        .card-periwinkle {
+            background-color: var(--c-periwinkle);
+            color: var(--c-dark);
+        }
+        
+        .card-outline {
+            background-color: transparent;
+            border: 1px solid rgba(26, 26, 26, 0.1);
+        }
+
+        
+        
+        
+        .dose-card {
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .dose-visual {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 120px;
+            height: 120px;
+            opacity: 0.1;
+        }
+        
+        
+        .blob-shape {
+            fill: none;
+            stroke: var(--c-dark);
+            stroke-width: 1;
+        }
+
+        .dose-info {
+            z-index: 1;
+        }
+
+        .dose-stat {
+            font-family: var(--font-serif);
+            font-size: 56px;
+            line-height: 1;
+            margin: 8px 0;
+        }
+
+        .dose-action {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255,255,255,0.2);
+            padding: 12px 20px;
+            border-radius: var(--radius-pill);
+            backdrop-filter: blur(4px);
+            margin-top: 16px;
+        }
+
+        
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-sm);
+        }
+
+        .metric-card {
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+        
+        .metric-blob {
+            position: absolute;
+            inset: 10px;
+            border: 1px solid var(--c-dark);
+            border-radius: 45% 55% 40% 60% / 55% 45% 60% 40%;
+            z-index: 0;
+            opacity: 0.3;
+        }
+        
+        .metric-card h3 {
+            z-index: 1;
+            font-size: 32px;
+            margin: 4px 0;
+        }
+        
+        .metric-card p {
+            z-index: 1;
+        }
+
+        
+        .symptom-list {
+            margin-top: var(--space-xs);
+        }
+
+        .symptom-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .symptom-item:last-child {
+            border-bottom: none;
+        }
+
+        .check-circle {
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--c-dark);
+            border-radius: 50%;
+            margin-right: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .check-circle.checked {
+            background-color: var(--c-dark);
+        }
+        
+        .check-circle.checked::after {
+            content: "✓";
+            color: var(--c-cream);
+            font-size: 12px;
+        }
+
+        
+        .insight-card {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: var(--space-md);
+            align-items: center;
+        }
+
+        .insight-image-container {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .insight-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        
+        .fab {
+            position: fixed;
+            bottom: 100px;
+            right: 24px;
+            background: var(--c-dark);
+            color: var(--c-cream);
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        
+        .nav-bar {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            right: 24px;
+            background: var(--c-white);
+            border-radius: var(--radius-pill);
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            z-index: 100;
+        }
+
+        .nav-item {
+            font-family: var(--font-sans);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--c-dark);
+            text-decoration: none;
+            opacity: 0.4;
+            transition: opacity 0.2s;
+        }
+
+        .nav-item.active {
+            opacity: 1;
+        }
+        
+        
+        .connection-line {
+            position: absolute;
+            stroke: var(--c-dark);
+            stroke-width: 0.5px;
+            fill: none;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet" vid="6">
+</head>
+<body vid="7">
+
+    <header class="header" vid="8">
+        <div vid="9">
+            <p class="text-sub" vid="10">Good morning,</p>
+            <h1 class="text-hero" vid="11">Sarah's<br vid="12">Journey</h1>
+        </div>
+        <div class="avatar-blob" vid="13">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&amp;fit=crop&amp;q=80&amp;w=200" alt="Profile" vid="14">
+        </div>
+    </header>
+
+    <div class="container" vid="15">
+        
+        
+        <div class="card card-peach dose-card" vid="16">
+            
+            <svg class="dose-visual" viewBox="0 0 100 100" vid="17">
+                <path class="blob-shape" d="M20,50 Q30,20 50,20 T80,50 T50,80 T20,50 Z" vid="18"></path>
+            </svg>
+            
+            <div class="dose-info" vid="19">
+                <p class="text-label" vid="20">Current Medication</p>
+                <h3 vid="21">Semaglutide 0.5mg</h3>
+            </div>
+            
+            <div vid="22">
+                <p class="text-sub" vid="23">Next scheduled dose</p>
+                <div class="dose-stat" vid="24">Friday</div>
+                <div class="dose-action" vid="25">
+                    <span style="font-size: 14px; font-weight: 500" vid="26">Log Injection</span>
+                    <span vid="27">→</span>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="grid-2" vid="28">
+            
+            <div class="card card-sage metric-card" vid="29">
+                <div class="metric-blob" vid="30"></div>
+                <p class="text-label" vid="31">Current Weight</p>
+                <h3 vid="32">164</h3>
+                <p class="text-sub" vid="33">lbs</p>
+            </div>
+            
+            
+            <div class="card card-periwinkle metric-card" vid="34">
+                <div class="metric-blob" style="border-radius: 60% 40% 50% 50% / 50% 60% 40% 50%" vid="35"></div>
+                <p class="text-label" vid="36">Protein Goal</p>
+                <h3 vid="37">85</h3>
+                <p class="text-sub" vid="38">grams</p>
+            </div>
+        </div>
+
+        
+        <div class="card card-outline" vid="39">
+            <h2 style="margin-bottom: 8px;" vid="40">Daily Check-in</h2>
+            <p class="text-sub" style="margin-bottom: 16px;" vid="41">Track how you're feeling today to help us personalize your support.</p>
+            
+            <div class="symptom-list" vid="42">
+                <div class="symptom-item" vid="43">
+                    <div class="check-circle checked" vid="44"></div>
+                    <span vid="45">Hydration target met</span>
+                </div>
+                <div class="symptom-item" vid="46">
+                    <div class="check-circle" vid="47"></div>
+                    <span vid="48">Nausea or discomfort</span>
+                </div>
+                <div class="symptom-item" vid="49">
+                    <div class="check-circle" vid="50"></div>
+                    <span vid="51">Took daily supplements</span>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="card card-periwinkle insight-card" vid="52">
+            <div vid="53">
+                <p class="text-label" style="margin-bottom: 8px" vid="54">Education</p>
+                <h3 style="font-size: 20px; line-height: 1.2; margin-bottom: 8px;" vid="55">Managing appetite changes</h3>
+                <p class="text-sub" style="font-size: 13px;" vid="56">Tips for the first month</p>
+            </div>
+            <div class="insight-image-container" vid="57">
+                <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&amp;fit=crop&amp;q=80&amp;w=300" alt="Healthy food" vid="58">
+            </div>
+        </div>
+
+        
+        <div class="card card-peach" style="min-height: 140px; position: relative;" vid="59">
+            
+            <svg class="connection-line" style="width: 100%; height: 100%; top: 0; left: 0;" viewBox="0 0 300 140" vid="60">
+                <path d="M40,70 C100,20 150,120 260,70" vid="61"></path>
+                <circle cx="40" cy="70" r="3" fill="#1A1A1A" vid="62"></circle>
+                <circle cx="260" cy="70" r="3" fill="#1A1A1A" vid="63"></circle>
+            </svg>
+            
+            <p class="text-label" vid="64">Total Progress</p>
+            <h3 style="margin-top: 8px;" vid="65">12.5 lbs lost</h3>
+            <p class="text-sub" style="margin-top: 4px;" vid="66">Since starting Jan 12</p>
+        </div>
+
+    </div>
+
+    
+    <nav class="nav-bar" vid="67">
+        <a href="#" class="nav-item active" vid="68">Home</a>
+        <a href="#" class="nav-item" vid="69">Journal</a>
+        <a href="#" class="nav-item" vid="70">Care</a>
+        <a href="#" class="nav-item" vid="71">Profile</a>
+    </nav>
+
+
+</body></html>

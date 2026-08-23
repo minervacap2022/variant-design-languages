@@ -1,0 +1,516 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Pricing - Editorial System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&amp;family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;display=swap" rel="stylesheet" vid="7">
+    
+    <style vid="8">
+        :root {
+            
+            --bg-void: #030303;
+            --paper-white: #F4F4F2;
+            --paper-grey: #E5E5E2; 
+            --ink-black: #0A0A0A;
+            --ink-grey: #555555;
+            --accent-orange: #FF4400; 
+            
+            
+            --font-serif: 'Newsreader', 'Times New Roman', serif;
+            --font-mono: 'Courier Prime', 'Courier New', monospace;
+            
+            
+            --radius-none: 0px;
+            --shadow-paper: 0 24px 48px rgba(0, 0, 0, 0.6), 0 4px 12px rgba(0,0,0,0.4);
+            --shadow-hover: 0 32px 64px rgba(0, 0, 0, 0.8), 0 8px 16px rgba(0,0,0,0.5);
+            
+            
+            --space-1: 0.5rem;
+            --space-2: 1rem;
+            --space-3: 2rem;
+            --space-4: 4rem;
+            --space-6: 6rem;
+            --space-8: 8rem;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-void);
+            color: var(--paper-white);
+            font-family: var(--font-serif);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+            line-height: 1.4;
+        }
+
+        
+        h1, h2, h3 {
+            font-weight: 400; 
+            letter-spacing: -0.02em;
+        }
+
+        .text-editorial-hero {
+            font-size: clamp(3rem, 6vw, 5.5rem);
+            line-height: 1;
+            margin-bottom: var(--space-3);
+        }
+
+        .text-mono-label {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--ink-grey);
+        }
+
+        .text-mono-body {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
+        .text-body-large {
+            font-size: 1.25rem;
+            line-height: 1.5;
+            color: rgba(244, 244, 242, 0.7);
+        }
+
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--space-8) var(--space-4);
+        }
+
+        .header-section {
+            max-width: 800px;
+            margin-bottom: var(--space-8);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            position: relative;
+            align-items: center; 
+            padding-bottom: var(--space-8);
+        }
+
+        
+        .plan-card {
+            background-color: var(--paper-white);
+            color: var(--ink-black);
+            padding: var(--space-4);
+            border-radius: var(--radius-none);
+            position: relative;
+            box-shadow: var(--shadow-paper);
+            display: flex;
+            flex-direction: column;
+            min-height: 500px;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+        }
+
+        
+        .plan-card:nth-child(1) {
+            z-index: 1;
+            transform: rotate(-1deg);
+        }
+        
+        .plan-card:nth-child(3) {
+            z-index: 1;
+            transform: rotate(1deg);
+        }
+
+        .plan-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            z-index: 10;
+            box-shadow: var(--shadow-hover);
+        }
+
+        
+        .plan-card.featured {
+            background-color: var(--accent-orange);
+            color: var(--ink-black);
+            z-index: 5;
+            transform: scale(1.05);
+            padding: var(--space-4);
+        }
+        
+        .plan-card.featured:hover {
+            transform: scale(1.08) translateY(-8px);
+        }
+
+        .plan-card.featured .text-mono-label {
+            color: rgba(0,0,0,0.6);
+        }
+
+        .plan-header {
+            margin-bottom: var(--space-4);
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            padding-bottom: var(--space-3);
+        }
+
+        .plan-card.featured .plan-header {
+            border-bottom-color: rgba(0,0,0,0.2);
+        }
+
+        .plan-name {
+            font-size: 2rem;
+            margin-bottom: var(--space-1);
+        }
+
+        .plan-price {
+            font-size: 4rem;
+            line-height: 1;
+            margin-bottom: var(--space-1);
+        }
+
+        .plan-price span {
+            font-size: 1rem;
+            vertical-align: super;
+            margin-left: 0.25rem;
+        }
+
+        .feature-list {
+            list-style: none;
+            flex-grow: 1;
+            margin-bottom: var(--space-4);
+        }
+
+        .feature-list li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .plan-card.featured .feature-list li {
+            border-bottom-color: rgba(0,0,0,0.15);
+        }
+
+        .feature-list li::before {
+            content: "—";
+            margin-right: 0.75rem;
+            color: var(--accent-orange);
+        }
+
+        .plan-card.featured .feature-list li::before {
+            color: var(--ink-black);
+        }
+
+        
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 1.25rem;
+            text-align: center;
+            background: var(--ink-black);
+            color: var(--paper-white);
+            font-family: var(--font-mono);
+            text-transform: uppercase;
+            text-decoration: none;
+            letter-spacing: 0.1em;
+            font-size: 0.85rem;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .btn:hover {
+            background: var(--accent-orange);
+            color: var(--ink-black);
+        }
+
+        .plan-card.featured .btn {
+            background: var(--ink-black);
+            color: var(--accent-orange);
+        }
+        
+        .plan-card.featured .btn:hover {
+            background: var(--paper-white);
+            color: var(--ink-black);
+        }
+
+        
+        .stats-section {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: var(--space-8);
+            margin-top: var(--space-4);
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: var(--space-4);
+        }
+
+        .stats-header {
+            padding-right: var(--space-4);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-4);
+        }
+
+        .stat-block {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-1);
+        }
+
+        .stat-label {
+            color: var(--accent-orange);
+        }
+
+        
+        .odometer {
+            font-size: clamp(3rem, 5vw, 4.5rem);
+            font-variant-numeric: tabular-nums;
+            line-height: 1;
+            display: inline-flex;
+            align-items: baseline;
+            
+            font-family: var(--font-mono); 
+            font-weight: 700;
+        }
+
+        .odo-window {
+            display: inline-block;
+            height: 1em;
+            overflow: hidden;
+            vertical-align: bottom; 
+            position: relative;
+        }
+
+        .odo-strip {
+            display: flex;
+            flex-direction: column;
+            transition: transform 2.5s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateY(0);
+            
+            will-change: transform;
+        }
+
+        
+        .odometer.is-visible .odo-strip {
+            transform: translateY(calc(var(--target-digit) * -1em));
+        }
+
+        .odo-num {
+            height: 1em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .odo-char {
+            display: inline-block;
+            height: 1em;
+            display: flex;
+            align-items: center;
+            color: rgba(255,255,255,0.3); 
+        }
+
+        
+        .collage-texture {
+            position: absolute;
+            bottom: -5%;
+            right: -5%;
+            width: 300px;
+            height: 300px;
+            background-color: var(--paper-grey);
+            opacity: 0.05;
+            z-index: -1;
+            transform: rotate(15deg);
+            pointer-events: none;
+        }
+
+        
+        @media (max-width: 1024px) {
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-4);
+            }
+            .plan-card:nth-child(1), .plan-card:nth-child(3), .plan-card.featured {
+                transform: none !important; 
+            }
+            .stats-section {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body vid="9">
+
+    <div class="container" vid="10">
+        <header class="header-section" vid="11">
+            <h1 class="text-editorial-hero" vid="12">Subscription<br vid="13">Editions.</h1>
+            <p class="text-body-large" vid="14">Access exclusive tools and insights. Select a tier that matches your studio's operational volume.</p>
+        </header>
+
+        <section class="pricing-grid" vid="15">
+            
+            
+            <div class="plan-card" vid="16">
+                <div class="plan-header" vid="17">
+                    <div class="text-mono-label" vid="18">Edition 01</div>
+                    <h2 class="plan-name" vid="19">Standard</h2>
+                    <div class="plan-price" vid="20">$49<span vid="21">/mo</span></div>
+                    <p class="text-mono-body" vid="22">For independent makers and thinkers exploring new ideas.</p>
+                </div>
+                <ul class="feature-list" vid="23">
+                    <li vid="24">1 User License</li>
+                    <li vid="25">Basic Asset Library Access</li>
+                    <li vid="26">Standard Community Support</li>
+                    <li vid="27">Export in PNG, JPG</li>
+                </ul>
+                <a href="#" class="btn" vid="28">Select Standard</a>
+            </div>
+
+            
+            <div class="plan-card featured" vid="29">
+                <div class="plan-header" vid="30">
+                    <div class="text-mono-label" vid="31">Edition 02 — Recommended</div>
+                    <h2 class="plan-name" vid="32">Studio</h2>
+                    <div class="plan-price" vid="33">$129<span vid="34">/mo</span></div>
+                    <p class="text-mono-body" vid="35">You're invited to the full suite. Built for growing teams and agencies.</p>
+                </div>
+                <ul class="feature-list" vid="36">
+                    <li vid="37">5 User Licenses</li>
+                    <li vid="38">Full Raw Source Files</li>
+                    <li vid="39">Priority Email Support</li>
+                    <li vid="40">Export in all formats (SVG, PDF)</li>
+                    <li vid="41">Advanced API Access</li>
+                </ul>
+                <a href="#" class="btn" vid="42">Select Studio</a>
+            </div>
+
+            
+            <div class="plan-card" vid="43">
+                <div class="plan-header" vid="44">
+                    <div class="text-mono-label" vid="45">Edition 03</div>
+                    <h2 class="plan-name" vid="46">Enterprise</h2>
+                    <div class="plan-price" vid="47">Custom</div>
+                    <p class="text-mono-body" vid="48">Bespoke infrastructure across the landscape of technology and art.</p>
+                </div>
+                <ul class="feature-list" vid="49">
+                    <li vid="50">Unlimited Licenses</li>
+                    <li vid="51">Custom SLA &amp; Contract</li>
+                    <li vid="52">Dedicated Account Manager</li>
+                    <li vid="53">On-premise Deployment options</li>
+                </ul>
+                <a href="#" class="btn" vid="54">Contact Sales</a>
+            </div>
+
+        </section>
+
+        
+        <section class="stats-section" vid="55">
+            <div class="stats-header" vid="56">
+                <h2 style="font-size: 2.5rem; margin-bottom: 1rem;" vid="57">Platform Scale</h2>
+                <p class="text-body-large" vid="58">Our infrastructure handles massive volume seamlessly.</p>
+            </div>
+            
+            <div class="stats-grid" vid="59">
+                <div class="stat-block" vid="60">
+                    <div class="text-mono-label stat-label" vid="61">Requests Processed Today</div>
+                    
+                    <div class="odometer" data-value="84,592,104" vid="62"></div>
+                </div>
+                
+                <div class="stat-block" vid="63">
+                    <div class="text-mono-label stat-label" vid="64">Active Deployments</div>
+                    
+                    <div class="odometer" data-value="12,048" vid="65"></div>
+                </div>
+            </div>
+        </section>
+        
+        <div class="collage-texture" vid="66"></div>
+    </div>
+
+    <script vid="67">
+        document.addEventListener('DOMContentLoaded', () => {
+            const odometers = document.querySelectorAll('.odometer');
+
+            
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.2 
+            };
+
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        
+                        entry.target.classList.add('is-visible');
+                        
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            odometers.forEach(odo => {
+                const valueStr = odo.getAttribute('data-value');
+                odo.innerHTML = ''; 
+                
+                let delayIndex = 0;
+                
+                const baseDelay = 0.12; 
+
+                
+                for (let i = 0; i < valueStr.length; i++) {
+                    const char = valueStr[i];
+                    
+                    if (isNaN(parseInt(char))) {
+                        
+                        const span = document.createElement('span');
+                        span.className = 'odo-char';
+                        span.textContent = char;
+                        odo.appendChild(span);
+                    } else {
+                        
+                        const targetDigit = parseInt(char);
+                        
+                        const windowEl = document.createElement('span');
+                        windowEl.className = 'odo-window';
+                        
+                        windowEl.style.setProperty('--target-digit', targetDigit);
+
+                        const stripEl = document.createElement('span');
+                        stripEl.className = 'odo-strip';
+                        
+                        
+                        
+                        stripEl.style.transitionDelay = `${delayIndex * baseDelay}s`;
+
+                        
+                        for(let j = 0; j <= 9; j++) {
+                            const numEl = document.createElement('span');
+                            numEl.className = 'odo-num';
+                            numEl.textContent = j;
+                            stripEl.appendChild(numEl);
+                        }
+
+                        windowEl.appendChild(stripEl);
+                        odo.appendChild(windowEl);
+                        delayIndex++;
+                    }
+                }
+                
+                
+                observer.observe(odo);
+            });
+        });
+    </script>
+
+</body></html>

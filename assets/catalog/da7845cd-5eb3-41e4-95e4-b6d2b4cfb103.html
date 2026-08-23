@@ -1,0 +1,222 @@
+<html vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    
+    <title vid="5">BRUTALIST DESIGN</title>
+    <style vid="6">
+        @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Space Mono', monospace;
+            background-color: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        .marquee {
+            white-space: nowrap;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+        }
+        
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        .grid-item {
+            border: 1px solid #ffffff;
+        }
+        
+        .explore-btn {
+            font-size: 10px;
+            text-transform: uppercase;
+        }
+    </style>
+
+  <style type="text/css">
+/*! tailwindcss v4.1.11 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-translate-x:0;--tw-translate-y:0;--tw-translate-z:0;--tw-rotate-x:initial;--tw-rotate-y:initial;--tw-rotate-z:initial;--tw-skew-x:initial;--tw-skew-y:initial;--tw-space-x-reverse:0;--tw-border-style:solid;--tw-leading:initial;--tw-font-weight:initial}}}@layer theme{:root,:host{--font-sans:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--color-green-500:oklch(72.3% .219 149.579);--color-gray-400:oklch(70.7% .022 261.325);--color-black:#000;--color-white:#fff;--spacing:.25rem;--text-xs:.75rem;--text-xs--line-height:calc(1/.75);--text-sm:.875rem;--text-sm--line-height:calc(1.25/.875);--text-4xl:2.25rem;--text-4xl--line-height:calc(2.5/2.25);--font-weight-bold:700;--leading-tight:1.25;--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring{outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab,currentcolor 50%,transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.absolute{position:absolute}.relative{position:relative}.inset-0{inset:calc(var(--spacing)*0)}.top-1\/2{top:50%}.right-0{right:calc(var(--spacing)*0)}.bottom-0{bottom:calc(var(--spacing)*0)}.left-0{left:calc(var(--spacing)*0)}.mx-4{margin-inline:calc(var(--spacing)*4)}.mt-4{margin-top:calc(var(--spacing)*4)}.mt-6{margin-top:calc(var(--spacing)*6)}.mb-2{margin-bottom:calc(var(--spacing)*2)}.mb-4{margin-bottom:calc(var(--spacing)*4)}.mb-6{margin-bottom:calc(var(--spacing)*6)}.flex{display:flex}.grid{display:grid}.h-2{height:calc(var(--spacing)*2)}.h-4{height:calc(var(--spacing)*4)}.h-6{height:calc(var(--spacing)*6)}.h-64{height:calc(var(--spacing)*64)}.h-96{height:calc(var(--spacing)*96)}.h-full{height:100%}.w-1\/2{width:50%}.w-2{width:calc(var(--spacing)*2)}.w-4{width:calc(var(--spacing)*4)}.w-6{width:calc(var(--spacing)*6)}.w-full{width:100%}.flex-1{flex:1}.-translate-y-1\/2{--tw-translate-y:calc(calc(1/2*100%)*-1);translate:var(--tw-translate-x)var(--tw-translate-y)}.transform{transform:var(--tw-rotate-x,)var(--tw-rotate-y,)var(--tw-rotate-z,)var(--tw-skew-x,)var(--tw-skew-y,)}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.items-center{align-items:center}.items-end{align-items:flex-end}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.justify-end{justify-content:flex-end}:where(.space-x-2>:not(:last-child)){--tw-space-x-reverse:0;margin-inline-start:calc(calc(var(--spacing)*2)*var(--tw-space-x-reverse));margin-inline-end:calc(calc(var(--spacing)*2)*calc(1 - var(--tw-space-x-reverse)))}.overflow-hidden{overflow:hidden}.rounded-full{border-radius:3.40282e38px}.border{border-style:var(--tw-border-style);border-width:1px}.border-r{border-right-style:var(--tw-border-style);border-right-width:1px}.border-b{border-bottom-style:var(--tw-border-style);border-bottom-width:1px}.border-l{border-left-style:var(--tw-border-style);border-left-width:1px}.border-white{border-color:var(--color-white)}.bg-black{background-color:var(--color-black)}.bg-green-500{background-color:var(--color-green-500)}.bg-white{background-color:var(--color-white)}.object-contain{object-fit:contain}.object-cover{object-fit:cover}.p-2{padding:calc(var(--spacing)*2)}.p-4{padding:calc(var(--spacing)*4)}.px-2{padding-inline:calc(var(--spacing)*2)}.px-4{padding-inline:calc(var(--spacing)*4)}.py-1{padding-block:calc(var(--spacing)*1)}.py-2{padding-block:calc(var(--spacing)*2)}.py-16{padding-block:calc(var(--spacing)*16)}.pb-4{padding-bottom:calc(var(--spacing)*4)}.text-right{text-align:right}.text-4xl{font-size:var(--text-4xl);line-height:var(--tw-leading,var(--text-4xl--line-height))}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.text-xs{font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height))}.leading-tight{--tw-leading:var(--leading-tight);line-height:var(--leading-tight)}.font-bold{--tw-font-weight:var(--font-weight-bold);font-weight:var(--font-weight-bold)}.whitespace-nowrap{white-space:nowrap}.text-gray-400{color:var(--color-gray-400)}.text-white{color:var(--color-white)}.uppercase{text-transform:uppercase}}@property --tw-translate-x{syntax:"*";inherits:false;initial-value:0}@property --tw-translate-y{syntax:"*";inherits:false;initial-value:0}@property --tw-translate-z{syntax:"*";inherits:false;initial-value:0}@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-space-x-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}
+  </style></head>
+<body vid="7">
+    <!-- Top Navigation Bar -->
+    <div class="w-full flex items-center justify-between px-4 py-2 border-b border-white" vid="8">
+        <div class="flex items-center" vid="9">
+            <span class="font-bold text-sm uppercase" vid="10">BRUTALIST.CODE</span>
+        </div>
+        <div class="flex-1 mx-4" vid="11">
+            <div class="marquee" vid="12">
+                <div class="marquee-content" vid="13">
+                    DIGITAL BOUNDARIES EXIST • TRADITIONAL DIVISIONS BETWEEN REALITY AND DIGITAL NO LONGER EXIST • TRADITIONAL DIVISIONS BETWEEN REALITY AND DIGITAL NO LONGER EXIST •
+                </div>
+            </div>
+        </div>
+        <div class="flex items-center space-x-2" vid="14">
+            <button vid="15">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="16">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" vid="17"></path>
+                </svg>
+            </button>
+            <button vid="18">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="19">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" vid="20"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Repeating Header -->
+    <div class="w-full overflow-hidden py-2 border-b border-white" vid="21">
+        <div class="flex" vid="22">
+            <span class="text-4xl font-bold whitespace-nowrap" vid="23">PROJECTS PROJECTS PROJECTS PROJECTS PROJECTS PROJECTS PROJECTS PROJECTS</span>
+        </div>
+    </div>
+    
+    <!-- Main Feature -->
+    <div class="w-full bg-green-500 relative" vid="24">
+        <div class="flex justify-center items-center py-16" vid="25">
+            <img src="https://images.unsplash.com/photo-1588099768523-f4e6a5679d88?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Featured Project" class="h-96 object-contain" vid="26">
+        </div>
+        <div class="absolute bottom-0 left-0 right-0 flex justify-center pb-4" vid="27">
+            <div class="flex space-x-2" vid="28">
+                <div class="w-2 h-2 bg-white rounded-full" vid="29"></div>
+                <div class="w-2 h-2 bg-white rounded-full" vid="30"></div>
+                <div class="w-2 h-2 bg-white rounded-full" vid="31"></div>
+            </div>
+        </div>
+        <div class="absolute left-0 top-1/2 transform -translate-y-1/2" vid="32">
+            <button class="px-2" vid="33">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="34">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" vid="35"></path>
+                </svg>
+            </button>
+        </div>
+        <div class="absolute right-0 top-1/2 transform -translate-y-1/2" vid="36">
+            <button class="px-2" vid="37">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="38">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" vid="39"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+    
+    <!-- Featured Article -->
+    <div class="w-full flex border-b border-white" vid="40">
+        <div class="w-1/2 p-4 border-r border-white" vid="41">
+            <div class="uppercase font-bold mb-2" vid="42">BEYOND TRENDS: THE NEXT STEP - CAT TAYLOR</div>
+            <p class="text-xs leading-tight" vid="43">
+                Lorem ipsum dolor amet the so-called digital revolution about your distorting cultural value wherever data living. However, there are multiple ways to challenge this narrative. Designers are exploring the use of their art to expose the more enigmatic technologies. These experimentations are pushing the boundaries of digital media to be the true digital reality.
+            </p>
+        </div>
+        
+        <!-- Grid Section -->
+        <div class="w-1/2 grid grid-cols-2" vid="44">
+            <div class="grid-item p-4 border-b border-white" vid="45">
+                <div class="font-bold mb-6" vid="46">Brands</div>
+                <div class="explore-btn" vid="47">EXPLORE MORE</div>
+            </div>
+            <div class="grid-item p-4 border-b border-white border-l" vid="48">
+                <div class="font-bold mb-6" vid="49">CGI Models</div>
+                <div class="explore-btn" vid="50">EXPLORE MORE</div>
+            </div>
+            <div class="grid-item p-4" vid="51">
+                <div class="font-bold mb-6" vid="52">Digital Artists</div>
+                <div class="explore-btn" vid="53">EXPLORE MORE</div>
+            </div>
+            <div class="grid-item p-4 border-l relative bg-black" vid="54">
+                <img src="https://images.unsplash.com/photo-1508440767412-59ce0b206bbc?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Digital Art" class="absolute inset-0 w-full h-full object-cover" vid="55">
+                <div class="absolute bottom-0 right-0 p-2" vid="56">
+                    <div class="bg-black text-white text-xs px-2 py-1" vid="57">FULL DISCLOSURE</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer Section -->
+    <div class="w-full grid grid-cols-3 border-b border-white" vid="58">
+        <div class="p-4 border-r border-white" vid="59">
+            <div class="text-xs mb-2" vid="60">AboutCode: the online exhibition looking forward to the creative, exciting and optimistic future of technology and humanity.</div>
+            <div class="text-xs uppercase mt-6" vid="61">
+                <div vid="62">PRIVACY POLICY</div>
+                <div vid="63">TERMS &amp; CONDITIONS</div>
+            </div>
+        </div>
+        <div class="p-4 border-r border-white flex flex-col justify-between" vid="64">
+            <div class="text-xs" vid="65">
+                <div vid="66">info@brutalcode.com</div>
+                <div vid="67">+34 674 793 140</div>
+                <div vid="68">@brutalcode</div>
+            </div>
+            <div class="text-right text-xs" vid="69">
+                SAY HI TO US
+            </div>
+        </div>
+        <div class="p-4 flex flex-col justify-between" vid="70">
+            <div class="text-xs uppercase" vid="71">
+                <div class="flex justify-between items-center mb-2" vid="72">
+                    <span vid="73">FOR COLLABORATIONS</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="74">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" vid="75"></path>
+                    </svg>
+                </div>
+                <div class="flex justify-between items-center" vid="76">
+                    <span vid="77">FOLLOW US ON INSTAGRAM</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="78">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" vid="79"></path>
+                    </svg>
+                </div>
+            </div>
+            <div class="flex justify-end space-x-2" vid="80">
+                <a href="#" class="w-4 h-4 rounded-full bg-white" vid="81"></a>
+                <a href="#" class="w-4 h-4 rounded-full bg-white" vid="82"></a>
+                <a href="#" class="w-4 h-4 rounded-full bg-white" vid="83"></a>
+                <a href="#" class="w-4 h-4 rounded-full bg-white" vid="84"></a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Featured Project Section -->
+    <div class="w-full flex flex-col" vid="85">
+        <div class="w-full border-b border-white p-4" vid="86">
+            <div class="uppercase text-4xl font-bold leading-tight" vid="87">
+                BRUTALIST MUSE PUT ON THE<br vid="88">
+                WORLD'S FIRST VIRTUAL AVATAR<br vid="89">
+                FASHION SHOW
+            </div>
+        </div>
+        <div class="w-full flex" vid="90">
+            <div class="w-1/2 p-4 border-r border-white" vid="91">
+                <div class="text-xs mb-4" vid="92">
+                    It's Just Like Your Average Runway – Except The Clothes Are Digital And So Are The People
+                </div>
+                <div class="text-xs text-gray-400" vid="93">
+                    May 2023<br vid="94">
+                    Text: Robert Flemming
+                </div>
+                <p class="text-xs mt-4 leading-tight" vid="95">
+                    Modern culture feeds into order a world for the first couple of years. It's more than a lab coat built to align with a community mindset. Designers are exploring the use of their art to expose the more enigmatic technologies. These experimentations are pushing the boundaries of digital media to be the world's first digital runway show sold for an eye-watering $5,000.
+                </p>
+            </div>
+            <div class="w-1/2 flex items-end" vid="96">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Fashion Model" class="w-full object-cover h-64" vid="97">
+            </div>
+        </div>
+    </div>
+    
+    <script vid="98">
+        // Clone the marquee content for continuous scrolling
+        document.addEventListener('DOMContentLoaded', function() {
+            const marquees = document.querySelectorAll('.marquee');
+            marquees.forEach(marquee => {
+                const content = marquee.querySelector('.marquee-content');
+                marquee.appendChild(content.cloneNode(true));
+            });
+        });
+    </script>
+
+</body></html>

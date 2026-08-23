@@ -1,0 +1,359 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">Voice Recorder - Production Adaptation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&amp;family=Inter:wght@400;700&amp;display=swap" rel="stylesheet" vid="5">
+    <style vid="6">
+        :root {
+            
+            --color-bg-beige: #EFE0D4;
+            --color-bg-red: #FF4331;
+            --color-text-red: #FF4331;
+            --color-text-beige: #EFE0D4;
+            --color-text-dark: #1A1A1A;
+            
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Inter', sans-serif;
+            
+            --spacing-unit: 16px;
+            --radius-outer: 32px; 
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #1A1A1A; 
+            font-family: var(--font-sans);
+            color: var(--color-text-red);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        
+        .app-container {
+            width: 100%;
+            max-width: 414px; 
+            height: 100%;
+            background-color: var(--color-bg-beige);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        
+        .label {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            line-height: 1;
+        }
+
+        
+        .title-display {
+            font-family: var(--font-serif);
+            font-size: 32px;
+            font-weight: 400;
+            line-height: 0.9;
+            margin-bottom: 4px;
+        }
+
+        .title-display em {
+            font-style: italic;
+        }
+
+        
+        header {
+            padding: calc(var(--spacing-unit) * 1.5) var(--spacing-unit);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            z-index: 10;
+        }
+
+        
+        .recordings-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0 var(--spacing-unit);
+            scrollbar-width: none;
+        }
+
+        .recordings-list::-webkit-scrollbar {
+            display: none;
+        }
+
+        .list-item {
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 67, 49, 0.2);
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: end;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .list-item:active {
+            opacity: 0.6;
+        }
+
+        .item-meta {
+            margin-top: 8px;
+            display: flex;
+            gap: 12px;
+        }
+
+        
+        .recording-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--color-bg-red);
+            color: var(--color-text-beige);
+            display: flex;
+            flex-direction: column;
+            transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 20;
+            padding: var(--spacing-unit);
+        }
+
+        .recording-overlay.active {
+            transform: translateY(0);
+        }
+
+        
+        .waveform {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            margin: 40px 0;
+        }
+
+        .wave-bar {
+            width: 2px;
+            height: 20px;
+            background-color: var(--color-text-beige);
+            border-radius: 1px;
+            transition: height 0.1s ease;
+        }
+
+        
+        .controls {
+            padding: calc(var(--spacing-unit) * 2) var(--spacing-unit);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to top, var(--color-bg-beige) 80%, transparent);
+        }
+
+        .record-btn {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background-color: var(--color-bg-red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(255, 67, 49, 0.2);
+            transition: transform 0.2s;
+        }
+
+        .record-btn:active {
+            transform: scale(0.92);
+        }
+
+        .record-icon {
+            width: 24px;
+            height: 24px;
+            background-color: var(--color-bg-beige);
+            border-radius: 50%;
+        }
+
+        .active-btn .record-icon {
+            border-radius: 4px;
+            width: 20px;
+            height: 20px;
+        }
+
+        .btn-text {
+            border-bottom: 1px solid var(--color-text-red);
+            padding-bottom: 2px;
+        }
+
+        .stop-link {
+            border-bottom: 1px solid var(--color-text-beige);
+            padding-bottom: 2px;
+            cursor: pointer;
+        }
+
+        
+        .stat-block {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .timer {
+            font-family: var(--font-serif);
+            font-size: 72px;
+            font-style: italic;
+            text-align: center;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body vid="7">
+
+<div class="app-container" vid="8">
+    <header vid="9">
+        <div class="label" vid="10">Archive<sup vid="11">(12)</sup></div>
+        <div class="label" vid="12">Menu</div>
+    </header>
+
+    <div style="padding: 0 var(--spacing-unit) var(--spacing-unit);" vid="13">
+        <h1 class="title-display" vid="14">Aural <em vid="15">Records</em></h1>
+    </div>
+
+    <div class="recordings-list" vid="16">
+        <div class="list-item" vid="17">
+            <div vid="18">
+                <h2 class="title-display" style="font-size: 24px;" vid="19">Morning Synthesis</h2>
+                <div class="item-meta" vid="20">
+                    <span class="label" vid="21">MAY 12 — 04:22</span>
+                    <span class="label" vid="22">08.2 MB</span>
+                </div>
+            </div>
+            <div class="label" style="opacity: 0.6;" vid="23">Play</div>
+        </div>
+
+        <div class="list-item" vid="24">
+            <div vid="25">
+                <h2 class="title-display" style="font-size: 24px;" vid="26"><em vid="27">Project</em> Echo</h2>
+                <div class="item-meta" vid="28">
+                    <span class="label" vid="29">MAY 10 — 12:15</span>
+                    <span class="label" vid="30">14.1 MB</span>
+                </div>
+            </div>
+            <div class="label" style="opacity: 0.6;" vid="31">Play</div>
+        </div>
+
+        <div class="list-item" vid="32">
+            <div vid="33">
+                <h2 class="title-display" style="font-size: 24px;" vid="34">Field Draft 01</h2>
+                <div class="item-meta" vid="35">
+                    <span class="label" vid="36">APR 28 — 09:40</span>
+                    <span class="label" vid="37">02.5 MB</span>
+                </div>
+            </div>
+            <div class="label" style="opacity: 0.6;" vid="38">Play</div>
+        </div>
+
+        <div class="list-item" vid="39">
+            <div vid="40">
+                <h2 class="title-display" style="font-size: 24px;" vid="41">Vocal <em vid="42">Texture</em></h2>
+                <div class="item-meta" vid="43">
+                    <span class="label" vid="44">APR 22 — 21:05</span>
+                    <span class="label" vid="45">32.0 MB</span>
+                </div>
+            </div>
+            <div class="label" style="opacity: 0.6;" vid="46">Play</div>
+        </div>
+
+        <div class="list-item" vid="47">
+            <div vid="48">
+                <h2 class="title-display" style="font-size: 24px;" vid="49">Ambient Studio</h2>
+                <div class="item-meta" vid="50">
+                    <span class="label" vid="51">APR 15 — 11:30</span>
+                    <span class="label" vid="52">11.8 MB</span>
+                </div>
+            </div>
+            <div class="label" style="opacity: 0.6;" vid="53">Play</div>
+        </div>
+    </div>
+
+    <div class="controls" vid="54">
+        <div class="stat-block" vid="55">
+            <span class="label" vid="56">Capacity</span>
+            <span class="label" style="opacity: 0.6;" vid="57">82% Free</span>
+        </div>
+        <button class="record-btn" onclick="toggleRecording()" vid="58">
+            <div class="record-icon" vid="59"></div>
+        </button>
+        <div class="stat-block" style="align-items: flex-end;" vid="60">
+            <span class="label" vid="61">Settings</span>
+            <span class="label" style="opacity: 0.6;" vid="62">HQ Audio</span>
+        </div>
+    </div>
+
+    
+    <div class="recording-overlay" id="recordingOverlay" vid="63">
+        <header style="padding: 0; color: var(--color-text-beige);" vid="64">
+            <div class="label" vid="65">Studio Mode</div>
+            <div class="label stop-link" onclick="toggleRecording()" vid="66">Cancel</div>
+        </header>
+
+        <div class="timer" id="timer" vid="67">00:12:44</div>
+
+        <div class="waveform" id="waveform" vid="68">
+            
+        </div>
+
+        <div style="margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; padding-bottom: 20px;" vid="69">
+            <div class="stat-block" vid="70">
+                <span class="label" style="color: rgba(239, 224, 212, 0.6);" vid="71">Format</span>
+                <span class="title-display" style="font-size: 18px; color: var(--color-text-beige);" vid="72">WAV Lossless</span>
+            </div>
+            <div class="stat-block" style="text-align: right;" vid="73">
+                <span class="label" style="color: rgba(239, 224, 212, 0.6);" vid="74">Location</span>
+                <span class="title-display" style="font-size: 18px; color: var(--color-text-beige);" vid="75">London, UK</span>
+            </div>
+        </div>
+
+        <div style="display: flex; justify-content: center; padding-bottom: 40px;" vid="76">
+            <div class="label stop-link" style="font-size: 14px;" onclick="toggleRecording()" vid="77">Stop &amp; Save</div>
+        </div>
+    </div>
+</div>
+
+<script vid="78">
+    function toggleRecording() {
+        const overlay = document.getElementById('recordingOverlay');
+        overlay.classList.toggle('active');
+    }
+
+    
+    const waveformContainer = document.getElementById('waveform');
+    for (let i = 0; i < 40; i++) {
+        const bar = document.createElement('div');
+        bar.className = 'wave-bar';
+        bar.style.height = (Math.random() * 60 + 10) + 'px';
+        waveformContainer.appendChild(bar);
+    }
+
+    
+    setInterval(() => {
+        const bars = document.querySelectorAll('.wave-bar');
+        bars.forEach(bar => {
+            bar.style.height = (Math.random() * 80 + 5) + 'px';
+        });
+    }, 150);
+</script>
+
+
+</body></html>

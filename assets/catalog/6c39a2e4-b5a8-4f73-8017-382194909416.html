@@ -1,0 +1,378 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">AURA // EVENT SYSTEM</title>
+    <style vid="5">
+        :root {
+            --bg: #F2F2F2;
+            --fg: #000000;
+            --accent-orange: #FF4D00;
+            --accent-blue: #0070F3;
+            --radius: 32px;
+            --border: 1px solid rgba(0,0,0,0.08);
+            --font-main: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--fg);
+            font-family: var(--font-main);
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        
+        .poster-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .poster-card {
+            background: white;
+            border-radius: var(--radius);
+            min-height: 850px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            border: var(--border);
+        }
+
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            z-index: 10;
+        }
+
+        .brand {
+            font-weight: 800;
+            font-size: 14px;
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+        }
+
+        .menu-pill {
+            background: #EAEAEA;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .menu-pill:hover {
+            background: #D5D5D5;
+        }
+
+        
+        .content {
+            z-index: 10;
+            margin-top: 40px;
+        }
+
+        .hero-text {
+            font-size: 48px;
+            line-height: 1.05;
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            max-width: 85%;
+            margin-bottom: 40px;
+        }
+
+        
+        .visual-container {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        canvas {
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+        }
+
+        
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 40px;
+            z-index: 10;
+        }
+
+        .caption {
+            font-size: 13px;
+            line-height: 1.5;
+            max-width: 280px;
+            color: rgba(0,0,0,0.7);
+        }
+
+        .meta-cluster {
+            text-align: right;
+        }
+
+        .label {
+            display: block;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: rgba(0,0,0,0.4);
+            margin-bottom: 4px;
+        }
+
+        .value {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        
+        .pixel-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: repeat(20, 1fr);
+            grid-template-rows: repeat(20, 1fr);
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .pixel {
+            border: 0.5px solid rgba(0,0,0,0.03);
+        }
+
+        .light-text {
+            color: white;
+        }
+
+        @media (max-width: 900px) {
+            .poster-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body vid="6">
+
+    <div class="poster-grid" vid="7">
+        
+        <div class="poster-card" id="card1" vid="8">
+            <div class="header" vid="9">
+                <div class="brand" vid="10">Resonance Collective</div>
+                <div class="menu-pill" vid="11">Details</div>
+            </div>
+
+            <div class="content" vid="12">
+                <h1 class="hero-text" vid="13">The geometry of sound in silence.</h1>
+            </div>
+
+            <div class="visual-container" vid="14">
+                <canvas id="canvas-aura" vid="15"></canvas>
+            </div>
+
+            <div class="footer" vid="16">
+                <p class="caption" vid="17">
+                    An immersive investigation into the relationship between spatial acoustics and visual chromaticity. Part of the 2024 Series.
+                </p>
+                <div class="meta-cluster" vid="18">
+                    <span class="label" vid="19">Location</span>
+                    <span class="value" vid="20">Berghain Hall</span>
+                    <div style="height: 16px;" vid="21"></div>
+                    <span class="label" vid="22">Date</span>
+                    <span class="value" vid="23">Oct 14. 2024</span>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="poster-card" id="card2" style="background: #000; color: #fff;" vid="24">
+            <div class="pixel-overlay" id="pixelGrid" vid="25"></div>
+            
+            <div class="header" vid="26">
+                <div class="brand" style="color: #fff;" vid="27">Nova Symposium</div>
+                <div class="menu-pill" style="background: rgba(255,255,255,0.1); color: #fff;" vid="28">Register</div>
+            </div>
+
+            <div class="visual-container" style="height: 300px; margin-bottom: 20px;" vid="29">
+                <canvas id="canvas-pixels" vid="30"></canvas>
+            </div>
+
+            <div class="content" vid="31">
+                <h1 class="hero-text" style="font-size: 56px; color: #fff;" vid="32">Digital artifacts as modern relics.</h1>
+                <p style="color: rgba(255,255,255,0.5); font-size: 18px; line-height: 1.4; max-width: 400px; font-weight: 300;" vid="33">
+                    Everything long extinct and everything not yet existing. When the screen is empty, we remember when we were one.
+                </p>
+            </div>
+
+            <div class="footer" vid="34">
+                <p class="caption" style="color: rgba(255,255,255,0.6);" vid="35">
+                    We build the future with fragments of the past. A symposium on neo-digital archeology and information persistence.
+                </p>
+                <div class="meta-cluster" vid="36">
+                    <span class="label" style="color: rgba(255,255,255,0.4);" vid="37">Keynote</span>
+                    <span class="value" vid="38">Dr. Aris Thorne</span>
+                    <div style="height: 16px;" vid="39"></div>
+                    <span class="label" style="color: rgba(255,255,255,0.4);" vid="40">Status</span>
+                    <span class="value" vid="41">Open Session</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" vid="42">
+        
+        
+        const auraVS = `
+            attribute vec2 position;
+            void main() {
+                gl_Position = vec4(position, 0.0, 1.0);
+            }
+        `;
+
+        const auraFS = `
+            precision highp float;
+            uniform vec2 u_resolution;
+            uniform float u_time;
+            uniform vec2 u_mouse;
+
+            float random(vec2 st) {
+                return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
+            }
+
+            void main() {
+                vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+                vec2 center = vec2(0.5, 0.5);
+                float dist = distance(uv, center + (u_mouse - 0.5) * 0.1);
+                
+                // Create multiple chromatic rings
+                float ring1 = smoothstep(0.4, 0.0, dist);
+                float ring2 = smoothstep(0.3, 0.0, dist);
+                float ring3 = smoothstep(0.2, 0.0, dist);
+                
+                vec3 color1 = vec3(1.0, 0.3, 0.1); // Orange
+                vec3 color2 = vec3(1.0, 0.1, 0.6); // Pink
+                vec3 color3 = vec3(0.2, 0.6, 1.0); // Blue
+                
+                vec3 finalColor = mix(vec3(1.0), color1, ring1);
+                finalColor = mix(finalColor, color2, ring2);
+                finalColor = mix(finalColor, color3, ring3);
+                
+                // Add the "Dithered/Grainy" noise from the reference
+                float noise = random(uv + u_time * 0.01) * 0.05;
+                finalColor -= noise;
+
+                // Create the pixelated edge step effect
+                float steps = 40.0;
+                finalColor = floor(finalColor * steps) / steps;
+
+                gl_FragColor = vec4(finalColor, 1.0);
+            }
+        `;
+
+        const pixelFS = `
+            precision highp float;
+            uniform vec2 u_resolution;
+            uniform float u_time;
+
+            void main() {
+                vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+                
+                // Create a pixelated gradient grid
+                vec2 grid = floor(uv * 18.0) / 18.0;
+                
+                float pulse = sin(u_time + grid.x * 10.0 + grid.y * 5.0) * 0.5 + 0.5;
+                
+                vec3 c1 = vec3(1.0, 0.3, 0.0);
+                vec3 c2 = vec3(0.5, 0.0, 1.0);
+                vec3 mixed = mix(c1, c2, grid.x + pulse * 0.2);
+                
+                float mask = step(0.1, fract(u_time * 0.1 + grid.y));
+                gl_FragColor = vec4(mixed * mask, 1.0);
+            }
+        `;
+
+        function createShader(gl, type, source) {
+            const shader = gl.createShader(type);
+            gl.shaderSource(shader, source);
+            gl.compileShader(shader);
+            return shader;
+        }
+
+        function initCanvas(id, fsSource) {
+            const canvas = document.getElementById(id);
+            const gl = canvas.getContext('webgl');
+            if (!gl) return;
+
+            const program = gl.createProgram();
+            gl.attachShader(program, createShader(gl, gl.VERTEX_SHADER, auraVS));
+            gl.attachShader(program, createShader(gl, gl.FRAGMENT_SHADER, fsSource));
+            gl.linkProgram(program);
+            gl.useProgram(program);
+
+            const buffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
+
+            const pos = gl.getAttribLocation(program, 'position');
+            gl.enableVertexAttribArray(pos);
+            gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+
+            const resLoc = gl.getUniformLocation(program, 'u_resolution');
+            const timeLoc = gl.getUniformLocation(program, 'u_time');
+            const mouseLoc = gl.getUniformLocation(program, 'u_mouse');
+
+            let mouseX = 0.5, mouseY = 0.5;
+            window.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX / window.innerWidth;
+                mouseY = 1.0 - (e.clientY / window.innerHeight);
+            });
+
+            function render(time) {
+                canvas.width = canvas.clientWidth * window.devicePixelRatio;
+                canvas.height = canvas.clientHeight * window.devicePixelRatio;
+                gl.viewport(0, 0, canvas.width, canvas.height);
+                gl.uniform2f(resLoc, canvas.width, canvas.height);
+                gl.uniform1f(timeLoc, time * 0.001);
+                gl.uniform2f(mouseLoc, mouseX, mouseY);
+                gl.drawArrays(gl.TRIANGLES, 0, 6);
+                requestAnimationFrame(render);
+            }
+            requestAnimationFrame(render);
+        }
+
+        initCanvas('canvas-aura', auraFS);
+        initCanvas('canvas-pixels', pixelFS);
+
+        
+        const grid = document.getElementById('pixelGrid');
+        for (let i = 0; i < 400; i++) {
+            const p = document.createElement('div');
+            p.className = 'pixel';
+            grid.appendChild(p);
+        }
+    </script>
+
+
+</body></html>

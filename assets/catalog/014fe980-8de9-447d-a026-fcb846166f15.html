@@ -1,0 +1,437 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">SYMMETRY // LABS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;800&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        :root {
+            --bg: #F7F7F7;
+            --fg: #121212;
+            --muted: #666666;
+            --border: #E5E5E5;
+            --card: #FFFFFF;
+            --accent-dark: #222222;
+            --radius-lg: 40px;
+            --radius-md: 24px;
+            --radius-sm: 16px;
+            --gutter: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--fg);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            padding-bottom: 100px;
+        }
+
+        
+        h1 { font-size: 3.5rem; font-weight: 800; line-height: 0.9; letter-spacing: -0.05em; }
+        h2 { font-size: 2rem; font-weight: 800; letter-spacing: -0.03em; }
+        p { font-size: 1rem; line-height: 1.4; color: var(--muted); }
+        .mono { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; }
+
+        
+        .container {
+            padding: 0 20px;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 20px;
+            position: sticky;
+            top: 0;
+            background: rgba(247, 247, 247, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+        }
+
+        .logo { font-weight: 800; font-size: 1.1rem; letter-spacing: -0.02em; }
+        .btn-talk {
+            background: var(--fg);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        
+        header { padding: 40px 0; }
+        header h1 { margin-bottom: 24px; }
+        
+        .hero-visual {
+            width: 100%;
+            height: 380px;
+            background: #e0e0e0;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            position: relative;
+            margin-bottom: var(--gutter);
+        }
+
+        .hero-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        
+        .stamp-container {
+            position: absolute;
+            top: -20px;
+            right: 20px;
+            width: 110px;
+            height: 110px;
+            background: var(--bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .rotating-stamp {
+            width: 100%;
+            height: 100%;
+            animation: rotate 15s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .stamp-center {
+            position: absolute;
+            font-size: 24px;
+        }
+
+        
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--gutter);
+            margin-bottom: 60px;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 160px;
+        }
+
+        .card.dark {
+            background: var(--accent-dark);
+            color: white;
+        }
+
+        .card.wide { grid-column: span 2; }
+        
+        .card h3 { font-size: 2.2rem; font-weight: 800; margin-bottom: 4px; }
+        .card .label { font-size: 0.75rem; opacity: 0.7; font-weight: 500; }
+
+        
+        .notch-cta {
+            position: absolute;
+            bottom: -1px;
+            right: -1px;
+            width: 56px;
+            height: 56px;
+            background: var(--bg);
+            border-radius: 28px 0 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .notch-btn {
+            width: 44px;
+            height: 44px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+        
+        .card.dark .notch-btn { background: var(--fg); border-color: #333; color: white; }
+
+        
+        .services { margin-bottom: 60px; }
+        .services-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 32px; }
+        
+        .service-row {
+            border-top: 1px solid var(--border);
+            padding: 24px 0;
+            display: grid;
+            grid-template-columns: 40px 1fr;
+            gap: 16px;
+        }
+
+        .service-row:last-child { border-bottom: 1px solid var(--border); }
+        .service-row .title { font-size: 1.25rem; font-weight: 800; margin-bottom: 8px; }
+        .service-row p { font-size: 0.9rem; max-width: 85%; }
+
+        
+        .projects-section h2 { margin-bottom: 32px; }
+        .project-card {
+            background: #E8E5E0;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .project-info {
+            position: absolute;
+            bottom: 24px;
+            left: 24px;
+            background: white;
+            padding: 24px;
+            border-radius: var(--radius-md);
+            width: calc(100% - 48px);
+        }
+
+        
+        .contact-box {
+            background: #D9D9D9;
+            padding: 40px 24px;
+            border-radius: var(--radius-lg);
+            margin-top: 40px;
+        }
+
+        .contact-box h2 { font-size: 3.5rem; color: rgba(0,0,0,0.1); margin-bottom: 40px; }
+        
+        .input-group {
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            padding: 16px 0;
+            margin-bottom: 20px;
+        }
+        
+        .input-group label { display: block; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; margin-bottom: 8px; }
+        .input-group input { 
+            background: none; 
+            border: none; 
+            width: 100%; 
+            font-family: inherit; 
+            font-size: 1.1rem;
+            outline: none;
+        }
+
+        .send-pill {
+            background: rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.1);
+            padding: 18px;
+            border-radius: 100px;
+            text-align: center;
+            font-weight: 800;
+            margin-top: 20px;
+            display: block;
+            text-decoration: none;
+            color: var(--fg);
+        }
+
+        
+        .arrow-up-right { width: 16px; height: 16px; stroke-width: 2.5; fill: none; stroke: currentColor; }
+
+    </style>
+</head>
+<body vid="9">
+
+    <nav vid="10">
+        <div class="logo" vid="11">SYMMETRY // LABS</div>
+        <a href="#" class="btn-talk" vid="12">
+            Discuss 
+            <svg class="arrow-up-right" viewBox="0 0 24 24" vid="13"><path d="M7 17L17 7M17 7H7M17 7V17" vid="14"></path></svg>
+        </a>
+    </nav>
+
+    <div class="container" vid="15">
+        <header vid="16">
+            <h1 vid="17">We shape<br vid="18">digital<br vid="19">essentials.</h1>
+            
+            <div class="hero-visual" vid="20">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;q=80&amp;w=1000" alt="Architectural detail" vid="21">
+                <div class="stamp-container" vid="22">
+                    <div class="stamp-center" vid="23">✦</div>
+                    <svg class="rotating-stamp" viewBox="0 0 100 100" vid="24">
+                        <path id="circlePath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="transparent" vid="25"></path>
+                        <text font-family="Inter" font-size="9" font-weight="600" letter-spacing="2" vid="26">
+                            <textPath xlink:href="#circlePath" vid="27">
+                                OUR WORK • OUR PROCESS • OUR WORK • OUR PROCESS •
+                            </textPath>
+                        </text>
+                    </svg>
+                </div>
+            </div>
+            
+            <p style="margin-top: 24px; max-width: 280px;" vid="28">
+                Specialized studio crafting identities and interfaces for the next generation of spatial computing.
+            </p>
+        </header>
+
+        <section class="bento-grid" vid="29">
+            <div class="card dark" vid="30">
+                <div vid="31">
+                    <div class="label" vid="32">SUCCESS RATE</div>
+                    <h3 vid="33">98%</h3>
+                </div>
+                <div class="notch-cta" vid="34">
+                    <div class="notch-btn" vid="35">
+                        <svg class="arrow-up-right" viewBox="0 0 24 24" vid="36"><path d="M7 17L17 7M17 7H7M17 7V17" vid="37"></path></svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="background: #E8E5E0; padding: 0; overflow: hidden;" vid="38">
+                <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&amp;fit=crop&amp;q=80&amp;w=400" style="width: 100%; height: 100%; object-fit: cover;" vid="39">
+            </div>
+
+            <div class="card wide" style="background: #E0E4E7; min-height: 240px; display: flex; align-items: center; justify-content: center;" vid="40">
+                <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&amp;fit=crop&amp;q=80&amp;w=600" style="width: 80%; height: 80%; object-fit: cover; border-radius: var(--radius-sm);" vid="41">
+            </div>
+
+            <div class="card" vid="42">
+                <div vid="43">
+                    <div class="label" vid="44">AWARDS</div>
+                    <h3 vid="45">x14</h3>
+                </div>
+                <div class="notch-cta" vid="46">
+                    <div class="notch-btn" vid="47">
+                        <svg class="arrow-up-right" viewBox="0 0 24 24" vid="48"><path d="M7 17L17 7M17 7H7M17 7V17" vid="49"></path></svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card dark" style="background: #333;" vid="50">
+                <p style="color: #aaa; font-size: 0.85rem;" vid="51">We conduct rigorous analysis of market competitors to build resilient brands.</p>
+            </div>
+        </section>
+
+        <section class="services" vid="52">
+            <div class="services-header" vid="53">
+                <h2 vid="54">Services</h2>
+                <div class="mono" style="margin-bottom: 8px;" vid="55">[ Capability ]</div>
+            </div>
+
+            <div class="service-row" vid="56">
+                <div class="mono" vid="57">/01</div>
+                <div vid="58">
+                    <div class="title" vid="59">Visual Identity</div>
+                    <p vid="60">Building cohesive brand systems that scale from mobile pixels to physical environments.</p>
+                </div>
+            </div>
+
+            <div class="service-row" vid="61">
+                <div class="mono" vid="62">/02</div>
+                <div vid="63">
+                    <div class="title" vid="64">Product UI/UX</div>
+                    <p vid="65">Precision-engineered interfaces focusing on tactile feedback and spatial depth.</p>
+                </div>
+            </div>
+
+            <div class="service-row" vid="66">
+                <div class="mono" vid="67">/03</div>
+                <div vid="68">
+                    <div class="title" vid="69">Web3 Strategy</div>
+                    <p vid="70">Synthesizing decentralized protocols into seamless user journeys.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="projects-section" vid="71">
+            <div class="services-header" vid="72">
+                <h2 vid="73">Latest Work</h2>
+            </div>
+
+            <div class="project-card" vid="74">
+                <img src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&amp;fit=crop&amp;q=80&amp;w=1000" alt="Luminary project" vid="75">
+                <div class="project-info" vid="76">
+                    <div class="label" style="margin-bottom: 4px;" vid="77">LIGHTING DESIGN // 2024</div>
+                    <div class="title" style="font-size: 1.5rem; font-weight: 800;" vid="78">LUMINARY STUDIOS</div>
+                    <div class="notch-cta" vid="79">
+                        <div class="notch-btn" vid="80">
+                            <svg class="arrow-up-right" viewBox="0 0 24 24" vid="81"><path d="M7 17L17 7M17 7H7M17 7V17" vid="82"></path></svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card" style="background: #D9D2C5;" vid="83">
+                <img src="https://images.unsplash.com/photo-1449247709967-d4461a6a6103?auto=format&amp;fit=crop&amp;q=80&amp;w=1000" alt="Minimalist Object" vid="84">
+                <div class="project-info" vid="85">
+                    <div class="label" style="margin-bottom: 4px;" vid="86">E-COMMERCE // 2024</div>
+                    <div class="title" style="font-size: 1.5rem; font-weight: 800;" vid="87">OBJECT &amp; FORM</div>
+                    <div class="notch-cta" vid="88">
+                        <div class="notch-btn" vid="89">
+                            <svg class="arrow-up-right" viewBox="0 0 24 24" vid="90"><path d="M7 17L17 7M17 7H7M17 7V17" vid="91"></path></svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-box" vid="92">
+            <h2 vid="93">Let's talk</h2>
+            
+            <div class="input-group" vid="94">
+                <label vid="95">Full Name*</label>
+                <input type="text" placeholder="e.g. Erik Spiekermann" vid="96">
+            </div>
+
+            <div class="input-group" vid="97">
+                <label vid="98">Project Type</label>
+                <input type="text" placeholder="Identity / Web / App" vid="99">
+            </div>
+
+            <a href="#" class="send-pill" vid="100">Send Brief</a>
+        </section>
+
+        <footer style="margin-top: 60px; text-align: center; border-top: 1px solid var(--border); padding-top: 40px;" vid="101">
+            <div class="logo" style="margin-bottom: 24px;" vid="102">SYMMETRY // LABS</div>
+            <div style="display: flex; justify-content: center; gap: 24px;" class="mono" vid="103">
+                <a href="#" style="color: inherit; text-decoration: none;" vid="104">Instagram</a>
+                <a href="#" style="color: inherit; text-decoration: none;" vid="105">Twitter</a>
+                <a href="#" style="color: inherit; text-decoration: none;" vid="106">Behance</a>
+            </div>
+            <p style="font-size: 0.7rem; margin-top: 40px; opacity: 0.5;" vid="107">© 2024 SYMMETRY LABS LTD. ALL RIGHTS RESERVED.</p>
+        </footer>
+    </div>
+
+
+</body></html>

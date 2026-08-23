@@ -1,0 +1,677 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">Pneumatic Articulation Interface</title>
+    
+    <style vid="5">
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600&display=swap');
+
+        :root {
+            --bg-color: #5c5d5e;
+            --tangerine: #f48225;
+            --lavender: #9e9ab2;
+            --charcoal: #2a2a2b;
+            --text-light: #ececec;
+            --ui-line: rgba(236, 236, 236, 0.2);
+            --font-mono: 'JetBrains Mono', monospace;
+            --font-sans: 'Inter', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-light);
+            font-family: var(--font-sans);
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+            position: fixed;
+        }
+
+        
+        #webgl-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            cursor: grab;
+        }
+
+        #webgl-container:active {
+            cursor: grabbing;
+        }
+
+        
+        #ui-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            pointer-events: none; 
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 24px;
+        }
+
+        
+        .hud-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(var(--ui-line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--ui-line) 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-position: center center;
+            opacity: 0.15;
+            z-index: -1;
+            mask-image: radial-gradient(circle at center, transparent 30%, black 100%);
+            -webkit-mask-image: radial-gradient(circle at center, transparent 30%, black 100%);
+        }
+
+        
+        .mono-tiny {
+            font-family: var(--font-mono);
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--lavender);
+        }
+
+        .sans-label {
+            font-family: var(--font-sans);
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+        }
+
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            pointer-events: auto;
+        }
+
+        .brand-cluster {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .logo-mark {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .decal-dots {
+            display: inline-flex;
+            gap: 2px;
+        }
+
+        .decal-dots span {
+            width: 3px;
+            height: 3px;
+            background-color: var(--charcoal);
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .decal-dots.light span {
+            background-color: var(--tangerine);
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pulse {
+            width: 6px;
+            height: 6px;
+            background-color: var(--tangerine);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--tangerine);
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        
+        .reticle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 280px;
+            height: 380px;
+            border: 1px solid rgba(158, 154, 178, 0.2);
+            display: flex;
+            justify-content: space-between;
+            flex-direction: column;
+            padding: -1px;
+        }
+
+        .reticle::before, .reticle::after {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-color: var(--lavender);
+            border-style: solid;
+            opacity: 0.6;
+        }
+        
+        .reticle-tl { top: -1px; left: -1px; border-width: 1px 0 0 1px; width: 15px; height: 15px; position: absolute; border-color: var(--lavender); border-style: solid; opacity: 0.8;}
+        .reticle-tr { top: -1px; right: -1px; border-width: 1px 1px 0 0; width: 15px; height: 15px; position: absolute; border-color: var(--lavender); border-style: solid; opacity: 0.8;}
+        .reticle-bl { bottom: -1px; left: -1px; border-width: 0 0 1px 1px; width: 15px; height: 15px; position: absolute; border-color: var(--lavender); border-style: solid; opacity: 0.8;}
+        .reticle-br { bottom: -1px; right: -1px; border-width: 0 1px 1px 0; width: 15px; height: 15px; position: absolute; border-color: var(--lavender); border-style: solid; opacity: 0.8;}
+
+
+        .telemetry-side {
+            position: absolute;
+            right: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: flex-end;
+            text-align: right;
+        }
+
+        .data-block {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .data-value {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            color: var(--tangerine);
+        }
+
+        
+        footer {
+            pointer-events: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .interaction-hint {
+            text-align: center;
+            opacity: 0.5;
+            margin-bottom: 8px;
+        }
+
+        .control-dock {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            background: rgba(42, 42, 43, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 16px;
+            border-radius: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .btn {
+            background: transparent;
+            border: 1px solid var(--lavender);
+            color: var(--text-light);
+            padding: 16px 0;
+            border-radius: 24px;
+            font-family: var(--font-sans);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--lavender);
+            opacity: 0;
+            transition: opacity 0.2s;
+            z-index: 0;
+        }
+
+        .btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn:active::before {
+            opacity: 0.2;
+        }
+
+        .btn.primary {
+            background: var(--tangerine);
+            border-color: var(--tangerine);
+            color: #000;
+        }
+
+        .btn.primary::before {
+            background: #fff;
+        }
+
+        
+        @media (max-width: 400px) {
+            .reticle { width: 240px; height: 320px; }
+            .telemetry-side { display: none; } 
+        }
+    </style>
+</head>
+<body vid="6">
+
+    <div id="webgl-container" vid="7"></div>
+
+    <div id="ui-layer" vid="8">
+        <div class="hud-grid" vid="9"></div>
+        
+        <header vid="10">
+            <div class="brand-cluster" vid="11">
+                <div class="logo-mark" vid="12">
+                    <div class="decal-dots light" vid="13">
+                        <span vid="14"></span><span vid="15"></span><span vid="16"></span><span vid="17"></span><span vid="18"></span><span vid="19"></span><span vid="20"></span><span vid="21"></span>
+                    </div>
+                    <span class="sans-label" style="color: var(--tangerine)" vid="22">ARTICULATION</span>
+                </div>
+                <span class="mono-tiny" vid="23">SYS.01 // SOFT-BODY DYNAMICS</span>
+            </div>
+            
+            <div class="status-indicator" vid="24">
+                <span class="mono-tiny" vid="25">PNEUMATIC LINK</span>
+                <div class="pulse" vid="26"></div>
+            </div>
+        </header>
+
+        <div class="reticle" vid="27">
+            <div class="reticle-tl" vid="28"></div>
+            <div class="reticle-tr" vid="29"></div>
+            <div class="reticle-bl" vid="30"></div>
+            <div class="reticle-br" vid="31"></div>
+        </div>
+
+        <div class="telemetry-side" vid="32">
+            <div class="data-block" vid="33">
+                <span class="mono-tiny" vid="34">INTERNAL PRESSURE</span>
+                <span class="data-value" id="val-pressure" vid="35">84.2 kPa</span>
+            </div>
+            <div class="data-block" vid="36">
+                <span class="mono-tiny" vid="37">SURFACE TENSION</span>
+                <span class="data-value" id="val-tension" vid="38">0.92 μN/m</span>
+            </div>
+            <div class="data-block" vid="39">
+                <span class="mono-tiny" vid="40">MATERIAL STATE</span>
+                <span class="data-value" style="color: var(--lavender)" vid="41">VISCOELASTIC</span>
+            </div>
+        </div>
+
+        <footer vid="42">
+            <div class="interaction-hint mono-tiny" vid="43">DRAG TO INSPECT MODEL</div>
+            <div class="control-dock" vid="44">
+                <button class="btn" id="btn-relax" vid="45"><span vid="46">DEPRESSURIZE</span></button>
+                <button class="btn primary" id="btn-grip" vid="47"><span vid="48">ACTUATE GRIP</span></button>
+            </div>
+        </footer>
+    </div>
+
+    
+    <script type="importmap" vid="49">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+
+    <script type="module" vid="50">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+        
+        const container = document.getElementById('webgl-container');
+        const scene = new THREE.Scene();
+        
+        scene.background = new THREE.Color(0x5c5d5e);
+        
+        scene.fog = new THREE.FogExp2(0x5c5d5e, 0.02);
+
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+        
+        camera.position.set(0, 5, 20);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); 
+        
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        container.appendChild(renderer.domElement);
+
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.05;
+        controls.enablePan = false;
+        controls.enableZoom = false; 
+        controls.minPolarAngle = Math.PI / 4;
+        controls.maxPolarAngle = Math.PI / 1.5;
+
+        
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+        scene.add(ambientLight);
+
+        
+        const keyLight = new THREE.DirectionalLight(0xfff0e6, 2.5);
+        keyLight.position.set(5, 10, 5);
+        keyLight.castShadow = true;
+        keyLight.shadow.mapSize.width = 1024;
+        keyLight.shadow.mapSize.height = 1024;
+        keyLight.shadow.camera.near = 0.5;
+        keyLight.shadow.camera.far = 50;
+        keyLight.shadow.bias = -0.001;
+        scene.add(keyLight);
+
+        
+        const rimLight = new THREE.DirectionalLight(0x9e9ab2, 2.0);
+        rimLight.position.set(-5, 5, -10);
+        scene.add(rimLight);
+
+        
+        const fillLight = new THREE.DirectionalLight(0xffffff, 0.5);
+        fillLight.position.set(0, -5, 5);
+        scene.add(fillLight);
+
+
+        
+        
+        const materialParams = {
+            roughness: 0.25,
+            metalness: 0.1,
+            clearcoat: 1.0,
+            clearcoatRoughness: 0.2,
+            envMapIntensity: 1.5,
+        };
+
+        const matOrange = new THREE.MeshPhysicalMaterial({
+            color: 0xf48225,
+            ...materialParams
+        });
+
+        const matLavender = new THREE.MeshPhysicalMaterial({
+            color: 0x9e9ab2,
+            ...materialParams
+        });
+
+        const matCharcoal = new THREE.MeshPhysicalMaterial({
+            color: 0x2a2a2b,
+            ...materialParams
+        });
+
+        
+        const pmremGenerator = new THREE.PMREMGenerator(renderer);
+        scene.environment = pmremGenerator.fromScene(new THREE.Scene(), 0.04).texture;
+
+
+        
+        const handGroup = new THREE.Group();
+        scene.add(handGroup);
+
+        
+        function createPill(radius, length, material) {
+            const geo = new THREE.CapsuleGeometry(radius, length, 16, 32);
+            const mesh = new THREE.Mesh(geo, material);
+            mesh.castShadow = true;
+            mesh.receiveShadow = true;
+            return mesh;
+        }
+
+        
+        
+        const palmCenter = createPill(1.8, 1.5, matOrange);
+        palmCenter.rotation.z = Math.PI / 2;
+        handGroup.add(palmCenter);
+
+        const palmBottom = createPill(1.5, 1.2, matLavender);
+        palmBottom.position.set(0, -1.2, 0.5);
+        palmBottom.rotation.z = Math.PI / 2;
+        handGroup.add(palmBottom);
+
+        const palmPad = createPill(1.2, 0.8, matCharcoal); 
+        palmPad.position.set(1, -0.8, 1.2);
+        palmPad.rotation.z = Math.PI / 2;
+        handGroup.add(palmPad);
+
+
+        
+        
+        const fingers = [];
+
+        function createFinger(baseRadius, length, mat1, mat2, px, py, pz, ry) {
+            const fingerBase = new THREE.Group();
+            fingerBase.position.set(px, py, pz);
+            fingerBase.rotation.y = ry;
+            
+            
+            const seg1 = createPill(baseRadius, length, mat1);
+            seg1.position.y = length / 2 + baseRadius;
+            fingerBase.add(seg1);
+
+            
+            const midJoint = new THREE.Group();
+            midJoint.position.y = length + baseRadius * 1.5;
+            fingerBase.add(midJoint);
+
+            
+            const seg2 = createPill(baseRadius * 0.85, length * 0.8, mat2);
+            seg2.position.y = (length * 0.8) / 2 + (baseRadius * 0.85);
+            midJoint.add(seg2);
+
+            
+            const tipJoint = new THREE.Group();
+            tipJoint.position.y = (length * 0.8) + (baseRadius * 0.85) * 1.5;
+            midJoint.add(tipJoint);
+
+            
+            const seg3 = createPill(baseRadius * 0.7, length * 0.6, mat1);
+            seg3.position.y = (length * 0.6) / 2 + (baseRadius * 0.7);
+            tipJoint.add(seg3);
+
+            handGroup.add(fingerBase);
+
+            return {
+                base: fingerBase,
+                mid: midJoint,
+                tip: tipJoint,
+                targetRotation: 0 
+            };
+        }
+
+        
+        fingers.push(createFinger(0.8, 1.5, matLavender, matOrange, -1.8, 1.5, 0, 0.1));
+        
+        fingers.push(createFinger(0.85, 1.8, matOrange, matLavender, -0.6, 1.6, 0, 0));
+        
+        fingers.push(createFinger(0.8, 1.6, matLavender, matOrange, 0.6, 1.5, 0, -0.05));
+        
+        fingers.push(createFinger(0.7, 1.2, matOrange, matLavender, 1.7, 1.2, 0, -0.15));
+
+        
+        const thumbBase = new THREE.Group();
+        thumbBase.position.set(-2.2, -0.5, 1.5);
+        thumbBase.rotation.z = Math.PI / 4;
+        thumbBase.rotation.x = Math.PI / 6;
+        thumbBase.rotation.y = -Math.PI / 4;
+
+        const thumbSeg1 = createPill(0.9, 1.2, matOrange);
+        thumbSeg1.position.y = 1.2/2 + 0.9;
+        thumbBase.add(thumbSeg1);
+
+        const thumbMid = new THREE.Group();
+        thumbMid.position.y = 1.2 + 0.9 * 1.5;
+        thumbBase.add(thumbMid);
+
+        const thumbSeg2 = createPill(0.8, 1.0, matLavender);
+        thumbSeg2.position.y = 1.0/2 + 0.8;
+        thumbMid.add(thumbSeg2);
+
+        handGroup.add(thumbBase);
+        
+        fingers.push({ base: thumbBase, mid: thumbMid, tip: new THREE.Group(), targetRotation: 0, isThumb: true });
+
+        
+        handGroup.position.y = -2;
+
+
+        
+        
+        
+        function addDecalDots(parentMesh, yOffset, count, colorMat) {
+            const dotGeo = new THREE.SphereGeometry(0.1, 8, 8);
+            for(let i=0; i<count; i++) {
+                const dot = new THREE.Mesh(dotGeo, colorMat);
+                
+                dot.position.set(0, yOffset - (i * 0.3), parentMesh.geometry.parameters.radius * 0.95);
+                parentMesh.add(dot);
+            }
+        }
+        
+        
+        addDecalDots(palmCenter, 0.5, 4, matCharcoal);
+
+
+        
+        let targetGrip = 0; 
+        const clock = new THREE.Clock();
+
+        
+        const btnGrip = document.getElementById('btn-grip');
+        const btnRelax = document.getElementById('btn-relax');
+        const valPressure = document.getElementById('val-pressure');
+        const valTension = document.getElementById('val-tension');
+
+        btnGrip.addEventListener('click', () => {
+            targetGrip = 1;
+        });
+
+        btnRelax.addEventListener('click', () => {
+            targetGrip = 0;
+        });
+
+        function lerp(start, end, amt) {
+            return (1 - amt) * start + amt * end;
+        }
+
+        
+        function animate() {
+            requestAnimationFrame(animate);
+
+            const time = clock.getElapsedTime();
+
+            
+            handGroup.position.y = -2 + Math.sin(time * 2) * 0.1;
+            
+            
+            
+            
+
+            
+            fingers.forEach((finger, index) => {
+                
+                let curlBase, curlMid, curlTip;
+
+                if (finger.isThumb) {
+                    curlBase = targetGrip * 0.4;
+                    curlMid = targetGrip * 0.5;
+                    curlTip = 0;
+                } else {
+                    
+                    const stagger = index * 0.1;
+                    curlBase = targetGrip * (Math.PI / 3);
+                    curlMid = targetGrip * (Math.PI / 2.5);
+                    curlTip = targetGrip * (Math.PI / 3);
+                }
+
+                
+                const breath = Math.sin(time * 3 + index) * 0.05 * (1 - targetGrip);
+
+                
+                finger.base.rotation.x = lerp(finger.base.rotation.x, curlBase + breath, 0.05);
+                finger.mid.rotation.x = lerp(finger.mid.rotation.x, curlMid + breath, 0.05);
+                if(finger.tip) finger.tip.rotation.x = lerp(finger.tip.rotation.x, curlTip + breath, 0.05);
+            });
+
+            
+            
+            const currentCurl = fingers[1].base.rotation.x; 
+            const maxCurl = Math.PI / 3;
+            const gripPercent = Math.max(0, currentCurl / maxCurl);
+            
+            const pressure = 84.2 + (gripPercent * 120.5);
+            const tension = 0.92 + (gripPercent * 4.1);
+
+            valPressure.innerText = pressure.toFixed(1) + ' kPa';
+            valTension.innerText = tension.toFixed(2) + ' μN/m';
+
+            
+            if(gripPercent > 0.8) {
+                valPressure.style.color = 'var(--text-light)';
+            } else {
+                valPressure.style.color = 'var(--tangerine)';
+            }
+
+            controls.update();
+            renderer.render(scene, camera);
+        }
+
+        
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        
+        gsapEntrance();
+
+        function gsapEntrance() {
+            
+            
+            
+        }
+
+        animate();
+    </script>
+
+</body></html>

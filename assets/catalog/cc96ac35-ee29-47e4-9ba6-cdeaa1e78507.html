@@ -1,0 +1,325 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Pretext Lithograph Editor</title>
+    <style vid="5">
+        :root {
+            
+            --bg-pale-blue: #E2E8F0;
+            --bg-pale-green: #E6F0E6;
+            --bg-pale-yellow: #FFF8E7;
+            --bg-pale-pink: #FCE8EC;
+            --ink-black: #111111;
+            --paper-white: #FFFFFF;
+            
+            --font-serif: "Times New Roman", Times, serif;
+            --font-mono: "Courier New", Courier, monospace;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--ink-black);
+            overflow: hidden;
+            font-family: var(--font-sans);
+            cursor: crosshair;
+        }
+
+        #canvas-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            box-sizing: border-box;
+        }
+
+        canvas {
+            background-color: var(--paper-white);
+            box-shadow: 0 0 0 1px rgba(255,255,255,0.1);
+            max-width: 100%;
+            max-height: 100%;
+            display: block;
+        }
+
+        #ui-layer {
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            pointer-events: none;
+            mix-blend-mode: difference;
+            color: white;
+        }
+
+        .label {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        .instructions {
+            font-family: var(--font-serif);
+            font-size: 14px;
+            font-style: italic;
+            max-width: 200px;
+            line-height: 1.2;
+        }
+    </style>
+</head>
+<body vid="6">
+
+    <div id="canvas-container" vid="7">
+        <canvas id="editor-canvas" vid="8"></canvas>
+    </div>
+
+    <div id="ui-layer" vid="9">
+        <div class="label" vid="10">Lithograph / 01</div>
+        <div class="instructions" vid="11">Click and drag to carve voids into the layout structure. The material will adapt.</div>
+    </div>
+
+    <script type="module" vid="12">
+        import * as Pretext from "https://esm.sh/@chenglou/pretext@0.0.3";
+
+        
+        
+        const CONFIG = {
+            width: 1200,
+            height: 800,
+            padding: 40,
+            colGap: 20,
+            fontFamily: '"Times New Roman", Times, serif',
+            fontSize: 14,
+            lineHeight: 16,
+            colors: ['#E2E8F0', '#E6F0E6', '#FFF8E7', '#FCE8EC'], 
+            voidRadius: 35,
+            voidGrowthRate: 0.1,
+            maxVoidRadius: 60,
+        };
+
+        const TEXT_CONTENT = `Layout is not a container; it is a force field. The history of typography is a history of resistance between the fluid nature of language and the rigid geometry of the page. We have spent centuries forcing words into perfect rectangles, justifying their edges, trimming their raggedness, pretending that thought is easily compartmentalized. But true spatial composition acknowledges the interference. When an obstacle is introduced, the text should not merely stop; it should flow around it, like water around a stone, revealing the shape of the interruption through its own absence. This editor is an exercise in subtractive design. You do not place elements; you carve space away. The remaining material—the text—must immediately recalculate its existence based on the new boundaries. The denser the text, the more apparent the shape of the void. We use a sturdy serif, tightly leaded, to create a structural mass. It is a brick wall that you are punching holes into. Notice how the line lengths vary, how the rhythm of reading is disrupted and then re-established. This is the mechanical reality of typesetting exposed. The voids are not empty; they are active geometric participants in the composition. They exert pressure. As you drag your cursor, you are not drawing shapes; you are defining exclusion zones, negative mass that the layout engine must negotiate in real-time. This dynamic tension between the intended flow of reading and the imposed physical barriers is where the visual interest lies. It moves beyond standard interface paradigms into something resembling physical craft, like carving a lithographic stone or setting lead type around a complex graphic block. The columns themselves are arbitrarily divided, their pastel backgrounds a nod to standard organizational structures, which are immediately violated by the organic, user-defined voids. The system is deterministic but unpredictable in its aesthetic output, relying entirely on the continuous, unbroken logic of the line-breaking algorithm to stitch the shattered surface back together.`;
+
+        
+        const FULL_TEXT = Array(15).fill(TEXT_CONTENT).join(' ');
+
+        
+        let voids = [];
+        let isDrawing = false;
+        let lastDrawPoint = null;
+        let preparedText = null;
+
+        
+        const canvas = document.getElementById('editor-canvas');
+        const ctx = canvas.getContext('2d', { alpha: false });
+        
+        
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = CONFIG.width * dpr;
+        canvas.height = CONFIG.height * dpr;
+        canvas.style.width = `${CONFIG.width}px`;
+        canvas.style.height = `${CONFIG.height}px`;
+        ctx.scale(dpr, dpr);
+
+        
+        const fontString = `${CONFIG.fontSize}px ${CONFIG.fontFamily}`;
+        preparedText = Pretext.prepareWithSegments(FULL_TEXT, fontString);
+        ctx.font = fontString;
+        ctx.textBaseline = 'top';
+
+        
+        voids.push(
+            {x: 300, y: 200, r: 45},
+            {x: 340, y: 260, r: 50},
+            {x: 800, y: 500, r: 60},
+            {x: 880, y: 450, r: 40},
+            {x: 550, y: 150, r: 30}
+        );
+
+        
+        
+        
+        function getAvailableSegment(y, colStartX, colWidth) {
+            let cy = y + CONFIG.lineHeight / 2;
+            let segments = [[colStartX, colStartX + colWidth]];
+
+            for (let v of voids) {
+                let dy = cy - v.y;
+                if (Math.abs(dy) < v.r) {
+                    let dx = Math.sqrt(v.r * v.r - dy * dy);
+                    let blockStart = v.x - dx;
+                    let blockEnd = v.x + dx;
+
+                    let newSegments = [];
+                    for (let seg of segments) {
+                        if (seg[1] <= blockStart || seg[0] >= blockEnd) {
+                            newSegments.push(seg);
+                        } else {
+                            if (seg[0] < blockStart) newSegments.push([seg[0], blockStart]);
+                            if (seg[1] > blockEnd) newSegments.push([blockEnd, seg[1]]);
+                        }
+                    }
+                    segments = newSegments;
+                }
+            }
+
+            if (segments.length === 0) return null;
+
+            
+            let longest = segments.reduce((max, seg) => 
+                (seg[1] - seg[0] > max[1] - max[0]) ? seg : max
+            );
+
+            
+            const padding = 6;
+            longest[0] += padding;
+            longest[1] -= padding;
+
+            if (longest[1] - longest[0] < 20) return null; 
+
+            return { x: longest[0], width: longest[1] - longest[0] };
+        }
+
+        
+        function render() {
+            
+            const colWidth = (CONFIG.width - (CONFIG.padding * 2) - (CONFIG.colGap * 3)) / 4;
+            
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, CONFIG.width, CONFIG.height);
+
+            for (let i = 0; i < 4; i++) {
+                ctx.fillStyle = CONFIG.colors[i % CONFIG.colors.length];
+                const startX = CONFIG.padding + i * (colWidth + CONFIG.colGap);
+                ctx.fillRect(startX, CONFIG.padding, colWidth, CONFIG.height - (CONFIG.padding * 2));
+                
+                
+                ctx.strokeStyle = 'rgba(0,0,0,0.1)';
+                ctx.lineWidth = 1;
+                ctx.strokeRect(startX, CONFIG.padding, colWidth, CONFIG.height - (CONFIG.padding * 2));
+            }
+
+            
+            for (let v of voids) {
+                v.r += Math.sin(Date.now() / 1000 + v.x) * 0.1;
+                
+                if (v.r < 10) v.r = 10;
+            }
+
+            
+            let cursor = { segmentIndex: 0, graphemeIndex: 0 };
+            ctx.fillStyle = '#000000'; 
+
+            
+            for (let i = 0; i < 4; i++) {
+                const colStartX = CONFIG.padding + i * (colWidth + CONFIG.colGap);
+                let currentY = CONFIG.padding;
+
+                while (currentY < CONFIG.height - CONFIG.padding) {
+                    const segment = getAvailableSegment(currentY, colStartX, colWidth);
+
+                    if (segment) {
+                        const line = Pretext.layoutNextLine(preparedText, cursor, segment.width);
+                        
+                        if (line === null) break; 
+                        
+                        ctx.fillText(line.text, segment.x, currentY);
+                        cursor = line.end;
+                    }
+                    
+                    currentY += CONFIG.lineHeight;
+                }
+                if (cursor.segmentIndex >= preparedText.segments.length - 1 && 
+                    cursor.graphemeIndex >= preparedText.segments[cursor.segmentIndex].length) {
+                    break;
+                }
+            }
+
+            
+            ctx.fillStyle = '#FFFFFF';
+            ctx.strokeStyle = '#000000';
+            ctx.lineWidth = 1;
+
+            for (let v of voids) {
+                ctx.beginPath();
+                ctx.arc(v.x, v.y, v.r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+            }
+
+            requestAnimationFrame(render);
+        }
+
+        
+        function getMousePos(evt) {
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = canvas.width / rect.width / dpr;
+            const scaleY = canvas.height / rect.height / dpr;
+            return {
+                x: (evt.clientX - rect.left) * scaleX,
+                y: (evt.clientY - rect.top) * scaleY
+            };
+        }
+
+        canvas.addEventListener('mousedown', (e) => {
+            isDrawing = true;
+            const pos = getMousePos(e);
+            voids.push({ x: pos.x, y: pos.y, r: 10 });
+            lastDrawPoint = pos;
+        });
+
+        canvas.addEventListener('mousemove', (e) => {
+            if (!isDrawing) return;
+            const pos = getMousePos(e);
+            
+            
+            const dx = pos.x - lastDrawPoint.x;
+            const dy = pos.y - lastDrawPoint.y;
+            const dist = Math.sqrt(dx*dx + dy*dy);
+
+            if (dist > 15) {
+                voids.push({ x: pos.x, y: pos.y, r: 15 + Math.random() * 10 });
+                lastDrawPoint = pos;
+
+                
+                if (voids.length > 150) {
+                    voids.shift();
+                }
+            }
+        });
+
+        canvas.addEventListener('mouseup', () => isDrawing = false);
+        canvas.addEventListener('mouseleave', () => isDrawing = false);
+
+        
+        canvas.addEventListener('contextmenu', e => e.preventDefault());
+
+        
+        window.addEventListener('resize', () => {
+            const container = document.getElementById('canvas-container');
+            const rect = container.getBoundingClientRect();
+            
+            
+            
+            let scale = Math.min(
+                (rect.width - 64) / CONFIG.width, 
+                (rect.height - 64) / CONFIG.height
+            );
+            
+            canvas.style.transform = `scale(${scale})`;
+            canvas.style.transformOrigin = 'center center';
+        });
+
+        
+        window.dispatchEvent(new Event('resize'));
+
+        
+        render();
+
+    </script>
+
+</body></html>

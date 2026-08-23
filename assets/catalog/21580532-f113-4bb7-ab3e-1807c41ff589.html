@@ -1,0 +1,364 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Spring Retreat Girona</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        :root {
+            
+            --rust: #B74005;
+            --olive: #6C6C4E;
+            --sand: #DFD3C0;
+            --sage: #9E9D91;
+            --tan: #B0916C;
+            
+            
+            --text-dark: #2A2A22;
+            --text-light: #EFEFE5;
+            
+            
+            --radius-pill: 24px;
+            --padding-std: 24px;
+            --gap-stack: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--sand);
+            font-family: 'DM Mono', monospace;
+            color: var(--text-dark);
+            line-height: 1.4;
+            padding: 12px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        
+        .stack {
+            width: 100%;
+            max-width: 480px; 
+            display: flex;
+            flex-direction: column;
+            gap: var(--gap-stack);
+            padding-bottom: 80px; 
+        }
+
+        
+        
+        .pill {
+            position: relative;
+            border-radius: var(--radius-pill);
+            padding: var(--padding-std);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        
+        .pill::after {
+            content: attr(data-label);
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%) rotate(180deg);
+            writing-mode: vertical-rl;
+            font-size: 10px;
+            letter-spacing: 1px;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        
+        .theme-rust {
+            background-color: var(--rust);
+            color: var(--text-light);
+        }
+        .theme-olive {
+            background-color: var(--olive);
+            color: var(--text-light);
+        }
+        .theme-sage {
+            background-color: var(--sage);
+            color: var(--text-dark);
+        }
+        .theme-tan {
+            background-color: var(--tan);
+            color: var(--text-dark);
+        }
+        .theme-sand-dark {
+            background-color: #CFC2AD; 
+            color: var(--text-dark);
+        }
+
+        
+        h1 {
+            font-weight: 400;
+            font-size: 20px;
+            letter-spacing: -0.5px;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+            opacity: 0.8;
+            font-weight: 500;
+        }
+
+        p {
+            font-size: 13px;
+            margin-bottom: 12px;
+            max-width: 85%; 
+            font-weight: 300;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        li {
+            font-size: 13px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: baseline;
+            font-weight: 300;
+        }
+
+        li::before {
+            content: "—";
+            margin-right: 8px;
+            opacity: 0.7;
+        }
+
+        
+        
+        .hero-pill {
+            padding-top: 40px;
+            padding-bottom: 40px;
+        }
+
+        .subtitle {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-top: 8px;
+            font-style: italic;
+        }
+
+        
+        .pricing-grid {
+            margin-top: 12px;
+            margin-bottom: 24px;
+            border-top: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            font-size: 12px;
+        }
+
+        .price-row.total {
+            font-weight: 500;
+            border-bottom: none;
+            padding-top: 12px;
+            font-size: 14px;
+        }
+
+        .price-header {
+            font-weight: 500;
+            padding-top: 16px;
+            text-transform: uppercase;
+            font-size: 13px;
+            border-bottom: 2px solid rgba(0,0,0,0.1);
+            margin-bottom: 0;
+        }
+
+        
+        .cta-container {
+            display: flex;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 16px;
+            border-radius: 12px;
+            border: none;
+            font-family: 'DM Mono', monospace;
+            font-size: 13px;
+            text-transform: uppercase;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background-color: var(--rust);
+            color: var(--text-light);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 1px solid var(--rust);
+            color: var(--rust);
+        }
+
+        
+        .faded {
+            opacity: 0.7;
+        }
+
+        .dates {
+            font-size: 42px;
+            line-height: 1;
+            font-weight: 300;
+            margin: 12px 0;
+            letter-spacing: -2px;
+        }
+        
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .pill {
+            animation: slideUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            opacity: 0;
+        }
+
+        .pill:nth-child(1) { animation-delay: 0.0s; }
+        .pill:nth-child(2) { animation-delay: 0.1s; }
+        .pill:nth-child(3) { animation-delay: 0.2s; }
+        .pill:nth-child(4) { animation-delay: 0.3s; }
+        .pill:nth-child(5) { animation-delay: 0.4s; }
+        .pill:nth-child(6) { animation-delay: 0.5s; }
+        .pill:nth-child(7) { animation-delay: 0.6s; }
+
+    </style>
+</head>
+<body vid="9">
+
+    <main class="stack" vid="10">
+
+        
+        <section class="pill theme-rust hero-pill" data-label="#874005" vid="11">
+            <p style="font-size: 11px; text-transform: uppercase; letter-spacing: 2px; margin-bottom:4px;" vid="12">Cassà de la Selva, ES</p>
+            <h1 vid="13">Spring Retreat<br vid="14">Girona Countryside</h1>
+            <div class="dates" vid="15">08—10 MAY</div>
+            <p class="subtitle" vid="16">A grounded weekend of silence, nature, and simple living.</p>
+        </section>
+
+        
+        <section class="pill theme-olive" data-label="INTRO" vid="17">
+            <h2 vid="18">The Intention</h2>
+            <p vid="19">We are gathering 10 participants for 3 days in the volcanic hills of Girona. This is not a luxury spa. It is a collective pause.</p>
+            <p vid="20">We focus on returning to a natural circadian rhythm, eating from the land, and honest conversation.</p>
+        </section>
+
+        
+        <section class="pill theme-sage" data-label="PRACTICE" vid="21">
+            <h2 vid="22">Daily Practice</h2>
+            <ul vid="23">
+                <li vid="24">Guided silence (mornings)</li>
+                <li vid="25">Forest walking meditation</li>
+                <li vid="26">Communal cooking &amp; preparation</li>
+                <li vid="27">Evening fire circles</li>
+            </ul>
+        </section>
+
+        
+        <section class="pill theme-tan" data-label="RHYTHM" vid="28">
+            <h2 vid="29">Rough Schedule</h2>
+            <p class="faded" style="margin-bottom: 4px; font-size: 11px; text-transform: uppercase;" vid="30">Morning</p>
+            <p vid="31">07:00 — Rise with sun<br vid="32">08:00 — Silent tea &amp; movement<br vid="33">09:30 — Break fast</p>
+            
+            <p class="faded" style="margin-top: 16px; margin-bottom: 4px; font-size: 11px; text-transform: uppercase;" vid="34">Evening</p>
+            <p vid="35">18:00 — Sunset walk<br vid="36">20:00 — Dinner<br vid="37">22:00 — Rest</p>
+        </section>
+
+        
+        <section class="pill theme-sand-dark" data-label="SENSORY" vid="38">
+            <h2 vid="39">The Place</h2>
+            <p vid="40">Stone walls, smell of pine resin, dust motes in afternoon light, cicadas, cold terracotta floors.</p>
+        </section>
+
+        
+        <section class="pill theme-rust" data-label="TRANSPARENCY" style="background-color: #E8E3D9; color: var(--text-dark);" vid="41">
+            <h2 vid="42">Fair Pricing</h2>
+            <p style="font-size: 11px; opacity: 0.7;" vid="43">We believe in radical financial transparency. Here is exactly where your money goes.</p>
+
+            
+            <div class="price-header" vid="44">Option A: Quad Share</div>
+            <div class="pricing-grid" vid="45">
+                <div class="price-row" vid="46"><span vid="47">Food &amp; Drinks</span><span vid="48">€80</span></div>
+                <div class="price-row" vid="49"><span vid="50">Materials</span><span vid="51">€40</span></div>
+                <div class="price-row" vid="52"><span vid="53">Accommodation</span><span vid="54">€110</span></div>
+                <div class="price-row" vid="55"><span vid="56">Facilitator Fee</span><span vid="57">€100</span></div>
+                <div class="price-row total" vid="58"><span vid="59">Total per person</span><span vid="60">€330</span></div>
+            </div>
+
+            
+            <div class="price-header" vid="61">Option B: Double Share</div>
+            <div class="pricing-grid" vid="62">
+                <div class="price-row" vid="63"><span vid="64">Food &amp; Drinks</span><span vid="65">€80</span></div>
+                <div class="price-row" vid="66"><span vid="67">Materials</span><span vid="68">€40</span></div>
+                <div class="price-row" vid="69"><span vid="70">Accommodation</span><span vid="71">€160</span></div>
+                <div class="price-row" vid="72"><span vid="73">Facilitator Fee</span><span vid="74">€100</span></div>
+                <div class="price-row total" vid="75"><span vid="76">Total per person</span><span vid="77">€380</span></div>
+            </div>
+
+             
+             <div class="price-header" vid="78">Option C: Private Room</div>
+             <div class="pricing-grid" style="border-bottom: none;" vid="79">
+                 <div class="price-row" vid="80"><span vid="81">Food &amp; Drinks</span><span vid="82">€80</span></div>
+                 <div class="price-row" vid="83"><span vid="84">Materials</span><span vid="85">€40</span></div>
+                 <div class="price-row" vid="86"><span vid="87">Accommodation</span><span vid="88">€250</span></div>
+                 <div class="price-row" vid="89"><span vid="90">Facilitator Fee</span><span vid="91">€100</span></div>
+                 <div class="price-row total" vid="92"><span vid="93">Total per person</span><span vid="94">€470</span></div>
+             </div>
+        </section>
+
+        
+        <section class="pill theme-olive" data-label="DETAILS" vid="95">
+            <h2 vid="96">Logistics</h2>
+            <ul vid="97">
+                <li vid="98">Start: Friday 8 May (16:00)</li>
+                <li vid="99">End: Sunday 10 May (14:00)</li>
+                <li vid="100">Group: Max 10 humans</li>
+                <li vid="101">Languages: English / Castellano</li>
+            </ul>
+        </section>
+
+        
+        <div class="cta-container" style="width: 100%; padding: 0 4px;" vid="102">
+            <a href="#" class="btn btn-primary" vid="103">Reserve</a>
+            <a href="#" class="btn btn-secondary" vid="104">More Info</a>
+        </div>
+
+        <div style="height: 40px; width: 100%; display: flex; justify-content: center; align-items: center; opacity: 0.4; font-size: 10px; margin-top: 24px;" vid="105">
+            DESIGN SYSTEM: 05_EARTH_PALETTE
+        </div>
+
+    </main>
+
+
+</body></html>

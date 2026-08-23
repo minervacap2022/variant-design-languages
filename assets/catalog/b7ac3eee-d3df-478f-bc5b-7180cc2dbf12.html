@@ -1,0 +1,1707 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">PACT | MAXIMUM COMPLIANCE ENGINE</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="6">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="7">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet" vid="8">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" vid="9">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" vid="10"></script>
+    <style vid="11">
+        :root {
+            --bg: #000000;
+            --fg: #ffffff;
+            --muted: #4a4a4a;
+            --border: #222222;
+            --accent: #E5E4E2;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--fg);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .mono { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.15em; }
+
+        
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .loader-letter {
+            font-size: 20vw;
+            font-weight: 900;
+            line-height: 1;
+            letter-spacing: -0.05em;
+            transform: translateY(100%);
+            opacity: 0;
+            animation: letter-reveal 0.8s cubic-bezier(0.87, 0, 0.13, 1) forwards;
+        }
+
+        @keyframes letter-reveal {
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        
+        .metal-text {
+            background: linear-gradient(180deg, #FFFFFF 30%, #444444 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .metal-card {
+            background: linear-gradient(135deg, #111 0%, #050505 100%);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metal-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, #444, transparent);
+        }
+
+        
+        .shape-conic {
+            background: conic-gradient(from 180deg at 50% 50%, #000, #222, #fff, #222, #000);
+            mask-image: radial-gradient(circle at center, black 20%, transparent 70%);
+            -webkit-mask-image: radial-gradient(circle at center, black 20%, transparent 70%);
+            filter: blur(20px);
+            opacity: 0.4;
+            animation: spin 30s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+            width: 100%;
+            border-top: 1px solid #222;
+            border-bottom: 1px solid #222;
+            padding: 20px 0;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 40s linear infinite;
+        }
+
+        @keyframes marquee {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .reveal-on-scroll.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .outline-text {
+            -webkit-text-stroke: 1px rgba(255,255,255,0.2);
+            color: transparent;
+        }
+
+        .big-number {
+            font-size: 15vw;
+            line-height: 0.8;
+            font-weight: 900;
+            color: #111;
+            position: absolute;
+            z-index: -1;
+            top: -20px;
+            left: -20px;
+        }
+
+        .grid-line-v { width: 1px; background: #111; height: 100%; position: absolute; }
+        .grid-line-h { height: 1px; background: #111; width: 100%; position: absolute; }
+    </style>
+
+  <style type="text/css">
+*, ::before, ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}
+
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}/*
+! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com
+*//*
+1. Prevent padding and border from affecting element width. (https://github.com/mozdevs/cssremedy/issues/4)
+2. Allow adding a border to an element by just adding a border-width. (https://github.com/tailwindcss/tailwindcss/pull/116)
+*/
+
+*,
+::before,
+::after {
+  box-sizing: border-box; /* 1 */
+  border-width: 0; /* 2 */
+  border-style: solid; /* 2 */
+  border-color: #e5e7eb; /* 2 */
+}
+
+::before,
+::after {
+  --tw-content: '';
+}
+
+/*
+1. Use a consistent sensible line-height in all browsers.
+2. Prevent adjustments of font size after orientation changes in iOS.
+3. Use a more readable tab size.
+4. Use the user's configured `sans` font-family by default.
+5. Use the user's configured `sans` font-feature-settings by default.
+6. Use the user's configured `sans` font-variation-settings by default.
+7. Disable tap highlights on iOS
+*/
+
+html,
+:host {
+  line-height: 1.5; /* 1 */
+  -webkit-text-size-adjust: 100%; /* 2 */
+  -moz-tab-size: 4; /* 3 */
+  tab-size: 4; /* 3 */
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; /* 4 */
+  font-feature-settings: normal; /* 5 */
+  font-variation-settings: normal; /* 6 */
+  -webkit-tap-highlight-color: transparent; /* 7 */
+}
+
+/*
+1. Remove the margin in all browsers.
+2. Inherit line-height from `html` so users can set them as a class directly on the `html` element.
+*/
+
+body {
+  margin: 0; /* 1 */
+  line-height: inherit; /* 2 */
+}
+
+/*
+1. Add the correct height in Firefox.
+2. Correct the inheritance of border color in Firefox. (https://bugzilla.mozilla.org/show_bug.cgi?id=190655)
+3. Ensure horizontal rules are visible by default.
+*/
+
+hr {
+  height: 0; /* 1 */
+  color: inherit; /* 2 */
+  border-top-width: 1px; /* 3 */
+}
+
+/*
+Add the correct text decoration in Chrome, Edge, and Safari.
+*/
+
+abbr:where([title]) {
+  text-decoration: underline dotted;
+}
+
+/*
+Remove the default font size and weight for headings.
+*/
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/*
+Reset links to optimize for opt-in styling instead of opt-out.
+*/
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+/*
+Add the correct font weight in Edge and Safari.
+*/
+
+b,
+strong {
+  font-weight: bolder;
+}
+
+/*
+1. Use the user's configured `mono` font-family by default.
+2. Use the user's configured `mono` font-feature-settings by default.
+3. Use the user's configured `mono` font-variation-settings by default.
+4. Correct the odd `em` font sizing in all browsers.
+*/
+
+code,
+kbd,
+samp,
+pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; /* 1 */
+  font-feature-settings: normal; /* 2 */
+  font-variation-settings: normal; /* 3 */
+  font-size: 1em; /* 4 */
+}
+
+/*
+Add the correct font size in all browsers.
+*/
+
+small {
+  font-size: 80%;
+}
+
+/*
+Prevent `sub` and `sup` elements from affecting the line height in all browsers.
+*/
+
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+sup {
+  top: -0.5em;
+}
+
+/*
+1. Remove text indentation from table contents in Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=999088, https://bugs.webkit.org/show_bug.cgi?id=201297)
+2. Correct table border color inheritance in all Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=935729, https://bugs.webkit.org/show_bug.cgi?id=195016)
+3. Remove gaps between table borders by default.
+*/
+
+table {
+  text-indent: 0; /* 1 */
+  border-color: inherit; /* 2 */
+  border-collapse: collapse; /* 3 */
+}
+
+/*
+1. Change the font styles in all browsers.
+2. Remove the margin in Firefox and Safari.
+3. Remove default padding in all browsers.
+*/
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: inherit; /* 1 */
+  font-feature-settings: inherit; /* 1 */
+  font-variation-settings: inherit; /* 1 */
+  font-size: 100%; /* 1 */
+  font-weight: inherit; /* 1 */
+  line-height: inherit; /* 1 */
+  letter-spacing: inherit; /* 1 */
+  color: inherit; /* 1 */
+  margin: 0; /* 2 */
+  padding: 0; /* 3 */
+}
+
+/*
+Remove the inheritance of text transform in Edge and Firefox.
+*/
+
+button,
+select {
+  text-transform: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Remove default button styles.
+*/
+
+button,
+input:where([type='button']),
+input:where([type='reset']),
+input:where([type='submit']) {
+  -webkit-appearance: button; /* 1 */
+  background-color: transparent; /* 2 */
+  background-image: none; /* 2 */
+}
+
+/*
+Use the modern Firefox focus style for all focusable elements.
+*/
+
+:-moz-focusring {
+  outline: auto;
+}
+
+/*
+Remove the additional `:invalid` styles in Firefox. (https://github.com/mozilla/gecko-dev/blob/2f9eacd9d3d995c937b4251a5557d95d494c9be1/layout/style/res/forms.css#L728-L737)
+*/
+
+:-moz-ui-invalid {
+  box-shadow: none;
+}
+
+/*
+Add the correct vertical alignment in Chrome and Firefox.
+*/
+
+progress {
+  vertical-align: baseline;
+}
+
+/*
+Correct the cursor style of increment and decrement buttons in Safari.
+*/
+
+::-webkit-inner-spin-button,
+::-webkit-outer-spin-button {
+  height: auto;
+}
+
+/*
+1. Correct the odd appearance in Chrome and Safari.
+2. Correct the outline style in Safari.
+*/
+
+[type='search'] {
+  -webkit-appearance: textfield; /* 1 */
+  outline-offset: -2px; /* 2 */
+}
+
+/*
+Remove the inner padding in Chrome and Safari on macOS.
+*/
+
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Change font properties to `inherit` in Safari.
+*/
+
+::-webkit-file-upload-button {
+  -webkit-appearance: button; /* 1 */
+  font: inherit; /* 2 */
+}
+
+/*
+Add the correct display in Chrome and Safari.
+*/
+
+summary {
+  display: list-item;
+}
+
+/*
+Removes the default spacing and border for appropriate elements.
+*/
+
+blockquote,
+dl,
+dd,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+hr,
+figure,
+p,
+pre {
+  margin: 0;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+ol,
+ul,
+menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+Reset default styling for dialogs.
+*/
+dialog {
+  padding: 0;
+}
+
+/*
+Prevent resizing textareas horizontally by default.
+*/
+
+textarea {
+  resize: vertical;
+}
+
+/*
+1. Reset the default placeholder opacity in Firefox. (https://github.com/tailwindlabs/tailwindcss/issues/3300)
+2. Set the default placeholder color to the user's configured gray 400 color.
+*/
+
+input::placeholder,
+textarea::placeholder {
+  opacity: 1; /* 1 */
+  color: #9ca3af; /* 2 */
+}
+
+/*
+Set the default cursor for buttons.
+*/
+
+button,
+[role="button"] {
+  cursor: pointer;
+}
+
+/*
+Make sure disabled buttons don't get the pointer cursor.
+*/
+:disabled {
+  cursor: default;
+}
+
+/*
+1. Make replaced elements `display: block` by default. (https://github.com/mozdevs/cssremedy/issues/14)
+2. Add `vertical-align: middle` to align replaced elements more sensibly by default. (https://github.com/jensimmons/cssremedy/issues/14#issuecomment-634934210)
+   This can trigger a poorly considered lint error in some tools but is included by design.
+*/
+
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block; /* 1 */
+  vertical-align: middle; /* 2 */
+}
+
+/*
+Constrain images and videos to the parent width and preserve their intrinsic aspect ratio. (https://github.com/mozdevs/cssremedy/issues/14)
+*/
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Make elements with the HTML hidden attribute stay hidden by default */
+[hidden]:where(:not([hidden="until-found"])) {
+  display: none;
+}
+.pointer-events-none {
+  pointer-events: none;
+}
+.pointer-events-auto {
+  pointer-events: auto;
+}
+.fixed {
+  position: fixed;
+}
+.absolute {
+  position: absolute;
+}
+.relative {
+  position: relative;
+}
+.inset-0 {
+  inset: 0px;
+}
+.left-1\/2 {
+  left: 50%;
+}
+.top-0 {
+  top: 0px;
+}
+.top-1\/2 {
+  top: 50%;
+}
+.-z-10 {
+  z-index: -10;
+}
+.z-10 {
+  z-index: 10;
+}
+.z-50 {
+  z-index: 50;
+}
+.col-span-1 {
+  grid-column: span 1 / span 1;
+}
+.col-span-12 {
+  grid-column: span 12 / span 12;
+}
+.mx-8 {
+  margin-left: 2rem;
+  margin-right: 2rem;
+}
+.mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}
+.my-32 {
+  margin-top: 8rem;
+  margin-bottom: 8rem;
+}
+.mb-10 {
+  margin-bottom: 2.5rem;
+}
+.mb-12 {
+  margin-bottom: 3rem;
+}
+.mb-16 {
+  margin-bottom: 4rem;
+}
+.mb-2 {
+  margin-bottom: 0.5rem;
+}
+.mb-20 {
+  margin-bottom: 5rem;
+}
+.mb-4 {
+  margin-bottom: 1rem;
+}
+.mb-6 {
+  margin-bottom: 1.5rem;
+}
+.mb-8 {
+  margin-bottom: 2rem;
+}
+.mt-1 {
+  margin-top: 0.25rem;
+}
+.mt-10 {
+  margin-top: 2.5rem;
+}
+.mt-20 {
+  margin-top: 5rem;
+}
+.mt-8 {
+  margin-top: 2rem;
+}
+.block {
+  display: block;
+}
+.flex {
+  display: flex;
+}
+.grid {
+  display: grid;
+}
+.hidden {
+  display: none;
+}
+.aspect-square {
+  aspect-ratio: 1 / 1;
+}
+.h-1 {
+  height: 0.25rem;
+}
+.h-16 {
+  height: 4rem;
+}
+.h-2 {
+  height: 0.5rem;
+}
+.h-3\/4 {
+  height: 75%;
+}
+.h-48 {
+  height: 12rem;
+}
+.h-8 {
+  height: 2rem;
+}
+.h-\[1px\] {
+  height: 1px;
+}
+.h-full {
+  height: 100%;
+}
+.min-h-\[600px\] {
+  min-height: 600px;
+}
+.min-h-screen {
+  min-height: 100vh;
+}
+.w-1 {
+  width: 0.25rem;
+}
+.w-1\/2 {
+  width: 50%;
+}
+.w-12 {
+  width: 3rem;
+}
+.w-16 {
+  width: 4rem;
+}
+.w-2 {
+  width: 0.5rem;
+}
+.w-3\/4 {
+  width: 75%;
+}
+.w-48 {
+  width: 12rem;
+}
+.w-\[99\.8\%\] {
+  width: 99.8%;
+}
+.w-full {
+  width: 100%;
+}
+.max-w-\[1000px\] {
+  max-width: 1000px;
+}
+.max-w-\[1400px\] {
+  max-width: 1400px;
+}
+.max-w-md {
+  max-width: 28rem;
+}
+.max-w-sm {
+  max-width: 24rem;
+}
+.flex-1 {
+  flex: 1 1 0%;
+}
+.-translate-x-1\/2 {
+  --tw-translate-x: -50%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.-translate-y-1\/2 {
+  --tw-translate-y: -50%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.rotate-45 {
+  --tw-rotate: 45deg;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.transform {
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+@keyframes ping {
+
+  75%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+.animate-ping {
+  animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes pulse {
+
+  50% {
+    opacity: .5;
+  }
+}
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+.cursor-pointer {
+  cursor: pointer;
+}
+.resize {
+  resize: both;
+}
+.grid-cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+.grid-cols-12 {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+.grid-cols-8 {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+.flex-col {
+  flex-direction: column;
+}
+.items-start {
+  align-items: flex-start;
+}
+.items-end {
+  align-items: flex-end;
+}
+.items-center {
+  align-items: center;
+}
+.justify-end {
+  justify-content: flex-end;
+}
+.justify-center {
+  justify-content: center;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.gap-1 {
+  gap: 0.25rem;
+}
+.gap-10 {
+  gap: 2.5rem;
+}
+.gap-12 {
+  gap: 3rem;
+}
+.gap-2 {
+  gap: 0.5rem;
+}
+.gap-4 {
+  gap: 1rem;
+}
+.gap-6 {
+  gap: 1.5rem;
+}
+.gap-8 {
+  gap: 2rem;
+}
+.space-y-12 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(3rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(3rem * var(--tw-space-y-reverse));
+}
+.space-y-4 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(1rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(1rem * var(--tw-space-y-reverse));
+}
+.space-y-6 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(1.5rem * var(--tw-space-y-reverse));
+}
+.overflow-hidden {
+  overflow: hidden;
+}
+.rounded-full {
+  border-radius: 9999px;
+}
+.rounded-sm {
+  border-radius: 0.125rem;
+}
+.border {
+  border-width: 1px;
+}
+.border-\[40px\] {
+  border-width: 40px;
+}
+.border-b {
+  border-bottom-width: 1px;
+}
+.border-t {
+  border-top-width: 1px;
+}
+.border-white\/10 {
+  border-color: rgb(255 255 255 / 0.1);
+}
+.border-white\/20 {
+  border-color: rgb(255 255 255 / 0.2);
+}
+.border-white\/5 {
+  border-color: rgb(255 255 255 / 0.05);
+}
+.bg-\[\#050505\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(5 5 5 / var(--tw-bg-opacity, 1));
+}
+.bg-black {
+  --tw-bg-opacity: 1;
+  background-color: rgb(0 0 0 / var(--tw-bg-opacity, 1));
+}
+.bg-gray-800 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(31 41 55 / var(--tw-bg-opacity, 1));
+}
+.bg-green-500 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(34 197 94 / var(--tw-bg-opacity, 1));
+}
+.bg-white {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+}
+.bg-white\/10 {
+  background-color: rgb(255 255 255 / 0.1);
+}
+.bg-white\/20 {
+  background-color: rgb(255 255 255 / 0.2);
+}
+.bg-white\/30 {
+  background-color: rgb(255 255 255 / 0.3);
+}
+.bg-white\/40 {
+  background-color: rgb(255 255 255 / 0.4);
+}
+.bg-white\/5 {
+  background-color: rgb(255 255 255 / 0.05);
+}
+.bg-white\/50 {
+  background-color: rgb(255 255 255 / 0.5);
+}
+.bg-gradient-to-r {
+  background-image: linear-gradient(to right, var(--tw-gradient-stops));
+}
+.from-transparent {
+  --tw-gradient-from: transparent var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(0 0 0 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+.via-white\/10 {
+  --tw-gradient-to: rgb(255 255 255 / 0)  var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), rgb(255 255 255 / 0.1) var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+.to-transparent {
+  --tw-gradient-to: transparent var(--tw-gradient-to-position);
+}
+.p-12 {
+  padding: 3rem;
+}
+.p-8 {
+  padding: 2rem;
+}
+.px-1 {
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
+}
+.px-10 {
+  padding-left: 2.5rem;
+  padding-right: 2.5rem;
+}
+.px-12 {
+  padding-left: 3rem;
+  padding-right: 3rem;
+}
+.px-6 {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+.px-8 {
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+.py-20 {
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+.py-3 {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+.py-32 {
+  padding-top: 8rem;
+  padding-bottom: 8rem;
+}
+.py-5 {
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+}
+.py-6 {
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+.py-64 {
+  padding-top: 16rem;
+  padding-bottom: 16rem;
+}
+.py-8 {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+.pb-2 {
+  padding-bottom: 0.5rem;
+}
+.pb-4 {
+  padding-bottom: 1rem;
+}
+.pt-12 {
+  padding-top: 3rem;
+}
+.pt-48 {
+  padding-top: 12rem;
+}
+.pt-8 {
+  padding-top: 2rem;
+}
+.text-center {
+  text-align: center;
+}
+.text-2xl {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+.text-3xl {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+}
+.text-4xl {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+}
+.text-6xl {
+  font-size: 3.75rem;
+  line-height: 1;
+}
+.text-8xl {
+  font-size: 6rem;
+  line-height: 1;
+}
+.text-\[10px\] {
+  font-size: 10px;
+}
+.text-\[10vw\] {
+  font-size: 10vw;
+}
+.text-\[12vw\] {
+  font-size: 12vw;
+}
+.text-\[8px\] {
+  font-size: 8px;
+}
+.text-\[8vw\] {
+  font-size: 8vw;
+}
+.text-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.text-xl {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+.text-xs {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+.font-black {
+  font-weight: 900;
+}
+.font-bold {
+  font-weight: 700;
+}
+.font-light {
+  font-weight: 300;
+}
+.font-medium {
+  font-weight: 500;
+}
+.uppercase {
+  text-transform: uppercase;
+}
+.italic {
+  font-style: italic;
+}
+.leading-\[0\.85\] {
+  line-height: 0.85;
+}
+.leading-\[0\.8\] {
+  line-height: 0.8;
+}
+.leading-relaxed {
+  line-height: 1.625;
+}
+.tracking-tight {
+  letter-spacing: -0.025em;
+}
+.tracking-tighter {
+  letter-spacing: -0.05em;
+}
+.tracking-widest {
+  letter-spacing: 0.1em;
+}
+.text-\[\#666\] {
+  --tw-text-opacity: 1;
+  color: rgb(102 102 102 / var(--tw-text-opacity, 1));
+}
+.text-black {
+  --tw-text-opacity: 1;
+  color: rgb(0 0 0 / var(--tw-text-opacity, 1));
+}
+.text-gray-300 {
+  --tw-text-opacity: 1;
+  color: rgb(209 213 219 / var(--tw-text-opacity, 1));
+}
+.text-gray-400 {
+  --tw-text-opacity: 1;
+  color: rgb(156 163 175 / var(--tw-text-opacity, 1));
+}
+.text-gray-500 {
+  --tw-text-opacity: 1;
+  color: rgb(107 114 128 / var(--tw-text-opacity, 1));
+}
+.text-gray-600 {
+  --tw-text-opacity: 1;
+  color: rgb(75 85 99 / var(--tw-text-opacity, 1));
+}
+.text-gray-700 {
+  --tw-text-opacity: 1;
+  color: rgb(55 65 81 / var(--tw-text-opacity, 1));
+}
+.text-white {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}
+.opacity-40 {
+  opacity: 0.4;
+}
+.blur {
+  --tw-blur: blur(8px);
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+.filter {
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+.transition {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.transition-colors {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.transition-transform {
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.hover\:scale-105:hover {
+  --tw-scale-x: 1.05;
+  --tw-scale-y: 1.05;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.hover\:bg-gray-200:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(229 231 235 / var(--tw-bg-opacity, 1));
+}
+.hover\:bg-white:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+}
+.hover\:text-black:hover {
+  --tw-text-opacity: 1;
+  color: rgb(0 0 0 / var(--tw-text-opacity, 1));
+}
+.hover\:text-white:hover {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}
+.group:hover .group-hover\:rotate-12 {
+  --tw-rotate: 12deg;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+@media (min-width: 768px) {
+
+  .md\:col-span-2 {
+    grid-column: span 2 / span 2;
+  }
+
+  .md\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .md\:grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .md\:flex-row {
+    flex-direction: row;
+  }
+}
+@media (min-width: 1024px) {
+
+  .lg\:col-span-5 {
+    grid-column: span 5 / span 5;
+  }
+
+  .lg\:col-span-6 {
+    grid-column: span 6 / span 6;
+  }
+
+  .lg\:col-span-7 {
+    grid-column: span 7 / span 7;
+  }
+
+  .lg\:flex {
+    display: flex;
+  }
+}* {
+      -ms-overflow-style: none !important;
+      scrollbar-width: none !important;
+    }
+
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+  </style></head>
+<body class="bg-black" vid="12">
+
+    
+    <div id="loader" vid="13">
+        <div class="flex gap-4" vid="14">
+            <span class="loader-letter" style="animation-delay: 0.1s;" vid="15">P</span>
+            <span class="loader-letter" style="animation-delay: 0.2s;" vid="16">A</span>
+            <span class="loader-letter" style="animation-delay: 0.3s;" vid="17">C</span>
+            <span class="loader-letter" style="animation-delay: 0.4s;" vid="18">T</span>
+        </div>
+        <div class="mono mt-8 opacity-40 animate-pulse" vid="19">Initializing System v8.0</div>
+    </div>
+
+    
+    <nav class="fixed top-0 w-full z-50 px-8 py-8 flex justify-between items-start pointer-events-none" vid="20">
+        <div class="flex flex-col pointer-events-auto" vid="21">
+            <span class="text-3xl font-black tracking-tighter" vid="22">PACT</span>
+            <span class="mono text-[8px] text-[#666]" vid="23">Autonomous Flow</span>
+        </div>
+        <div class="flex gap-12 pointer-events-auto items-center" vid="24">
+            <div class="hidden lg:flex gap-10" vid="25">
+                <a href="#solutions" class="mono hover:text-white text-gray-500 transition-colors" vid="26">01 Solutions</a>
+                <a href="#engine" class="mono hover:text-white text-gray-500 transition-colors" vid="27">02 Engine</a>
+                <a href="#network" class="mono hover:text-white text-gray-500 transition-colors" vid="28">03 Network</a>
+            </div>
+            <button class="bg-white text-black px-6 py-3 font-bold text-[10px] uppercase tracking-widest hover:bg-gray-200 transition-all" vid="29">
+                Access Node
+            </button>
+        </div>
+    </nav>
+
+    
+    <div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden" vid="30">
+        <canvas id="webgl-bg" class="absolute inset-0 w-full h-full" style="opacity:0.6;" vid="31"></canvas>
+    </div>
+
+    
+    <main class="relative z-10 pt-48" vid="32">
+        
+        
+        <section class="min-h-screen px-8 flex flex-col justify-center" vid="33">
+            <div class="flex flex-col items-start max-w-[1400px] mx-auto w-full" vid="34">
+                <div class="mono text-gray-500 mb-6 flex items-center gap-4" vid="35">
+                    <span class="w-12 h-[1px] bg-gray-800" vid="36"></span>
+                    The Final Layer of Approval
+                </div>
+                <h1 class="text-[12vw] font-black leading-[0.8] tracking-tighter mb-12 metal-text" vid="37">
+                    APPROVALS<br vid="38">WITHOUT<br vid="39">LIMITS.
+                </h1>
+                
+                <div class="grid grid-cols-12 w-full gap-12 items-end" vid="40">
+                    <div class="col-span-12 lg:col-span-5" vid="41">
+                        <p class="text-xl text-gray-400 leading-relaxed font-light" vid="42">
+                            Pact is a hyper-intelligent compliance backbone. We've automated the friction out of every operational vertical—from complex vendor contracts to high-frequency expense spikes.
+                        </p>
+                        <div class="mt-10 flex gap-6" vid="43">
+                            <button class="bg-white text-black px-10 py-5 font-black uppercase text-xs tracking-widest hover:scale-105 transition-transform" vid="44">
+                                Deploy Infrastructure
+                            </button>
+                            <button class="border border-white/20 px-10 py-5 font-black uppercase text-xs tracking-widest hover:bg-white hover:text-black transition-all" vid="45">
+                                View Documentation
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-span-12 lg:col-span-7 flex justify-end" vid="46">
+                        <div class="metal-card p-8 w-full max-w-md" vid="47">
+                            <div class="flex justify-between items-center mb-10" vid="48">
+                                <span class="mono text-[8px] text-gray-500" vid="49">Live Transaction stream</span>
+                                <span class="w-2 h-2 rounded-full bg-green-500 animate-ping" vid="50"></span>
+                            </div>
+                            <div class="space-y-6" vid="51">
+                                <div class="flex justify-between items-center border-b border-white/5 pb-4" vid="52">
+                                    <div class="flex flex-col" vid="53">
+                                        <span class="text-xs font-bold text-gray-300" vid="54">AWS Enterprise Agreement</span>
+                                        <span class="mono text-[8px] text-gray-600" vid="55">ID: 0x429A..FF42</span>
+                                    </div>
+                                    <span class="text-sm font-black" vid="56">$42,900.00</span>
+                                </div>
+                                <div class="flex justify-between items-center border-b border-white/5 pb-4" vid="57">
+                                    <div class="flex flex-col" vid="58">
+                                        <span class="text-xs font-bold text-gray-300" vid="59">Snowflake Contract v2</span>
+                                        <span class="mono text-[8px] text-gray-600" vid="60">ID: 0x11B3..CC01</span>
+                                    </div>
+                                    <span class="text-sm font-black text-gray-500 italic" vid="61">Processing...</span>
+                                </div>
+                                <div class="flex justify-between items-center pb-2" vid="62">
+                                    <div class="flex flex-col" vid="63">
+                                        <span class="text-xs font-bold text-gray-300" vid="64">Stripe Integration Fee</span>
+                                        <span class="mono text-[8px] text-gray-600" vid="65">ID: 0x992D..E120</span>
+                                    </div>
+                                    <div class="flex items-center gap-2" vid="66">
+                                        <i class="ri-checkbox-circle-fill text-white" vid="67"></i>
+                                        <span class="text-[10px] font-black uppercase" vid="68">Auto-OK</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <div class="marquee-container my-32" vid="69">
+            <div class="marquee-content" vid="70">
+                <span class="text-[8vw] font-black outline-text uppercase mx-8" vid="71">Autonomous Workflow</span>
+                <span class="text-[8vw] font-black uppercase mx-8" vid="72">Total Control</span>
+                <span class="text-[8vw] font-black outline-text uppercase mx-8" vid="73">Hyper Scale</span>
+                <span class="text-[8vw] font-black uppercase mx-8" vid="74">Zero Latency</span>
+                <span class="text-[8vw] font-black outline-text uppercase mx-8" vid="75">Autonomous Workflow</span>
+                <span class="text-[8vw] font-black uppercase mx-8" vid="76">Total Control</span>
+            </div>
+        </div>
+
+        
+        <section id="solutions" class="px-8 py-32" vid="77">
+            <div class="max-w-[1400px] mx-auto" vid="78">
+                <div class="mono text-gray-500 mb-20 reveal-on-scroll" vid="79">/ Vertical Architecture</div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-1 px-1 bg-white/5 reveal-on-scroll" vid="80">
+                    
+                    <div class="metal-card p-12 min-h-[600px] flex flex-col justify-between group" vid="81">
+                        <div class="relative" vid="82">
+                            <span class="big-number" vid="83">01</span>
+                            <div class="w-16 h-16 bg-white flex items-center justify-center mb-10 group-hover:rotate-12 transition-transform" vid="84">
+                                <i class="ri-file-text-line text-black text-3xl" vid="85"></i>
+                            </div>
+                            <h3 class="text-4xl font-black mb-6 uppercase tracking-tight" vid="86">Contract<br vid="87">Approvals</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed" vid="88">
+                                Legal-Ops automation at its finest. Pact parses complex terms, identifies risk deviations, and routes for signature only when policy matches 1:1.
+                            </p>
+                        </div>
+                        <div class="mt-20 border-t border-white/10 pt-8" vid="89">
+                            <div class="flex justify-between items-center mb-4" vid="90">
+                                <span class="mono text-[8px] text-gray-600" vid="91">Risk Assessment Engine</span>
+                                <span class="text-xs font-bold" vid="92">99.8%</span>
+                            </div>
+                            <div class="w-full bg-white/5 h-1" vid="93">
+                                <div class="bg-white w-[99.8%] h-full" vid="94"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="metal-card p-12 min-h-[600px] flex flex-col justify-between group" vid="95">
+                        <div class="relative" vid="96">
+                            <span class="big-number" vid="97">02</span>
+                            <div class="w-16 h-16 bg-white flex items-center justify-center mb-10 group-hover:rotate-12 transition-transform" vid="98">
+                                <i class="ri-bank-card-line text-black text-3xl" vid="99"></i>
+                            </div>
+                            <h3 class="text-4xl font-black mb-6 uppercase tracking-tight" vid="100">Expense<br vid="101">Control</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed" vid="102">
+                                Real-time treasury control. Every cent is tracked against budget in real-time, auto-rejecting anomalies before they leave the ledger.
+                            </p>
+                        </div>
+                        <div class="mt-20 border-t border-white/10 pt-8" vid="103">
+                            <div class="flex justify-between items-center mb-4" vid="104">
+                                <span class="mono text-[8px] text-gray-600" vid="105">Real-time Liquidity Map</span>
+                                <i class="ri-flashlight-fill text-white" vid="106"></i>
+                            </div>
+                            <div class="flex gap-1 h-8" vid="107">
+                                <div class="flex-1 bg-white/20" vid="108"></div>
+                                <div class="flex-1 bg-white/40" vid="109"></div>
+                                <div class="flex-1 bg-white" vid="110"></div>
+                                <div class="flex-1 bg-white/10" vid="111"></div>
+                                <div class="flex-1 bg-white/30" vid="112"></div>
+                                <div class="flex-1 bg-white/50" vid="113"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="metal-card p-12 min-h-[600px] flex flex-col justify-between group" vid="114">
+                        <div class="relative" vid="115">
+                            <span class="big-number" vid="116">03</span>
+                            <div class="w-16 h-16 bg-white flex items-center justify-center mb-10 group-hover:rotate-12 transition-transform" vid="117">
+                                <i class="ri-shield-keyhole-line text-black text-3xl" vid="118"></i>
+                            </div>
+                            <h3 class="text-4xl font-black mb-6 uppercase tracking-tight" vid="119">Access<br vid="120">Requests</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed" vid="121">
+                                IAM workflow consolidation. Temporary access granted automatically based on project tokens and verified identity metrics.
+                            </p>
+                        </div>
+                        <div class="mt-20 border-t border-white/10 pt-8" vid="122">
+                            <div class="flex justify-between items-center mb-4" vid="123">
+                                <span class="mono text-[8px] text-gray-600" vid="124">Zero Trust Verification</span>
+                                <span class="text-[8px] font-bold text-white tracking-widest" vid="125">ENCRYPTED</span>
+                            </div>
+                            <div class="grid grid-cols-8 gap-1" vid="126">
+                                <div class="aspect-square bg-white/5 rounded-sm" vid="127"></div>
+                                <div class="aspect-square bg-white/10 rounded-sm" vid="128"></div>
+                                <div class="aspect-square bg-white rounded-sm" vid="129"></div>
+                                <div class="aspect-square bg-white/5 rounded-sm" vid="130"></div>
+                                <div class="aspect-square bg-white/20 rounded-sm" vid="131"></div>
+                                <div class="aspect-square bg-white/40 rounded-sm" vid="132"></div>
+                                <div class="aspect-square bg-white/5 rounded-sm" vid="133"></div>
+                                <div class="aspect-square bg-white/10 rounded-sm" vid="134"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="py-32 overflow-hidden bg-[#050505]" vid="135">
+            <div class="max-w-[1400px] mx-auto px-8 grid grid-cols-12 gap-12 items-center" vid="136">
+                <div class="col-span-12 lg:col-span-6 reveal-on-scroll" vid="137">
+                    <h2 class="text-8xl font-black mb-12 tracking-tighter leading-[0.85]" vid="138">
+                        BUILT ON THE<br vid="139">
+                        <span class="outline-text" vid="140">IRON PROTOCOL.</span>
+                    </h2>
+                    <div class="space-y-12" vid="141">
+                        <div class="flex gap-8" vid="142">
+                            <span class="mono text-gray-600 mt-1" vid="143">01.0</span>
+                            <div vid="144">
+                                <h4 class="text-xl font-bold mb-2" vid="145">Immutable Audit Trail</h4>
+                                <p class="text-gray-500 max-w-md" vid="146">Every decision is hashed and stored. External audits become a 5-minute task instead of a 5-week project.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-8" vid="147">
+                            <span class="mono text-gray-600 mt-1" vid="148">02.0</span>
+                            <div vid="149">
+                                <h4 class="text-xl font-bold mb-2" vid="150">Multi-Agent Verification</h4>
+                                <p class="text-gray-500 max-w-md" vid="151">Decisions aren't made by one model. Three specialized AI agents verify policy before any action is committed.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-span-12 lg:col-span-6 relative reveal-on-scroll" vid="152">
+                    <div class="aspect-square w-full relative" vid="153">
+                        
+                        <div class="absolute inset-0 flex items-center justify-center" vid="154">
+                            <div class="w-3/4 h-3/4 border-[40px] border-white/5 rounded-full" vid="155"></div>
+                            <div class="absolute w-1/2 h-full bg-gradient-to-r from-transparent via-white/10 to-transparent rotate-45" vid="156"></div>
+                        </div>
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-48 h-48 metal-card flex items-center justify-center" vid="157">
+                            <span class="text-6xl font-black" vid="158">P</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="px-8 py-64 relative" vid="159">
+            <div class="max-w-[1000px] mx-auto text-center reveal-on-scroll" vid="160">
+                <div class="mono mb-10 text-gray-500" vid="161">Node Status: Online / Global</div>
+                <h2 class="text-[10vw] font-black leading-[0.85] tracking-tighter mb-16 metal-text" vid="162">
+                    JOIN THE<br vid="163">GOVERNANCE.
+                </h2>
+                <div class="flex flex-col md:flex-row justify-center gap-6" vid="164">
+                    <button class="bg-white text-black px-12 py-6 font-black uppercase text-sm tracking-widest hover:scale-105 transition-transform flex items-center justify-center gap-4" vid="165">
+                        Request System Access <i class="ri-arrow-right-line" vid="166"></i>
+                    </button>
+                    <button class="border border-white/10 px-12 py-6 font-black uppercase text-sm tracking-widest hover:bg-white hover:text-black transition-all" vid="167">
+                        Talk to System Ops
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        
+        <footer class="px-8 py-20 border-t border-white/5 bg-black" vid="168">
+            <div class="max-w-[1400px] mx-auto" vid="169">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-20" vid="170">
+                    <div class="col-span-1 md:col-span-2" vid="171">
+                        <span class="text-4xl font-black mb-6 block" vid="172">PACT</span>
+                        <p class="text-gray-600 max-w-sm mb-10" vid="173">
+                            The world's most advanced autonomous approval engine. Secure, fast, and compliant.
+                        </p>
+                        <div class="flex gap-6" vid="174">
+                            <i class="ri-twitter-x-line text-2xl text-gray-500 hover:text-white cursor-pointer transition-colors" vid="175"></i>
+                            <i class="ri-github-line text-2xl text-gray-500 hover:text-white cursor-pointer transition-colors" vid="176"></i>
+                            <i class="ri-linkedin-box-line text-2xl text-gray-500 hover:text-white cursor-pointer transition-colors" vid="177"></i>
+                        </div>
+                    </div>
+                    <div vid="178">
+                        <span class="mono text-gray-400 mb-8 block" vid="179">Architecture</span>
+                        <ul class="space-y-4 text-gray-600 font-medium text-sm" vid="180">
+                            <li class="hover:text-white cursor-pointer transition-colors" vid="181">Core Ledger</li>
+                            <li class="hover:text-white cursor-pointer transition-colors" vid="182">Risk Oracle</li>
+                            <li class="hover:text-white cursor-pointer transition-colors" vid="183">Compliance Engine</li>
+                            <li class="hover:text-white cursor-pointer transition-colors" vid="184">API Reference</li>
+                        </ul>
+                    </div>
+                    <div vid="185">
+                        <span class="mono text-gray-400 mb-8 block" vid="186">Company</span>
+                        <ul class="space-y-4 text-gray-600 font-medium text-sm" vid="187">
+                            <li class="hover:text-white cursor-pointer transition-colors" vid="188">Status</li>
+                            <li class="hover:text-white cursor-pointer transition-colors" vid="189">Network Map</li>
+                            <li class="hover:text-white cursor-pointer transition-colors" vid="190">Safety Report</li>
+                            <li class="hover:text-white cursor-pointer transition-colors" vid="191">Privacy</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="flex flex-col md:flex-row justify-between items-center border-t border-white/5 pt-12 gap-8" vid="192">
+                    <span class="mono text-[8px] text-gray-700" vid="193">© 2024 PACT AUTONOMOUS SYSTEMS. ALL RIGHTS RESERVED.</span>
+                    <div class="flex gap-10" vid="194">
+                        <span class="mono text-[8px] text-gray-700 flex items-center gap-2" vid="195">
+                            <span class="w-1 h-1 bg-green-500 rounded-full" vid="196"></span> SYSTEM V8.0.22 - STABLE
+                        </span>
+                        <span class="mono text-[8px] text-gray-700" vid="197">REGION: NORTH_AMERICA_WEST_1</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </main>
+
+    <script vid="198">
+        
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                const loader = document.getElementById('loader');
+                loader.style.transition = 'transform 1.2s cubic-bezier(0.87, 0, 0.13, 1)';
+                loader.style.transform = 'translateY(-100%)';
+                
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                }, 1200);
+            }, 2500);
+        });
+
+        
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+
+        
+        window.addEventListener('scroll', () => {
+            const shape = document.querySelector('.shape-conic');
+            const scrolled = window.pageYOffset;
+            shape.style.transform = `translate(-50%, -50%) translateY(${scrolled * 0.15}px) rotate(${scrolled * 0.05}deg)`;
+        });
+
+        
+        document.querySelectorAll('.metal-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(255,255,255,0.08) 0%, rgba(0,0,0,1) 80%)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.background = 'linear-gradient(135deg, #111 0%, #050505 100%)';
+            });
+        });
+
+        // Three.js Wave Background
+        const canvas = document.getElementById('webgl-bg');
+        if (canvas && typeof THREE !== 'undefined') {
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            const geometry = new THREE.PlaneGeometry(70, 70, 120, 120);
+            const material = new THREE.MeshBasicMaterial({ color: 0x444444, wireframe: true });
+            const mesh = new THREE.Mesh(geometry, material);
+            mesh.rotation.x = -Math.PI / 2.2;
+            scene.add(mesh);
+
+            const geometry2 = new THREE.PlaneGeometry(70, 70, 60, 60);
+            const material2 = new THREE.MeshBasicMaterial({ color: 0x666666, wireframe: true, transparent: true, opacity: 0.2 });
+            const mesh2 = new THREE.Mesh(geometry2, material2);
+            mesh2.rotation.x = -Math.PI / 2.2;
+            mesh2.position.y = -1.5;
+            scene.add(mesh2);
+
+            camera.position.set(0, 10, 28);
+
+            function animate() {
+                requestAnimationFrame(animate);
+                const time = Date.now() * 0.001;
+                const pos = geometry.attributes.position.array;
+                for (let i = 0; i < pos.length; i += 3) {
+                    const x = pos[i];
+                    const y = pos[i + 1];
+                    pos[i + 2] = Math.sin(x * 0.25 + time) * 1.8 + Math.sin(y * 0.15 + time * 0.7) * 1.2;
+                }
+                geometry.attributes.position.needsUpdate = true;
+
+                const pos2 = geometry2.attributes.position.array;
+                for (let i = 0; i < pos2.length; i += 3) {
+                    const x = pos2[i];
+                    const y = pos2[i + 1];
+                    pos2[i + 2] = Math.sin(x * 0.2 + time * 1.1) * 2.2 + Math.cos(y * 0.25 + time * 0.9) * 1.6;
+                }
+                geometry2.attributes.position.needsUpdate = true;
+
+                renderer.render(scene, camera);
+            }
+            animate();
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        }
+    </script>
+
+</body></html>

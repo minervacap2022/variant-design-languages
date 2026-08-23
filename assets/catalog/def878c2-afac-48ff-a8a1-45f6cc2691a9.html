@@ -1,0 +1,190 @@
+<html vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    
+    <style vid="5">
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap');
+        
+        .handwritten {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .scribble {
+            position: relative;
+        }
+        
+        .scribble::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='8' viewBox='0 0 100 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 5.5C20 1.5 40 9.5 60 4.5C80 -0.5 99 6.5 99 6.5' stroke='%23FFD700' stroke-width='1.5'/%3E%3C/svg%3E");
+            background-repeat: repeat-x;
+            background-size: 100px 8px;
+            z-index: -1;
+        }
+        
+        .vintage-border {
+            border: 1px solid #e0d9cf;
+            box-shadow: 0 0 0 1px rgba(0,0,0,0.05);
+            background-color: #f8f5f1;
+        }
+        
+        .image-container {
+            position: relative;
+            transform: rotate(var(--rotation));
+        }
+        
+        .smiley {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #a8d5ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            z-index: 10;
+        }
+    </style>
+
+  <style type="text/css">
+/*! tailwindcss v4.1.11 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-translate-x:0;--tw-translate-y:0;--tw-translate-z:0;--tw-rotate-x:initial;--tw-rotate-y:initial;--tw-rotate-z:initial;--tw-skew-x:initial;--tw-skew-y:initial;--tw-border-style:solid;--tw-font-weight:initial;--tw-tracking:initial;--tw-shadow:0 0 #0000;--tw-shadow-color:initial;--tw-shadow-alpha:100%;--tw-inset-shadow:0 0 #0000;--tw-inset-shadow-color:initial;--tw-inset-shadow-alpha:100%;--tw-ring-color:initial;--tw-ring-shadow:0 0 #0000;--tw-inset-ring-color:initial;--tw-inset-ring-shadow:0 0 #0000;--tw-ring-inset:initial;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-offset-shadow:0 0 #0000}}}@layer theme{:root,:host{--font-sans:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--color-white:#fff;--spacing:.25rem;--text-xs:.75rem;--text-xs--line-height:calc(1/.75);--text-3xl:1.875rem;--text-3xl--line-height:calc(2.25/1.875);--text-4xl:2.25rem;--text-4xl--line-height:calc(2.5/2.25);--font-weight-bold:700;--tracking-wider:.05em;--radius-lg:.5rem;--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring{outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab,currentcolor 50%,transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.absolute{position:absolute}.fixed{position:fixed}.relative{position:relative}.-top-2{top:calc(var(--spacing)*-2)}.top-1\/2{top:50%}.top-10{top:calc(var(--spacing)*10)}.top-20{top:calc(var(--spacing)*20)}.top-\[20\%\]{top:20%}.top-\[30\%\]{top:30%}.top-\[40\%\]{top:40%}.right-0{right:calc(var(--spacing)*0)}.right-3{right:calc(var(--spacing)*3)}.right-5{right:calc(var(--spacing)*5)}.right-10{right:calc(var(--spacing)*10)}.right-\[25\%\]{right:25%}.bottom-0{bottom:calc(var(--spacing)*0)}.bottom-32{bottom:calc(var(--spacing)*32)}.bottom-40{bottom:calc(var(--spacing)*40)}.-left-2{left:calc(var(--spacing)*-2)}.left-0{left:calc(var(--spacing)*0)}.left-5{left:calc(var(--spacing)*5)}.left-10{left:calc(var(--spacing)*10)}.left-\[15\%\]{left:15%}.left-\[20\%\]{left:20%}.left-\[40\%\]{left:40%}.z-10{z-index:10}.mt-1{margin-top:calc(var(--spacing)*1)}.flex{display:flex}.h-4{height:calc(var(--spacing)*4)}.h-6{height:calc(var(--spacing)*6)}.h-28{height:calc(var(--spacing)*28)}.h-32{height:calc(var(--spacing)*32)}.h-48{height:calc(var(--spacing)*48)}.h-\[calc\(100vh-120px\)\]{height:calc(100vh - 120px)}.min-h-screen{min-height:100vh}.w-6{width:calc(var(--spacing)*6)}.w-8{width:calc(var(--spacing)*8)}.w-28{width:calc(var(--spacing)*28)}.w-32{width:calc(var(--spacing)*32)}.w-36{width:calc(var(--spacing)*36)}.w-40{width:calc(var(--spacing)*40)}.w-full{width:100%}.max-w-\[100px\]{max-width:100px}.max-w-\[120px\]{max-width:120px}.-translate-y-1\/2{--tw-translate-y:calc(calc(1/2*100%)*-1);translate:var(--tw-translate-x)var(--tw-translate-y)}.rotate-\[-3deg\]{rotate:-3deg}.rotate-\[5deg\]{rotate:5deg}.transform{transform:var(--tw-rotate-x,)var(--tw-rotate-y,)var(--tw-rotate-z,)var(--tw-skew-x,)var(--tw-skew-y,)}.items-center{align-items:center}.justify-between{justify-content:space-between}.overflow-hidden{overflow:hidden}.rounded-lg{border-radius:var(--radius-lg)}.border{border-style:var(--tw-border-style);border-width:1px}.border-t{border-top-style:var(--tw-border-style);border-top-width:1px}.border-\[\#e0d9cf\]{border-color:#e0d9cf}.bg-\[\#f8f5f1\]{background-color:#f8f5f1}.bg-white{background-color:var(--color-white)}.object-cover{object-fit:cover}.p-4{padding:calc(var(--spacing)*4)}.px-4{padding-inline:calc(var(--spacing)*4)}.py-2{padding-block:calc(var(--spacing)*2)}.py-3{padding-block:calc(var(--spacing)*3)}.pr-12{padding-right:calc(var(--spacing)*12)}.text-right{text-align:right}.text-3xl{font-size:var(--text-3xl);line-height:var(--tw-leading,var(--text-3xl--line-height))}.text-4xl{font-size:var(--text-4xl);line-height:var(--tw-leading,var(--text-4xl--line-height))}.text-xs{font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height))}.font-bold{--tw-font-weight:var(--font-weight-bold);font-weight:var(--font-weight-bold)}.tracking-wider{--tw-tracking:var(--tracking-wider);letter-spacing:var(--tracking-wider)}.text-\[\#8B4513\]{color:#8b4513}.text-\[\#333\]{color:#333}.uppercase{text-transform:uppercase}.underline{text-decoration-line:underline}.decoration-\[\#FFD700\]{text-decoration-color:gold}.decoration-2{text-decoration-thickness:2px}.underline-offset-2{text-underline-offset:2px}.placeholder-\[\#8B4513\]::placeholder{color:#8b4513}.shadow-md{--tw-shadow:0 4px 6px -1px var(--tw-shadow-color,#0000001a),0 2px 4px -2px var(--tw-shadow-color,#0000001a);box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}.focus\:ring-1:focus{--tw-ring-shadow:var(--tw-ring-inset,)0 0 0 calc(1px + var(--tw-ring-offset-width))var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}.focus\:ring-\[\#FFD700\]:focus{--tw-ring-color:gold}.focus\:outline-none:focus{--tw-outline-style:none;outline-style:none}}@property --tw-translate-x{syntax:"*";inherits:false;initial-value:0}@property --tw-translate-y{syntax:"*";inherits:false;initial-value:0}@property --tw-translate-z{syntax:"*";inherits:false;initial-value:0}@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}@property --tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:"*";inherits:false}@property --tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:"*";inherits:false}@property --tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:"*";inherits:false}@property --tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:"*";inherits:false}@property --tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:"*";inherits:false}@property --tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}
+  </style></head>
+<body class="vintage-border min-h-screen relative overflow-hidden" vid="6">
+    <!-- Top header with subtle vintage styling -->
+    <header class="px-4 py-2 flex justify-between items-center text-[#8B4513] text-xs uppercase tracking-wider" vid="7">
+        <div vid="8">Images by <span class="underline decoration-[#FFD700] decoration-2 underline-offset-2" vid="9">Visioneer</span></div>
+        <div class="text-right" vid="10">August</div>
+    </header>
+    
+    <!-- Main canvas area -->
+    <main class="p-4 h-[calc(100vh-120px)] overflow-hidden relative" vid="11">
+        <!-- Collage of images with text overlays -->
+        <div class="absolute top-10 left-5 image-container" style="--rotation: -2deg;" vid="12">
+            <img src="https://images.unsplash.com/photo-1516939884455-1445c8652f83?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=150&amp;q=80" class="w-32 h-32 object-cover shadow-md" alt="Mood image" vid="13">
+        </div>
+        
+        <div class="absolute top-20 right-10 image-container" style="--rotation: 3deg;" vid="14">
+            <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=200&amp;q=80" class="w-40 h-28 object-cover shadow-md" alt="Nature landscape" vid="15">
+        </div>
+        
+        <div class="absolute top-[40%] left-[15%] image-container" style="--rotation: -1deg;" vid="16">
+            <div class="smiley -top-2 -left-2" vid="17">😊</div>
+            <img src="https://images.unsplash.com/photo-1606041008023-472dfb5e530f?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=150&amp;q=80" class="w-36 h-48 object-cover shadow-md" alt="Flower" vid="18">
+        </div>
+        
+        <div class="absolute bottom-40 right-5 image-container" style="--rotation: 2deg;" vid="19">
+            <img src="https://images.unsplash.com/photo-1513569771920-c9e1d31714af?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=150&amp;q=80" class="w-28 h-28 object-cover shadow-md" alt="Abstract" vid="20">
+        </div>
+        
+        <!-- Text elements with scribble styling -->
+        <div class="absolute top-[30%] left-[20%] handwritten text-4xl font-bold text-[#333] z-10" vid="21">
+            <span class="scribble" vid="22">Dream</span>
+        </div>
+        
+        <div class="absolute top-[40%] left-[40%] handwritten text-3xl font-bold text-[#333] z-10" vid="23">
+            <span class="scribble" vid="24">Create</span>
+        </div>
+        
+        <div class="absolute top-[20%] right-[25%] text-xs max-w-[100px] text-[#8B4513] rotate-[5deg]" vid="25">
+            you are your only limit
+            <div class="w-8 h-4 mt-1" vid="26">
+                <svg viewBox="0 0 40 10" xmlns="http://www.w3.org/2000/svg" vid="27">
+                    <path d="M1 5C10 1 20 9 30 5C40 1 39 5 39 5" stroke="#FFD700" stroke-width="1.5" fill="none" vid="28"></path>
+                </svg>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-32 left-10 text-xs max-w-[120px] text-[#8B4513] rotate-[-3deg]" vid="29">
+            inspiration comes when you least expect it
+        </div>
+        
+        <!-- Small decorative elements -->
+        <div class="absolute top-10 right-5" vid="30">
+            
+        </div>
+    </main>
+    
+    <!-- Bottom input area -->
+    <div class="fixed bottom-0 left-0 right-0 p-4 bg-white bg-opacity-90 border-t border-[#e0d9cf]" vid="31">
+        <div class="relative" vid="32">
+            <input type="text" placeholder="Describe your mood board..." class="w-full px-4 py-3 pr-12 rounded-lg border border-[#e0d9cf] bg-[#f8f5f1] text-[#8B4513] placeholder-[#8B4513] placeholder-opacity-60 focus:outline-none focus:ring-1 focus:ring-[#FFD700]" vid="33">
+            <button class="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#8B4513]" vid="34">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="35">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" vid="36"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+    
+    <script vid="37">
+        // Make images draggable
+        document.querySelectorAll('.image-container').forEach(img => {
+            let isDragging = false;
+            let currentX;
+            let currentY;
+            let initialX;
+            let initialY;
+            let xOffset = 0;
+            let yOffset = 0;
+
+            img.addEventListener('mousedown', dragStart);
+            img.addEventListener('mouseup', dragEnd);
+            img.addEventListener('mouseout', dragEnd);
+            img.addEventListener('mousemove', drag);
+            
+            img.addEventListener('touchstart', dragStart);
+            img.addEventListener('touchend', dragEnd);
+            img.addEventListener('touchmove', drag);
+
+            function dragStart(e) {
+                if (e.type === 'touchstart') {
+                    initialX = e.touches[0].clientX - xOffset;
+                    initialY = e.touches[0].clientY - yOffset;
+                } else {
+                    initialX = e.clientX - xOffset;
+                    initialY = e.clientY - yOffset;
+                }
+                
+                if (e.target === img || img.contains(e.target)) {
+                    isDragging = true;
+                }
+            }
+
+            function dragEnd(e) {
+                initialX = currentX;
+                initialY = currentY;
+                isDragging = false;
+            }
+
+            function drag(e) {
+                if (isDragging) {
+                    e.preventDefault();
+                    
+                    if (e.type === 'touchmove') {
+                        currentX = e.touches[0].clientX - initialX;
+                        currentY = e.touches[0].clientY - initialY;
+                    } else {
+                        currentX = e.clientX - initialX;
+                        currentY = e.clientY - initialY;
+                    }
+
+                    xOffset = currentX;
+                    yOffset = currentY;
+
+                    setTranslate(currentX, currentY, img);
+                }
+            }
+
+            function setTranslate(xPos, yPos, el) {
+                el.style.transform = `translate3d(${xPos}px, ${yPos}px, 0) rotate(var(--rotation))`;
+            }
+        });
+    </script>
+
+</body></html>

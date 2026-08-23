@@ -1,0 +1,696 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">FAWKEK // SYSTEMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100;400;700&amp;family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet" vid="7">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" vid="8"></script>
+
+    <style vid="9">
+        :root {
+            --bg-base: #e2e2df;
+            --ink: #0f0f0f;
+            --accent: #ea4e24;
+            --draft-line: rgba(220, 167, 158, 0.7);
+            --grid-line: rgba(15, 15, 15, 0.06);
+            --box-bg: rgba(248, 248, 248, 0.5);
+            
+            --mono: 'JetBrains Mono', monospace;
+            --sans: 'Inter', sans-serif;
+            
+            --step--2: clamp(0.69rem, calc(0.66rem + 0.18vw), 0.80rem);
+            --step--1: clamp(0.83rem, calc(0.78rem + 0.29vw), 1.00rem);
+            --step-0: clamp(1.00rem, calc(0.91rem + 0.43vw), 1.25rem);
+            --step-1: clamp(1.20rem, calc(1.07rem + 0.63vw), 1.56rem);
+            
+            --space-xs: 0.25rem;
+            --space-sm: 0.5rem;
+            --space-md: 1rem;
+            --space-lg: 2rem;
+            --space-xl: 4rem;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            cursor: crosshair;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-base);
+            color: var(--ink);
+            font-family: var(--sans);
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        
+        #noise-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.8; 
+        }
+
+        
+        .macro-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+            pointer-events: none;
+            background-image: 
+                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+            background-size: 5vw 5vh;
+        }
+        
+        .macro-grid::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--grid-line);
+        }
+
+        .macro-grid::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 1px;
+            height: 100%;
+            background: var(--grid-line);
+        }
+
+        
+        .ui-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            padding: var(--space-xl);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto 1fr auto;
+            pointer-events: none; 
+        }
+
+        
+        .panel {
+            pointer-events: auto;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xs);
+        }
+
+        .sys-label {
+            font-family: var(--mono);
+            font-size: var(--step--2);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+
+        .sys-label::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 4px;
+            background: var(--accent);
+        }
+
+        .data-block {
+            border: 1px solid var(--ink);
+            padding: var(--space-sm);
+            background: rgba(226, 226, 223, 0.4);
+            backdrop-filter: blur(2px);
+        }
+
+        
+        .identity {
+            grid-column: 1;
+            grid-row: 1;
+            align-self: start;
+            justify-self: start;
+            max-width: 300px;
+        }
+
+        .identity h1 {
+            font-family: var(--mono);
+            font-size: var(--step-1);
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: var(--space-xs);
+            letter-spacing: -0.02em;
+        }
+
+        .identity p {
+            font-size: var(--step--1);
+            line-height: 1.4;
+            color: rgba(15, 15, 15, 0.8);
+        }
+
+        .identity .roles {
+            font-family: var(--mono);
+            font-size: var(--step--2);
+            margin-top: var(--space-sm);
+            padding-top: var(--space-sm);
+            border-top: 1px dotted var(--ink);
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .role-row {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        
+        .directory {
+            grid-column: 2;
+            grid-row: 1;
+            align-self: start;
+            justify-self: end;
+            text-align: right;
+            min-width: 200px;
+        }
+
+        .directory ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            border: 1px solid var(--ink);
+            padding: var(--space-xs);
+            background: rgba(226, 226, 223, 0.4);
+        }
+
+        .directory a {
+            font-family: var(--mono);
+            font-size: var(--step--1);
+            color: var(--ink);
+            text-decoration: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2px 4px;
+            transition: all 0s;
+        }
+
+        .directory a span.idx {
+            color: var(--accent);
+            font-size: var(--step--2);
+            opacity: 0.5;
+        }
+
+        .directory a:hover {
+            background: var(--ink);
+            color: var(--bg-base);
+        }
+        
+        .directory a:hover span.idx {
+            color: var(--bg-base);
+        }
+
+        
+        .product-feature {
+            grid-column: 2;
+            grid-row: 3;
+            align-self: end;
+            justify-self: end;
+            width: 320px;
+        }
+
+        .product-card {
+            border: 1px solid var(--ink);
+            background: var(--box-bg);
+            position: relative;
+        }
+
+        .product-header {
+            border-bottom: 1px solid var(--ink);
+            padding: var(--space-xs) var(--space-sm);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--ink);
+            color: var(--bg-base);
+        }
+
+        .product-header h2 {
+            font-family: var(--mono);
+            font-size: var(--step--1);
+            font-weight: 400;
+        }
+        
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .product-body {
+            padding: var(--space-md);
+        }
+
+        .product-desc {
+            font-size: var(--step--1);
+            line-height: 1.5;
+            margin-bottom: var(--space-md);
+        }
+
+        .tech-specs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-xs);
+            font-family: var(--mono);
+            font-size: 10px;
+            color: rgba(15, 15, 15, 0.6);
+            margin-bottom: var(--space-md);
+        }
+
+        .action-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            font-family: var(--mono);
+            font-size: var(--step--1);
+            color: var(--ink);
+            text-decoration: none;
+            border: 1px solid var(--ink);
+            padding: var(--space-sm);
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-btn::before {
+            content: '[ ';
+            position: absolute;
+            left: var(--space-sm);
+            opacity: 0;
+            color: var(--accent);
+        }
+        .action-btn::after {
+            content: ' ]';
+            position: absolute;
+            right: var(--space-sm);
+            opacity: 0;
+            color: var(--accent);
+        }
+
+        .action-btn:hover::before, .action-btn:hover::after {
+            opacity: 1;
+        }
+        
+        .action-btn:hover {
+            background: rgba(15, 15, 15, 0.05);
+        }
+
+        
+        .coord-display {
+            grid-column: 1;
+            grid-row: 3;
+            align-self: end;
+            justify-self: start;
+            font-family: var(--mono);
+            font-size: var(--step--2);
+            color: rgba(15, 15, 15, 0.5);
+            pointer-events: auto;
+        }
+
+        
+        .artifact-wrapper {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+            z-index: 5;
+            pointer-events: auto;
+        }
+
+        
+        .artifact-backing {
+            position: absolute;
+            top: 10%;
+            left: 10%;
+            right: 10%;
+            bottom: 10%;
+            background: #fbfbf9;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.02);
+            border: 1px solid #fff;
+        }
+
+        
+        .artifact-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .draft-line {
+            stroke: var(--draft-line);
+            stroke-width: 0.5px;
+            vector-effect: non-scaling-stroke;
+        }
+
+        .bounding-box {
+            fill: none;
+            stroke: var(--grid-line); 
+            stroke-width: 1px;
+            vector-effect: non-scaling-stroke;
+        }
+
+        .node {
+            fill: none;
+            stroke: var(--accent);
+            stroke-width: 1.5px;
+            vector-effect: non-scaling-stroke;
+        }
+
+        
+        #artifact-canvas {
+            position: absolute;
+            top: 10%;
+            left: 10%;
+            width: 80%;
+            height: 80%;
+            z-index: 1;
+        }
+        
+        
+        .artifact-label {
+            position: absolute;
+            font-family: var(--mono);
+            font-size: 9px;
+            color: var(--accent);
+            white-space: nowrap;
+        }
+        .lbl-top { top: 5%; left: 50%; transform: translateX(-50%); }
+        .lbl-right { right: 2%; top: 50%; transform: translateY(-50%) rotate(90deg); }
+        .lbl-bottom { bottom: 5%; left: 50%; transform: translateX(-50%); }
+        .lbl-left { left: 2%; top: 50%; transform: translateY(-50%) rotate(-90deg); }
+
+    </style>
+</head>
+<body vid="10">
+
+    
+    <canvas id="noise-canvas" vid="11"></canvas>
+
+    
+    <div class="macro-grid" vid="12"></div>
+
+    
+    <div class="artifact-wrapper" id="artifact" vid="13">
+        <div class="artifact-backing" vid="14"></div>
+        
+        <canvas id="artifact-canvas" vid="15"></canvas>
+        
+        <svg class="artifact-svg" viewBox="0 0 100 100" preserveAspectRatio="none" vid="16">
+            
+            <line x1="50" y1="0" x2="50" y2="100" class="draft-line" vid="17"></line>
+            <line x1="0" y1="50" x2="100" y2="50" class="draft-line" vid="18"></line>
+            
+            
+            <line x1="10" y1="10" x2="90" y2="90" class="draft-line" vid="19"></line>
+            <line x1="10" y1="90" x2="90" y2="10" class="draft-line" vid="20"></line>
+            
+            
+            <rect x="10" y="10" width="80" height="80" class="bounding-box" vid="21"></rect>
+            
+            
+            <rect x="8.5" y="8.5" width="3" height="3" class="node" vid="22"></rect>
+            <rect x="88.5" y="8.5" width="3" height="3" class="node" vid="23"></rect>
+            <rect x="8.5" y="88.5" width="3" height="3" class="node" vid="24"></rect>
+            <rect x="88.5" y="88.5" width="3" height="3" class="node" vid="25"></rect>
+            
+            
+            <line x1="10" y1="48" x2="10" y2="52" class="node" stroke-width="1" vid="26"></line>
+            <line x1="90" y1="48" x2="90" y2="52" class="node" stroke-width="1" vid="27"></line>
+            <line x1="48" y1="10" x2="52" y2="10" class="node" stroke-width="1" vid="28"></line>
+            <line x1="48" y1="90" x2="52" y2="90" class="node" stroke-width="1" vid="29"></line>
+        </svg>
+
+        <div class="artifact-label lbl-top" vid="30">OBJ_DEF // PSX_PRIMITIVE</div>
+        <div class="artifact-label lbl-right" vid="31">AXIS_Y</div>
+        <div class="artifact-label lbl-bottom" vid="32">SCALE: 1.0.0</div>
+        <div class="artifact-label lbl-left" vid="33">AXIS_X</div>
+    </div>
+
+    
+    <div class="ui-layer" vid="34">
+        
+        
+        <div class="panel identity" vid="35">
+            <div class="sys-label" vid="36">AUTHOR_ID</div>
+            <div class="data-block" vid="37">
+                <h1 vid="38">FAWKEK</h1>
+                <p vid="39">Digital architect. Extracting structure from noise.</p>
+                <div class="roles" vid="40">
+                    <div class="role-row" vid="41"><span vid="42">CURRENT_OP</span> <span vid="43">3D_ARTIST // DEV</span></div>
+                    <div class="role-row" vid="44"><span vid="45">PREV_STATE</span> <span vid="46">UI/UX_DESIGNER</span></div>
+                    <div class="role-row" vid="47"><span vid="48">FOCUS</span> <span vid="49">BLENDER_ENV</span></div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="panel directory" vid="50">
+            <div class="sys-label" vid="51">SYS_DIR</div>
+            <ul vid="52">
+                <li vid="53"><a href="#" vid="54"><span class="idx" vid="55">01</span> TWITTER</a></li>
+                <li vid="56"><a href="#" vid="57"><span class="idx" vid="58">02</span> INSTAGRAM</a></li>
+                <li vid="59"><a href="#" vid="60"><span class="idx" vid="61">03</span> GITHUB</a></li>
+                <li vid="62"><a href="#" vid="63"><span class="idx" vid="64">04</span> TELEGRAM_CH</a></li>
+            </ul>
+        </div>
+
+        
+        <div class="coord-display" vid="65">
+            POS_X: <span id="pos-x" vid="66">0000</span><br vid="67">
+            POS_Y: <span id="pos-y" vid="68">0000</span>
+        </div>
+
+        
+        <div class="panel product-feature" vid="69">
+            <div class="sys-label" vid="70">ACTIVE_MODULE</div>
+            <div class="product-card" vid="71">
+                <div class="product-header" vid="72">
+                    <h2 vid="73">PSX Retro Tools</h2>
+                    <div class="status-dot" vid="74"></div>
+                </div>
+                <div class="product-body" vid="75">
+                    <p class="product-desc" vid="76">A specialized Blender plugin engineered to replicate late 90s console rendering architectures. Precision affine texture mapping, vertex snapping, and resolution gating.</p>
+                    <div class="tech-specs" vid="77">
+                        <div vid="78">V: 2.4.1</div>
+                        <div vid="79">ENV: BLENDER 4.x</div>
+                        <div vid="80">TYPE: ADDON</div>
+                        <div vid="81">SIZE: 1.2MB</div>
+                    </div>
+                    <a href="#" class="action-btn" vid="82">PRODUCT PAGE</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script vid="83">
+        
+        
+        
+        
+        const bgCanvas = document.getElementById('noise-canvas');
+        const gl = bgCanvas.getContext('webgl');
+
+        if (gl) {
+            bgCanvas.width = window.innerWidth;
+            bgCanvas.height = window.innerHeight;
+
+            const vsSource = `
+                attribute vec2 position;
+                void main() {
+                    gl_Position = vec4(position, 0.0, 1.0);
+                }
+            `;
+
+            const fsSource = `
+                precision highp float;
+                uniform vec2 u_resolution;
+                uniform float u_time;
+
+                // Hash function for noise
+                float hash(vec2 p) {
+                    p = fract(p * vec2(123.34, 456.21));
+                    p += dot(p, p + 45.32);
+                    return fract(p.x * p.y);
+                }
+
+                void main() {
+                    vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+                    
+                    // High frequency grain (simulating paper fiber/film grain)
+                    // Adding a tiny time component so it's not perfectly static, but extremely subtle
+                    float noise = hash(uv * u_resolution + fract(u_time * 0.0001));
+                    
+                    // Base color matches #e2e2df
+                    vec3 baseColor = vec3(0.886, 0.886, 0.875);
+                    
+                    // Apply grain
+                    vec3 finalColor = baseColor - (noise * 0.04);
+                    
+                    gl_FragColor = vec4(finalColor, 1.0);
+                }
+            `;
+
+            function createShader(gl, type, source) {
+                const shader = gl.createShader(type);
+                gl.shaderSource(shader, source);
+                gl.compileShader(shader);
+                if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                    console.error(gl.getShaderInfoLog(shader));
+                    gl.deleteShader(shader);
+                    return null;
+                }
+                return shader;
+            }
+
+            const vertexShader = createShader(gl, gl.VERTEX_SHADER, vsSource);
+            const fragmentShader = createShader(gl, gl.FRAGMENT_SHADER, fsSource);
+
+            const program = gl.createProgram();
+            gl.attachShader(program, vertexShader);
+            gl.attachShader(program, fragmentShader);
+            gl.linkProgram(program);
+            gl.useProgram(program);
+
+            const positionBuffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+            const positions = [
+                -1.0, -1.0,
+                 1.0, -1.0,
+                -1.0,  1.0,
+                -1.0,  1.0,
+                 1.0, -1.0,
+                 1.0,  1.0,
+            ];
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(positions), gl.STATIC_DRAW);
+
+            const positionLocation = gl.getAttribLocation(program, "position");
+            gl.enableVertexAttribArray(positionLocation);
+            gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+
+            const resolutionLocation = gl.getUniformLocation(program, "u_resolution");
+            const timeLocation = gl.getUniformLocation(program, "u_time");
+
+            function renderNoise(time) {
+                gl.viewport(0, 0, bgCanvas.width, bgCanvas.height);
+                gl.uniform2f(resolutionLocation, bgCanvas.width, bgCanvas.height);
+                gl.uniform1f(timeLocation, time);
+                gl.drawArrays(gl.TRIANGLES, 0, 6);
+                requestAnimationFrame(renderNoise);
+            }
+            requestAnimationFrame(renderNoise);
+
+            window.addEventListener('resize', () => {
+                bgCanvas.width = window.innerWidth;
+                bgCanvas.height = window.innerHeight;
+            });
+        }
+
+        
+        
+        
+        
+        const artCanvas = document.getElementById('artifact-canvas');
+        const artContainer = document.getElementById('artifact');
+        const width = artCanvas.clientWidth;
+        const height = artCanvas.clientHeight;
+
+        const scene = new THREE.Scene();
+        
+        const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+        camera.position.z = 4;
+
+        const renderer = new THREE.WebGLRenderer({ canvas: artCanvas, alpha: true, antialias: true });
+        renderer.setSize(width, height);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+        
+        const geometry = new THREE.IcosahedronGeometry(1.2, 0);
+        
+        
+        const material = new THREE.LineBasicMaterial({ 
+            color: 0x0f0f0f, 
+            transparent: true, 
+            opacity: 0.8,
+            linewidth: 1 
+        });
+
+        const wireframe = new THREE.LineSegments(new THREE.WireframeGeometry(geometry), material);
+        scene.add(wireframe);
+
+        
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            wireframe.rotation.x += 0.002;
+            wireframe.rotation.y += 0.003;
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        
+        
+        
+        const posXEl = document.getElementById('pos-x');
+        const posYEl = document.getElementById('pos-y');
+        
+        document.addEventListener('mousemove', (e) => {
+            
+            posXEl.innerText = e.clientX.toString().padStart(4, '0');
+            posYEl.innerText = e.clientY.toString().padStart(4, '0');
+
+            
+            const x = (e.clientX / window.innerWidth - 0.5) * 20; 
+            const y = (e.clientY / window.innerHeight - 0.5) * 20;
+            
+            artContainer.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`;
+        });
+
+    </script>
+
+</body></html>

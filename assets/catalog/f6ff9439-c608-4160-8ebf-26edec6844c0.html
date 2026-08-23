@@ -1,0 +1,285 @@
+<html lang="en" vid="0"><head vid="1">
+  <meta charset="UTF-8" vid="2">
+  <meta name="viewport" content="width=device-width, initial-scale=1" vid="3">
+  <title vid="4">Nomad—Mobile Travel</title>
+  
+  
+  <link rel="stylesheet" href="https://unpkg.com/@fontsource/inter/variable.css" vid="6">
+  <style vid="7">
+    :root{
+      
+      --color-canvas:#F3F4F6; 
+      --color-surface:#FFFFFF; 
+      --color-ink:#14171A;
+      --color-ink-sub:#5B6670;
+      --color-line:#E6E8EB;
+      --color-accent:#5674FF; 
+      --color-hero-tint:rgba(22,24,28,0.42); 
+      --color-glass:rgba(255,255,255,0.08);
+      --color-glass-light:rgba(255,255,255,0.18);
+
+      
+      --radius-lg:24px;  
+      --radius-md:16px;  
+      --radius-sm:10px;
+
+      
+      --shadow-1:0 6px 14px rgba(17, 24, 39, 0.10); 
+      --shadow-2:0 14px 36px rgba(17, 24, 39, 0.18); 
+
+      
+      --blur-strong:22px;
+      --blur-mid:14px;
+
+      
+      --font-sans:'InterVariable', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Liberation Sans', sans-serif;
+
+      
+      --space-1:6px;
+      --space-2:12px;
+      --space-3:18px;
+      --space-4:24px;
+      --space-5:32px;
+      --space-6:40px;
+    }
+
+    html, body { height:100%; background:var(--color-canvas); }
+    body { font-family:var(--font-sans); color:var(--color-ink); }
+
+    
+    .icon { width:1em; height:1em; vertical-align:-0.12em; }
+
+    
+    .slab {
+      border-radius:var(--radius-lg);
+      background:var(--color-surface);
+      box-shadow:var(--shadow-1);
+      border:1px solid var(--color-line);
+    }
+
+    
+    .hero {
+      position:relative;
+      border-radius:var(--radius-lg);
+      overflow:hidden;
+      box-shadow:var(--shadow-2);
+      border:1px solid rgba(255,255,255,0.4); 
+      isolation:isolate;
+    }
+    .hero::after{
+      
+      content:'';
+      position:absolute; inset:0;
+      background:linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.35) 100%);
+      pointer-events:none;
+    }
+
+    
+    .glass {
+      backdrop-filter: blur(var(--blur-strong)) saturate(1.1);
+      -webkit-backdrop-filter: blur(var(--blur-strong)) saturate(1.1);
+      background:linear-gradient(180deg, var(--color-glass-light), var(--color-glass));
+      border:1px solid rgba(255,255,255,0.35);
+      border-radius:var(--radius-md);
+      color:white;
+    }
+
+    .pill {
+      border-radius:999px;
+      background:rgba(255,255,255,0.14);
+      border:1px solid rgba(255,255,255,0.35);
+      color:white;
+      padding:6px 12px;
+      backdrop-filter:blur(var(--blur-mid));
+    }
+
+    .rail {
+      scroll-snap-type:x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+    .rail > * { scroll-snap-align:start; }
+
+    
+    .dock {
+      position:fixed; left:6%; right:6%; bottom:16px;
+      border-radius:calc(var(--radius-lg) + 8px);
+      box-shadow:0 18px 40px rgba(16,24,40,0.2);
+      border:1px solid rgba(255,255,255,0.6);
+      background:linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.75));
+      backdrop-filter: blur(16px);
+    }
+
+    
+    @media (min-width:390px){
+      .wrap { padding-left:22px; padding-right:22px; } 
+    }
+    @media (max-width:389px){
+      .wrap { padding-left:18px; padding-right:18px; }
+    }
+  </style>
+
+  <style type="text/css">
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{border:0 solid #e5e7eb;box-sizing:border-box}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-tap-highlight-color:transparent}body{line-height:inherit;margin:0}hr{border-top-width:1px;color:inherit;height:0}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-size:1em;font-variation-settings:normal}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-collapse:collapse;border-color:inherit;text-indent:0}button,input,optgroup,select,textarea{color:inherit;font-family:inherit;font-feature-settings:inherit;font-size:100%;font-variation-settings:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{color:#9ca3af;opacity:1}input::placeholder,textarea::placeholder{color:#9ca3af;opacity:1}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{height:auto;max-width:100%}[hidden]:where(:not([hidden=until-found])){display:none}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.bottom-4{bottom:1rem}.bottom-\[var\(--space-3\)\]{bottom:var(--space-3)}.left-4{left:1rem}.left-\[var\(--space-3\)\]{left:var(--space-3)}.right-4{right:1rem}.right-\[var\(--space-3\)\]{right:var(--space-3)}.top-4{top:1rem}.z-10{z-index:10}.mx-auto{margin-left:auto;margin-right:auto}.my-3{margin-bottom:.75rem;margin-top:.75rem}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-\[var\(--space-2\)\]{margin-bottom:var(--space-2)}.mt-1{margin-top:.25rem}.mt-3{margin-top:.75rem}.mt-\[var\(--space-2\)\]{margin-top:var(--space-2)}.mt-\[var\(--space-4\)\]{margin-top:var(--space-4)}.mt-\[var\(--space-5\)\]{margin-top:var(--space-5)}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.h-36{height:9rem}.h-\[3px\]{height:3px}.h-\[44vh\]{height:44vh}.h-\[4px\]{height:4px}.h-full{height:100%}.h-px{height:1px}.min-h-\[300px\]{min-height:300px}.min-h-screen{min-height:100vh}.w-4{width:1rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-\[4px\]{width:4px}.w-full{width:100%}.min-w-\[58\%\]{min-width:58%}.min-w-\[72\%\]{min-width:72%}.max-w-\[480px\]{max-width:480px}.max-w-\[68\%\]{max-width:68%}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-2{gap:.5rem}.gap-\[var\(--space-2\)\]{gap:var(--space-2)}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.25rem*var(--tw-space-y-reverse));margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.rounded{border-radius:.25rem}.rounded-full{border-radius:9999px}.border{border-width:1px}.border-\[color\:var\(--color-line\)\]{border-color:var(--color-line)}.bg-\[color\:var\(--color-canvas\)\]{background-color:var(--color-canvas)}.bg-\[rgba\(0\2c 0\2c 0\2c 0\.35\)\]{background-color:rgba(0,0,0,.35)}.bg-white\/25{background-color:hsla(0,0%,100%,.25)}.bg-white\/40{background-color:hsla(0,0%,100%,.4)}.bg-white\/70{background-color:hsla(0,0%,100%,.7)}.object-cover{-o-object-fit:cover;object-fit:cover}.p-3{padding:.75rem}.p-4{padding:1rem}.p-\[var\(--space-3\)\]{padding:var(--space-3)}.p-\[var\(--space-4\)\]{padding:var(--space-4)}.px-2{padding-left:.5rem;padding-right:.5rem}.px-4{padding-left:1rem;padding-right:1rem}.py-1{padding-bottom:.25rem;padding-top:.25rem}.py-2{padding-bottom:.5rem;padding-top:.5rem}.py-3{padding-bottom:.75rem;padding-top:.75rem}.pb-28{padding-bottom:7rem}.pr-\[6\%\]{padding-right:6%}.pt-4{padding-top:1rem}.text-\[11px\]{font-size:11px}.text-\[12px\]{font-size:12px}.text-\[13px\]{font-size:13px}.text-\[14px\]{font-size:14px}.text-\[16px\]{font-size:16px}.text-\[18px\]{font-size:18px}.text-\[20px\]{font-size:20px}.text-\[22px\]{font-size:22px}.text-\[24px\]{font-size:24px}.font-\[550\]{font-weight:550}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-\[12px\]{line-height:12px}.leading-\[14px\]{line-height:14px}.leading-\[18px\]{line-height:18px}.leading-\[20px\]{line-height:20px}.leading-\[22px\]{line-height:22px}.leading-\[24px\]{line-height:24px}.leading-\[28px\]{line-height:28px}.tracking-\[-0\.01em\]{letter-spacing:-.01em}.tracking-\[0\.06em\]{letter-spacing:.06em}.text-\[color\:var\(--color-accent\)\]{color:var(--color-accent)}.text-\[color\:var\(--color-ink-sub\)\]{color:var(--color-ink-sub)}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.opacity-80{opacity:.8}.opacity-90{opacity:.9}.opacity-95{opacity:.95}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.blur{--tw-blur:blur(8px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}* {
+      -ms-overflow-style: none !important;
+      scrollbar-width: none !important;
+    }
+    
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+  </style></head>
+<body class="min-h-screen" vid="8">
+  
+  <main class="wrap mx-auto max-w-[480px] pt-4 pb-28" vid="9">
+    
+    <section class="hero h-[44vh] min-h-[300px]" vid="10">
+      
+      <img alt="" class="absolute inset-0 w-full h-full object-cover" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" vid="11">
+      <div class="absolute top-4 left-4 right-4 flex items-start justify-between z-10" vid="12">
+        <h1 class="text-white text-[24px] leading-[28px] font-[550] tracking-[-0.01em]" vid="13">
+          
+          Drift Atlas
+        </h1>
+        <span class="pill text-[12px] leading-[14px]" vid="14">BETA</span>
+      </div>
+
+      
+      <div class="glass absolute right-4 bottom-4 max-w-[68%] p-4" vid="15">
+        
+        <div class="text-[12px] leading-[14px] opacity-90 mb-1" vid="16">Explore next</div>
+        <div class="flex items-center gap-2" vid="17">
+          <div class="text-[22px] leading-[24px] font-semibold" vid="18">Islands arc</div>
+          <span class="w-[4px] h-[4px] rounded-full bg-white/70" vid="19"></span>
+          <div class="text-[12px] leading-[14px] opacity-80" vid="20">7-day trail</div>
+        </div>
+        <div class="my-3 h-px bg-white/25" vid="21"></div>
+        <ul class="text-[12px] leading-[18px] space-y-1 opacity-95" vid="22">
+          
+          <li vid="23">Hidden coves by dawn sail</li>
+          <li vid="24">Canopy path above reef blue</li>
+          <li vid="25">Village night market tasting</li>
+        </ul>
+        <div class="mt-3 flex gap-1" vid="26">
+          
+          <div class="h-[3px] w-8 bg-white/70 rounded" vid="27"></div>
+          <div class="h-[3px] w-6 bg-white/40 rounded" vid="28"></div>
+          <div class="h-[3px] w-4 bg-white/25 rounded" vid="29"></div>
+        </div>
+      </div>
+      
+    </section>
+
+    
+    <section class="mt-[var(--space-5)]" vid="30">
+      
+      <div class="flex items-center justify-between mb-[var(--space-2)]" vid="31">
+        <div class="text-[12px] tracking-[0.06em] uppercase text-[color:var(--color-ink-sub)]" vid="32">Discover</div>
+        <button class="text-[12px] text-[color:var(--color-accent)]" vid="33">See all</button>
+      </div>
+      <div class="rail flex gap-[var(--space-2)] overflow-x-auto pr-[6%]" vid="34">
+        
+        <article class="slab min-w-[72%] overflow-hidden" vid="35">
+          <img class="w-full h-36 object-cover" alt="" src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" vid="36">
+          <div class="p-[var(--space-3)]" vid="37">
+            <h3 class="text-[16px] leading-[20px] font-semibold" vid="38">Rainforest by rail</h3>
+            <p class="mt-1 text-[13px] leading-[18px] text-[color:var(--color-ink-sub)]" vid="39">
+              Vintage track through mists and tea terraces.
+            </p>
+            <div class="mt-[var(--space-2)] flex items-center gap-2" vid="40">
+              <span class="text-[12px] px-2 py-1 rounded-full bg-[color:var(--color-canvas)] border border-[color:var(--color-line)]" vid="41">Scenic</span>
+              <span class="text-[12px] px-2 py-1 rounded-full bg-[color:var(--color-canvas)] border border-[color:var(--color-line)]" vid="42">Slow travel</span>
+            </div>
+          </div>
+        </article>
+        <article class="slab min-w-[58%] overflow-hidden" vid="43">
+          <img class="w-full h-36 object-cover" alt="" src="https://images.unsplash.com/photo-1500048993953-d23a436266cf?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" vid="44">
+          <div class="p-[var(--space-3)]" vid="45">
+            <h3 class="text-[16px] leading-[20px] font-semibold" vid="46">Volcanic ring ride</h3>
+            <p class="mt-1 text-[13px] leading-[18px] text-[color:var(--color-ink-sub)]" vid="47">
+              Loop the rim at sunrise by e-bike.
+            </p>
+          </div>
+        </article>
+        <article class="slab min-w-[58%] overflow-hidden" vid="48">
+          <img class="w-full h-36 object-cover" alt="" src="https://images.unsplash.com/photo-1472396961693-142e6e269027?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" vid="49">
+          <div class="p-[var(--space-3)]" vid="50">
+            <h3 class="text-[16px] leading-[20px] font-semibold" vid="51">Cliff lagoon steps</h3>
+            <p class="mt-1 text-[13px] leading-[18px] text-[color:var(--color-ink-sub)]" vid="52">
+              Stone paths toward turquoise amphitheaters.
+            </p>
+          </div>
+        </article>
+      </div>
+      
+    </section>
+
+    
+    <section class="mt-[var(--space-5)] slab overflow-hidden" vid="53">
+      <div class="relative" vid="54">
+        <img class="w-full h-36 object-cover" alt="" src="https://images.unsplash.com/photo-1459478309853-2c33a60058e7?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" vid="55">
+        <div class="absolute inset-0 bg-[rgba(0,0,0,0.35)]" vid="56"></div>
+        <div class="absolute left-[var(--space-3)] right-[var(--space-3)] bottom-[var(--space-3)] text-white" vid="57">
+          <div class="inline-flex items-center gap-2 mb-2" vid="58">
+            <span class="pill text-[11px] leading-[12px]" vid="59">Story</span>
+            <span class="pill text-[11px] leading-[12px]" vid="60">Local guide</span>
+          </div>
+          <h2 class="text-[20px] leading-[24px] font-semibold tracking-[-0.01em]" vid="61">
+            Mist drifts where the river bends—follow the citrus smoke.
+          </h2>
+        </div>
+      </div>
+      <div class="p-[var(--space-4)]" vid="62">
+        <p class="text-[14px] leading-[22px] text-[color:var(--color-ink-sub)]" vid="63">
+          Wander through terraces with a host who grew up between orchards and cloud forests.
+          This path is a conversation as much as a route.
+        </p>
+      </div>
+    </section>
+
+    
+    <section class="mt-[var(--space-4)] grid grid-cols-3 gap-[var(--space-2)]" vid="64">
+      <div class="slab p-3" vid="65">
+        <div class="text-[11px] text-[color:var(--color-ink-sub)]" vid="66">Elevation</div>
+        <div class="text-[18px] leading-[22px] font-semibold" vid="67">1.2k m</div>
+      </div>
+      <div class="slab p-3" vid="68">
+        <div class="text-[11px] text-[color:var(--color-ink-sub)]" vid="69">Water</div>
+        <div class="text-[18px] leading-[22px] font-semibold" vid="70">Lagoon</div>
+      </div>
+      <div class="slab p-3" vid="71">
+        <div class="text-[11px] text-[color:var(--color-ink-sub)]" vid="72">Season</div>
+        <div class="text-[18px] leading-[22px] font-semibold" vid="73">Apr–Jun</div>
+      </div>
+      
+    </section>
+  </main>
+
+  
+  <div class="dock flex items-center justify-between px-4 py-3 mx-auto max-w-[480px]" vid="74">
+    <div vid="75">
+      
+      <div class="text-[12px] text-[color:var(--color-ink-sub)]" vid="76">Selected path</div>
+      <div class="text-[14px] font-semibold" vid="77">Islands arc — 7 days</div>
+    </div>
+    <button class="px-4 py-2 rounded-full text-white font-medium" style="background:linear-gradient(180deg,#6487FF,#4E62FF); box-shadow:0 8px 18px rgba(84,112,255,0.35);" vid="78">
+      
+      Book preview
+    </button>
+  </div>
+
+  
+  <script vid="79">
+    
+    const rail = document.querySelector('.rail');
+    let isDown = false, startX = 0, scrollLeft = 0;
+    rail.addEventListener('mousedown', (e)=>{isDown=true; rail.classList.add('grabbing'); startX=e.pageX-rail.offsetLeft; scrollLeft=rail.scrollLeft;});
+    window.addEventListener('mouseup', ()=>{isDown=false; rail.classList.remove('grabbing');});
+    rail.addEventListener('mousemove', (e)=>{ if(!isDown) return; e.preventDefault(); const x=e.pageX-rail.offsetLeft; const walk=(x-startX)*1.2; rail.scrollLeft=scrollLeft-walk;});
+    
+  </script>
+
+  
+
+</body></html>

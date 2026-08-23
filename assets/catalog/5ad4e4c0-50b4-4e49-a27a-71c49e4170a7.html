@@ -1,0 +1,573 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">Nautical Surf Forecast</title>
+    <style vid="5">
+        
+
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+
+        :root {
+            --bg-deep: #030b10;
+            --bg-mid: #081a24;
+            --accent-teal: #2bbbb2;
+            --accent-dark-teal: #187b8a;
+            
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --text-tertiary: rgba(255, 255, 255, 0.4);
+            
+            --glass-bg: rgba(13, 43, 56, 0.3);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-highlight: rgba(255, 255, 255, 0.15);
+            
+            --font-main: 'Outfit', sans-serif;
+            --font-mono: 'Space Mono', monospace;
+            
+            --blur-heavy: blur(24px);
+            --blur-light: blur(12px);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body, html {
+            height: 100%;
+            width: 100%;
+            background-color: var(--bg-deep);
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            overflow-x: hidden;
+            
+            background-image: 
+                linear-gradient(to bottom, rgba(3, 11, 16, 0.2) 0%, rgba(3, 11, 16, 0.9) 80%, var(--bg-deep) 100%),
+                url('https://images.unsplash.com/photo-1518063071350-0a133496bc0d?q=80&w=2574&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center top;
+            background-attachment: fixed;
+        }
+
+        
+        .ambient-glow {
+            position: fixed;
+            top: 20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150vw;
+            height: 150vw;
+            background: radial-gradient(circle, rgba(24, 123, 138, 0.15) 0%, rgba(0,0,0,0) 60%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        #app {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            padding: 24px 20px 40px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4vh;
+        }
+
+        .location-cluster {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .location-title {
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .live-dot {
+            width: 6px;
+            height: 6px;
+            background-color: var(--accent-teal);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--accent-teal);
+            animation: pulse 2s infinite;
+        }
+
+        .coordinates {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--text-tertiary);
+            letter-spacing: 0.05em;
+        }
+
+        .menu-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--glass-border);
+            background: var(--glass-bg);
+            backdrop-filter: var(--blur-light);
+            -webkit-backdrop-filter: var(--blur-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .menu-icon {
+            width: 18px;
+            height: 2px;
+            background: var(--text-primary);
+            position: relative;
+        }
+        .menu-icon::before, .menu-icon::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 2px;
+            background: var(--text-primary);
+            left: 0;
+        }
+        .menu-icon::before { top: -6px; }
+        .menu-icon::after { width: 12px; bottom: -6px; right: 0; left: auto; }
+
+        
+        .hero-metric {
+            text-align: center;
+            margin-bottom: 4vh;
+            position: relative;
+        }
+
+        .wave-height-container {
+            display: inline-flex;
+            align-items: baseline;
+            justify-content: center;
+        }
+
+        .wave-height {
+            font-size: 110px;
+            font-weight: 200;
+            line-height: 0.9;
+            letter-spacing: -0.04em;
+            background: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0.5) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        .wave-unit {
+            font-size: 24px;
+            font-weight: 300;
+            color: var(--text-secondary);
+            margin-left: 8px;
+        }
+
+        .condition-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 16px;
+            border-radius: 100px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0.06) 50%, rgba(255,255,255,0.02) 100%);
+            border: 1px solid var(--glass-border);
+            margin-top: 16px;
+            backdrop-filter: var(--blur-light);
+            -webkit-backdrop-filter: var(--blur-light);
+        }
+
+        .condition-text {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--accent-teal);
+        }
+
+        .condition-divider {
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: var(--text-tertiary);
+        }
+
+        
+        .instrument-panel {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 3vh;
+        }
+
+        .instrument-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            padding: 16px 12px;
+            backdrop-filter: var(--blur-heavy);
+            -webkit-backdrop-filter: var(--blur-heavy);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        
+        .instrument-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, var(--glass-highlight), transparent);
+        }
+
+        .card-label {
+            font-size: 9px;
+            font-weight: 500;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-value-primary {
+            font-size: 22px;
+            font-weight: 400;
+            color: var(--text-primary);
+            line-height: 1;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .card-value-secondary {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        .dir-arrow {
+            width: 14px;
+            height: 14px;
+            fill: none;
+            stroke: var(--accent-teal);
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        
+        .chart-container {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 24px;
+            backdrop-filter: var(--blur-heavy);
+            -webkit-backdrop-filter: var(--blur-heavy);
+            margin-bottom: 3vh;
+            position: relative;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 12px;
+        }
+
+        .chart-title {
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+        }
+
+        .chart-tabs {
+            display: flex;
+            gap: 16px;
+        }
+
+        .tab {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-tertiary);
+            cursor: pointer;
+            padding-bottom: 4px;
+        }
+        
+        .tab.active {
+            color: var(--accent-teal);
+            border-bottom: 1px solid var(--accent-teal);
+        }
+
+        .chart-svg-wrapper {
+            width: 100%;
+            height: 120px;
+            position: relative;
+        }
+
+        
+        .grid-line {
+            stroke: rgba(255, 255, 255, 0.05);
+            stroke-width: 1;
+            stroke-dasharray: 2 4;
+        }
+
+        .tide-path-fill {
+            fill: url(#tideGradient);
+        }
+
+        .tide-path-stroke {
+            fill: none;
+            stroke: var(--accent-teal);
+            stroke-width: 2;
+            filter: drop-shadow(0 0 6px rgba(43, 187, 178, 0.4));
+        }
+
+        .current-time-line {
+            stroke: var(--text-primary);
+            stroke-width: 1;
+            stroke-dasharray: 2 2;
+        }
+
+        .current-time-dot {
+            fill: var(--text-primary);
+            stroke: var(--bg-deep);
+            stroke-width: 2;
+        }
+
+        .x-axis-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 12px;
+            font-family: var(--font-mono);
+            font-size: 9px;
+            color: var(--text-tertiary);
+        }
+
+        
+        .deep-dive-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1px; 
+            background: var(--glass-border); 
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            overflow: hidden;
+            backdrop-filter: var(--blur-heavy);
+            -webkit-backdrop-filter: var(--blur-heavy);
+        }
+
+        .deep-item {
+            background: rgba(8, 26, 36, 0.6); 
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .deep-icon {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: var(--text-secondary);
+            stroke-width: 1.5;
+        }
+
+        .deep-data {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .deep-label {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-tertiary);
+        }
+
+        .deep-val {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: var(--text-primary);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(43, 187, 178, 0.4); }
+            70% { box-shadow: 0 0 0 6px rgba(43, 187, 178, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(43, 187, 178, 0); }
+        }
+
+    </style>
+</head>
+<body vid="6">
+
+    <div class="ambient-glow" vid="7"></div>
+
+    <div id="app" vid="8">
+        
+        
+        <header vid="9">
+            <div class="location-cluster" vid="10">
+                <div class="location-title" vid="11">
+                    <div class="live-dot" vid="12"></div>
+                    Uluwatu, Bali
+                </div>
+                <div class="coordinates" vid="13">8.8149° S, 115.0884° E</div>
+            </div>
+            <div class="menu-btn" vid="14">
+                <div class="menu-icon" vid="15"></div>
+            </div>
+        </header>
+
+        
+        <section class="hero-metric" vid="16">
+            <div class="wave-height-container" vid="17">
+                <span class="wave-height" vid="18">5-7</span>
+                <span class="wave-unit" vid="19">FT</span>
+            </div>
+            <div vid="20">
+                <div class="condition-badge" vid="21">
+                    <span class="condition-text" vid="22">Excellent</span>
+                    <div class="condition-divider" vid="23"></div>
+                    <span class="condition-text" vid="24">Glassy</span>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="instrument-panel" vid="25">
+            
+            <div class="instrument-card" vid="26">
+                <div class="card-label" vid="27">
+                    <span vid="28">Pri Swell</span>
+                    <svg class="dir-arrow" style="transform: rotate(210deg);" viewBox="0 0 24 24" vid="29"><path d="M12 19V5M5 12l7-7 7 7" vid="30"></path></svg>
+                </div>
+                <div class="card-value-primary" vid="31">2.1<span style="font-size:14px; color:var(--text-secondary)" vid="32">m</span></div>
+                <div class="card-value-secondary" vid="33">14s SSW (210°)</div>
+            </div>
+            
+            
+            <div class="instrument-card" vid="34">
+                <div class="card-label" vid="35">
+                    <span vid="36">Wind</span>
+                    <svg class="dir-arrow" style="transform: rotate(90deg);" viewBox="0 0 24 24" vid="37"><path d="M12 19V5M5 12l7-7 7 7" vid="38"></path></svg>
+                </div>
+                <div class="card-value-primary" vid="39">8<span style="font-size:14px; color:var(--text-secondary)" vid="40">kts</span></div>
+                <div class="card-value-secondary" vid="41">E Offshore</div>
+            </div>
+
+            
+            <div class="instrument-card" vid="42">
+                <div class="card-label" vid="43">
+                    <span vid="44">Tide</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="45"><path d="M12 5v14M19 12l-7 7-7-7" vid="46"></path></svg>
+                </div>
+                <div class="card-value-primary" vid="47">1.2<span style="font-size:14px; color:var(--text-secondary)" vid="48">m</span></div>
+                <div class="card-value-secondary" vid="49">Dropping</div>
+            </div>
+        </section>
+
+        
+        <section class="chart-container" vid="50">
+            <div class="chart-header" vid="51">
+                <div class="chart-title" vid="52">Energy Matrix</div>
+                <div class="chart-tabs" vid="53">
+                    <span class="tab active" vid="54">Tide</span>
+                    <span class="tab" vid="55">Swell</span>
+                </div>
+            </div>
+            
+            <div class="chart-svg-wrapper" vid="56">
+                <svg width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 300 100" vid="57">
+                    <defs vid="58">
+                        <linearGradient id="tideGradient" x1="0%" y1="0%" x2="0%" y2="100%" vid="59">
+                            <stop offset="0%" stop-color="rgba(43, 187, 178, 0.4)" vid="60"></stop>
+                            <stop offset="100%" stop-color="rgba(43, 187, 178, 0)" vid="61"></stop>
+                        </linearGradient>
+                    </defs>
+                    
+                    
+                    <line x1="0" y1="25" x2="300" y2="25" class="grid-line" vid="62"></line>
+                    <line x1="0" y1="50" x2="300" y2="50" class="grid-line" vid="63"></line>
+                    <line x1="0" y1="75" x2="300" y2="75" class="grid-line" vid="64"></line>
+
+                    
+                    <path class="tide-path-fill" d="M0,80 C50,80 80,20 150,20 C220,20 250,90 300,90 L300,100 L0,100 Z" vid="65"></path>
+                    
+                    <path class="tide-path-stroke" d="M0,80 C50,80 80,20 150,20 C220,20 250,90 300,90" vid="66"></path>
+                    
+                    
+                    <line x1="110" y1="0" x2="110" y2="100" class="current-time-line" vid="67"></line>
+                    <circle cx="110" cy="35" r="4" class="current-time-dot" vid="68"></circle>
+                </svg>
+            </div>
+            
+            <div class="x-axis-labels" vid="69">
+                <span vid="70">06:00</span>
+                <span vid="71">09:00</span>
+                <span style="color: var(--text-primary);" vid="72">12:00</span>
+                <span vid="73">15:00</span>
+                <span vid="74">18:00</span>
+            </div>
+        </section>
+
+        
+        <section class="deep-dive-grid" vid="75">
+            <div class="deep-item" vid="76">
+                <svg class="deep-icon" viewBox="0 0 24 24" vid="77"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" vid="78"></path></svg>
+                <div class="deep-data" vid="79">
+                    <span class="deep-label" vid="80">Water Temp</span>
+                    <span class="deep-val" vid="81">28°C / 82°F</span>
+                </div>
+            </div>
+            <div class="deep-item" vid="82">
+                <svg class="deep-icon" viewBox="0 0 24 24" vid="83"><circle cx="12" cy="12" r="5" vid="84"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" vid="85"></path></svg>
+                <div class="deep-data" vid="86">
+                    <span class="deep-label" vid="87">UV Index</span>
+                    <span class="deep-val" vid="88">9 - Very High</span>
+                </div>
+            </div>
+            <div class="deep-item" vid="89">
+                <svg class="deep-icon" viewBox="0 0 24 24" vid="90"><path d="M17 18a5 5 0 0 0-10 0" vid="91"></path><line x1="12" y1="2" x2="12" y2="9" vid="92"></line><line x1="4.22" y1="10.22" x2="5.64" y2="11.64" vid="93"></line><line x1="19.78" y1="10.22" x2="18.36" y2="11.64" vid="94"></line><line x1="2" y1="22" x2="22" y2="22" vid="95"></line></svg>
+                <div class="deep-data" vid="96">
+                    <span class="deep-label" vid="97">First Light</span>
+                    <span class="deep-val" vid="98">05:42 AM</span>
+                </div>
+            </div>
+            <div class="deep-item" vid="99">
+                <svg class="deep-icon" viewBox="0 0 24 24" vid="100"><path d="M17 18a5 5 0 0 0-10 0" vid="101"></path><line x1="12" y1="9" x2="12" y2="2" vid="102"></line><line x1="4.22" y1="10.22" x2="5.64" y2="11.64" vid="103"></line><line x1="19.78" y1="10.22" x2="18.36" y2="11.64" vid="104"></line><line x1="2" y1="22" x2="22" y2="22" vid="105"></line></svg>
+                <div class="deep-data" vid="106">
+                    <span class="deep-label" vid="107">Last Light</span>
+                    <span class="deep-val" vid="108">06:34 PM</span>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+</body></html>

@@ -1,0 +1,259 @@
+<html vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Inter:wght@300;400;500;600&amp;display=swap" vid="5">
+    <style vid="6">
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f5f3ef;
+            color: #222222;
+        }
+        .serif-title {
+            font-family: 'DM Serif Display', serif;
+        }
+        .plant-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1px;
+            border-top: 1px solid #d1cec7;
+        }
+        .plant-cell {
+            border-bottom: 1px solid #d1cec7;
+            border-right: 1px solid #d1cec7;
+            position: relative;
+        }
+        .plant-cell:nth-child(even) {
+            border-right: none;
+        }
+        .dot-marker {
+            width: 4px;
+            height: 4px;
+            background-color: #222222;
+            border-radius: 50%;
+            position: absolute;
+        }
+        .plant-number {
+            font-size: 2.5rem;
+            font-weight: 600;
+            transform: rotate(-10deg);
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+    </style>
+
+  <style type="text/css">
+/*! tailwindcss v4.1.11 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-translate-x:0;--tw-translate-y:0;--tw-translate-z:0;--tw-rotate-x:initial;--tw-rotate-y:initial;--tw-rotate-z:initial;--tw-skew-x:initial;--tw-skew-y:initial;--tw-space-y-reverse:0;--tw-font-weight:initial;--tw-shadow:0 0 #0000;--tw-shadow-color:initial;--tw-shadow-alpha:100%;--tw-inset-shadow:0 0 #0000;--tw-inset-shadow-color:initial;--tw-inset-shadow-alpha:100%;--tw-ring-color:initial;--tw-ring-shadow:0 0 #0000;--tw-inset-ring-color:initial;--tw-inset-ring-shadow:0 0 #0000;--tw-ring-inset:initial;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-offset-shadow:0 0 #0000}}}@layer theme{:root,:host{--font-sans:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--color-gray-600:oklch(44.6% .03 256.802);--color-black:#000;--color-white:#fff;--spacing:.25rem;--container-md:28rem;--text-sm:.875rem;--text-sm--line-height:calc(1.25/.875);--text-lg:1.125rem;--text-lg--line-height:calc(1.75/1.125);--font-weight-medium:500;--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring{outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab,currentcolor 50%,transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.fixed{position:fixed}.relative{position:relative}.top-0{top:calc(var(--spacing)*0)}.right-8{right:calc(var(--spacing)*8)}.bottom-0{bottom:calc(var(--spacing)*0)}.bottom-8{bottom:calc(var(--spacing)*8)}.left-1\/2{left:50%}.mx-auto{margin-inline:auto}.mt-4{margin-top:calc(var(--spacing)*4)}.mb-4{margin-bottom:calc(var(--spacing)*4)}.flex{display:flex}.h-6{height:calc(var(--spacing)*6)}.h-14{height:calc(var(--spacing)*14)}.h-24{height:calc(var(--spacing)*24)}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-6{width:calc(var(--spacing)*6)}.w-14{width:calc(var(--spacing)*14)}.max-w-md{max-width:var(--container-md)}.-translate-x-1\/2{--tw-translate-x:calc(calc(1/2*100%)*-1);translate:var(--tw-translate-x)var(--tw-translate-y)}.transform{transform:var(--tw-rotate-x,)var(--tw-rotate-y,)var(--tw-rotate-z,)var(--tw-skew-x,)var(--tw-skew-y,)}.items-center{align-items:center}.items-start{align-items:flex-start}.justify-between{justify-content:space-between}.justify-center{justify-content:center}:where(.space-y-1>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing)*1)*var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing)*1)*calc(1 - var(--tw-space-y-reverse)))}.rounded-full{border-radius:3.40282e38px}.bg-black{background-color:var(--color-black)}.p-5{padding:calc(var(--spacing)*5)}.px-5{padding-inline:calc(var(--spacing)*5)}.py-6{padding-block:calc(var(--spacing)*6)}.pb-16{padding-bottom:calc(var(--spacing)*16)}.text-right{text-align:right}.text-lg{font-size:var(--text-lg);line-height:var(--tw-leading,var(--text-lg--line-height))}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.font-medium{--tw-font-weight:var(--font-weight-medium);font-weight:var(--font-weight-medium)}.text-gray-600{color:var(--color-gray-600)}.text-white{color:var(--color-white)}.shadow-lg{--tw-shadow:0 10px 15px -3px var(--tw-shadow-color,#0000001a),0 4px 6px -4px var(--tw-shadow-color,#0000001a);box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}}@property --tw-translate-x{syntax:"*";inherits:false;initial-value:0}@property --tw-translate-y{syntax:"*";inherits:false;initial-value:0}@property --tw-translate-z{syntax:"*";inherits:false;initial-value:0}@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-space-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:"*";inherits:false}@property --tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:"*";inherits:false}@property --tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:"*";inherits:false}@property --tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:"*";inherits:false}@property --tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:"*";inherits:false}@property --tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}
+  </style></head>
+<body vid="7">
+    <div class="max-w-md mx-auto min-h-screen" vid="8">
+        <!-- Header -->
+        <header class="px-5 py-6 flex justify-between items-start" vid="9">
+            <div vid="10">
+                <h1 class="text-lg font-medium" vid="11">Voice Garden</h1>
+                <p class="text-sm text-gray-600" vid="12">Emotional Journal</p>
+            </div>
+            <div class="text-right" vid="13">
+                <h2 class="text-lg font-medium" vid="14">Emotion Specimens</h2>
+            </div>
+        </header>
+
+        <!-- Plant Grid -->
+        <div class="plant-grid" vid="15">
+            <!-- Plant 1 -->
+            <div class="plant-cell p-5 pb-16 relative" vid="16">
+                <div class="dot-marker top-0 left-1/2 transform -translate-x-1/2" vid="17"></div>
+                <span class="plant-number" vid="18">1</span>
+                <div class="space-y-1 mb-4" vid="19">
+                    <div class="flex justify-between" vid="20">
+                        <span class="text-sm" vid="21">Joy Bloom</span>
+                        <span class="text-sm" vid="22">01</span>
+                    </div>
+                    <div class="flex justify-between" vid="23">
+                        <span class="text-sm" vid="24">Morning Light</span>
+                        <span class="text-sm" vid="25">02</span>
+                    </div>
+                </div>
+                
+                <div class="h-24 flex items-center justify-center" vid="26">
+                    <img src="https://images.unsplash.com/photo-1533038590840-1f130a989b4a?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="Abstract plant visualization" class="h-full" vid="27">
+                </div>
+                
+                <div class="space-y-1 mt-4" vid="28">
+                    <div class="flex justify-between" vid="29">
+                        <span class="text-sm" vid="30">Growth Pattern</span>
+                        <span class="text-sm" vid="31">03</span>
+                    </div>
+                    <div class="flex justify-between" vid="32">
+                        <span class="text-sm" vid="33">Emotional Seeds</span>
+                        <span class="text-sm" vid="34">04</span>
+                    </div>
+                </div>
+                <div class="dot-marker bottom-0 left-1/2 transform -translate-x-1/2" vid="35"></div>
+            </div>
+
+            <!-- Plant 2 -->
+            <div class="plant-cell p-5 pb-16 relative" vid="36">
+                <div class="dot-marker top-0 left-1/2 transform -translate-x-1/2" vid="37"></div>
+                <span class="plant-number" vid="38">2</span>
+                <div class="space-y-1 mb-4" vid="39">
+                    <div class="flex justify-between" vid="40">
+                        <span class="text-sm" vid="41">Calm Waters</span>
+                        <span class="text-sm" vid="42">05</span>
+                    </div>
+                    <div class="flex justify-between" vid="43">
+                        <span class="text-sm" vid="44">Serenity Flow</span>
+                        <span class="text-sm" vid="45">06</span>
+                    </div>
+                </div>
+                
+                <div class="h-24 flex items-center justify-center" vid="46">
+                    <img src="https://images.unsplash.com/photo-1508022713622-df2d8fb7b4cd?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="Abstract plant visualization" class="h-full" vid="47">
+                </div>
+                
+                <div class="space-y-1 mt-4" vid="48">
+                    <div class="flex justify-between" vid="49">
+                        <span class="text-sm" vid="50">Voice Reflection</span>
+                        <span class="text-sm" vid="51">07</span>
+                    </div>
+                </div>
+                <div class="dot-marker bottom-0 left-1/2 transform -translate-x-1/2" vid="52"></div>
+            </div>
+
+            <!-- Plant 3 -->
+            <div class="plant-cell p-5 pb-16 relative" vid="53">
+                <div class="dot-marker top-0 left-1/2 transform -translate-x-1/2" vid="54"></div>
+                <span class="plant-number" vid="55">3</span>
+                <div class="space-y-1 mb-4" vid="56">
+                    <div class="flex justify-between" vid="57">
+                        <span class="text-sm" vid="58">Melancholy Vine</span>
+                        <span class="text-sm" vid="59">08</span>
+                    </div>
+                    <div class="flex justify-between" vid="60">
+                        <span class="text-sm" vid="61">Gentle Sadness</span>
+                        <span class="text-sm" vid="62">09</span>
+                    </div>
+                    <div class="flex justify-between" vid="63">
+                        <span class="text-sm" vid="64">Rainy Day</span>
+                        <span class="text-sm" vid="65">10</span>
+                    </div>
+                </div>
+                
+                <div class="h-24 flex items-center justify-center" vid="66">
+                    <img src="https://images.unsplash.com/photo-1535262412227-85541e910204?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="Abstract plant visualization" class="h-full" vid="67">
+                </div>
+                
+                <div class="space-y-1 mt-4" vid="68">
+                    <div class="flex justify-between" vid="69">
+                        <span class="text-sm" vid="70">Emotional Keys</span>
+                        <span class="text-sm" vid="71">11</span>
+                    </div>
+                </div>
+                <div class="dot-marker bottom-0 left-1/2 transform -translate-x-1/2" vid="72"></div>
+            </div>
+
+            <!-- Plant 4 -->
+            <div class="plant-cell p-5 pb-16 relative" vid="73">
+                <div class="dot-marker top-0 left-1/2 transform -translate-x-1/2" vid="74"></div>
+                <span class="plant-number" vid="75">4</span>
+                <div class="space-y-1 mb-4" vid="76">
+                    <div class="flex justify-between" vid="77">
+                        <span class="text-sm" vid="78">Excited Growth</span>
+                        <span class="text-sm" vid="79">12</span>
+                    </div>
+                    <div class="flex justify-between" vid="80">
+                        <span class="text-sm" vid="81">Energy Bloom</span>
+                        <span class="text-sm" vid="82">13</span>
+                    </div>
+                </div>
+                
+                <div class="h-24 flex items-center justify-center" vid="83">
+                    <img src="https://images.unsplash.com/photo-1547891654-e66ed7ebb968?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="Abstract plant visualization" class="h-full" vid="84">
+                </div>
+                
+                <div class="space-y-1 mt-4" vid="85">
+                    <div class="flex justify-between" vid="86">
+                        <span class="text-sm" vid="87">Voice Patterns</span>
+                        <span class="text-sm" vid="88">14</span>
+                    </div>
+                </div>
+                <div class="dot-marker bottom-0 left-1/2 transform -translate-x-1/2" vid="89"></div>
+            </div>
+
+            <!-- Plant 5 -->
+            <div class="plant-cell p-5 pb-16 relative" vid="90">
+                <div class="dot-marker top-0 left-1/2 transform -translate-x-1/2" vid="91"></div>
+                <span class="plant-number" vid="92">5</span>
+                <div class="space-y-1 mb-4" vid="93">
+                    <div class="flex justify-between" vid="94">
+                        <span class="text-sm" vid="95">Anxiety Thorns</span>
+                        <span class="text-sm" vid="96">15</span>
+                    </div>
+                    <div class="flex justify-between" vid="97">
+                        <span class="text-sm" vid="98">Nervous Tendrils</span>
+                        <span class="text-sm" vid="99">16</span>
+                    </div>
+                </div>
+                
+                <div class="h-24 flex items-center justify-center" vid="100">
+                    <img src="https://images.unsplash.com/photo-1567095761054-7a02e69e5c43?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="Abstract plant visualization" class="h-full" vid="101">
+                </div>
+                
+                <div class="space-y-1 mt-4" vid="102">
+                    <div class="flex justify-between" vid="103">
+                        <span class="text-sm" vid="104">Growth Patterns</span>
+                        <span class="text-sm" vid="105">17</span>
+                    </div>
+                    <div class="flex justify-between" vid="106">
+                        <span class="text-sm" vid="107">Voice Analysis</span>
+                        <span class="text-sm" vid="108">18</span>
+                    </div>
+                </div>
+                <div class="dot-marker bottom-0 left-1/2 transform -translate-x-1/2" vid="109"></div>
+            </div>
+
+            <!-- Plant 6 -->
+            <div class="plant-cell p-5 pb-16 relative" vid="110">
+                <div class="dot-marker top-0 left-1/2 transform -translate-x-1/2" vid="111"></div>
+                <span class="plant-number" vid="112">6</span>
+                <div class="space-y-1 mb-4" vid="113">
+                    <div class="flex justify-between" vid="114">
+                        <span class="text-sm" vid="115">Contentment Leaf</span>
+                        <span class="text-sm" vid="116">19</span>
+                    </div>
+                    <div class="flex justify-between" vid="117">
+                        <span class="text-sm" vid="118">Peaceful Roots</span>
+                        <span class="text-sm" vid="119">20</span>
+                    </div>
+                </div>
+                
+                <div class="h-24 flex items-center justify-center" vid="120">
+                    <img src="https://images.unsplash.com/photo-1490822180406-880c226c150b?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=300&amp;q=80" alt="Abstract plant visualization" class="h-full" vid="121">
+                </div>
+                
+                <div class="space-y-1 mt-4" vid="122">
+                    <div class="flex justify-between" vid="123">
+                        <span class="text-sm" vid="124">Emotional Index</span>
+                        <span class="text-sm" vid="125">21</span>
+                    </div>
+                    <div class="flex justify-between" vid="126">
+                        <span class="text-sm" vid="127">Daily Growth</span>
+                        <span class="text-sm" vid="128">22</span>
+                    </div>
+                </div>
+                <div class="dot-marker bottom-0 left-1/2 transform -translate-x-1/2" vid="129"></div>
+            </div>
+        </div>
+
+        <!-- Floating Action Button -->
+        <div class="fixed bottom-8 right-8" vid="130">
+            <button class="w-14 h-14 rounded-full bg-black text-white flex items-center justify-center shadow-lg" vid="131">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="132">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" vid="133"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+</body></html>

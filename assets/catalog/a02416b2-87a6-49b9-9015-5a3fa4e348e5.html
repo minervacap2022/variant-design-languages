@@ -1,0 +1,474 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">NARRATIVE / Short Form Portfolio</title>
+    <style vid="5">
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+
+        :root {
+            --bg-canvas: #E8E8E6;
+            --paper: #FFFFFF;
+            --ink: #000000;
+            --font-main: 'Helvetica Neue', 'Inter', -apple-system, sans-serif;
+            --transition-snap: all 0.1s cubic-bezier(0.0, 0.0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none; 
+        }
+
+        body {
+            background-color: var(--bg-canvas);
+            color: var(--ink);
+            font-family: var(--font-main);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            display: flex;
+            justify-content: center;
+            padding: clamp(1rem, 4vw, 4rem);
+            min-height: 100vh;
+        }
+
+        ::selection {
+            background: var(--ink);
+            color: var(--paper);
+        }
+
+        
+        #cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 16px;
+            height: 16px;
+            background: var(--ink);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            mix-blend-mode: difference;
+            background: white;
+            transition: width 0.2s, height 0.2s;
+        }
+        
+        a:hover ~ #cursor, button:hover ~ #cursor {
+            width: 40px;
+            height: 40px;
+        }
+
+        
+        .document {
+            background-color: var(--paper);
+            width: 100%;
+            max-width: 1100px;
+            padding: clamp(2rem, 6vw, 5rem);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        
+        .geometry-block {
+            width: 100%;
+            aspect-ratio: 1 / 1.05;
+            background-color: var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem; 
+            position: relative;
+        }
+
+        .geometry-cutout {
+            width: 88%;
+            aspect-ratio: 1 / 1;
+            border-radius: 50%;
+            background-color: var(--paper);
+            position: relative;
+            overflow: hidden;
+            
+            box-shadow: inset 0 0 0 1px rgba(0,0,0,0.1);
+        }
+
+        #webgl-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        
+        .typo-header {
+            margin-bottom: 4rem;
+        }
+
+        .title-display {
+            font-size: clamp(5rem, 16vw, 15rem);
+            line-height: 0.78;
+            letter-spacing: -0.07em;
+            font-weight: 500;
+            text-transform: uppercase;
+            margin-left: -0.04em; 
+            color: var(--ink);
+        }
+
+        .title-sub {
+            font-size: clamp(1.5rem, 4.5vw, 3.5rem);
+            line-height: 1;
+            letter-spacing: -0.03em;
+            font-weight: 400;
+            text-transform: uppercase;
+            margin-top: 1rem;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        
+        .meta-footer {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            font-size: 0.8rem; 
+            line-height: 1.4;
+            border-top: 1px solid var(--ink);
+            padding-top: 1rem;
+            font-weight: 400;
+        }
+
+        .meta-col p {
+            margin-bottom: 0.2rem;
+            color: var(--ink);
+        }
+        
+        .meta-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        
+        .archive-section {
+            margin-top: 8rem;
+        }
+
+        .section-label {
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: -0.01em;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--ink);
+            padding-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .index-list {
+            list-style: none;
+            border-top: 1px solid var(--ink);
+        }
+
+        .index-row {
+            display: grid;
+            grid-template-columns: 3rem 1fr 6rem 4rem;
+            align-items: center;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid #d0d0d0;
+            text-decoration: none;
+            color: var(--ink);
+            transition: var(--transition-snap);
+            position: relative;
+        }
+
+        .index-row:hover {
+            background-color: var(--ink);
+            color: var(--paper);
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+            margin-left: -1.5rem;
+            margin-right: -1.5rem;
+            border-bottom-color: var(--ink);
+        }
+
+        .idx-num {
+            font-size: 0.8rem;
+            font-weight: 500;
+            opacity: 0.7;
+        }
+
+        .idx-title {
+            font-size: clamp(1.2rem, 2vw, 1.8rem);
+            font-weight: 500;
+            letter-spacing: -0.02em;
+        }
+
+        .idx-meta {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            text-align: right;
+            opacity: 0.8;
+        }
+
+        
+        @media (max-width: 768px) {
+            .meta-footer {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .index-row {
+                grid-template-columns: 2.5rem 1fr;
+                padding: 1.2rem 0;
+            }
+            .idx-meta {
+                display: none; 
+            }
+            .index-row:hover {
+                padding-left: 1rem;
+                padding-right: 1rem;
+                margin-left: -1rem;
+                margin-right: -1rem;
+            }
+        }
+    </style>
+</head>
+<body vid="6">
+
+    <div id="cursor" vid="7"></div>
+
+    <main class="document" vid="8">
+        
+        
+        <section class="geometry-block" vid="9">
+            <div class="geometry-cutout" vid="10">
+                <canvas id="webgl-canvas" vid="11"></canvas>
+            </div>
+        </section>
+
+        
+        <section class="typo-header" vid="12">
+            <h1 class="title-display" vid="13">FOLIO</h1>
+            <h2 class="title-sub" vid="14">
+                <span vid="15">SHORT FORM</span>
+                <span vid="16">NARRATIVES</span>
+            </h2>
+
+            <div class="meta-footer" vid="17">
+                <div class="meta-col" vid="18">
+                    <span class="meta-label" vid="19">Entrada</span>
+                    <p vid="20">Independent writer</p>
+                    <p vid="21">Speculative fiction focus</p>
+                    <p vid="22">New York, NY</p>
+                </div>
+                <div class="meta-col" vid="23">
+                    <span class="meta-label" vid="24">Funcionamento</span>
+                    <p vid="25">Available for commissions</p>
+                    <p vid="26">Publishing cycle: Q3 2024</p>
+                    <p vid="27">Literary representation via CAA</p>
+                </div>
+                <div class="meta-col" vid="28">
+                    <span class="meta-label" vid="29">Siga o FOLIO</span>
+                    <p vid="30">@narrative_archive</p>
+                    <p vid="31">hello@folio.xyz</p>
+                    <p vid="32">+1 800 555 0199</p>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="archive-section" vid="33">
+            <div class="section-label" vid="34">
+                <span vid="35">Index of Works</span>
+                <span vid="36">Vol. IV</span>
+            </div>
+            
+            <ul class="index-list" vid="37">
+                <li vid="38">
+                    <a href="#" class="index-row" vid="39">
+                        <span class="idx-num" vid="40">01</span>
+                        <span class="idx-title" vid="41">The Architecture of Silence</span>
+                        <span class="idx-meta" vid="42">1,240 W</span>
+                        <span class="idx-meta" vid="43">2024</span>
+                    </a>
+                </li>
+                <li vid="44">
+                    <a href="#" class="index-row" vid="45">
+                        <span class="idx-num" vid="46">02</span>
+                        <span class="idx-title" vid="47">Machine Empathy Protocols</span>
+                        <span class="idx-meta" vid="48">3,100 W</span>
+                        <span class="idx-meta" vid="49">2023</span>
+                    </a>
+                </li>
+                <li vid="50">
+                    <a href="#" class="index-row" vid="51">
+                        <span class="idx-num" vid="52">03</span>
+                        <span class="idx-title" vid="53">Suburban Tectonics</span>
+                        <span class="idx-meta" vid="54">850 W</span>
+                        <span class="idx-meta" vid="55">2023</span>
+                    </a>
+                </li>
+                <li vid="56">
+                    <a href="#" class="index-row" vid="57">
+                        <span class="idx-num" vid="58">04</span>
+                        <span class="idx-title" vid="59">A Catalog of Forgotten Light</span>
+                        <span class="idx-meta" vid="60">4,200 W</span>
+                        <span class="idx-meta" vid="61">2022</span>
+                    </a>
+                </li>
+                <li vid="62">
+                    <a href="#" class="index-row" vid="63">
+                        <span class="idx-num" vid="64">05</span>
+                        <span class="idx-title" vid="65">Syntax Errors in the Simulation</span>
+                        <span class="idx-meta" vid="66">1,050 W</span>
+                        <span class="idx-meta" vid="67">2022</span>
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+    </main>
+
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" vid="68"></script>
+    <script vid="69">
+        
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+        });
+
+        
+        const canvas = document.getElementById('webgl-canvas');
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        
+        
+        const scene = new THREE.Scene();
+        const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10);
+        camera.position.z = 1;
+
+        
+        let mouseX = 0;
+        let mouseY = 0;
+        let targetX = 0;
+        let targetY = 0;
+
+        document.addEventListener('mousemove', (event) => {
+            
+            const rect = canvas.getBoundingClientRect();
+            mouseX = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+            mouseY = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+        });
+
+        
+        
+        const material = new THREE.ShaderMaterial({
+            uniforms: {
+                time: { value: 0 },
+                resolution: { value: new THREE.Vector2() },
+                mouse: { value: new THREE.Vector2() }
+            },
+            vertexShader: `
+                varying vec2 vUv;
+                void main() {
+                    vUv = uv;
+                    gl_Position = vec4(position, 1.0);
+                }
+            `,
+            fragmentShader: `
+                uniform float time;
+                uniform vec2 resolution;
+                uniform vec2 mouse;
+                varying vec2 vUv;
+
+                // Basic 2D Hash
+                vec2 hash(vec2 p) {
+                    p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)));
+                    return -1.0 + 2.0 * fract(sin(p) * 43758.5453123);
+                }
+
+                // 2D Simplex Noise
+                float noise(vec2 p) {
+                    const float K1 = 0.366025404; // (sqrt(3)-1)/2;
+                    const float K2 = 0.211324865; // (3-sqrt(3))/6;
+                    vec2 i = floor(p + (p.x + p.y) * K1);
+                    vec2 a = p - i + (i.x + i.y) * K2;
+                    float m = step(a.y, a.x); 
+                    vec2 o = vec2(m, 1.0 - m);
+                    vec2 b = a - o + K2;
+                    vec2 c = a - 1.0 + 2.0 * K2;
+                    vec3 h = max(0.5 - vec3(dot(a,a), dot(b,b), dot(c,c) ), 0.0 );
+                    vec3 n = h*h*h*h*vec3( dot(a,hash(i+0.0)), dot(b,hash(i+o)), dot(c,hash(i+1.0)));
+                    return dot(n, vec3(70.0));
+                }
+
+                void main() {
+                    // Normalize pixel coordinates
+                    vec2 uv = gl_FragCoord.xy / resolution.xy;
+                    
+                    // Aspect ratio correction
+                    uv.x *= resolution.x / resolution.y;
+
+                    // Add slight mouse distortion
+                    vec2 distortedUv = uv + mouse * 0.1;
+
+                    // Generate multiple layers of noise
+                    float n = noise(distortedUv * 3.0 + time * 0.1);
+                    n += 0.5 * noise(distortedUv * 6.0 - time * 0.15);
+                    n += 0.25 * noise(distortedUv * 12.0 + time * 0.2);
+
+                    // Quantize to pure black and white (Contour lines)
+                    // Create harsh bands
+                    float lines = cos(n * 15.0);
+                    
+                    // Sharpen the lines using smoothstep for anti-aliasing but keeping it stark
+                    float fw = fwidth(lines);
+                    float starkMask = smoothstep(-fw, fw, lines - 0.5);
+
+                    // Colors: Pure Black and Pure White
+                    vec3 color = mix(vec3(0.0), vec3(1.0), starkMask);
+
+                    gl_FragColor = vec4(color, 1.0);
+                }
+            `
+        });
+
+        
+        const plane = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
+        scene.add(plane);
+
+        
+        function resizeCanvasToDisplaySize() {
+            const width = canvas.clientWidth;
+            const height = canvas.clientHeight;
+            if (canvas.width !== width || canvas.height !== height) {
+                renderer.setSize(width, height, false);
+                material.uniforms.resolution.value.set(width, height);
+            }
+        }
+
+        
+        function animate(time) {
+            requestAnimationFrame(animate);
+
+            resizeCanvasToDisplaySize();
+
+            
+            targetX = mouseX * 0.5;
+            targetY = mouseY * 0.5;
+            material.uniforms.mouse.value.x += (targetX - material.uniforms.mouse.value.x) * 0.05;
+            material.uniforms.mouse.value.y += (targetY - material.uniforms.mouse.value.y) * 0.05;
+
+            material.uniforms.time.value = time * 0.001;
+            
+            renderer.render(scene, camera);
+        }
+
+        requestAnimationFrame(animate);
+    </script>
+
+</body></html>

@@ -1,0 +1,363 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">Suspension Telemetry</title>
+    <style vid="5">
+        :root {
+            --bg-color: #F2F1ED;
+            --text-color: #111111;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: var(--bg-color);
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        #canvas-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .ui-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 24px;
+            mix-blend-mode: multiply; 
+        }
+
+        .ui-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            width: 100%;
+        }
+
+        .ui-top {
+            align-items: flex-start;
+        }
+
+        .data-label {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--text-color);
+            line-height: 1;
+        }
+
+        .data-label span {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .center-label {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        
+        .telemetry-data::after {
+            content: '00.000';
+            display: inline-block;
+            min-width: 45px;
+            animation: dataTick 0.5s infinite alternate;
+        }
+
+        @keyframes dataTick {
+            0% { opacity: 0.8; }
+            100% { opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .ui-layer {
+                padding: 16px;
+            }
+            .data-label {
+                font-size: 9px;
+            }
+        }
+    </style>
+    
+    <script type="importmap" vid="6">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body vid="7">
+
+    <div id="canvas-container" vid="8"></div>
+
+    <div class="ui-layer" vid="9">
+        <div class="ui-row ui-top" vid="10">
+            <div class="data-label" vid="11">
+                <span vid="12">V-COORD</span>
+                <span class="telemetry-data" id="coord-x" vid="13"></span>
+            </div>
+            <div class="data-label" style="text-align: right;" vid="14">
+                <span vid="15">STATUS</span>
+                <span vid="16">NOMINAL</span>
+            </div>
+        </div>
+
+        <div class="ui-row" vid="17">
+            <div class="data-label" vid="18">SYS.59</div>
+            <div class="data-label center-label" vid="19">TELEMETRY</div>
+            <div class="data-label" vid="20">2024</div>
+        </div>
+    </div>
+
+    <script type="module" vid="21">
+        import * as THREE from 'three';
+        import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+        import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+        import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+
+        
+        const container = document.getElementById('canvas-container');
+        const scene = new THREE.Scene();
+        
+        scene.background = new THREE.Color(0xF2F1ED);
+        scene.fog = new THREE.Fog(0xF2F1ED, 10, 80); 
+
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: false }); 
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
+
+        
+        
+        
+        function createGradientTexture() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 2048; 
+            canvas.height = 16;
+            const context = canvas.getContext('2d');
+            
+            const gradient = context.createLinearGradient(0, 0, canvas.width, 0);
+            
+            
+            gradient.addColorStop(0.00, '#1a9c3e'); 
+            gradient.addColorStop(0.05, '#e6c100'); 
+            gradient.addColorStop(0.15, '#008b9b'); 
+            gradient.addColorStop(0.20, '#005bbc'); 
+            gradient.addColorStop(0.30, '#ea001b'); 
+            gradient.addColorStop(0.35, '#4d22a8'); 
+            gradient.addColorStop(0.40, '#1054d4'); 
+            gradient.addColorStop(0.50, '#f25b80'); 
+            gradient.addColorStop(0.55, '#f4a1bb'); 
+            gradient.addColorStop(0.65, '#ff7a00'); 
+            gradient.addColorStop(0.70, '#e31418'); 
+            gradient.addColorStop(0.80, '#008a3d'); 
+            gradient.addColorStop(0.85, '#6e5a31'); 
+            gradient.addColorStop(0.90, '#d91e18'); 
+            gradient.addColorStop(1.00, '#1a9c3e'); 
+
+            context.fillStyle = gradient;
+            context.fillRect(0, 0, canvas.width, canvas.height);
+
+            const texture = new THREE.CanvasTexture(canvas);
+            
+            texture.wrapS = THREE.RepeatWrapping;
+            texture.wrapT = THREE.RepeatWrapping;
+            return texture;
+        }
+
+        const gradientTexture = createGradientTexture();
+
+        
+        
+        const numPoints = 200;
+        const curvePoints = [];
+        let currentPoint = new THREE.Vector3(0, 0, 0);
+        
+        for (let i = 0; i < numPoints; i++) {
+            
+            
+            const angle = i * 0.5;
+            const radius = 15;
+            const x = Math.sin(angle) * radius * (Math.sin(i * 0.1) * 0.5 + 0.5);
+            const y = Math.cos(angle * 0.8) * (radius * 0.6);
+            const z = i * -8; 
+            
+            curvePoints.push(new THREE.Vector3(x, y, z));
+        }
+
+        
+        const curve = new THREE.CatmullRomCurve3(curvePoints);
+        curve.closed = false;
+
+        
+        const geometry = new THREE.TubeGeometry(curve, 1000, 3.5, 32, false);
+
+        
+        const material = new THREE.MeshStandardMaterial({
+            map: gradientTexture,
+            roughness: 0.8, 
+            metalness: 0.1,
+            side: THREE.DoubleSide
+        });
+
+        const tube = new THREE.Mesh(geometry, material);
+        scene.add(tube);
+
+        
+        const uvs = geometry.attributes.uv;
+        for (let i = 0; i < uvs.count; i++) {
+            
+            uvs.setX(i, uvs.getX(i) * 15); 
+        }
+
+        
+        
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+        scene.add(ambientLight);
+
+        const directionalLight = new THREE.DirectionalLight(0xffffff, 1.2);
+        directionalLight.position.set(10, 20, 10);
+        scene.add(directionalLight);
+
+        
+        
+        
+        const composer = new EffectComposer(renderer);
+        const renderPass = new RenderPass(scene, camera);
+        composer.addPass(renderPass);
+
+        const GrainShader = {
+            uniforms: {
+                "tDiffuse": { value: null },
+                "amount":   { value: 0.08 }, 
+                "time":     { value: 0.0 }
+            },
+            vertexShader: `
+                varying vec2 vUv;
+                void main() {
+                    vUv = uv;
+                    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+                }
+            `,
+            fragmentShader: `
+                uniform sampler2D tDiffuse;
+                uniform float amount;
+                uniform float time;
+                varying vec2 vUv;
+
+                // PRNG function
+                float random(vec2 p) {
+                    vec2 K1 = vec2(
+                        23.14069263277926,  // e^pi (Gelfond's constant)
+                        2.665144142690225 // 2^sqrt(2) (Gelfond-Schneider constant)
+                    );
+                    return fract(cos(dot(p,K1)) * 12345.6789);
+                }
+
+                void main() {
+                    vec4 color = texture2D(tDiffuse, vUv);
+                    
+                    // Create noise based on UV and time to make it dynamic (film grain)
+                    vec2 uvRandom = vUv + vec2(time * 0.1, time * 0.1);
+                    float noise = random(uvRandom) * amount;
+                    
+                    // Apply noise primarily by darkening, simulating ink/print texture
+                    // Subtle chromatic shifting in the noise adds to the tactile feel
+                    color.r -= noise * 0.9;
+                    color.g -= noise * 1.1;
+                    color.b -= noise * 1.0;
+                    
+                    gl_FragColor = color;
+                }
+            `
+        };
+
+        const grainPass = new ShaderPass(GrainShader);
+        composer.addPass(grainPass);
+
+        
+        let progress = 0;
+        const speed = 0.0005; 
+        const clock = new THREE.Clock();
+
+        
+        const coordElement = document.getElementById('coord-x');
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            const elapsedTime = clock.getElapsedTime();
+
+            
+            progress += speed;
+            if (progress >= 1) progress = 0; 
+            
+            
+            const safeProgress = (progress * 0.9) % 1; 
+
+            
+            const camPos = curve.getPointAt(safeProgress);
+            camera.position.copy(camPos);
+
+            
+            const lookAtProgress = (safeProgress + 0.01) % 1;
+            const lookAtPos = curve.getPointAt(lookAtProgress);
+            
+            
+            const tangent = curve.getTangentAt(safeProgress);
+            const axis = new THREE.Vector3(0, 1, 0); 
+            const quaternion = new THREE.Quaternion().setFromUnitVectors(axis, tangent);
+            
+            camera.lookAt(lookAtPos);
+
+            
+            grainPass.uniforms["time"].value = elapsedTime;
+
+            
+            if(Math.floor(elapsedTime * 10) % 2 === 0) {
+                coordElement.innerText = camPos.z.toFixed(3);
+            }
+
+            composer.render();
+        }
+
+        animate();
+
+        
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            composer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+    </script>
+
+</body></html>

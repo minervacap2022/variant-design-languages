@@ -1,0 +1,512 @@
+<html vid="0"><head vid="1">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;600&amp;family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet" vid="3">
+    <script src="https://unpkg.com/phosphor-icons" vid="4"></script>
+    <style vid="5">
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Noto Serif JP', serif;
+            background-color: #F9F8F4;
+            color: #2D2D2D;
+            user-select: none;
+        }
+        .font-ui {
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0.15em;
+        }
+        .grid-bg {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+        }
+        ::-webkit-scrollbar { width: 0px; background: transparent; }
+        .paper-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
+        }
+        .polaroid-shadow {
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -2px rgba(0,0,0,0.04);
+        }
+        .writing-vertical {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+        .board-item {
+            position: absolute;
+            cursor: grab;
+            transition: box-shadow 0.2s ease;
+            touch-action: none;
+        }
+        .board-item:active {
+            cursor: grabbing;
+        }
+        .board-item.is-dragging {
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15) !important;
+            z-index: 1000 !important;
+            cursor: grabbing;
+        }
+        .board-item.is-selected {
+            outline: 1.5px solid rgba(74,158,142,0.5);
+            outline-offset: 3px;
+        }
+        .rotate-handle {
+            position: absolute;
+            bottom: -28px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 24px;
+            height: 24px;
+            background: white;
+            border: 1.5px solid rgba(74,158,142,0.6);
+            border-radius: 50%;
+            cursor: crosshair;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.15s ease;
+            z-index: 10;
+        }
+        .board-item.is-selected .rotate-handle {
+            opacity: 1;
+        }
+        .rotate-handle svg {
+            pointer-events: none;
+        }
+        .context-hint {
+            position: absolute;
+            bottom: -44px;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            font-family: 'Inter', sans-serif;
+            font-size: 9px;
+            letter-spacing: 0.12em;
+            color: rgba(74,158,142,0.8);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.15s ease;
+        }
+        .board-item.is-selected .context-hint {
+            opacity: 1;
+        }
+        .resize-handle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: white;
+            border: 1.5px solid rgba(74,158,142,0.6);
+            border-radius: 2px;
+            opacity: 0;
+            transition: opacity 0.15s ease;
+            z-index: 10;
+        }
+        .resize-handle.se { bottom: -5px; right: -5px; cursor: se-resize; }
+        .resize-handle.sw { bottom: -5px; left: -5px; cursor: sw-resize; }
+        .resize-handle.ne { top: -5px; right: -5px; cursor: ne-resize; }
+        .resize-handle.nw { top: -5px; left: -5px; cursor: nw-resize; }
+        .board-item.is-selected .resize-handle {
+            opacity: 1;
+        }
+    
+        body {
+            font-family: 'Noto Serif JP', serif;
+            background-color: #F9F8F4;
+            color: #2D2D2D;
+        }
+        .font-ui {
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0.15em;
+        }
+        .grid-bg {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+        }
+        
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+        .paper-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+        .polaroid-shadow {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+        }
+        .writing-vertical {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+    </style>
+
+  <style type="text/css">
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{border:0 solid #e5e7eb;box-sizing:border-box}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-tap-highlight-color:transparent}body{line-height:inherit;margin:0}hr{border-top-width:1px;color:inherit;height:0}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-size:1em;font-variation-settings:normal}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-collapse:collapse;border-color:inherit;text-indent:0}button,input,optgroup,select,textarea{color:inherit;font-family:inherit;font-feature-settings:inherit;font-size:100%;font-variation-settings:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{color:#9ca3af;opacity:1}input::placeholder,textarea::placeholder{color:#9ca3af;opacity:1}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{height:auto;max-width:100%}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.-top-2{top:-.5rem}.bottom-0{bottom:0}.bottom-12{bottom:3rem}.left-0{left:0}.left-1\/2{left:50%}.right-0{right:0}.right-8{right:2rem}.top-0{top:0}.top-1\/2{top:50%}.z-0{z-index:0}.z-10{z-index:10}.z-20{z-index:20}.z-50{z-index:50}.mx-1{margin-left:.25rem;margin-right:.25rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-6{margin-bottom:1.5rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-4{margin-top:1rem}.flex{display:flex}.inline-flex{display:inline-flex}.aspect-\[4\/5\]{aspect-ratio:4/5}.aspect-square{aspect-ratio:1/1}.h-0\.5{height:.125rem}.h-1{height:.25rem}.h-1\.5{height:.375rem}.h-1\/2{height:50%}.h-10{height:2.5rem}.h-16{height:4rem}.h-2{height:.5rem}.h-24{height:6rem}.h-4{height:1rem}.h-8{height:2rem}.h-\[320px\]{height:320px}.h-full{height:100%}.h-screen{height:100vh}.w-1{width:.25rem}.w-1\.5{width:.375rem}.w-1\/3{width:33.333333%}.w-12{width:3rem}.w-16{width:4rem}.w-2{width:.5rem}.w-24{width:6rem}.w-4{width:1rem}.w-8{width:2rem}.w-\[180px\]{width:180px}.w-\[200px\]{width:200px}.w-\[220px\]{width:220px}.w-\[240px\]{width:240px}.w-\[260px\]{width:260px}.w-\[380px\]{width:380px}.w-full{width:100%}.w-screen{width:100vw}.flex-1{flex:1 1 0%}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}.rotate-1{--tw-rotate:1deg}.rotate-1,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.resize{resize:both}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-2{gap:.5rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-y-12>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(3rem*var(--tw-space-y-reverse));margin-top:calc(3rem*(1 - var(--tw-space-y-reverse)))}.space-y-8>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(2rem*var(--tw-space-y-reverse));margin-top:calc(2rem*(1 - var(--tw-space-y-reverse)))}.overflow-hidden{overflow:hidden}.rounded{border-radius:.25rem}.rounded-full{border-radius:9999px}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-\[\#4a9e8e\]{--tw-border-opacity:1;border-color:rgb(74 158 142/var(--tw-border-opacity,1))}.border-\[\#4a9e8e\]\/30{border-color:rgba(74,158,142,.3)}.border-black\/5{border-color:rgba(0,0,0,.05)}.border-gray-100{--tw-border-opacity:1;border-color:rgb(243 244 246/var(--tw-border-opacity,1))}.border-gray-400{--tw-border-opacity:1;border-color:rgb(156 163 175/var(--tw-border-opacity,1))}.border-white\/60{border-color:hsla(0,0%,100%,.6)}.bg-\[\#4a9e8e\]{--tw-bg-opacity:1;background-color:rgb(74 158 142/var(--tw-bg-opacity,1))}.bg-\[\#C0B090\]\/40{background-color:hsla(40,28%,66%,.4)}.bg-\[\#E5D5A0\]{--tw-bg-opacity:1;background-color:rgb(229 213 160/var(--tw-bg-opacity,1))}.bg-\[\#F9F8F4\]{--tw-bg-opacity:1;background-color:rgb(249 248 244/var(--tw-bg-opacity,1))}.bg-\[\#F9F8F4\]\/80{background-color:hsla(48,29%,97%,.8)}.bg-\[\#FFF9E6\]{--tw-bg-opacity:1;background-color:rgb(255 249 230/var(--tw-bg-opacity,1))}.bg-\[\#FFFBE0\]{--tw-bg-opacity:1;background-color:rgb(255 251 224/var(--tw-bg-opacity,1))}.bg-\[\#FFFDF2\]{--tw-bg-opacity:1;background-color:rgb(255 253 242/var(--tw-bg-opacity,1))}.bg-\[\#ffecd1\]{--tw-bg-opacity:1;background-color:rgb(255 236 209/var(--tw-bg-opacity,1))}.bg-gray-100{--tw-bg-opacity:1;background-color:rgb(243 244 246/var(--tw-bg-opacity,1))}.bg-gray-200{--tw-bg-opacity:1;background-color:rgb(229 231 235/var(--tw-bg-opacity,1))}.bg-gray-300{--tw-bg-opacity:1;background-color:rgb(209 213 219/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/30{background-color:hsla(0,0%,100%,.3)}.bg-white\/50{background-color:hsla(0,0%,100%,.5)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.bg-gradient-to-t{background-image:linear-gradient(to top,var(--tw-gradient-stops))}.bg-gradient-to-tl{background-image:linear-gradient(to top left,var(--tw-gradient-stops))}.from-\[\#4a9e8e\]\/20{--tw-gradient-from:rgba(74,158,142,.2) var(--tw-gradient-from-position);--tw-gradient-to:rgba(74,158,142,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-\[\#7c9a92\]{--tw-gradient-from:#7c9a92 var(--tw-gradient-from-position);--tw-gradient-to:rgba(124,154,146,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-\[\#d4a883\]{--tw-gradient-from:#d4a883 var(--tw-gradient-from-position);--tw-gradient-to:hsla(27,49%,67%,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-white{--tw-gradient-from:#fff var(--tw-gradient-from-position);--tw-gradient-to:hsla(0,0%,100%,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.via-\[\#a3b8b2\]{--tw-gradient-to:rgba(163,184,178,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#a3b8b2 var(--tw-gradient-via-position),var(--tw-gradient-to)}.via-\[\#e8d5c4\]{--tw-gradient-to:hsla(28,44%,84%,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),#e8d5c4 var(--tw-gradient-via-position),var(--tw-gradient-to)}.to-\[\#c7bca5\]{--tw-gradient-to:#c7bca5 var(--tw-gradient-to-position)}.to-\[\#cbdad7\]{--tw-gradient-to:#cbdad7 var(--tw-gradient-to-position)}.to-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position)}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-bottom:.125rem;padding-top:.125rem}.py-1\.5{padding-bottom:.375rem;padding-top:.375rem}.py-6{padding-bottom:1.5rem;padding-top:1.5rem}.pb-0\.5{padding-bottom:.125rem}.pb-2{padding-bottom:.5rem}.pb-6{padding-bottom:1.5rem}.pb-8{padding-bottom:2rem}.text-center{text-align:center}.font-serif{font-family:ui-serif,Georgia,Cambria,Times New Roman,Times,serif}.text-\[10px\]{font-size:10px}.text-\[13px\]{font-size:13px}.text-\[9px\]{font-size:9px}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-\[400\]{font-weight:400}.font-bold{font-weight:700}.font-medium{font-weight:500}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-8{line-height:2rem}.leading-loose{line-height:2}.leading-relaxed{line-height:1.625}.tracking-\[0\.2em\]{letter-spacing:.2em}.tracking-\[0\.3em\]{letter-spacing:.3em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-\[\#4a9e8e\]{--tw-text-opacity:1;color:rgb(74 158 142/var(--tw-text-opacity,1))}.text-gray-300{--tw-text-opacity:1;color:rgb(209 213 219/var(--tw-text-opacity,1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175/var(--tw-text-opacity,1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128/var(--tw-text-opacity,1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81/var(--tw-text-opacity,1))}.text-gray-800{--tw-text-opacity:1;color:rgb(31 41 55/var(--tw-text-opacity,1))}.opacity-40{opacity:.4}.opacity-50{opacity:.5}.opacity-60{opacity:.6}.opacity-80{opacity:.8}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline{outline-style:solid}.blur-xl{--tw-blur:blur(24px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-duration:.15s;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-colors{transition-duration:.15s;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-opacity{transition-duration:.15s;transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1)}.selection\:bg-\[\#4a9e8e\] ::-moz-selection{--tw-bg-opacity:1;background-color:rgb(74 158 142/var(--tw-bg-opacity,1))}.selection\:bg-\[\#4a9e8e\] ::selection{--tw-bg-opacity:1;background-color:rgb(74 158 142/var(--tw-bg-opacity,1))}.selection\:text-white ::-moz-selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:text-white ::selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:bg-\[\#4a9e8e\]::-moz-selection{--tw-bg-opacity:1;background-color:rgb(74 158 142/var(--tw-bg-opacity,1))}.selection\:bg-\[\#4a9e8e\]::selection{--tw-bg-opacity:1;background-color:rgb(74 158 142/var(--tw-bg-opacity,1))}.selection\:text-white::-moz-selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:text-white::selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:bg-black\/5:hover{background-color:rgba(0,0,0,.05)}.hover\:text-\[\#4a9e8e\]:hover{--tw-text-opacity:1;color:rgb(74 158 142/var(--tw-text-opacity,1))}.hover\:text-gray-600:hover{--tw-text-opacity:1;color:rgb(75 85 99/var(--tw-text-opacity,1))}.hover\:opacity-100:hover{opacity:1}.group:hover .group-hover\:text-\[\#4a9e8e\]{--tw-text-opacity:1;color:rgb(74 158 142/var(--tw-text-opacity,1))}* {
+      -ms-overflow-style: none !important;
+      scrollbar-width: none !important;
+    }
+    
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+  </style></head>
+<body class="w-screen h-screen overflow-hidden flex selection:bg-[#4a9e8e] selection:text-white" vid="6">
+
+    
+    <aside class="w-12 h-full border-r border-black/5 flex flex-col items-center py-6 bg-[#F9F8F4] z-20" vid="7">
+        <div class="h-full flex flex-col justify-between items-center text-[10px] text-gray-400 font-ui font-medium" vid="8">
+            <div class="space-y-12 flex flex-col items-center" vid="9">
+                <span class="writing-vertical tracking-[0.3em] cursor-pointer hover:text-gray-600 transition-colors" vid="10">REF.04</span>
+                <span class="writing-vertical tracking-[0.3em] cursor-pointer hover:text-gray-600 transition-colors" vid="11">01</span>
+                <span class="writing-vertical tracking-[0.3em] cursor-pointer hover:text-gray-600 transition-colors" vid="12">02</span>
+            </div>
+            
+            <div class="space-y-8 flex flex-col items-center" vid="13">
+                 <div class="w-1 h-1 bg-gray-300 rounded-full" vid="14"></div>
+                 <div class="w-1 h-1 bg-gray-300 rounded-full" vid="15"></div>
+            </div>
+        </div>
+    </aside>
+
+    
+    <main class="flex-1 flex flex-col h-full relative" vid="16">
+        
+        <div class="absolute inset-0 grid-bg opacity-60 pointer-events-none z-0" vid="17"></div>
+
+        
+        <header class="h-16 border-b border-black/5 flex items-center justify-between px-8 bg-[#F9F8F4]/80 backdrop-blur-sm z-10 sticky top-0" vid="18">
+            <div class="flex items-center gap-4" vid="19">
+                <h1 class="font-ui text-[10px] uppercase text-gray-500 tracking-[0.2em]" vid="20">Oryzae / Board</h1>
+            </div>
+
+            <nav class="flex items-center gap-8" vid="21">
+                <button class="font-ui text-[10px] text-gray-400 hover:text-gray-600 transition-colors uppercase" vid="22">今日</button>
+                <button class="font-ui text-[10px] text-gray-800 font-bold border-b border-[#4a9e8e] pb-0.5 uppercase" vid="23">今週</button>
+                <button class="font-ui text-[10px] text-gray-400 hover:text-gray-600 transition-colors uppercase" vid="24">今月</button>
+                <button class="font-ui text-[10px] text-gray-400 hover:text-gray-600 transition-colors uppercase" vid="25">半年</button>
+                <button class="font-ui text-[10px] text-gray-400 hover:text-gray-600 transition-colors uppercase" vid="26">今年</button>
+            </nav>
+
+            <div class="flex items-center gap-4" vid="27">
+                <button class="flex items-center gap-2 px-3 py-1.5 rounded-full hover:bg-black/5 transition-colors group" vid="28">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 256 256" fill="currentColor" class="text-gray-400 group-hover:text-[#4a9e8e]" vid="29">
+                        <path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,176H48V48H208V208ZM160,80a20,20,0,1,1-20,20A20,20,0,0,1,160,80Zm-32,56,26.34,26.34a8,8,0,0,1-11.31,11.32L128,159.31l-26.34,26.35a8,8,0,0,1-11.32-11.32L116.69,148.69a8,8,0,0,1,11.31,0Zm72,40H56a8,8,0,0,1,0-16H200a8,8,0,0,1,0,16Z" opacity="0.2" vid="30"></path>
+                        <path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z" vid="31"></path>
+                    </svg>
+                    <span class="font-ui text-[10px] text-gray-500 uppercase tracking-widest" vid="32">写真</span>
+                </button>
+                <button class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-black/5 transition-colors text-gray-400 hover:text-[#4a9e8e]" vid="33">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" vid="34">
+                        <path d="M247.31,124.76c-.35-.79-8.82-19.58-27.65-38.41C194.57,61.26,162.88,48,128,48S61.43,61.26,36.34,86.35C17.51,105.18,9,124,8.69,124.76a8,8,0,0,0,0,6.5c.35.79,8.82,19.57,27.65,38.4C61.43,194.74,93.12,208,128,208s66.57-13.26,91.66-38.34c18.83-18.83,27.3-37.61,27.65-38.4A8,8,0,0,0,247.31,124.76ZM128,192c-30.78,0-57.67-11.19-79.93-33.25A133.47,133.47,0,0,1,25,128,133.33,133.33,0,0,1,48.07,97.25C70.33,75.19,97.22,64,128,64s57.67,11.19,79.93,33.25A133.46,133.46,0,0,1,231.05,128C219.88,147.2,192.68,192,128,192Zm0-112a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Z" vid="35"></path>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        
+        <div class="flex-1 relative overflow-hidden p-8 z-0" id="board-canvas" vid="36">
+            
+            
+            <div class="board-item w-[240px] bg-[#FFFBE0] p-6 paper-shadow" id="item-1" data-x="80" data-y="60" data-r="-2" style="left:80px;top:60px;transform:rotate(-2deg);" vid="37">
+                <div class="h-0.5 bg-black/8 mb-3" vid="38"></div>
+                <p class="text-sm leading-relaxed text-gray-700 font-[400]" vid="39">
+                    朝の光の中でコーヒーを淹れる時間、通り過ぎる風の冷たさを感じる瞬間——そこに、静かな豊かさがある。
+                </p>
+            </div>
+
+            
+            <div class="board-item w-[260px] bg-[#FFFDF2] p-6 paper-shadow" id="item-2" data-x="340" data-y="270" data-r="3" style="left:340px;top:270px;transform:rotate(3deg);" vid="40">
+                <div class="flex justify-between items-start mb-3" vid="41">
+                    <div class="w-2 h-2 rounded-full bg-[#E5D5A0]" vid="42"></div>
+                    <span class="inline-flex items-center gap-1 text-[9px] text-[#4a9e8e] font-ui border border-[#4a9e8e]/30 px-1.5 py-0.5 rounded uppercase tracking-wider bg-white/50" vid="43">
+                        <span class="text-[10px]" vid="44">✦</span> スニペット化
+                    </span>
+                </div>
+                <p class="text-sm leading-relaxed text-gray-800 font-[400]" vid="45">
+                    問いとは、答えを求めるためではなく、自分の内側を照らすための光かもしれない。
+                </p>
+            </div>
+
+            
+            <div class="board-item w-[220px] bg-[#FFF9E6] p-5 paper-shadow" id="item-3" data-x="520" data-y="440" data-r="-1" style="left:520px;top:440px;transform:rotate(-1deg);" vid="46">
+                <div class="absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-[#C0B090]/40 border border-white/60 shadow-sm" vid="47"></div>
+                <p class="text-xs leading-loose text-gray-700 mt-2 font-[400]" vid="48">
+                    発酵は待つことを教えてくれる。焦らず、ただそこにいることの意味。
+                </p>
+            </div>
+
+            
+            <div class="board-item w-[380px] h-[320px] bg-white p-8 paper-shadow overflow-hidden" id="item-4" data-x="760" data-y="80" data-r="1" style="left:760px;top:80px;transform:rotate(1deg);" vid="49">
+                <div class="flex justify-between items-center mb-6 border-b border-gray-100 pb-2" vid="50">
+                    <span class="font-ui text-[9px] text-gray-400 tracking-widest uppercase" vid="51">Entry 2025.01.14</span>
+                    <div class="w-1 h-1 rounded-full bg-[#4a9e8e]" vid="52"></div>
+                </div>
+                <div class="prose prose-sm font-serif" vid="53">
+                    <p class="text-gray-800 leading-8 text-[13px]" vid="54">
+                        吾輩は猫である。名前はまだ無い。<br vid="55"><br vid="56">
+                        どこで生れたかとんと見当がつかぬ。何でも薄暗いじめじめした所でニャーニャー泣いていた事だけは記憶している。吾輩はここで始めて人間というものを見た。しかもあとで聞くとそれは書生という人間中で一番獰悪な種族であったそうだ。
+                    </p>
+                    <p class="text-gray-800 leading-8 text-[13px] mt-4 opacity-80" vid="57">
+                        この書生というのは時々我々を捕えて煮て食うという話である。しかしその当時は何という考もなかったから別段恐しいとも思わなかった。ただ彼の掌に載せられてスーと持ち上げられた時何だかフワフワした感じがあったばかりである。
+                    </p>
+                </div>
+                
+                <div class="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-white to-transparent" vid="58"></div>
+            </div>
+
+            
+            <div class="board-item w-[200px] bg-white p-3 pb-8 polaroid-shadow" id="item-5" data-x="160" data-y="430" data-r="-3" style="left:160px;top:430px;transform:rotate(-3deg);" vid="59">
+                <div class="w-full aspect-square bg-gray-100 overflow-hidden mb-2 relative" vid="60">
+                    
+                    <div class="w-full h-full absolute inset-0 bg-gradient-to-br from-[#d4a883] via-[#e8d5c4] to-[#c7bca5] opacity-50" vid="61"></div>
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 rounded-full bg-[#ffecd1] blur-xl opacity-60" vid="62"></div>
+                </div>
+                <p class="font-handwriting text-center text-xs text-gray-400 font-serif italic mt-2 transform rotate-1" vid="63">Morning light</p>
+            </div>
+
+            
+            <div class="board-item w-[180px] bg-white p-2.5 pb-6 polaroid-shadow" id="item-6" data-x="580" data-y="90" data-r="6" style="left:580px;top:90px;transform:rotate(6deg);" vid="64">
+                <div class="w-full aspect-[4/5] bg-gray-100 overflow-hidden mb-2 relative" vid="65">
+                    
+                    <div class="w-full h-full absolute inset-0 bg-gradient-to-tl from-[#7c9a92] via-[#a3b8b2] to-[#cbdad7] opacity-40" vid="66"></div>
+                    <div class="absolute bottom-0 right-0 w-full h-1/2 bg-gradient-to-t from-[#4a9e8e]/20 to-transparent" vid="67"></div>
+                </div>
+                 <p class="font-handwriting text-center text-xs text-gray-400 font-serif italic mt-1" vid="68">Rainy afternoon</p>
+            </div>
+
+            
+            <div class="absolute bottom-12 right-8 opacity-40 hover:opacity-100 transition-opacity cursor-pointer group z-50" vid="69">
+                <div class="border border-dashed border-gray-400 rounded p-2 flex items-center gap-2 bg-white/30 backdrop-blur-sm" vid="70">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 256 256" fill="currentColor" class="text-gray-500" vid="71">
+                        <path d="M228.44,53.34l-96-32a8,8,0,0,0-5,0l-96,32A8,8,0,0,0,24,60.94V132c0,45.52,31.78,84.69,76.6,102.6a8,8,0,0,0,6.08,0C152.22,216.69,184,177.52,184,132V93.59L88,143.23V156a8,8,0,0,0,16,0V152l126.83-65.6A8,8,0,0,0,228.44,53.34ZM168,132c0,37.11-25.26,69.57-64,85.66-38.74-16.09-64-48.55-64-85.66V66.24L104,44.91V134.93l-4.7,2.43a8,8,0,1,0,7.38,14.24l61.32-31.71Zm56.44-53.5L200,91.17V132c0,27.05-13,53.2-34.13,73.08a8,8,0,1,0,11,11.66C202.94,193.18,216,163.66,216,132V60.94A8,8,0,0,0,224.44,78.5Z" vid="72"></path>
+                    </svg>
+                    <span class="text-[10px] font-ui text-gray-500 uppercase tracking-wider" vid="73">1件 非表示</span>
+                </div>
+            </div>
+
+        </div>
+
+        
+        <footer class="h-10 border-t border-black/5 bg-[#F9F8F4] flex items-center justify-between px-6 z-20" vid="74">
+            <div class="flex items-center gap-6" vid="75">
+                <div class="flex items-center gap-2 text-[9px] text-gray-400 font-ui uppercase tracking-widest cursor-pointer hover:text-gray-600" vid="76">
+                    <div class="w-1.5 h-1.5 rounded-full bg-gray-300" vid="77"></div>
+                    Save
+                </div>
+                <div class="flex items-center gap-2 text-[9px] text-gray-400 font-ui uppercase tracking-widest cursor-pointer hover:text-gray-600" vid="78">
+                    Board
+                </div>
+            </div>
+
+            <div class="flex-1 flex justify-center" vid="79">
+                <div class="h-0.5 w-16 bg-gray-200 rounded-full overflow-hidden" vid="80">
+                    <div class="h-full w-1/3 bg-[#4a9e8e]" vid="81"></div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-4" vid="82">
+                <span class="text-[9px] text-gray-400 font-ui uppercase tracking-widest" vid="83">
+                    スニペット 3 <span class="text-gray-300 mx-1" vid="84">/</span> エントリ 1 <span class="text-gray-300 mx-1" vid="85">/</span> 写真 2
+                </span>
+            </div>
+        </footer>
+    </main>
+
+<script vid="86">
+(function() {
+    const canvas = document.getElementById('board-canvas');
+    let selected = null;
+    let dragState = null;
+    let rotateState = null;
+    let zCounter = 100;
+
+    function getItemState(el) {
+        return {
+            x: parseFloat(el.dataset.x) || 0,
+            y: parseFloat(el.dataset.y) || 0,
+            r: parseFloat(el.dataset.r) || 0
+        };
+    }
+
+    function applyTransform(el, x, y, r) {
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+        el.style.transform = 'rotate(' + r + 'deg)';
+        el.dataset.x = x;
+        el.dataset.y = y;
+        el.dataset.r = r;
+    }
+
+    function selectItem(el) {
+        if (selected && selected !== el) {
+            selected.classList.remove('is-selected');
+        }
+        selected = el;
+        if (el) {
+            el.classList.add('is-selected');
+            el.style.zIndex = ++zCounter;
+        }
+    }
+
+    function deselect() {
+        if (selected) {
+            selected.classList.remove('is-selected');
+            selected = null;
+        }
+    }
+
+    // Add rotate handle, resize handles + hint to each board item
+    document.querySelectorAll('.board-item').forEach(function(item) {
+        // Store initial dimensions
+        var initW = item.offsetWidth || parseInt(item.style.width) || 200;
+        var initH = item.offsetHeight || parseInt(item.style.height) || 150;
+        item.dataset.w = initW;
+        item.dataset.h = initH;
+
+        var handle = document.createElement('div');
+        handle.className = 'rotate-handle';
+        handle.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#4a9e8e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 .49-3.51"></path></svg>';
+        item.appendChild(handle);
+
+        ['se','sw','ne','nw'].forEach(function(dir) {
+            var rh = document.createElement('div');
+            rh.className = 'resize-handle ' + dir;
+            rh.dataset.dir = dir;
+            item.appendChild(rh);
+        });
+
+        var hint = document.createElement('div');
+        hint.className = 'context-hint';
+        hint.textContent = 'MOVE  ·  ↻ ROTATE  ·  ⌟ RESIZE';
+        item.appendChild(hint);
+    });
+
+    let resizeState = null;
+    const MIN_SIZE = 120;
+
+    // Pointer events on canvas items
+    canvas.addEventListener('pointerdown', function(e) {
+        var item = e.target.closest('.board-item');
+        if (!item) { deselect(); return; }
+
+        var rotHandle = e.target.closest('.rotate-handle');
+        var resHandle = e.target.closest('.resize-handle');
+
+        e.preventDefault();
+        selectItem(item);
+
+        var state = getItemState(item);
+        var canvasRect = canvas.getBoundingClientRect();
+
+        if (rotHandle) {
+            var cx = item.offsetLeft + item.offsetWidth / 2;
+            var cy = item.offsetTop + item.offsetHeight / 2;
+            rotateState = {
+                item: item, cx: cx, cy: cy,
+                startAngle: state.r,
+                startPointerAngle: Math.atan2(
+                    e.clientY - canvasRect.top - cy,
+                    e.clientX - canvasRect.left - cx
+                ) * 180 / Math.PI
+            };
+            rotHandle.setPointerCapture(e.pointerId);
+
+        } else if (resHandle) {
+            var dir = resHandle.dataset.dir;
+            resizeState = {
+                item: item,
+                dir: dir,
+                startW: item.offsetWidth,
+                startH: item.offsetHeight,
+                startX: state.x,
+                startY: state.y,
+                pointerStartX: e.clientX - canvasRect.left,
+                pointerStartY: e.clientY - canvasRect.top
+            };
+            resHandle.setPointerCapture(e.pointerId);
+
+        } else {
+            dragState = {
+                item: item,
+                startX: state.x, startY: state.y,
+                pointerStartX: e.clientX - canvasRect.left,
+                pointerStartY: e.clientY - canvasRect.top
+            };
+            item.setPointerCapture(e.pointerId);
+            item.classList.add('is-dragging');
+        }
+    });
+
+    canvas.addEventListener('pointermove', function(e) {
+        var canvasRect = canvas.getBoundingClientRect();
+
+        if (dragState) {
+            var dx = (e.clientX - canvasRect.left) - dragState.pointerStartX;
+            var dy = (e.clientY - canvasRect.top) - dragState.pointerStartY;
+            var state = getItemState(dragState.item);
+            applyTransform(dragState.item, dragState.startX + dx, dragState.startY + dy, state.r);
+        }
+
+        if (rotateState) {
+            var mx = e.clientX - canvasRect.left - rotateState.cx;
+            var my = e.clientY - canvasRect.top - rotateState.cy;
+            var angle = Math.atan2(my, mx) * 180 / Math.PI;
+            var delta = angle - rotateState.startPointerAngle;
+            var newR = rotateState.startAngle + delta;
+            var s = getItemState(rotateState.item);
+            applyTransform(rotateState.item, s.x, s.y, Math.round(newR * 10) / 10);
+        }
+
+        if (resizeState) {
+            var rdx = (e.clientX - canvasRect.left) - resizeState.pointerStartX;
+            var rdy = (e.clientY - canvasRect.top) - resizeState.pointerStartY;
+            var dir = resizeState.dir;
+            var item = resizeState.item;
+            var newW = resizeState.startW;
+            var newH = resizeState.startH;
+            var newX = resizeState.startX;
+            var newY = resizeState.startY;
+
+            if (dir === 'se') {
+                newW = Math.max(MIN_SIZE, resizeState.startW + rdx);
+                newH = Math.max(MIN_SIZE, resizeState.startH + rdy);
+            } else if (dir === 'sw') {
+                newW = Math.max(MIN_SIZE, resizeState.startW - rdx);
+                newH = Math.max(MIN_SIZE, resizeState.startH + rdy);
+                if (newW > MIN_SIZE) newX = resizeState.startX + rdx;
+            } else if (dir === 'ne') {
+                newW = Math.max(MIN_SIZE, resizeState.startW + rdx);
+                newH = Math.max(MIN_SIZE, resizeState.startH - rdy);
+                if (newH > MIN_SIZE) newY = resizeState.startY + rdy;
+            } else if (dir === 'nw') {
+                newW = Math.max(MIN_SIZE, resizeState.startW - rdx);
+                newH = Math.max(MIN_SIZE, resizeState.startH - rdy);
+                if (newW > MIN_SIZE) newX = resizeState.startX + rdx;
+                if (newH > MIN_SIZE) newY = resizeState.startY + rdy;
+            }
+
+            item.style.width = newW + 'px';
+            item.style.height = newH + 'px';
+            item.dataset.w = newW;
+            item.dataset.h = newH;
+            applyTransform(item, newX, newY, getItemState(item).r);
+        }
+    });
+
+    canvas.addEventListener('pointerup', function(e) {
+        if (dragState) { dragState.item.classList.remove('is-dragging'); dragState = null; }
+        if (rotateState) { rotateState = null; }
+        if (resizeState) { resizeState = null; }
+    });
+
+    canvas.addEventListener('pointercancel', function(e) {
+        if (dragState) { dragState.item.classList.remove('is-dragging'); dragState = null; }
+        rotateState = null;
+        resizeState = null;
+    });
+})();
+</script>
+</body></html>

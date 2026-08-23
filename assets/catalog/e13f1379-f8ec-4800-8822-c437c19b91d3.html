@@ -1,0 +1,467 @@
+<html lang="en" vid="0"><head vid="1">
+<meta charset="UTF-8" vid="2">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+<title vid="4">SYSTEM_ALLOCATION // VISUAL_OUTPUT_FACILITY</title>
+
+<style vid="5">
+    
+    :root {
+        --bg: #000000;
+        --fg: #e0e0e0;
+        --dim: #555555;
+        --border: #333333;
+        --highlight: #ffffff;
+        
+        --font-mono: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+        --lh: 1.25;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        background-color: var(--bg);
+        color: var(--fg);
+        font-family: var(--font-mono);
+        font-size: 13px;
+        line-height: var(--lh);
+        -webkit-font-smoothing: none; 
+        -moz-osx-font-smoothing: grayscale;
+        display: flex;
+        justify-content: center;
+        padding: 2rem;
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+
+    ::selection {
+        background: var(--fg);
+        color: var(--bg);
+    }
+
+    
+    .dim { color: var(--dim); }
+    .uppercase { text-transform: uppercase; }
+    .blink { animation: blink-animation 1s steps(2, start) infinite; }
+    
+    @keyframes blink-animation {
+        to { visibility: hidden; }
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    
+    .sys-layout {
+        width: 100%;
+        max-width: 1400px;
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: 2rem;
+    }
+
+    
+    .sys-sidebar {
+        border-right: 1px solid var(--border);
+        padding-right: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .log-stream {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    .log-line {
+        display: flex;
+        gap: 1rem;
+    }
+
+    .log-time { color: var(--dim); width: 80px; }
+    .log-msg { flex: 1; word-break: break-all; }
+
+    
+    .ascii-header pre {
+        font-family: inherit;
+        font-size: 10px; 
+        line-height: 1.1;
+        letter-spacing: 0;
+        color: var(--dim);
+        margin-bottom: 2rem;
+    }
+
+    .ascii-header h1 {
+        font-size: 13px;
+        font-weight: normal;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 0.5rem;
+        margin-bottom: 1rem;
+    }
+
+    
+    .allocation-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+    }
+
+    
+    .tier-node {
+        border: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        transition: border-color 0s;
+    }
+
+    .tier-node:hover {
+        border-color: var(--fg);
+    }
+
+    
+    .node-header {
+        border-bottom: 1px solid var(--border);
+        padding: 0.75rem 1rem;
+        display: flex;
+        justify-content: space-between;
+        background: var(--bg);
+        color: var(--fg);
+    }
+
+    .tier-node:hover .node-header {
+        background: var(--fg);
+        color: var(--bg);
+    }
+
+    .node-id { font-weight: bold; }
+    .node-hex { color: var(--dim); }
+    .tier-node:hover .node-hex { color: var(--bg); opacity: 0.7; }
+
+    .node-art {
+        padding: 2rem 1rem;
+        text-align: center;
+        border-bottom: 1px dashed var(--border);
+        height: 220px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .node-art pre {
+        font-family: inherit;
+        font-size: 12px;
+        line-height: 1;
+        letter-spacing: 2px; 
+    }
+
+    
+    .density-low { color: var(--dim); }
+    .density-mid { color: #aaaaaa; }
+    .density-high { color: var(--fg); }
+
+    .node-data {
+        padding: 1rem;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .data-row {
+        display: flex;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 0.25rem;
+    }
+
+    .feature-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .feature-item {
+        display: flex;
+        gap: 0.75rem;
+    }
+
+    .feature-item::before {
+        content: '[+]';
+        color: var(--dim);
+    }
+    
+    .feature-item.disabled::before {
+        content: '[-]';
+    }
+    .feature-item.disabled {
+        color: var(--dim);
+        text-decoration: line-through;
+    }
+
+    .action-btn {
+        margin-top: auto;
+        padding: 0.75rem;
+        border: 1px solid var(--fg);
+        background: transparent;
+        color: var(--fg);
+        font-family: inherit;
+        font-size: inherit;
+        cursor: pointer;
+        text-align: center;
+        text-transform: uppercase;
+        width: 100%;
+        transition: background 0s, color 0s;
+    }
+
+    .action-btn:hover {
+        background: var(--fg);
+        color: var(--bg);
+    }
+
+    .action-btn:active {
+        transform: translateY(1px);
+    }
+
+    
+    .sys-footer {
+        grid-column: 1 / -1;
+        border-top: 1px solid var(--border);
+        margin-top: 2rem;
+        padding-top: 1rem;
+        display: flex;
+        justify-content: space-between;
+        color: var(--dim);
+    }
+
+    
+    @media (max-width: 1024px) {
+        .sys-layout {
+            grid-template-columns: 1fr;
+        }
+        .sys-sidebar {
+            border-right: none;
+            border-bottom: 1px solid var(--border);
+            padding-right: 0;
+            padding-bottom: 1.5rem;
+        }
+        .allocation-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 768px) {
+        .allocation-grid {
+            grid-template-columns: 1fr;
+        }
+        .node-art {
+            height: auto;
+            padding: 1.5rem 1rem;
+        }
+    }
+</style>
+</head>
+<body vid="6">
+
+<div class="sys-layout" vid="7">
+    
+    
+    <aside class="sys-sidebar" vid="8">
+        <div class="ascii-header" vid="9">
+<pre class="density-low" vid="10">  ___  _  __ _____ ___   ___ 
+ | \ \/ / \ \/ / _/ _ \ / _ \
+ | |&gt;  &lt;   &gt;  <!-- _// // // // /
+ |___/\_\ /_/\_\___/\___//___/ 
+        _   __ _____ ___   
+       | | / // _/| | / |  
+       | |/ // _/ | |/ /   
+       |___//___/ |___/    
+</pre-->
+            <h1 vid="11">// VISUAL_OUTPUT_FACILITY</h1>
+            <p class="dim" vid="12">&gt; PROTOCOL: SUB_ALLOCATION_V4</p>
+            <p class="dim" vid="13">&gt; STATUS: AWAITING_INPUT<span class="blink" vid="14">█</span></p>
+        </pre></div>
+
+        <div class="log-stream" vid="15">
+            <div class="log-line" vid="16">
+                <span class="log-time" vid="17">0x0000</span>
+                <span class="log-msg dim" vid="18">INITIALIZING KERNEL... [OK]</span>
+            </div>
+            <div class="log-line" vid="19">
+                <span class="log-time" vid="20">0x0004</span>
+                <span class="log-msg dim" vid="21">LOADING DESIGN_PATTERNS.LIB... [OK]</span>
+            </div>
+            <div class="log-line" vid="22">
+                <span class="log-time" vid="23">0x0008</span>
+                <span class="log-msg dim" vid="24">MOUNTING /DEV/CREATIVITY... [OK]</span>
+            </div>
+            <div class="log-line" vid="25">
+                <span class="log-time" vid="26">0x000C</span>
+                <span class="log-msg dim" vid="27">ESTABLISHING CLIENT SOCKET... [OK]</span>
+            </div>
+            <br vid="28">
+            <div class="log-line" vid="29">
+                <span class="log-time" vid="30">SYS_MSG</span>
+                <span class="log-msg" vid="31">SELECT RESOURCE ALLOCATION NODE BELOW TO INITIATE PARTNERSHIP.</span>
+            </div>
+        </div>
+    </aside>
+
+    
+    <main class="allocation-grid" vid="32">
+
+        
+        <article class="tier-node" vid="33">
+            <header class="node-header" vid="34">
+                <span class="node-id" vid="35">NODE_01 // BASE</span>
+                <span class="node-hex" vid="36">0x1F4</span>
+            </header>
+            
+            <div class="node-art" vid="37">
+
+<pre vid="38"><span class="density-low" vid="39">      ...      
+    .:::::.    
+   .:::::::.   </span>
+<span class="density-mid" vid="40">  .:::::::::.  
+ .:::I$$$I:::. </span>
+<span class="density-high" vid="41">.:::$$$$$$$:::.
+:::$$$$$$$$$:::
+:::$$$$$$$$$:::
+:::$$$$$$$$$:::
+.:::$$$$$$$:::.</span>
+<span class="density-mid" vid="42"> .:::I$$$I:::. 
+  .:::::::::.  </span>
+<span class="density-low" vid="43">   .:::::::.   
+    .:::::.    
+      ...      </span>
+</pre>
+            </div>
+
+            <div class="node-data" vid="44">
+                <div class="data-row" vid="45">
+                    <span class="dim" vid="46">THROUGHPUT:</span>
+                    <span vid="47">4,999 USD/MO</span>
+                </div>
+                
+                <ul class="feature-list" vid="48">
+                    <li class="feature-item" vid="49">ASYNC_COMMUNICATION</li>
+                    <li class="feature-item" vid="50">UI_UX_WIREFRAMING</li>
+                    <li class="feature-item" vid="51">STATIC_ASSET_GEN</li>
+                    <li class="feature-item disabled" vid="52">MOTION_GRAPHICS</li>
+                    <li class="feature-item disabled" vid="53">3D_ENVIRONMENT_RENDER</li>
+                </ul>
+
+                <button class="action-btn" vid="54">[ ALLOCATE_BASE ]</button>
+            </div>
+        </article>
+
+        
+        <article class="tier-node" vid="55">
+            <header class="node-header" vid="56">
+                <span class="node-id" vid="57">NODE_02 // CORE</span>
+                <span class="node-hex" vid="58">0x3E8</span>
+            </header>
+            
+            <div class="node-art" vid="59">
+
+<pre vid="60"><span class="density-low" vid="61">    ,zzZZZZzz,    </span>
+<span class="density-mid" vid="62">  .zZZZZZZZZZZz.  
+ jZZZZZZZZZZZZZZi </span>
+<span class="density-high" vid="63">.ZZZZI$$$$$$IZZZZ.
+:ZZZI$$$$$$$$IZZZ:
+:ZZI$$SZZZZS$$IZZ:
+:ZI$$SZZZZZZS$$IZ:
+:ZI$$SZZZZZZS$$IZ:
+:ZZI$$SZZZZS$$IZZ:
+:ZZZI$$$$$$$$IZZZ:
+`ZZZZI$$$$$$IZZZZ'</span>
+<span class="density-mid" vid="64"> `iZZZZZZZZZZZZi' 
+  `zZZZZZZZZZZz'  </span>
+<span class="density-low" vid="65">    `"zzZZzz"`    </span>
+</pre>
+            </div>
+
+            <div class="node-data" vid="66">
+                <div class="data-row" vid="67">
+                    <span class="dim" vid="68">THROUGHPUT:</span>
+                    <span vid="69">8,999 USD/MO</span>
+                </div>
+                
+                <ul class="feature-list" vid="70">
+                    <li class="feature-item" vid="71">REALTIME_SLACK_SYNC</li>
+                    <li class="feature-item" vid="72">FULL_STACK_PRODUCT_DSGN</li>
+                    <li class="feature-item" vid="73">BRAND_IDENTITY_SYS</li>
+                    <li class="feature-item" vid="74">MOTION_GRAPHICS(2D)</li>
+                    <li class="feature-item disabled" vid="75">3D_ENVIRONMENT_RENDER</li>
+                </ul>
+
+                <button class="action-btn" vid="76">[ ALLOCATE_CORE ]</button>
+            </div>
+        </article>
+
+        
+        <article class="tier-node" vid="77">
+            <header class="node-header" vid="78">
+                <span class="node-id" vid="79">NODE_03 // OMNI</span>
+                <span class="node-hex" vid="80">0x7D0</span>
+            </header>
+            
+            <div class="node-art" vid="81">
+
+<pre vid="82"><span class="density-mid" vid="83">   _,,,,_   
+  ,zSSSSSS$ILu,_  </span>
+<span class="density-high" vid="84"> .$SSSSSSZ$$SIIi. 
+jSSS$Z$$$Z$$$$SSIi:-
+:SSSSSSSSZ$$$$$$$SIIi:
+:IS$$$$ZSI?I?$$$SSIII;
+?IS$$SS?i:`J$$7?jSi:j?
+ `?°?$7`::-d?¨   .?j' 
+   `_.jb.,d$L._.¬?j7k,j
+    `¨^ª"4$7ª`;d' ,7' 
+     `jk.d7 ¨_,d?L.,: 
+      `?$_, `ª?S?:?- 
+       d$k./_, `"^` 
+       `º$$SS?%/' 
+         ¨ª?S?    </span>
+</pre>
+            </div>
+
+            <div class="node-data" vid="85">
+                <div class="data-row" vid="86">
+                    <span class="dim" vid="87">THROUGHPUT:</span>
+                    <span vid="88">15,999 USD/MO</span>
+                </div>
+                
+                <ul class="feature-list" vid="89">
+                    <li class="feature-item" vid="90">DEDICATED_SCALED_TEAM</li>
+                    <li class="feature-item" vid="91">ENTERPRISE_ARCH_DSGN</li>
+                    <li class="feature-item" vid="92">WEBGL_&amp;_SHADERS</li>
+                    <li class="feature-item" vid="93">MOTION_GRAPHICS(3D)</li>
+                    <li class="feature-item" vid="94">3D_ENVIRONMENT_RENDER</li>
+                </ul>
+
+                <button class="action-btn" vid="95">[ ALLOCATE_OMNI ]</button>
+            </div>
+        </article>
+
+    </main>
+
+    <footer class="sys-footer" vid="96">
+        <span vid="97">MEM_ALLOC: 4096MB</span>
+        <span vid="98">UPTIME: 99.999%</span>
+        <span vid="99">ENCRYPTION: RSA-4096</span>
+        <span vid="100">CONNECTION: SECURE</span>
+    </footer>
+
+</div>
+
+
+</body></html>

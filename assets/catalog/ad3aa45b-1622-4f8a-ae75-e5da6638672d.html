@@ -1,0 +1,409 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Voice Transcription — Archival Specimen No. 042</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;family=Noto+Serif+SC:wght@200;400;700&amp;family=Spectral:ital,wght@0,200;0,400;1,200&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        
+
+        :root {
+            --bg: #F3F0E9;
+            --ink: #1A1A1A;
+            --clay: #9B7E67;
+            --moss: #5C6E58;
+            --border: rgba(26, 26, 26, 0.2);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--ink);
+            font-family: 'EB Garamond', serif;
+            height: 100vh;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 80px 1fr 380px;
+            grid-template-rows: 1fr auto;
+        }
+
+        
+
+        .vertical-nav {
+            grid-row: 1 / 3;
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px 0;
+            writing-mode: vertical-rl;
+            text-transform: uppercase;
+            font-family: 'Spectral', serif;
+            font-size: 10px;
+            letter-spacing: 0.2em;
+        }
+
+        .main-canvas {
+            position: relative;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sidebar {
+            border-left: 1px solid var(--border);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        
+
+        .title-block {
+            margin-bottom: 80px;
+        }
+
+        .title-block h1 {
+            font-size: 84px;
+            font-weight: 400;
+            line-height: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .title-block .subtitle {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 42px;
+            display: block;
+            margin-top: 10px;
+        }
+
+        .brace-wrap {
+            position: absolute;
+            right: 100px;
+            top: 60px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .brace {
+            font-size: 120px;
+            font-weight: 200;
+            color: var(--ink);
+            transform: scaleY(1.5);
+        }
+
+        .brace-content {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 14px;
+            line-height: 2;
+            writing-mode: vertical-rl;
+        }
+
+        
+
+        .transcription-area {
+            flex-grow: 1;
+            font-size: 28px;
+            line-height: 1.4;
+            max-width: 700px;
+            position: relative;
+        }
+
+        .word {
+            display: inline-block;
+            margin-right: 8px;
+            opacity: 0;
+            transform: translateY(5px);
+            animation: inkIn 0.6s ease forwards;
+        }
+
+        @keyframes inkIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 1px;
+            height: 30px;
+            background: var(--clay);
+            vertical-align: middle;
+            margin-left: 4px;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink { 50% { opacity: 0; } }
+
+        
+
+        .waveform-container {
+            position: absolute;
+            bottom: 60px;
+            left: 60px;
+            width: 400px;
+            height: 200px;
+        }
+
+        #moss-canvas {
+            width: 100%;
+            height: 100%;
+        }
+
+        
+
+        .sidebar-section {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .label {
+            font-family: 'Spectral', serif;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--clay);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .metadata-block {
+            font-family: 'Spectral', serif;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .metadata-block span {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .chinese-detail {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 18px;
+            line-height: 1.5;
+            color: var(--ink);
+            margin-top: 20px;
+        }
+
+        .button-group {
+            margin-top: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn {
+            background: transparent;
+            border: 1px solid var(--ink);
+            padding: 12px;
+            font-family: 'EB Garamond', serif;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            background: var(--ink);
+            color: var(--bg);
+        }
+
+        
+        .footer-bar {
+            grid-column: 2 / 4;
+            padding: 15px 60px;
+            display: flex;
+            justify-content: space-between;
+            font-family: 'Spectral', serif;
+            font-size: 10px;
+            color: var(--clay);
+        }
+
+        
+        .botanical-accent {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 280px;
+            opacity: 0.8;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body vid="9">
+
+    <nav class="vertical-nav" vid="10">
+        <span vid="11">Collection Index — 2024</span>
+        <span vid="12">Acoustic Specimen Mapping</span>
+        <span vid="13">Vol. VII — Moss &amp; Lichen</span>
+    </nav>
+
+    <main class="main-canvas" vid="14">
+        <div class="title-block" vid="15">
+            <h1 vid="16">Transcription</h1>
+            <span class="subtitle" vid="17">言語の記録</span>
+        </div>
+
+        <div class="brace-wrap" vid="18">
+            <span class="brace" vid="19">{</span>
+            <div class="brace-content" vid="20">
+                微観の音響記錄<br vid="21">
+                自然との対話<br vid="22">
+                静寂の翻訳
+            </div>
+        </div>
+
+        <div class="transcription-area" id="transcription-text" vid="23">
+            
+            <span class="cursor" vid="24"></span>
+        </div>
+
+        <div class="waveform-container" vid="25">
+            <div class="label" style="margin-bottom: 10px;" vid="26">Acoustic Growth Pattern [Hz]</div>
+            <canvas id="moss-canvas" vid="27"></canvas>
+        </div>
+
+        <svg class="botanical-accent" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" vid="28">
+            <path d="M180,180 Q160,100 140,160 T100,120 T60,170" stroke="#5C6E58" stroke-width="0.5" fill="none" vid="29"></path>
+            <circle cx="140" cy="160" r="1.5" fill="#9B7E67" vid="30"></circle>
+            <circle cx="100" cy="120" r="1.5" fill="#9B7E67" vid="31"></circle>
+            <circle cx="60" cy="170" r="1.5" fill="#9B7E67" vid="32"></circle>
+            <path d="M175,180 C170,140 150,130 140,145" stroke="#5C6E58" stroke-width="0.3" fill="none" vid="33"></path>
+            <path d="M185,180 C190,150 180,140 170,150" stroke="#5C6E58" stroke-width="0.3" fill="none" vid="34"></path>
+        </svg>
+    </main>
+
+    <aside class="sidebar" vid="35">
+        <div class="sidebar-section" vid="36">
+            <div class="label" vid="37">Specimen Data <span vid="38">№ 042</span></div>
+            <div class="metadata-block" vid="39">
+                <span vid="40"><strong vid="41">Origin:</strong> North Slope, Cascade Range</span>
+                <span vid="42"><strong vid="43">Duration:</strong> 00:04:12:08</span>
+                <span vid="44"><strong vid="45">Confidence:</strong> 98.4% Accuracy</span>
+                <span vid="46"><strong vid="47">Tone:</strong> Observationary / Scientific</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section" vid="48">
+            <div class="label" vid="49">Translation Notes</div>
+            <div class="chinese-detail" vid="50">
+                学習観察苔鮮，比較像長靠聆聽，而非観看。
+            </div>
+            <div class="metadata-block" style="font-style: italic; color: var(--clay);" vid="51">
+                Learning to observe moss is more like listening than looking. Filtering out the noise to hear the music.
+            </div>
+        </div>
+
+        <div class="button-group" vid="52">
+            <button class="btn" onclick="startSim()" vid="53">Begin Observation</button>
+            <button class="btn" vid="54">Export Folio</button>
+            <button class="btn" style="border-color: var(--clay); color: var(--clay);" vid="55">Archive Entry</button>
+        </div>
+    </aside>
+
+    <footer class="footer-bar" vid="56">
+        <span vid="57">© 2024 Archival Systems. All sensory data preserved.</span>
+        <span vid="58">LAT: 45.5231° N, LONG: 122.6765° W</span>
+    </footer>
+
+    <script vid="59">
+        const textContainer = document.getElementById('transcription-text');
+        const cursor = textContainer.querySelector('.cursor');
+        const canvas = document.getElementById('moss-canvas');
+        const ctx = canvas.getContext('2d');
+
+        const demoText = "The mosses are not merely plants; they are ancient systems of persistence. To listen to them is to understand a slower clock, one that ticks in decades of dampness and centuries of shade. We transcribe not just words, but the rhythmic pulse of the undergrowth, the silent conversation between the rock and the root.";
+        const words = demoText.split(' ');
+        let wordIndex = 0;
+        let isRunning = false;
+
+        
+        function resize() {
+            canvas.width = canvas.offsetWidth * window.devicePixelRatio;
+            canvas.height = canvas.offsetHeight * window.devicePixelRatio;
+            ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        
+        let particles = [];
+        class Stem {
+            constructor(x) {
+                this.x = x;
+                this.h = Math.random() * 60 + 20;
+                this.angle = 0;
+                this.speed = 0.02 + Math.random() * 0.05;
+                this.offset = Math.random() * Math.PI * 2;
+            }
+            draw(audioPower) {
+                this.angle += this.speed;
+                const sway = Math.sin(this.angle + this.offset) * (5 + audioPower * 15);
+                
+                ctx.beginPath();
+                ctx.moveTo(this.x, 180);
+                ctx.quadraticCurveTo(this.x + sway, 180 - this.h/2, this.x + sway/2, 180 - this.h);
+                ctx.strokeStyle = '#5C6E58';
+                ctx.lineWidth = 0.8;
+                ctx.stroke();
+
+                
+                ctx.beginPath();
+                ctx.arc(this.x + sway/2, 180 - this.h, 1.5, 0, Math.PI * 2);
+                ctx.fillStyle = '#9B7E67';
+                ctx.fill();
+            }
+        }
+
+        for(let i=0; i<40; i++) {
+            particles.push(new Stem(i * 10 + (Math.random() * 5)));
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const power = isRunning ? (Math.sin(Date.now() * 0.005) * 0.5 + 0.5) : 0.1;
+            particles.forEach(p => p.draw(power));
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        
+        function startSim() {
+            if(isRunning) return;
+            isRunning = true;
+            textContainer.innerHTML = '';
+            textContainer.appendChild(cursor);
+            wordIndex = 0;
+            addWord();
+        }
+
+        function addWord() {
+            if(wordIndex < words.length) {
+                const span = document.createElement('span');
+                span.className = 'word';
+                span.textContent = words[wordIndex] + ' ';
+                textContainer.insertBefore(span, cursor);
+                wordIndex++;
+                
+                
+                const nextDelay = 150 + Math.random() * 300;
+                setTimeout(addWord, nextDelay);
+            } else {
+                isRunning = false;
+            }
+        }
+
+        
+        ctx.globalAlpha = 0.8;
+    </script>
+
+</body></html>

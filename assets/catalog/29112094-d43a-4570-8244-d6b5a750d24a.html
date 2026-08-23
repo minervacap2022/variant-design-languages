@@ -1,0 +1,433 @@
+<html lang="zh-CN" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">小满 Xiaoman - 24 Solar Terms</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;900&amp;display=swap" rel="stylesheet" vid="7">
+    
+    <style vid="8">
+        :root {
+            --bg-canvas: #ECE7DF;
+            --card-base: #1A221E; 
+            --card-texture: url('data:image/svg+xml;utf8,<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><filter id="noiseFilter"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23noiseFilter)" opacity="0.04"/></svg>');
+            --gold-primary: #D2AD62;
+            --gold-light: #F1DB99;
+            --gold-dark: #9A7C40;
+            --seal-red: #A63326;
+            --text-dark: #2C2A26;
+            
+            
+            --foil-gradient: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold-primary) 30%, var(--gold-light) 50%, var(--gold-primary) 70%, var(--gold-dark) 100%);
+            --foil-shimmer: linear-gradient(110deg, transparent 20%, rgba(255,255,255,0.4) 40%, rgba(255,255,255,0.4) 60%, transparent 80%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-canvas);
+            font-family: 'Noto Serif SC', 'STSong', 'SimSun', serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 70% 30%, rgba(232, 208, 141, 0.15) 0%, transparent 40%),
+                var(--card-texture);
+        }
+
+        
+        .gallery-container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        
+        .ambient-haze {
+            position: absolute;
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, rgba(210,173,98,0.08) 0%, rgba(210,173,98,0) 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        
+        .artifact-card {
+            width: 380px;
+            height: 560px;
+            background-color: var(--card-base);
+            position: relative;
+            z-index: 10;
+            box-shadow: 
+                20px 30px 50px rgba(0,0,0,0.15),
+                -5px -5px 20px rgba(255,255,255,0.4) inset,
+                5px 5px 15px rgba(0,0,0,0.4) inset;
+            border-radius: 2px;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: emerge 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards 0.2s;
+        }
+
+        @keyframes emerge {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        
+        .card-inner-frame {
+            position: absolute;
+            top: 12px;
+            bottom: 12px;
+            left: 12px;
+            right: 12px;
+            border: 1px solid rgba(210, 173, 98, 0.15);
+            pointer-events: none;
+        }
+
+        
+        .artifact-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: var(--card-texture);
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        
+        .text-foil {
+            background: var(--foil-gradient);
+            background-size: 200% auto;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            position: relative;
+            animation: shimmer 10s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        
+        .layout-grid {
+            position: absolute;
+            inset: 0;
+            padding: 40px 35px;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        
+        .top-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        
+        .seal {
+            width: 32px;
+            height: 48px;
+            border: 1px solid var(--seal-red);
+            border-radius: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        
+        .seal::before {
+            content: '';
+            position: absolute;
+            inset: 2px;
+            border: 0.5px solid var(--seal-red);
+            border-radius: 14px;
+        }
+
+        .seal-text {
+            color: var(--seal-red);
+            font-size: 10px;
+            font-weight: 600;
+            writing-mode: vertical-rl;
+            letter-spacing: 2px;
+            text-align: center;
+            line-height: 1;
+            margin-top: 2px;
+            opacity: 0.9;
+        }
+
+        
+        .title-group {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .main-title {
+            font-size: 72px;
+            font-weight: 900;
+            writing-mode: vertical-rl;
+            letter-spacing: 12px;
+            line-height: 1;
+            margin-right: -4px; 
+            filter: drop-shadow(0px 1px 1px rgba(0,0,0,0.5));
+        }
+
+        
+        .middle-section {
+            position: absolute;
+            right: 35px;
+            top: 220px;
+            display: flex;
+            gap: 12px;
+        }
+
+        
+        .info-tag {
+            border: 1px solid rgba(210, 173, 98, 0.4);
+            padding: 8px 4px;
+            writing-mode: vertical-rl;
+            font-size: 11px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            color: var(--gold-light);
+            opacity: 0.85;
+        }
+
+        .poetry {
+            writing-mode: vertical-rl;
+            font-size: 13px;
+            font-weight: 300;
+            color: var(--gold-light);
+            opacity: 0.7;
+            letter-spacing: 4px;
+            line-height: 2;
+            height: 140px;
+        }
+
+        
+        .bottom-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            width: 100%;
+        }
+
+        .illustration {
+            width: 180px;
+            height: 240px;
+            position: absolute;
+            bottom: 40px;
+            left: 30px;
+            
+            filter: drop-shadow(0px 1px 0px rgba(0,0,0,0.6));
+        }
+
+        .illustration svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .illustration path, .illustration circle {
+            stroke: var(--gold-primary);
+            stroke-width: 0.8;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        
+        
+        .illustration .thick-stroke {
+            stroke-width: 1.5;
+        }
+        .illustration .fill-gold {
+            fill: var(--gold-dark);
+            stroke: none;
+        }
+
+        .meta-data {
+            font-size: 10px;
+            color: var(--gold-primary);
+            opacity: 0.7;
+            letter-spacing: 2px;
+            margin-bottom: 4px;
+            font-family: monospace; 
+            text-align: right;
+            width: 100%;
+        }
+
+        
+        .context-text {
+            position: absolute;
+            writing-mode: vertical-rl;
+            color: var(--text-dark);
+            opacity: 0.3;
+            font-size: 14px;
+            letter-spacing: 16px;
+            font-weight: 300;
+            z-index: 1;
+        }
+
+        .context-left {
+            left: calc(50% - 300px);
+            top: 20%;
+            height: 400px;
+        }
+
+        .context-right {
+            right: calc(50% - 320px);
+            bottom: 10%;
+            height: 200px;
+            font-size: 12px;
+            letter-spacing: 8px;
+        }
+
+        @media (max-width: 800px) {
+            .context-text { display: none; }
+            .ambient-haze { width: 100vw; height: 100vw; }
+            body { padding: 20px; }
+            .artifact-card { width: 100%; max-width: 380px; height: 80vh; max-height: 600px; }
+        }
+    </style>
+</head>
+<body vid="9">
+
+    <div class="ambient-haze" vid="10"></div>
+
+    <div class="context-text context-left" vid="11">小满气全时，如何屈重倩</div>
+    <div class="context-text context-right" vid="12">第八节气 · 候应蚕结茧</div>
+
+    <div class="gallery-container" vid="13">
+        <main class="artifact-card" vid="14">
+            <div class="card-inner-frame" vid="15"></div>
+            
+            <div class="layout-grid" vid="16">
+                
+                <header class="top-section" vid="17">
+                    <div class="seal" vid="18">
+                        <span class="seal-text" vid="19">小满</span>
+                    </div>
+                    
+                    <div class="title-group" vid="20">
+                        <h1 class="main-title text-foil" vid="21">小满</h1>
+                    </div>
+                </header>
+
+                <div class="middle-section" vid="22">
+                    <div class="poetry" vid="23">
+                        夜莺啼绿柳<br vid="24">
+                        皓月醒长空
+                    </div>
+                    <div class="info-tag text-foil" vid="25">
+                        物至于此<br vid="26">小得盈满
+                    </div>
+                </div>
+
+                <div class="bottom-section" vid="27">
+                    
+                    <div class="illustration" vid="28">
+                        <svg viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg" vid="29">
+                            
+                            <path class="thick-stroke" d="M 45,140 C 40,145 35,150 20,145 C 30,140 40,135 45,140 Z" vid="30"></path>
+                            <path d="M 45,140 Q 50,145 60,148" vid="31"></path>
+                            <path d="M 40,142 Q 30,148 25,145" vid="32"></path>
+                            
+                            
+                            <path class="thick-stroke" d="M 45,140 C 48,110 50,80 35,30" vid="33"></path>
+                            <path class="thick-stroke" d="M 45,130 C 55,100 65,70 80,40" vid="34"></path>
+                            <path class="thick-stroke" d="M 43,120 C 35,90 20,70 10,50" vid="35"></path>
+
+                            
+                            <path d="M 46,110 C 60,115 75,120 85,140 C 75,130 60,120 47,118" vid="36"></path>
+                            <path d="M 44,100 C 30,105 15,110 5,125 C 15,115 30,110 42,108" vid="37"></path>
+                            <path d="M 48,80 C 65,75 80,85 90,110 C 80,95 65,85 50,90" vid="38"></path>
+
+                            
+                            <g transform="translate(-5, 0)" vid="39">
+                                
+                                <path class="fill-gold" d="M 12,45 C 10,48 10,52 14,54 C 18,52 18,48 16,45 Z" vid="40"></path>
+                                <path class="fill-gold" d="M 16,40 C 14,43 14,47 18,49 C 22,47 22,43 20,40 Z" vid="41"></path>
+                                <path class="fill-gold" d="M 10,38 C 8,41 8,45 12,47 C 16,45 16,41 14,38 Z" vid="42"></path>
+                                <path class="fill-gold" d="M 14,32 C 12,35 12,39 16,41 C 20,39 20,35 18,32 Z" vid="43"></path>
+                                <path class="fill-gold" d="M 8,30 C 6,33 6,37 10,39 C 14,37 14,33 12,30 Z" vid="44"></path>
+                                
+                                <path d="M 14,54 Q 5,60 0,65" vid="45"></path>
+                                <path d="M 18,49 Q 10,60 5,70" vid="46"></path>
+                                <path d="M 12,47 Q 0,50 -5,55" vid="47"></path>
+                                <path d="M 16,41 Q 5,45 -2,50" vid="48"></path>
+                                <path d="M 10,39 Q -5,40 -10,45" vid="49"></path>
+                            </g>
+
+                            
+                            <g transform="translate(0, -5)" vid="50">
+                                
+                                <path class="fill-gold" d="M 36,25 C 33,28 34,33 38,34 C 41,32 40,28 38,25 Z" vid="51"></path>
+                                <path class="fill-gold" d="M 41,20 C 38,23 39,28 43,29 C 46,27 45,23 43,20 Z" vid="52"></path>
+                                <path class="fill-gold" d="M 33,18 C 30,21 31,26 35,27 C 38,25 37,21 35,18 Z" vid="53"></path>
+                                <path class="fill-gold" d="M 45,15 C 42,18 43,23 47,24 C 50,22 49,18 47,15 Z" vid="54"></path>
+                                <path class="fill-gold" d="M 38,10 C 35,13 36,18 40,19 C 43,17 42,13 40,10 Z" vid="55"></path>
+                                <path class="fill-gold" d="M 48,5 C 45,8 46,13 50,14 C 53,12 52,8 50,5 Z" vid="56"></path>
+                                
+                                <path d="M 38,34 Q 30,45 25,55" vid="57"></path>
+                                <path d="M 43,29 Q 35,40 30,50" vid="58"></path>
+                                <path d="M 35,27 Q 25,35 20,40" vid="59"></path>
+                                <path d="M 47,24 Q 40,35 35,45" vid="60"></path>
+                                <path d="M 40,19 Q 30,25 25,30" vid="61"></path>
+                                <path d="M 50,14 Q 45,25 40,35" vid="62"></path>
+                            </g>
+
+                            
+                            <g transform="translate(5, 5)" vid="63">
+                                
+                                <path class="fill-gold" d="M 80,35 C 77,38 76,43 79,45 C 83,44 83,39 81,36 Z" vid="64"></path>
+                                <path class="fill-gold" d="M 74,38 C 71,41 70,46 73,48 C 77,47 77,42 75,39 Z" vid="65"></path>
+                                <path class="fill-gold" d="M 85,30 C 82,33 81,38 84,40 C 88,39 88,34 86,31 Z" vid="66"></path>
+                                <path class="fill-gold" d="M 78,28 C 75,31 74,36 77,38 C 81,37 81,32 79,29 Z" vid="67"></path>
+                                
+                                <path d="M 79,45 Q 85,55 90,65" vid="68"></path>
+                                <path d="M 73,48 Q 80,60 85,75" vid="69"></path>
+                                <path d="M 84,40 Q 95,50 100,55" vid="70"></path>
+                                <path d="M 77,38 Q 85,45 95,55" vid="71"></path>
+                            </g>
+
+                            
+                            <circle cx="85" cy="80" r="1.5" class="fill-gold" style="filter: drop-shadow(0 0 2px var(--gold-light))" vid="72"></circle>
+                            <circle cx="20" cy="100" r="1" class="fill-gold" vid="73"></circle>
+                            <circle cx="70" cy="20" r="0.8" class="fill-gold" vid="74"></circle>
+                        </svg>
+                    </div>
+
+                    <div class="meta-data text-foil" vid="75">
+                        黄经六十度 / 60°
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+
+</body></html>

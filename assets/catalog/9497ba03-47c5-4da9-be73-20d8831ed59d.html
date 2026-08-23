@@ -1,0 +1,452 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">SONOSCAN — Neural Audio Synthesis</title>
+    
+    <style vid="5">
+        :root {
+            --bg: #ffffff;
+            --fg: #000000;
+            --meta: #757575;
+            --border: #e5e5e5;
+            --sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --serif: "Times New Roman", Times, serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+
+        body {
+            background: var(--bg);
+            color: var(--fg);
+            font-family: var(--sans);
+            overflow-x: hidden;
+            line-height: 1.4;
+        }
+
+        
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            width: 100%;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .border-r { border-right: 1px solid var(--border); }
+        .border-l { border-left: 1px solid var(--border); }
+        .border-b { border-bottom: 1px solid var(--border); }
+
+        
+        header {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            background: rgba(255,255,255,0.9);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+        }
+
+        .logo { font-weight: 700; font-size: 24px; letter-spacing: -1px; }
+        .nav-links { display: flex; gap: 40px; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; font-weight: 500; }
+        .nav-links a { text-decoration: none; color: var(--fg); }
+        .nav-meta { display: flex; align-items: center; gap: 20px; font-size: 12px; }
+        .circle-num { width: 22px; height: 22px; border-radius: 50%; background: #eee; display: flex; align-items: center; justify-content: center; font-size: 10px; }
+
+        
+        .hero {
+            height: 85vh;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-visual {
+            position: relative;
+            background: #fcfcfc;
+            overflow: hidden;
+            border-right: 1px solid var(--border);
+        }
+
+        #canvas-container {
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero-content {
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .meta-tag { font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--meta); margin-bottom: 20px; display: block; }
+        
+        h1 {
+            font-size: 8vw;
+            line-height: 0.9;
+            letter-spacing: -0.04em;
+            font-weight: 500;
+            margin-bottom: 40px;
+        }
+
+        .description {
+            font-family: var(--serif);
+            font-size: 18px;
+            color: var(--meta);
+            max-width: 320px;
+            margin-bottom: 40px;
+        }
+
+        .btn-plus {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .btn-plus:hover { transform: scale(1.1); background: #e0e0e0; }
+
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .feature-card {
+            padding: 40px;
+            border-right: 1px solid var(--border);
+            height: 450px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .feature-card:last-child { border-right: none; }
+        
+        .feature-card h3 {
+            font-size: 32px;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            margin-bottom: 10px;
+        }
+
+        .feature-desc {
+            font-family: var(--serif);
+            font-size: 14px;
+            color: var(--meta);
+        }
+
+        .feature-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .price { font-size: 24px; font-weight: 400; }
+
+        
+        .info-bar {
+            padding: 10px 40px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            color: var(--meta);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        
+        .canvas-label {
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            font-size: 10px;
+            background: white;
+            padding: 4px 8px;
+            border: 1px solid var(--border);
+            z-index: 10;
+        }
+
+        .visual-indicators {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        .indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            border: 1px solid #ccc;
+        }
+        .indicator.active { background: #000; border-color: #000; }
+
+        @media (max-width: 1024px) {
+            .hero { grid-template-columns: 1fr; height: auto; }
+            .features { grid-template-columns: 1fr 1fr; }
+            .hero-visual { height: 500px; }
+        }
+    </style>
+</head>
+<body vid="6">
+
+    <header vid="7">
+        <div class="logo" vid="8">S/SCAN</div>
+        <nav class="nav-links" vid="9">
+            <a href="#" vid="10">Synthesis</a>
+            <a href="#" vid="11">Analysis</a>
+            <a href="#" vid="12">Archive</a>
+            <a href="#" vid="13">Studio</a>
+        </nav>
+        <div class="nav-meta" vid="14">
+            <span style="opacity: 0.5" vid="15">LOCATION: CPH_NODE</span>
+            <div class="circle-num" vid="16">5</div>
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=100&amp;h=100&amp;q=80" style="width:32px; height:32px; border-radius:50%; object-fit: cover;" alt="Profile" vid="17">
+        </div>
+    </header>
+
+    <div class="info-bar" vid="18">
+        <span vid="19">Current Build: v4.0.21</span>
+        <span vid="20">Signal Status: Nominal</span>
+        <span vid="21">Sample Rate: 192kHz / 32-bit</span>
+    </div>
+
+    <section class="hero" vid="22">
+        <div class="hero-visual" vid="23">
+            <div class="canvas-label" vid="24">LIVE_WAVEFORM_RENDER / DITHER_MODE_ON</div>
+            <div class="visual-indicators" vid="25">
+                <div class="indicator active" vid="26"></div>
+                <div class="indicator" vid="27"></div>
+                <div class="indicator" vid="28"></div>
+            </div>
+            <div id="canvas-container" vid="29"></div>
+        </div>
+        <div class="hero-content" vid="30">
+            <div vid="31">
+                <span class="meta-tag" vid="32">New Standard</span>
+                <h1 vid="33">Sonic<br vid="34">Sculpting</h1>
+                <p class="description" vid="35">The Sonoscan H-Series engine provides high-fidelity neural audio synthesis with zero-latency topological mapping.</p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 20px;" vid="36">
+                <span style="font-size: 12px; font-weight: 600; text-decoration: underline;" vid="37">EXPLORE SYSTEM</span>
+                <div class="btn-plus" vid="38">+</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" vid="39">
+        <div class="feature-card" vid="40">
+            <div vid="41">
+                <span class="meta-tag" vid="42">Module 01</span>
+                <h3 vid="43">Osc-X</h3>
+                <p class="feature-desc" vid="44">Variable-state oscillators with discrete dither-mapping for organic harmonic saturation.</p>
+            </div>
+            <div class="feature-footer" vid="45">
+                <span class="price" vid="46">499 $</span>
+                <div class="btn-plus" vid="47">+</div>
+            </div>
+        </div>
+        <div class="feature-card" vid="48">
+            <div vid="49">
+                <span class="meta-tag" vid="50">Module 02</span>
+                <h3 vid="51">Flow.04</h3>
+                <p class="feature-desc" vid="52">A complete package — stylish, comfortable and blessed with superb neural filtering.</p>
+            </div>
+            <div class="feature-footer" vid="53">
+                <span class="price" vid="54">249 $</span>
+                <div class="btn-plus" vid="55">+</div>
+            </div>
+        </div>
+        <div class="feature-card" vid="56">
+            <div vid="57">
+                <span class="meta-tag" vid="58">Module 03</span>
+                <h3 vid="59">Grid-S</h3>
+                <p class="feature-desc" vid="60">Spatial reconstruction engine built for architectural soundstage environments.</p>
+            </div>
+            <div class="feature-footer" vid="61">
+                <span class="price" vid="62">890 $</span>
+                <div class="btn-plus" vid="63">+</div>
+            </div>
+        </div>
+        <div class="feature-card" style="background: #f9f9f9;" vid="64">
+            <div vid="65">
+                <span class="meta-tag" vid="66">Enterprise</span>
+                <h3 vid="67">Core</h3>
+                <p class="feature-desc" vid="68">Custom implementation for industrial acoustics and surgical signal monitoring.</p>
+            </div>
+            <div class="feature-footer" vid="69">
+                <span class="price" vid="70">Quote</span>
+                <div class="btn-plus" vid="71">+</div>
+            </div>
+        </div>
+    </section>
+
+    <script type="importmap" vid="72">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+
+    <script type="module" vid="73">
+        import * as THREE from 'three';
+
+        
+        const _VS = `
+            varying vec2 vUv;
+            varying float vElevation;
+            uniform float uTime;
+
+            void main() {
+                vUv = uv;
+                vec4 modelPosition = modelMatrix * vec4(position, 1.0);
+                
+                float elevation = sin(modelPosition.x * 3.0 + uTime) * 
+                                  sin(modelPosition.z * 2.0 + uTime * 0.5) * 0.4;
+                
+                modelPosition.y += elevation;
+                vElevation = elevation;
+
+                vec4 viewPosition = viewMatrix * modelPosition;
+                vec4 projectionPosition = projectionMatrix * viewPosition;
+                gl_Position = projectionPosition;
+            }
+        `;
+
+        const _FS = `
+            varying vec2 vUv;
+            varying float vElevation;
+            uniform float uTime;
+            uniform vec2 uResolution;
+
+            float dither(vec2 position, float brightness) {
+                // 4x4 Bayer Matrix
+                int x = int(mod(position.x, 4.0));
+                int y = int(mod(position.y, 4.0));
+                int index = x + y * 4;
+                float limit = 0.0;
+
+                if (index == 0) limit = 0.0625;
+                if (index == 8) limit = 0.5625;
+                if (index == 2) limit = 0.1875;
+                if (index == 10) limit = 0.6875;
+                if (index == 12) limit = 0.8125;
+                if (index == 4) limit = 0.3125;
+                if (index == 14) limit = 0.9375;
+                if (index == 6) limit = 0.4375;
+                if (index == 3) limit = 0.25;
+                if (index == 11) limit = 0.75;
+                if (index == 1) limit = 0.125;
+                if (index == 9) limit = 0.625;
+                if (index == 15) limit = 1.0;
+                if (index == 7) limit = 0.5;
+                if (index == 13) limit = 0.875;
+                if (index == 5) limit = 0.375;
+
+                return brightness < limit ? 0.0 : 1.0;
+            }
+
+            void main() {
+                // Calculate basic shading based on height and simple light
+                float light = vElevation * 2.0 + 0.5;
+                
+                // Add some artificial scanline feel
+                float scanline = sin(vUv.y * 800.0) * 0.1;
+                light += scanline;
+
+                // Screen coordinates for dithering
+                vec2 screenPos = gl_FragCoord.xy / 2.0; // Scale dither pattern
+                
+                float finalColor = dither(screenPos, light);
+                
+                // Mix with a very subtle background tint
+                vec3 color = mix(vec3(0.96), vec3(0.1), finalColor);
+                
+                gl_FragColor = vec4(color, 1.0);
+            }
+        `;
+
+        
+        const container = document.getElementById('canvas-container');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(45, container.offsetWidth / container.offsetHeight, 0.1, 100);
+        camera.position.set(1.5, 1.5, 1.5);
+        camera.lookAt(0, 0, 0);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(container.offsetWidth, container.offsetHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
+
+        
+        const geometry = new THREE.PlaneGeometry(3, 3, 128, 128);
+        geometry.rotateX(-Math.PI * 0.5);
+
+        const material = new THREE.ShaderMaterial({
+            vertexShader: _VS,
+            fragmentShader: _FS,
+            uniforms: {
+                uTime: { value: 0 },
+                uResolution: { value: new THREE.Vector2(container.offsetWidth, container.offsetHeight) }
+            },
+            transparent: true
+        });
+
+        const mesh = new THREE.Mesh(geometry, material);
+        scene.add(mesh);
+
+        
+        const grid = new THREE.GridHelper(3, 30, 0xdddddd, 0xeeeeee);
+        grid.position.y = -0.41;
+        scene.add(grid);
+
+        
+        const clock = new THREE.Clock();
+        function animate() {
+            const elapsedTime = clock.getElapsedTime();
+            material.uniforms.uTime.value = elapsedTime * 0.5;
+            
+            
+            mesh.rotation.y = Math.sin(elapsedTime * 0.2) * 0.1;
+            
+            renderer.render(scene, camera);
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        
+        window.addEventListener('resize', () => {
+            camera.aspect = container.offsetWidth / container.offsetHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(container.offsetWidth, container.offsetHeight);
+            material.uniforms.uResolution.value.set(container.offsetWidth, container.offsetHeight);
+        });
+
+        
+        let targetX = 0;
+        let targetY = 0;
+        window.addEventListener('mousemove', (e) => {
+            targetX = (e.clientX / window.innerWidth - 0.5) * 0.5;
+            targetY = (e.clientY / window.innerHeight - 0.5) * 0.5;
+            camera.position.x += (targetX + 1.5 - camera.position.x) * 0.05;
+            camera.position.y += (targetY + 1.5 - camera.position.y) * 0.05;
+            camera.lookAt(0, 0, 0);
+        });
+    </script>
+
+</body></html>

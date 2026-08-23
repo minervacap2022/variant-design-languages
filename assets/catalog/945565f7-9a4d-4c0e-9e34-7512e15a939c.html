@@ -1,0 +1,221 @@
+<html vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Frost Blossom Kakigori</title>
+    <style vid="5">
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Courier New', monospace;
+            background-color: #d8c271;
+            color: #000;
+        }
+        
+        .container {
+            background-color: #f9f5e7;
+            margin: 24px;
+            padding: 20px;
+            position: relative;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+        
+        h1 {
+            font-size: 24px;
+            font-weight: normal;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin: 0;
+        }
+        
+        .menu-section {
+            margin-bottom: 40px;
+        }
+        
+        .menu-title {
+            font-size: 28px;
+            text-align: center;
+            margin-bottom: 20px;
+            letter-spacing: 4px;
+            font-weight: bold;
+        }
+        
+        .menu-item {
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .item-name {
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+        
+        .item-description {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .item-price {
+            font-size: 16px;
+            font-weight: bold;
+        }
+        
+        .icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            display: block;
+        }
+        
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #000;
+        }
+        
+        .hours {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .location {
+            margin-top: 15px;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+        
+        .stamp {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border: 2px solid #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: bold;
+            transform: rotate(15deg);
+        }
+    </style>
+
+  <style type="text/css">
+/*! tailwindcss v4.1.11 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-rotate-x:initial;--tw-rotate-y:initial;--tw-rotate-z:initial;--tw-skew-x:initial;--tw-skew-y:initial;--tw-border-style:solid}}}@layer theme{:root,:host{--font-sans:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring{outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab,currentcolor 50%,transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.container{width:100%}@media (min-width:40rem){.container{max-width:40rem}}@media (min-width:48rem){.container{max-width:48rem}}@media (min-width:64rem){.container{max-width:64rem}}@media (min-width:80rem){.container{max-width:80rem}}@media (min-width:96rem){.container{max-width:96rem}}.transform{transform:var(--tw-rotate-x,)var(--tw-rotate-y,)var(--tw-rotate-z,)var(--tw-skew-x,)var(--tw-skew-y,)}.border{border-style:var(--tw-border-style);border-width:1px}}@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}
+  </style></head>
+<body vid="6">
+    <div class="container" vid="7">
+        <div class="header" vid="8">
+            <h1 vid="9">Frost Blossom</h1>
+            <div style="font-size: 32px; font-weight: bold; margin: 15px 0;" vid="10">かき氷</div>
+            <div style="font-size: 14px; letter-spacing: 2px;" vid="11">TRADITIONAL KAKIGORI</div>
+        </div>
+        
+        <div class="menu-section" vid="12">
+            <div class="menu-title" vid="13">季節</div>
+            <div style="text-align: center; font-size: 14px; margin-bottom: 30px;" vid="14">SEASONAL SPECIALS</div>
+            
+            <div class="menu-item" vid="15">
+                <div class="item-name" vid="16">SAKURA DREAM</div>
+                <div class="item-description" vid="17">Cherry blossom syrup, sweet red bean paste, mochi balls, condensed milk</div>
+                <div class="item-price" vid="18">¥950</div>
+            </div>
+            
+            <div class="menu-item" vid="19">
+                <div class="item-name" vid="20">SUMMER CITRUS</div>
+                <div class="item-description" vid="21">Yuzu and lemon syrup, fresh citrus segments, honey drizzle</div>
+                <div class="item-price" vid="22">¥850</div>
+            </div>
+            
+            <div class="menu-item" vid="23">
+                <div class="item-name" vid="24">AUTUMN HARVEST</div>
+                <div class="item-description" vid="25">Roasted hojicha tea syrup, chestnut cream, kinako powder</div>
+                <div class="item-price" vid="26">¥900</div>
+            </div>
+        </div>
+        
+        <div class="menu-section" vid="27">
+            <div class="menu-title" vid="28">定番</div>
+            <div style="text-align: center; font-size: 14px; margin-bottom: 30px;" vid="29">CLASSICS</div>
+            
+            <div class="menu-item" vid="30">
+                <div class="item-name" vid="31">MATCHA MOUNTAIN</div>
+                <div class="item-description" vid="32">Premium matcha syrup, red bean paste, shiratama mochi</div>
+                <div class="item-price" vid="33">¥800</div>
+            </div>
+            
+            <div class="menu-item" vid="34">
+                <div class="item-name" vid="35">STRAWBERRY FIELDS</div>
+                <div class="item-description" vid="36">Fresh strawberry syrup, condensed milk, strawberry pieces</div>
+                <div class="item-price" vid="37">¥780</div>
+            </div>
+            
+            <div class="menu-item" vid="38">
+                <div class="item-name" vid="39">BROWN SUGAR KINAKO</div>
+                <div class="item-description" vid="40">Okinawan brown sugar syrup, kinako soybean powder, mochi</div>
+                <div class="item-price" vid="41">¥750</div>
+            </div>
+        </div>
+        
+        <div class="menu-section" vid="42">
+            <div class="menu-title" vid="43">トッピング</div>
+            <div style="text-align: center; font-size: 14px; margin-bottom: 30px;" vid="44">TOPPINGS</div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;" vid="45">
+                <div class="menu-item" vid="46">
+                    <div class="item-name" vid="47">MOCHI</div>
+                    <div class="item-price" vid="48">¥100</div>
+                </div>
+                
+                <div class="menu-item" vid="49">
+                    <div class="item-name" vid="50">RED BEAN</div>
+                    <div class="item-price" vid="51">¥150</div>
+                </div>
+                
+                <div class="menu-item" vid="52">
+                    <div class="item-name" vid="53">CONDENSED MILK</div>
+                    <div class="item-price" vid="54">¥100</div>
+                </div>
+                
+                <div class="menu-item" vid="55">
+                    <div class="item-name" vid="56">FRESH FRUIT</div>
+                    <div class="item-price" vid="57">¥200</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer" vid="58">
+            <div class="hours" vid="59">
+                <span vid="60">MON-FRI</span>
+                <span vid="61">12:00-20:00</span>
+            </div>
+            <div class="hours" vid="62">
+                <span vid="63">SAT-SUN</span>
+                <span vid="64">11:00-21:00</span>
+            </div>
+            
+            <div class="location" vid="65">
+                FROST BLOSSOM KAKIGORI<br vid="66">
+                2-8-15 SHIBUYA, TOKYO<br vid="67">
+                TEL: 03-XXXX-XXXX
+            </div>
+        </div>
+        
+        <div class="stamp" vid="68">
+            EST.<br vid="69">2023
+        </div>
+    </div>
+
+</body></html>

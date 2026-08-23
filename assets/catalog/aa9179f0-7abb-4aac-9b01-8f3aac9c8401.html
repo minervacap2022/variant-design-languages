@@ -1,0 +1,665 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">Lumina Onboarding</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet" vid="7">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" vid="8"></script>
+
+    <style vid="9">
+        :root {
+            --bg: #030303;
+            --text-main: #F5F5F5;
+            --text-muted: #7A7A7A;
+            --accent: #F2A900;
+            --font-sans: 'Manrope', -apple-system, sans-serif;
+            --font-mono: 'Space Mono', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            overflow: hidden;
+            overscroll-behavior-y: none;
+        }
+
+        
+        #webgl-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100dvh;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        
+        #ui-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100dvh;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            pointer-events: none; 
+        }
+
+        
+        header {
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            pointer-events: auto;
+        }
+
+        .system-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .meta-line {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .meta-line span.dot {
+            width: 4px;
+            height: 4px;
+            background: var(--accent);
+            display: inline-block;
+        }
+
+        .progress-indicator {
+            display: flex;
+            gap: 4px;
+        }
+
+        .progress-dash {
+            width: 24px;
+            height: 2px;
+            background: rgba(255,255,255,0.15);
+            transition: background 0.4s ease;
+        }
+
+        .progress-dash.active {
+            background: var(--accent);
+        }
+
+        
+        #scroll-area {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100dvh;
+            z-index: 5;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scroll-snap-type: x mandatory;
+            display: flex;
+            scrollbar-width: none; 
+            pointer-events: auto;
+        }
+        
+        #scroll-area::-webkit-scrollbar { 
+            display: none; 
+        }
+
+        .step-container {
+            min-width: 100vw;
+            height: 100dvh;
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 40px 24px 120px 24px;
+        }
+
+        
+        .content-block {
+            max-width: 400px;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .step-container.is-visible .content-block {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .step-number {
+            font-family: var(--font-mono);
+            color: var(--accent);
+            font-size: 0.8rem;
+            margin-bottom: 12px;
+            display: block;
+            letter-spacing: 0.02em;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 400;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+        }
+
+        p {
+            font-size: 1rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            font-weight: 300;
+        }
+
+        
+        .tech-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 16px;
+        }
+
+        .tech-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .tech-label {
+            font-family: var(--font-mono);
+            font-size: 0.6rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .tech-value {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        
+        .action-area {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            pointer-events: none; 
+            z-index: 20;
+        }
+
+        .swipe-hint {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            opacity: 1;
+            transition: opacity 0.3s ease;
+        }
+
+        .swipe-hint::after {
+            content: '→';
+            font-size: 1rem;
+        }
+
+        .swipe-hint.hide {
+            opacity: 0;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: #000;
+            border: none;
+            padding: 16px 32px;
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            cursor: pointer;
+            pointer-events: auto;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-primary.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .btn-primary::after {
+            content: '';
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            background: #000;
+            mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>') center/cover;
+            -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>') center/cover;
+        }
+
+        
+        .viewfinder {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80vw;
+            height: 80vw;
+            max-width: 500px;
+            max-height: 500px;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .vf-corner {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .vf-tl { top: 0; left: 0; border-right: none; border-bottom: none; }
+        .vf-tr { top: 0; right: 0; border-left: none; border-bottom: none; }
+        .vf-bl { bottom: 0; left: 0; border-right: none; border-top: none; }
+        .vf-br { bottom: 0; right: 0; border-left: none; border-top: none; }
+
+        .vf-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 2px;
+            height: 2px;
+            background: rgba(242, 169, 0, 0.5);
+        }
+
+    </style>
+</head>
+<body vid="10">
+
+    
+    <div id="webgl-container" vid="11"></div>
+
+    
+    <div class="viewfinder" vid="12">
+        <div class="vf-corner vf-tl" vid="13"></div>
+        <div class="vf-corner vf-tr" vid="14"></div>
+        <div class="vf-corner vf-bl" vid="15"></div>
+        <div class="vf-corner vf-br" vid="16"></div>
+        <div class="vf-center" vid="17"></div>
+    </div>
+
+    
+    <div id="ui-layer" vid="18">
+        <header vid="19">
+            <div class="system-meta" vid="20">
+                <div class="meta-line" vid="21"><span class="dot" vid="22"></span> OPTICS_SYS.INIT</div>
+                <div class="meta-line" vid="23">CALIBRATION // AUTO</div>
+            </div>
+            <div class="progress-indicator" vid="24">
+                <div class="progress-dash active" vid="25"></div>
+                <div class="progress-dash" vid="26"></div>
+                <div class="progress-dash" vid="27"></div>
+                <div class="progress-dash" vid="28"></div>
+                <div class="progress-dash" vid="29"></div>
+                <div class="progress-dash" vid="30"></div>
+                <div class="progress-dash" vid="31"></div>
+            </div>
+        </header>
+        
+        <div class="action-area" vid="32">
+            <div class="swipe-hint" id="swipe-hint" vid="33">Swipe</div>
+            <button class="btn-primary" id="cta-btn" vid="34">Initialize</button>
+        </div>
+    </div>
+
+    
+    <div id="scroll-area" vid="35">
+        
+        <section class="step-container is-visible" data-index="0" vid="36">
+            <div class="content-block" vid="37">
+                <span class="step-number" vid="38">01. CAPTURE</span>
+                <h1 vid="39">Precision,<br vid="40">redefined.</h1>
+                <p vid="41">Advanced optical engineering meets computational darkroom. Every photon measured, every detail rendered with absolute clarity.</p>
+            </div>
+        </section>
+
+        
+        <section class="step-container" data-index="1" vid="42">
+            <div class="content-block" vid="43">
+                <span class="step-number" vid="44">02. CONTROL</span>
+                <h1 vid="45">Tactile<br vid="46">mastery.</h1>
+                <p vid="47">Manual overrides for exposure, focus, and aperture. Dial in your intent before the shutter drops.</p>
+                <div class="tech-grid" vid="48">
+                    <div class="tech-item" vid="49">
+                        <span class="tech-label" vid="50">Aperture</span>
+                        <span class="tech-value" vid="51">f/1.4 - f/16</span>
+                    </div>
+                    <div class="tech-item" vid="52">
+                        <span class="tech-label" vid="53">Focal Length</span>
+                        <span class="tech-value" vid="54">35mm Prime</span>
+                    </div>
+                    <div class="tech-item" vid="55">
+                        <span class="tech-label" vid="56">ISO Range</span>
+                        <span class="tech-value" vid="57">50 - 25600</span>
+                    </div>
+                    <div class="tech-item" vid="58">
+                        <span class="tech-label" vid="59">AF System</span>
+                        <span class="tech-value" vid="60">Phase Detect</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="step-container" data-index="2" vid="61">
+            <div class="content-block" vid="62">
+                <span class="step-number" vid="63">03. OUTPUT</span>
+                <h1 vid="64">Enter the<br vid="65">darkroom.</h1>
+                <p vid="66">Your workspace is configured. The optics are aligned. Connect your device to begin the transfer sequence.</p>
+            </div>
+        </section>
+            
+        
+        <section class="step-container" data-index="3" vid="67">
+            <div class="content-block" vid="68">
+                <span class="step-number" vid="69">04. PROCESS</span>
+                <h1 vid="70">Refine,<br vid="71">perfect.</h1>
+                <p vid="72">Computational algorithms enhance every pixel. Noise reduction, tone mapping, and color grading — automated yet precise.</p>
+                <div class="tech-grid" vid="73">
+                    <div class="tech-item" vid="74">
+                        <span class="tech-label" vid="75">Format</span>
+                        <span class="tech-value" vid="76">RAW + JPEG</span>
+                    </div>
+                    <div class="tech-item" vid="77">
+                        <span class="tech-label" vid="78">Bit Depth</span>
+                        <span class="tech-value" vid="79">14-bit</span>
+                    </div>
+                    <div class="tech-item" vid="80">
+                        <span class="tech-label" vid="81">Color Space</span>
+                        <span class="tech-value" vid="82">Adobe RGB</span>
+                    </div>
+                    <div class="tech-item" vid="83">
+                        <span class="tech-label" vid="84">Processing</span>
+                        <span class="tech-value" vid="85">In-Camera</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="step-container" data-index="4" vid="86">
+            <div class="content-block" vid="87">
+                <span class="step-number" vid="88">05. EXPORT</span>
+                <h1 vid="89">Share your<br vid="90">vision.</h1>
+                <p vid="91">Seamless cloud sync and instant sharing. Your masterpieces delivered to the world in seconds, not minutes.</p>
+            </div>
+        </section>
+
+            
+        
+        <section class="step-container" data-index="3" vid="92">
+            <div class="content-block" vid="93">
+                <span class="step-number" vid="94">04. PROCESS</span>
+                <h1 vid="95">Refine,<br vid="96">perfect.</h1>
+                <p vid="97">Computational algorithms enhance every pixel. Noise reduction, tone mapping, and color grading — automated yet precise.</p>
+                <div class="tech-grid" vid="98">
+                    <div class="tech-item" vid="99">
+                        <span class="tech-label" vid="100">Format</span>
+                        <span class="tech-value" vid="101">RAW + JPEG</span>
+                    </div>
+                    <div class="tech-item" vid="102">
+                        <span class="tech-label" vid="103">Bit Depth</span>
+                        <span class="tech-value" vid="104">14-bit</span>
+                    </div>
+                    <div class="tech-item" vid="105">
+                        <span class="tech-label" vid="106">Color Space</span>
+                        <span class="tech-value" vid="107">Adobe RGB</span>
+                    </div>
+                    <div class="tech-item" vid="108">
+                        <span class="tech-label" vid="109">Processing</span>
+                        <span class="tech-value" vid="110">In-Camera</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="step-container" data-index="4" vid="111">
+            <div class="content-block" vid="112">
+                <span class="step-number" vid="113">05. EXPORT</span>
+                <h1 vid="114">Share your<br vid="115">vision.</h1>
+                <p vid="116">Seamless cloud sync and instant sharing. Your masterpieces delivered to the world in seconds, not minutes.</p>
+            </div>
+        </section>
+
+    </div>
+
+    <script vid="117">
+        
+        const container = document.getElementById('webgl-container');
+        const scene = new THREE.Scene();
+        
+        scene.background = new THREE.Color(0x030303);
+        
+        
+        scene.fog = new THREE.FogExp2(0x030303, 0.04);
+
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.z = 12;
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); 
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.0;
+        container.appendChild(renderer.domElement);
+
+        
+        
+        const metalMaterial = new THREE.MeshPhysicalMaterial({
+            color: 0x111111,
+            metalness: 0.9,
+            roughness: 0.4,
+            clearcoat: 0.1,
+            clearcoatRoughness: 0.5,
+        });
+
+        const innerGlassMaterial = new THREE.MeshPhysicalMaterial({
+            color: 0x050505,
+            metalness: 0.1,
+            roughness: 0.1,
+            transmission: 0.9,
+            thickness: 0.5,
+        });
+
+        
+        const lensGroup = new THREE.Group();
+
+        
+        const outerBarrelGeo = new THREE.CylinderGeometry(3, 3, 2, 64);
+        const outerBarrel = new THREE.Mesh(outerBarrelGeo, metalMaterial);
+        outerBarrel.rotation.x = Math.PI / 2;
+        lensGroup.add(outerBarrel);
+
+        
+        const ringGeo = new THREE.TorusGeometry(3.1, 0.2, 16, 100);
+        const ring = new THREE.Mesh(ringGeo, metalMaterial);
+        ring.position.z = 0.5;
+        lensGroup.add(ring);
+
+        
+        const innerStepGeo = new THREE.CylinderGeometry(2.5, 2.5, 2.2, 64);
+        const innerStep = new THREE.Mesh(innerStepGeo, metalMaterial);
+        innerStep.rotation.x = Math.PI / 2;
+        lensGroup.add(innerStep);
+
+        
+        const glassGeo = new THREE.CylinderGeometry(2.2, 2.2, 0.1, 64);
+        const glass = new THREE.Mesh(glassGeo, innerGlassMaterial);
+        glass.position.z = 1.1;
+        glass.rotation.x = Math.PI / 2;
+        lensGroup.add(glass);
+
+        
+        for(let i=0; i<6; i++) {
+            const bladeGeo = new THREE.PlaneGeometry(1.5, 2.5);
+            const bladeMat = new THREE.MeshBasicMaterial({color: 0x000000, side: THREE.DoubleSide});
+            const blade = new THREE.Mesh(bladeGeo, bladeMat);
+            blade.position.z = 0.5;
+            blade.rotation.z = (Math.PI * 2 / 6) * i;
+            blade.position.x = Math.cos(blade.rotation.z) * 1.5;
+            blade.position.y = Math.sin(blade.rotation.z) * 1.5;
+            
+            blade.rotation.x = 0.1;
+            lensGroup.add(blade);
+        }
+
+        scene.add(lensGroup);
+
+        
+        lensGroup.rotation.x = 0.3;
+        lensGroup.rotation.y = -0.4;
+
+        
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.05); 
+        scene.add(ambientLight);
+
+        
+        const rimLightRight = new THREE.SpotLight(0xF2A900, 15, 0, Math.PI/4, 0.5, 2);
+        rimLightRight.position.set(10, 5, 5);
+        rimLightRight.lookAt(0,0,0);
+        scene.add(rimLightRight);
+
+        
+        const rimLightLeft = new THREE.SpotLight(0x5577ff, 2, 0, Math.PI/4, 0.5, 2);
+        rimLightLeft.position.set(-10, -5, -5);
+        rimLightLeft.lookAt(0,0,0);
+        scene.add(rimLightLeft);
+        
+        
+        const frontLight = new THREE.DirectionalLight(0xffffff, 0.2);
+        frontLight.position.set(0, 0, 10);
+        scene.add(frontLight);
+
+        
+        const scrollArea = document.getElementById('scroll-area');
+        const dashes = document.querySelectorAll('.progress-dash');
+        const steps = document.querySelectorAll('.step-container');
+        const ctaBtn = document.getElementById('cta-btn');
+        const swipeHint = document.getElementById('swipe-hint');
+
+        let targetRotationY = -0.4;
+        let targetRotationX = 0.3;
+        let currentStep = 0;
+
+        scrollArea.addEventListener('scroll', () => {
+            const scrollWidth = scrollArea.scrollWidth - window.innerWidth;
+            const scrollProgress = scrollArea.scrollLeft / scrollWidth;
+            
+            
+            
+            targetRotationY = -0.4 + (scrollProgress * Math.PI);
+            targetRotationX = 0.3 - (scrollProgress * 0.2);
+
+            
+            const stepIndex = Math.round(scrollProgress * 4); 
+            
+            if(stepIndex !== currentStep) {
+                currentStep = stepIndex;
+                
+                
+                dashes.forEach((dash, idx) => {
+                    dash.classList.toggle('active', idx === currentStep);
+                });
+
+                
+                steps.forEach((step, idx) => {
+                    if(idx === currentStep) {
+                        step.classList.add('is-visible');
+                    } else {
+                        step.classList.remove('is-visible');
+                    }
+                });
+
+                
+                if(currentStep === 4) {
+                    ctaBtn.classList.add('show');
+                    swipeHint.classList.add('hide');
+                } else {
+                    ctaBtn.classList.remove('show');
+                    swipeHint.classList.remove('hide');
+                }
+            }
+        });
+
+        
+        const clock = new THREE.Clock();
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            const time = clock.getElapsedTime();
+
+            
+            lensGroup.rotation.y += (targetRotationY - lensGroup.rotation.y) * 0.05;
+            lensGroup.rotation.x += (targetRotationX - lensGroup.rotation.x) * 0.05;
+
+            
+            lensGroup.position.y = Math.sin(time * 0.5) * 0.1;
+            
+            
+            ring.rotation.z = time * 0.1;
+
+            renderer.render(scene, camera);
+        }
+
+        animate();
+
+        
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+
+</body></html>

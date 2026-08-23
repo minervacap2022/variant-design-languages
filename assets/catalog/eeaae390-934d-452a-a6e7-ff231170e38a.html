@@ -1,0 +1,420 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Visual Parallelism // Developer Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        :root {
+            --bg: #E1E0DD;
+            --fg: #1A1A1A;
+            --highlight: #00E5FF;
+            --font-main: 'Inter', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --band-height: 80px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: crosshair;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--fg);
+            font-family: var(--font-main);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        
+        #grain-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.04;
+        }
+
+        
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 24px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            z-index: 100;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .header-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .header-center {
+            text-align: center;
+            font-family: var(--font-main);
+            font-weight: 700;
+            font-size: 24px;
+            letter-spacing: -0.02em;
+            text-transform: none;
+        }
+
+        .header-right {
+            text-align: right;
+        }
+
+        
+        main {
+            margin-top: 180px;
+            width: 100%;
+        }
+
+        .section-label {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            padding: 40px 24px 10px 24px;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+
+        
+        .project-track {
+            width: 100%;
+            height: var(--band-height);
+            border-bottom: 1px solid rgba(0,0,0,0.08);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            transition: background-color 0.3s ease;
+        }
+
+        .project-track:hover {
+            background-color: #DAD9D4;
+        }
+
+        .track-content {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            padding: 0 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .track-id {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            width: 60px;
+            opacity: 0.5;
+        }
+
+        .track-title {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            flex-grow: 1;
+        }
+
+        .track-tech {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            opacity: 0.6;
+        }
+
+        
+        .parallel-blocks {
+            position: absolute;
+            top: 0;
+            right: 0;
+            height: 100%;
+            display: flex;
+            gap: 2px;
+            pointer-events: none;
+            opacity: 0.15;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+        }
+
+        .project-track:hover .parallel-blocks {
+            opacity: 1;
+            transform: translateX(-40px);
+        }
+
+        .block {
+            height: 100%;
+            background: linear-gradient(to right, var(--fg) 50%, transparent 50%);
+            background-size: 4px 100%; 
+        }
+
+        
+        .block:nth-child(1) { width: 120px; }
+        .block:nth-child(2) { width: 80px; }
+        .block:nth-child(3) { width: 160px; }
+        .block:nth-child(4) { width: 40px; }
+        .block:nth-child(5) { width: 200px; }
+
+        
+        .pixel-trigger {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--fg);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .project-track:hover .pixel-trigger {
+            transform: scaleX(1);
+            background: var(--highlight);
+        }
+
+        
+        footer {
+            padding: 120px 24px 60px 24px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-col h3 {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .vertical-ruler {
+            display: flex;
+            gap: 4px;
+            height: 40px;
+            align-items: flex-end;
+            margin-bottom: 20px;
+        }
+
+        .ruler-bar {
+            width: 2px;
+            background: var(--fg);
+            opacity: 0.2;
+        }
+
+        .contact-link {
+            font-size: 48px;
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            text-decoration: none;
+            color: var(--fg);
+            display: block;
+            line-height: 1;
+        }
+
+        .contact-link:hover {
+            color: var(--highlight);
+        }
+
+        
+        @media (max-width: 768px) {
+            header { grid-template-columns: 1fr 1fr; }
+            .header-center { display: none; }
+            .track-title { font-size: 20px; }
+            .track-tech { display: none; }
+            .contact-link { font-size: 32px; }
+            footer { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body vid="9">
+
+    <canvas id="grain-canvas" vid="10"></canvas>
+
+    <header vid="11">
+        <div class="header-meta" vid="12">
+            <span vid="13">PRO 4:23 (DEV)</span>
+            <span vid="14">BUILD_LOG.02</span>
+        </div>
+        <div class="header-center" vid="15">Visual Parallelism</div>
+        <div class="header-right" vid="16">
+            <span vid="17">SYNTHETIC_INTERFACES</span><br vid="18">
+            <span vid="19">EST. MMXXIV</span>
+        </div>
+    </header>
+
+    <main vid="20">
+        <div class="section-label" vid="21">SELECTED_WORKS</div>
+
+        <div class="project-track" vid="22">
+            <div class="track-content" vid="23">
+                <div class="track-id" vid="24">01</div>
+                <div class="track-title" vid="25">Neural Mesh Explorer</div>
+                <div class="track-tech" vid="26">WEBGL / GLSL</div>
+            </div>
+            <div class="parallel-blocks" vid="27">
+                <div class="block" vid="28"></div>
+                <div class="block" vid="29"></div>
+                <div class="block" vid="30"></div>
+                <div class="block" vid="31"></div>
+                <div class="block" vid="32"></div>
+            </div>
+            <div class="pixel-trigger" vid="33"></div>
+        </div>
+
+        <div class="project-track" vid="34">
+            <div class="track-content" vid="35">
+                <div class="track-id" vid="36">02</div>
+                <div class="track-title" vid="37">Quantum State UI</div>
+                <div class="track-tech" vid="38">REACT / THREE.JS</div>
+            </div>
+            <div class="parallel-blocks" vid="39">
+                <div class="block" vid="40"></div>
+                <div class="block" vid="41"></div>
+                <div class="block" style="width: 300px; opacity: 0.4;" vid="42"></div>
+                <div class="block" vid="43"></div>
+            </div>
+            <div class="pixel-trigger" vid="44"></div>
+        </div>
+
+        <div class="project-track" vid="45">
+            <div class="track-content" vid="46">
+                <div class="track-id" vid="47">03</div>
+                <div class="track-title" vid="48">Haptic Logic Engine</div>
+                <div class="track-tech" vid="49">C++ / RUST</div>
+            </div>
+            <div class="parallel-blocks" vid="50">
+                <div class="block" vid="51"></div>
+                <div class="block" style="width: 400px;" vid="52"></div>
+                <div class="block" vid="53"></div>
+            </div>
+            <div class="pixel-trigger" vid="54"></div>
+        </div>
+
+        <div class="project-track" vid="55">
+            <div class="track-content" vid="56">
+                <div class="track-id" vid="57">04</div>
+                <div class="track-title" vid="58">Aether Protocol</div>
+                <div class="track-tech" vid="59">TYPESCRIPT / WASM</div>
+            </div>
+            <div class="parallel-blocks" vid="60">
+                <div class="block" vid="61"></div>
+                <div class="block" vid="62"></div>
+                <div class="block" vid="63"></div>
+                <div class="block" vid="64"></div>
+                <div class="block" vid="65"></div>
+            </div>
+            <div class="pixel-trigger" vid="66"></div>
+        </div>
+
+        <div class="section-label" vid="67">CAPABILITIES</div>
+        
+        <div class="project-track" vid="68">
+            <div class="track-content" vid="69">
+                <div class="track-id" vid="70">SK</div>
+                <div class="track-title" vid="71">Front-end Architecture</div>
+                <div class="track-tech" vid="72">ADVANCED</div>
+            </div>
+            <div class="parallel-blocks" vid="73">
+                <div class="block" style="width: 50vw; opacity: 0.1;" vid="74"></div>
+            </div>
+        </div>
+
+        <div class="project-track" vid="75">
+            <div class="track-content" vid="76">
+                <div class="track-id" vid="77">SK</div>
+                <div class="track-title" vid="78">Creative Coding</div>
+                <div class="track-tech" vid="79">FLUID</div>
+            </div>
+            <div class="parallel-blocks" vid="80">
+                <div class="block" style="width: 30vw; opacity: 0.15;" vid="81"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer vid="82">
+        <div class="footer-col" vid="83">
+            <h3 vid="84">NETWORK_DENSITY</h3>
+            <div class="vertical-ruler" id="footer-ruler" vid="85"></div>
+            <a href="mailto:hello@parallel.dev" class="contact-link" vid="86">Get In Touch</a>
+        </div>
+        <div class="footer-col" vid="87">
+            <h3 vid="88">CURRENT_LOCATION</h3>
+            <p style="font-family: var(--font-mono); font-size: 14px;" vid="89">
+                40.7128° N, 74.0060° W<br vid="90">
+                NEW YORK CITY, NY
+            </p>
+        </div>
+    </footer>
+
+    <script vid="91">
+        
+        const canvas = document.getElementById('grain-canvas');
+        const ctx = canvas.getContext('2d');
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        function grain() {
+            const idata = ctx.createImageData(canvas.width, canvas.height);
+            const buffer32 = new Uint32Array(idata.data.buffer);
+            const len = buffer32.length;
+
+            for (let i = 0; i < len; i++) {
+                if (Math.random() < 0.5) buffer32[i] = 0xff000000;
+            }
+
+            ctx.putImageData(idata, 0, 0);
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+        grain();
+
+        
+        const ruler = document.getElementById('footer-ruler');
+        for(let i=0; i<40; i++) {
+            const bar = document.createElement('div');
+            bar.className = 'ruler-bar';
+            bar.style.height = (Math.random() * 100) + '%';
+            ruler.appendChild(bar);
+        }
+
+        
+        document.querySelectorAll('.project-track').forEach((track, index) => {
+            track.addEventListener('mousemove', (e) => {
+                const blocks = track.querySelector('.parallel-blocks');
+                const xPos = (e.clientX / window.innerWidth) * -100;
+                blocks.style.transform = `translateX(${xPos - (index * 20)}px)`;
+            });
+
+            track.addEventListener('mouseleave', () => {
+                const blocks = track.querySelector('.parallel-blocks');
+                blocks.style.transform = `translateX(0px)`;
+            });
+        });
+
+        
+        setInterval(() => {
+            document.querySelectorAll('.ruler-bar').forEach(bar => {
+                if(Math.random() > 0.8) {
+                    bar.style.height = (Math.random() * 100) + '%';
+                }
+            });
+        }, 150);
+    </script>
+
+</body></html>

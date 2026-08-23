@@ -1,0 +1,1373 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Elevation Data Interactive</title>
+    
+    <style vid="6">
+        @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:ital,wght@0,400;1,400&display=swap');
+
+        body {
+            background-color: #EDE9E2;
+            color: #1A1A1A;
+            margin: 0;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .font-condensed {
+            font-family: 'Oswald', sans-serif;
+        }
+
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+        }
+
+        
+        .scroll-section {
+            position: relative;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none; 
+        }
+        
+        .scroll-section > * {
+            pointer-events: auto;
+        }
+
+        .fade-in-out {
+            transition: opacity 0.5s ease;
+        }
+
+        
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+
+        .water-line {
+            border-bottom: 1px dashed #1A1A1A;
+            width: 140%;
+            left: -20%;
+            position: absolute;
+            transition: opacity 0.3s;
+        }
+        
+        .article-row {
+            height: calc(100vh / 15);
+            display: flex;
+            align-items: center;
+            padding: 0 4rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .article-row:hover {
+            background-color: rgba(26, 26, 26, 0.05);
+        }
+    </style>
+
+  <style type="text/css">
+*, ::before, ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}
+
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}/*
+! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com
+*//*
+1. Prevent padding and border from affecting element width. (https://github.com/mozdevs/cssremedy/issues/4)
+2. Allow adding a border to an element by just adding a border-width. (https://github.com/tailwindcss/tailwindcss/pull/116)
+*/
+
+*,
+::before,
+::after {
+  box-sizing: border-box; /* 1 */
+  border-width: 0; /* 2 */
+  border-style: solid; /* 2 */
+  border-color: #e5e7eb; /* 2 */
+}
+
+::before,
+::after {
+  --tw-content: '';
+}
+
+/*
+1. Use a consistent sensible line-height in all browsers.
+2. Prevent adjustments of font size after orientation changes in iOS.
+3. Use a more readable tab size.
+4. Use the user's configured `sans` font-family by default.
+5. Use the user's configured `sans` font-feature-settings by default.
+6. Use the user's configured `sans` font-variation-settings by default.
+7. Disable tap highlights on iOS
+*/
+
+html,
+:host {
+  line-height: 1.5; /* 1 */
+  -webkit-text-size-adjust: 100%; /* 2 */
+  -moz-tab-size: 4; /* 3 */
+  tab-size: 4; /* 3 */
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; /* 4 */
+  font-feature-settings: normal; /* 5 */
+  font-variation-settings: normal; /* 6 */
+  -webkit-tap-highlight-color: transparent; /* 7 */
+}
+
+/*
+1. Remove the margin in all browsers.
+2. Inherit line-height from `html` so users can set them as a class directly on the `html` element.
+*/
+
+body {
+  margin: 0; /* 1 */
+  line-height: inherit; /* 2 */
+}
+
+/*
+1. Add the correct height in Firefox.
+2. Correct the inheritance of border color in Firefox. (https://bugzilla.mozilla.org/show_bug.cgi?id=190655)
+3. Ensure horizontal rules are visible by default.
+*/
+
+hr {
+  height: 0; /* 1 */
+  color: inherit; /* 2 */
+  border-top-width: 1px; /* 3 */
+}
+
+/*
+Add the correct text decoration in Chrome, Edge, and Safari.
+*/
+
+abbr:where([title]) {
+  text-decoration: underline dotted;
+}
+
+/*
+Remove the default font size and weight for headings.
+*/
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/*
+Reset links to optimize for opt-in styling instead of opt-out.
+*/
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+/*
+Add the correct font weight in Edge and Safari.
+*/
+
+b,
+strong {
+  font-weight: bolder;
+}
+
+/*
+1. Use the user's configured `mono` font-family by default.
+2. Use the user's configured `mono` font-feature-settings by default.
+3. Use the user's configured `mono` font-variation-settings by default.
+4. Correct the odd `em` font sizing in all browsers.
+*/
+
+code,
+kbd,
+samp,
+pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; /* 1 */
+  font-feature-settings: normal; /* 2 */
+  font-variation-settings: normal; /* 3 */
+  font-size: 1em; /* 4 */
+}
+
+/*
+Add the correct font size in all browsers.
+*/
+
+small {
+  font-size: 80%;
+}
+
+/*
+Prevent `sub` and `sup` elements from affecting the line height in all browsers.
+*/
+
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+sup {
+  top: -0.5em;
+}
+
+/*
+1. Remove text indentation from table contents in Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=999088, https://bugs.webkit.org/show_bug.cgi?id=201297)
+2. Correct table border color inheritance in all Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=935729, https://bugs.webkit.org/show_bug.cgi?id=195016)
+3. Remove gaps between table borders by default.
+*/
+
+table {
+  text-indent: 0; /* 1 */
+  border-color: inherit; /* 2 */
+  border-collapse: collapse; /* 3 */
+}
+
+/*
+1. Change the font styles in all browsers.
+2. Remove the margin in Firefox and Safari.
+3. Remove default padding in all browsers.
+*/
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: inherit; /* 1 */
+  font-feature-settings: inherit; /* 1 */
+  font-variation-settings: inherit; /* 1 */
+  font-size: 100%; /* 1 */
+  font-weight: inherit; /* 1 */
+  line-height: inherit; /* 1 */
+  letter-spacing: inherit; /* 1 */
+  color: inherit; /* 1 */
+  margin: 0; /* 2 */
+  padding: 0; /* 3 */
+}
+
+/*
+Remove the inheritance of text transform in Edge and Firefox.
+*/
+
+button,
+select {
+  text-transform: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Remove default button styles.
+*/
+
+button,
+input:where([type='button']),
+input:where([type='reset']),
+input:where([type='submit']) {
+  -webkit-appearance: button; /* 1 */
+  background-color: transparent; /* 2 */
+  background-image: none; /* 2 */
+}
+
+/*
+Use the modern Firefox focus style for all focusable elements.
+*/
+
+:-moz-focusring {
+  outline: auto;
+}
+
+/*
+Remove the additional `:invalid` styles in Firefox. (https://github.com/mozilla/gecko-dev/blob/2f9eacd9d3d995c937b4251a5557d95d494c9be1/layout/style/res/forms.css#L728-L737)
+*/
+
+:-moz-ui-invalid {
+  box-shadow: none;
+}
+
+/*
+Add the correct vertical alignment in Chrome and Firefox.
+*/
+
+progress {
+  vertical-align: baseline;
+}
+
+/*
+Correct the cursor style of increment and decrement buttons in Safari.
+*/
+
+::-webkit-inner-spin-button,
+::-webkit-outer-spin-button {
+  height: auto;
+}
+
+/*
+1. Correct the odd appearance in Chrome and Safari.
+2. Correct the outline style in Safari.
+*/
+
+[type='search'] {
+  -webkit-appearance: textfield; /* 1 */
+  outline-offset: -2px; /* 2 */
+}
+
+/*
+Remove the inner padding in Chrome and Safari on macOS.
+*/
+
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Change font properties to `inherit` in Safari.
+*/
+
+::-webkit-file-upload-button {
+  -webkit-appearance: button; /* 1 */
+  font: inherit; /* 2 */
+}
+
+/*
+Add the correct display in Chrome and Safari.
+*/
+
+summary {
+  display: list-item;
+}
+
+/*
+Removes the default spacing and border for appropriate elements.
+*/
+
+blockquote,
+dl,
+dd,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+hr,
+figure,
+p,
+pre {
+  margin: 0;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+ol,
+ul,
+menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+Reset default styling for dialogs.
+*/
+dialog {
+  padding: 0;
+}
+
+/*
+Prevent resizing textareas horizontally by default.
+*/
+
+textarea {
+  resize: vertical;
+}
+
+/*
+1. Reset the default placeholder opacity in Firefox. (https://github.com/tailwindlabs/tailwindcss/issues/3300)
+2. Set the default placeholder color to the user's configured gray 400 color.
+*/
+
+input::placeholder,
+textarea::placeholder {
+  opacity: 1; /* 1 */
+  color: #9ca3af; /* 2 */
+}
+
+/*
+Set the default cursor for buttons.
+*/
+
+button,
+[role="button"] {
+  cursor: pointer;
+}
+
+/*
+Make sure disabled buttons don't get the pointer cursor.
+*/
+:disabled {
+  cursor: default;
+}
+
+/*
+1. Make replaced elements `display: block` by default. (https://github.com/mozdevs/cssremedy/issues/14)
+2. Add `vertical-align: middle` to align replaced elements more sensibly by default. (https://github.com/jensimmons/cssremedy/issues/14#issuecomment-634934210)
+   This can trigger a poorly considered lint error in some tools but is included by design.
+*/
+
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block; /* 1 */
+  vertical-align: middle; /* 2 */
+}
+
+/*
+Constrain images and videos to the parent width and preserve their intrinsic aspect ratio. (https://github.com/mozdevs/cssremedy/issues/14)
+*/
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Make elements with the HTML hidden attribute stay hidden by default */
+[hidden]:where(:not([hidden="until-found"])) {
+  display: none;
+}
+.fixed {
+  position: fixed;
+}
+.absolute {
+  position: absolute;
+}
+.relative {
+  position: relative;
+}
+.inset-0 {
+  inset: 0px;
+}
+.-top-5 {
+  top: -1.25rem;
+}
+.bottom-12 {
+  bottom: 3rem;
+}
+.bottom-8 {
+  bottom: 2rem;
+}
+.bottom-\[100px\] {
+  bottom: 100px;
+}
+.bottom-\[160px\] {
+  bottom: 160px;
+}
+.bottom-\[220px\] {
+  bottom: 220px;
+}
+.bottom-\[50px\] {
+  bottom: 50px;
+}
+.left-0 {
+  left: 0px;
+}
+.left-12 {
+  left: 3rem;
+}
+.left-8 {
+  left: 2rem;
+}
+.left-\[-50vw\] {
+  left: -50vw;
+}
+.right-0 {
+  right: 0px;
+}
+.right-12 {
+  right: 3rem;
+}
+.top-1\/2 {
+  top: 50%;
+}
+.z-10 {
+  z-index: 10;
+}
+.mb-2 {
+  margin-bottom: 0.5rem;
+}
+.mb-4 {
+  margin-bottom: 1rem;
+}
+.mb-6 {
+  margin-bottom: 1.5rem;
+}
+.mt-8 {
+  margin-top: 2rem;
+}
+.flex {
+  display: flex;
+}
+.hidden {
+  display: none;
+}
+.h-\[1px\] {
+  height: 1px;
+}
+.h-\[300px\] {
+  height: 300px;
+}
+.w-64 {
+  width: 16rem;
+}
+.w-8 {
+  width: 2rem;
+}
+.w-\[200vw\] {
+  width: 200vw;
+}
+.w-\[300px\] {
+  width: 300px;
+}
+.w-\[400px\] {
+  width: 400px;
+}
+.w-full {
+  width: 100%;
+}
+.-translate-y-1\/2 {
+  --tw-translate-y: -50%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.resize {
+  resize: both;
+}
+.flex-col {
+  flex-direction: column;
+}
+.items-end {
+  align-items: flex-end;
+}
+.items-center {
+  align-items: center;
+}
+.justify-center {
+  justify-content: center;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.gap-4 {
+  gap: 1rem;
+}
+.border-b {
+  border-bottom-width: 1px;
+}
+.border-\[\#1A1A1A\] {
+  --tw-border-opacity: 1;
+  border-color: rgb(26 26 26 / var(--tw-border-opacity, 1));
+}
+.bg-\[\#1A1A1A\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(26 26 26 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#EDE9E2\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(237 233 226 / var(--tw-bg-opacity, 1));
+}
+.pb-\[50px\] {
+  padding-bottom: 50px;
+}
+.pr-2 {
+  padding-right: 0.5rem;
+}
+.pt-\[calc\(100vh\/15\)\] {
+  padding-top: calc(100vh / 15);
+}
+.text-left {
+  text-align: left;
+}
+.text-2xl {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+.text-4xl {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+}
+.text-7xl {
+  font-size: 4.5rem;
+  line-height: 1;
+}
+.text-\[10px\] {
+  font-size: 10px;
+}
+.text-xl {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+.text-xs {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+.font-bold {
+  font-weight: 700;
+}
+.uppercase {
+  text-transform: uppercase;
+}
+.italic {
+  font-style: italic;
+}
+.leading-\[0\.85\] {
+  line-height: 0.85;
+}
+.leading-relaxed {
+  line-height: 1.625;
+}
+.tracking-\[0\.2em\] {
+  letter-spacing: 0.2em;
+}
+.tracking-tighter {
+  letter-spacing: -0.05em;
+}
+.opacity-0 {
+  opacity: 0;
+}
+.opacity-10 {
+  opacity: 0.1;
+}
+.opacity-40 {
+  opacity: 0.4;
+}
+.opacity-50 {
+  opacity: 0.5;
+}
+.opacity-70 {
+  opacity: 0.7;
+}
+.transition {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.transition-opacity {
+  transition-property: opacity;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.duration-75 {
+  transition-duration: 75ms;
+}
+.ease-out {
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+}
+.group:hover .group-hover\:w-12 {
+  width: 3rem;
+}* {
+      -ms-overflow-style: none !important;
+      scrollbar-width: none !important;
+    }
+
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+  </style></head>
+<body vid="7">
+
+    <div id="canvas-container" vid="8">
+        <canvas id="bg-canvas" vid="9"></canvas>
+    </div>
+
+    
+    <div style="height: 700vh;" id="scroll-track" vid="10">
+        
+        
+        <div class="scroll-section" id="sec-hero" style="position: absolute; top: 0;" vid="11">
+            <div class="fixed bottom-8 left-8 fade-in-out" id="hero-content" vid="12">
+                <div class="text-[10px] uppercase tracking-[0.2em] mb-4 font-bold" vid="13">
+                    Survey Data // Ref. 492-A
+                </div>
+                <h1 class="text-7xl font-condensed uppercase leading-[0.85] tracking-tighter w-[400px]" vid="14">
+                    Shifting<br vid="15">
+                    Ground<br vid="16">
+                    Under<br vid="17">
+                    Pressure
+                </h1>
+            </div>
+        </div>
+
+        
+        <div class="scroll-section" id="sec-method" style="position: absolute; top: 200vh;" vid="18">
+            <div class="fixed inset-0 flex items-center justify-center fade-in-out opacity-0" id="method-content" vid="19">
+                <div class="relative w-[300px] h-[300px] flex items-end justify-center pb-[50px]" vid="20">
+                    
+                    <div class="absolute bottom-[50px] left-0 w-full bg-[#1A1A1A] transition-all duration-75 ease-out opacity-10" id="water-fill" style="height: 0%;" vid="21"></div>
+                    
+                    
+                    <div class="water-line bottom-[100px] opacity-0" id="wl-1" vid="22"><span class="absolute right-0 -top-5 text-[10px] uppercase font-bold pr-2 bg-[#EDE9E2]" vid="23">Base Flood (10yr)</span></div>
+                    <div class="water-line bottom-[160px] opacity-0" id="wl-2" vid="24"><span class="absolute right-0 -top-5 text-[10px] uppercase font-bold pr-2 bg-[#EDE9E2]" vid="25">Critical (50yr)</span></div>
+                    <div class="water-line bottom-[220px] opacity-0" id="wl-3" vid="26"><span class="absolute right-0 -top-5 text-[10px] uppercase font-bold pr-2 bg-[#EDE9E2]" vid="27">Maximum (100yr)</span></div>
+
+                    
+                    <svg width="180" height="180" viewBox="0 0 100 100" fill="none" stroke="#1A1A1A" stroke-width="1.5" class="relative z-10" vid="28">
+                        <path d="M10,60 L50,20 L90,60 L90,95 L10,95 Z" vid="29"></path>
+                        <rect x="40" y="65" width="20" height="30" vid="30"></rect>
+                        <rect x="20" y="65" width="12" height="12" vid="31"></rect>
+                        <rect x="68" y="65" width="12" height="12" vid="32"></rect>
+                    </svg>
+                    
+                    
+                    <div class="absolute bottom-[50px] left-[-50vw] w-[200vw] border-b border-[#1A1A1A]" vid="33"></div>
+                </div>
+                
+                <div class="absolute bottom-12 right-12 w-64" vid="34">
+                    <h2 class="font-condensed text-2xl uppercase mb-2" vid="35">Methodology</h2>
+                    <p class="text-xs leading-relaxed opacity-70" vid="36">
+                        Projecting the topological field into an edge-on cross-section reveals precise elevation vulnerabilities. Water level simulations demonstrate risk profiles against standard structural heights.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="scroll-section" id="sec-perils" style="position: absolute; top: 400vh;" vid="37">
+            <div class="fixed top-1/2 left-12 -translate-y-1/2 fade-in-out opacity-0" id="perils-content" vid="38">
+                <div class="text-[10px] uppercase tracking-[0.2em] mb-6 font-bold" vid="39">Risk Assessment Models</div>
+                <div class="flex flex-col gap-4" vid="40">
+                    <button class="peril-tab text-left group" data-tab="0" vid="41">
+                        <div class="flex items-center gap-4" vid="42">
+                            <div class="w-8 h-[1px] bg-[#1A1A1A] transition-all group-hover:w-12 tab-line" vid="43"></div>
+                            <span class="font-condensed text-4xl uppercase opacity-40 transition-opacity tab-text" vid="44">Flooding</span>
+                        </div>
+                    </button>
+                    <button class="peril-tab text-left group" data-tab="1" vid="45">
+                        <div class="flex items-center gap-4" vid="46">
+                            <div class="w-8 h-[1px] bg-[#1A1A1A] transition-all group-hover:w-12 tab-line" vid="47"></div>
+                            <span class="font-condensed text-4xl uppercase opacity-40 transition-opacity tab-text" vid="48">Subsidence</span>
+                        </div>
+                    </button>
+                    <button class="peril-tab text-left group" data-tab="2" vid="49">
+                        <div class="flex items-center gap-4" vid="50">
+                            <div class="w-8 h-[1px] bg-[#1A1A1A] transition-all group-hover:w-12 tab-line" vid="51"></div>
+                            <span class="font-condensed text-4xl uppercase opacity-40 transition-opacity tab-text" vid="52">Erosion</span>
+                        </div>
+                    </button>
+                </div>
+                <div class="mt-8 w-64 text-xs opacity-70" id="peril-desc" vid="53">
+                    Fourteen distinct thresholds establish baseline variations across the dataset.
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="scroll-section" id="sec-insights" style="position: absolute; top: 600vh;" vid="54">
+            <div class="fixed inset-0 flex flex-col pt-[calc(100vh/15)] fade-in-out opacity-0" id="insights-content" vid="55">
+                
+                <div class="article-row" vid="56"><div class="flex justify-between w-full" vid="57"><span class="font-condensed uppercase text-xl" vid="58">The Cost of Retreat</span><span class="text-xs opacity-50" vid="59">Report 01</span></div></div>
+                <div class="article-row" vid="60"><div class="flex justify-between w-full" vid="61"><span class="font-condensed uppercase text-xl" vid="62">Insurance Markets Collapse</span><span class="text-xs opacity-50" vid="63">Report 02</span></div></div>
+                <div class="article-row" vid="64"><div class="flex justify-between w-full" vid="65"><span class="font-condensed uppercase text-xl" vid="66">Infrastructure Deficits</span><span class="text-xs opacity-50" vid="67">Report 03</span></div></div>
+                <div class="article-row" vid="68"><div class="flex justify-between w-full" vid="69"><span class="font-condensed uppercase text-xl" vid="70">Community Displacement</span><span class="text-xs opacity-50" vid="71">Report 04</span></div></div>
+                <div class="article-row" vid="72"><div class="flex justify-between w-full" vid="73"><span class="font-condensed uppercase text-xl" vid="74">Engineering Impossible Solutions</span><span class="text-xs opacity-50" vid="75">Report 05</span></div></div>
+                <div class="article-row" vid="76"><div class="flex justify-between w-full" vid="77"><span class="font-condensed uppercase text-xl" vid="78">Redrawing Zoning Maps</span><span class="text-xs opacity-50" vid="79">Report 06</span></div></div>
+                <div class="article-row" vid="80"><div class="flex justify-between w-full" vid="81"><span class="font-condensed uppercase text-xl" vid="82">Economic Stagnation in Risk Zones</span><span class="text-xs opacity-50" vid="83">Report 07</span></div></div>
+                <div class="article-row" vid="84"><div class="flex justify-between w-full" vid="85"><span class="font-condensed uppercase text-xl" vid="86">The Data Gap</span><span class="text-xs opacity-50" vid="87">Report 08</span></div></div>
+                <div class="article-row" vid="88"><div class="flex justify-between w-full" vid="89"><span class="font-condensed uppercase text-xl" vid="90">Historical Precedents</span><span class="text-xs opacity-50" vid="91">Report 09</span></div></div>
+                <div class="article-row" vid="92"><div class="flex justify-between w-full" vid="93"><span class="font-condensed uppercase text-xl" vid="94">Policy Gridlock</span><span class="text-xs opacity-50" vid="95">Report 10</span></div></div>
+                <div class="article-row" vid="96"><div class="flex justify-between w-full" vid="97"><span class="font-condensed uppercase text-xl" vid="98">Global Comparisons</span><span class="text-xs opacity-50" vid="99">Report 11</span></div></div>
+                <div class="article-row" vid="100"><div class="flex justify-between w-full" vid="101"><span class="font-condensed uppercase text-xl" vid="102">Predictive Modeling Flaws</span><span class="text-xs opacity-50" vid="103">Report 12</span></div></div>
+                <div class="article-row" vid="104"><div class="flex justify-between w-full" vid="105"><span class="font-condensed uppercase text-xl" vid="106">Local Mitigation Efforts</span><span class="text-xs opacity-50" vid="107">Report 13</span></div></div>
+                <div class="article-row" vid="108"><div class="flex justify-between w-full" vid="109"><span class="font-condensed uppercase text-xl" vid="110">Future Outlook 2050</span><span class="text-xs opacity-50" vid="111">Report 14</span></div></div>
+            </div>
+        </div>
+    </div>
+
+    <script vid="112">
+        
+        
+        const F3 = 1.0/3.0, G3 = 1.0/6.0;
+        const p = new Uint8Array(256);
+        for (let i=0; i<256; i++) p[i] = Math.floor(Math.random()*256);
+        const perm = new Uint8Array(512), permMod12 = new Uint8Array(512);
+        for (let i=0; i<512; i++) {
+            perm[i] = p[i & 255];
+            permMod12[i] = (perm[i] % 12);
+        }
+        function dot(g, x, y, z) { return g[0]*x + g[1]*y + g[2]*z; }
+        const grad3 = new Float32Array([1,1,0,-1,1,0,1,-1,0,-1,-1,0,1,0,1,-1,0,1,1,0,-1,-1,0,-1,0,1,1,0,-1,1,0,1,-1,0,-1,-1]);
+        
+        function noise3D(xin, yin, zin) {
+            let n0, n1, n2, n3;
+            const s = (xin+yin+zin)*F3;
+            const i = Math.floor(xin+s), j = Math.floor(yin+s), k = Math.floor(zin+s);
+            const t = (i+j+k)*G3;
+            const X0 = i-t, Y0 = j-t, Z0 = k-t;
+            const x0 = xin-X0, y0 = yin-Y0, z0 = zin-Z0;
+            let i1, j1, k1, i2, j2, k2;
+            if(x0>=y0) {
+                if(y0>=z0) { i1=1; j1=0; k1=0; i2=1; j2=1; k2=0; }
+                else if(x0>=z0) { i1=1; j1=0; k1=0; i2=1; j2=0; k2=1; }
+                else { i1=0; j1=0; k1=1; i2=1; j2=0; k2=1; }
+            } else {
+                if(y0<z0) { i1=0; j1=0; k1=1; i2=0; j2=1; k2=1; }
+                else if(x0<z0) { i1=0; j1=1; k1=0; i2=0; j2=1; k2=1; }
+                else { i1=0; j1=1; k1=0; i2=1; j2=1; k2=0; }
+            }
+            const x1 = x0 - i1 + G3, y1 = y0 - j1 + G3, z1 = z0 - k1 + G3;
+            const x2 = x0 - i2 + 2.0*G3, y2 = y0 - j2 + 2.0*G3, z2 = z0 - k2 + 2.0*G3;
+            const x3 = x0 - 1.0 + 3.0*G3, y3 = y0 - 1.0 + 3.0*G3, z3 = z0 - 1.0 + 3.0*G3;
+            const ii = i & 255, jj = j & 255, kk = k & 255;
+            let t0 = 0.6 - x0*x0 - y0*y0 - z0*z0;
+            if(t0<0) n0 = 0.0;
+            else {
+                const gi0 = permMod12[ii+perm[jj+perm[kk]]]*3;
+                t0 *= t0; n0 = t0 * t0 * (grad3[gi0]*x0 + grad3[gi0+1]*y0 + grad3[gi0+2]*z0);
+            }
+            let t1 = 0.6 - x1*x1 - y1*y1 - z1*z1;
+            if(t1<0) n1 = 0.0;
+            else {
+                const gi1 = permMod12[ii+i1+perm[jj+j1+perm[kk+k1]]]*3;
+                t1 *= t1; n1 = t1 * t1 * (grad3[gi1]*x1 + grad3[gi1+1]*y1 + grad3[gi1+2]*z1);
+            }
+            let t2 = 0.6 - x2*x2 - y2*y2 - z2*z2;
+            if(t2<0) n2 = 0.0;
+            else {
+                const gi2 = permMod12[ii+i2+perm[jj+j2+perm[kk+k2]]]*3;
+                t2 *= t2; n2 = t2 * t2 * (grad3[gi2]*x2 + grad3[gi2+1]*y2 + grad3[gi2+2]*z2);
+            }
+            let t3 = 0.6 - x3*x3 - y3*y3 - z3*z3;
+            if(t3<0) n3 = 0.0;
+            else {
+                const gi3 = permMod12[ii+1+perm[jj+1+perm[kk+1]]]*3;
+                t3 *= t3; n3 = t3 * t3 * (grad3[gi3]*x3 + grad3[gi3+1]*y3 + grad3[gi3+2]*z3);
+            }
+            return 32.0*(n0 + n1 + n2 + n3);
+        }
+
+        
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d', { alpha: false });
+        let width, height;
+        const CELL_SIZE = 14; 
+        let cols, rows;
+        let field = [];
+
+        function resize() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+            cols = Math.ceil(width / CELL_SIZE) + 1;
+            rows = Math.ceil(height / CELL_SIZE) + 1;
+            field = new Float32Array(cols * rows);
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        
+        const state = {
+            scrollProgress: 0,
+            
+            
+            morphProfile: 0,
+            morphFlat: 0,
+            
+            
+            activeTab: 0,
+            currentThresholds: generateThresholds(14),
+            targetThresholds: generateThresholds(14),
+            currentLineWidth: 1.0,
+            targetLineWidth: 1.0
+        };
+
+        function generateThresholds(count) {
+            let arr = [];
+            
+            for (let i = 0; i < count; i++) {
+                arr.push(-0.7 + (i / Math.max(1, count - 1)) * 1.4);
+            }
+            return arr;
+        }
+
+        function lerp(start, end, amt) {
+            return (1 - amt) * start + amt * end;
+        }
+        
+        function easeInOut(t) {
+            return t < .5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+        }
+
+        
+        const dom = {
+            hero: document.getElementById('hero-content'),
+            method: document.getElementById('method-content'),
+            water: document.getElementById('water-fill'),
+            wl1: document.getElementById('wl-1'),
+            wl2: document.getElementById('wl-2'),
+            wl3: document.getElementById('wl-3'),
+            perils: document.getElementById('perils-content'),
+            perilTabs: document.querySelectorAll('.peril-tab'),
+            perilDesc: document.getElementById('peril-desc'),
+            insights: document.getElementById('insights-content')
+        };
+
+        
+        function updateScroll() {
+            
+            const maxScroll = window.innerHeight * 6;
+            let rawProgress = window.scrollY / window.innerHeight;
+            state.scrollProgress = Math.max(0, Math.min(6, rawProgress));
+
+            
+            
+            
+            
+            
+            
+            
+
+            if (state.scrollProgress < 1) {
+                state.morphProfile = 0;
+                state.morphFlat = 0;
+            } else if (state.scrollProgress < 2) {
+                state.morphProfile = easeInOut(state.scrollProgress - 1);
+                state.morphFlat = 0;
+            } else if (state.scrollProgress < 3) {
+                state.morphProfile = 1;
+                state.morphFlat = 0;
+            } else if (state.scrollProgress < 4) {
+                state.morphProfile = 1 - easeInOut(state.scrollProgress - 3);
+                state.morphFlat = 0;
+            } else if (state.scrollProgress < 5) {
+                state.morphProfile = 0;
+                state.morphFlat = 0;
+            } else {
+                state.morphProfile = 0;
+                state.morphFlat = easeInOut(state.scrollProgress - 5);
+            }
+
+            
+            dom.hero.style.opacity = state.scrollProgress > 0.8 ? 0 : 1;
+            
+            
+            if (state.scrollProgress > 1.2 && state.scrollProgress < 3.8) {
+                dom.method.style.opacity = 1;
+            } else {
+                dom.method.style.opacity = 0;
+            }
+
+            
+            if (state.scrollProgress >= 2 && state.scrollProgress <= 3) {
+                let waterAnim = state.scrollProgress - 2; 
+                
+                let targetHeight = waterAnim * 250; 
+                dom.water.style.height = `${targetHeight}px`;
+                
+                dom.wl1.style.opacity = targetHeight > 50 ? 1 : 0;
+                dom.wl2.style.opacity = targetHeight > 110 ? 1 : 0;
+                dom.wl3.style.opacity = targetHeight > 170 ? 1 : 0;
+            } else if (state.scrollProgress < 2) {
+                dom.water.style.height = '0px';
+                dom.wl1.style.opacity = 0;
+                dom.wl2.style.opacity = 0;
+                dom.wl3.style.opacity = 0;
+            }
+
+            
+            if (state.scrollProgress > 3.8 && state.scrollProgress < 4.8) {
+                dom.perils.style.opacity = 1;
+            } else {
+                dom.perils.style.opacity = 0;
+            }
+
+            
+            if (state.scrollProgress > 5.5) {
+                dom.insights.style.opacity = 1;
+            } else {
+                dom.insights.style.opacity = 0;
+            }
+
+            
+            if (state.scrollProgress < 3 || state.scrollProgress > 5) {
+                setPerilTarget(0);
+            }
+        }
+        window.addEventListener('scroll', updateScroll);
+
+        
+        const perilConfigs = [
+            { count: 14, weight: 1.0, text: "Fourteen distinct thresholds establish baseline variations across the dataset." },
+            { count: 32, weight: 0.5, text: "Increased reading density reveals micro-fissures and gradual soil compaction patterns." },
+            { count: 6, weight: 2.0, text: "Broad structural aggregation highlights major fault lines and severe risk boundaries." }
+        ];
+
+        function setPerilTarget(index) {
+            state.activeTab = index;
+            let config = perilConfigs[index];
+            state.targetThresholds = generateThresholds(config.count);
+            state.targetLineWidth = config.weight;
+            dom.perilDesc.innerText = config.text;
+
+            
+            dom.perilTabs.forEach((tab, i) => {
+                let text = tab.querySelector('.tab-text');
+                let line = tab.querySelector('.tab-line');
+                if (i === index) {
+                    text.style.opacity = '1';
+                    line.style.width = '3rem';
+                    line.style.backgroundColor = '#1A1A1A';
+                } else {
+                    text.style.opacity = '0.4';
+                    line.style.width = '2rem';
+                    line.style.backgroundColor = 'rgba(26,26,26,0.3)';
+                }
+            });
+        }
+
+        dom.perilTabs.forEach(tab => {
+            tab.addEventListener('click', (e) => {
+                setPerilTarget(parseInt(e.currentTarget.dataset.tab));
+            });
+        });
+        setPerilTarget(0); 
+
+        
+        function evaluateField(time) {
+            
+            if (state.currentThresholds.length !== state.targetThresholds.length) {
+                state.currentThresholds = state.targetThresholds.slice();
+            } else {
+                for (let i=0; i<state.currentThresholds.length; i++) {
+                    state.currentThresholds[i] = lerp(state.currentThresholds[i], state.targetThresholds[i], 0.05);
+                }
+            }
+            state.currentLineWidth = lerp(state.currentLineWidth, state.targetLineWidth, 0.05);
+
+            const scaleX = 2.5 / width;
+            const scaleY = 2.5 / Math.min(width, height); 
+            const zSpeed = time * 0.00015; 
+
+            let i = 0;
+            for (let y = 0; y < rows; y++) {
+                let py = y * CELL_SIZE;
+                let ny = py / height; 
+
+                for (let x = 0; x < cols; x++) {
+                    let px = x * CELL_SIZE;
+                    let nx = px * scaleX;
+
+                    
+                    let v_map = noise3D(nx, py * scaleY, zSpeed);
+
+                    
+                    
+                    
+                    
+                    let v_profile_base = noise3D(nx, 0.5, zSpeed) * 0.8; 
+                    
+                    let y_gradient = ((ny - 0.7) * 4.0); 
+                    let v_profile = y_gradient - v_profile_base;
+
+                    
+                    
+                    
+                    
+                    
+                    let v_flat = (ny * 2 - 1) * 1.1; 
+
+                    
+                    let v = v_map;
+                    if (state.morphProfile > 0) {
+                        v = lerp(v, v_profile, state.morphProfile);
+                    }
+                    if (state.morphFlat > 0) {
+                        v = lerp(v, v_flat, state.morphFlat);
+                        
+                        
+                        if (state.morphFlat > 0.01) {
+                             let targetFlat = generateThresholds(13); 
+                             if (state.currentThresholds.length !== 13) state.currentThresholds = targetFlat;
+                             for (let j=0; j<13; j++) {
+                                 state.currentThresholds[j] = lerp(state.currentThresholds[j], targetFlat[j], state.morphFlat * 0.1);
+                             }
+                        }
+                    }
+
+                    field[i++] = v;
+                }
+            }
+        }
+
+        
+        
+        function getOffset(v1, v2, threshold) {
+            return (threshold - v1) / (v2 - v1);
+        }
+
+        function drawContours() {
+            ctx.fillStyle = '#EDE9E2';
+            ctx.fillRect(0, 0, width, height);
+
+            ctx.strokeStyle = '#1A1A1A';
+            ctx.lineWidth = state.currentLineWidth;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            let gapLabels = [];
+            let segmentCounter = 0;
+
+            for (let t = 0; t < state.currentThresholds.length; t++) {
+                let threshold = state.currentThresholds[t];
+                
+                ctx.beginPath();
+
+                for (let y = 0; y < rows - 1; y++) {
+                    for (let x = 0; x < cols - 1; x++) {
+                        let i = x + y * cols;
+                        let v0 = field[i];
+                        let v1 = field[i + 1];
+                        let v2 = field[i + cols + 1];
+                        let v3 = field[i + cols];
+
+                        let cellType = 0;
+                        if (v0 > threshold) cellType |= 8;
+                        if (v1 > threshold) cellType |= 4;
+                        if (v2 > threshold) cellType |= 2;
+                        if (v3 > threshold) cellType |= 1;
+
+                        if (cellType === 0 || cellType === 15) continue;
+
+                        let px = x * CELL_SIZE;
+                        let py = y * CELL_SIZE;
+                        
+                        let topX, rightY, bottomX, leftY;
+                        if (cellType & 12 ^ 12) topX = px + CELL_SIZE * getOffset(v0, v1, threshold);
+                        if (cellType & 6 ^ 6) rightY = py + CELL_SIZE * getOffset(v1, v2, threshold);
+                        if (cellType & 3 ^ 3) bottomX = px + CELL_SIZE * getOffset(v3, v2, threshold);
+                        if (cellType & 9 ^ 9) leftY = py + CELL_SIZE * getOffset(v0, v3, threshold);
+
+                        let p1x, p1y, p2x, p2y;
+
+                        
+                        switch (cellType) {
+                            case 1: p1x = leftY?px:0; p1y=leftY; p2x=bottomX; p2y=py+CELL_SIZE; break; 
+                            case 2: p1x = bottomX; p1y=py+CELL_SIZE; p2x=px+CELL_SIZE; p2y=rightY; break; 
+                            case 3: p1x = leftY?px:0; p1y=leftY; p2x=px+CELL_SIZE; p2y=rightY; break; 
+                            case 4: p1x = topX; p1y=py; p2x=px+CELL_SIZE; p2y=rightY; break; 
+                            case 5: p1x = topX; p1y=py; p2x=leftY?px:0; p2y=leftY; break; 
+                                    
+                            case 6: p1x = topX; p1y=py; p2x=bottomX; p2y=py+CELL_SIZE; break; 
+                            case 7: p1x = leftY?px:0; p1y=leftY; p2x=topX; p2y=py; break; 
+                            case 8: p1x = leftY?px:0; p1y=leftY; p2x=topX; p2y=py; break; 
+                            case 9: p1x = topX; p1y=py; p2x=bottomX; p2y=py+CELL_SIZE; break; 
+                            case 10: p1x = leftY?px:0; p1y=leftY; p2x=bottomX; p2y=py+CELL_SIZE; break; 
+                            case 11: p1x = topX; p1y=py; p2x=px+CELL_SIZE; p2y=rightY; break; 
+                            case 12: p1x = leftY?px:0; p1y=leftY; p2x=px+CELL_SIZE; p2y=rightY; break; 
+                            case 13: p1x = bottomX; p1y=py+CELL_SIZE; p2x=px+CELL_SIZE; p2y=rightY; break; 
+                            case 14: p1x = leftY?px:0; p1y=leftY; p2x=bottomX; p2y=py+CELL_SIZE; break; 
+                        }
+
+                        if (p1x !== undefined) {
+                            segmentCounter++;
+                            
+                            
+                            let gapFrequency = (state.morphProfile > 0.5 || state.morphFlat > 0.5) ? 1000 : 250;
+                            
+                            if (segmentCounter % gapFrequency === 0) {
+                                gapLabels.push({
+                                    x1: p1x, y1: p1y, x2: p2x, y2: p2y,
+                                    val: (threshold * 100).toFixed(0)
+                                });
+                            } else {
+                                ctx.moveTo(p1x, p1y);
+                                ctx.lineTo(p2x, p2y);
+                            }
+                        }
+                    }
+                }
+                ctx.stroke();
+            }
+
+            
+            ctx.font = 'italic 10px "Inter", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            
+            for (let i = 0; i < gapLabels.length; i++) {
+                let lbl = gapLabels[i];
+                let cx = (lbl.x1 + lbl.x2) / 2;
+                let cy = (lbl.y1 + lbl.y2) / 2;
+                let angle = Math.atan2(lbl.y2 - lbl.y1, lbl.x2 - lbl.x1);
+                
+                
+                if (angle > Math.PI/2 || angle < -Math.PI/2) angle += Math.PI;
+
+                ctx.save();
+                ctx.translate(cx, cy);
+                ctx.rotate(angle);
+                
+                
+                ctx.fillStyle = '#EDE9E2';
+                let tw = ctx.measureText(lbl.val).width + 6;
+                ctx.fillRect(-tw/2, -8, tw, 16);
+                
+                ctx.fillStyle = '#1A1A1A';
+                ctx.fillText(lbl.val, 0, 0);
+                ctx.restore();
+            }
+        }
+
+        
+        function render(time) {
+            evaluateField(time);
+            drawContours();
+            requestAnimationFrame(render);
+        }
+
+        
+        updateScroll();
+        requestAnimationFrame(render);
+
+    </script>
+
+</body></html>

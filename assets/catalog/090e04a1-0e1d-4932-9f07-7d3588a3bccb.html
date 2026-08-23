@@ -1,0 +1,510 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Radial Feature Analysis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        :root {
+            --paper: #FDFBF7;
+            --ink: #284BAC;
+            --ink-sheer: rgba(40, 75, 172, 0.06);
+            --ink-medium: rgba(40, 75, 172, 0.4);
+            
+            --font-serif: 'Cormorant Garamond', serif;
+            --font-sans: 'Inter', sans-serif;
+            
+            --border-thin: 1px solid var(--ink);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--paper);
+            color: var(--ink);
+            font-family: var(--font-sans);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            padding: 1rem;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        
+        .frame-table {
+            width: 100%;
+            border: var(--border-thin);
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .frame-cell {
+            border-right: var(--border-thin);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .frame-cell:last-child {
+            border-right: none;
+        }
+
+        .cell-top {
+            border-bottom: var(--border-thin);
+            padding: 6px 12px;
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1.2rem;
+            letter-spacing: 0.02em;
+        }
+
+        .cell-bottom {
+            padding: 8px 12px;
+            font-size: 0.9rem;
+            font-weight: 400;
+            letter-spacing: -0.01em;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        
+        main {
+            flex-grow: 1;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end; 
+            overflow: hidden;
+            margin: 2rem 0;
+        }
+
+        #fan-container {
+            width: 100%;
+            height: 100%;
+            max-width: 1200px;
+            position: relative;
+        }
+
+        svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            overflow: visible;
+        }
+
+        
+        .blade-path {
+            fill: transparent;
+            stroke: var(--ink);
+            stroke-width: 0.5;
+            transition: fill 0.3s ease;
+            cursor: pointer;
+        }
+
+        .blade-group:hover .blade-path {
+            fill: var(--ink-sheer);
+        }
+
+        .blade-label {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            fill: var(--ink);
+            pointer-events: none;
+            transition: font-weight 0.2s;
+        }
+
+        .blade-group:hover .blade-label {
+            font-style: italic;
+            font-weight: 600;
+        }
+
+        .data-axis {
+            stroke: var(--ink-medium);
+            stroke-width: 0.5;
+            stroke-dasharray: 2 4;
+        }
+
+        .data-bar {
+            fill: none;
+            stroke: var(--ink);
+            stroke-linecap: square;
+            transition: stroke-width 0.3s ease;
+        }
+
+        .blade-group:hover .data-bar {
+            stroke-width: 6;
+        }
+        
+        .data-point-circle {
+            fill: var(--paper);
+            stroke: var(--ink);
+            stroke-width: 1;
+        }
+
+        .metric-text {
+            font-family: var(--font-sans);
+            font-size: 0.65rem;
+            fill: var(--ink);
+            text-anchor: middle;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .blade-group:hover .metric-text {
+            opacity: 1;
+        }
+
+        
+        .detail-panel {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            width: 280px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            transform: translateY(10px);
+        }
+
+        .detail-panel.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .detail-title {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            font-style: italic;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .detail-metrics {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            border-top: var(--border-thin);
+            padding-top: 0.5rem;
+        }
+
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            align-items:baseline;
+            font-size: 0.85rem;
+        }
+
+        .metric-label {
+            text-transform: lowercase;
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1.1rem;
+        }
+
+        .metric-value {
+            font-family: var(--font-sans);
+            font-weight: 500;
+        }
+
+        
+        .grid-ring {
+            fill: none;
+            stroke: var(--ink);
+            stroke-width: 0.5;
+            opacity: 0.2;
+        }
+
+        .pivot-point {
+            fill: var(--paper);
+            stroke: var(--ink);
+            stroke-width: 1.5;
+        }
+
+        
+        a {
+            color: var(--ink);
+            text-decoration: none;
+            border-bottom: 1px solid var(--ink);
+        }
+    </style>
+</head>
+<body vid="9">
+
+    
+    <header class="frame-table" vid="10">
+        <div class="frame-cell" vid="11">
+            <div class="cell-top" vid="12">System?</div>
+            <div class="cell-bottom" vid="13">Core Architecture v4.2</div>
+        </div>
+        <div class="frame-cell" vid="14">
+            <div class="cell-top" vid="15">Analysis mode?</div>
+            <div class="cell-bottom" vid="16">Radial Feature Matrices</div>
+        </div>
+        <div class="frame-cell" vid="17">
+            <div class="cell-top" vid="18">Timestamp?</div>
+            <div class="cell-bottom" vid="19">24th October 2023 <a href="#" vid="20">Export data</a></div>
+        </div>
+    </header>
+
+    
+    <main vid="21">
+        <div id="fan-container" vid="22">
+            <svg id="fan-svg" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMax meet" vid="23"></svg>
+        </div>
+
+        
+        <div class="detail-panel" id="detail-panel" vid="24">
+            <div class="detail-title" id="dp-title" vid="25">Feature Name</div>
+            <div class="detail-metrics" id="dp-metrics" vid="26">
+                
+            </div>
+        </div>
+    </main>
+
+    
+    <footer class="frame-table" vid="27">
+        <div class="frame-cell" style="grid-column: span 2;" vid="28">
+            <div class="cell-top" vid="29">Metrics Key</div>
+            <div class="cell-bottom" vid="30">
+                <span style="display:flex; gap: 2rem;" vid="31">
+                    <span vid="32">— Performance Output</span>
+                    <span vid="33">— Usability Index</span>
+                    <span vid="34">— Integration Depth</span>
+                </span>
+            </div>
+        </div>
+        <div class="frame-cell" vid="35">
+            <div class="cell-top" vid="36">Action?</div>
+            <div class="cell-bottom" vid="37">
+                <span vid="38">Hover blades to interrogate</span>
+                <span style="font-family: var(--font-serif); font-style: italic;" vid="39">(interactive)</span>
+            </div>
+        </div>
+    </footer>
+
+    <script vid="40">
+        
+        const featureData = [
+            { id: 'auth', name: 'Authentication', metrics: { performance: 92, usability: 85, integration: 98 } },
+            { id: 'routing', name: 'Dynamic Routing', metrics: { performance: 88, usability: 70, integration: 85 } },
+            { id: 'state', name: 'State Management', metrics: { performance: 75, usability: 65, integration: 90 } },
+            { id: 'cache', name: 'Edge Caching', metrics: { performance: 98, usability: 60, integration: 75 } },
+            { id: 'db', name: 'Query Engine', metrics: { performance: 82, usability: 80, integration: 88 } },
+            { id: 'assets', name: 'Asset Pipeline', metrics: { performance: 90, usability: 92, integration: 80 } },
+            { id: 'i18n', name: 'Localization', metrics: { performance: 85, usability: 95, integration: 70 } }
+        ];
+
+        const svg = document.getElementById('fan-svg');
+        const detailPanel = document.getElementById('detail-panel');
+        const dpTitle = document.getElementById('dp-title');
+        const dpMetrics = document.getElementById('dp-metrics');
+
+        
+        const cx = 500;        
+        const cy = 680;        
+        const radius = 550;    
+        const innerRadius = 80; 
+        const totalAngle = 140; 
+        const startAngle = -70; 
+
+        const numBlades = featureData.length;
+        const anglePerBlade = totalAngle / numBlades;
+
+        
+        function polarToCartesian(centerX, centerY, radius, angleInDegrees) {
+            const angleInRadians = (angleInDegrees - 90) * Math.PI / 180.0;
+            return {
+                x: centerX + (radius * Math.cos(angleInRadians)),
+                y: centerY + (radius * Math.sin(angleInRadians))
+            };
+        }
+
+        
+        const rings = [0.4, 0.6, 0.8, 1.0]; 
+        rings.forEach(ringPct => {
+            const r = innerRadius + (radius - innerRadius) * ringPct;
+            const start = polarToCartesian(cx, cy, r, startAngle);
+            const end = polarToCartesian(cx, cy, r, startAngle + totalAngle);
+            
+            const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+            const d = [
+                "M", start.x, start.y, 
+                "A", r, r, 0, 0, 1, end.x, end.y
+            ].join(" ");
+            
+            path.setAttribute("d", d);
+            path.setAttribute("class", "grid-ring");
+            svg.appendChild(path);
+        });
+
+        
+        featureData.forEach((feature, index) => {
+            const bladeStartAngle = startAngle + (index * anglePerBlade);
+            const bladeEndAngle = bladeStartAngle + anglePerBlade;
+            const midAngle = bladeStartAngle + (anglePerBlade / 2);
+
+            const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
+            group.setAttribute("class", "blade-group");
+            group.dataset.index = index;
+
+            
+            const p1 = polarToCartesian(cx, cy, innerRadius, bladeStartAngle);
+            const p2 = polarToCartesian(cx, cy, radius, bladeStartAngle);
+            const p3 = polarToCartesian(cx, cy, radius, bladeEndAngle);
+            const p4 = polarToCartesian(cx, cy, innerRadius, bladeEndAngle);
+
+            const wedgePath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+            const dWedge = [
+                "M", p1.x, p1.y,
+                "L", p2.x, p2.y,
+                "A", radius, radius, 0, 0, 1, p3.x, p3.y,
+                "L", p4.x, p4.y,
+                "A", innerRadius, innerRadius, 0, 0, 0, p1.x, p1.y,
+                "Z"
+            ].join(" ");
+            wedgePath.setAttribute("d", dWedge);
+            wedgePath.setAttribute("class", "blade-path");
+            group.appendChild(wedgePath);
+
+            
+            const axisStart = polarToCartesian(cx, cy, innerRadius, midAngle);
+            const axisEnd = polarToCartesian(cx, cy, radius - 40, midAngle);
+            const axisLine = document.createElementNS("http://www.w3.org/2000/svg", "line");
+            axisLine.setAttribute("x1", axisStart.x);
+            axisLine.setAttribute("y1", axisStart.y);
+            axisLine.setAttribute("x2", axisEnd.x);
+            axisLine.setAttribute("y2", axisEnd.y);
+            axisLine.setAttribute("class", "data-axis");
+            group.appendChild(axisLine);
+
+            
+            const metricKeys = Object.keys(feature.metrics);
+            const segmentLength = (radius - 40 - innerRadius - 20) / metricKeys.length;
+
+            metricKeys.forEach((key, mIndex) => {
+                const val = feature.metrics[key]; 
+                
+                
+                const mBaseRadius = innerRadius + 20 + (mIndex * segmentLength);
+                const mMaxRadius = mBaseRadius + segmentLength - 10;
+                
+                
+                const actualRadius = mBaseRadius + ((val / 100) * (mMaxRadius - mBaseRadius));
+
+                const barStart = polarToCartesian(cx, cy, mBaseRadius, midAngle);
+                const barEnd = polarToCartesian(cx, cy, actualRadius, midAngle);
+
+                
+                const barLine = document.createElementNS("http://www.w3.org/2000/svg", "line");
+                barLine.setAttribute("x1", barStart.x);
+                barLine.setAttribute("y1", barStart.y);
+                barLine.setAttribute("x2", barEnd.x);
+                barLine.setAttribute("y2", barEnd.y);
+                barLine.setAttribute("class", "data-bar");
+                barLine.setAttribute("stroke-width", "3");
+                group.appendChild(barLine);
+
+                
+                const cap = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                cap.setAttribute("cx", barEnd.x);
+                cap.setAttribute("cy", barEnd.y);
+                cap.setAttribute("r", "3");
+                cap.setAttribute("class", "data-point-circle");
+                group.appendChild(cap);
+
+                
+                const numLabel = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                const numPos = polarToCartesian(cx, cy, actualRadius + 12, midAngle);
+                numLabel.setAttribute("x", numPos.x);
+                numLabel.setAttribute("y", numPos.y + 3); 
+                numLabel.textContent = val;
+                numLabel.setAttribute("class", "metric-text");
+                
+                
+                let textRot = midAngle;
+                if(midAngle > 0) textRot -= 90; else textRot += 90;
+                numLabel.setAttribute("transform", `rotate(${midAngle}, ${numPos.x}, ${numPos.y})`);
+                
+                group.appendChild(numLabel);
+            });
+
+
+            
+            const labelRadius = radius + 20;
+            const labelPos = polarToCartesian(cx, cy, labelRadius, midAngle);
+            const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+            text.setAttribute("x", labelPos.x);
+            text.setAttribute("y", labelPos.y);
+            text.textContent = feature.name.toLowerCase();
+            text.setAttribute("class", "blade-label");
+            
+            
+            let rotation = midAngle - 90;
+            if (midAngle < 0) {
+                text.setAttribute("text-anchor", "end");
+                rotation = midAngle + 90;
+                
+                 const offsetPos = polarToCartesian(cx, cy, labelRadius, midAngle);
+                 text.setAttribute("x", offsetPos.x);
+                 text.setAttribute("y", offsetPos.y);
+            } else {
+                 text.setAttribute("text-anchor", "start");
+            }
+
+            text.setAttribute("transform", `rotate(${rotation}, ${labelPos.x}, ${labelPos.y})`);
+            group.appendChild(text);
+
+            
+            group.addEventListener('mouseenter', () => {
+                dpTitle.textContent = feature.name;
+                
+                dpMetrics.innerHTML = '';
+                Object.entries(feature.metrics).forEach(([key, value]) => {
+                    const row = document.createElement('div');
+                    row.className = 'metric-row';
+                    row.innerHTML = `
+                        <span class="metric-label">${key}?</span>
+                        <span class="metric-value">${value}</span>
+                    `;
+                    dpMetrics.appendChild(row);
+                });
+
+                detailPanel.classList.add('active');
+            });
+
+            group.addEventListener('mouseleave', () => {
+                detailPanel.classList.remove('active');
+            });
+
+            svg.appendChild(group);
+        });
+
+        
+        const pivot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        pivot.setAttribute("cx", cx);
+        pivot.setAttribute("cy", cy);
+        pivot.setAttribute("r", "8");
+        pivot.setAttribute("class", "pivot-point");
+        svg.appendChild(pivot);
+        
+        const innerPivot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        innerPivot.setAttribute("cx", cx);
+        innerPivot.setAttribute("cy", cy);
+        innerPivot.setAttribute("r", "2");
+        innerPivot.setAttribute("fill", "var(--ink)");
+        svg.appendChild(innerPivot);
+
+    </script>
+
+</body></html>

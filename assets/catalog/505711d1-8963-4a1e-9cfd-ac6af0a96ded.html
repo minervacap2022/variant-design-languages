@@ -1,0 +1,431 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Theradyme | AI Tax Metabolism</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17" vid="5"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="6">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="7">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;700;900&amp;family=Space+Grotesk:wght@400;600;700&amp;display=swap" rel="stylesheet" vid="8">
+    
+    <style vid="9">
+        :root {
+            --bg-bone: #F5F0EB;
+            --line-salmon: #F2C6BD;
+            --accent-vermilion: #FF3C00;
+            --text-deep-liver: #3D1F16;
+            --text-secondary: #8A5A4F;
+            
+            --font-display: 'Fraunces', serif;
+            --font-body: 'Space Grotesk', sans-serif;
+            
+            --grid-gap: 1px;
+            --pad-lg: 4rem;
+            --pad-md: 2rem;
+            --pad-sm: 1rem;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: var(--line-salmon);
+            color: var(--text-deep-liver);
+            font-family: var(--font-body);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            width: 100%;
+            height: 100%;
+        }
+        .display-xl {
+            font-family: var(--font-display);
+            font-weight: 900;
+            font-size: clamp(3rem, 8vw, 6.5rem);
+            line-height: 0.9;
+            letter-spacing: -0.04em;
+            color: var(--accent-vermilion);
+            text-transform: uppercase;
+        }
+        .display-lg {
+            font-family: var(--font-display);
+            font-weight: 900;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1;
+            letter-spacing: -0.03em;
+            color: var(--accent-vermilion);
+        }
+        .display-md {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.75rem;
+            color: var(--accent-vermilion);
+        }
+        .body-sm {
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            color: var(--accent-vermilion);
+        }
+        p {
+            font-size: 1.125rem;
+            line-height: 1.5;
+            color: var(--text-deep-liver);
+            max-width: 60ch;
+        }
+        .wrapper {
+            width: 100%;
+            max-width: 100%;
+            overflow: hidden;
+        }
+        .marquee-strip {
+            background: var(--bg-bone);
+            padding: var(--pad-sm);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--line-salmon);
+        }
+        .nav-grid {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            background-color: var(--line-salmon);
+            gap: 1px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-logo {
+            background: var(--bg-bone);
+            padding: var(--pad-sm) var(--pad-md);
+            display: flex;
+            align-items: center;
+        }
+        .nav-links {
+            background: var(--bg-bone);
+            display: flex;
+            align-items: stretch;
+        }
+        .nav-item {
+            padding: 0 var(--pad-md);
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            border-left: 1px solid var(--line-salmon);
+            transition: background 0.2s, color 0.2s;
+        }
+        .nav-item:hover {
+            background: #FFF;
+            color: var(--accent-vermilion);
+        }
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1px;
+            background-color: var(--line-salmon);
+        }
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .hero-content {
+            background: var(--bg-bone);
+            padding: var(--pad-lg) var(--pad-md);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 80vh;
+        }
+        .hero-visual {
+            background: var(--bg-bone);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background-image: 
+                linear-gradient(var(--line-salmon) 1px, transparent 1px),
+                linear-gradient(90deg, var(--line-salmon) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .hero-circle {
+            width: 300px;
+            height: 300px;
+            background: var(--accent-vermilion);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--bg-bone);
+            font-family: var(--font-display);
+            font-size: 2rem;
+            line-height: 1;
+            transform: rotate(-10deg);
+            box-shadow: 10px 10px 0px rgba(0,0,0,0.1);
+        }
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background-color: var(--line-salmon);
+        }
+        @media (max-width: 1000px) {
+            .value-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 600px) {
+            .value-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .value-card {
+            background: var(--bg-bone);
+            padding: var(--pad-md);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            min-height: 300px;
+        }
+        .value-icon {
+            font-size: 2.5rem;
+            color: var(--accent-vermilion);
+            margin-bottom: 1rem;
+        }
+        .steps-section {
+            background: var(--bg-bone);
+            padding: var(--pad-lg) var(--pad-md);
+            border-top: 1px solid var(--line-salmon);
+        }
+        .steps-container {
+            display: grid;
+            grid-template-columns: 30% 1fr;
+            gap: var(--pad-lg);
+        }
+        @media (max-width: 800px) {
+            .steps-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        .cta-block {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1px;
+            background-color: var(--line-salmon);
+            border-top: 1px solid var(--line-salmon);
+        }
+        @media (max-width: 800px) {
+            .cta-block {
+                grid-template-columns: 1fr;
+            }
+        }
+        .cta-left, .cta-right {
+            background: var(--bg-bone);
+            padding: var(--pad-lg);
+        }
+        
+        .btn-primary {
+            display: inline-block;
+            background: transparent;
+            color: var(--accent-vermilion);
+            border: 1px solid var(--accent-vermilion);
+            padding: 1rem 2rem;
+            font-family: var(--font-body);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            text-decoration: none;
+            cursor: pointer;
+            margin-top: 2rem;
+            transition: all 0.2s ease;
+        }
+        .btn-primary:hover {
+            background: var(--accent-vermilion);
+            color: var(--bg-bone);
+            transform: translateY(-2px);
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.1);
+        }
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .input-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+        .input-field {
+            background: #FFF;
+            border: 1px solid var(--line-salmon);
+            padding: 1rem;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            color: var(--text-deep-liver);
+            outline: none;
+        }
+        .input-field:focus {
+            border-color: var(--accent-vermilion);
+        }
+        .sticker {
+            display: inline-block;
+            border: 1px solid var(--accent-vermilion);
+            color: var(--accent-vermilion);
+            padding: 0.25em 0.5em;
+            font-size: 0.7rem;
+            font-weight: 700;
+            transform: rotate(-2deg);
+            margin-bottom: 1rem;
+        }
+        .grid-lines-bg {
+            background-image: 
+                linear-gradient(var(--line-salmon) 1px, transparent 1px),
+                linear-gradient(90deg, var(--line-salmon) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+
+  <style type="text/css">
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{border:0 solid #e5e7eb;box-sizing:border-box}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-tap-highlight-color:transparent}body{line-height:inherit;margin:0}hr{border-top-width:1px;color:inherit;height:0}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-size:1em;font-variation-settings:normal}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-collapse:collapse;border-color:inherit;text-indent:0}button,input,optgroup,select,textarea{color:inherit;font-family:inherit;font-feature-settings:inherit;font-size:100%;font-variation-settings:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{color:#9ca3af;opacity:1}input::placeholder,textarea::placeholder{color:#9ca3af;opacity:1}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{height:auto;max-width:100%}[hidden]:where(:not([hidden=until-found])){display:none}.relative{position:relative}.sticky{position:sticky}.flex{display:flex}.grid{display:grid}.hidden{display:none}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.flex-wrap{flex-wrap:wrap}.border{border-width:1px}.uppercase{text-transform:uppercase}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.outline{outline-style:solid}.transition{transition-duration:.15s;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1)}* {
+      -ms-overflow-style: none !important;
+      scrollbar-width: none !important;
+    }
+    
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+  </style></head>
+<body vid="10">
+    <div class="marquee-strip" vid="11">
+        <div class="body-sm" vid="12">Fiscal Quarter 3 Projection: Optimistic</div>
+        <div class="body-sm" vid="13">Don't overdose on spreadsheets.</div>
+    </div>
+    <nav class="nav-grid" vid="14">
+        <div class="nav-logo" vid="15">
+            <span style="font-family: var(--font-display); font-weight: 900; font-size: 1.5rem; color: var(--accent-vermilion); letter-spacing: -0.05em;" vid="16">
+                THERADYME®
+            </span>
+        </div>
+        <div class="nav-links" vid="17">
+            <a href="#" class="nav-item" vid="18">Platform</a>
+            <a href="#" class="nav-item" vid="19">Pricing</a>
+            <a href="#" class="nav-item" vid="20">About</a>
+            <a href="#" class="nav-item" style="color: var(--accent-vermilion);" vid="21">Login</a>
+        </div>
+    </nav>
+    <section class="hero-grid" vid="22">
+        <div class="hero-content" vid="23">
+            <div vid="24">
+                <div class="sticker" vid="25">AI-POWERED AUDIT SHIELD</div>
+                <h1 class="display-xl" vid="26">
+                    Digest<br vid="27">Your<br vid="28">Data.
+                </h1>
+                <p style="margin-top: 2rem; font-weight: 600;" vid="29">
+                    The Juicy A5 metabolic engine for your corporate taxes. 
+                    Theradyme chews through receipts, reconciles the irreconcilable, and spits out pure compliance.
+                </p>
+            </div>
+            
+            <a href="#" class="btn-primary" vid="30">Start Digestion</a>
+        </div>
+        
+        <div class="hero-visual" vid="31">
+            <div class="hero-circle" vid="32">
+                100%<br vid="33">IRS<br vid="34">PROOF
+            </div>
+        </div>
+    </section>
+    <section class="value-grid" vid="35">
+        <div class="value-card" vid="36">
+            <div class="body-sm" vid="37">Feature 01</div>
+            <div class="value-icon" vid="38">✿</div>
+            <h3 class="display-md" vid="39">Tender<br vid="40">Audit</h3>
+            <p style="font-size: 0.9rem;" vid="41">
+                Our algorithms are lush and evenly distributed, ensuring a bold, rich defense against inquiries.
+            </p>
+        </div>
+        <div class="value-card" vid="42">
+            <div class="body-sm" vid="43">Feature 02</div>
+            <div class="value-icon" vid="44">✦</div>
+            <h3 class="display-md" vid="45">Fiscal<br vid="46">Flavor</h3>
+            <p style="font-size: 0.9rem;" vid="47">
+                Deeply perturbing aromas of efficiency. We find deductions buried in the gristle of your ledger.
+            </p>
+        </div>
+        <div class="value-card" vid="48">
+            <div class="body-sm" vid="49">Feature 03</div>
+            <div class="value-icon" vid="50">✹</div>
+            <h3 class="display-md" vid="51">Raw<br vid="52">Speed</h3>
+            <p style="font-size: 0.9rem;" vid="53">
+                Don't let the center stay velvety. We cook your books (legally) in seconds, not weeks.
+            </p>
+        </div>
+        <div class="value-card grid-lines-bg" style="justify-content: center; align-items: center;" vid="54">
+            <h3 class="display-md" style="text-align: center; transform: rotate(5deg);" vid="55">
+                TRY A<br vid="56">LITTLE<br vid="57">CHAOS
+            </h3>
+        </div>
+    </section>
+    <section class="steps-section" vid="58">
+        <div class="steps-container" vid="59">
+            <div style="border-right: 1px solid var(--line-salmon); padding-right: 2rem;" vid="60">
+                <h2 class="display-lg" vid="61">How to<br vid="62">Prepare?</h2>
+            </div>
+            <div vid="63">
+                <p style="margin-bottom: 2rem;" vid="64">
+                    While there are many ways to prepare tax returns, we'll focus on the most basic standard "upload &amp; relax" routine. Stress is optional. So is jail, but who are we kidding here?
+                </p>
+                
+                <div style="margin-top: 3rem;" vid="65">
+                    <div class="body-sm" style="margin-bottom: 0.5rem;" vid="66">Step #1: Upload</div>
+                    <h3 class="display-md" style="margin-bottom: 1rem;" vid="67">Dump the shoebox.</h3>
+                    <p vid="68">Upload PDFs, photos of napkins, or raw CSVs. Our AI craves the mess.</p>
+                </div>
+                <div style="margin-top: 3rem;" vid="69">
+                    <div class="body-sm" style="margin-bottom: 0.5rem;" vid="70">Step #2: Synthesis</div>
+                    <h3 class="display-md" style="margin-bottom: 1rem;" vid="71">Marbling the Assets.</h3>
+                    <p vid="72">We categorize expenses with the precision of a molecular gastronomist.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="cta-block" vid="73">
+        <div class="cta-left" vid="74">
+            <h2 class="display-lg" vid="75">Ready to<br vid="76">Feast?</h2>
+            <p style="margin-top: 1rem;" vid="77">
+                Join 40,000+ companies digesting their fiscal responsibilities with Theradyme.
+            </p>
+        </div>
+        <div class="cta-right" vid="78">
+            <form onsubmit="event.preventDefault();" vid="79">
+                <div class="input-group" vid="80">
+                    <label class="input-label" vid="81">Company Name</label>
+                    <input type="text" class="input-field" placeholder="e.g. Juicy Ventures Inc." vid="82">
+                </div>
+                <div class="input-group" vid="83">
+                    <label class="input-label" vid="84">Work Email</label>
+                    <input type="email" class="input-field" placeholder="finance@company.com" vid="85">
+                </div>
+                <button class="btn-primary" style="width: 100%; text-align: center;" vid="86">
+                    Get Early Access
+                </button>
+            </form>
+        </div>
+    </section>
+    
+    <div style="background: var(--bg-bone); padding: var(--pad-md); border-top: 1px solid var(--line-salmon); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;" vid="87">
+        <div class="body-sm" style="color: var(--text-secondary);" vid="88">© 2023 Theradyme Systems.</div>
+        <div class="body-sm" style="color: var(--text-secondary);" vid="89">Don't overdose on social meds.</div>
+    </div>
+
+</body></html>

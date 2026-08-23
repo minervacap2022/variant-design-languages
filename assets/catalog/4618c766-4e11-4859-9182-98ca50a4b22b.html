@@ -1,0 +1,674 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Bespoke Digital Planner</title>
+    
+    <style vid="5">
+        @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Raleway:wght@300;400;500;600&display=swap');
+
+        :root {
+            
+            --paper-main: #FDFBF9;
+            --paper-shadow: #E8E4DF;
+            --desk-bg: #EAE6E1;
+            
+            --ink-dark: #171717;
+            --ink-medium: #5a5652;
+            --ink-light: #A39E99;
+            --ink-faint: rgba(23, 23, 23, 0.08);
+            
+            --accent-rose: #BA6D73;
+            --accent-blush: #F1BABA;
+            --accent-blush-faint: rgba(241, 186, 186, 0.3);
+            
+            --ring-metal: linear-gradient(90deg, #d5d1cc 0%, #fcfbfa 30%, #b8b3ae 80%, #9e9a95 100%);
+            --ring-shadow: 0 3px 4px rgba(0,0,0,0.15), inset 0 1px 1px rgba(255,255,255,0.8);
+            
+            
+            --font-serif: 'Lora', serif;
+            --font-sans: 'Raleway', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            background-color: var(--desk-bg);
+            background-image: radial-gradient(circle at 50% 0%, #F5F2EF 0%, var(--desk-bg) 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: var(--font-sans);
+            color: var(--ink-dark);
+            overflow: hidden;
+            padding: 2rem;
+        }
+
+        
+
+        .desk-surface {
+            position: relative;
+            perspective: 2000px;
+        }
+
+        .planner-tabs {
+            position: absolute;
+            right: -40px;
+            top: 50px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 1;
+        }
+
+        .tab {
+            background: var(--paper-main);
+            border: 1px solid var(--paper-shadow);
+            border-left: none;
+            padding: 16px 10px;
+            border-radius: 0 8px 8px 0;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--ink-light);
+            cursor: pointer;
+            box-shadow: 4px 4px 10px rgba(0,0,0,0.03);
+            transition: all 0.3s ease;
+        }
+
+        .tab.active {
+            color: var(--accent-rose);
+            font-weight: 600;
+            background: #fff;
+            transform: translateX(4px);
+            box-shadow: 6px 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .tab:hover:not(.active) {
+            color: var(--ink-medium);
+            transform: translateX(2px);
+        }
+
+        .planner-book {
+            position: relative;
+            display: flex;
+            width: 1000px;
+            height: 700px;
+            background: var(--paper-main);
+            border-radius: 4px 12px 12px 4px;
+            
+            box-shadow: 
+                -1px 0 2px rgba(0,0,0,0.02),
+                1px 0 2px rgba(0,0,0,0.02),
+                0 20px 40px rgba(0,0,0,0.08),
+                0 4px 12px rgba(0,0,0,0.04),
+                20px 20px 60px rgba(0,0,0,0.05),
+                inset -2px 0 4px rgba(0,0,0,0.02);
+            z-index: 2;
+            transform-style: preserve-3d;
+        }
+
+        
+        .planner-book::after {
+            content: '';
+            position: absolute;
+            top: 4px;
+            right: -6px;
+            bottom: -4px;
+            width: 100%;
+            background: linear-gradient(to right, transparent 98%, #EAE5DF 98%, #F2EFEA 99%, #DCD7D0 100%);
+            border-radius: 4px 12px 12px 4px;
+            z-index: -1;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.05);
+        }
+
+        
+
+        .page {
+            flex: 1;
+            position: relative;
+            padding: 48px 56px;
+            overflow: hidden;
+            background: var(--paper-main);
+        }
+
+        .page.left {
+            border-radius: 4px 0 0 4px;
+            
+            background: linear-gradient(to right, var(--paper-main) 85%, #F4F1ED 95%, #EBE7E1 100%);
+        }
+
+        .page.right {
+            border-radius: 0 12px 12px 0;
+            
+            background: linear-gradient(to left, var(--paper-main) 85%, #F4F1ED 95%, #EBE7E1 100%);
+        }
+
+        
+        .page-curl-target {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .page-curl {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+            background: linear-gradient(135deg, transparent 45%, #fff 50%, #e0dcd7 55%, transparent 60%);
+            box-shadow: -4px -4px 10px rgba(0,0,0,0.05);
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            pointer-events: none;
+            border-top-left-radius: 10px;
+        }
+
+        .page-curl-target:hover + .page-curl {
+            width: 60px;
+            height: 60px;
+        }
+
+        
+
+        .spine {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 100%;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            padding: 40px 0;
+            pointer-events: none;
+        }
+
+        .ring-group {
+            position: relative;
+            width: 100%;
+            height: 24px;
+        }
+
+        
+        .ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 48px;
+            height: 8px;
+            background: var(--ring-metal);
+            border-radius: 4px;
+            box-shadow: var(--ring-shadow);
+            z-index: 2;
+        }
+
+        
+        .hole {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 14px;
+            height: 14px;
+            background: var(--desk-bg);
+            border-radius: 50%;
+            box-shadow: inset 2px 2px 4px rgba(0,0,0,0.2), inset -1px -1px 2px rgba(255,255,255,0.5);
+            z-index: 1;
+        }
+
+        .hole.left { left: -18px; }
+        .hole.right { right: -18px; }
+
+        
+
+        .date-header {
+            margin-bottom: 32px;
+        }
+
+        .meta-top {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-rose);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .meta-line {
+            height: 1px;
+            flex: 1;
+            background: var(--accent-blush-faint);
+        }
+
+        .day-title {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            font-weight: 400;
+            color: var(--ink-dark);
+            line-height: 1.1;
+        }
+
+        .date-subtitle {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            color: var(--ink-medium);
+            font-style: italic;
+            margin-top: 4px;
+        }
+
+        .schedule-container {
+            position: relative;
+            margin-top: 24px;
+        }
+
+        .time-block {
+            display: flex;
+            height: 48px;
+            position: relative;
+        }
+
+        .time-label {
+            width: 50px;
+            font-size: 0.75rem;
+            color: var(--ink-light);
+            padding-top: -6px; 
+            transform: translateY(-8px);
+            text-align: right;
+            padding-right: 16px;
+        }
+
+        .time-line {
+            flex: 1;
+            border-top: 1px solid var(--ink-faint);
+            position: relative;
+        }
+
+        
+        .event {
+            position: absolute;
+            left: 66px; 
+            right: 20px;
+            background: var(--accent-blush-faint);
+            border-left: 3px solid var(--accent-rose);
+            padding: 8px 12px;
+            border-radius: 0 6px 6px 0;
+            font-size: 0.85rem;
+            color: var(--ink-dark);
+            box-shadow: 0 2px 5px rgba(186, 109, 115, 0.05);
+            transition: transform 0.2s ease;
+            cursor: pointer;
+        }
+        
+        .event:hover {
+            transform: translateX(4px);
+            background: rgba(241, 186, 186, 0.4);
+        }
+
+        .event-time {
+            font-size: 0.65rem;
+            color: var(--accent-rose);
+            font-weight: 600;
+            margin-bottom: 2px;
+            display: block;
+        }
+
+        .current-time-indicator {
+            position: absolute;
+            top: 130px; 
+            left: 45px;
+            right: 0;
+            height: 1px;
+            background: var(--accent-rose);
+            z-index: 10;
+        }
+
+        .current-time-indicator::before {
+            content: '';
+            position: absolute;
+            left: -4px;
+            top: -4px;
+            width: 9px;
+            height: 9px;
+            background: var(--accent-rose);
+            border-radius: 50%;
+        }
+
+        
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            color: var(--ink-dark);
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: var(--accent-blush-faint);
+            z-index: -1;
+        }
+
+        .task-list {
+            list-style: none;
+            margin-bottom: 48px;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--ink-faint);
+            group: task;
+        }
+
+        .task-checkbox {
+            position: relative;
+            width: 18px;
+            height: 18px;
+            border: 1px solid var(--ink-light);
+            border-radius: 50%;
+            cursor: pointer;
+            flex-shrink: 0;
+            margin-top: 2px;
+            transition: all 0.2s ease;
+        }
+
+        .task-checkbox:hover {
+            border-color: var(--accent-rose);
+        }
+
+        .task-item.completed .task-checkbox {
+            background: var(--accent-rose);
+            border-color: var(--accent-rose);
+        }
+
+        .task-item.completed .task-checkbox::after {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: 7px;
+            width: 3px;
+            height: 7px;
+            border: solid white;
+            border-width: 0 1.5px 1.5px 0;
+            transform: rotate(45deg);
+        }
+
+        .task-content {
+            flex: 1;
+        }
+
+        .task-text {
+            font-size: 0.95rem;
+            color: var(--ink-dark);
+            line-height: 1.4;
+            transition: color 0.2s ease;
+        }
+
+        .task-item.completed .task-text {
+            color: var(--ink-light);
+            text-decoration: line-through;
+            text-decoration-color: var(--accent-blush);
+        }
+
+        .task-meta {
+            font-size: 0.7rem;
+            color: var(--ink-light);
+            margin-top: 4px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .tag {
+            background: var(--desk-bg);
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        
+        .notes-area {
+            position: relative;
+            height: 250px;
+            padding-top: 8px;
+        }
+
+        .ruled-line {
+            height: 32px;
+            border-bottom: 1px dashed var(--ink-faint);
+        }
+
+        .handwriting {
+            font-family: var(--font-serif);
+            font-style: italic;
+            color: var(--ink-medium);
+            font-size: 1.1rem;
+            position: absolute;
+            top: 40px;
+            left: 10px;
+            line-height: 32px; 
+        }
+
+        
+        .watermark {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 250px;
+            opacity: 0.04;
+            pointer-events: none;
+            transform: rotate(-15deg);
+        }
+
+        
+        .corner-deco {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            display: flex;
+            gap: 4px;
+        }
+        .corner-dot {
+            width: 4px;
+            height: 4px;
+            background: var(--accent-blush);
+            border-radius: 50%;
+        }
+
+    </style>
+</head>
+<body vid="6">
+
+    <div class="desk-surface" vid="7">
+        
+        <div class="planner-tabs" vid="8">
+            <div class="tab" vid="9">Jan</div>
+            <div class="tab" vid="10">Feb</div>
+            <div class="tab active" vid="11">Mar</div>
+            <div class="tab" vid="12">Apr</div>
+            <div class="tab" vid="13">May</div>
+        </div>
+
+        <div class="planner-book" vid="14">
+            
+            
+            <div class="page left" vid="15">
+                <header class="date-header" vid="16">
+                    <div class="meta-top" vid="17">
+                        <span vid="18">Week 12</span>
+                        <div class="meta-line" vid="19"></div>
+                        <span vid="20">Spring Equinox</span>
+                    </div>
+                    <h1 class="day-title" vid="21">Thursday</h1>
+                    <div class="date-subtitle" vid="22">March 21st, 2024</div>
+                </header>
+
+                <div class="schedule-container" vid="23">
+                    
+                    <div class="current-time-indicator" vid="24"></div>
+
+                    <div class="time-block" vid="25"><div class="time-label" vid="26">08:00</div><div class="time-line" vid="27"></div></div>
+                    
+                    <div class="time-block" vid="28">
+                        <div class="time-label" vid="29">09:00</div>
+                        <div class="time-line" vid="30"></div>
+                        <div class="event" style="top: 0; height: 70px;" vid="31">
+                            <span class="event-time" vid="32">09:00 - 10:30</span>
+                            Botanical Sourcing &amp; Vendor Calls
+                        </div>
+                    </div>
+                    
+                    <div class="time-block" vid="33"><div class="time-label" vid="34">10:00</div><div class="time-line" vid="35"></div></div>
+                    <div class="time-block" vid="36"><div class="time-label" vid="37">11:00</div><div class="time-line" vid="38"></div></div>
+                    
+                    <div class="time-block" vid="39">
+                        <div class="time-label" vid="40">12:00</div>
+                        <div class="time-line" vid="41"></div>
+                        <div class="event" style="top: -10px; height: 40px; background: transparent; border-left: 3px solid var(--ink-light);" vid="42">
+                            <span class="event-time" style="color: var(--ink-medium)" vid="43">11:50 - 12:30</span>
+                            Lunch Break
+                        </div>
+                    </div>
+
+                    <div class="time-block" vid="44"><div class="time-label" vid="45">13:00</div><div class="time-line" vid="46"></div></div>
+                    
+                    <div class="time-block" vid="47">
+                        <div class="time-label" vid="48">14:00</div>
+                        <div class="time-line" vid="49"></div>
+                        <div class="event" style="top: 20px; height: 90px;" vid="50">
+                            <span class="event-time" vid="51">14:30 - 16:00</span>
+                            Review Q2 Floral Arrangements Design Mockups
+                        </div>
+                    </div>
+
+                    <div class="time-block" vid="52"><div class="time-label" vid="53">15:00</div><div class="time-line" vid="54"></div></div>
+                    <div class="time-block" vid="55"><div class="time-label" vid="56">16:00</div><div class="time-line" vid="57"></div></div>
+                    <div class="time-block" vid="58"><div class="time-label" vid="59">17:00</div><div class="time-line" vid="60"></div></div>
+                    <div class="time-block" vid="61"><div class="time-label" vid="62">18:00</div><div class="time-line" vid="63"></div></div>
+                </div>
+            </div>
+
+            
+            <div class="spine" vid="64">
+                
+                <script vid="65">
+                    for(let i=0; i<6; i++) {
+                        document.write(`
+                        <div class="ring-group">
+                            <div class="hole left"></div>
+                            <div class="ring"></div>
+                            <div class="hole right"></div>
+                        </div>
+                        `);
+                    }
+                </script>
+            </div>
+
+            
+            <div class="page right" vid="66">
+                
+                <div class="corner-deco" vid="67">
+                    <div class="corner-dot" vid="68"></div>
+                    <div class="corner-dot" style="opacity: 0.5" vid="69"></div>
+                </div>
+
+                <h2 class="section-title" vid="70">Priorities</h2>
+                
+                <ul class="task-list" vid="71">
+                    <li class="task-item completed" vid="72">
+                        <div class="task-checkbox" vid="73"></div>
+                        <div class="task-content" vid="74">
+                            <div class="task-text" vid="75">Finalize color palette for the 'Flower Friendly' landing page campaign.</div>
+                            <div class="task-meta" vid="76">
+                                <span class="tag" vid="77">Design</span>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="task-item" vid="78">
+                        <div class="task-checkbox" vid="79"></div>
+                        <div class="task-content" vid="80">
+                            <div class="task-text" vid="81">Update inventory counts for Peonies and Ranunculus arrivals.</div>
+                            <div class="task-meta" vid="82">
+                                <span class="tag" vid="83">Operations</span>
+                                <span vid="84">Due 2:00 PM</span>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="task-item" vid="85">
+                        <div class="task-checkbox" vid="86"></div>
+                        <div class="task-content" vid="87">
+                            <div class="task-text" vid="88">Draft copy for the bespoke wedding bouquet brochure.</div>
+                        </div>
+                    </li>
+                </ul>
+
+                <h2 class="section-title" vid="89">Journal &amp; Notes</h2>
+                
+                <div class="notes-area" vid="90">
+                    
+                    <svg class="watermark" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" vid="91">
+                        <path fill="currentColor" d="M50 100 C 40 80, 20 60, 20 40 C 20 20, 40 10, 50 10 C 60 10, 80 20, 80 40 C 80 60, 60 80, 50 100 Z" vid="92"></path>
+                        <path fill="currentColor" d="M50 90 C 45 70, 30 50, 30 35 C 30 20, 45 15, 50 15 C 55 15, 70 20, 70 35 C 70 50, 55 70, 50 90 Z" opacity="0.5" vid="93"></path>
+                        <circle cx="50" cy="30" r="5" fill="currentColor" vid="94"></circle>
+                    </svg>
+
+                    
+                    <div class="ruled-line" vid="95"></div>
+                    <div class="ruled-line" vid="96"></div>
+                    <div class="ruled-line" vid="97"></div>
+                    <div class="ruled-line" vid="98"></div>
+                    <div class="ruled-line" vid="99"></div>
+                    <div class="ruled-line" vid="100"></div>
+
+                    <div class="handwriting" vid="101">
+                        Remember to ask Sarah about the new ceramic vases...<br vid="102">
+                        The matte finish works beautifully with the soft pinks.
+                    </div>
+                </div>
+
+                
+                <div class="page-curl-target" vid="103"></div>
+                <div class="page-curl" vid="104"></div>
+
+            </div>
+        </div>
+    </div>
+
+    <script vid="105">
+        
+        document.querySelectorAll('.task-item').forEach(item => {
+            const checkbox = item.querySelector('.task-checkbox');
+            checkbox.addEventListener('click', () => {
+                item.classList.toggle('completed');
+            });
+        });
+    </script>
+
+</body></html>

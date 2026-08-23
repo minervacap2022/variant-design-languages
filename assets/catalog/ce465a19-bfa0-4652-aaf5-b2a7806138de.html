@@ -1,0 +1,552 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Professional Mechanical Flip Clock</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Bebas+Neue&amp;display=swap" rel="stylesheet" vid="6">
+    <style vid="7">
+        :root {
+            
+            --bg-body: #27272a;
+            --housing-body: #18181b;
+            --housing-face: #09090b;
+            --card-bg: #222224;
+            --card-bg-light: #2a2a2c;
+            --text-color: #f0f0f0;
+            
+            
+            --card-width: 140px;
+            --card-height: 200px;
+            --font-size: 160px;
+            --border-radius: 8px;
+            --spacing-group: 40px;
+            --spacing-digit: 8px;
+            
+            
+            --flip-speed: 0.6s;
+            --bounce-speed: 0.2s;
+            --shadow-rest: 0.05;
+            --shadow-peak: 0.32;
+            --panel-flat-tint: linear-gradient(to bottom, rgba(255,255,255,0.02), rgba(0,0,0,0.03));
+        }
+
+        @media (max-width: 1024px) {
+            :root {
+                --card-width: 100px;
+                --card-height: 150px;
+                --font-size: 110px;
+                --spacing-group: 24px;
+            }
+        }
+
+        body {
+            background-color: #181818;
+            background-image: 
+                radial-gradient(circle at 50% 0%, #282828 0%, #080808 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Anton', sans-serif;
+            overflow: hidden;
+            perspective: 2000px;
+        }
+
+        
+        .clock-housing {
+            background: #222224;
+            padding: 40px 50px;
+            border-radius: 24px;
+            box-shadow: 
+                0 50px 100px -20px rgba(0,0,0,0.7),
+                0 30px 60px -30px rgba(0,0,0,0.5),
+                inset 0 0 0 1px rgba(0,0,0,0.5); 
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-group);
+            transform-style: preserve-3d;
+            transform: rotateX(5deg);
+            position: relative;
+        }
+
+        
+        .clock-housing::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+            opacity: 0.3;
+            pointer-events: none;
+            border-radius: 24px;
+            mix-blend-mode: overlay;
+        }
+
+        
+        .digit-group {
+            display: flex;
+            gap: var(--spacing-digit);
+            position: relative;
+            background: #000;
+            padding: 8px;
+            border-radius: 12px;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,1);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        
+        .flip-unit {
+            position: relative;
+            width: var(--card-width);
+            height: var(--card-height);
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            perspective: 1000px;
+            transform-style: preserve-3d;
+        }
+
+        
+        .flip-unit::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 50%;
+            width: 4px;
+            height: 12px;
+            background: linear-gradient(to right, #252525, #3a3a3a, #282828);
+            transform: translateY(-50%);
+            border-radius: 2px;
+            box-shadow: 1px 0 2px rgba(0,0,0,0.5), inset 0 1px 1px rgba(255,255,255,0.12), inset 0 -1px 1px rgba(0,0,0,0.3);
+            z-index: 20;
+        }
+        .flip-unit::after {
+            content: '';
+            position: absolute;
+            right: -6px;
+            top: 50%;
+            width: 4px;
+            height: 12px;
+            background: linear-gradient(to right, #282828, #3a3a3a, #252525);
+            transform: translateY(-50%);
+            border-radius: 2px;
+            box-shadow: -1px 0 2px rgba(0,0,0,0.5), inset 0 1px 1px rgba(255,255,255,0.12), inset 0 -1px 1px rgba(0,0,0,0.3);
+            z-index: 20;
+        }
+
+        
+        .card-half {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            overflow: hidden;
+            background-color: var(--card-bg);
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .card-top {
+            top: 0;
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+            transform-origin: bottom;
+            background-color: var(--card-bg-light);
+            border-bottom: 1px solid rgba(0,0,0,0.8);
+            z-index: 1;
+        }
+
+        .card-bottom {
+            bottom: 0;
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+            transform-origin: top;
+            background-color: var(--card-bg);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            z-index: 1;
+            
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        
+        .card-num {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 200%; 
+            color: var(--text-color);
+            font-size: var(--font-size);
+            font-weight: 700;
+            text-align: center;
+            line-height: var(--card-height);
+            letter-spacing: -4px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        
+        .card-top .card-num {
+            top: 0;
+        }
+        .card-bottom .card-num {
+            bottom: 0;
+        }
+
+        
+        .leaf {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            transform-style: preserve-3d;
+            transform-origin: bottom;
+            z-index: 10;
+            will-change: transform;
+        }
+        
+        
+        .card-half,
+        .leaf-front,
+        .leaf-back {
+            background-image: var(--panel-flat-tint);
+            background-size: 100% 100%;
+            box-shadow: none;
+        }
+
+        .leaf-front {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+            background-color: var(--card-bg-light);
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(0,0,0,0.8);
+            z-index: 2;
+            transform: translateZ(0.01px);
+        }
+
+        .leaf-back {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+            background-color: var(--card-bg);
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            overflow: hidden;
+            transform: rotateX(180deg) translateZ(0.01px);
+            z-index: 1;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+        }
+        
+        
+        .leaf-front::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,0.65));
+            opacity: var(--shadow-rest);
+        }
+        
+        .leaf-back::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0), rgba(0,0,0,0.65));
+            opacity: var(--shadow-rest);
+        }
+        
+        .static-bottom::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.78), rgba(0,0,0,0.08));
+            opacity: 0.08;
+        }
+        
+        .static-top::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: black;
+            opacity: 0;
+        }
+
+        
+        .flipping {
+            animation: flipDown var(--flip-speed) ease-in-out forwards;
+        }
+
+        @keyframes flipDown {
+            0% { transform: rotateX(0deg); }
+            99% { transform: rotateX(-179.85deg); }
+            100% { transform: rotateX(-179.85deg); }
+        }
+
+        
+        .flipping .leaf-front::after {
+            animation: frontLeafShadow var(--flip-speed) ease-in-out both;
+        }
+        .flipping .leaf-back::after {
+            animation: backLeafShadow var(--flip-speed) ease-in-out both;
+        }
+        
+        
+        .flip-active .static-bottom::after {
+            animation: staticBottomShadow var(--flip-speed) cubic-bezier(0.32, 0, 0.18, 1) both;
+        }
+        
+        @keyframes frontLeafShadow {
+            0% { opacity: var(--shadow-rest); }
+            35% { opacity: 0.56; }
+            70% { opacity: 0.3; }
+            100% { opacity: var(--shadow-rest); }
+        }
+        
+        @keyframes backLeafShadow {
+            0% { opacity: 0.52; }
+            45% { opacity: 0.36; }
+            78% { opacity: 0.12; }
+            100% { opacity: var(--shadow-rest); }
+        }
+        
+        @keyframes staticBottomShadow {
+            0% { opacity: 0.08; }
+            30% { opacity: var(--shadow-peak); }
+            72% { opacity: 0.14; }
+            100% { opacity: 0.08; }
+        }
+        
+    </style>
+
+  <style type="text/css">
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{border:0 solid #e5e7eb;box-sizing:border-box}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-tap-highlight-color:transparent}body{line-height:inherit;margin:0}hr{border-top-width:1px;color:inherit;height:0}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-size:1em;font-variation-settings:normal}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-collapse:collapse;border-color:inherit;text-indent:0}button,input,optgroup,select,textarea{color:inherit;font-family:inherit;font-feature-settings:inherit;font-size:100%;font-variation-settings:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{color:#9ca3af;opacity:1}input::placeholder,textarea::placeholder{color:#9ca3af;opacity:1}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{height:auto;max-width:100%}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.z-40{z-index:40}.z-50{z-index:50}.flex{display:flex}.hidden{display:none}.h-3{height:.75rem}.h-\[120px\]{height:120px}.w-3{width:.75rem}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.flex-col{flex-direction:column}.justify-center{justify-content:center}.gap-4{gap:1rem}.rounded-\[24px\]{border-radius:24px}.rounded-full{border-radius:9999px}.border{border-width:1px}.bg-gradient-to-b{background-image:linear-gradient(to bottom,var(--tw-gradient-stops))}.from-white\/5{--tw-gradient-from:hsla(0,0%,100%,.05) var(--tw-gradient-from-position);--tw-gradient-to:hsla(0,0%,100%,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position)}.py-4{padding-bottom:1rem;padding-top:1rem}.opacity-80{opacity:.8}.mix-blend-overlay{mix-blend-mode:overlay}.shadow-\[inset_0_1px_0_0_rgba\(255\2c 255\2c 255\2c 0\.25\)\]{--tw-shadow:inset 0 1px 0 0 hsla(0,0%,100%,.25);--tw-shadow-colored:inset 0 1px 0 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[inset_0_1px_2px_rgba\(0\2c 0\2c 0\2c 0\.8\)\2c 0_1px_1px_rgba\(255\2c 255\2c 255\2c 0\.1\)\]{--tw-shadow:inset 0 1px 2px rgba(0,0,0,.8),0 1px 1px hsla(0,0%,100%,.1);--tw-shadow-colored:inset 0 1px 2px var(--tw-shadow-color),0 1px 1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.ring-1{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-inset{--tw-ring-inset:inset}.ring-white\/10{--tw-ring-color:hsla(0,0%,100%,.1)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}* {
+      -ms-overflow-style: none !important;
+      scrollbar-width: none !important;
+    }
+    
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+  </style></head>
+<body vid="8">
+
+    <div class="clock-housing" vid="9">
+        
+        
+        <div class="digit-group" vid="10">
+            <div class="flip-unit" id="h0" vid="11">
+                <div class="card-half card-top static-top" vid="12"><span class="card-num" vid="13">0</span></div>
+                <div class="card-half card-bottom static-bottom" vid="14"><span class="card-num" vid="15">0</span></div>
+                <div class="leaf" vid="16">
+                    <div class="leaf-front" vid="17"><span class="card-num" vid="18">0</span></div>
+                    <div class="leaf-back" vid="19"><span class="card-num" vid="20">0</span></div>
+                </div>
+            </div>
+            <div class="flip-unit" id="h1" vid="21">
+                <div class="card-half card-top static-top" vid="22"><span class="card-num" vid="23">0</span></div>
+                <div class="card-half card-bottom static-bottom" vid="24"><span class="card-num" vid="25">0</span></div>
+                <div class="leaf" vid="26">
+                    <div class="leaf-front" vid="27"><span class="card-num" vid="28">0</span></div>
+                    <div class="leaf-back" vid="29"><span class="card-num" vid="30">0</span></div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="flex flex-col gap-4 py-4 h-[120px] justify-center opacity-80" vid="31">
+            <div class="w-3 h-3 rounded-full shadow-[inset_0_1px_2px_rgba(0,0,0,0.8),0_1px_1px_rgba(255,255,255,0.1)]" style="background-color: #1f1f1f;" vid="32"></div>
+            <div class="w-3 h-3 rounded-full shadow-[inset_0_1px_2px_rgba(0,0,0,0.8),0_1px_1px_rgba(255,255,255,0.1)]" style="background-color: #1f1f1f;" vid="33"></div>
+        </div>
+
+        
+        <div class="digit-group" vid="34">
+            <div class="flip-unit" id="m0" vid="35">
+                <div class="card-half card-top static-top" vid="36"><span class="card-num" vid="37">0</span></div>
+                <div class="card-half card-bottom static-bottom" vid="38"><span class="card-num" vid="39">0</span></div>
+                <div class="leaf" vid="40">
+                    <div class="leaf-front" vid="41"><span class="card-num" vid="42">0</span></div>
+                    <div class="leaf-back" vid="43"><span class="card-num" vid="44">0</span></div>
+                </div>
+            </div>
+            <div class="flip-unit" id="m1" vid="45">
+                <div class="card-half card-top static-top" vid="46"><span class="card-num" vid="47">0</span></div>
+                <div class="card-half card-bottom static-bottom" vid="48"><span class="card-num" vid="49">0</span></div>
+                <div class="leaf" vid="50">
+                    <div class="leaf-front" vid="51"><span class="card-num" vid="52">0</span></div>
+                    <div class="leaf-back" vid="53"><span class="card-num" vid="54">0</span></div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="flex flex-col gap-4 py-4 h-[120px] justify-center opacity-80" vid="55">
+            <div class="w-3 h-3 rounded-full shadow-[inset_0_1px_2px_rgba(0,0,0,0.8),0_1px_1px_rgba(255,255,255,0.1)]" style="background-color: #1f1f1f;" vid="56"></div>
+            <div class="w-3 h-3 rounded-full shadow-[inset_0_1px_2px_rgba(0,0,0,0.8),0_1px_1px_rgba(255,255,255,0.1)]" style="background-color: #1f1f1f;" vid="57"></div>
+        </div>
+
+        
+        <div class="digit-group" vid="58">
+            <div class="flip-unit" id="s0" vid="59">
+                <div class="card-half card-top static-top" vid="60"><span class="card-num" vid="61">0</span></div>
+                <div class="card-half card-bottom static-bottom" vid="62"><span class="card-num" vid="63">0</span></div>
+                <div class="leaf" vid="64">
+                    <div class="leaf-front" vid="65"><span class="card-num" vid="66">0</span></div>
+                    <div class="leaf-back" vid="67"><span class="card-num" vid="68">0</span></div>
+                </div>
+            </div>
+            <div class="flip-unit" id="s1" vid="69">
+                <div class="card-half card-top static-top" vid="70"><span class="card-num" vid="71">0</span></div>
+                <div class="card-half card-bottom static-bottom" vid="72"><span class="card-num" vid="73">0</span></div>
+                <div class="leaf" vid="74">
+                    <div class="leaf-front" vid="75"><span class="card-num" vid="76">0</span></div>
+                    <div class="leaf-back" vid="77"><span class="card-num" vid="78">0</span></div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="absolute inset-0 rounded-[24px] bg-gradient-to-b from-white/5 to-transparent pointer-events-none z-40 mix-blend-overlay" vid="79"></div>
+        
+        
+        <div class="absolute inset-0 rounded-[24px] ring-1 ring-white/10 ring-inset shadow-[inset_0_1px_0_0_rgba(255,255,255,0.25)] pointer-events-none z-50" vid="80"></div>
+
+    </div>
+
+    <script vid="81">
+        class FlipDigit {
+            constructor(elementId) {
+                this.root = document.getElementById(elementId);
+                this.staticTop = this.root.querySelector('.static-top .card-num');
+                this.staticBottom = this.root.querySelector('.static-bottom .card-num');
+                this.leafFront = this.root.querySelector('.leaf-front .card-num');
+                this.leafBack = this.root.querySelector('.leaf-back .card-num');
+                this.leaf = this.root.querySelector('.leaf');
+                
+                this.currentValue = '0';
+                this.isFlipping = false;
+            }
+
+            update(val) {
+                if (val === this.currentValue) return;
+                
+                
+                if (this.isFlipping) {
+                    this.finishFlip(this.nextValue);
+                }
+
+                this.nextValue = val;
+                this.flip();
+            }
+
+            flip() {
+                this.isFlipping = true;
+                const next = this.nextValue;
+                const current = this.currentValue;
+
+                
+                
+                this.staticTop.textContent = next;
+                
+                
+                
+                
+                
+                
+                
+                
+                this.staticBottom.textContent = current;
+                
+                
+                this.leafFront.textContent = current;
+                
+                
+                this.leafBack.textContent = next;
+
+                
+                this.root.classList.add('flip-active');
+                this.leaf.classList.remove('flipping');
+                void this.leaf.offsetWidth; 
+                this.leaf.classList.add('flipping');
+
+                
+                
+                setTimeout(() => {
+                    this.finishFlip(next);
+                }, 600);
+            }
+
+            finishFlip(val) {
+                this.isFlipping = false;
+                this.currentValue = val;
+                
+                
+                this.staticBottom.textContent = val;
+                this.leafFront.textContent = val;
+                this.staticTop.textContent = val; 
+                
+                
+                this.leaf.classList.remove('flipping');
+                this.root.classList.remove('flip-active');
+            }
+        }
+
+        class Clock {
+            constructor() {
+                this.digits = {
+                    h0: new FlipDigit('h0'),
+                    h1: new FlipDigit('h1'),
+                    m0: new FlipDigit('m0'),
+                    m1: new FlipDigit('m1'),
+                    s0: new FlipDigit('s0'),
+                    s1: new FlipDigit('s1'),
+                };
+                
+                
+                this.update(false);
+                
+                
+                setInterval(() => this.update(true), 1000);
+            }
+
+            update(animate) {
+                const now = new Date();
+                const h = now.getHours().toString().padStart(2, '0');
+                const m = now.getMinutes().toString().padStart(2, '0');
+                const s = now.getSeconds().toString().padStart(2, '0');
+
+                if (animate) {
+                    this.digits.h0.update(h[0]);
+                    this.digits.h1.update(h[1]);
+                    this.digits.m0.update(m[0]);
+                    this.digits.m1.update(m[1]);
+                    this.digits.s0.update(s[0]);
+                    this.digits.s1.update(s[1]);
+                } else {
+                    
+                    Object.values(this.digits).forEach(d => {
+                        d.currentValue = '0'; 
+                        d.finishFlip('0'); 
+                    });
+                    
+                    this.digits.h0.finishFlip(h[0]);
+                    this.digits.h1.finishFlip(h[1]);
+                    this.digits.m0.finishFlip(m[0]);
+                    this.digits.m1.finishFlip(m[1]);
+                    this.digits.s0.finishFlip(s[0]);
+                    this.digits.s1.finishFlip(s[1]);
+                }
+            }
+        }
+
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            new Clock();
+        });
+    </script>
+
+</body></html>

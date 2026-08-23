@@ -1,0 +1,417 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Future Medieval Business Card</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&amp;family=Share+Tech+Mono&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        :root {
+            --paper: #E6DCCA;
+            --paper-dark: #D4Cbb5;
+            --ink: #080808;
+            --ink-fade: #2a2a2a;
+            --cyan: #00AEEF;
+            --magenta: #EC008C;
+            --yellow: #FFF200;
+            --black: #000000;
+            --grid-line: rgba(8, 8, 8, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: #050505;
+            color: var(--ink);
+            font-family: 'Share Tech Mono', monospace;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.05) 50%, rgba(0,0,0,0.05));
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        
+        .card-wrapper {
+            position: relative;
+            width: 400px;
+            height: 640px;
+            background-color: var(--paper);
+            transform-style: preserve-3d;
+            box-shadow: 0 0 50px rgba(0,0,0,0.8);
+            
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+            transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        
+        .card-wrapper:hover {
+            transform: rotateX(2deg) rotateY(-2deg) scale(1.02);
+        }
+
+        
+        .layout-grid {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            right: 15px;
+            bottom: 15px;
+            border: 1px solid var(--ink);
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            overflow: hidden;
+        }
+
+        
+        .corner-mark {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border: 1px solid var(--ink);
+            background: transparent;
+            z-index: 2;
+        }
+        .tl { top: 8px; left: 8px; border-right: none; border-bottom: none; }
+        .tr { top: 8px; right: 8px; border-left: none; border-bottom: none; }
+        .bl { bottom: 8px; left: 8px; border-right: none; border-top: none; }
+        .br { bottom: 8px; right: 8px; border-left: none; border-top: none; }
+
+        
+        .cmyk-strip {
+            position: absolute;
+            right: -25px;
+            top: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            border: 1px solid var(--paper);
+        }
+        .cmyk-block {
+            width: 8px;
+            height: 8px;
+        }
+        .cmyk-c { background-color: var(--cyan); }
+        .cmyk-m { background-color: var(--magenta); }
+        .cmyk-y { background-color: var(--yellow); }
+        .cmyk-k { background-color: var(--black); }
+
+        
+        .header {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--ink);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        
+        .meta-data {
+            font-size: 8px;
+            line-height: 1.4;
+            opacity: 0.8;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .barcode {
+            height: 24px;
+            width: 60px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--ink),
+                var(--ink) 1px,
+                transparent 1px,
+                transparent 3px
+            );
+        }
+
+        
+        .visual-container {
+            position: relative;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            
+            background: rgba(0,0,0,0.02);
+        }
+
+        
+        .hero-frame {
+            width: 100%;
+            height: 280px;
+            border: 1px solid var(--ink);
+            border-radius: 32px; 
+            overflow: hidden;
+            position: relative;
+            background: #000;
+        }
+
+        
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            
+            filter: grayscale(100%) contrast(140%) brightness(0.9);
+            mix-blend-mode: luminosity;
+            opacity: 0.9;
+        }
+
+        
+        .engraving-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, transparent 20%, #000 120%);
+            z-index: 2;
+        }
+
+        
+        .name-overlay {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120%;
+            text-align: center;
+            z-index: 5;
+            mix-blend-mode: exclusion;
+            pointer-events: none;
+        }
+
+        h1 {
+            font-family: 'UnifrakturMaguntia', cursive;
+            font-size: 72px;
+            color: var(--paper); 
+            line-height: 0.8;
+            letter-spacing: -2px;
+            text-transform: uppercase;
+            
+            text-shadow: 0 0 2px rgba(255,255,255,0.5);
+        }
+
+        .role-text {
+            margin-top: 16px;
+            font-family: 'Share Tech Mono', monospace;
+            text-transform: uppercase;
+            font-size: 10px;
+            letter-spacing: 2px;
+            border: 1px solid var(--ink);
+            padding: 4px 12px;
+            background: var(--paper);
+            position: relative;
+            z-index: 6;
+            box-shadow: 4px 4px 0 var(--grid-line);
+        }
+
+        
+        .footer {
+            border-top: 1px solid var(--ink);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: var(--paper);
+        }
+
+        .action-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .btn {
+            background: transparent;
+            border: 1px solid var(--ink);
+            color: var(--ink);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 11px;
+            text-transform: uppercase;
+            padding: 12px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn:hover {
+            background: var(--ink);
+            color: var(--paper);
+        }
+
+        .btn-icon {
+            font-size: 14px;
+        }
+
+        
+        .reg-mark {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border: 1px solid var(--ink);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .reg-mark::after {
+            content: '';
+            width: 100%;
+            height: 1px;
+            background: var(--ink);
+            position: absolute;
+        }
+        .reg-mark::before {
+            content: '';
+            height: 100%;
+            width: 1px;
+            background: var(--ink);
+            position: absolute;
+        }
+        
+        .reg-1 { top: -20px; left: 50%; transform: translateX(-50%); }
+        .reg-2 { bottom: -20px; left: 50%; transform: translateX(-50%); }
+
+        
+        .bg-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(var(--grid-line) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+            background-size: 20px 20px;
+            opacity: 0.3;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        
+        @keyframes glitch {
+            0% { transform: translateX(0); }
+            2% { transform: translateX(2px); }
+            4% { transform: translateX(-2px); }
+            6% { transform: translateX(0); }
+            100% { transform: translateX(0); }
+        }
+
+        .glitch-target:hover h1 {
+            animation: glitch 0.5s infinite;
+        }
+
+    </style>
+</head>
+<body vid="9">
+
+    <div class="scanlines" vid="10"></div>
+
+    <div class="card-wrapper glitch-target" vid="11">
+        
+        <div class="corner-mark tl" vid="12"></div>
+        <div class="corner-mark tr" vid="13"></div>
+        <div class="corner-mark bl" vid="14"></div>
+        <div class="corner-mark br" vid="15"></div>
+
+        
+        <div class="reg-mark reg-1" vid="16"></div>
+        <div class="reg-mark reg-2" vid="17"></div>
+        
+        
+        <div class="cmyk-strip" vid="18">
+            <div class="cmyk-block cmyk-c" vid="19"></div>
+            <div class="cmyk-block cmyk-m" vid="20"></div>
+            <div class="cmyk-block cmyk-y" vid="21"></div>
+            <div class="cmyk-block cmyk-k" vid="22"></div>
+            <div class="cmyk-block cmyk-c" vid="23"></div>
+            <div class="cmyk-block cmyk-m" vid="24"></div>
+        </div>
+
+        <div class="layout-grid" vid="25">
+            
+            <header class="header" vid="26">
+                <div class="meta-data" vid="27">
+                    FILE: ARCHIVE_04<br vid="28">
+                    LOC: SECTOR_7<br vid="29">
+                    CLASS: MASTER_MASON
+                </div>
+                <div class="meta-data" style="text-align: right;" vid="30">
+                    DATE: 2084.11.02<br vid="31">
+                    RES: 400DPI
+                </div>
+                <div class="barcode" vid="32"></div>
+            </header>
+
+            
+            <main class="visual-container" vid="33">
+                <div class="bg-grid" vid="34"></div>
+                
+                <div class="hero-frame" vid="35">
+                    
+                    <img src="https://images.unsplash.com/photo-1550186986-7945d94726c5?q=80&amp;w=1000&amp;auto=format&amp;fit=crop" class="hero-image" alt="Profile Engraving" vid="36">
+                    <div class="engraving-overlay" vid="37"></div>
+                </div>
+
+                <div class="name-overlay" vid="38">
+                    <h1 vid="39">Isolde<br vid="40">Kaine</h1>
+                </div>
+
+                <div class="role-text" vid="41">SYS_ARCHITECT // GUILD_LEADER</div>
+            </main>
+
+            
+            <footer class="footer" vid="42">
+                <div class="meta-data" vid="43">
+                    PROTOCOL [CONNECT]:
+                </div>
+                
+                <div class="action-row" vid="44">
+                    <button class="btn" vid="45">
+                        <span vid="46">Comm_Link</span>
+                        <span class="btn-icon" vid="47">↗</span>
+                    </button>
+                    <button class="btn" vid="48">
+                        <span vid="49">Download_Key</span>
+                        <span class="btn-icon" vid="50">↓</span>
+                    </button>
+                </div>
+                
+                <button class="btn" style="width: 100%;" vid="51">
+                    <span vid="52">Initialize_Handshake</span>
+                    <span class="btn-icon" vid="53">+</span>
+                </button>
+                
+                <div style="display: flex; justify-content: space-between; margin-top: 8px;" vid="54">
+                     <div class="meta-data" vid="55">ID: 884-29-X</div>
+                     <div class="meta-data" vid="56">VERIFIED</div>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+
+</body></html>

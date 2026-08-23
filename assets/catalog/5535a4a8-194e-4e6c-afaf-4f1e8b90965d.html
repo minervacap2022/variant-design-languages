@@ -1,0 +1,494 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Nestwise Onboarding</title>
+    <style vid="5">
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap');
+
+        :root {
+            
+            --bg-base: #FFF4EE;
+            --text-heading: #2B2E4A;
+            --text-body: #81849A;
+            --accent-coral: #FF7A59;
+            --accent-coral-hover: #ff643d;
+            --accent-coral-shadow: rgba(255, 122, 89, 0.35);
+            --accent-blue: #77A5F8;
+            --accent-yellow: #FFC65C;
+            --white: #FFFFFF;
+            
+            
+            --shadow-soft: 0 16px 32px rgba(43, 46, 74, 0.06);
+            --shadow-float: 0 24px 48px rgba(43, 46, 74, 0.08);
+            --shadow-inner-light: inset 0 2px 4px rgba(255, 255, 255, 0.8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #E8ECEF; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        
+        .app-container {
+            width: 100%;
+            max-width: 414px; 
+            height: 100vh;
+            max-height: 896px;
+            background-color: var(--bg-base);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 0 12px #ffffff, 0 24px 64px rgba(0,0,0,0.1);
+            
+            background-image: radial-gradient(circle at 50% 30%, #FFFFFF 0%, var(--bg-base) 80%);
+            overflow: hidden;
+            animation: appLoad 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        @media (min-width: 415px) {
+            .app-container {
+                height: 896px;
+                border-radius: 40px;
+            }
+        }
+
+        
+        .header {
+            padding: 32px 32px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            animation: fadeUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s forwards;
+        }
+
+        .logo {
+            font-weight: 900;
+            font-size: 20px;
+            color: var(--text-heading);
+            letter-spacing: -0.03em;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .logo-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--accent-coral);
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 12px var(--accent-coral-shadow);
+        }
+
+        .logo-icon svg {
+            width: 14px;
+            height: 14px;
+            fill: white;
+        }
+
+        
+        .hero-illustration {
+            flex: 1;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 2vh;
+            opacity: 0;
+            animation: scaleUpFade 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s forwards;
+        }
+
+        
+        .art-stage {
+            position: relative;
+            width: 280px;
+            height: 280px;
+        }
+
+        
+        .backdrop-blob {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -40%);
+            width: 240px;
+            height: 240px;
+            background: linear-gradient(135deg, #FFEFE5, #FFDFCC);
+            border-radius: 50%;
+            filter: blur(2px);
+            opacity: 0.8;
+            z-index: 1;
+        }
+
+        
+        .house-model {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -45%);
+            width: 160px;
+            height: 160px;
+            z-index: 2;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .house-body {
+            position: absolute;
+            bottom: 0;
+            left: 10px;
+            width: 140px;
+            height: 100px;
+            background: var(--white);
+            border-radius: 24px;
+            box-shadow: 
+                var(--shadow-float),
+                var(--shadow-inner-light),
+                inset -4px -4px 12px rgba(43, 46, 74, 0.04);
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            padding-bottom: 20px;
+        }
+
+        .house-door {
+            width: 36px;
+            height: 48px;
+            background: #F4F6F8;
+            border-radius: 18px 18px 8px 8px;
+            box-shadow: inset 0 2px 6px rgba(43, 46, 74, 0.05);
+            position: relative;
+        }
+        
+        .house-door::after {
+            content: '';
+            position: absolute;
+            right: 8px;
+            top: 24px;
+            width: 4px;
+            height: 4px;
+            background: #D1D5DB;
+            border-radius: 50%;
+        }
+
+        .house-window {
+            position: absolute;
+            top: 24px;
+            width: 32px;
+            height: 32px;
+            background: #F4F6F8;
+            border-radius: 12px;
+            box-shadow: inset 0 2px 6px rgba(43, 46, 74, 0.05);
+        }
+        .house-window.left { left: 16px; }
+        .house-window.right { right: 16px; }
+
+        .house-roof {
+            position: absolute;
+            top: 10px;
+            left: 0;
+            width: 160px;
+            height: 80px;
+            background: linear-gradient(145deg, var(--accent-coral), #E66A4B);
+            border-radius: 40px 40px 20px 20px;
+            box-shadow: 
+                0 12px 24px var(--accent-coral-shadow),
+                inset 0 4px 8px rgba(255,255,255,0.3);
+            z-index: 3;
+        }
+
+        
+        .location-pin {
+            position: absolute;
+            top: -20px;
+            right: -10px;
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(145deg, #FFC65C, #E6A73A);
+            border-radius: 50% 50% 50% 8px;
+            transform: rotate(-45deg);
+            box-shadow: 
+                12px 12px 24px rgba(230, 167, 58, 0.3),
+                inset 2px 2px 6px rgba(255,255,255,0.5);
+            z-index: 4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: float 4s ease-in-out infinite reverse;
+        }
+
+        .location-pin-inner {
+            width: 20px;
+            height: 20px;
+            background: var(--white);
+            border-radius: 50%;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        
+        .float-item {
+            position: absolute;
+            border-radius: 50px;
+            box-shadow: var(--shadow-soft), var(--shadow-inner-light);
+            z-index: 5;
+        }
+
+        .float-1 {
+            width: 24px;
+            height: 24px;
+            background: var(--accent-blue);
+            top: 20%;
+            left: 10%;
+            animation: float-fast 5s ease-in-out infinite;
+        }
+
+        .float-2 {
+            width: 32px;
+            height: 16px;
+            background: #B6E09E; 
+            bottom: 25%;
+            left: 5%;
+            transform: rotate(20deg);
+            animation: float 7s ease-in-out infinite 1s;
+        }
+
+        .float-3 {
+            width: 18px;
+            height: 18px;
+            background: #FF9B9B; 
+            top: 40%;
+            right: 5%;
+            animation: float-fast 4s ease-in-out infinite 0.5s;
+        }
+
+        .float-4 {
+            width: 40px;
+            height: 40px;
+            background: transparent;
+            border: 4px solid var(--accent-coral);
+            border-radius: 12px;
+            bottom: 10%;
+            right: 15%;
+            transform: rotate(-15deg);
+            animation: float 6s ease-in-out infinite 2s;
+            opacity: 0.5;
+        }
+
+
+        
+        .content {
+            padding: 0 32px;
+            text-align: center;
+            opacity: 0;
+            animation: fadeUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.5s forwards;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--text-heading);
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        p {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text-body);
+            line-height: 1.5;
+            padding: 0 8px;
+        }
+
+
+        
+        .controls {
+            padding: 32px 32px 48px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+            opacity: 0;
+            animation: fadeUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.7s forwards;
+        }
+
+        .pagination {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .dot {
+            height: 8px;
+            border-radius: 4px;
+            background-color: #DDE2E8;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            width: 24px;
+            background-color: var(--accent-coral);
+            box-shadow: 0 2px 8px var(--accent-coral-shadow);
+        }
+
+        .dot:not(.active) {
+            width: 8px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 20px;
+            background: var(--accent-coral);
+            color: var(--white);
+            border: none;
+            border-radius: 100px; 
+            font-family: inherit;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 12px 28px var(--accent-coral-shadow), inset 0 2px 4px rgba(255,255,255,0.2);
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background 0.2s ease;
+            -webkit-appearance: none;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.96) translateY(2px);
+            box-shadow: 0 4px 12px var(--accent-coral-shadow);
+            background: var(--accent-coral-hover);
+        }
+
+        .secondary-text {
+            font-size: 13px;
+            font-weight: 700;
+            color: #A0A4B8;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+        }
+
+        
+        @keyframes appLoad {
+            from { opacity: 0; transform: translateY(20px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes scaleUpFade {
+            from { opacity: 0; transform: scale(0.8) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(-50%, -45%) translateY(0); }
+            50% { transform: translate(-50%, -45%) translateY(-12px); }
+        }
+        
+        @keyframes float-fast {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-16px); }
+        }
+
+        
+        .location-pin {
+            animation: float-pin 4s ease-in-out infinite;
+        }
+        @keyframes float-pin {
+            0%, 100% { transform: rotate(-45deg) translate(0, 0); }
+            50% { transform: rotate(-45deg) translate(0, -10px); }
+        }
+        
+        .float-2 { animation: float-2-anim 6s ease-in-out infinite; }
+        @keyframes float-2-anim {
+            0%, 100% { transform: rotate(20deg) translateY(0); }
+            50% { transform: rotate(20deg) translateY(-15px); }
+        }
+
+        .float-4 { animation: float-4-anim 7s ease-in-out infinite; }
+        @keyframes float-4-anim {
+            0%, 100% { transform: rotate(-15deg) translateY(0); }
+            50% { transform: rotate(-15deg) translateY(-20px); }
+        }
+
+    </style>
+</head>
+<body vid="6">
+
+    <div class="app-container" vid="7">
+        
+        <header class="header" vid="8">
+            <div class="logo" vid="9">
+                <div class="logo-icon" vid="10">
+                    <svg viewBox="0 0 24 24" vid="11">
+                        <path d="M12 3L2 12h3v8h14v-8h3L12 3zm0 2.83l5 5V18h-2v-5H9v5H7v-7.17l5-5z" vid="12"></path>
+                    </svg>
+                </div>
+                Nestwise
+            </div>
+        </header>
+
+        <section class="hero-illustration" vid="13">
+            <div class="art-stage" vid="14">
+                
+                <div class="backdrop-blob" vid="15"></div>
+                
+                
+                <div class="house-model" vid="16">
+                    <div class="house-roof" vid="17"></div>
+                    <div class="house-body" vid="18">
+                        <div class="house-window left" vid="19"></div>
+                        <div class="house-window right" vid="20"></div>
+                        <div class="house-door" vid="21"></div>
+                    </div>
+                    <div class="location-pin" vid="22">
+                        <div class="location-pin-inner" vid="23"></div>
+                    </div>
+                </div>
+
+                
+                <div class="float-item float-1" vid="24"></div>
+                <div class="float-item float-2" vid="25"></div>
+                <div class="float-item float-3" vid="26"></div>
+                <div class="float-item float-4" vid="27"></div>
+            </div>
+        </section>
+
+        <section class="content" vid="28">
+            <h1 vid="29">Find your perfect home, anywhere</h1>
+            <p vid="30">Moving cities made simple. Discover neighborhoods, tour homes virtually, and settle in with zero stress.</p>
+        </section>
+
+        <section class="controls" vid="31">
+            <div class="pagination" vid="32">
+                <div class="dot active" vid="33"></div>
+                <div class="dot" vid="34"></div>
+                <div class="dot" vid="35"></div>
+            </div>
+            
+            <button class="btn-primary" vid="36">Continue</button>
+            
+            <div class="secondary-text" vid="37">Find homes across 50+ cities</div>
+        </section>
+
+    </div>
+
+
+</body></html>

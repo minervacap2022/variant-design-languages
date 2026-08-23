@@ -1,0 +1,354 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Post Post Hotel - Digital Key</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="6">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="7">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&amp;family=Courier+Prime:wght@400;700&amp;family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&amp;display=swap" rel="stylesheet" vid="8">
+    <script src="https://unpkg.com/phosphor-icons" vid="9"></script>
+    <style vid="10">
+        :root {
+            --color-mustard: #FFC233;
+            --color-terracotta: #C65D3B;
+            --color-warm-gray: #D1D1C9;
+            --color-ink: #1F1F1F;
+            --color-paper: #F4F1EA;
+        }
+        
+        body {
+            background-color: var(--color-paper);
+            color: var(--color-ink);
+            font-family: 'Cormorant Garamond', serif;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+        }
+
+        .font-typewriter {
+            font-family: 'Courier Prime', monospace;
+        }
+
+        .font-sans-modern {
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        
+        .paper-texture {
+            position: relative;
+            overflow: hidden;
+        }
+        .paper-texture::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.5' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' fill='white'/%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.15'/%3E%3C/svg%3E");
+            opacity: 0.4;
+            pointer-events: none;
+            mix-blend-mode: multiply;
+        }
+
+        
+        .card-cutout {
+            clip-path: polygon(0% 0%, 35% 0%, 50% 15%, 65% 0%, 100% 0%, 100% 100%, 0% 100%);
+        }
+
+        
+        @keyframes rotate-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .spin-slow {
+            animation: rotate-slow 20s linear infinite;
+        }
+
+        
+        .perforated-edge {
+            background-image: radial-gradient(circle, transparent 4px, currentColor 5px);
+            background-size: 16px 16px;
+            background-position: -8px -8px;
+        }
+
+        .text-vertical {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+
+        .squiggly-border {
+             filter: url('#wavy'); 
+        }
+
+        
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D1D1C9;
+            border-radius: 3px;
+        }
+    </style>
+
+  <style type="text/css">
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{border:0 solid #e5e7eb;box-sizing:border-box}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-tap-highlight-color:transparent}body{line-height:inherit;margin:0}hr{border-top-width:1px;color:inherit;height:0}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-size:1em;font-variation-settings:normal}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-collapse:collapse;border-color:inherit;text-indent:0}button,input,optgroup,select,textarea{color:inherit;font-family:inherit;font-feature-settings:inherit;font-size:100%;font-variation-settings:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{color:#9ca3af;opacity:1}input::placeholder,textarea::placeholder{color:#9ca3af;opacity:1}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{height:auto;max-width:100%}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.-bottom-6{bottom:-1.5rem}.-left-12{left:-3rem}.bottom-0{bottom:0}.bottom-10{bottom:2.5rem}.left-0{left:0}.left-1\/2{left:50%}.left-10{left:2.5rem}.left-4{left:1rem}.right-0{right:0}.right-10{right:2.5rem}.right-4{right:1rem}.right-8{right:2rem}.top-0{top:0}.top-24{top:6rem}.top-8{top:2rem}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.-mt-24{margin-top:-6rem}.mb-1{margin-bottom:.25rem}.mb-16{margin-bottom:4rem}.mb-2{margin-bottom:.5rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-8{margin-left:2rem}.mt-12{margin-top:3rem}.mt-16{margin-top:4rem}.mt-8{margin-top:2rem}.mt-auto{margin-top:auto}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-0{height:0}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-16{height:4rem}.h-20{height:5rem}.h-24{height:6rem}.h-28{height:7rem}.h-4{height:1rem}.h-48{height:12rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-96{height:24rem}.h-\[540px\]{height:540px}.h-\[550px\]{height:550px}.h-\[580px\]{height:580px}.h-auto{height:auto}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-0{width:0}.w-1\.5{width:.375rem}.w-10{width:2.5rem}.w-16{width:4rem}.w-20{width:5rem}.w-24{width:6rem}.w-32{width:8rem}.w-4{width:1rem}.w-48{width:12rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-96{width:24rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-4xl{max-width:56rem}.max-w-\[150px\]{max-width:150px}.max-w-\[200px\]{max-width:200px}.flex-1{flex:1 1 0%}.-translate-x-1\/2{--tw-translate-x:-50%}.-rotate-12,.-translate-x-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-rotate-12{--tw-rotate:-12deg}.-rotate-6{--tw-rotate:-6deg}.-rotate-6,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes spin{to{transform:rotate(1turn)}}.animate-\[spin_60s_linear_infinite\]{animation:spin 60s linear infinite}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-12{gap:3rem}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-8{gap:2rem}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(1rem*var(--tw-space-y-reverse));margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(1.5rem*var(--tw-space-y-reverse));margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-b-full{border-bottom-left-radius:9999px;border-bottom-right-radius:9999px}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-r{border-right-width:1px}.border-t-0{border-top-width:0}.border-t-2{border-top-width:2px}.border-dashed{border-style:dashed}.border-\[\#D1D1C9\]\/50{border-color:hsla(60,8%,80%,.5)}.border-\[\#F4F1EA\]\/30{border-color:hsla(42,31%,94%,.3)}.border-black\/10{border-color:rgba(0,0,0,.1)}.border-black\/20{border-color:rgba(0,0,0,.2)}.border-black\/30{border-color:rgba(0,0,0,.3)}.border-black\/5{border-color:rgba(0,0,0,.05)}.border-current{border-color:currentColor}.bg-\[\#1F1F1F\]{--tw-bg-opacity:1;background-color:rgb(31 31 31/var(--tw-bg-opacity,1))}.bg-\[\#C65D3B\]{--tw-bg-opacity:1;background-color:rgb(198 93 59/var(--tw-bg-opacity,1))}.bg-\[\#D1D1C9\]{--tw-bg-opacity:1;background-color:rgb(209 209 201/var(--tw-bg-opacity,1))}.bg-\[\#F4F1EA\]{--tw-bg-opacity:1;background-color:rgb(244 241 234/var(--tw-bg-opacity,1))}.bg-\[\#FFC233\]{--tw-bg-opacity:1;background-color:rgb(255 194 51/var(--tw-bg-opacity,1))}.fill-\[\#F4F1EA\]{fill:#f4f1ea}.p-12{padding:3rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.pb-4{padding-bottom:1rem}.pb-8{padding-bottom:2rem}.pl-12{padding-left:3rem}.pl-4{padding-left:1rem}.pr-2{padding-right:.5rem}.pr-8{padding-right:2rem}.pt-12{padding-top:3rem}.pt-4{padding-top:1rem}.text-center{text-align:center}.font-serif{font-family:ui-serif,Georgia,Cambria,Times New Roman,Times,serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-\[10px\]{font-size:10px}.text-\[6px\]{font-size:6px}.text-\[8px\]{font-size:8px}.text-\[9px\]{font-size:9px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-light{font-weight:300}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-\[0\.9\]{line-height:.9}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-\[0\.2em\]{letter-spacing:.2em}.tracking-\[0\.3em\]{letter-spacing:.3em}.tracking-tight{letter-spacing:-.025em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-\[\#1F1F1F\]{--tw-text-opacity:1;color:rgb(31 31 31/var(--tw-text-opacity,1))}.text-\[\#F4F1EA\]{--tw-text-opacity:1;color:rgb(244 241 234/var(--tw-text-opacity,1))}.text-\[\#FFC233\]{--tw-text-opacity:1;color:rgb(255 194 51/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.opacity-0{opacity:0}.opacity-10{opacity:.1}.opacity-50{opacity:.5}.opacity-60{opacity:.6}.opacity-70{opacity:.7}.opacity-80{opacity:.8}.opacity-90{opacity:.9}.opacity-\[0\.03\]{opacity:.03}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-inner{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgba(0,0,0,.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition-all{transition-duration:.15s;transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-colors{transition-duration:.15s;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-opacity{transition-duration:.15s;transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-transform{transition-duration:.15s;transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1)}.duration-500{transition-duration:.5s}.selection\:bg-\[\#C65D3B\] ::-moz-selection{--tw-bg-opacity:1;background-color:rgb(198 93 59/var(--tw-bg-opacity,1))}.selection\:bg-\[\#C65D3B\] ::selection{--tw-bg-opacity:1;background-color:rgb(198 93 59/var(--tw-bg-opacity,1))}.selection\:text-white ::-moz-selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:text-white ::selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:bg-\[\#C65D3B\]::-moz-selection{--tw-bg-opacity:1;background-color:rgb(198 93 59/var(--tw-bg-opacity,1))}.selection\:bg-\[\#C65D3B\]::selection{--tw-bg-opacity:1;background-color:rgb(198 93 59/var(--tw-bg-opacity,1))}.selection\:text-white::-moz-selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.selection\:text-white::selection{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:translate-y-\[-5px\]:hover{--tw-translate-y:-5px}.hover\:-rotate-1:hover,.hover\:translate-y-\[-5px\]:hover{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:-rotate-1:hover{--tw-rotate:-1deg}.hover\:rotate-2:hover{--tw-rotate:2deg}.hover\:rotate-2:hover,.hover\:scale-110:hover{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:scale-110:hover{--tw-scale-x:1.1;--tw-scale-y:1.1}.hover\:text-\[\#C65D3B\]:hover{--tw-text-opacity:1;color:rgb(198 93 59/var(--tw-text-opacity,1))}.group:hover .group-hover\:block{display:block}.group:hover .group-hover\:hidden{display:none}.group:hover .group-hover\:opacity-100{opacity:1}@media (min-width:768px){.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (min-width:1024px){.lg\:absolute{position:absolute}.lg\:left-0{left:0}.lg\:left-24{left:6rem}.lg\:right-0{right:0}.lg\:top-12{top:3rem}.lg\:top-4{top:1rem}.lg\:top-8{top:2rem}.lg\:mt-0{margin-top:0}.lg\:block{display:block}.lg\:flex{display:flex}.lg\:hidden{display:none}.lg\:h-\[600px\]{height:600px}.lg\:h-screen{height:100vh}.lg\:w-1\/4{width:25%}.lg\:w-\[380px\]{width:380px}.lg\:w-\[400px\]{width:400px}.lg\:w-\[420px\]{width:420px}.lg\:-rotate-2{--tw-rotate:-2deg}.lg\:-rotate-2,.lg\:rotate-3{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.lg\:rotate-3{--tw-rotate:3deg}.lg\:flex-row{flex-direction:row}.lg\:items-start{align-items:flex-start}.lg\:items-center{align-items:center}.lg\:justify-center{justify-content:center}.lg\:gap-0{gap:0}.lg\:overflow-hidden{overflow:hidden}.lg\:p-0{padding:0}.lg\:p-10{padding:2.5rem}.lg\:p-12{padding:3rem}.lg\:text-left{text-align:left}.lg\:text-6xl{font-size:3.75rem;line-height:1}.lg\:text-7xl{font-size:4.5rem;line-height:1}}* {
+      -ms-overflow-style: none !important;
+      scrollbar-width: none !important;
+    }
+    
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+  </style></head>
+<body class="w-full min-h-screen flex flex-col lg:flex-row overflow-hidden selection:bg-[#C65D3B] selection:text-white" vid="11">
+
+    
+    <svg class="absolute w-0 h-0" vid="12">
+        <filter id="wavy" vid="13">
+            <feTurbulence x="0" y="0" baseFrequency="0.02" numOctaves="5" seed="2" vid="14"></feTurbulence>
+            <feDisplacementMap in="SourceGraphic" scale="2" vid="15"></feDisplacementMap>
+        </filter>
+    </svg>
+
+    
+    <aside class="w-full lg:w-1/4 h-auto lg:h-screen border-r border-[#D1D1C9]/50 flex flex-col justify-between p-8 lg:p-12 z-20 bg-[#F4F1EA]" vid="16">
+        <div class="flex flex-col gap-8" vid="17">
+            <div class="flex items-center gap-3" vid="18">
+                <div class="w-10 h-10 border border-current rounded-full flex items-center justify-center" vid="19">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-6 h-6" vid="20">
+                        <path d="M4 12h16M4 12l6-6m-6 6l6 6" vid="21"></path>
+                    </svg>
+                </div>
+                <span class="font-typewriter uppercase tracking-widest text-xs" vid="22">Back to Booking</span>
+            </div>
+
+            <div class="space-y-4 mt-8" vid="23">
+                <h1 class="text-5xl lg:text-7xl font-ital font-light leading-[0.9]" vid="24">Post<br vid="25"><span class="ml-8 italic" vid="26">Post</span></h1>
+                <p class="font-typewriter text-sm max-w-[200px] leading-relaxed opacity-80" vid="27">
+                    Est. 1924<br vid="28">
+                    Bad Hofgastein<br vid="29">
+                    Austria
+                </p>
+            </div>
+        </div>
+
+        <nav class="hidden lg:flex flex-col gap-4 mt-auto" vid="30">
+            <a href="#" class="font-typewriter uppercase text-xs tracking-widest hover:text-[#C65D3B] transition-colors flex items-center gap-2" vid="31">
+                <div class="w-1.5 h-1.5 bg-[#C65D3B] rounded-full" vid="32"></div>
+                My Wallet
+            </a>
+            <a href="#" class="font-typewriter uppercase text-xs tracking-widest hover:text-[#C65D3B] transition-colors opacity-50" vid="33">Hotel Guide</a>
+            <a href="#" class="font-typewriter uppercase text-xs tracking-widest hover:text-[#C65D3B] transition-colors opacity-50" vid="34">Room Service</a>
+            <a href="#" class="font-typewriter uppercase text-xs tracking-widest hover:text-[#C65D3B] transition-colors opacity-50" vid="35">Concierge</a>
+        </nav>
+    </aside>
+
+    
+    <main class="flex-1 w-full h-full relative overflow-y-auto lg:overflow-hidden p-6 lg:p-0" vid="36">
+        
+        
+        <div class="absolute top-0 right-0 p-12 opacity-10 pointer-events-none hidden lg:block" vid="37">
+            <svg class="w-96 h-96 spin-slow" viewBox="0 0 200 200" vid="38">
+                <path id="curve" d="M 100, 100 m -75, 0 a 75,75 0 1,1 150,0 a 75,75 0 1,1 -150,0" fill="transparent" vid="39"></path>
+                <text width="500" vid="40">
+                    <textPath xlink:href="#curve" class="font-typewriter text-[10px] uppercase tracking-[0.2em]" vid="41">
+                        bad hofgastein • post post hotel • austria • est 1924 • 
+                    </textPath>
+                </text>
+            </svg>
+        </div>
+
+        
+        <div class="w-full h-full flex flex-col lg:items-center lg:justify-center p-4 lg:p-12 gap-12 lg:gap-0" vid="42">
+            
+            
+            <div class="lg:hidden mb-4" vid="43">
+                <h2 class="font-typewriter uppercase text-xs tracking-widest mb-2 opacity-50" vid="44">Current Selection</h2>
+                <div class="text-2xl font-serif italic" vid="45">Key Card &amp; Info</div>
+            </div>
+
+            <div class="relative w-full max-w-4xl h-auto lg:h-[600px] flex flex-col lg:block" vid="46">
+
+                
+                <div class="paper-texture relative lg:absolute lg:top-8 lg:right-0 bg-[#D1D1C9] w-full lg:w-[400px] h-[580px] rounded-lg shadow-xl transform lg:rotate-3 transition-transform hover:rotate-2 duration-500 z-10 flex flex-col border border-black/5" vid="47">
+                    
+                    <div class="absolute left-4 top-0 bottom-0 h-full flex items-center justify-center border-r border-black/10 pr-2" vid="48">
+                        <span class="text-vertical font-typewriter text-[10px] tracking-widest uppercase opacity-60" vid="49">postposthotel.com s. 1421</span>
+                    </div>
+
+                    <div class="pl-12 pt-12 pr-8 pb-8 flex flex-col h-full relative" vid="50">
+                        
+                        <div class="absolute top-8 right-8 w-24 h-24 border border-black/20 rounded-full flex items-center justify-center transform -rotate-12" vid="51">
+                            <div class="w-20 h-20 border border-dashed border-black/30 rounded-full flex items-center justify-center" vid="52">
+                                <span class="font-typewriter text-[10px] text-center leading-tight opacity-70" vid="53">OFFICIAL<br vid="54">RECEIPT<br vid="55">NO. 992</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-auto space-y-6" vid="56">
+                            <div class="border-b border-black/10 pb-4" vid="57">
+                                <p class="font-typewriter text-xs uppercase tracking-widest mb-1 opacity-50" vid="58">Guest Name</p>
+                                <p class="font-serif text-xl" vid="59">Elena V. Rostova</p>
+                            </div>
+                            <div class="border-b border-black/10 pb-4" vid="60">
+                                <p class="font-typewriter text-xs uppercase tracking-widest mb-1 opacity-50" vid="61">Check In</p>
+                                <p class="font-serif text-xl" vid="62">Oct 24, 2024</p>
+                            </div>
+                            <div class="border-b border-black/10 pb-4" vid="63">
+                                <p class="font-typewriter text-xs uppercase tracking-widest mb-1 opacity-50" vid="64">Check Out</p>
+                                <p class="font-serif text-xl" vid="65">Oct 28, 2024</p>
+                            </div>
+                        </div>
+
+                        
+                        <div class="absolute bottom-0 left-0 right-0 h-8 border-t-2 border-dashed border-black/10 flex items-center justify-between px-6" vid="66">
+                            <span class="font-typewriter text-[8px] uppercase tracking-wider" vid="67">Tear here for receipt</span>
+                            <svg class="w-4 h-4 opacity-50" viewBox="0 0 24 24" fill="none" stroke="currentColor" vid="68"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z" vid="69"></path></svg>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="paper-texture relative lg:absolute lg:top-4 lg:left-24 bg-[#C65D3B] w-full lg:w-[380px] h-[550px] rounded-lg shadow-xl transform lg:-rotate-2 transition-transform hover:-rotate-1 duration-500 z-20 flex flex-col text-[#F4F1EA] -mt-24 lg:mt-0" vid="70">
+                    <div class="p-8 h-full flex flex-col items-center text-center relative overflow-hidden" vid="71">
+                        
+                        
+                        <div class="absolute -left-12 top-24 w-48 h-48 rounded-full border border-[#F4F1EA]/30 flex items-center justify-center animate-[spin_60s_linear_infinite]" vid="72">
+                            <svg class="w-full h-full" viewBox="0 0 100 100" vid="73">
+                                <path id="circlePath" d="M 50, 50 m -40, 0 a 40,40 0 1,1 80,0 a 40,40 0 1,1 -80,0" fill="none" vid="74"></path>
+                                <text class="fill-[#F4F1EA] text-[6px] font-typewriter uppercase tracking-[0.3em]" vid="75">
+                                    <textPath xlink:href="#circlePath" vid="76">Bad Hofgastein • Have a wonderful stay • </textPath>
+                                </text>
+                            </svg>
+                        </div>
+                        
+                        <div class="mt-auto mb-16 z-10 relative" vid="77">
+                            <svg class="w-16 h-16 mx-auto mb-6 text-[#F4F1EA] opacity-90" viewBox="0 0 24 24" fill="currentColor" vid="78">
+                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zM7 9c0-2.76 2.24-5 5-5s5 2.24 5 5c0 2.88-2.88 7.19-5 9.88C9.92 16.21 7 11.85 7 9z" vid="79"></path>
+                                <circle cx="12" cy="9" r="2.5" vid="80"></circle>
+                            </svg>
+                            <h3 class="font-serif text-3xl italic mb-2" vid="81">Explore the area</h3>
+                            <p class="font-typewriter text-xs opacity-80 leading-relaxed max-w-[200px] mx-auto" vid="82">
+                                Discover the hidden trails<br vid="83">of the Gastein Valley.
+                            </p>
+                        </div>
+
+                        
+                        <div class="absolute right-4 top-0 bottom-0 h-full flex items-center justify-center" vid="84">
+                            <span class="text-vertical font-typewriter text-[9px] tracking-[0.2em] uppercase opacity-60" vid="85">tel. +43 (0) 6432 6260 • mail post@postpost.at</span>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="paper-texture relative lg:absolute lg:top-12 lg:left-0 bg-[#FFC233] w-full lg:w-[420px] h-[540px] rounded-lg shadow-2xl z-30 flex flex-col -mt-24 lg:mt-0 transition-all hover:translate-y-[-5px]" vid="86">
+                    
+                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-32 h-16 bg-[#F4F1EA] rounded-b-full shadow-inner border-t-0 z-40" vid="87"></div>
+                    
+                    <div class="p-8 lg:p-10 h-full flex flex-col relative" vid="88">
+                        
+                        
+                        <div class="flex justify-between items-start mt-8" vid="89">
+                            <div class="flex flex-col" vid="90">
+                                <span class="font-serif text-5xl lg:text-6xl leading-none tracking-tight text-[#1F1F1F]" vid="91">For cosy</span>
+                                <span class="font-serif text-5xl lg:text-6xl leading-none italic text-[#1F1F1F] pl-4" vid="92">days</span>
+                            </div>
+                        </div>
+
+                        
+                        <div class="flex flex-col items-center mt-12 mb-8" vid="93">
+                            
+                            <div class="w-24 h-24 mb-2 relative" vid="94">
+                                <svg viewBox="0 0 200 200" class="w-full h-full text-[#1F1F1F]" vid="95">
+                                    
+                                    <path d="M40,120 Q60,110 80,115 T120,110 T160,115" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" vid="96"></path>
+                                    <path d="M50,120 L60,150 M140,115 L150,145 M100,112 L110,148" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" vid="97"></path>
+                                    <path d="M140,80 Q130,60 110,65 Q90,50 70,70 L60,90 Q80,100 100,95 L120,90 Z" fill="currentColor" opacity="0.9" vid="98"></path> 
+                                    <circle cx="110" cy="55" r="10" fill="currentColor" vid="99"></circle>
+                                    <path d="M120,55 L140,50 L135,70" fill="currentColor" vid="100"></path>
+                                    
+                                    <path d="M30,130 L10,130 M25,125 L15,125" stroke="currentColor" stroke-width="2" vid="101"></path>
+                                </svg>
+                            </div>
+                            <div class="text-center" vid="102">
+                                <span class="font-serif text-3xl block" vid="103">at</span>
+                                <span class="font-serif text-4xl block" vid="104">Post</span>
+                                <span class="font-serif text-4xl block italic" vid="105">Post</span>
+                            </div>
+                        </div>
+
+                        
+                        <div class="absolute bottom-10 left-10" vid="106">
+                            
+                            <div class="relative w-32 h-28 flex items-center justify-center transform -rotate-6" vid="107">
+                                <svg class="absolute w-full h-full text-[#1F1F1F]" viewBox="0 0 100 100" fill="none" vid="108">
+                                    <path d="M50 5 L95 90 L5 90 Z" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 1" stroke-linejoin="round" class="squiggly-border" vid="109"></path>
+                                    
+                                    <path d="M50 8 
+                                             Q55 18 58 24 Q61 30 65 38 Q69 46 72 52 Q76 60 80 68 Q84 76 88 84 Q92 92 88 92 
+                                             Q80 92 72 92 Q64 92 56 92 Q48 92 40 92 Q32 92 24 92 Q16 92 12 92 Q8 92 12 84 
+                                             Q16 76 20 68 Q24 60 28 52 Q32 46 36 38 Q40 30 43 24 Q46 18 50 8 Z" fill="none" stroke="currentColor" stroke-width="0.8" vid="110"></path>
+                                </svg>
+                                <div class="relative z-10 text-center pt-4" vid="111">
+                                    <span class="block font-sans-modern text-[10px] uppercase tracking-wider mb-1" vid="112">Room No</span>
+                                    <span class="block font-typewriter text-3xl font-bold" vid="113">204</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        
+                        <div class="absolute bottom-10 right-10" vid="114">
+                             <button class="group w-16 h-16 rounded-full bg-[#1F1F1F] text-[#FFC233] flex items-center justify-center shadow-lg hover:scale-110 transition-transform cursor-pointer" vid="115">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 256 256" class="group-hover:hidden" vid="116"><path d="M168,104a40,40,0,1,0-40-40A40,40,0,0,0,168,104Zm0-64a24,24,0,1,1-24,24A24,24,0,0,1,168,40ZM232,168a8,8,0,0,1-8,8H192v24a8,8,0,0,1-16,0V176H144a8,8,0,0,1,0-16h88A8,8,0,0,1,232,168ZM48,168a8,8,0,0,1-8,8H32v24a8,8,0,0,1-16,0V176H8a8,8,0,0,1,0-16h8a40,40,0,0,1,37.36-26.65,7.92,7.92,0,0,1,1.28.11A40,40,0,0,1,96,168v8H72v24a8,8,0,0,1-16,0V176H48Zm8-32a24,24,0,0,0-21.28,32h42.56A24,24,0,0,0,56,136Z" vid="117"></path></svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 256 256" class="hidden group-hover:block" vid="118"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm45.66-93.66a8,8,0,0,1,0,11.32l-32,32a8,8,0,0,1-11.32-11.32L148.69,136H88a8,8,0,0,1,0-16h60.69l-18.35-18.34a8,8,0,0,1,11.32-11.32Z" vid="119"></path></svg>
+                             </button>
+                             <span class="absolute -bottom-6 left-1/2 transform -translate-x-1/2 whitespace-nowrap text-[10px] uppercase tracking-widest font-typewriter opacity-0 group-hover:opacity-100 transition-opacity" vid="120">Unlock</span>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            
+            <div class="w-full max-w-2xl mt-16 text-center lg:text-left grid grid-cols-1 md:grid-cols-3 gap-8 opacity-80" vid="121">
+                <div class="flex flex-col items-center lg:items-start gap-2" vid="122">
+                    <div class="w-8 h-8 rounded-full bg-[#1F1F1F] text-white flex items-center justify-center" vid="123">
+                        <span class="font-serif italic text-lg" vid="124">i</span>
+                    </div>
+                    <h3 class="font-serif text-lg" vid="125">Check-in Info</h3>
+                    <p class="font-typewriter text-xs leading-relaxed max-w-[150px]" vid="126">
+                        Front desk open 24/7.<br vid="127">
+                        Dial 9 for assistance.
+                    </p>
+                </div>
+                <div class="flex flex-col items-center lg:items-start gap-2" vid="128">
+                    <div class="w-8 h-8 rounded-full bg-[#C65D3B] text-white flex items-center justify-center" vid="129">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" vid="130"><path d="M5 12h14M12 5l7 7-7 7" vid="131"></path></svg>
+                    </div>
+                    <h3 class="font-serif text-lg" vid="132">Wifi Access</h3>
+                    <p class="font-typewriter text-xs leading-relaxed max-w-[150px]" vid="133">
+                        Network: PostGuest<br vid="134">
+                        Pass: CosyStay2024
+                    </p>
+                </div>
+                <div class="flex flex-col items-center lg:items-start gap-2" vid="135">
+                    <div class="w-8 h-8 rounded-full bg-[#FFC233] text-[#1F1F1F] flex items-center justify-center" vid="136">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" vid="137"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" vid="138"></path></svg>
+                    </div>
+                    <h3 class="font-serif text-lg" vid="139">Breakfast</h3>
+                    <p class="font-typewriter text-xs leading-relaxed max-w-[150px]" vid="140">
+                        Served daily<br vid="141">
+                        07:00 - 11:00
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    
+    <div class="fixed inset-0 pointer-events-none opacity-[0.03] z-50" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noiseFilter%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.8%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noiseFilter)%22/%3E%3C/svg%3E');" vid="142"></div>
+
+
+</body></html>

@@ -1,0 +1,488 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">Novel Music Interface</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17" vid="5"></script>
+    <style vid="6">
+        :root {
+            --bg-app: #f2f2f4;
+            --bg-surface: #ffffff;
+            --bg-control: #eef0f2;
+            --bg-active: #ffffff;
+            --text-primary: #111111;
+            --text-secondary: #8a8a8e;
+            --accent: #d4c4a0; 
+            --shadow-soft: 0 12px 24px -8px rgba(0, 0, 0, 0.06), 0 4px 8px -4px rgba(0, 0, 0, 0.04);
+            --radius-lg: 32px;
+            --radius-md: 24px;
+            --radius-sm: 16px;
+            
+            --font-serif: 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
+            --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', sans-serif;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        body {
+            background-color: var(--bg-app);
+            min-height: 100vh;
+            height: 100%;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            padding: 24px;
+            font-family: var(--font-sans);
+            color: var(--text-primary);
+            padding-bottom: env(safe-area-inset-bottom, 24px);
+            overscroll-behavior: none;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 12px;
+            margin-bottom: 32px;
+            flex-shrink: 0;
+        }
+        .header-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-primary);
+        }
+        
+        .track-card {
+            background: var(--bg-surface);
+            border-radius: var(--radius-lg);
+            padding: 32px 24px;
+            box-shadow: var(--shadow-soft);
+            margin-bottom: 16px; 
+            flex-shrink: 0;
+            
+            position: relative;
+            overflow: hidden; 
+            z-index: 0; 
+        }
+        
+        .track-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            z-index: -1;
+            
+            
+            background: radial-gradient(at 0% 0%, rgba(255, 255, 255, 1) 0px, transparent 50%),
+                        radial-gradient(at 0% 20%, rgba(212, 196, 160, 0.25) 0px, transparent 50%), 
+                        radial-gradient(at 80% 100%, rgba(220, 230, 240, 0.3) 0px, transparent 50%),
+                        radial-gradient(at 80% 0%, rgba(255, 255, 255, 0.8) 0px, transparent 50%);
+            
+            
+            filter: blur(60px);
+            
+            
+            animation: meshShift 20s infinite linear;
+            opacity: 0.8;
+        }
+        @keyframes meshShift {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .album-glyph, .track-title, .track-artist, .progress-container {
+            position: relative;
+            z-index: 1;
+        }
+        .album-glyph {
+            width: 64px;
+            height: 64px;
+            background: rgba(255,255,255,0.6); 
+            border-radius: var(--radius-sm);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            backdrop-filter: blur(5px); 
+        }
+        .track-title {
+            font-family: var(--font-serif);
+            font-size: 28px;
+            font-weight: 400;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+        .track-artist {
+            font-family: var(--font-sans);
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .artist-dot {
+            width: 6px;
+            height: 6px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            display: inline-block;
+        }
+        
+        .progress-container {
+            margin-top: 32px;
+        }
+        .progress-track {
+            height: 6px;
+            background: rgba(0,0,0,0.05); 
+            border-radius: 10px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        .progress-fill {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 35%;
+            background: var(--text-primary);
+            border-radius: 10px;
+        }
+        .time-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-size: 11px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        
+        .controls-section {
+            display: flex;
+            flex-direction: column;
+            gap: 16px; 
+            width: 100%;
+        }
+        
+        .playback-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr 1fr;
+            gap: 16px;
+            height: 80px;
+            flex-shrink: 0;
+        }
+        .control-btn {
+            background: var(--bg-surface);
+            border: none;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-soft);
+            cursor: pointer;
+            transition: transform 0.1s ease;
+        }
+        .control-btn:active {
+            transform: scale(0.96);
+        }
+        .control-btn.large {
+            font-size: 28px;
+            color: var(--text-primary);
+        }
+        .control-btn.secondary {
+            color: var(--text-primary);
+        }
+        
+        .sliders-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            height: 140px; 
+            flex-shrink: 0;
+        }
+        .vertical-slider {
+            background: var(--bg-surface);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 8px;
+            position: relative;
+            overflow: hidden;
+            touch-action: none; 
+            cursor: grab;
+            transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1.1);
+            transform-origin: bottom; 
+        }
+        .vertical-slider:active {
+            cursor: grabbing;
+        }
+        .vertical-slider.dragging {
+            transition: none;
+        }
+        .slider-fill {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0,0,0,0.03);
+            border-radius: 0 0 var(--radius-md) var(--radius-md);
+            pointer-events: none; 
+        }
+        .vol-fill { height: 65%; }
+        .haptic-fill { height: 30%; }
+        .slider-icon {
+            width: 44px;
+            height: 44px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            color: var(--text-primary);
+            pointer-events: none;
+        }
+        .slider-label {
+            position: absolute;
+            top: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            pointer-events: none;
+        }
+        
+        .queue-strip {
+            overflow-x: auto;
+            display: flex;
+            gap: 12px;
+            padding-bottom: 8px; 
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            flex-shrink: 0;
+        }
+        .queue-strip::-webkit-scrollbar { display: none; }
+        .queue-item {
+            min-width: 70px;
+            height: 70px;
+            background: var(--bg-surface);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-soft);
+            flex-shrink: 0;
+            cursor: pointer;
+            border: 2px solid transparent;
+            flex-grow: 1;
+        }
+        .queue-item.active {
+            border-color: var(--text-primary);
+        }
+        .queue-number {
+            font-family: var(--font-serif);
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+        .queue-text {
+            font-size: 10px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        svg {
+            width: 20px;
+            height: 20px;
+            stroke-width: 2;
+            stroke: currentColor;
+            fill: none;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        
+        .large svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+            stroke: none;
+        }
+    </style>
+
+  <style type="text/css">
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{border:0 solid #e5e7eb;box-sizing:border-box}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-tap-highlight-color:transparent}body{line-height:inherit;margin:0}hr{border-top-width:1px;color:inherit;height:0}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-size:1em;font-variation-settings:normal}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-collapse:collapse;border-color:inherit;text-indent:0}button,input,optgroup,select,textarea{color:inherit;font-family:inherit;font-feature-settings:inherit;font-size:100%;font-variation-settings:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{color:#9ca3af;opacity:1}input::placeholder,textarea::placeholder{color:#9ca3af;opacity:1}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{height:auto;max-width:100%}[hidden]:where(:not([hidden=until-found])){display:none}.absolute{position:absolute}.relative{position:relative}.flex{display:flex}.grid{display:grid}.hidden{display:none}.flex-shrink{flex-shrink:1}.flex-grow{flex-grow:1}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.border{border-width:1px}.uppercase{text-transform:uppercase}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-duration:.15s;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1)}* {
+      -ms-overflow-style: none !important;
+      scrollbar-width: none !important;
+    }
+    
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+  </style></head>
+<body vid="7">
+    
+    <header vid="8">
+        <button class="icon-btn" vid="9">
+            <svg viewBox="0 0 24 24" vid="10"><polyline points="15 18 9 12 15 6" vid="11"></polyline></svg>
+        </button>
+        <span class="header-label" vid="12">Now Playing</span>
+        <button class="icon-btn" vid="13">
+            <svg viewBox="0 0 24 24" vid="14"><circle cx="12" cy="12" r="1" vid="15"></circle><circle cx="19" cy="12" r="1" vid="16"></circle><circle cx="5" cy="12" r="1" vid="17"></circle></svg>
+        </button>
+    </header>
+    
+    <div class="track-card" vid="18">
+        <div class="album-glyph" vid="19">
+            <svg viewBox="0 0 24 24" style="width:24px; height:24px;" vid="20"><path d="M9 18V5l12-2v13" vid="21"></path><circle cx="6" cy="18" r="3" vid="22"></circle><circle cx="18" cy="16" r="3" vid="23"></circle></svg>
+        </div>
+        <h1 class="track-title" vid="24">The quiet echo of laughter in a shaded court.</h1>
+        <div class="track-artist" vid="25">
+            <span class="artist-dot" vid="26"></span>
+            <span vid="27">Mendelssohn • Op. 64</span>
+        </div>
+        <div class="progress-container" vid="28">
+            <div class="progress-track" vid="29">
+                <div class="progress-fill" vid="30"></div>
+            </div>
+            <div class="time-labels" vid="31">
+                <span vid="32">2:14</span>
+                <span vid="33">5:30</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="controls-section" vid="34">
+        
+        <div class="playback-grid" vid="35">
+            <button class="control-btn secondary" vid="36">
+                <svg viewBox="0 0 24 24" vid="37"><polygon points="19 20 9 12 19 4 19 20" vid="38"></polygon><line x1="5" y1="19" x2="5" y2="5" vid="39"></line></svg>
+            </button>
+            <button class="control-btn large" vid="40">
+                <svg viewBox="0 0 24 24" vid="41"><rect x="6" y="4" width="4" height="16" vid="42"></rect><rect x="14" y="4" width="4" height="16" vid="43"></rect></svg>
+            </button>
+            <button class="control-btn secondary" vid="44">
+                <svg viewBox="0 0 24 24" vid="45"><polygon points="5 4 15 12 5 20 5 4" vid="46"></polygon><line x1="19" y1="5" x2="19" y2="19" vid="47"></line></svg>
+            </button>
+        </div>
+        <div class="sliders-grid" vid="48">
+            <div class="vertical-slider" id="vol-slider" vid="49">
+                <span class="slider-label" vid="50">Volume</span>
+                <div class="slider-fill vol-fill" vid="51"></div>
+                <div class="slider-icon" vid="52">
+                    <svg viewBox="0 0 24 24" vid="53"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" vid="54"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" vid="55"></path></svg>
+                </div>
+            </div>
+            <div class="vertical-slider" id="tone-slider" vid="56">
+                <span class="slider-label" vid="57">Tone</span>
+                <div class="slider-fill haptic-fill" vid="58"></div>
+                <div class="slider-icon" vid="59">
+                    <svg viewBox="0 0 24 24" vid="60"><circle cx="12" cy="12" r="5" vid="61"></circle><line x1="12" y1="1" x2="12" y2="3" vid="62"></line><line x1="12" y1="21" x2="12" y2="23" vid="63"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" vid="64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" vid="65"></line><line x1="1" y1="12" x2="3" y2="12" vid="66"></line><line x1="21" y1="12" x2="23" y2="12" vid="67"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" vid="68"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" vid="69"></line></svg>
+                </div>
+            </div>
+        </div>
+        <div class="queue-strip" vid="70">
+            <div class="queue-item active" vid="71">
+                <span class="queue-number" vid="72">Ia</span>
+                <span class="queue-text" vid="73">Allegro</span>
+            </div>
+            <div class="queue-item" vid="74">
+                <span class="queue-number" vid="75">Ib</span>
+                <span class="queue-text" vid="76">Adagio</span>
+            </div>
+            <div class="queue-item" vid="77">
+                <span class="queue-number" vid="78">II</span>
+                <span class="queue-text" vid="79">Scherzo</span>
+            </div>
+            <div class="queue-item" vid="80">
+                <span class="queue-number" vid="81">III</span>
+                <span class="queue-text" vid="82">Finale</span>
+            </div>
+        </div>
+    </div>
+    
+    <script vid="83">
+        document.querySelectorAll('.vertical-slider').forEach(slider => {
+            const fill = slider.querySelector('.slider-fill');
+            let isDragging = false;
+            const startDrag = (e) => {
+                isDragging = true;
+                slider.classList.add('dragging');
+                updateSlider(e);
+            };
+            const stopDrag = () => {
+                if (!isDragging) return;
+                isDragging = false;
+                slider.classList.remove('dragging');
+                slider.style.transform = `scaleY(1)`;
+            };
+            const updateSlider = (e) => {
+                if (!isDragging) return;
+                
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                const rect = slider.getBoundingClientRect();
+                const height = rect.height;
+                const bottom = rect.bottom;
+                
+                let deltaY = bottom - clientY;
+                let percentage = (deltaY / height) * 100;
+                let fillHeight = Math.max(0, Math.min(100, percentage));
+                fill.style.height = `${fillHeight}%`;
+                if (percentage > 100) {
+                    const overflow = percentage - 100;
+                    const scale = 1 + (Math.log10(1 + overflow) * 0.08); 
+                    slider.style.transformOrigin = 'bottom';
+                    slider.style.transform = `scaleY(${scale})`;
+                } 
+                else if (percentage < 0) {
+                    const underflow = Math.abs(percentage);
+                    const scale = 1 + (Math.log10(1 + underflow) * 0.08);
+                    slider.style.transformOrigin = 'top';
+                    slider.style.transform = `scaleY(${scale})`;
+                } 
+                else {
+                    slider.style.transform = `scaleY(1)`;
+                }
+            };
+            slider.addEventListener('mousedown', startDrag);
+            slider.addEventListener('touchstart', startDrag);
+            window.addEventListener('mousemove', updateSlider);
+            window.addEventListener('touchmove', (e) => {
+                if(isDragging) e.preventDefault();
+                updateSlider(e);
+            }, { passive: false });
+            window.addEventListener('mouseup', stopDrag);
+            window.addEventListener('touchend', stopDrag);
+        });
+    </script>
+
+</body></html>

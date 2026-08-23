@@ -1,0 +1,824 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">Drift - Ambient Task Capture</title>
+    
+    <style vid="5">
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap');
+
+        :root {
+            --canvas: #FAF7F2;
+            --text-dark: #2A2A2A;
+            --text-gray: #82817D;
+            --text-light: #B4B3AD;
+            
+            
+            --blob-amber: radial-gradient(circle at center, #F4A261, #E76F51);
+            --blob-violet: radial-gradient(circle at center, #B5838D, #6D597A);
+            --blob-sage: radial-gradient(circle at center, #A3B18A, #588157);
+            --blob-peach: radial-gradient(circle at center, #FFB5A7, #F28482);
+            
+            
+            --aura-amber: rgba(244, 162, 97, 0.12);
+            --aura-blue: rgba(109, 89, 122, 0.12);
+            --aura-sage: rgba(88, 129, 87, 0.12);
+
+            --ui-border-radius: 22px;
+            --ease-fluid: cubic-bezier(0.4, 0.0, 0.2, 1);
+            --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            background-color: var(--canvas);
+            font-family: 'Inter', -apple-system, sans-serif;
+            color: var(--text-dark);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        
+        #app-container {
+            width: 100%;
+            height: 100%;
+            max-width: 430px; 
+            max-height: 932px;
+            position: relative;
+            overflow: hidden;
+            background: var(--canvas);
+            box-shadow: 0 0 0 1px rgba(0,0,0,0.05);
+        }
+
+        
+        #glcanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.6; 
+            pointer-events: none;
+        }
+
+        
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.05em;
+            text-transform: lowercase;
+        }
+
+        .system-text {
+            color: var(--text-gray);
+        }
+
+        
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.8s var(--ease-fluid);
+        }
+
+        .screen.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        
+        header {
+            width: 100%;
+            text-align: center;
+            padding-top: 48px;
+            z-index: 20;
+            position: absolute;
+            top: 0;
+        }
+
+        .wordmark {
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+        }
+
+        .bottom-controls {
+            position: absolute;
+            bottom: 64px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+            z-index: 20;
+        }
+
+        .mic-instruction {
+            font-size: 12px;
+            color: var(--text-gray);
+            opacity: 1;
+            transition: opacity 0.4s ease;
+        }
+
+        .mic-button {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FDEBD0, #FAD7A1);
+            box-shadow: 
+                0 0 0 0 rgba(250, 215, 161, 0.4), 
+                inset 0 0 20px rgba(255,255,255,0.6),
+                0 8px 24px rgba(222, 117, 20, 0.15);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            border: none;
+            transition: all 0.4s var(--ease-fluid);
+            position: relative;
+        }
+
+        .mic-button svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: var(--text-dark);
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            transition: all 0.3s ease;
+        }
+
+        .mic-button.recording {
+            transform: scale(0.95);
+            animation: pulse-ring 2s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
+        }
+
+        @keyframes pulse-ring {
+            0% { box-shadow: 0 0 0 0 rgba(250, 215, 161, 0.6), inset 0 0 20px rgba(255,255,255,0.6), 0 8px 24px rgba(222, 117, 20, 0.15); }
+            70% { box-shadow: 0 0 0 20px rgba(250, 215, 161, 0), inset 0 0 20px rgba(255,255,255,0.6), 0 8px 24px rgba(222, 117, 20, 0.15); }
+            100% { box-shadow: 0 0 0 0 rgba(250, 215, 161, 0), inset 0 0 20px rgba(255,255,255,0.6), 0 8px 24px rgba(222, 117, 20, 0.15); }
+        }
+
+        .waveform {
+            position: absolute;
+            top: -30px;
+            display: flex;
+            gap: 3px;
+            height: 12px;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .mic-button.recording ~ .waveform {
+            opacity: 1;
+        }
+
+        .wave-bar {
+            width: 2px;
+            background: var(--text-gray);
+            border-radius: 2px;
+            height: 2px;
+            animation: wave 1s ease-in-out infinite alternate;
+        }
+        .wave-bar:nth-child(2) { animation-delay: 0.1s; }
+        .wave-bar:nth-child(3) { animation-delay: 0.2s; }
+        .wave-bar:nth-child(4) { animation-delay: 0.3s; }
+        .wave-bar:nth-child(5) { animation-delay: 0.4s; }
+
+        @keyframes wave {
+            0% { height: 2px; }
+            100% { height: 12px; }
+        }
+
+        
+        
+        #blob-field {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .task-blob {
+            position: absolute;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 16px;
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.8);
+            transition: 
+                width 0.8s var(--ease-fluid),
+                height 0.8s var(--ease-fluid),
+                background 0.8s var(--ease-fluid),
+                box-shadow 0.8s var(--ease-fluid),
+                filter 0.8s var(--ease-fluid);
+            
+            mix-blend-mode: multiply; 
+        }
+
+        .task-blob .text-content {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: rgba(42, 42, 42, 0.85); 
+            line-height: 1.3;
+            letter-spacing: 0;
+            z-index: 2;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        
+        #s3 .center-status {
+            position: absolute;
+            top: 120px;
+            width: 100%;
+            text-align: center;
+            color: var(--text-gray);
+            font-size: 12px;
+            letter-spacing: 0.05em;
+        }
+
+        
+        .cluster-auras {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 1.5s var(--ease-fluid);
+        }
+
+        .aura {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            transform: translate(-50%, -50%);
+        }
+
+        .aura-top { width: 300px; height: 300px; top: 25%; left: 50%; background: var(--aura-amber); }
+        .aura-mid { width: 250px; height: 250px; top: 55%; left: 75%; background: var(--aura-blue); }
+        .aura-btm { width: 280px; height: 280px; top: 80%; left: 30%; background: var(--aura-sage); }
+
+        .cluster-labels {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 4;
+            opacity: 0;
+            transition: opacity 1s var(--ease-fluid);
+            pointer-events: none;
+        }
+
+        .cluster-label {
+            position: absolute;
+            color: var(--text-gray);
+            transform: translate(-50%, -50%);
+        }
+        
+        
+        .lbl-top { top: 15%; left: 50%; }
+        .lbl-mid { top: 45%; left: 75%; }
+        .lbl-btm { top: 70%; left: 30%; }
+
+        .s4-header {
+            position: absolute;
+            top: 64px;
+            width: 100%;
+            text-align: center;
+            color: var(--text-gray);
+            font-size: 13px;
+            z-index: 10;
+        }
+
+        .pill-btn {
+            background: var(--text-dark);
+            color: var(--canvas);
+            border: none;
+            padding: 16px 28px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .pill-btn:active {
+            transform: scale(0.96);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-gray);
+            border: 1px solid rgba(130, 129, 125, 0.3);
+            box-shadow: none;
+        }
+
+        .btn-ghost:active {
+            background: rgba(0,0,0,0.02);
+        }
+
+        
+        #s5 {
+            justify-content: center;
+            align-items: center;
+        }
+
+        #s5-blur-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            background: rgba(250, 247, 242, 0.4);
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .task-card {
+            background: #FFFFFF;
+            width: 85%;
+            border-radius: var(--ui-border-radius);
+            padding: 32px 28px;
+            box-shadow: 
+                0 20px 40px rgba(0,0,0,0.06),
+                0 1px 3px rgba(0,0,0,0.02);
+            z-index: 10;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s var(--ease-spring);
+        }
+
+        .card-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .meta-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #F4A261, #E76F51);
+        }
+
+        .card-task-text {
+            font-size: 22px;
+            line-height: 1.3;
+            font-weight: 400;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            letter-spacing: -0.02em;
+        }
+
+        .card-subtext {
+            font-size: 13px;
+            color: var(--text-gray);
+            margin-bottom: 32px;
+        }
+
+        .card-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .card-actions button {
+            width: 100%;
+            padding: 16px;
+        }
+
+    </style>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" vid="6"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" vid="7"></script>
+</head>
+<body vid="8">
+
+<div id="app-container" vid="9">
+    
+    <canvas id="glcanvas" vid="10"></canvas>
+
+    
+    <div id="blob-field" vid="11"></div>
+
+    
+    <div class="cluster-auras" id="cluster-auras" vid="12">
+        <div class="aura aura-top" vid="13"></div>
+        <div class="aura aura-mid" vid="14"></div>
+        <div class="aura aura-btm" vid="15"></div>
+    </div>
+
+    
+    <div class="cluster-labels" id="cluster-labels" vid="16">
+        <div class="cluster-label lbl-top mono" vid="17">start here</div>
+        <div class="cluster-label lbl-mid mono" vid="18">today</div>
+        <div class="cluster-label lbl-btm mono" vid="19">later</div>
+    </div>
+
+    
+    <div id="s5-blur-overlay" vid="20"></div>
+
+    
+    <div class="screen active" id="s1" vid="21">
+        <header vid="22">
+            <div class="wordmark mono" vid="23">Drift</div>
+        </header>
+        <div class="bottom-controls" vid="24">
+            <div class="waveform" id="s1-waveform" vid="25">
+                <div class="wave-bar" vid="26"></div><div class="wave-bar" vid="27"></div><div class="wave-bar" vid="28"></div><div class="wave-bar" vid="29"></div><div class="wave-bar" vid="30"></div>
+            </div>
+            <div class="mic-instruction mono" vid="31">Hold and talk. Or type below.</div>
+            <button class="mic-button" id="main-mic-btn" vid="32">
+                <svg viewBox="0 0 24 24" vid="33">
+                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" vid="34"></path>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2" vid="35"></path>
+                    <line x1="12" y1="19" x2="12" y2="23" vid="36"></line>
+                    <line x1="8" y1="23" x2="16" y2="23" vid="37"></line>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    
+    <div class="screen" id="s2" vid="38">
+        <header vid="39">
+            <div class="wordmark mono" vid="40">Drift</div>
+            <div class="system-text mono" style="margin-top: 12px; font-size: 12px;" vid="41">Keep going.</div>
+        </header>
+        
+    </div>
+
+    
+    <div class="screen" id="s3" vid="42">
+        <div class="center-status mono" vid="43">sorting...</div>
+        
+    </div>
+
+    
+    <div class="screen" id="s4" vid="44">
+        <div class="s4-header mono" vid="45">Here's what I heard from you.</div>
+        <div class="bottom-controls" vid="46">
+            <button class="pill-btn" id="btn-show-start" vid="47">Show me where to start →</button>
+        </div>
+    </div>
+
+    
+    <div class="screen" id="s5" vid="48">
+        <div class="task-card" id="focused-card" vid="49">
+            <div class="card-meta" vid="50">
+                <div class="meta-dot" vid="51"></div>
+                <div class="mono system-text" vid="52">start here</div>
+            </div>
+            <div class="card-task-text" vid="53">Email your advisor about the deadline.</div>
+            <div class="card-subtext" vid="54">This one came up first. 5 minutes, maybe less.</div>
+            <div class="card-actions" vid="55">
+                <button class="pill-btn" vid="56">Let's go →</button>
+                <button class="pill-btn btn-ghost" vid="57">Not this one</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script vid="58">
+
+function initWebGL() {
+    const canvas = document.getElementById('glcanvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false });
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    renderer.setSize(width, height);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+    const fragmentShader = `
+        uniform vec2 u_resolution;
+        uniform float u_time;
+
+        // Pseudo-random noise function for the analog grain
+        float random(vec2 st) {
+            return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
+        }
+
+        void main() {
+            vec2 st = gl_FragCoord.xy / u_resolution.xy;
+            
+            // Adjust coordinates to create a central radial gradient
+            vec2 center = vec2(0.5, 0.4); // slightly offset center
+            float dist = distance(st, center);
+
+            // Colors extracted from reference
+            vec3 colorCenter = vec3(0.90, 0.47, 0.09); // Deep Amber/Orange
+            vec3 colorMid = vec3(0.88, 0.89, 0.80);    // Pale Sage/Cream
+            vec3 colorEdge = vec3(0.82, 0.69, 0.14);   // Outer Gold/Yellow
+            
+            // Ambient pulsing
+            float pulse = sin(u_time * 0.5) * 0.05;
+            
+            // Smooth mixing
+            vec3 bgColor = mix(colorCenter, colorMid, smoothstep(0.0, 0.6 + pulse, dist));
+            bgColor = mix(bgColor, colorEdge, smoothstep(0.5, 1.2, dist));
+
+            // Apply fine analog grain
+            float noise = random(st * u_time * 0.1);
+            vec3 finalColor = bgColor + (noise - 0.5) * 0.08;
+
+            gl_FragColor = vec4(finalColor, 1.0);
+        }
+    `;
+
+    const material = new THREE.ShaderMaterial({
+        uniforms: {
+            u_time: { value: 0.0 },
+            u_resolution: { value: new THREE.Vector2(width, height) }
+        },
+        fragmentShader: fragmentShader,
+        vertexShader: `void main() { gl_Position = vec4(position, 1.0); }`
+    });
+
+    const geometry = new THREE.PlaneGeometry(2, 2);
+    const mesh = new THREE.Mesh(geometry, material);
+    scene.add(mesh);
+
+    function animate(time) {
+        material.uniforms.u_time.value = time * 0.001;
+        renderer.render(scene, camera);
+        requestAnimationFrame(animate);
+    }
+    requestAnimationFrame(animate);
+
+    window.addEventListener('resize', () => {
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        renderer.setSize(w, h);
+        material.uniforms.u_resolution.value.set(w, h);
+    });
+}
+
+
+
+const taskData = [
+    { id: 1, text: "thesis draft", colorVar: "var(--blob-amber)", size: 90, cluster: "top" },
+    { id: 2, text: "email advisor", colorVar: "var(--blob-amber)", size: 120, cluster: "top", isTarget: true },
+    { id: 3, text: "call mom", colorVar: "var(--blob-peach)", size: 85, cluster: "mid" },
+    { id: 4, text: "pay rent", colorVar: "var(--blob-sage)", size: 80, cluster: "mid" },
+    { id: 5, text: "laundry", colorVar: "var(--blob-violet)", size: 75, cluster: "btm" },
+    { id: 6, text: "studio critique", colorVar: "var(--blob-sage)", size: 100, cluster: "btm" },
+    { id: 7, text: "reply to client", colorVar: "var(--blob-peach)", size: 95, cluster: "btm" }
+];
+
+let blobs = [];
+let currentState = 1;
+
+class Blob {
+    constructor(data) {
+        this.data = data;
+        this.el = document.createElement('div');
+        this.el.className = 'task-blob';
+        this.el.innerHTML = `<div class="text-content">${data.text}</div>`;
+        
+        
+        this.el.style.width = `${data.size}px`;
+        this.el.style.height = `${data.size}px`;
+        this.el.style.background = data.colorVar;
+        
+        this.el.style.boxShadow = `0 0 30px ${data.colorVar.replace('radial-gradient', 'rgba').replace(')', ', 0.4)')}`; 
+
+        document.getElementById('blob-field').appendChild(this.el);
+
+        
+        this.x = window.innerWidth / 2;
+        this.y = window.innerHeight; 
+        this.tx = this.x; 
+        this.ty = this.y; 
+        this.vx = 0; 
+        this.vy = 0; 
+        
+        
+        this.driftX = Math.random() * 1000;
+        this.driftY = Math.random() * 1000;
+        this.driftSpeed = 0.001 + Math.random() * 0.002;
+    }
+
+    setTarget(x, y) {
+        this.tx = x;
+        this.ty = y;
+    }
+
+    update(time) {
+        
+        const dx = Math.sin(time * this.driftSpeed + this.driftX) * 20;
+        const dy = Math.cos(time * this.driftSpeed + this.driftY) * 20;
+
+        const targetX = this.tx + dx;
+        const targetY = this.ty + dy;
+
+        
+        const ax = (targetX - this.x) * 0.03;
+        const ay = (targetY - this.y) * 0.03;
+
+        this.vx += ax;
+        this.vy += ay;
+        
+        
+        this.vx *= 0.85;
+        this.vy *= 0.85;
+
+        this.x += this.vx;
+        this.y += this.vy;
+
+        
+        this.el.style.transform = `translate(${this.x - this.data.size/2}px, ${this.y - this.data.size/2}px)`;
+    }
+}
+
+function initBlobs() {
+    taskData.forEach(data => blobs.push(new Blob(data)));
+    
+    
+    function render(time) {
+        blobs.forEach(b => b.update(time));
+        requestAnimationFrame(render);
+    }
+    requestAnimationFrame(render);
+}
+
+
+
+function switchScreen(screenId) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(screenId).classList.add('active');
+}
+
+function goToState2() {
+    switchScreen('s2');
+    const micBtn = document.getElementById('main-mic-btn');
+    const bottomControls = document.querySelector('.bottom-controls');
+    
+    
+    document.getElementById('s2').appendChild(bottomControls);
+    micBtn.classList.add('recording');
+    document.querySelector('.mic-instruction').style.opacity = '0';
+
+    
+    const w = document.getElementById('app-container').clientWidth;
+    const h = document.getElementById('app-container').clientHeight;
+    
+    blobs.forEach((b, i) => {
+        
+        gsap.to(b.el, { opacity: 0.9, duration: 1, delay: i * 0.1, scale: 1, ease: "back.out(1.2)" });
+        
+        b.setTarget(
+            w * 0.2 + Math.random() * (w * 0.6), 
+            h * 0.15 + Math.random() * (h * 0.5)
+        );
+    });
+
+    
+    setTimeout(goToState3, 4000);
+}
+
+function goToState3() {
+    switchScreen('s3');
+    
+    
+    const svg = document.querySelector('#main-mic-btn svg');
+    svg.innerHTML = `<polyline points="20 6 9 17 4 12"></polyline>`;
+    document.getElementById('main-mic-btn').classList.remove('recording');
+
+    
+    const w = document.getElementById('app-container').clientWidth;
+    const h = document.getElementById('app-container').clientHeight;
+
+    blobs.forEach(b => {
+        b.setTarget(w/2, h/2 - 50);
+        b.el.style.filter = 'blur(4px)';
+        
+        b.el.querySelector('.text-content').style.opacity = '0.3';
+    });
+
+    setTimeout(goToState4, 2500);
+}
+
+function goToState4() {
+    switchScreen('s4');
+    
+    
+    document.querySelector('.bottom-controls').style.opacity = 0;
+    setTimeout(() => {
+        
+        document.getElementById('s4').appendChild(document.querySelector('#s4 .bottom-controls'));
+        document.querySelector('.bottom-controls').style.opacity = 1;
+    }, 10);
+
+    const w = document.getElementById('app-container').clientWidth;
+    const h = document.getElementById('app-container').clientHeight;
+
+    
+    const clusters = {
+        top: { x: w * 0.5, y: h * 0.25 },
+        mid: { x: w * 0.75, y: h * 0.55 },
+        btm: { x: w * 0.3, y: h * 0.75 }
+    };
+
+    blobs.forEach(b => {
+        
+        b.el.style.filter = 'blur(0px)';
+        b.el.querySelector('.text-content').style.opacity = '1';
+        
+        
+        if(b.data.cluster === 'top') {
+            b.el.style.transform = `scale(1.05)`; 
+        } else {
+            b.el.style.opacity = 0.6; 
+        }
+
+        
+        const ox = (Math.random() - 0.5) * 60;
+        const oy = (Math.random() - 0.5) * 60;
+        b.setTarget(clusters[b.data.cluster].x + ox, clusters[b.data.cluster].y + oy);
+    });
+
+    
+    document.getElementById('cluster-auras').style.opacity = 1;
+    document.getElementById('cluster-labels').style.opacity = 1;
+}
+
+function goToState5() {
+    switchScreen('s5');
+    
+    
+    document.getElementById('s5-blur-overlay').style.opacity = 1;
+    document.getElementById('cluster-labels').style.opacity = 0;
+
+    
+    blobs.forEach(b => {
+        if(!b.data.isTarget) {
+            gsap.to(b.el, { opacity: 0.1, duration: 0.8 });
+        } else {
+            
+            gsap.to(b.el, { opacity: 0, duration: 0.2 });
+        }
+    });
+
+    
+    const card = document.getElementById('focused-card');
+    gsap.to(card, { opacity: 1, y: 0, duration: 0.6, delay: 0.2, ease: "back.out(1.1)" });
+}
+
+
+document.addEventListener('DOMContentLoaded', () => {
+    initWebGL();
+    initBlobs();
+
+    
+    document.getElementById('main-mic-btn').addEventListener('mousedown', () => {
+        if(currentState === 1) {
+            currentState = 2;
+            goToState2();
+        }
+    });
+    
+    document.getElementById('main-mic-btn').addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        if(currentState === 1) {
+            currentState = 2;
+            goToState2();
+        }
+    });
+
+    document.getElementById('btn-show-start').addEventListener('click', goToState5);
+});
+
+</script>
+
+</body></html>

@@ -1,0 +1,401 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">KLAIRIQ | Augmenting Intelligence</title>
+    <style vid="5">
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Rajdhani:wght@300;500;700&family=Share+Tech+Mono&display=swap');
+
+        :root {
+            --bg-grad-start: #dbe4ec;
+            --bg-grad-end: #9aa8b8;
+            --tech-black: #050505;
+            --tech-white: #ffffff;
+            --neon-purple: #8b5cf6;
+            --neon-cyan: #06b6d4;
+            --wireframe: rgba(255, 255, 255, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background: radial-gradient(circle at center, var(--bg-grad-start) 0%, var(--bg-grad-end) 100%);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            font-family: 'Rajdhani', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            color: var(--tech-black);
+        }
+
+        
+        .hud-corner {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            pointer-events: none;
+        }
+        
+        .hud-tl { top: 24px; left: 24px; border-top: 1px solid var(--tech-black); border-left: 1px solid var(--tech-black); }
+        .hud-tr { top: 24px; right: 24px; border-top: 1px solid var(--tech-black); border-right: 1px solid var(--tech-black); }
+        .hud-bl { bottom: 24px; left: 24px; border-bottom: 1px solid var(--tech-black); border-left: 1px solid var(--tech-black); }
+        .hud-br { bottom: 24px; right: 24px; border-bottom: 1px solid var(--tech-black); border-right: 1px solid var(--tech-black); }
+
+        .hud-dot {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--tech-black);
+            opacity: 0.5;
+        }
+        .dot-1 { top: 50%; left: 12px; }
+        .dot-2 { top: 50%; right: 12px; }
+
+        
+        header {
+            width: 100%;
+            padding: 40px 0 20px;
+            text-align: center;
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 24px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--tech-white);
+            text-shadow: 0 0 10px rgba(0,0,0,0.1);
+            -webkit-text-stroke: 1px var(--tech-black); 
+            color: transparent;
+        }
+
+        .version-tag {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.1em;
+            opacity: 0.7;
+            margin-top: 4px;
+            display: block;
+        }
+
+        
+        .lens-container {
+            position: relative;
+            width: 340px;
+            height: 340px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: -20px; 
+            perspective: 1000px;
+        }
+
+        
+        .lens-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #000;
+            box-shadow: 
+                0 0 60px rgba(0,0,0,0.3),
+                inset 0 0 20px rgba(255,255,255,0.1);
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        
+        .lens-ring::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: 
+                linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, transparent 60%, rgba(20,20,20,1) 100%);
+            border-radius: 50%;
+        }
+
+        
+        .orbit-text-track {
+            position: absolute;
+            width: 88%;
+            height: 88%;
+            border-radius: 50%;
+            top: 6%;
+            left: 6%;
+            animation: spin 30s linear infinite;
+            z-index: 2;
+        }
+
+        .orbit-char {
+            position: absolute;
+            height: 50%;
+            left: 50%;
+            transform-origin: bottom center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px;
+            color: var(--tech-white);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
+
+        
+        .core-sphere {
+            position: relative;
+            width: 60%;
+            height: 60%;
+            border-radius: 50%;
+            z-index: 5;
+            transform-style: preserve-3d;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        
+        .core-sphere::before {
+            content: '';
+            position: absolute;
+            top: 10%; left: 10%; width: 80%; height: 80%;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.4) 0%, rgba(0,0,0,0) 70%);
+            box-shadow: 0 0 30px var(--neon-purple);
+            opacity: 0.8;
+            mix-blend-mode: screen;
+        }
+
+        
+        .wire {
+            position: absolute;
+            border: 1px solid rgba(6, 182, 212, 0.6);
+            border-radius: 50%;
+            top: 0; left: 0; width: 100%; height: 100%;
+            box-shadow: 0 0 5px rgba(6, 182, 212, 0.4);
+        }
+
+        .w1 { transform: rotateY(0deg); animation: spin3d 10s linear infinite; }
+        .w2 { transform: rotateY(60deg); animation: spin3d 12s linear infinite reverse; }
+        .w3 { transform: rotateY(120deg); animation: spin3d 14s linear infinite; }
+        .w4 { transform: rotateX(60deg) scale(0.8); border-color: rgba(139, 92, 246, 0.5); }
+        .w5 { transform: rotateX(-60deg) scale(0.6); border-color: rgba(139, 92, 246, 0.5); }
+
+        
+        .scan-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 2px,
+                rgba(0,0,0,0.1) 3px
+            );
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        
+        .content-deck {
+            width: 100%;
+            padding: 0 30px 40px;
+            text-align: center;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .slogan {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-size: 14px;
+            color: var(--tech-black);
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            padding: 0 10px;
+        }
+
+        
+        .btn-neural {
+            position: relative;
+            background: #000;
+            color: var(--tech-white);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-neural:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+
+        .btn-neural::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            animation: shine 3s infinite;
+        }
+
+        
+        .meta-footer {
+            width: 100%;
+            padding: 20px 30px;
+            border-top: 1px solid rgba(0,0,0,0.1);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 9px;
+            line-height: 1.4;
+            color: #555;
+            text-align: justify;
+            text-align-last: center;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes spin3d {
+            from { transform: rotateY(0deg) rotateX(0deg); }
+            to { transform: rotateY(360deg) rotateX(360deg); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes shine {
+            0% { left: -100%; }
+            20% { left: 100%; }
+            100% { left: 100%; }
+        }
+
+        
+        .status-indicators {
+            position: absolute;
+            left: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .ind {
+            width: 2px;
+            height: 12px;
+            background: var(--tech-black);
+            opacity: 0.3;
+        }
+        .ind.active {
+            background: var(--neon-purple);
+            opacity: 1;
+            box-shadow: 0 0 5px var(--neon-purple);
+        }
+
+    </style>
+</head>
+<body vid="6">
+
+    
+    <div class="hud-corner hud-tl" vid="7"></div>
+    <div class="hud-corner hud-tr" vid="8"></div>
+    <div class="hud-corner hud-bl" vid="9"></div>
+    <div class="hud-corner hud-br" vid="10"></div>
+    <div class="hud-dot dot-1" vid="11"></div>
+    <div class="hud-dot dot-2" vid="12"></div>
+
+    
+    <div class="status-indicators" vid="13">
+        <div class="ind" vid="14"></div>
+        <div class="ind active" vid="15"></div>
+        <div class="ind" vid="16"></div>
+        <div class="ind" vid="17"></div>
+    </div>
+
+    <header vid="18">
+        <h1 vid="19">KLAIRIQ</h1>
+        <span class="version-tag" vid="20">SYS. VER 4.0 // NEURAL LINK READY</span>
+    </header>
+
+    <div class="lens-container" vid="21">
+        <div class="lens-ring" vid="22">
+            <div class="orbit-text-track" id="circularText" vid="23">
+                
+            </div>
+        </div>
+        
+        <div class="core-sphere" vid="24">
+            <div class="wire w1" vid="25"></div>
+            <div class="wire w2" vid="26"></div>
+            <div class="wire w3" vid="27"></div>
+            <div class="wire w4" vid="28"></div>
+            <div class="wire w5" vid="29"></div>
+        </div>
+    </div>
+
+    <div class="content-deck" vid="30">
+        <div class="slogan" vid="31">
+            <span vid="32">Augmenting</span>
+            <span vid="33">Intelligence</span>
+        </div>
+        
+        <button class="btn-neural" vid="34">
+            Initiate Sequence
+        </button>
+    </div>
+
+    <footer class="meta-footer" vid="35">
+        SEQ: 00921 // LATENCY: 0.04MS // REGION: GLOBAL_NORTH <br vid="36">
+        SECURE CONNECTION ESTABLISHED. EMPOWERING PEOPLE THROUGH SYNTHETIC COGNITION. <br vid="37">
+        © 2024 KLAIRIQ SYSTEMS. ALL RIGHTS RESERVED.
+    </footer>
+
+    <div class="scan-overlay" vid="38"></div>
+
+    <script vid="39">
+        
+        const textRing = document.getElementById('circularText');
+        
+        const phrase = "AUGMENTING INTELLIGENCE   //   EMPOWERING PEOPLE   //   ";
+        const radius = 135; 
+        
+        phrase.split('').forEach((char, i) => {
+            const span = document.createElement('span');
+            span.innerText = char;
+            span.className = 'orbit-char';
+            
+            const rotateAngle = (i * (360 / phrase.length));
+            span.style.transform = `rotate(${rotateAngle}deg)`;
+            textRing.appendChild(span);
+        });
+    </script>
+
+</body></html>

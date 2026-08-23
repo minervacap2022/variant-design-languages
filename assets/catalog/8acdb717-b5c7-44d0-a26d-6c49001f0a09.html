@@ -1,0 +1,446 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">Travel Analog</title>
+    <style vid="5">
+        :root {
+            
+            --c-green: #00B054;
+            --c-orange: #FF4D00;
+            --c-yellow: #D9FF00;
+            --c-blue: #5C95FF;
+            --c-paper: #E6E6E6;
+            --c-ink: #000000;
+            
+            
+            --font-stack: 'Helvetica Neue', 'Arial', sans-serif;
+            --weight-heavy: 800;
+            --weight-med: 500;
+            --leading-tight: 0.9;
+            --tracking-tight: -0.02em;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--c-paper);
+            font-family: var(--font-stack);
+            overflow-x: hidden;
+            color: var(--c-ink);
+        }
+
+        
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.08;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        
+        .app-container {
+            width: 100%;
+            min-height: 100vh;
+            padding: 20px 10px 100px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 0; 
+        }
+
+        
+        .h1 {
+            font-size: 3.5rem;
+            font-weight: var(--weight-heavy);
+            line-height: var(--leading-tight);
+            letter-spacing: var(--tracking-tight);
+            text-transform: uppercase;
+            margin: 0;
+        }
+
+        .h2 {
+            font-size: 2rem;
+            font-weight: var(--weight-heavy);
+            line-height: var(--leading-tight);
+            text-transform: uppercase;
+            margin: 0;
+        }
+
+        .label {
+            font-size: 0.85rem;
+            font-weight: var(--weight-med);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        
+        .hero-section {
+            position: relative;
+            width: 100%;
+            height: 65vh;
+            background: var(--c-paper);
+            margin-bottom: -40px; 
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            border: 1px solid transparent; 
+        }
+
+        canvas#halftone-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+            background: var(--c-yellow);
+            width: 90%;
+            transform: rotate(-2deg);
+            border: 1px solid var(--c-ink);
+            box-shadow: 5px 5px 0px rgba(0,0,0,0.1);
+        }
+
+        
+        
+        .ticket-strip {
+            width: 100%;
+            border: 1px solid var(--c-ink);
+            margin-bottom: -15px; 
+            position: relative;
+            transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .ticket-strip:hover {
+            transform: translateY(-10px) rotate(1deg);
+            z-index: 50 !important;
+        }
+
+        .ticket-header {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--c-ink);
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+        
+        .ticket-body {
+            padding: 0;
+        }
+
+        .ticket-row {
+            padding: 16px;
+            border-bottom: 1px solid var(--c-ink);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .ticket-row:last-child {
+            border-bottom: none;
+        }
+
+        
+        .bg-green { background-color: var(--c-green); color: var(--c-ink); z-index: 5; }
+        .bg-orange { background-color: var(--c-orange); color: var(--c-ink); z-index: 6; }
+        .bg-blue { background-color: var(--c-blue); color: var(--c-ink); z-index: 7; transform: rotate(1deg); width: 105%; margin-left: -2.5%;}
+        .bg-yellow { background-color: var(--c-yellow); color: var(--c-ink); z-index: 4; }
+
+        
+        .sticker-badge {
+            position: absolute;
+            top: -20px;
+            right: 20px;
+            background: var(--c-orange);
+            color: var(--c-ink);
+            padding: 8px 12px;
+            font-weight: var(--weight-heavy);
+            font-size: 0.9rem;
+            transform: rotate(5deg);
+            border: 1px solid var(--c-ink);
+            z-index: 10;
+        }
+
+        
+        .nav-bar {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            background: var(--c-ink);
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            z-index: 100;
+            border-radius: 0; 
+        }
+
+        .nav-item {
+            color: var(--c-paper);
+            text-decoration: none;
+            font-weight: var(--weight-heavy);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body vid="6">
+
+<div class="noise-overlay" vid="7"></div>
+
+
+<script id="vertexShader" type="x-shader/x-vertex" vid="8">
+    attribute vec2 position;
+    void main() {
+        gl_Position = vec4(position, 0.0, 1.0);
+    }
+</script>
+
+<script id="fragmentShader" type="x-shader/x-fragment" vid="9">
+    precision mediump float;
+    uniform vec2 u_resolution;
+    uniform float u_time;
+    
+    
+    float circle(in vec2 _st, in float _radius){
+        vec2 dist = _st - vec2(0.5);
+        return 1. - smoothstep(_radius-(_radius*0.01),
+                               _radius+(_radius*0.01),
+                               dot(dist,dist)*4.0);
+    }
+
+    void main() {
+        vec2 st = gl_FragCoord.xy/u_resolution.xy;
+        
+        
+        st.x *= u_resolution.x/u_resolution.y;
+
+        
+        float scale = 40.0; 
+        
+        
+        st.y += sin(st.x * 4.0 + u_time * 0.5) * 0.1;
+        st.x += cos(st.y * 4.0 + u_time * 0.3) * 0.1;
+        
+        vec2 grid_st = fract(st * scale); 
+        vec2 grid_id = floor(st * scale); 
+
+        
+        float radius = 0.5 + 0.5 * sin(u_time + grid_id.x * 0.2 + grid_id.y * 0.2);
+        radius = radius * 0.4 + 0.1; 
+
+        vec3 color = vec3(0.9, 0.9, 0.9); 
+        float dots = circle(grid_st, radius);
+        
+        
+        vec3 dotColor = vec3(0.0, 0.0, 0.0);
+        
+        
+        color = mix(color, dotColor, dots);
+
+        gl_FragColor = vec4(color, 1.0);
+    }
+</script>
+
+<div class="app-container" vid="10">
+    
+    
+    <div class="hero-section" vid="11">
+        <canvas id="halftone-canvas" vid="12"></canvas>
+        <div class="sticker-badge" vid="13">ON SALE</div>
+        <div class="hero-content" vid="14">
+            <span class="label" vid="15">Annual Event</span>
+            <h1 class="h1" vid="16">TOKYO<br vid="17">DESIGN</h1>
+            <div style="border-top: 1px solid black; margin-top: 10px; padding-top: 5px; display:flex; justify-content:space-between;" vid="18">
+                <span vid="19">CONFERENCE</span>
+                <span vid="20">MAR 12-14</span>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="ticket-strip bg-green" vid="21">
+        <div class="ticket-header" vid="22">
+            <span class="h2" vid="23">TICKET: FULL ACCESS</span>
+            <span vid="24">CONFIRMED</span>
+        </div>
+        <div class="ticket-body" vid="25">
+            <div class="ticket-row" vid="26">
+                <span class="label" vid="27">ATTENDEE</span>
+                <span style="font-weight: 800; font-size: 1.2rem;" vid="28">ALEXANDER M.</span>
+            </div>
+            <div class="ticket-row" vid="29">
+                <span class="label" vid="30">PASS TYPE</span>
+                <span style="font-weight: 800; font-size: 1.2rem;" vid="31">ALL TRACKS</span>
+            </div>
+            <div class="ticket-row" vid="32">
+                <span class="label" vid="33">VENUE</span>
+                <span style="font-weight: 800; font-size: 1.2rem;" vid="34">HALL A</span>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="ticket-strip bg-orange" style="margin-left: -5px; width: 102%; transform: rotate(-1deg);" vid="35">
+        <div class="ticket-header" vid="36">
+            <span class="h2" vid="37">TRACK: UI DESIGN</span>
+            <span vid="38">8 SESSIONS</span>
+        </div>
+        <div class="ticket-body" vid="39">
+            <div class="ticket-row" vid="40">
+                <span vid="41">DESIGN SYSTEMS 2025</span>
+                <span style="font-size: 1.5rem;" vid="42">→</span>
+            </div>
+            <div class="ticket-row" vid="43">
+                <span vid="44">STARTS</span>
+                <strong vid="45">09:00 AM</strong>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="ticket-strip bg-blue" vid="46">
+        <div class="ticket-header" vid="47">
+            <span class="h2" vid="48">SCHEDULE: DAY 1</span>
+        </div>
+        <div class="ticket-body" vid="49">
+            <div class="ticket-row" vid="50">
+                <span vid="51">09:00</span>
+                <strong vid="52">KEYNOTE: DESIGN FUTURES</strong>
+            </div>
+            <div class="ticket-row" vid="53">
+                <span vid="54">13:00</span>
+                <strong vid="55">WORKSHOP: PROTOTYPING</strong>
+            </div>
+            <div class="ticket-row" vid="56">
+                <span vid="57">19:00</span>
+                <strong vid="58">NETWORKING MIXER</strong>
+            </div>
+        </div>
+    </div>
+
+    
+    <div style="height: 100px;" vid="59"></div>
+
+</div>
+
+<nav class="nav-bar" vid="60">
+    <a href="#" class="nav-item" vid="61">SCHEDULE</a>
+    <a href="#" class="nav-item" vid="62">SPEAKERS</a>
+    <a href="#" class="nav-item" vid="63">SAVED</a>
+    <a href="#" class="nav-item" vid="64">PROFILE</a>
+</nav>
+
+<script vid="65">
+    
+    const canvas = document.getElementById('halftone-canvas');
+    const gl = canvas.getContext('webgl');
+
+    if (!gl) {
+        console.error('WebGL not supported');
+    }
+
+    
+    function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight * 0.7;
+        gl.viewport(0, 0, canvas.width, canvas.height);
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    
+    const createShader = (gl, type, source) => {
+        const shader = gl.createShader(type);
+        gl.shaderSource(shader, source);
+        gl.compileShader(shader);
+        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+            console.error(gl.getShaderInfoLog(shader));
+            gl.deleteShader(shader);
+            return null;
+        }
+        return shader;
+    };
+
+    const vertexShaderSrc = document.getElementById('vertexShader').textContent;
+    const fragmentShaderSrc = document.getElementById('fragmentShader').textContent;
+
+    const vertexShader = createShader(gl, gl.VERTEX_SHADER, vertexShaderSrc);
+    const fragmentShader = createShader(gl, gl.FRAGMENT_SHADER, fragmentShaderSrc);
+
+    
+    const program = gl.createProgram();
+    gl.attachShader(program, vertexShader);
+    gl.attachShader(program, fragmentShader);
+    gl.linkProgram(program);
+
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        console.error(gl.getProgramInfoLog(program));
+    }
+
+    
+    const positionBuffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+    const positions = [
+        -1, -1,
+        1, -1,
+        -1, 1,
+        -1, 1,
+        1, -1,
+        1, 1,
+    ];
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(positions), gl.STATIC_DRAW);
+
+    
+    const positionLocation = gl.getAttribLocation(program, "position");
+    const resolutionLocation = gl.getUniformLocation(program, "u_resolution");
+    const timeLocation = gl.getUniformLocation(program, "u_time");
+
+    
+    function render(time) {
+        time *= 0.001; 
+
+        gl.useProgram(program);
+        gl.enableVertexAttribArray(positionLocation);
+        gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+        gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+
+        gl.uniform2f(resolutionLocation, canvas.width, canvas.height);
+        gl.uniform1f(timeLocation, time);
+
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+        requestAnimationFrame(render);
+    }
+
+    requestAnimationFrame(render);
+</script>
+
+
+</body></html>

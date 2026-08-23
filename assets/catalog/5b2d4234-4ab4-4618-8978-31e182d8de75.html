@@ -1,0 +1,545 @@
+<html lang="en" vid="0"><head vid="1">
+<meta charset="UTF-8" vid="2">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+<title vid="4">Habit Tracker</title>
+<style vid="5">
+    :root {
+        
+        --bg-base: #F8F8F8;
+        --text-main: #1C1C1E;
+        --text-secondary: rgba(28, 28, 30, 0.6);
+        --line-thick: 3px;
+        --line-thin: 1px;
+        --spacing-edge: 24px;
+        --color-accent: #FF8C66; 
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Inter", sans-serif;
+        background-color: var(--bg-base);
+        color: var(--text-main);
+        min-height: 100vh;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        position: relative;
+    }
+
+    
+    .atmosphere {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 60vh;
+        background: radial-gradient(120% 100% at 70% 10%, rgba(255, 140, 102, 0.8) 0%, rgba(255, 204, 153, 0.5) 40%, rgba(248, 248, 248, 0) 80%);
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    .container {
+        position: relative;
+        z-index: 1;
+        padding-top: 60px; 
+        padding-bottom: 80px;
+    }
+
+    
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding: 0 var(--spacing-edge);
+        margin-bottom: 60px;
+    }
+
+    .date-context {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .date-context .time {
+        font-size: 13px;
+        font-weight: 400;
+    }
+
+    .date-context .day {
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .menu-btn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 4px 0 4px 16px;
+    }
+
+    .menu-btn svg {
+        width: 24px;
+        height: 24px;
+        stroke: var(--text-main);
+        stroke-width: 1.5;
+        stroke-linecap: round;
+    }
+
+    
+    .hero-section {
+        padding: 0 var(--spacing-edge);
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+    }
+
+    .streak-container {
+        display: flex;
+        align-items: baseline;
+    }
+
+    .streak-number {
+        font-size: 96px;
+        font-weight: 700;
+        letter-spacing: -3.5px;
+        line-height: 0.85; 
+    }
+
+    .streak-label {
+        font-size: 24px;
+        font-weight: 400;
+        margin-left: 8px;
+        letter-spacing: -0.5px;
+    }
+
+    .micro-stats {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 12px;
+        padding-bottom: 8px;
+    }
+
+    .stat-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .stat-row svg {
+        width: 12px;
+        height: 12px;
+        stroke: var(--text-main);
+        stroke-width: 2;
+    }
+
+    
+    .main-divider {
+        height: var(--line-thick);
+        background-color: var(--text-main);
+        margin: 16px var(--spacing-edge) 12px;
+    }
+
+    
+    .primary-status {
+        font-size: 24px;
+        font-weight: 400;
+        padding: 0 var(--spacing-edge);
+        letter-spacing: -0.5px;
+        margin-bottom: 32px;
+    }
+
+    
+    
+    .year-texture {
+        padding: 0 var(--spacing-edge);
+        margin-bottom: 32px;
+    }
+    
+    .year-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(4px, 1fr));
+        gap: 3px;
+        width: 100%;
+        opacity: 0.8;
+    }
+
+    .day-dot {
+        aspect-ratio: 1;
+        background-color: var(--text-main);
+        border-radius: 1px;
+    }
+    .day-dot.empty { opacity: 0.1; }
+    .day-dot.low { opacity: 0.3; }
+    .day-dot.med { opacity: 0.6; }
+    .day-dot.high { opacity: 1; }
+    .day-dot.missed { background-color: transparent; border: 1px solid rgba(28, 28, 30, 0.3); }
+
+    
+    .horizontal-scroll-container {
+        width: 100%;
+        overflow-x: auto;
+        padding: 0 var(--spacing-edge);
+        scrollbar-width: none; 
+        margin-bottom: 40px;
+    }
+    
+    .horizontal-scroll-container::-webkit-scrollbar {
+        display: none; 
+    }
+
+    .daily-strip {
+        display: flex;
+        gap: 24px;
+        width: max-content;
+        padding-bottom: 8px; 
+    }
+
+    .day-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .day-item.active {
+        opacity: 1;
+    }
+    
+    .day-item.inactive {
+        opacity: 0.4;
+    }
+
+    .day-item-name {
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+
+    .day-item-icon svg {
+        width: 20px;
+        height: 20px;
+        stroke: var(--text-main);
+        stroke-width: 1.5;
+        fill: none;
+    }
+
+    .day-item-date {
+        font-size: 13px;
+        font-weight: 400;
+    }
+
+    
+    .section-header {
+        font-size: 18px;
+        font-weight: 500;
+        padding: 0 var(--spacing-edge);
+        margin-bottom: 16px;
+        letter-spacing: -0.3px;
+    }
+
+    
+    .goals-list {
+        padding: 0 var(--spacing-edge);
+        margin-bottom: 40px;
+        list-style: none;
+    }
+
+    .goal-item {
+        display: flex;
+        align-items: center;
+        padding: 16px 0;
+        border-bottom: var(--line-thin) solid rgba(28, 28, 30, 0.1);
+        cursor: pointer;
+    }
+
+    .goal-checkbox {
+        width: 24px;
+        height: 24px;
+        border: 1.5px solid var(--text-main);
+        border-radius: 50%;
+        margin-right: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: all 0.2s ease;
+    }
+
+    .goal-item.completed .goal-checkbox {
+        background-color: var(--text-main);
+    }
+
+    .goal-item.completed .goal-checkbox::after {
+        content: '';
+        width: 10px;
+        height: 10px;
+        background-color: var(--bg-base);
+        border-radius: 50%;
+    }
+
+    .goal-text {
+        font-size: 16px;
+        font-weight: 400;
+        flex-grow: 1;
+        transition: opacity 0.2s ease;
+    }
+
+    .goal-item.completed .goal-text {
+        text-decoration: line-through;
+        opacity: 0.4;
+    }
+
+    
+    .journal-section {
+        padding: 0 var(--spacing-edge);
+        margin-bottom: 40px;
+    }
+
+    .journal-input {
+        width: 100%;
+        min-height: 120px;
+        background: transparent;
+        border: none;
+        border-bottom: var(--line-thin) solid rgba(28, 28, 30, 0.2);
+        font-family: inherit;
+        font-size: 16px;
+        line-height: 1.5;
+        color: var(--text-main);
+        resize: none;
+        padding: 8px 0;
+    }
+
+    .journal-input::placeholder {
+        color: var(--text-secondary);
+        font-weight: 300;
+    }
+
+    .journal-input:focus {
+        outline: none;
+        border-bottom-color: var(--text-main);
+    }
+
+    
+    .friends-strip {
+        display: flex;
+        gap: 20px;
+        width: max-content;
+    }
+
+    .friend-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .friend-avatar {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        border: 1px solid rgba(28, 28, 30, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        font-weight: 400;
+        position: relative;
+    }
+
+    .friend-avatar.active {
+        border: 2px solid var(--text-main);
+    }
+
+    .status-dot {
+        position: absolute;
+        bottom: 2px;
+        right: 2px;
+        width: 12px;
+        height: 12px;
+        background-color: var(--text-main);
+        border: 2px solid var(--bg-base);
+        border-radius: 50%;
+    }
+
+    .status-dot.pending {
+        background-color: transparent;
+        border: 2px solid var(--text-main);
+    }
+
+    .friend-name {
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+</style>
+</head>
+<body vid="6">
+
+    <div class="atmosphere" vid="7"></div>
+
+    <div class="container" vid="8">
+        
+        <header vid="9">
+            <div class="date-context" vid="10">
+                <span class="time" vid="11">8:45 am, Tue Nov 12</span>
+                <span class="day" vid="12">Daily Overview</span>
+            </div>
+            <button class="menu-btn" aria-label="Menu" vid="13">
+                <svg viewBox="0 0 24 24" vid="14">
+                    <line x1="4" y1="6" x2="20" y2="6" vid="15"></line>
+                    <line x1="4" y1="12" x2="20" y2="12" vid="16"></line>
+                    <line x1="4" y1="18" x2="20" y2="18" vid="17"></line>
+                </svg>
+            </button>
+        </header>
+
+        <section class="hero-section" vid="18">
+            <div class="streak-container" vid="19">
+                <span class="streak-number" vid="20">42</span>
+                <span class="streak-label" vid="21">day streak</span>
+            </div>
+            <div class="micro-stats" vid="22">
+                <div class="stat-row" vid="23">
+                    <svg viewBox="0 0 24 24" fill="none" vid="24"><polyline points="20 6 9 17 4 12" vid="25"></polyline></svg>
+                    4/5 goals
+                </div>
+                <div class="stat-row" vid="26">
+                    <svg viewBox="0 0 24 24" fill="none" vid="27"><path d="M12 20v-6M6 20V10M18 20V4" vid="28"></path></svg>
+                    Top 5%
+                </div>
+            </div>
+        </section>
+
+        <div class="main-divider" vid="29"></div>
+
+        <h2 class="primary-status" vid="30">Building momentum</h2>
+
+        
+        <div class="year-texture" vid="31">
+            <div class="year-grid" vid="32">
+                
+                <script vid="33">
+                    for(let i=0; i<120; i++) {
+                        let cl = 'empty';
+                        if(Math.random() > 0.8) cl = 'high';
+                        else if(Math.random() > 0.6) cl = 'med';
+                        else if(Math.random() > 0.4) cl = 'low';
+                        else if(Math.random() > 0.9) cl = 'missed';
+                        document.write(`<div class="day-dot ${cl}"></div>`);
+                    }
+                </script>
+            </div>
+        </div>
+
+        <div class="horizontal-scroll-container" vid="34">
+            <div class="daily-strip" vid="35">
+                <div class="day-item inactive" vid="36">
+                    <span class="day-item-name" vid="37">Sat</span>
+                    <span class="day-item-icon" vid="38"><svg viewBox="0 0 24 24" vid="39"><circle cx="12" cy="12" r="10" vid="40"></circle><polyline points="12 6 12 12 16 14" vid="41"></polyline></svg></span>
+                    <span class="day-item-date" vid="42">9</span>
+                </div>
+                <div class="day-item inactive" vid="43">
+                    <span class="day-item-name" vid="44">Sun</span>
+                    <span class="day-item-icon" vid="45"><svg viewBox="0 0 24 24" vid="46"><circle cx="12" cy="12" r="10" vid="47"></circle><polyline points="12 6 12 12 16 14" vid="48"></polyline></svg></span>
+                    <span class="day-item-date" vid="49">10</span>
+                </div>
+                <div class="day-item inactive" vid="50">
+                    <span class="day-item-name" vid="51">Mon</span>
+                    <span class="day-item-icon" vid="52"><svg viewBox="0 0 24 24" vid="53"><circle cx="12" cy="12" r="10" vid="54"></circle><polyline points="12 6 12 12 16 14" vid="55"></polyline></svg></span>
+                    <span class="day-item-date" vid="56">11</span>
+                </div>
+                <div class="day-item active" vid="57">
+                    <span class="day-item-name" style="font-weight: 800;" vid="58">Tue</span>
+                    <span class="day-item-icon" vid="59"><svg viewBox="0 0 24 24" vid="60"><circle cx="12" cy="12" r="10" vid="61"></circle><path d="M12 8v4l3 3" vid="62"></path></svg></span>
+                    <span class="day-item-date" style="font-weight: 800;" vid="63">12</span>
+                </div>
+                <div class="day-item inactive" vid="64">
+                    <span class="day-item-name" vid="65">Wed</span>
+                    <span class="day-item-icon" vid="66"><svg viewBox="0 0 24 24" vid="67"><circle cx="12" cy="12" r="10" vid="68"></circle></svg></span>
+                    <span class="day-item-date" vid="69">13</span>
+                </div>
+                <div class="day-item inactive" vid="70">
+                    <span class="day-item-name" vid="71">Thu</span>
+                    <span class="day-item-icon" vid="72"><svg viewBox="0 0 24 24" vid="73"><circle cx="12" cy="12" r="10" vid="74"></circle></svg></span>
+                    <span class="day-item-date" vid="75">14</span>
+                </div>
+                <div class="day-item inactive" vid="76">
+                    <span class="day-item-name" vid="77">Fri</span>
+                    <span class="day-item-icon" vid="78"><svg viewBox="0 0 24 24" vid="79"><circle cx="12" cy="12" r="10" vid="80"></circle></svg></span>
+                    <span class="day-item-date" vid="81">15</span>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="section-header" vid="82">Micro Goals</h3>
+        <ul class="goals-list" vid="83">
+            <li class="goal-item completed" onclick="this.classList.toggle('completed')" vid="84">
+                <div class="goal-checkbox" vid="85"></div>
+                <span class="goal-text" vid="86">Drink 2L of water</span>
+            </li>
+            <li class="goal-item completed" onclick="this.classList.toggle('completed')" vid="87">
+                <div class="goal-checkbox" vid="88"></div>
+                <span class="goal-text" vid="89">Morning stretching routine</span>
+            </li>
+            <li class="goal-item" onclick="this.classList.toggle('completed')" vid="90">
+                <div class="goal-checkbox" vid="91"></div>
+                <span class="goal-text" vid="92">Read 10 pages</span>
+            </li>
+            <li class="goal-item" onclick="this.classList.toggle('completed')" vid="93">
+                <div class="goal-checkbox" vid="94"></div>
+                <span class="goal-text" vid="95">No screens 1hr before bed</span>
+            </li>
+        </ul>
+
+        <h3 class="section-header" vid="96">Journal Entry</h3>
+        <div class="journal-section" vid="97">
+            <textarea class="journal-input" placeholder="How did today feel? Note any friction or wins..." vid="98"></textarea>
+        </div>
+
+        <h3 class="section-header" vid="99">Friends Check-in</h3>
+        <div class="horizontal-scroll-container" vid="100">
+            <div class="friends-strip" vid="101">
+                <div class="friend-item" vid="102">
+                    <div class="friend-avatar active" vid="103">
+                        M
+                        <div class="status-dot" vid="104"></div>
+                    </div>
+                    <span class="friend-name" vid="105">Maya</span>
+                </div>
+                <div class="friend-item" vid="106">
+                    <div class="friend-avatar" vid="107">
+                        S
+                        <div class="status-dot pending" vid="108"></div>
+                    </div>
+                    <span class="friend-name" vid="109">Sam</span>
+                </div>
+                <div class="friend-item" vid="110">
+                    <div class="friend-avatar active" vid="111">
+                        L
+                        <div class="status-dot" vid="112"></div>
+                    </div>
+                    <span class="friend-name" vid="113">Leo</span>
+                </div>
+                <div class="friend-item" vid="114">
+                    <div class="friend-avatar" vid="115">
+                        K
+                        <div class="status-dot pending" vid="116"></div>
+                    </div>
+                    <span class="friend-name" vid="117">Kira</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+</body></html>

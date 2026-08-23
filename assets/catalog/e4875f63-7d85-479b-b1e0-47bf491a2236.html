@@ -1,0 +1,291 @@
+<html lang="en" vid="0"><head vid="1">
+  <meta charset="UTF-8" vid="2">
+  <meta name="viewport" content="width=device-width, initial-scale=1" vid="3">
+  <title vid="4">SaaS Landing — Reference-true Style Transfer</title>
+  
+  
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5.0.8/variable.min.css" vid="6">
+  <style vid="7">
+    :root{
+      
+      --color-bg:#ffffff; 
+      --color-panel:#F4F6FF; 
+      --color-ink:#1C1D2A; 
+      --color-primary:#3E46F7; 
+      --color-accent:#6A72FF; 
+      --color-stroke:#E6E8FF; 
+      --color-muted:#7E84A3; 
+      
+      
+      --radius-panel:28px;   
+      --radius-pill:18px;    
+      --radius-btn:14px;
+
+      
+      --shadow-float:0 14px 36px rgba(62,70,247,0.10);
+
+      
+      --blur-soft:8px;
+
+      
+      --font-sans:"Space GroteskVariable", "Space Grotesk", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      --leading-tight:0.88;  
+      --tracking-display:-0.01em;
+      --tracking-ui:0.005em;
+
+      
+      --rythm:8px;
+    }
+
+    html, body { height: 100%; background: var(--color-bg); }
+    body { font-family: var(--font-sans); color: var(--color-ink); }
+
+    
+    .nav-pill{
+      border:1px solid var(--color-stroke);
+      border-radius: var(--radius-pill);
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(var(--blur-soft));
+      -webkit-backdrop-filter: blur(var(--blur-soft));
+      box-shadow: 0 1px 0 rgba(255,255,255,0.5) inset;
+      color: #3B3F66;
+      transition: background .2s ease, border-color .2s ease, color .2s ease;
+    }
+    .nav-pill:hover{ border-color: #D8DBFF; color:#242845; }
+
+    
+    .display{
+      letter-spacing: var(--tracking-display);
+      line-height: var(--leading-tight);
+      font-variation-settings: "wght" 600;
+      color: var(--color-primary);
+    }
+
+    
+    .cap-pill{
+      border:1px solid var(--color-stroke);
+      border-radius: 16px;
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      box-shadow: var(--shadow-float);
+    }
+    .cap-icon{
+      width:22px; height:22px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #FFFFFF 0%, #EEF0FF 100%);
+      border:1px solid #E8EAFF;
+      display:grid; place-items:center;
+      color: var(--color-primary);
+    }
+    .cap-icon svg{ width:12px; height:12px; stroke-width:1.5; }
+
+    
+    .btn-primary{
+      border:1px solid var(--color-stroke);
+      border-radius: var(--radius-btn);
+      background: white;
+      color: var(--color-primary);
+      font-weight:600;
+      padding: 14px 18px;
+      box-shadow: 0 10px 24px rgba(62,70,247,0.10);
+      transition: transform .12s ease, box-shadow .2s ease, border-color .2s ease;
+      letter-spacing: var(--tracking-ui);
+    }
+    .btn-primary:hover{
+      transform: translateY(-2px);
+      border-color:#D8DBFF;
+      box-shadow: 0 16px 36px rgba(62,70,247,0.16);
+    }
+
+    
+    .feature-rail li + li{
+      border-top:1px solid var(--color-stroke);
+    }
+
+    
+    @media (min-width:1024px){
+      .display{ font-size: clamp(80px, 12.5vw, 164px); } 
+    }
+    @media (max-width:1023.98px){
+      .display{ font-size: clamp(54px, 12vw, 112px); }
+    }
+
+    
+    @keyframes drift {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+      100% { transform: translateY(0px); }
+    }
+    .floaty { animation: drift 6s ease-in-out infinite; }
+  </style>
+
+  <style type="text/css">
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{border:0 solid #e5e7eb;box-sizing:border-box}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-tap-highlight-color:transparent}body{line-height:inherit;margin:0}hr{border-top-width:1px;color:inherit;height:0}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-size:1em;font-variation-settings:normal}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-collapse:collapse;border-color:inherit;text-indent:0}button,input,optgroup,select,textarea{color:inherit;font-family:inherit;font-feature-settings:inherit;font-size:100%;font-variation-settings:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{color:#9ca3af;opacity:1}input::placeholder,textarea::placeholder{color:#9ca3af;opacity:1}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{height:auto;max-width:100%}[hidden]:where(:not([hidden=until-found])){display:none}.absolute{position:absolute}.relative{position:relative}.bottom-\[12\%\]{bottom:12%}.bottom-\[16\%\]{bottom:16%}.left-\[12\%\]{left:12%}.left-\[6\%\]{left:6%}.right-\[10\%\]{right:10%}.right-\[8\%\]{right:8%}.top-\[18\%\]{top:18%}.top-\[20\%\]{top:20%}.mx-\[6vw\]{margin-left:6vw;margin-right:6vw}.my-8{margin-bottom:2rem;margin-top:2rem}.ml-auto{margin-left:auto}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-8{margin-top:2rem}.flex{display:flex}.hidden{display:none}.min-h-screen{min-height:100vh}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.overflow-hidden{overflow:hidden}.rounded-\[28px\]{border-radius:28px}.border{border-width:1px}.border-\[var\(--color-stroke\)\]{border-color:var(--color-stroke)}.bg-\[var\(--color-panel\)\]{background-color:var(--color-panel)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-\[6vw\]{padding-left:6vw;padding-right:6vw}.py-10{padding-bottom:2.5rem;padding-top:2.5rem}.py-12{padding-bottom:3rem;padding-top:3rem}.py-2{padding-bottom:.5rem;padding-top:.5rem}.py-3{padding-bottom:.75rem;padding-top:.75rem}.py-8{padding-bottom:2rem;padding-top:2rem}.pt-6{padding-top:1.5rem}.text-\[12px\]{font-size:12px}.text-\[18px\]{font-size:18px}.text-\[20px\]{font-size:20px}.text-\[22px\]{font-size:22px}.text-\[24px\]{font-size:24px}.text-\[34px\]{font-size:34px}.text-\[min\(22vw\2c 180px\)\]{font-size:min(22vw,180px)}.text-sm{font-size:.875rem;line-height:1.25rem}.font-medium{font-weight:500}.uppercase{text-transform:uppercase}.leading-\[1\.1\]{line-height:1.1}.leading-\[1\.2\]{line-height:1.2}.leading-\[1\.35\]{line-height:1.35}.leading-\[1\.6\]{line-height:1.6}.tracking-\[-0\.005em\]{letter-spacing:-.005em}.tracking-\[0\.12em\]{letter-spacing:.12em}.text-\[\#2A2D55\]{--tw-text-opacity:1;color:rgb(42 45 85/var(--tw-text-opacity,1))}.text-\[\#3B3F66\]{--tw-text-opacity:1;color:rgb(59 63 102/var(--tw-text-opacity,1))}.text-\[var\(--color-muted\)\]{color:var(--color-muted)}.text-\[var\(--color-primary\)\]{color:var(--color-primary)}.blur{--tw-blur:blur(8px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-duration:.15s;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1)}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}@media (min-width:768px){.md\:ml-auto{margin-left:auto}.md\:flex{display:flex}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}.md\:items-baseline{align-items:baseline}.md\:gap-8{gap:2rem}.md\:px-\[7vw\]{padding-left:7vw;padding-right:7vw}.md\:py-16{padding-bottom:4rem;padding-top:4rem}.md\:text-\[28px\]{font-size:28px}.md\:text-\[42px\]{font-size:42px}}* {
+      -ms-overflow-style: none !important;
+      scrollbar-width: none !important;
+    }
+    
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+  </style></head>
+
+<body class="min-h-screen" vid="8">
+  
+  <div class="mx-[6vw]" vid="9">
+
+    
+    
+    <nav class="pt-6 flex gap-2 flex-wrap items-center" vid="10">
+      <button class="nav-pill px-4 py-2 text-sm" vid="11">Overview</button>
+      <button class="nav-pill px-4 py-2 text-sm" vid="12">Product</button>
+      <button class="nav-pill px-4 py-2 text-sm" vid="13">Docs</button>
+      <button class="nav-pill px-4 py-2 text-sm" vid="14">Security</button>
+      <button class="nav-pill px-4 py-2 text-sm" vid="15">Pricing</button>
+      <div class="ml-auto hidden md:flex gap-2" vid="16">
+        <button class="nav-pill px-4 py-2 text-sm" vid="17">Sign in</button>
+        <button class="nav-pill px-4 py-2 text-sm" vid="18">Join</button>
+      </div>
+    </nav>
+
+    
+    
+    <section class="mt-4 rounded-[28px] bg-[var(--color-panel)] relative overflow-hidden" vid="19">
+      
+      <div class="absolute left-[6%] top-[20%] cap-pill floaty" style="animation-delay:.2s" vid="20">
+        <div class="flex items-center gap-3 px-3 py-2" vid="21">
+          <span class="cap-icon" vid="22">
+            
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" vid="23">
+              <rect x="5" y="6" width="14" height="3" rx="1.5" vid="24"></rect>
+              <rect x="7" y="11" width="10" height="3" rx="1.5" vid="25"></rect>
+              <rect x="9" y="16" width="6" height="3" rx="1.5" vid="26"></rect>
+            </svg>
+          </span>
+          <span class="text-[12px] leading-[1.2] text-[#3B3F66]" vid="27">Data pipelines</span>
+        </div>
+      </div>
+
+      <div class="absolute right-[8%] top-[18%] cap-pill floaty" style="animation-delay:.6s" vid="28">
+        <div class="flex items-center gap-3 px-3 py-2" vid="29">
+          <span class="cap-icon" vid="30">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" vid="31">
+              <circle cx="12" cy="12" r="5" vid="32"></circle>
+              <path d="M12 7v10M7 12h10" vid="33"></path>
+            </svg>
+          </span>
+          <span class="text-[12px] leading-[1.2] text-[#3B3F66]" vid="34">Access control</span>
+        </div>
+      </div>
+
+      <div class="absolute right-[10%] bottom-[16%] cap-pill floaty" style="animation-delay:1s" vid="35">
+        <div class="flex items-center gap-3 px-3 py-2" vid="36">
+          <span class="cap-icon" vid="37">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" vid="38">
+              <path d="M4 12h16M4 6h10M10 18h10" vid="39"></path>
+            </svg>
+          </span>
+          <span class="text-[12px] leading-[1.2] text-[#3B3F66]" vid="40">API-first</span>
+        </div>
+      </div>
+
+      <div class="absolute left-[12%] bottom-[12%] cap-pill floaty" style="animation-delay:1.3s" vid="41">
+        <div class="flex items-center gap-3 px-3 py-2" vid="42">
+          <span class="cap-icon" vid="43">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" vid="44">
+              <rect x="5" y="5" width="14" height="14" rx="3" vid="45"></rect>
+              <path d="M9 12h6" vid="46"></path>
+            </svg>
+          </span>
+          <span class="text-[12px] leading-[1.2] text-[#3B3F66]" vid="47">Dashboards</span>
+        </div>
+      </div>
+
+      
+      <div class="px-[6vw] md:px-[7vw] py-12 md:py-16" vid="48">
+        
+        <h1 class="display text-[min(22vw,180px)]" vid="49">
+          Unified <br vid="50"> data platform
+        </h1>
+        
+        <p class="max-w-3xl mt-8 text-[20px] leading-[1.35] text-[#3B3F66]" vid="51">
+          Ship analytics, events, and storage on one surface. Ingest from anywhere,
+          model with versioned workflows, and publish to every team tool.
+        </p>
+        <div class="mt-6 flex gap-3 flex-wrap" vid="52">
+          
+          <button class="btn-primary" vid="53">Start free trial</button>
+          <button class="nav-pill px-4 py-3 text-sm" vid="54">View docs</button>
+        </div>
+      </div>
+    </section>
+
+    
+    
+    <section class="mt-6 rounded-[28px] border border-[var(--color-stroke)] bg-white" vid="55">
+      <div class="px-[6vw] py-10" vid="56">
+        
+        <h2 class="text-[34px] md:text-[42px] leading-[1.2] font-medium tracking-[-0.005em] text-[var(--color-primary)]" vid="57">
+          We built the surface that treats product data as a first‑class citizen.
+        </h2>
+        <p class="mt-5 max-w-4xl text-[18px] leading-[1.6] text-[var(--color-muted)]" vid="58">
+          Connect warehouses, apps, and event streams without stitching brittle scripts.
+          Models are typed, versioned, and reviewed like code—then delivered to dashboards,
+          warehouses, or production services in minutes.
+        </p>
+      </div>
+    </section>
+
+    
+    
+    <section class="mt-6 rounded-[28px] bg-white border border-[var(--color-stroke)]" vid="59">
+      <ul class="feature-rail" vid="60">
+        <li class="px-[6vw] py-8" vid="61">
+          <div class="flex flex-col md:flex-row md:items-baseline md:gap-8" vid="62">
+            <span class="text-[12px] uppercase tracking-[0.12em] text-[var(--color-muted)]" vid="63">Label</span>
+            <p class="text-[22px] leading-[1.35] tracking-[-0.005em] text-[#2A2D55]" vid="64">
+              Declarative workflows turn data tasks into readable steps with clear ownership.
+            </p>
+          </div>
+        </li>
+        <li class="px-[6vw] py-8" vid="65">
+          <div class="flex flex-col md:flex-row md:items-baseline md:gap-8" vid="66">
+            <span class="text-[12px] uppercase tracking-[0.12em] text-[var(--color-muted)]" vid="67">Label</span>
+            <p class="text-[22px] leading-[1.35] tracking-[-0.005em] text-[#2A2D55]" vid="68">
+              Live previews and lineage help you understand impact before publishing changes.
+            </p>
+          </div>
+        </li>
+        <li class="px-[6vw] py-8" vid="69">
+          <div class="flex flex-col md:flex-row md:items-baseline md:gap-8" vid="70">
+            <span class="text-[12px] uppercase tracking-[0.12em] text-[var(--color-muted)]" vid="71">Label</span>
+            <p class="text-[22px] leading-[1.35] tracking-[-0.005em] text-[#2A2D55]" vid="72">
+              Ship to warehouses, BI tools, and services through one API and scheduler.
+            </p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    
+    
+    <section class="my-8 rounded-[28px] bg-[var(--color-panel)] border border-[var(--color-stroke)]" vid="73">
+      <div class="px-[6vw] py-8 flex flex-col md:flex-row items-start md:items-center gap-4" vid="74">
+        <h3 class="text-[24px] md:text-[28px] font-medium text-[var(--color-primary)] leading-[1.1]" vid="75">
+          Ready to move your stack onto one surface?
+        </h3>
+        <div class="md:ml-auto flex gap-3" vid="76">
+          <button class="btn-primary" vid="77">Create workspace</button>
+          <button class="nav-pill px-4 py-3 text-sm" vid="78">Talk to us</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  
+
+</body></html>

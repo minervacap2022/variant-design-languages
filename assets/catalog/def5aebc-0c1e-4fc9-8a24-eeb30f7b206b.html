@@ -1,0 +1,475 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Liquid Glass UI</title>
+    <style vid="5">
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+        :root {
+            --bg-base: #050507;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-base);
+            overflow: hidden;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        
+        #gl-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        
+        main {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        
+        #liquid-btn {
+            appearance: none;
+            border: none;
+            background: transparent;
+            padding: 24px 64px;
+            border-radius: 120px; 
+            cursor: pointer;
+            position: relative;
+            outline: none;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #liquid-btn span {
+            display: inline-block;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            pointer-events: none;
+            text-shadow: 0 0 20px rgba(255,255,255,0.1), 0 4px 12px rgba(0,0,0,0.6);
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), 
+                        letter-spacing 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                        color 0.4s ease;
+            transform-origin: center;
+        }
+
+        #liquid-btn:hover span {
+            transform: scale(0.94);
+            letter-spacing: 0.3em;
+            color: #ffffff;
+        }
+
+        #liquid-btn:active span {
+            transform: scale(0.88);
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        
+        #liquid-btn:focus-visible span {
+            color: #ffffff;
+            text-shadow: 0 0 30px rgba(255,255,255,0.4), 0 4px 12px rgba(0,0,0,0.6);
+        }
+    </style>
+</head>
+<body vid="6">
+
+    <main vid="7">
+        <button id="liquid-btn" aria-label="Initialize Sequence" vid="8">
+            <span vid="9">Initialize</span>
+        </button>
+    </main>
+
+    <canvas id="gl-canvas" vid="10"></canvas>
+
+    <script vid="11">
+        
+        const canvas = document.getElementById('gl-canvas');
+        const gl = canvas.getContext('webgl', { 
+            alpha: false, 
+            antialias: false, 
+            depth: false 
+        });
+
+        const button = document.getElementById('liquid-btn');
+
+        
+
+        const vsSource = `
+            attribute vec2 a_position;
+            void main() {
+                gl_Position = vec4(a_position, 0.0, 1.0);
+            }
+        `;
+
+        const fsSource = `
+            #ifdef GL_ES
+            precision highp float;
+            #endif
+
+            uniform vec2 u_resolution;
+            uniform float u_time;
+            uniform vec4 u_buttonRect; // x: center X, y: center Y (bottom up), z: half W, w: half H
+            uniform float u_radius;
+            uniform vec2 u_mouse;
+            uniform float u_hover;
+            uniform float u_click;
+
+            // --------------------------------------------------------
+            // Math & Noise
+            // --------------------------------------------------------
+            float hash(vec2 p) {
+                return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+            }
+
+            float noise(vec2 p) {
+                vec2 i = floor(p);
+                vec2 f = fract(p);
+                vec2 u = f * f * (3.0 - 2.0 * f);
+                return mix(mix(hash(i + vec2(0.0,0.0)), hash(i + vec2(1.0,0.0)), u.x),
+                           mix(hash(i + vec2(0.0,1.0)), hash(i + vec2(1.0,1.0)), u.x), u.y);
+            }
+
+            // Signed Distance Field for perfectly rounded corners
+            float sdRoundRect(vec2 p, vec2 b, float r) {
+                vec2 d = abs(p) - b + vec2(r);
+                return min(max(d.x, d.y), 0.0) + length(max(d, 0.0)) - r;
+            }
+
+            // --------------------------------------------------------
+            // Environment / Background
+            // --------------------------------------------------------
+            float getCaustics(vec2 p, float t) {
+                float v = 0.0;
+                v += sin(p.x * 4.0 + t);
+                v += sin((p.x - p.y) * 2.0 - t * 0.5);
+                v += sin((p.x + p.y) * 3.0 + t * 0.8);
+                v = cos(v * 1.5);
+                return pow(max(0.0, v), 3.0);
+            }
+
+            vec3 getBackground(vec2 uv) {
+                vec2 p = uv * 2.0 - 1.0;
+                p.x *= u_resolution.x / max(u_resolution.y, 1.0);
+                
+                float t = u_time * 0.15;
+                
+                // Deep, sophisticated museum-quality palette
+                vec3 col1 = vec3(0.015, 0.015, 0.02); // Absolute void
+                vec3 col2 = vec3(0.05, 0.08, 0.12);   // Deep slate
+                vec3 col3 = vec3(0.12, 0.10, 0.08);   // Subtle bronze/warmth
+                
+                float n1 = noise(p * 1.5 + vec2(t, -t));
+                float n2 = noise(p * 2.5 - vec2(-t, t));
+                
+                vec3 color = mix(col1, col2, smoothstep(0.1, 0.9, n1));
+                color = mix(color, col3, smoothstep(0.4, 0.8, n2) * 0.4);
+                
+                // Ethereal caustics sweeping through the dark environment
+                float c = getCaustics(p, u_time * 0.2);
+                color += vec3(0.4, 0.6, 0.9) * c * 0.08;
+                
+                // Pure static grain for texture
+                float grain = hash(uv * 100.0);
+                color += (grain - 0.5) * 0.025;
+                
+                return color;
+            }
+
+            // --------------------------------------------------------
+            // Volume / Displacement Map for Glass
+            // --------------------------------------------------------
+            float glassHeight(vec2 p, vec2 btnHalfSize, float radius) {
+                float d = sdRoundRect(p, btnHalfSize, radius);
+                if (d > 0.0) return 0.0;
+                
+                float innerD = abs(d);
+                
+                // Creates a beautifully domed edge profile that flattens in the center
+                float edgeProfile = smoothstep(0.0, radius, innerD);
+                float h = sin(edgeProfile * 1.570796); 
+                
+                // Secondary subtle bulge across the entire button face
+                vec2 centerNorm = p / btnHalfSize;
+                float centerBulge = max(0.0, 1.0 - dot(centerNorm, centerNorm));
+                h += centerBulge * 0.15;
+                
+                vec2 normP = p / radius;
+                
+                // Organic ripple physics on hover
+                if (u_hover > 0.001) {
+                    float ripple = sin(length(normP) * 4.0 - u_time * 6.0) * 0.5 + 0.5;
+                    h += ripple * 0.06 * u_hover * edgeProfile; 
+                }
+                
+                // Tactile indentation on click
+                h -= u_click * 0.25 * centerBulge;
+                
+                // Constant slow breathing
+                h += sin(u_time * 1.5) * 0.015 * edgeProfile;
+                
+                return h * radius * 0.6;
+            }
+
+            void main() {
+                vec2 fragCoord = gl_FragCoord.xy;
+                vec2 uv = fragCoord / u_resolution;
+                
+                vec2 btnCenter = u_buttonRect.xy;
+                vec2 btnHalfSize = u_buttonRect.zw;
+                float radius = u_radius;
+                
+                vec2 p = fragCoord - btnCenter;
+                
+                // --- Magnetic Space Distortion ---
+                vec2 mouseToCenter = u_mouse - btnCenter;
+                float distMouseToCenter = length(mouseToCenter);
+                vec2 pToMouse = u_mouse - fragCoord;
+                float distPToMouse = length(pToMouse);
+                
+                // Surface tension pulls towards the cursor
+                float pullStrength = smoothstep(radius * 6.0, 0.0, distMouseToCenter);
+                vec2 pullOffset = normalize(pToMouse + vec2(0.0001)) * exp(-distPToMouse * 0.01) * (radius * 0.3) * pullStrength;
+                
+                // Liquid wobble state
+                vec2 normP = p / radius;
+                float wobble = noise(normP * 1.2 + u_time) * (radius * 0.06) * u_hover;
+                
+                vec2 distP = p - pullOffset + vec2(wobble);
+                
+                // Determine if we are inside the button volume
+                float d = sdRoundRect(distP, btnHalfSize, radius);
+                
+                vec3 bg = getBackground(uv);
+                
+                if (d > 1.5) {
+                    gl_FragColor = vec4(bg, 1.0);
+                    return;
+                }
+                
+                // --- Raycast / Refraction Step ---
+                float eps = 1.0;
+                float hC = glassHeight(distP, btnHalfSize, radius);
+                float hL = glassHeight(distP - vec2(eps, 0.0), btnHalfSize, radius);
+                float hR = glassHeight(distP + vec2(eps, 0.0), btnHalfSize, radius);
+                float hD = glassHeight(distP - vec2(0.0, eps), btnHalfSize, radius);
+                float hU = glassHeight(distP + vec2(0.0, eps), btnHalfSize, radius);
+                
+                // Compute surface normal from height field derivatives
+                vec3 n = normalize(vec3(hL - hR, hD - hU, eps * 4.0)); 
+                
+                // Snell's law approximation for UI refraction
+                vec2 refrOffset = n.xy * 0.08;
+                float caShift = 0.012; // Chromatic aberration strength
+                
+                vec3 glassColor;
+                // Sample background 3 times to create physical chromatic dispersion
+                glassColor.r = getBackground(uv + refrOffset * (1.0 + caShift)).r;
+                glassColor.g = getBackground(uv + refrOffset).g;
+                glassColor.b = getBackground(uv + refrOffset * (1.0 - caShift)).b;
+                
+                // Dense material tinting
+                glassColor *= vec3(0.94, 0.96, 1.0); 
+                
+                // --- Lighting Model ---
+                vec3 lightDir = normalize(vec3(0.6, 0.8, 1.2));
+                vec3 lightDir2 = normalize(vec3(-0.6, -0.4, 0.8));
+                vec3 viewDir = vec3(0.0, 0.0, 1.0);
+                
+                // Subsurface scatter fake (diffuse wrap)
+                float diffuse = max(dot(n, lightDir), 0.0);
+                glassColor += vec3(0.05, 0.08, 0.12) * diffuse;
+                
+                // Primary Sharp Specular
+                vec3 halfVector = normalize(lightDir + viewDir);
+                float spec = pow(max(dot(n, halfVector), 0.0), 90.0);
+                glassColor += vec3(1.0, 0.98, 0.95) * spec * 1.2;
+                
+                // Secondary Soft Specular
+                vec3 halfVector2 = normalize(lightDir2 + viewDir);
+                float spec2 = pow(max(dot(n, halfVector2), 0.0), 40.0);
+                glassColor += vec3(0.6, 0.7, 0.9) * spec2 * 0.4;
+                
+                // Fresnel Rim Edge Catch
+                float fresnel = pow(1.0 - max(dot(n, viewDir), 0.0), 4.0);
+                glassColor += vec3(0.8, 0.9, 1.0) * fresnel * 0.4;
+                
+                // --- Compositing ---
+                float alpha = smoothstep(1.5, 0.0, d);
+                vec3 finalColor = mix(bg, glassColor, alpha);
+                
+                // Physical white rim lighting on the very edge of the glass
+                float rimAlpha = smoothstep(2.5, 0.0, abs(d)) * alpha;
+                finalColor = mix(finalColor, vec3(1.0), rimAlpha * (0.3 + fresnel * 0.6));
+                
+                gl_FragColor = vec4(finalColor, 1.0);
+            }
+        `;
+
+        
+
+        function compileShader(gl, type, source) {
+            const shader = gl.createShader(type);
+            gl.shaderSource(shader, source);
+            gl.compileShader(shader);
+            if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                console.error('Shader compile failed:', gl.getShaderInfoLog(shader));
+                gl.deleteShader(shader);
+                return null;
+            }
+            return shader;
+        }
+
+        const vertexShader = compileShader(gl, gl.VERTEX_SHADER, vsSource);
+        const fragmentShader = compileShader(gl, gl.FRAGMENT_SHADER, fsSource);
+        const program = gl.createProgram();
+        
+        gl.attachShader(program, vertexShader);
+        gl.attachShader(program, fragmentShader);
+        gl.linkProgram(program);
+
+        const positionBuffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+        
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+            -1, -1,
+             1, -1,
+            -1,  1,
+             1,  1,
+        ]), gl.STATIC_DRAW);
+
+        const aPosition = gl.getAttribLocation(program, 'a_position');
+        
+        
+        const locResolution = gl.getUniformLocation(program, 'u_resolution');
+        const locTime = gl.getUniformLocation(program, 'u_time');
+        const locButtonRect = gl.getUniformLocation(program, 'u_buttonRect');
+        const locRadius = gl.getUniformLocation(program, 'u_radius');
+        const locMouse = gl.getUniformLocation(program, 'u_mouse');
+        const locHover = gl.getUniformLocation(program, 'u_hover');
+        const locClick = gl.getUniformLocation(program, 'u_click');
+
+        
+
+        let dpr = window.devicePixelRatio || 1;
+        let buttonMetrics = { cx: 0, cy: 0, hw: 0, hh: 0, r: 0 };
+        
+        
+        let mouse = { current: {x: -1000, y: -1000}, target: {x: -1000, y: -1000} };
+        let hover = { current: 0, target: 0 };
+        let click = { current: 0, target: 0 };
+        let hasMoved = false;
+
+        function updateCanvasSize() {
+            dpr = window.devicePixelRatio || 1;
+            canvas.width = window.innerWidth * dpr;
+            canvas.height = window.innerHeight * dpr;
+            gl.viewport(0, 0, canvas.width, canvas.height);
+        }
+
+        function updateButtonMetrics() {
+            const rect = button.getBoundingClientRect();
+            
+            buttonMetrics.cx = (rect.left + rect.width / 2) * dpr;
+            buttonMetrics.cy = (window.innerHeight - (rect.top + rect.height / 2)) * dpr; 
+            buttonMetrics.hw = (rect.width / 2) * dpr;
+            buttonMetrics.hh = (rect.height / 2) * dpr;
+            
+            const style = window.getComputedStyle(button);
+            const rawRadius = parseFloat(style.borderRadius) * dpr;
+            
+            buttonMetrics.r = Math.min(rawRadius, Math.min(buttonMetrics.hw, buttonMetrics.hh));
+        }
+
+        
+
+        window.addEventListener('resize', () => {
+            updateCanvasSize();
+            updateButtonMetrics();
+        });
+
+        window.addEventListener('pointermove', (e) => {
+            mouse.target.x = e.clientX * dpr;
+            mouse.target.y = (window.innerHeight - e.clientY) * dpr;
+            
+            if (!hasMoved) {
+                mouse.current.x = mouse.target.x;
+                mouse.current.y = mouse.target.y;
+                hasMoved = true;
+            }
+        });
+
+        button.addEventListener('pointerenter', () => hover.target = 1);
+        button.addEventListener('pointerleave', () => {
+            hover.target = 0;
+            click.target = 0;
+        });
+        button.addEventListener('pointerdown', () => click.target = 1);
+        window.addEventListener('pointerup', () => click.target = 0);
+
+        
+
+        let startTime = performance.now();
+
+        function render(now) {
+            const time = (now - startTime) * 0.001;
+
+            
+            mouse.current.x += (mouse.target.x - mouse.current.x) * 0.12;
+            mouse.current.y += (mouse.target.y - mouse.current.y) * 0.12;
+            hover.current += (hover.target - hover.current) * 0.08;
+            click.current += (click.target - click.current) * 0.15;
+
+            gl.useProgram(program);
+
+            
+            gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+            gl.enableVertexAttribArray(aPosition);
+            gl.vertexAttribPointer(aPosition, 2, gl.FLOAT, false, 0, 0);
+
+            
+            gl.uniform2f(locResolution, canvas.width, canvas.height);
+            gl.uniform1f(locTime, time);
+            gl.uniform4f(locButtonRect, buttonMetrics.cx, buttonMetrics.cy, buttonMetrics.hw, buttonMetrics.hh);
+            gl.uniform1f(locRadius, buttonMetrics.r);
+            gl.uniform2f(locMouse, mouse.current.x, mouse.current.y);
+            gl.uniform1f(locHover, hover.current);
+            gl.uniform1f(locClick, click.current);
+
+            gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+            requestAnimationFrame(render);
+        }
+
+        
+        updateCanvasSize();
+        updateButtonMetrics();
+        requestAnimationFrame(render);
+
+    </script>
+
+</body></html>

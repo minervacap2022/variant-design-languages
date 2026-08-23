@@ -1,0 +1,332 @@
+<html vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    
+    <style vid="5">
+        body {
+            background-color: #121212;
+            color: white;
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        .logo-card {
+            background-color: #1a1a1a;
+            border-radius: 0;
+            overflow: hidden;
+        }
+        .time-filter {
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0;
+        }
+        .time-filter.active {
+            color: white;
+        }
+        .time-filter:not(.active) {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        .data-label {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        .data-value {
+            font-size: 0.75rem;
+            color: white;
+        }
+        .price-change {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        .logo-tag {
+            font-size: 0.65rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            padding: 1px 6px;
+        }
+    </style>
+
+  <style type="text/css">
+/*! tailwindcss v4.1.11 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-space-x-reverse:0;--tw-border-style:solid;--tw-gradient-position:initial;--tw-gradient-from:#0000;--tw-gradient-via:#0000;--tw-gradient-to:#0000;--tw-gradient-stops:initial;--tw-gradient-via-stops:initial;--tw-gradient-from-position:0%;--tw-gradient-via-position:50%;--tw-gradient-to-position:100%;--tw-font-weight:initial}}}@layer theme{:root,:host{--font-sans:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--color-gray-400:oklch(70.7% .022 261.325);--color-gray-800:oklch(27.8% .033 256.848);--color-gray-900:oklch(21% .034 264.665);--color-black:#000;--spacing:.25rem;--text-sm:.875rem;--text-sm--line-height:calc(1.25/.875);--text-xl:1.25rem;--text-xl--line-height:calc(1.75/1.25);--font-weight-medium:500;--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring{outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab,currentcolor 50%,transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.fixed{position:fixed}.right-0{right:calc(var(--spacing)*0)}.bottom-0{bottom:calc(var(--spacing)*0)}.left-0{left:calc(var(--spacing)*0)}.mr-2{margin-right:calc(var(--spacing)*2)}.mb-6{margin-bottom:calc(var(--spacing)*6)}.flex{display:flex}.grid{display:grid}.h-6{height:calc(var(--spacing)*6)}.h-8{height:calc(var(--spacing)*8)}.min-h-screen{min-height:100vh}.w-6{width:calc(var(--spacing)*6)}.w-8{width:calc(var(--spacing)*8)}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.items-center{align-items:center}.justify-around{justify-content:space-around}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.gap-4{gap:calc(var(--spacing)*4)}:where(.space-x-4>:not(:last-child)){--tw-space-x-reverse:0;margin-inline-start:calc(calc(var(--spacing)*4)*var(--tw-space-x-reverse));margin-inline-end:calc(calc(var(--spacing)*4)*calc(1 - var(--tw-space-x-reverse)))}.border-t{border-top-style:var(--tw-border-style);border-top-width:1px}.border-b{border-bottom-style:var(--tw-border-style);border-bottom-width:1px}.border-gray-800{border-color:var(--color-gray-800)}.bg-gray-900{background-color:var(--color-gray-900)}.bg-gradient-to-b{--tw-gradient-position:to bottom in oklab;background-image:linear-gradient(var(--tw-gradient-stops))}.from-gray-900{--tw-gradient-from:var(--color-gray-900);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position),var(--tw-gradient-from)var(--tw-gradient-from-position),var(--tw-gradient-to)var(--tw-gradient-to-position))}.to-black{--tw-gradient-to:var(--color-black);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position),var(--tw-gradient-from)var(--tw-gradient-from-position),var(--tw-gradient-to)var(--tw-gradient-to-position))}.p-3{padding:calc(var(--spacing)*3)}.p-4{padding:calc(var(--spacing)*4)}.p-8{padding:calc(var(--spacing)*8)}.px-4{padding-inline:calc(var(--spacing)*4)}.py-6{padding-block:calc(var(--spacing)*6)}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.text-xl{font-size:var(--text-xl);line-height:var(--tw-leading,var(--text-xl--line-height))}.font-medium{--tw-font-weight:var(--font-weight-medium);font-weight:var(--font-weight-medium)}.text-gray-400{color:var(--color-gray-400)}}@property --tw-space-x-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-gradient-position{syntax:"*";inherits:false}@property --tw-gradient-from{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-via{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-to{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-stops{syntax:"*";inherits:false}@property --tw-gradient-via-stops{syntax:"*";inherits:false}@property --tw-gradient-from-position{syntax:"<length-percentage>";inherits:false;initial-value:0%}@property --tw-gradient-via-position{syntax:"<length-percentage>";inherits:false;initial-value:50%}@property --tw-gradient-to-position{syntax:"<length-percentage>";inherits:false;initial-value:100%}@property --tw-font-weight{syntax:"*";inherits:false}
+  </style></head>
+<body class="min-h-screen" vid="6">
+    <div class="px-4 py-6" vid="7">
+        <header class="mb-6" vid="8">
+            <h1 class="text-xl font-medium" vid="9">Variant</h1>
+            <p class="text-sm text-gray-400" vid="10">Logo Concepts</p>
+        </header>
+
+        <div class="grid grid-cols-1 gap-4" vid="11">
+            <!-- Logo 1 -->
+            <div class="logo-card" vid="12">
+                <div class="p-4 border-b border-gray-800 flex justify-between items-center" vid="13">
+                    <div class="flex items-center" vid="14">
+                        <span class="text-sm font-medium" vid="15">Concept 01</span>
+                    </div>
+                    <div class="flex items-center" vid="16">
+                        <span class="logo-tag mr-2" vid="17">Minimal</span>
+                        <span class="logo-tag" vid="18">Geometric</span>
+                    </div>
+                </div>
+                <div class="p-8 flex justify-center items-center" vid="19">
+                    <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" vid="20">
+                        <path d="M30 30L90 30L60 90L30 30Z" stroke="white" stroke-width="2" vid="21"></path>
+                        <circle cx="60" cy="50" r="10" fill="white" vid="22"></circle>
+                    </svg>
+                </div>
+                <div class="p-4 border-t border-gray-800 flex justify-between" vid="23">
+                    <div class="flex space-x-4" vid="24">
+                        <button class="w-6 h-6 flex items-center justify-center" vid="25">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="26">
+                                <circle cx="12" cy="12" r="10" vid="27"></circle>
+                                <line x1="12" y1="8" x2="12" y2="16" vid="28"></line>
+                                <line x1="8" y1="12" x2="16" y2="12" vid="29"></line>
+                            </svg>
+                        </button>
+                        <button class="w-6 h-6 flex items-center justify-center" vid="30">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="31">
+                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" vid="32"></path>
+                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" vid="33"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="flex space-x-4" vid="34">
+                        <button class="w-6 h-6 flex items-center justify-center" vid="35">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="36">
+                                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" vid="37"></path>
+                                <polyline points="16 6 12 2 8 6" vid="38"></polyline>
+                                <line x1="12" y1="2" x2="12" y2="15" vid="39"></line>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Logo 2 -->
+            <div class="logo-card" vid="40">
+                <div class="p-4 border-b border-gray-800 flex justify-between items-center" vid="41">
+                    <div class="flex items-center" vid="42">
+                        <span class="text-sm font-medium" vid="43">Concept 02</span>
+                    </div>
+                    <div class="flex items-center" vid="44">
+                        <span class="logo-tag mr-2" vid="45">Abstract</span>
+                        <span class="logo-tag" vid="46">Wave</span>
+                    </div>
+                </div>
+                <div class="p-8 flex justify-center items-center" vid="47">
+                    <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" vid="48">
+                        <path d="M30 60C40 40 50 80 60 60C70 40 80 80 90 60" stroke="white" stroke-width="3" vid="49"></path>
+                        <path d="M30 70C40 50 50 90 60 70C70 50 80 90 90 70" stroke="white" stroke-width="3" stroke-opacity="0.5" vid="50"></path>
+                    </svg>
+                </div>
+                <div class="p-4 border-t border-gray-800 flex justify-between" vid="51">
+                    <div class="flex space-x-4" vid="52">
+                        <button class="w-6 h-6 flex items-center justify-center" vid="53">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="54">
+                                <circle cx="12" cy="12" r="10" vid="55"></circle>
+                                <line x1="12" y1="8" x2="12" y2="16" vid="56"></line>
+                                <line x1="8" y1="12" x2="16" y2="12" vid="57"></line>
+                            </svg>
+                        </button>
+                        <button class="w-6 h-6 flex items-center justify-center" vid="58">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="59">
+                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" vid="60"></path>
+                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" vid="61"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="flex space-x-4" vid="62">
+                        <button class="w-6 h-6 flex items-center justify-center" vid="63">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="64">
+                                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" vid="65"></path>
+                                <polyline points="16 6 12 2 8 6" vid="66"></polyline>
+                                <line x1="12" y1="2" x2="12" y2="15" vid="67"></line>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Logo 3 -->
+            <div class="logo-card" vid="68">
+                <div class="p-4 border-b border-gray-800 flex justify-between items-center" vid="69">
+                    <div class="flex items-center" vid="70">
+                        <span class="text-sm font-medium" vid="71">Concept 03</span>
+                    </div>
+                    <div class="flex items-center" vid="72">
+                        <span class="logo-tag mr-2" vid="73">Circular</span>
+                        <span class="logo-tag" vid="74">Dynamic</span>
+                    </div>
+                </div>
+                <div class="p-8 flex justify-center items-center" vid="75">
+                    <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" vid="76">
+                        <circle cx="60" cy="60" r="30" stroke="white" stroke-width="2" vid="77"></circle>
+                        <path d="M60 30C77.6731 30 92 44.3269 92 62C92 79.6731 77.6731 94 60 94" stroke="white" stroke-width="8" vid="78"></path>
+                        <path d="M60 30C42.3269 30 28 44.3269 28 62C28 79.6731 42.3269 94 60 94" stroke="white" stroke-width="2" stroke-dasharray="4 4" vid="79"></path>
+                    </svg>
+                </div>
+                <div class="p-4 border-t border-gray-800 flex justify-between" vid="80">
+                    <div class="flex space-x-4" vid="81">
+                        <button class="w-6 h-6 flex items-center justify-center" vid="82">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="83">
+                                <circle cx="12" cy="12" r="10" vid="84"></circle>
+                                <line x1="12" y1="8" x2="12" y2="16" vid="85"></line>
+                                <line x1="8" y1="12" x2="16" y2="12" vid="86"></line>
+                            </svg>
+                        </button>
+                        <button class="w-6 h-6 flex items-center justify-center" vid="87">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="88">
+                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" vid="89"></path>
+                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" vid="90"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="flex space-x-4" vid="91">
+                        <button class="w-6 h-6 flex items-center justify-center" vid="92">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="93">
+                                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" vid="94"></path>
+                                <polyline points="16 6 12 2 8 6" vid="95"></polyline>
+                                <line x1="12" y1="2" x2="12" y2="15" vid="96"></line>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Logo 4 -->
+            <div class="logo-card" vid="97">
+                <div class="p-4 border-b border-gray-800 flex justify-between items-center" vid="98">
+                    <div class="flex items-center" vid="99">
+                        <span class="text-sm font-medium" vid="100">Concept 04</span>
+                    </div>
+                    <div class="flex items-center" vid="101">
+                        <span class="logo-tag mr-2" vid="102">Wordmark</span>
+                        <span class="logo-tag" vid="103">Modern</span>
+                    </div>
+                </div>
+                <div class="p-8 flex justify-center items-center" vid="104">
+                    <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" vid="105">
+                        <path d="M25 60L35 40H45L35 60L45 80H35L25 60Z" fill="white" vid="106"></path>
+                        <path d="M45 60L55 40H65L55 60L65 80H55L45 60Z" fill="white" vid="107"></path>
+                        <path d="M65 40H75L85 60L75 80H65L75 60L65 40Z" fill="white" vid="108"></path>
+                        <path d="M85 40H95L85 60L95 80H85L75 60L85 40Z" fill="white" vid="109"></path>
+                    </svg>
+                </div>
+                <div class="p-4 border-t border-gray-800 flex justify-between" vid="110">
+                    <div class="flex space-x-4" vid="111">
+                        <button class="w-6 h-6 flex items-center justify-center" vid="112">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="113">
+                                <circle cx="12" cy="12" r="10" vid="114"></circle>
+                                <line x1="12" y1="8" x2="12" y2="16" vid="115"></line>
+                                <line x1="8" y1="12" x2="16" y2="12" vid="116"></line>
+                            </svg>
+                        </button>
+                        <button class="w-6 h-6 flex items-center justify-center" vid="117">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="118">
+                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" vid="119"></path>
+                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" vid="120"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="flex space-x-4" vid="121">
+                        <button class="w-6 h-6 flex items-center justify-center" vid="122">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="123">
+                                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" vid="124"></path>
+                                <polyline points="16 6 12 2 8 6" vid="125"></polyline>
+                                <line x1="12" y1="2" x2="12" y2="15" vid="126"></line>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Logo 5 -->
+            <div class="logo-card" vid="127">
+                <div class="p-4 border-b border-gray-800 flex justify-between items-center" vid="128">
+                    <div class="flex items-center" vid="129">
+                        <span class="text-sm font-medium" vid="130">Concept 05</span>
+                    </div>
+                    <div class="flex items-center" vid="131">
+                        <span class="logo-tag mr-2" vid="132">Layered</span>
+                        <span class="logo-tag" vid="133">Gradient</span>
+                    </div>
+                </div>
+                <div class="p-8 flex justify-center items-center bg-gradient-to-b from-gray-900 to-black" vid="134">
+                    <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" vid="135">
+                        <path d="M60 30C74.8528 30 87 42.1472 87 57C87 71.8528 74.8528 84 60 84C45.1472 84 33 71.8528 33 57C33 42.1472 45.1472 30 60 30Z" stroke="white" stroke-width="2" vid="136"></path>
+                        <path d="M60 40C69.3888 40 77 47.6112 77 57C77 66.3888 69.3888 74 60 74C50.6112 74 43 66.3888 43 57C43 47.6112 50.6112 40 60 40Z" stroke="white" stroke-opacity="0.7" stroke-width="2" vid="137"></path>
+                        <path d="M60 50C63.866 50 67 53.134 67 57C67 60.866 63.866 64 60 64C56.134 64 53 60.866 53 57C53 53.134 56.134 50 60 50Z" fill="white" vid="138"></path>
+                    </svg>
+                </div>
+                <div class="p-4 border-t border-gray-800 flex justify-between" vid="139">
+                    <div class="flex space-x-4" vid="140">
+                        <button class="w-6 h-6 flex items-center justify-center" vid="141">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="142">
+                                <circle cx="12" cy="12" r="10" vid="143"></circle>
+                                <line x1="12" y1="8" x2="12" y2="16" vid="144"></line>
+                                <line x1="8" y1="12" x2="16" y2="12" vid="145"></line>
+                            </svg>
+                        </button>
+                        <button class="w-6 h-6 flex items-center justify-center" vid="146">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="147">
+                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" vid="148"></path>
+                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" vid="149"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="flex space-x-4" vid="150">
+                        <button class="w-6 h-6 flex items-center justify-center" vid="151">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="152">
+                                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" vid="153"></path>
+                                <polyline points="16 6 12 2 8 6" vid="154"></polyline>
+                                <line x1="12" y1="2" x2="12" y2="15" vid="155"></line>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom toolbar -->
+        <div class="fixed bottom-0 left-0 right-0 bg-gray-900 border-t border-gray-800 flex justify-around p-3" vid="156">
+            <button class="w-8 h-8 flex items-center justify-center" vid="157">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="158">
+                    <circle cx="12" cy="12" r="10" vid="159"></circle>
+                </svg>
+            </button>
+            <button class="w-8 h-8 flex items-center justify-center" vid="160">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="161">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" vid="162"></path>
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" vid="163"></path>
+                </svg>
+            </button>
+            <button class="w-8 h-8 flex items-center justify-center" vid="164">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="165">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z" vid="166"></path>
+                    <path d="M2 17l10 5 10-5" vid="167"></path>
+                    <path d="M2 12l10 5 10-5" vid="168"></path>
+                </svg>
+            </button>
+            <button class="w-8 h-8 flex items-center justify-center" vid="169">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="170">
+                    <line x1="4" y1="21" x2="4" y2="14" vid="171"></line>
+                    <line x1="4" y1="10" x2="4" y2="3" vid="172"></line>
+                    <line x1="12" y1="21" x2="12" y2="12" vid="173"></line>
+                    <line x1="12" y1="8" x2="12" y2="3" vid="174"></line>
+                    <line x1="20" y1="21" x2="20" y2="16" vid="175"></line>
+                    <line x1="20" y1="12" x2="20" y2="3" vid="176"></line>
+                    <line x1="1" y1="14" x2="7" y2="14" vid="177"></line>
+                    <line x1="9" y1="8" x2="15" y2="8" vid="178"></line>
+                    <line x1="17" y1="16" x2="23" y2="16" vid="179"></line>
+                </svg>
+            </button>
+            <button class="w-8 h-8 flex items-center justify-center" vid="180">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="181">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" vid="182"></path>
+                    <circle cx="12" cy="7" r="4" vid="183"></circle>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+</body></html>

@@ -1,0 +1,495 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Marketing Strategist | Singularity</title>
+    
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;600&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet" vid="7">
+    
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" vid="8"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" vid="9"></script>
+
+    <style vid="10">
+        :root {
+            
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.6);
+            --ui-accent: #8fd9b6;
+            
+            
+            --font-hero: 'Instrument Serif', serif;
+            --font-ui: 'Inter', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            
+            
+            --pad: 3vw;
+        }
+
+        body.theme-light {
+            
+            --text-primary: #1a1614;
+            --text-secondary: rgba(26, 22, 20, 0.6);
+            --ui-accent: #d97b56;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #000;
+            font-family: var(--font-ui);
+            color: var(--text-primary);
+            transition: color 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        
+        #canvas-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        
+        #ui-layer {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto 1fr auto;
+            padding: var(--pad);
+            pointer-events: none; 
+        }
+
+        
+        .interact {
+            pointer-events: auto;
+        }
+
+        
+        header {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            mix-blend-mode: normal;
+        }
+
+        .logo {
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            text-transform: lowercase;
+        }
+
+        .controls {
+            display: flex;
+            gap: 2rem;
+            font-size: 0.75rem;
+            font-family: var(--font-mono);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        button {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: inherit;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            position: relative;
+        }
+
+        button:hover {
+            color: var(--text-primary);
+        }
+
+        
+        .definition-block {
+            grid-column: 1;
+            grid-row: 3;
+            align-self: end;
+            max-width: 280px;
+            font-size: 0.7rem;
+            line-height: 1.3;
+        }
+
+        .def-word {
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.2rem;
+            color: var(--text-primary);
+        }
+
+        .def-meta {
+            color: var(--text-secondary);
+            margin-bottom: 0.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.1rem;
+        }
+
+        .def-phonetic {
+            font-style: italic;
+        }
+
+        .def-text {
+            color: var(--text-primary);
+            opacity: 0.9;
+        }
+
+        
+        .hero {
+            grid-column: 1 / -1;
+            grid-row: 2;
+            align-self: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        h1 {
+            font-family: var(--font-hero);
+            font-size: clamp(4rem, 12vw, 15rem);
+            font-weight: 400;
+            line-height: 0.85;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+            
+            transform: translateX(-2vw);
+        }
+
+        h1 span {
+            display: block;
+        }
+
+        .hero-sub {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--text-secondary);
+            transform: translateX(5vw);
+        }
+
+        
+        .footer-info {
+            grid-column: 2;
+            grid-row: 3;
+            align-self: end;
+            justify-self: end;
+            text-align: right;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .footer-info a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-info a:hover {
+            color: var(--text-primary);
+        }
+
+        
+        .theme-toggle-container {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .theme-indicator {
+            width: 4px;
+            height: 4px;
+            background-color: var(--ui-accent);
+            border-radius: 50%;
+            transition: background-color 1.5s ease;
+        }
+
+        
+        @media (max-width: 768px) {
+            #ui-layer {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto 1fr auto auto;
+            }
+            
+            h1 {
+                transform: none;
+            }
+            .hero-sub {
+                transform: none;
+                margin-top: 1rem;
+            }
+
+            .footer-info {
+                grid-column: 1;
+                grid-row: 4;
+                justify-self: start;
+                text-align: left;
+                margin-top: 2rem;
+            }
+            
+            .definition-block {
+                margin-bottom: 2rem;
+            }
+        }
+    </style>
+</head>
+<body vid="11">
+
+    
+    <div id="canvas-container" vid="12"></div>
+
+    
+    <main id="ui-layer" vid="13">
+        
+        <header vid="14">
+            <div class="logo" vid="15">E. Vance — Strategist</div>
+            <div class="controls interact" vid="16">
+                <button id="nav-work" vid="17">Selected Work</button>
+                <div class="theme-toggle-container" vid="18">
+                    <div class="theme-indicator" vid="19"></div>
+                    <button id="theme-toggle" vid="20">Night Mode</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="hero" vid="21">
+            <h1 vid="22">
+                <span vid="23">Market</span>
+                <span vid="24">Singularity</span>
+            </h1>
+            <div class="hero-sub" vid="25">Finding the point of infinite density</div>
+        </div>
+
+        <div class="definition-block" vid="26">
+            <div class="def-word" vid="27">strategy</div>
+            <div class="def-meta" vid="28">
+                <span class="def-phonetic" vid="29">/ˈstræt.ə.dʒi/</span>
+                <span class="def-pos" vid="30">noun</span>
+            </div>
+            <div class="def-text" vid="31">
+                a plan of action designed to achieve a long-term or overall aim, especially in a market where noise is infinitely dense, requiring a central point of absolute clarity.
+            </div>
+        </div>
+
+        <div class="footer-info interact" vid="32">
+            <div vid="33">Available Q3 2024</div>
+            <a href="mailto:hello@example.com" vid="34">Initiate Contact ↗</a>
+        </div>
+
+    </main>
+
+    
+    <script vid="35">
+        
+        const container = document.getElementById('canvas-container');
+        const scene = new THREE.Scene();
+        
+        
+        const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10);
+        camera.position.z = 1;
+
+        const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: false });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); 
+        container.appendChild(renderer.domElement);
+
+        
+        
+        const vertexShader = `
+            varying vec2 vUv;
+            void main() {
+                vUv = uv;
+                gl_Position = vec4(position, 1.0);
+            }
+        `;
+
+        const fragmentShader = `
+            uniform float u_time;
+            uniform vec2 u_resolution;
+            uniform float u_theme_mix; // 0.0 = Night, 1.0 = Day
+
+            varying vec2 vUv;
+
+            // Pseudo-random noise function for grain
+            float random(vec2 st) {
+                return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
+            }
+
+            // Simplex noise for fluid gradient movement
+            vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+            vec2 mod289(vec2 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+            vec3 permute(vec3 x) { return mod289(((x*34.0)+1.0)*x); }
+            float snoise(vec2 v) {
+                const vec4 C = vec4(0.211324865405187, 0.366025403784439, -0.577350269189626, 0.024390243902439);
+                vec2 i  = floor(v + dot(v, C.yy) );
+                vec2 x0 = v -   i + dot(i, C.xx);
+                vec2 i1;
+                i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+                vec4 x12 = x0.xyxy + C.xxzz;
+                x12.xy -= i1;
+                i = mod289(i);
+                vec3 p = permute( permute( i.y + vec3(0.0, i1.y, 1.0 )) + i.x + vec3(0.0, i1.x, 1.0 ));
+                vec3 m = max(0.5 - vec3(dot(x0,x0), dot(x12.xy,x12.xy), dot(x12.zw,x12.zw)), 0.0);
+                m = m*m ;
+                m = m*m ;
+                vec3 x = 2.0 * fract(p * C.www) - 1.0;
+                vec3 h = abs(x) - 0.5;
+                vec3 ox = floor(x + 0.5);
+                vec3 a0 = x - ox;
+                m *= 1.79284291400159 - 0.85373472095314 * ( a0*a0 + h*h );
+                vec3 g;
+                g.x  = a0.x  * x0.x  + h.x  * x0.y;
+                g.yz = a0.yz * x12.xz + h.yz * x12.yw;
+                return 130.0 * dot(m, g);
+            }
+
+            void main() {
+                vec2 st = gl_FragCoord.xy / u_resolution.xy;
+                
+                // Adjust aspect ratio for math
+                vec2 uv = st;
+                uv.x *= u_resolution.x / u_resolution.y;
+
+                // Create the structural "fold" - a diagonal offset
+                float foldAngle = 0.8;
+                vec2 foldDir = vec2(cos(foldAngle), sin(foldAngle));
+                float foldDist = dot(uv, foldDir) - 0.5;
+                
+                // Animate the gradient slightly over time
+                float n = snoise(uv * 1.5 + u_time * 0.1) * 0.5;
+                
+                // Calculate gradient intensity based on position and fold
+                // Sharp transition at the fold
+                float intensity = smoothstep(-0.2, 0.8, foldDist + n * 0.5);
+                
+                // Add a deep shadow exactly at the fold line for depth
+                float shadow = 1.0 - smoothstep(0.0, 0.1, abs(foldDist + n * 0.2)) * 0.5;
+                intensity *= shadow;
+
+                // --- Color Palettes ---
+                // Night Palette (Reference)
+                vec3 n_color1 = vec3(0.02, 0.05, 0.16); // Deep Navy Void
+                vec3 n_color2 = vec3(0.00, 0.40, 0.85); // Vibrant Azure
+                vec3 n_color3 = vec3(0.56, 0.85, 0.71); // Luminous Mint
+
+                // Day Palette (Warm, Earthy complement)
+                vec3 d_color1 = vec3(0.96, 0.94, 0.90); // Alabaster Void
+                vec3 d_color2 = vec3(0.85, 0.48, 0.34); // Terracotta
+                vec3 d_color3 = vec3(0.55, 0.17, 0.10); // Deep Rust
+
+                // Mix colors based on intensity
+                vec3 nightColor = mix(n_color1, n_color2, intensity);
+                nightColor = mix(nightColor, n_color3, smoothstep(0.6, 1.0, intensity));
+
+                vec3 dayColor = mix(d_color1, d_color2, intensity);
+                dayColor = mix(dayColor, d_color3, smoothstep(0.6, 1.0, intensity));
+
+                // Interpolate between themes
+                vec3 finalColor = mix(nightColor, dayColor, u_theme_mix);
+
+                // --- Film Grain ---
+                // Generate high frequency noise
+                float grain = random(st * (u_time * 0.01 + 1.0));
+                
+                // Blend grain heavily as requested by the aesthetic
+                // Using overlay/soft-light math approximation for grain
+                float grainAmount = 0.12; 
+                finalColor += (grain - 0.5) * grainAmount;
+
+                gl_FragColor = vec4(finalColor, 1.0);
+            }
+        `;
+
+        const uniforms = {
+            u_time: { value: 0.0 },
+            u_resolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
+            u_theme_mix: { value: 0.0 } 
+        };
+
+        const material = new THREE.ShaderMaterial({
+            vertexShader,
+            fragmentShader,
+            uniforms
+        });
+
+        
+        const geometry = new THREE.PlaneGeometry(2, 2);
+        const mesh = new THREE.Mesh(geometry, material);
+        scene.add(mesh);
+
+        
+        const clock = new THREE.Clock();
+
+        function animate() {
+            requestAnimationFrame(animate);
+            uniforms.u_time.value = clock.getElapsedTime();
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        
+        window.addEventListener('resize', () => {
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            renderer.setSize(width, height);
+            uniforms.u_resolution.value.set(width, height);
+        });
+
+        
+        let isNightMode = true;
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        themeToggleBtn.addEventListener('click', () => {
+            isNightMode = !isNightMode;
+            
+            
+            themeToggleBtn.innerText = isNightMode ? 'Night Mode' : 'Day Mode';
+            
+            
+            if(isNightMode) {
+                body.classList.remove('theme-light');
+            } else {
+                body.classList.add('theme-light');
+            }
+
+            
+            gsap.to(uniforms.u_theme_mix, {
+                value: isNightMode ? 0.0 : 1.0,
+                duration: 2.0, 
+                ease: "power2.inOut"
+            });
+        });
+    </script>
+
+</body></html>

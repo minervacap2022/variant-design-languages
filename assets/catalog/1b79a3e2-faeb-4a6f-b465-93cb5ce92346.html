@@ -1,0 +1,453 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">Entity Simulator</title>
+    <style vid="5">
+        
+
+        :root {
+            --bg-color: #F2F2F2; 
+            --ink-color: #050505; 
+            --grid-line: 1px solid #050505;
+            --font-main: 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;
+            --radius-pill: 999px;
+            --radius-soft: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-color);
+            color: var(--ink-color);
+            font-family: var(--font-main);
+            overflow: hidden; 
+            overscroll-behavior: none;
+        }
+
+        
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            width: 100vw;
+            border: var(--grid-line); 
+            border-width: 0px; 
+        }
+
+        
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 16px;
+            border-bottom: var(--grid-line);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        
+        .viewport {
+            flex: 1; 
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-bottom: var(--grid-line);
+            overflow: hidden;
+        }
+
+        
+        .entity-wrapper {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .entity-shape {
+            width: 180px;
+            height: 180px;
+            background: radial-gradient(circle at 30% 30%, #333, #000);
+            border-radius: 45% 55% 40% 60% / 55% 45% 60% 40%; 
+            filter: url('#fur-filter'); 
+            animation: breathe 6s ease-in-out infinite alternate;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            transition: all 0.5s ease;
+        }
+
+        
+        .status-header {
+            position: absolute;
+            font-size: 14vw;
+            font-weight: 400;
+            letter-spacing: -0.04em;
+            line-height: 0.8;
+            text-align: center;
+            z-index: 1;
+            opacity: 1;
+            mix-blend-mode: exclusion; 
+            pointer-events: none;
+            width: 100%;
+            padding: 0 20px;
+        }
+
+        
+        .data-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-bottom: var(--grid-line);
+            height: 140px;
+        }
+
+        .data-cell {
+            padding: 16px;
+            border-right: var(--grid-line);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .data-cell:last-child {
+            border-right: none;
+        }
+
+        .data-label {
+            font-size: 11px;
+            font-weight: 500;
+            text-transform: lowercase; 
+        }
+
+        .data-value {
+            font-size: 32px;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+        }
+
+        .data-bar-track {
+            width: 100%;
+            height: 1px;
+            background: #ccc;
+            margin-top: 8px;
+        }
+        
+        .data-bar-fill {
+            height: 100%;
+            background: #000;
+            width: 50%;
+            transition: width 0.4s ease;
+        }
+
+        
+        .controls {
+            padding: 24px;
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            background: var(--bg-color);
+            
+        }
+
+        
+        .action-pill {
+            background: #000;
+            color: #fff;
+            border: none;
+            border-radius: var(--radius-pill);
+            padding: 14px 24px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.1s active, opacity 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-pill:active {
+            transform: scale(0.96);
+        }
+
+        .action-pill.disabled {
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        
+        .arrow-icon {
+            width: 10px;
+            height: 10px;
+            border-top: 1.5px solid #fff;
+            border-right: 1.5px solid #fff;
+            transform: rotate(45deg); 
+        }
+
+        
+        .feedback-toast {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            background: #fff;
+            border: 1px solid #000;
+            color: #000;
+            padding: 8px 16px;
+            border-radius: var(--radius-pill);
+            font-size: 12px;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        
+        .feedback-toast.visible {
+            transform: translateX(-50%) translateY(0px);
+            opacity: 1;
+        }
+
+        
+        @keyframes breathe {
+            0% { transform: scale(1) rotate(0deg); border-radius: 45% 55% 40% 60% / 55% 45% 60% 40%; }
+            50% { transform: scale(1.05) rotate(2deg); border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%; }
+            100% { transform: scale(1) rotate(-2deg); border-radius: 40% 60% 55% 45% / 45% 60% 40% 55%; }
+        }
+
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+
+        .shaking {
+            animation: shake 0.5s;
+        }
+
+        
+        .dead .entity-shape {
+            filter: grayscale(100%) contrast(200%);
+            background: #000;
+            width: 100px; 
+            height: 10px; 
+            border-radius: 2px;
+            animation: none;
+        }
+
+        .dead .status-header {
+            content: "deceased";
+        }
+    </style>
+</head>
+<body vid="6">
+
+    
+    <svg style="position: absolute; width: 0; height: 0;" vid="7">
+        <defs vid="8">
+            <filter id="fur-filter" vid="9">
+                
+                <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="3" result="noise" vid="10"></feTurbulence>
+                
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="20" vid="11"></feDisplacementMap>
+                
+                <feGaussianBlur stdDeviation="0.5" vid="12"></feGaussianBlur>
+            </filter>
+        </defs>
+    </svg>
+
+    <div class="app-container" vid="13">
+        
+        <div class="top-bar" vid="14">
+            <span vid="15">Entity-04</span>
+            <span id="clock" vid="16">00:00</span>
+        </div>
+
+        
+        <div class="viewport" id="scene" vid="17">
+            <div class="feedback-toast" id="toast" vid="18">interaction logged</div>
+            <h1 class="status-header" id="main-status" vid="19">waiting</h1>
+            
+            <div class="entity-wrapper" id="entity-wrapper" vid="20">
+                <div class="entity-shape" id="entity" vid="21"></div>
+            </div>
+        </div>
+
+        
+        <div class="data-grid" vid="22">
+            <div class="data-cell" vid="23">
+                <span class="data-label" vid="24">satiety index</span>
+                <div vid="25">
+                    <span class="data-value" id="hunger-val" vid="26">80%</span>
+                    <div class="data-bar-track" vid="27"><div class="data-bar-fill" id="hunger-bar" style="width: 80%" vid="28"></div></div>
+                </div>
+            </div>
+            <div class="data-cell" vid="29">
+                <span class="data-label" vid="30">dopamine level</span>
+                <div vid="31">
+                    <span class="data-value" id="mood-val" vid="32">100%</span>
+                    <div class="data-bar-track" vid="33"><div class="data-bar-fill" id="mood-bar" style="width: 100%" vid="34"></div></div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="controls" vid="35">
+            <button class="action-pill" onclick="interact('feed')" vid="36">
+                nourish
+                <div class="arrow-icon" vid="37"></div>
+            </button>
+            <button class="action-pill" onclick="interact('play')" vid="38">
+                stimulate
+                <div class="arrow-icon" vid="39"></div>
+            </button>
+            <button class="action-pill" onclick="interact('clean')" vid="40">
+                sanitize
+                <div class="arrow-icon" vid="41"></div>
+            </button>
+        </div>
+    </div>
+
+    <script vid="42">
+        
+        const state = {
+            hunger: 80, 
+            mood: 100, 
+            cleanliness: 100,
+            isDead: false
+        };
+
+        const elements = {
+            hungerVal: document.getElementById('hunger-val'),
+            hungerBar: document.getElementById('hunger-bar'),
+            moodVal: document.getElementById('mood-val'),
+            moodBar: document.getElementById('mood-bar'),
+            status: document.getElementById('main-status'),
+            entity: document.getElementById('entity'),
+            wrapper: document.getElementById('entity-wrapper'),
+            toast: document.getElementById('toast'),
+            clock: document.getElementById('clock')
+        };
+
+        
+        setInterval(() => {
+            const now = new Date();
+            elements.clock.innerText = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+        }, 1000);
+
+        
+        setInterval(() => {
+            if (state.isDead) return;
+
+            
+            state.hunger = Math.max(0, state.hunger - 1.5);
+            state.mood = Math.max(0, state.mood - 2);
+
+            checkLife();
+            updateUI();
+        }, 1000); 
+
+        function checkLife() {
+            if (state.hunger <= 0 || state.mood <= 0) {
+                state.isDead = true;
+                killEntity();
+            }
+        }
+
+        function killEntity() {
+            document.body.classList.add('dead');
+            elements.status.innerText = "deceased";
+            elements.entity.style.animation = "none";
+        }
+
+        function interact(type) {
+            if (state.isDead) return;
+
+            
+            elements.wrapper.classList.remove('shaking');
+            void elements.wrapper.offsetWidth; 
+            elements.wrapper.classList.add('shaking');
+
+            
+            showToast(type);
+
+            
+            if (type === 'feed') {
+                state.hunger = Math.min(100, state.hunger + 20);
+                elements.entity.style.transform = "scale(1.2)";
+                setTimeout(() => elements.entity.style.transform = "scale(1)", 200);
+            } else if (type === 'play') {
+                state.mood = Math.min(100, state.mood + 25);
+                state.hunger = Math.max(0, state.hunger - 5); 
+                elements.entity.style.transform = "rotate(180deg)";
+                setTimeout(() => elements.entity.style.transform = "rotate(0deg)", 500);
+            } else if (type === 'clean') {
+                
+                state.mood = Math.min(100, state.mood + 5);
+            }
+
+            updateUI();
+        }
+
+        function showToast(action) {
+            elements.toast.innerText = `action: ${action}`;
+            elements.toast.classList.add('visible');
+            setTimeout(() => {
+                elements.toast.classList.remove('visible');
+            }, 1000);
+        }
+
+        function updateUI() {
+            if (state.isDead) return;
+
+            
+            elements.hungerVal.innerText = Math.floor(state.hunger) + '%';
+            elements.moodVal.innerText = Math.floor(state.mood) + '%';
+
+            
+            elements.hungerBar.style.width = state.hunger + '%';
+            elements.moodBar.style.width = state.mood + '%';
+
+            
+            let statusText = "content";
+            if (state.hunger < 30) statusText = "starving";
+            else if (state.mood < 30) statusText = "depressed";
+            else if (state.hunger < 60) statusText = "hungry";
+            else if (state.mood > 90) statusText = "euphoric";
+            else statusText = "stable";
+
+            elements.status.innerText = statusText;
+
+            
+            
+            const lightness = 50 - (state.mood / 4); 
+            
+            
+            
+        }
+
+        
+        updateUI();
+
+    </script>
+
+</body></html>

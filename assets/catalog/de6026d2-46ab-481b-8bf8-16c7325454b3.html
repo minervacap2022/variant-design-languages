@@ -1,0 +1,278 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Hand-Drawn Icon Set</title>
+    <style vid="5">
+        :root {
+            
+            --bg-color: #E6E5E3; 
+            --ink-color: #1A1818; 
+            --accent-orange: #FF5A1F; 
+            --accent-blue: #A8D0E6; 
+            --accent-yellow: #E6D825; 
+            
+            
+            --grid-size: 64px; 
+            --icon-viewbox: 20; 
+            --stroke-width: 1.5px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: var(--bg-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', sans-serif; 
+            color: var(--ink-color);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        
+        .specs {
+            margin-top: 48px;
+            font-size: 14px;
+            opacity: 0.6;
+            letter-spacing: 0.5px;
+            font-family: monospace;
+            text-align: center;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 48px;
+            padding: 48px;
+        }
+
+        
+        .icon-item {
+            width: var(--grid-size);
+            height: var(--grid-size);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .icon-item:hover {
+            transform: scale(1.1);
+        }
+
+        
+        svg {
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: var(--ink-color);
+            stroke-width: var(--stroke-width);
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            overflow: visible;
+        }
+
+        
+
+        
+        .icon-bag:hover .bag-body {
+            animation: swing 0.6s ease-in-out infinite alternate;
+            transform-origin: 10px 6px;
+        }
+        @keyframes swing {
+            0% { transform: rotate(-5deg); }
+            100% { transform: rotate(5deg); }
+        }
+
+        
+        .icon-burger:hover .top-bun { animation: hop 0.6s infinite 0s; }
+        .icon-burger:hover .lettuce { animation: hop 0.6s infinite 0.1s; }
+        .icon-burger:hover .patty { animation: hop 0.6s infinite 0.2s; }
+        .icon-burger:hover .bot-bun { animation: hop 0.6s infinite 0.3s; }
+        @keyframes hop {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-2px); }
+        }
+
+        
+        .icon-user:hover .eyes {
+            animation: blink 2s infinite;
+            transform-origin: center;
+        }
+        .icon-user:hover .head {
+            animation: jiggle 0.4s infinite;
+        }
+        @keyframes blink {
+            0%, 90%, 100% { transform: scaleY(1); }
+            95% { transform: scaleY(0.1); }
+        }
+        @keyframes jiggle {
+            0% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+            100% { transform: rotate(-3deg); }
+        }
+
+        
+        .icon-search:hover .glass {
+            animation: scan 1.5s ease-in-out infinite;
+        }
+        @keyframes scan {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(-2px, 2px) rotate(-10deg); }
+            75% { transform: translate(2px, -2px) rotate(10deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+
+        
+        .icon-heart:hover path {
+            animation: heartbeat 0.8s cubic-bezier(0.18, 0.89, 0.32, 1.28) infinite;
+            fill: var(--accent-orange); 
+            stroke: var(--accent-orange);
+        }
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+            60% { transform: scale(1); }
+        }
+
+        
+        .icon-settings:hover path {
+            animation: spin-wonky 2s linear infinite;
+            transform-origin: 10px 10px;
+        }
+        @keyframes spin-wonky {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        
+        .icon-star:hover path {
+            animation: rock 1s ease-in-out infinite;
+            transform-origin: 10px 11px; 
+            stroke: var(--accent-yellow);
+        }
+        @keyframes rock {
+            0% { transform: rotate(-15deg) scale(1); }
+            50% { transform: rotate(15deg) scale(1.2); }
+            100% { transform: rotate(-15deg) scale(1); }
+        }
+
+        
+        .icon-edit:hover .pencil {
+            animation: write 0.8s infinite;
+        }
+        @keyframes write {
+            0% { transform: translate(0,0); }
+            25% { transform: translate(1px, -1px); }
+            50% { transform: translate(2px, 0); }
+            75% { transform: translate(1px, 1px); }
+            100% { transform: translate(0,0); }
+        }
+
+    </style>
+</head>
+<body vid="6">
+
+    <div class="grid" vid="7">
+        
+        <div class="icon-item icon-bag" title="Shop" vid="8">
+            <svg viewBox="0 0 20 20" vid="9">
+                
+                <path class="bag-body" d="M3.5,6.5 C3.2,6.5 3,6.8 3.1,7.2 L4.2,16.5 C4.3,17.5 4.8,18.5 6,18.5 L14,18.5 C15.2,18.5 15.7,17.5 15.8,16.5 L16.9,7.2 C17,6.8 16.8,6.5 16.5,6.5 L3.5,6.5 Z" vid="10"></path>
+                
+                <path class="handle" d="M7,6.5 L7,4.5 C7,3 8,2 10,2 C12,2 13,3 13,4.5 L13,6.5" vid="11"></path>
+            </svg>
+        </div>
+
+        
+        <div class="icon-item icon-burger" title="Menu" vid="12">
+            <svg viewBox="0 0 20 20" vid="13">
+                
+                <path class="top-bun" d="M3,5 C3,4 4,3 10,3 C16,3 17,4 17,5" vid="14"></path>
+                <path class="lettuce" d="M3,9 C4,8.5 5,9.5 6,9 C7,8.5 8,9.5 9,9 C10,8.5 11,9.5 12,9 C13,8.5 14,9.5 15,9 C16,8.5 17,9 17,9" vid="15"></path>
+                <path class="patty" d="M3,13 L17,13" vid="16"></path>
+                <path class="bot-bun" d="M4,16 L16,16" vid="17"></path>
+            </svg>
+        </div>
+
+        
+        <div class="icon-item icon-user" title="Profile" vid="18">
+            <svg viewBox="0 0 20 20" vid="19">
+                
+                <path class="head" d="M10,2 C6,2 3,5 3.5,10 C4,15 5,18 10,18 C15,18 16,15 16.5,10 C17,5 14,2 10,2 Z" vid="20"></path>
+                
+                <g class="eyes" vid="21">
+                    <path d="M7.5,9 L7.5,9.1" stroke-width="2.5" vid="22"></path> 
+                    <path d="M12.5,9 L12.5,9.1" stroke-width="2.5" vid="23"></path>
+                </g>
+                
+                <path class="mouth" d="M8,13 C9,14 11,14 12,13" vid="24"></path>
+            </svg>
+        </div>
+
+        
+        <div class="icon-item icon-search" title="Search" vid="25">
+            <svg viewBox="0 0 20 20" vid="26">
+                <g class="glass" vid="27">
+                    
+                    <path d="M8.5,3.5 C5,3.5 2.5,6 2.5,9.5 C2.5,13 5,15.5 8.5,15.5 C12,15.5 14.5,13 14.5,9.5 C14.5,6 12,3.5 8.5,3.5 Z" vid="28"></path>
+                    
+                    <path d="M13,14 L17.5,18.5" vid="29"></path>
+                </g>
+            </svg>
+        </div>
+
+        
+        <div class="icon-item icon-heart" title="Likes" vid="30">
+            <svg viewBox="0 0 20 20" vid="31">
+                
+                <path d="M10,17.5 C10,17.5 3,13 3,8 C3,5 5,3 7.5,3 C9,3 10,4 10,4 C10,4 11,3 12.5,3 C15,3 17,5 17,8 C17,13 10,17.5 10,17.5 Z" vid="32"></path>
+            </svg>
+        </div>
+
+        
+        <div class="icon-item icon-settings" title="Settings" vid="33">
+            <svg viewBox="0 0 20 20" vid="34">
+                
+                <path d="M10,6 L10,3 M13,7 L15,4 M14,10 L17,10 M13,13 L15,16 M10,14 L10,17 M7,13 L5,16 M6,10 L3,10 M7,7 L5,4 M10,10 M10,8 C11.1,8 12,8.9 12,10 C12,11.1 11.1,12 10,12 C8.9,12 8,11.1 8,10 C8,8.9 8.9,8 10,8 Z" vid="35"></path>
+            </svg>
+        </div>
+
+        
+        <div class="icon-item icon-star" title="Favorites" vid="36">
+            <svg viewBox="0 0 20 20" vid="37">
+                
+                <path d="M10,2 L12,7 L17.5,7.5 L13.5,11.5 L14.5,17 L10,14.5 L5.5,17 L6.5,11.5 L2.5,7.5 L8,7 L10,2 Z" vid="38"></path>
+            </svg>
+        </div>
+
+        
+        <div class="icon-item icon-edit" title="Edit" vid="39">
+            <svg viewBox="0 0 20 20" vid="40">
+                <g class="pencil" vid="41">
+                    <path d="M13.5,3.5 L16.5,6.5 L7,16 L3,17 L4,13 L13.5,3.5 Z" vid="42"></path>
+                    <path d="M11.5,5.5 L14.5,8.5" vid="43"></path>
+                </g>
+                
+                <path d="M3,19 C5,18.5 7,19.5 9,19" stroke-width="1" opacity="0.5" vid="44"></path>
+            </svg>
+        </div>
+    </div>
+
+    <div class="specs" vid="45">
+        kallvo_icons_v1 // 20x20 // 1.5px stroke
+    </div>
+
+
+</body></html>

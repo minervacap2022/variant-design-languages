@@ -1,0 +1,406 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">The Modern Renaissance - Thesis</title>
+    <style vid="5">
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Manrope:wght@300;400;500&display=swap');
+
+        :root {
+            --bg: #0A1128;
+            --text-main: #F4F4F5;
+            --text-muted: #A0AABF;
+            --accent-blue: #3A6EA5; 
+            --space-unit: max(2vw, 20px);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Manrope', sans-serif;
+            overflow-x: hidden;
+            width: 100vw;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.15;
+        }
+
+        .ui-layer {
+            position: relative;
+            z-index: 10;
+            padding: calc(var(--space-unit) * 2);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-weight: 500;
+            position: sticky;
+            top: calc(var(--space-unit) * 2);
+            z-index: 20;
+            mix-blend-mode: difference;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+            text-transform: none;
+            font-style: italic;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: calc(var(--space-unit) * 2);
+            color: #fff;
+        }
+
+        .nav-link {
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            padding-bottom: 4px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: currentColor;
+            transform: translateX(-101%);
+            transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .nav-link:hover::after {
+            transform: translateX(0);
+        }
+
+        main {
+            flex-grow: 1;
+            display: grid;
+            grid-template-columns: 2fr 5fr 2fr;
+            gap: calc(var(--space-unit) * 2);
+            margin-top: 15vh;
+            padding-bottom: 20vh;
+        }
+
+        .thesis-meta {
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .thesis-meta-item span {
+            display: block;
+            margin-bottom: 4px;
+            color: var(--accent-blue);
+        }
+
+        .thesis-content {
+            max-width: 800px;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 4vw, 4.5rem);
+            font-weight: 400;
+            line-height: 1.1;
+            letter-spacing: -0.01em;
+            margin-bottom: calc(var(--space-unit) * 3);
+            color: var(--text-main);
+        }
+
+        .manifesto-body p {
+            font-size: clamp(1rem, 1.2vw, 1.3rem);
+            line-height: 1.8;
+            color: var(--text-muted);
+            margin-bottom: 2em;
+        }
+
+        .manifesto-body p:first-of-type::first-letter {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4em;
+            line-height: 0.8;
+            float: left;
+            margin-right: 0.1em;
+            color: var(--accent-blue);
+        }
+
+        blockquote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.8rem, 2.5vw, 2.8rem);
+            font-style: italic;
+            font-weight: 300;
+            line-height: 1.3;
+            color: var(--text-main);
+            margin: 3em 0;
+            padding-left: 1em;
+            border-left: 2px solid var(--accent-blue);
+            position: relative;
+        }
+
+        blockquote::before {
+            content: '“';
+            position: absolute;
+            left: -0.2em;
+            top: -0.1em;
+            font-size: 3rem;
+            color: var(--accent-blue);
+            opacity: 0.2;
+        }
+
+        .glitch-hover:hover {
+            animation: text-glitch 0.3s cubic-bezier(.25, .46, .45, .94) both infinite;
+            color: var(--accent-blue);
+        }
+
+        @keyframes text-glitch {
+            0% { transform: translate(0) }
+            20% { transform: translate(-2px, 1px) }
+            40% { transform: translate(-1px, -1px) }
+            60% { transform: translate(2px, 1px) }
+            80% { transform: translate(1px, -1px) }
+            100% { transform: translate(0) }
+        }
+
+        @media (max-width: 1024px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+            .thesis-meta {
+                flex-direction: row;
+                flex-wrap: wrap;
+                margin-bottom: 2em;
+            }
+        }
+    </style>
+</head>
+<body vid="6">
+
+    <div id="canvas-container" vid="7"></div>
+
+    <div class="ui-layer" vid="8">
+        <header vid="9">
+            <a href="#" class="logo" vid="10">TMR.</a>
+            <div class="nav-links" vid="11">
+                <span class="nav-link" vid="12">Thesis</span>
+                <span class="nav-link" vid="13">Exhibition</span>
+                <span class="nav-link glitch-hover" vid="14">Enter</span>
+            </div>
+        </header>
+
+        <main vid="15">
+            <div class="thesis-meta" vid="16">
+                <div class="thesis-meta-item" vid="17">
+                    <span vid="18">Published</span>
+                    2024
+                </div>
+                <div class="thesis-meta-item" vid="19">
+                    <span vid="20">Volume</span>
+                    I
+                </div>
+                <div class="thesis-meta-item" vid="21">
+                    <span vid="22">Subject</span>
+                    Digital Humanism
+                </div>
+            </div>
+
+            <div class="thesis-content" vid="23">
+                <h1 vid="24">The Convergence of Silicon and Soul: A Manifesto for Digital Humanism</h1>
+                
+                <div class="manifesto-body" vid="25">
+                    <p vid="26">In the relentless acceleration of the digital age, we find ourselves at an unprecedented crossroads. The tools we have forged are no longer mere extensions of our hands; they are extensions of our cognition, our creativity, and increasingly, our societal fabric. The Modern Renaissance is not a retreat into the past, but a bold synthesis of human intuition and algorithmic precision.</p>
+
+                    <p vid="27">For too long, the narrative of technological progress has been one of human displacement. The machine as the inevitable usurper of human endeavor. We propose a radical counter-narrative: technology as a canvas for a new era of human expression. We must shift our paradigm from human-computer interaction to human-computer collaboration.</p>
+
+                    <blockquote vid="28">
+                        The algorithm is not the artist; it is the brush. The masterpiece remains human.
+                    </blockquote>
+
+                    <p vid="29">Digital Humanism demands that we embed our values, our ethics, and our emotional intelligence into the very code we write. It is an insistence that as our systems become more autonomous, they must also become more empathetic. We are not building replacements; we are crafting partners.</p>
+
+                    <p vid="30">This is a call to arms for creators, technologists, and philosophers alike. We must architect digital spaces that foster connection rather than isolation, spaces that amplify our highest virtues rather than exploiting our deepest vulnerabilities. The code we deploy today is the cultural heritage of tomorrow.</p>
+
+                    <blockquote vid="31">
+                        We must reclaim the digital landscape as a profoundly human frontier, where the binary code dances to the rhythm of the human heart.
+                    </blockquote>
+
+                    <p vid="32">The Modern Renaissance will not be characterized by a rejection of technology, but by a masterful curation of its potential. It is a commitment to building a future where innovation serves the human spirit, ensuring that in our quest to build the ultimate machines, we do not forget what it means to be fundamentally human.</p>
+                </div>
+            </div>
+            
+            <div vid="33"></div> 
+        </main>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" vid="34"></script>
+    <script vid="35">
+        const container = document.getElementById('canvas-container');
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x0A1128, 0.02);
+
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.z = 30;
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
+
+        const noiseShader = `
+            vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+            vec4 mod289(vec4 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+            vec4 permute(vec4 x) { return mod289(((x*34.0)+1.0)*x); }
+            vec4 taylorInvSqrt(vec4 r) { return 1.79284291400159 - 0.85373472095314 * r; }
+            float snoise(vec3 v) {
+                const vec2  C = vec2(1.0/6.0, 1.0/3.0) ;
+                const vec4  D = vec4(0.0, 0.5, 1.0, 2.0);
+                vec3 i  = floor(v + dot(v, C.yyy) );
+                vec3 x0 = v - i + dot(i, C.xxx) ;
+                vec3 g = step(x0.yzx, x0.xyz);
+                vec3 l = 1.0 - g;
+                vec3 i1 = min( g.xyz, l.zxy );
+                vec3 i2 = max( g.xyz, l.zxy );
+                vec3 x1 = x0 - i1 + C.xxx;
+                vec3 x2 = x0 - i2 + C.yyy;
+                vec3 x3 = x0 - D.yyy;
+                i = mod289(i);
+                vec4 p = permute( permute( permute( i.z + vec4(0.0, i1.z, i2.z, 1.0 )) + i.y + vec4(0.0, i1.y, i2.y, 1.0 )) + i.x + vec4(0.0, i1.x, i2.x, 1.0 ));
+                float n_ = 0.142857142857;
+                vec3  ns = n_ * D.wyz - D.xzx;
+                vec4 j = p - 49.0 * floor(p * ns.z * ns.z);
+                vec4 x_ = floor(j * ns.z);
+                vec4 y_ = floor(j - 7.0 * x_ );
+                vec4 x = x_ *ns.x + ns.yyyy;
+                vec4 y = y_ *ns.x + ns.yyyy;
+                vec4 h = 1.0 - abs(x) - abs(y);
+                vec4 b0 = vec4( x.xy, y.xy );
+                vec4 b1 = vec4( x.zw, y.zw );
+                vec4 s0 = floor(b0)*2.0 + 1.0;
+                vec4 s1 = floor(b1)*2.0 + 1.0;
+                vec4 sh = -step(h, vec4(0.0));
+                vec4 a0 = b0.xzyw + s0.xzyw*sh.xxyy ;
+                vec4 a1 = b1.xzyw + s1.xzyw*sh.zzww ;
+                vec3 p0 = vec3(a0.xy,h.x);
+                vec3 p1 = vec3(a0.zw,h.y);
+                vec3 p2 = vec3(a1.xy,h.z);
+                vec3 p3 = vec3(a1.zw,h.w);
+                vec4 norm = taylorInvSqrt(vec4(dot(p0,p0), dot(p1,p1), dot(p2, p2), dot(p3,p3)));
+                p0 *= norm.x;
+                p1 *= norm.y;
+                p2 *= norm.z;
+                p3 *= norm.w;
+                vec4 m = max(0.6 - vec4(dot(x0,x0), dot(x1,x1), dot(x2,x2), dot(x3,x3)), 0.0);
+                m = m * m;
+                return 42.0 * dot( m*m, vec4( dot(p0,x0), dot(p1,x1), dot(p2,x2), dot(p3,x3) ) );
+            }
+        `;
+
+        const vertexShader = `
+            ${noiseShader}
+            uniform float uTime;
+            varying float vNoise;
+            
+            void main() {
+                float noise = snoise(vec3(position.x * 0.1, position.y * 0.1, position.z * 0.1 + uTime * 0.05));
+                vNoise = noise;
+                vec3 newPosition = position + normal * (noise * 3.0);
+                vec4 mvPosition = modelViewMatrix * vec4(newPosition, 1.0);
+                gl_PointSize = (8.0 * (1.0 + noise)) * (10.0 / -mvPosition.z);
+                gl_Position = projectionMatrix * mvPosition;
+            }
+        `;
+
+        const fragmentShader = `
+            varying float vNoise;
+            
+            void main() {
+                vec2 xy = gl_PointCoord.xy - vec2(0.5);
+                float ll = length(xy);
+                if (ll > 0.5) discard;
+
+                vec3 colorMain = vec3(0.5, 0.7, 1.0);
+                vec3 colorShadow = vec3(0.2, 0.3, 0.6);
+                
+                vec3 finalColor = mix(colorShadow, colorMain, vNoise + 0.5);
+                
+                float alpha = (0.5 - ll) * 2.0;
+                alpha *= smoothstep(-1.0, 0.5, vNoise);
+
+                gl_FragColor = vec4(finalColor, alpha * 0.6);
+            }
+        `;
+
+        const geometry = new THREE.TorusGeometry(8, 3, 200, 100);
+        
+        const material = new THREE.ShaderMaterial({
+            vertexShader: vertexShader,
+            fragmentShader: fragmentShader,
+            uniforms: {
+                uTime: { value: 0.0 }
+            },
+            transparent: true,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending
+        });
+
+        const pointCloud = new THREE.Points(geometry, material);
+        scene.add(pointCloud);
+
+        const clock = new THREE.Clock();
+        
+        function animate() {
+            requestAnimationFrame(animate);
+            const elapsedTime = clock.getElapsedTime();
+            
+            material.uniforms.uTime.value = elapsedTime * 0.3;
+            pointCloud.rotation.y = elapsedTime * 0.05;
+            pointCloud.rotation.x = elapsedTime * 0.02;
+
+            renderer.render(scene, camera);
+        }
+
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+
+</body></html>

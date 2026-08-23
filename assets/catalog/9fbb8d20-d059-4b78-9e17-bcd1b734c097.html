@@ -1,0 +1,430 @@
+<html lang="en" vid="0"><head vid="1">
+<meta charset="UTF-8" vid="2">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+<title vid="4">AI Japanese Mentor &amp; Vision</title>
+<style vid="5">
+  @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap');
+
+  :root {
+    --bg-color: #E6E8E6; 
+    --black: #000000;
+    --orange: #FF4D00; 
+    --neon: #CCFF00; 
+    --font-serif: 'Instrument Serif', serif;
+    --font-sans: 'Inter', sans-serif;
+    --border: 1px solid var(--black);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #222; 
+    display: flex;
+    justify-content: center;
+    font-family: var(--font-sans);
+    color: var(--black);
+    line-height: 1.2;
+  }
+
+  
+  #app {
+    background-color: var(--bg-color);
+    width: 100%;
+    max-width: 480px;
+    min-height: 100vh;
+    border-left: var(--border);
+    border-right: var(--border);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  
+  .grid-row {
+    border-bottom: var(--border);
+    position: relative;
+  }
+
+  .grid-row:last-child {
+    border-bottom: none;
+  }
+
+  
+  .serif-display {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  .sans-ui {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+  }
+
+  .heavy-underline {
+    border-bottom: 2px solid var(--black);
+    padding-bottom: 2px;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .arrow-link::after {
+    content: " \2192"; 
+  }
+
+  
+  header {
+    display: flex;
+    height: 48px;
+    border-bottom: var(--border);
+  }
+
+  .header-left {
+    flex: 1;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    border-right: var(--border);
+    font-weight: 600;
+  }
+
+  .header-right {
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .icon-sun {
+    width: 14px;
+    height: 14px;
+    background: currentColor;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  }
+
+  
+  .section-label {
+    padding: 8px 16px;
+    border-bottom: var(--border);
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .section-label .asterisk {
+    font-size: 1.5rem;
+    line-height: 0.5;
+    margin-top: 4px;
+  }
+
+  
+  .input-area {
+    padding: 16px;
+    background-color: var(--bg-color);
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 120px;
+    background: transparent;
+    border: none;
+    resize: vertical;
+    font-family: var(--font-sans);
+    font-size: 1.25rem;
+    color: var(--black);
+    outline: none;
+    line-height: 1.4;
+  }
+
+  textarea::placeholder {
+    color: rgba(0, 0, 0, 0.4);
+  }
+
+  
+  .analysis-area {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .analysis-content {
+    padding: 24px 16px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+
+  .correction-diff {
+    margin-bottom: 16px;
+  }
+
+  .word-wrong {
+    text-decoration: line-through;
+    color: rgba(0,0,0,0.5);
+    margin-right: 4px;
+  }
+
+  .word-correct {
+    background-color: var(--neon);
+    padding: 0 4px;
+    font-weight: 600;
+    color: var(--black);
+    display: inline-block;
+    border: var(--border);
+    transform: rotate(-1deg); 
+  }
+
+  .mentor-note {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    color: var(--black);
+    margin-top: 16px;
+    padding-left: 12px;
+    border-left: 2px solid var(--black);
+    font-style: italic;
+  }
+
+  
+  .prompt-area {
+    background-color: var(--orange); 
+    color: var(--black);
+  }
+
+  .prompt-label {
+    padding: 8px 16px;
+    border-bottom: var(--border);
+    font-weight: 600;
+  }
+
+  .prompt-content {
+    padding: 24px 16px;
+  }
+
+  .prompt-text {
+    font-family: var(--font-serif);
+    font-size: 2.2rem;
+    line-height: 1;
+    margin-bottom: 16px;
+    word-break: break-word;
+  }
+
+  .prompt-params {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .param-tag {
+    border: var(--border);
+    padding: 4px 8px;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    background: var(--bg-color);
+  }
+
+  
+  .image-output {
+    background-color: var(--bg-color);
+  }
+
+  .image-container {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-bottom: var(--border);
+    position: relative;
+    overflow: hidden;
+    background-color: #ccc;
+  }
+
+  .image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%) contrast(120%); 
+  }
+
+  
+  .starburst-accent {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    width: 120px;
+    height: 120px;
+    background-color: var(--neon);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    border: var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(15deg);
+    z-index: 10;
+  }
+
+  .starburst-accent::after {
+    content: '';
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: 1px solid var(--black);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  }
+
+  
+  .action-footer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background-color: var(--bg-color);
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    border-top: var(--border);
+  }
+
+  .btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    padding: 16px;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-align: center;
+    color: var(--black);
+  }
+
+  .btn-primary {
+    background-color: var(--black);
+    color: var(--bg-color);
+  }
+
+  .btn-secondary {
+    border-right: var(--border);
+  }
+
+  .btn:active {
+    background-color: var(--neon);
+    color: var(--black);
+  }
+
+</style>
+</head>
+<body vid="6">
+
+<div id="app" vid="7">
+  
+  
+  <header vid="8">
+    <div class="header-left sans-ui" vid="9">
+      Sensei Vision
+    </div>
+    <div class="header-right sans-ui" vid="10">
+      <div class="icon-sun" vid="11"></div>
+      AI Active
+    </div>
+  </header>
+
+  
+  <div class="grid-row" vid="12">
+    <div class="section-label sans-ui" vid="13">
+      <span vid="14">Input <span class="arrow-link" vid="15"></span></span>
+      <span class="asterisk" vid="16">✴</span>
+    </div>
+    <div class="input-area" vid="17">
+      <textarea placeholder="Type your idea in Japanese..." vid="18"></textarea>
+    </div>
+  </div>
+
+  
+  <div class="grid-row" vid="19">
+    <div class="section-label sans-ui" vid="20">
+      <span vid="21">Mentor Analysis</span>
+    </div>
+    <div class="analysis-content" vid="22">
+      <div class="correction-diff sans-ui" vid="23">
+        <span class="word-wrong" vid="24">静かな森で</span>
+        <span class="word-correct" vid="25">静寂な森の中で</span>、
+        <span class="word-wrong" vid="26">光が</span>
+        <span class="word-correct" vid="27">木漏れ日が</span>
+        差し込んでいる。
+      </div>
+      <div class="mentor-note" vid="28">
+        "Komorebi" (木漏れ日) specifically captures the beautiful interplay of sunlight filtering through leaves, making your prompt much more poetic and descriptive for the AI.
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="grid-row prompt-area" vid="29">
+    <div class="prompt-label sans-ui" vid="30">
+      Generated Prompt <span class="arrow-link" vid="31"></span>
+    </div>
+    <div class="prompt-content" vid="32">
+      <div class="prompt-text" vid="33">
+        <span class="heavy-underline" vid="34">A serene forest</span> 
+        <span class="heavy-underline" vid="35">illuminated by komorebi.</span>
+      </div>
+      <div class="prompt-params" vid="36">
+        <span class="param-tag" vid="37">--ar 4:5</span>
+        <span class="param-tag" vid="38">--style raw</span>
+        <span class="param-tag" vid="39">--v 6.0</span>
+      </div>
+    </div>
+  </div>
+
+  
+  <div class="grid-row image-output" vid="40">
+    <div class="section-label sans-ui" vid="41">
+      <span vid="42">Vision Output <span class="arrow-link" vid="43"></span></span>
+    </div>
+    <div class="image-container" vid="44">
+      
+      <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?ixlib=rb-4.0.3&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Forest sunlight" vid="45">
+      
+      
+      <div class="starburst-accent" vid="46"></div>
+    </div>
+    <div class="section-label sans-ui" style="border-top: 1px solid #000; border-bottom: none;" vid="47">
+      <span vid="48">Seed: 8472910</span>
+      <span style="font-weight: 600;" vid="49">Download High-Res</span>
+    </div>
+  </div>
+
+  
+  <div class="action-footer" vid="50">
+    <button class="btn btn-secondary" vid="51">Refine Text</button>
+    <button class="btn btn-primary" vid="52">Generate Vision</button>
+  </div>
+
+</div>
+
+<script vid="53">
+  
+  const generateBtn = document.querySelector('.btn-primary');
+  const textarea = document.querySelector('textarea');
+  
+  
+  textarea.value = "静かな森で光が差し込んでいる。";
+
+  generateBtn.addEventListener('mousedown', () => {
+    generateBtn.style.backgroundColor = 'var(--orange)';
+    generateBtn.style.color = 'var(--black)';
+  });
+  
+  generateBtn.addEventListener('mouseup', () => {
+    generateBtn.style.backgroundColor = 'var(--black)';
+    generateBtn.style.color = 'var(--bg-color)';
+  });
+</script>
+
+</body></html>

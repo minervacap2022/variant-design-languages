@@ -1,0 +1,542 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Global Credit Flows</title>
+    <style vid="5">
+        :root {
+            --red: #ff3b30;
+            --black: #0a0a0c;
+            --white: #f4f4f4;
+            --font-display: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            --font-body: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            --hairline: 1px solid var(--black);
+            --hairline-light: 1px solid rgba(255, 255, 255, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            background-color: var(--black);
+            color: var(--white);
+            font-family: var(--font-body);
+            overflow: hidden; 
+        }
+
+        .layout-grid {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        
+        .pane-left {
+            position: relative;
+            width: 50vw;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 2rem;
+        }
+
+        #webgl-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            background: radial-gradient(circle at center, #111116 0%, #050505 100%);
+        }
+
+        .left-overlay {
+            position: relative;
+            z-index: 10;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            pointer-events: none; 
+        }
+
+        .top-corners {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+        }
+
+        .hero-title {
+            font-size: clamp(4rem, 8vw, 9rem);
+            font-weight: 500;
+            line-height: 0.85;
+            letter-spacing: -0.04em;
+            margin-top: 2rem;
+            max-width: 90%;
+            text-wrap: balance;
+        }
+
+        .metadata-row {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: var(--hairline-light);
+        }
+
+        .pill {
+            border: var(--hairline-light);
+            border-radius: 999px;
+            padding: 0.3rem 0.8rem;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            backdrop-filter: blur(4px);
+        }
+
+        .pill-group {
+            display: flex;
+            gap: 0.25rem;
+        }
+
+        .pill.solid {
+            background: var(--white);
+            color: var(--black);
+            font-weight: 600;
+        }
+
+        .x-box {
+            width: 32px;
+            height: 20px;
+            border: var(--hairline-light);
+            position: relative;
+            margin-left: auto;
+        }
+        .x-box::before, .x-box::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-top: var(--hairline-light);
+            transform-origin: center;
+        }
+        .x-box::before { transform: translateY(9px) rotate(32deg); width: 120%; left: -10%; }
+        .x-box::after { transform: translateY(9px) rotate(-32deg); width: 120%; left: -10%; }
+
+        .footer-corners {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.7rem;
+            color: rgba(255,255,255,0.6);
+        }
+
+        
+        .pane-right {
+            width: 50vw;
+            height: 100vh;
+            background-color: var(--red);
+            color: var(--black);
+            display: flex;
+            flex-direction: column;
+            border-left: var(--hairline);
+        }
+
+        .right-header {
+            display: flex;
+            justify-content: space-between;
+            padding: 2rem 2rem 1rem 2rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border-bottom: var(--hairline);
+        }
+
+        .right-content {
+            flex: 1;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 1fr;
+            grid-template-rows: auto 1fr;
+            gap: 2rem;
+            overflow-y: auto;
+        }
+
+        .lead-paragraph {
+            font-size: 1.25rem;
+            line-height: 1.3;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            max-width: 90%;
+        }
+
+        .data-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            border-top: var(--hairline);
+            margin-top: 1rem;
+        }
+
+        .data-column {
+            padding-top: 2rem;
+        }
+
+        .data-column:first-child {
+            padding-right: 2rem;
+            border-right: var(--hairline);
+        }
+
+        .data-column:last-child {
+            padding-left: 2rem;
+        }
+
+        .flow-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .flow-marker {
+            width: 20px;
+            height: 20px;
+            background-color: var(--black);
+            color: var(--red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-top: 0.2rem;
+        }
+
+        .flow-text {
+            font-size: 0.85rem;
+            line-height: 1.4;
+        }
+
+        .flow-label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        .abstract-data-vis {
+            width: 100%;
+            height: 300px;
+            background: var(--black);
+            position: relative;
+            overflow: hidden;
+            mix-blend-mode: multiply; 
+        }
+
+        
+        .abstract-data-vis::before {
+            content: "101001010 0101010 110101 01010010 10101010 010101 101001010 0101010 110101 01010010 10101010 010101 101001010 0101010 110101 01010010 10101010 010101 101001010 0101010 110101 01010010 10101010 010101";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            color: var(--red);
+            font-family: monospace;
+            font-size: 0.5rem;
+            line-height: 0.8;
+            word-break: break-all;
+            opacity: 0.8;
+            padding: 1rem;
+        }
+
+        .vis-overlay {
+            position: absolute;
+            bottom: 1rem;
+            left: 1rem;
+            color: var(--white);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            font-weight: bold;
+            z-index: 2;
+        }
+
+        .right-footer {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 2rem;
+            font-size: 0.8rem;
+            border-top: var(--hairline);
+            font-weight: 500;
+        }
+
+        @media (max-width: 1024px) {
+            .layout-grid { flex-direction: column; height: auto; }
+            .pane-left, .pane-right { width: 100vw; min-height: 100vh; }
+            .pane-right { border-left: none; border-top: var(--hairline); }
+            .data-grid { grid-template-columns: 1fr; }
+            .data-column:first-child { border-right: none; padding-right: 0; border-bottom: var(--hairline); padding-bottom: 2rem; }
+            .data-column:last-child { padding-left: 0; }
+        }
+    </style>
+</head>
+<body vid="6">
+
+    <div class="layout-grid" vid="7">
+        
+        
+        <div class="pane-left" vid="8">
+            <div id="webgl-container" vid="9"></div>
+            
+            <div class="left-overlay" vid="10">
+                <div class="top-corners" vid="11">
+                    <span vid="12">21</span>
+                    <span vid="13">22</span>
+                </div>
+
+                <h1 class="hero-title" vid="14">The architecture<br vid="15">of cross-border<br vid="16">private credit</h1>
+
+                <div vid="17">
+                    <div class="metadata-row" vid="18">
+                        <div class="pill-group" vid="19">
+                            <span class="pill solid" vid="20">LND</span>
+                            <span class="pill" vid="21">NYK</span>
+                            <span class="pill" vid="22">SGP</span>
+                            <span class="pill" vid="23">DXB</span>
+                        </div>
+                        <span class="pill" vid="24">Q4 MACRO REPORT</span>
+                        <span class="pill" vid="25">AUM $84.2B</span>
+                        <span class="pill" style="border: none; padding-left: 0;" vid="26">MACRO PRESENTED BY<br vid="27">SYSTEMATIC QUANT TEAM</span>
+                        <div class="x-box" vid="28"></div>
+                    </div>
+                    
+                    <div class="footer-corners" vid="29">
+                        <span vid="30">Global Liquidity</span>
+                        <span vid="31">Archival Systems</span>
+                        <span vid="32">Institutional</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="pane-right" vid="33">
+            <div class="right-header" vid="34">
+                <span vid="35">Credit Markets</span>
+                <span vid="36">By System Director</span>
+                <span vid="37">15 February 2024</span>
+            </div>
+
+            <div class="right-content" vid="38">
+                <div class="lead-paragraph" vid="39">
+                    Having shifted from traditional syndicated structures in the early 2010s, bespoke private credit routing became a major fixture in trans-Atlantic liquidity, moving capital between primary nodes (London, New York) and emerging hubs (Singapore, Dubai) outside the purview of conventional clearing houses.
+                </div>
+
+                <div class="data-grid" vid="40">
+                    <div class="data-column" vid="41">
+                        <div class="flow-item" vid="42">
+                            <div class="flow-marker" vid="43">L</div>
+                            <div class="flow-text" vid="44">
+                                <span class="flow-label" vid="45">LND -&gt; NYK (Direct Lending)</span>
+                                We're seeing intense compression on the London-New York corridor. The arbitrage opportunities that existed in Q2 have largely vanished, but volume remains high due to sponsor-backed LBO activity seeking alternative tranches.
+                            </div>
+                        </div>
+
+                        <div class="flow-item" vid="46">
+                            <div class="flow-marker" vid="47">S</div>
+                            <div class="flow-text" vid="48">
+                                <span class="flow-label" vid="49">SGP Node Activation</span>
+                                Did Asian liquidity pools open up as projected? Absolutely. Singapore serves as the primary routing mechanism for APAC sovereign wealth looking for yield in European distressed debt. The flow is almost entirely unidirectional at present.
+                            </div>
+                        </div>
+
+                        <div class="flow-item" vid="50">
+                            <div class="flow-marker" vid="51">D</div>
+                            <div class="flow-text" vid="52">
+                                <span class="flow-label" vid="53">DXB Infrastructure Capital</span>
+                                Structuring around Dubai requires navigating specific sharia-compliant tranches mixed with conventional mezzanine debt. It's complex, but the sheer volume of infrastructure capital moving outward makes it a critical secondary node.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="data-column" vid="54">
+                        <div class="abstract-data-vis" vid="55">
+                            <div class="vis-overlay" vid="56">Fig 1. Topology Vector</div>
+                        </div>
+                        <p style="font-size: 0.75rem; margin-top: 1rem; line-height: 1.4;" vid="57">
+                            * Analysis of dark pool transit velocity across four primary nodes. Line intensity corresponds to capital volume deployed in trailing 30-day period. Note structural asymmetry favoring Western hemisphere absorption.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-footer" vid="58">
+                <span vid="59">10</span>
+                <span vid="60">More on Next Page -&gt;</span>
+            </div>
+        </div>
+    </div>
+
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" vid="61"></script>
+    <script vid="62">
+        
+        const container = document.getElementById('webgl-container');
+        const scene = new THREE.Scene();
+        
+        const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
+        camera.position.set(0, 0, 18);
+        camera.position.x = 2; 
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
+
+        const group = new THREE.Group();
+        scene.add(group);
+
+        
+        const radius = 6;
+        const segments = 32;
+        const sphereGeo = new THREE.SphereGeometry(radius, segments, segments);
+        
+        
+        const wireframeMat = new THREE.LineBasicMaterial({ 
+            color: 0x333333, 
+            transparent: true, 
+            opacity: 0.6,
+            linewidth: 1 
+        });
+        
+        
+        const edges = new THREE.EdgesGeometry(sphereGeo);
+        const sphere = new THREE.LineSegments(edges, wireframeMat);
+        group.add(sphere);
+
+        
+        const hubs = {
+            london: { lat: 51.5074, lon: -0.1278 },
+            newYork: { lat: 40.7128, lon: -74.0060 },
+            singapore: { lat: 1.3521, lon: 103.8198 },
+            dubai: { lat: 25.2048, lon: 55.2708 }
+        };
+
+        
+        function getPos(lat, lon, r) {
+            const phi = (90 - lat) * (Math.PI / 180);
+            const theta = (lon + 180) * (Math.PI / 180);
+            return new THREE.Vector3(
+                -(r * Math.sin(phi) * Math.cos(theta)),
+                r * Math.cos(phi),
+                r * Math.sin(phi) * Math.sin(theta)
+            );
+        }
+
+        
+        const markerGeo = new THREE.SphereGeometry(0.15, 8, 8);
+        const markerMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+        
+        const hubPoints = {};
+        for (const [name, coords] of Object.entries(hubs)) {
+            const pos = getPos(coords.lat, coords.lon, radius);
+            hubPoints[name] = pos;
+            
+            const marker = new THREE.Mesh(markerGeo, markerMat);
+            marker.position.copy(pos);
+            group.add(marker);
+        }
+
+        
+        const arcs = [
+            { start: hubPoints.london, end: hubPoints.newYork },
+            { start: hubPoints.newYork, end: hubPoints.singapore },
+            { start: hubPoints.singapore, end: hubPoints.dubai },
+            { start: hubPoints.dubai, end: hubPoints.london },
+            { start: hubPoints.london, end: hubPoints.singapore } 
+        ];
+
+        const arcLines = [];
+
+        arcs.forEach(arc => {
+            
+            const midPoint = new THREE.Vector3().addVectors(arc.start, arc.end).multiplyScalar(0.5);
+            const distance = arc.start.distanceTo(arc.end);
+            
+            
+            midPoint.normalize().multiplyScalar(radius + distance * 0.3);
+
+            const curve = new THREE.QuadraticBezierCurve3(arc.start, midPoint, arc.end);
+            
+            
+            const points = curve.getPoints(50);
+            const geometry = new THREE.BufferGeometry().setFromPoints(points);
+            
+            
+            const material = new THREE.LineBasicMaterial({ 
+                color: 0xffffff,
+                transparent: true,
+                opacity: 0.8
+            });
+
+            const line = new THREE.Line(geometry, material);
+            
+            
+            line.userData = {
+                drawCount: 0,
+                maxPoints: points.length,
+                speed: Math.random() * 0.5 + 0.2
+            };
+            
+            
+            line.geometry.setDrawRange(0, 0);
+            
+            group.add(line);
+            arcLines.push(line);
+        });
+
+        
+        group.rotation.x = 0.2;
+        group.rotation.y = 1.0;
+
+        
+        function animate() {
+            requestAnimationFrame(animate);
+
+            
+            group.rotation.y += 0.001;
+
+            
+            arcLines.forEach(line => {
+                line.userData.drawCount += line.userData.speed;
+                
+                
+                if (line.userData.drawCount > line.userData.maxPoints + 20) {
+                    line.userData.drawCount = 0;
+                }
+
+                
+                const end = Math.floor(line.userData.drawCount);
+                const start = Math.max(0, end - 15); 
+                
+                line.geometry.setDrawRange(start, end - start);
+            });
+
+            renderer.render(scene, camera);
+        }
+
+        animate();
+
+        
+        window.addEventListener('resize', () => {
+            const width = container.clientWidth;
+            const height = container.clientHeight;
+            renderer.setSize(width, height);
+            camera.aspect = width / height;
+            camera.updateProjectionMatrix();
+        });
+    </script>
+
+</body></html>

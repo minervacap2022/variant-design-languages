@@ -1,0 +1,399 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Sinuous — Generative Design Studio</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&amp;family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@300&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        :root {
+            --paper: #F5F4F0;
+            --ink: #242423;
+            --sage: #9BA898;
+            --border: rgba(36, 36, 35, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: crosshair;
+        }
+
+        body {
+            background-color: var(--paper);
+            color: var(--ink);
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        canvas {
+            display: block;
+        }
+
+        
+        .interface {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            pointer-events: auto;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-style: italic;
+            letter-spacing: -0.02em;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 40px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--ink);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.5;
+        }
+
+        
+        .hero {
+            max-width: 500px;
+            margin-top: -10vh;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            font-size: 4.5rem;
+            line-height: 0.95;
+            margin-bottom: 24px;
+        }
+
+        .hero p {
+            font-size: 13px;
+            line-height: 1.6;
+            max-width: 320px;
+            opacity: 0.8;
+        }
+
+        
+        footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .metadata {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            line-height: 2;
+        }
+
+        .metadata span {
+            color: var(--sage);
+            margin-right: 8px;
+        }
+
+        .controls {
+            pointer-events: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: flex-end;
+        }
+
+        .btn-refresh {
+            background: none;
+            border: 1px solid var(--ink);
+            padding: 12px 24px;
+            font-family: 'Inter', sans-serif;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            cursor: pointer;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        .btn-refresh:hover {
+            background: var(--ink);
+            color: var(--paper);
+        }
+
+        
+        .line-detail {
+            position: absolute;
+            right: 40px;
+            top: 50%;
+            transform: translateY(-50%) rotate(90deg);
+            transform-origin: right center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.2em;
+            opacity: 0.3;
+        }
+
+        
+        .texture-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0.04;
+            background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
+            z-index: 5;
+        }
+    </style>
+</head>
+<body vid="9">
+
+    <div class="texture-overlay" vid="10"></div>
+
+    <div id="canvas-container" vid="11">
+        <canvas id="flowCanvas" vid="12"></canvas>
+    </div>
+
+    <div class="interface" vid="13">
+        <header vid="14">
+            <div class="logo" vid="15">Sinuous.</div>
+            <nav vid="16">
+                <ul vid="17">
+                    <li vid="18"><a href="#" vid="19">Works</a></li>
+                    <li vid="20"><a href="#" vid="21">Process</a></li>
+                    <li vid="22"><a href="#" vid="23">Studio</a></li>
+                    <li vid="24"><a href="#" vid="25">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class="hero" vid="26">
+            <h1 vid="27">Articulating the digital organic.</h1>
+            <p vid="28">A generative design lab dedicated to the intersection of mathematical precision and biological flow. Every line is an invitation to pause.</p>
+        </div>
+
+        <div class="line-detail" vid="29">
+            SYSTEM_PROTOCOL // FLOW_STATE_04
+        </div>
+
+        <footer vid="30">
+            <div class="metadata" vid="31">
+                <div vid="32"><span vid="33">SEED:</span> <span id="val-seed" vid="34">XF-9022</span></div>
+                <div vid="35"><span vid="36">COORD:</span> <span id="val-coord" vid="37">0.000, 0.000</span></div>
+                <div vid="38"><span vid="39">STATUS:</span> LIVE_GENERATION</div>
+            </div>
+            <div class="controls" vid="40">
+                <button class="btn-refresh" onclick="resetCanvas()" vid="41">Regenerate Seed</button>
+            </div>
+        </footer>
+    </div>
+
+    <script vid="42">
+        
+
+        const canvas = document.getElementById('flowCanvas');
+        const ctx = canvas.getContext('2d');
+        const seedDisplay = document.getElementById('val-seed');
+        const coordDisplay = document.getElementById('val-coord');
+
+        let width, height;
+        let particles = [];
+        let numParticles = 450;
+        let noiseScale = 0.003;
+        let zOff = 0;
+        let isAnimating = true;
+
+        function init() {
+            resize();
+            resetCanvas();
+            animate();
+        }
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            ctx.fillStyle = '#F5F4F0';
+            ctx.fillRect(0, 0, width, height);
+        }
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.prevX = this.x;
+                this.prevY = this.y;
+                this.velX = 0;
+                this.velY = 0;
+                this.life = Math.random() * 200 + 100;
+                this.weight = Math.random() * 1.5 + 0.5;
+            }
+
+            update(noiseFunc) {
+                
+                let n = noiseFunc(this.x * noiseScale, this.y * noiseScale, zOff);
+                let angle = n * Math.PI * 4;
+                
+                
+                this.velX = Math.cos(angle) * 1.5;
+                this.velY = Math.sin(angle) * 1.5;
+                
+                this.prevX = this.x;
+                this.prevY = this.y;
+                
+                this.x += this.velX;
+                this.y += this.velY;
+                
+                this.life--;
+
+                if (this.x < 0 || this.x > width || this.y < 0 || this.y > height || this.life <= 0) {
+                    this.reset();
+                }
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.strokeStyle = 'rgba(36, 36, 35, 0.15)'; 
+                ctx.lineWidth = this.weight;
+                ctx.lineCap = 'round';
+                ctx.moveTo(this.prevX, this.prevY);
+                ctx.lineTo(this.x, this.y);
+                ctx.stroke();
+            }
+        }
+
+        
+        function createNoise() {
+            const p = new Uint8Array(512);
+            for (let i = 0; i < 256; i++) p[i] = i;
+            for (let i = 255; i > 0; i--) {
+                const r = Math.floor(Math.random() * (i + 1));
+                [p[i], p[r]] = [p[r], p[i]];
+            }
+            for (let i = 0; i < 256; i++) p[i + 256] = p[i];
+
+            function fade(t) { return t * t * t * (t * (t * 6 - 15) + 10); }
+            function lerp(t, a, b) { return a + t * (b - a); }
+            function grad(hash, x, y, z) {
+                const h = hash & 15;
+                const u = h < 8 ? x : y;
+                const v = h < 4 ? y : h === 12 || h === 14 ? x : z;
+                return ((h & 1) === 0 ? u : -u) + ((h & 2) === 0 ? v : -v);
+            }
+
+            return function(x, y, z) {
+                const X = Math.floor(x) & 255;
+                const Y = Math.floor(y) & 255;
+                const Z = Math.floor(z) & 255;
+                x -= Math.floor(x);
+                y -= Math.floor(y);
+                z -= Math.floor(z);
+                const u = fade(x);
+                const v = fade(y);
+                const w = fade(z);
+                const A = p[X] + Y, AA = p[A] + Z, AB = p[A + 1] + Z;
+                const B = p[X + 1] + Y, BA = p[B] + Z, BB = p[B + 1] + Z;
+
+                return lerp(w, lerp(v, lerp(u, grad(p[AA], x, y, z),
+                                               grad(p[BA], x - 1, y, z)),
+                                       lerp(u, grad(p[AB], x, y - 1, z),
+                                               grad(p[BB], x - 1, y - 1, z))),
+                               lerp(v, lerp(u, grad(p[AA + 1], x, y, z - 1),
+                                               grad(p[BA + 1], x - 1, y, z - 1)),
+                                       lerp(u, grad(p[AB + 1], x, y - 1, z - 1),
+                                               grad(p[BB + 1], x - 1, y - 1, z - 1))));
+            }
+        }
+
+        let noise = createNoise();
+
+        function resetCanvas() {
+            ctx.fillStyle = '#F5F4F0';
+            ctx.fillRect(0, 0, width, height);
+            particles = [];
+            for (let i = 0; i < numParticles; i++) {
+                particles.push(new Particle());
+            }
+            noise = createNoise();
+            zOff = Math.random() * 100;
+            seedDisplay.innerText = "S-" + Math.floor(Math.random() * 99999).toString(16).toUpperCase();
+        }
+
+        function animate() {
+            if (!isAnimating) return;
+
+            
+            
+            
+            
+
+            particles.forEach(p => {
+                p.update(noise);
+                p.draw();
+            });
+
+            zOff += 0.0001; 
+            requestAnimationFrame(animate);
+        }
+
+        
+        window.addEventListener('mousemove', (e) => {
+            const xNorm = (e.clientX / width).toFixed(3);
+            const yNorm = (e.clientY / height).toFixed(3);
+            coordDisplay.innerText = `${xNorm}, ${yNorm}`;
+            
+            
+            
+        });
+
+        window.addEventListener('resize', resize);
+
+        init();
+    </script>
+
+</body></html>

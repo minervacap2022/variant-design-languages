@@ -1,0 +1,266 @@
+<html lang="en" vid="0"><head vid="1">
+  <meta charset="UTF-8" vid="2">
+  <meta name="viewport" content="width=device-width, initial-scale=1" vid="3">
+  <title vid="4">NomadNovel — Travel Differently</title>
+  
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@300,400,500,600,700,800,900&amp;display=swap" rel="stylesheet" vid="6">
+  <style vid="7">
+    :root{
+      /* Extracted tones from the reference:
+         - dark poster background = #3E3C39
+         - tan panel = #B7906D
+         - deep teal/ink panel = #0E2628
+         - mint accent text = #DAF5D9
+         - pale mint chip fill = #D0F1C8
+         - off‑black copy on tan = #2E2B27
+         - outline ring/strokes ~ #0D0F10 with 15–30% alpha
+      */
+      --bg:#3E3C39;
+      --tan:#B7906D;
+      --ink:#0E2628;
+      --mint:#DAF5D9;
+      --mint-soft:#D0F1C8;
+      --copy:#E7E0D7;
+      --copy-dark:#2E2B27;
+      --stroke:rgba(13,15,16,0.18);
+    }
+    html,body{height:100%;}
+    body{
+      background:var(--bg);
+      color:var(--copy);
+      font-family:'General Sans',ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+      letter-spacing:0.2px;
+    }
+    /* Panel radius in reference ≈ 24px (visually measured relative to 64px icon size).
+       We keep a strict radius-24 system and a smaller 10px for micro chips. */
+    .panel{ border-radius:24px; }
+    /* Subtle panel border from the reference (no soft drop shadow) */
+    .ring-subtle{ box-shadow: inset 0 0 0 1px var(--stroke); }
+    /* Badge with 8px radius and light inset ring like the “99%” pill in the ref */
+    .badge{
+      border-radius:10px;
+      background:var(--tan);
+      color:var(--copy-dark);
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,0.18);
+    }
+    /* Icon style: 1.5px–2px geometric strokes, no filled icons */
+    .icon{ stroke:#C7B39C; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; fill:none;}
+    /* Chart dot + line color mirrors mint on tan */
+    .chart-dot{ background:var(--mint); border:1px solid rgba(0,0,0,0.25); }
+    /* Maintain mobile artboard proportions the user provided (375x812, 8px corner)
+       without embedding the UI; the body is the app. We establish a safe-content
+       inset of 16px (reference has tight gutters ~16–20px). */
+    .safe{ padding:16px; }
+  </style>
+
+  <style type="text/css">
+/*! tailwindcss v4.1.12 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-border-style:solid;--tw-leading:initial;--tw-font-weight:initial;--tw-tracking:initial;--tw-shadow:0 0 #0000;--tw-shadow-color:initial;--tw-shadow-alpha:100%;--tw-inset-shadow:0 0 #0000;--tw-inset-shadow-color:initial;--tw-inset-shadow-alpha:100%;--tw-ring-color:initial;--tw-ring-shadow:0 0 #0000;--tw-inset-ring-color:initial;--tw-inset-ring-shadow:0 0 #0000;--tw-ring-inset:initial;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-offset-shadow:0 0 #0000;--tw-outline-style:solid}}}@layer theme{:root,:host{--font-sans:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--color-black:#000;--spacing:.25rem;--font-weight-medium:500;--font-weight-semibold:600;--tracking-tight:-.025em;--tracking-wide:.025em;--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring{outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab,currentcolor 50%,transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}::-webkit-calendar-picker-indicator{line-height:1}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.absolute{position:absolute}.relative{position:relative}.inset-0{inset:calc(var(--spacing)*0)}.top-4{top:calc(var(--spacing)*4)}.top-\[20\%\]{top:20%}.top-\[50\%\]{top:50%}.top-\[80\%\]{top:80%}.right-0{right:calc(var(--spacing)*0)}.right-4{right:calc(var(--spacing)*4)}.left-0{left:calc(var(--spacing)*0)}.mt-0\.5{margin-top:calc(var(--spacing)*.5)}.mt-1{margin-top:calc(var(--spacing)*1)}.mt-2{margin-top:calc(var(--spacing)*2)}.mt-3{margin-top:calc(var(--spacing)*3)}.mt-4{margin-top:calc(var(--spacing)*4)}.mt-5{margin-top:calc(var(--spacing)*5)}.mt-6{margin-top:calc(var(--spacing)*6)}.mb-2{margin-bottom:calc(var(--spacing)*2)}.mb-3{margin-bottom:calc(var(--spacing)*3)}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-3{height:calc(var(--spacing)*3)}.h-5{height:calc(var(--spacing)*5)}.h-6{height:calc(var(--spacing)*6)}.h-9{height:calc(var(--spacing)*9)}.h-10{height:calc(var(--spacing)*10)}.h-12{height:calc(var(--spacing)*12)}.h-20{height:calc(var(--spacing)*20)}.h-36{height:calc(var(--spacing)*36)}.h-\[72px\]{height:72px}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-3{width:calc(var(--spacing)*3)}.w-5{width:calc(var(--spacing)*5)}.w-6{width:calc(var(--spacing)*6)}.w-12{width:calc(var(--spacing)*12)}.w-20{width:calc(var(--spacing)*20)}.w-\[72px\]{width:72px}.w-full{width:100%}.max-w-\[30ch\]{max-width:30ch}.max-w-\[32ch\]{max-width:32ch}.min-w-\[64px\]{min-width:64px}.-rotate-90{rotate:-90deg}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid-cols-\[68px_1fr\]{grid-template-columns:68px 1fr}.grid-cols-\[72px_1fr\]{grid-template-columns:72px 1fr}.items-center{align-items:center}.items-end{align-items:flex-end}.items-start{align-items:flex-start}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.gap-2{gap:calc(var(--spacing)*2)}.gap-3{gap:calc(var(--spacing)*3)}.gap-4{gap:calc(var(--spacing)*4)}.gap-x-6{column-gap:calc(var(--spacing)*6)}.gap-y-4{row-gap:calc(var(--spacing)*4)}.overflow-hidden{overflow:hidden}.rounded{border-radius:.25rem}.rounded-\[10px\]{border-radius:10px}.rounded-full{border-radius:3.40282e38px}.border{border-style:var(--tw-border-style);border-width:1px}.border-t{border-top-style:var(--tw-border-style);border-top-width:1px}.border-black\/20{border-color:#0003}@supports (color:color-mix(in lab, red, red)){.border-black\/20{border-color:color-mix(in oklab,var(--color-black)20%,transparent)}}.bg-\[var\(--mint-soft\)\]{background-color:var(--mint-soft)}.object-cover{object-fit:cover}.p-3{padding:calc(var(--spacing)*3)}.p-5{padding:calc(var(--spacing)*5)}.px-1{padding-inline:calc(var(--spacing)*1)}.px-2{padding-inline:calc(var(--spacing)*2)}.px-3{padding-inline:calc(var(--spacing)*3)}.px-4{padding-inline:calc(var(--spacing)*4)}.py-1{padding-block:calc(var(--spacing)*1)}.text-center{text-align:center}.text-\[11px\]{font-size:11px}.text-\[12px\]{font-size:12px}.text-\[14px\]{font-size:14px}.text-\[16px\]{font-size:16px}.text-\[18px\]{font-size:18px}.text-\[20px\]{font-size:20px}.text-\[24px\]{font-size:24px}.text-\[28px\]{font-size:28px}.text-\[40px\]{font-size:40px}.text-\[44px\]{font-size:44px}.leading-5{--tw-leading:calc(var(--spacing)*5);line-height:calc(var(--spacing)*5)}.leading-\[28px\]{--tw-leading:28px;line-height:28px}.leading-\[30px\]{--tw-leading:30px;line-height:30px}.font-medium{--tw-font-weight:var(--font-weight-medium);font-weight:var(--font-weight-medium)}.font-semibold{--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold)}.tracking-tight{--tw-tracking:var(--tracking-tight);letter-spacing:var(--tracking-tight)}.tracking-wide{--tw-tracking:var(--tracking-wide);letter-spacing:var(--tracking-wide)}.uppercase{text-transform:uppercase}.opacity-70{opacity:.7}.opacity-80{opacity:.8}.opacity-85{opacity:.85}.mix-blend-multiply{mix-blend-mode:multiply}.ring{--tw-ring-shadow:var(--tw-ring-inset,)0 0 0 calc(1px + var(--tw-ring-offset-width))var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow),var(--tw-inset-ring-shadow),var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow)}.outline{outline-style:var(--tw-outline-style);outline-width:1px}}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}@property --tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:"*";inherits:false}@property --tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:"*";inherits:false}@property --tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:"*";inherits:false}@property --tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:"*";inherits:false}@property --tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:"*";inherits:false}@property --tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-outline-style{syntax:"*";inherits:false;initial-value:solid}* {
+      -ms-overflow-style: none !important;
+      scrollbar-width: none !important;
+    }
+    
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+  </style></head>
+<body class="min-h-screen w-full safe" vid="8">
+  <!-- GLOBAL NOTE: All text sizes follow the compact, editorial scale in the reference:
+       - Display: 40–44px (not oversized)
+       - Section headings: 22–24px, medium weight
+       - Body: 12–14px
+       - Tight leading and controlled line lengths ~ 28–32ch to keep density -->
+
+  <!-- NAVBAR
+       Evidence: reference shows tight top padding and small, left‑aligned headings.
+       We mimic a compact app bar with 16px vertical padding and no drop shadow. -->
+  <header class="w-full flex items-center justify-between" vid="9">
+    <!-- Left: small wordmark in mint; font‑weight 700 like ref headings -->
+    <div class="text-[18px] font-semibold tracking-tight" style="color:var(--mint)" vid="10">NOMADNOVEL</div>
+    <!-- Right: minimalist icon duo with 1.8px strokes, reflecting thin glyphs in the ref -->
+    <div class="flex items-center gap-4" vid="11">
+      <svg class="h-6 w-6" viewBox="0 0 24 24" vid="12"><path class="icon" d="M11 5h2M4 10h16M6 14h12M8 18h8" vid="13"></path></svg>
+      <svg class="h-6 w-6" viewBox="0 0 24 24" vid="14"><circle class="icon" cx="11" cy="11" r="7" vid="15"></circle><path class="icon" d="M21 21l-3.5-3.5" vid="16"></path></svg>
+    </div>
+  </header>
+
+  <!-- PANEL 1: MARKET‑SIZED HERO ANALOG → “Featured Route”
+       Evidence: upper‑left tan block with huge $56B figure and concentric graphic.
+       Transfer: tan panel with a big fare/length stat; rounded corners 24px; tight left padding.
+       Exact values: padding 20px, title 16px, giant figure 44px; circle graphic stroke 1px. -->
+  <section class="panel ring-subtle mt-4 p-5" style="background:var(--tan); color:var(--copy-dark)" vid="17">
+    <div class="flex items-start justify-between" vid="18">
+      <div vid="19">
+        <div class="text-[16px] font-medium" vid="20">Featured Route</div>
+        <p class="text-[12px] opacity-80 mt-1 max-w-[30ch]" vid="21">Slow‑train from Porto to the green valleys. One ticket, many hidden towns.</p>
+      </div>
+      <!-- Concentric route marker echoing the reference graphic (3 circles, 1px stroke) -->
+      <svg class="h-20 w-20" viewBox="0 0 80 80" vid="22">
+        <circle cx="40" cy="40" r="28" stroke="#2E2B27" stroke-width="1" fill="none" vid="23"></circle>
+        <circle cx="40" cy="40" r="18" stroke="#2E2B27" stroke-width="1" fill="none" vid="24"></circle>
+        <circle cx="40" cy="40" r="8" stroke="#2E2B27" stroke-width="1" fill="none" vid="25"></circle>
+      </svg>
+    </div>
+    <div class="mt-6 flex items-end gap-3" vid="26">
+      <!-- Giant figure mirrors the 44–48px display in ref; color uses mint for contrast -->
+      <div class="text-[44px] font-semibold" style="color:var(--mint)" vid="27">7h</div>
+      <div class="text-[12px] opacity-80" vid="28">coastline journey</div>
+    </div>
+  </section>
+
+  <!-- PANEL 2: DARK VALUE‑PROPS GRID
+       Evidence: reference’s deep‑ink card with 4 icon bullets and a compact heading “Value Props”.
+       Transfer: same density—four compact bullets with 18–22px icon circles and 12px copy. -->
+  <section class="panel ring-subtle mt-4 p-5" style="background:var(--ink)" vid="29">
+    <!-- Left column: small stat badge like the 2022 estimation block; we keep 10px radius -->
+    <div class="flex items-center gap-3" vid="30">
+      <div class="badge px-2 py-1 text-[11px] font-semibold" vid="31">Editor’s Pick</div>
+      <div class="text-[24px] font-semibold" style="color:var(--mint)" vid="32">Why this route</div>
+    </div>
+    <div class="grid grid-cols-2 gap-x-6 gap-y-4 mt-4" vid="33">
+      <!-- bullet 1 -->
+      <div class="flex items-start gap-3" vid="34">
+        <svg class="h-5 w-5 mt-0.5" viewBox="0 0 24 24" vid="35"><path class="icon" d="M3 12h18M12 3v18" vid="36"></path></svg>
+        <div class="text-[12px] leading-5" vid="37">Board at riverside stops; no tourist choke‑points.</div>
+      </div>
+      <!-- bullet 2 -->
+      <div class="flex items-start gap-3" vid="38">
+        <svg class="h-5 w-5 mt-0.5" viewBox="0 0 24 24" vid="39"><rect class="icon" x="4" y="4" width="16" height="16" rx="3" vid="40"></rect><path class="icon" d="M8 12h8" vid="41"></path></svg>
+        <div class="text-[12px] leading-5" vid="42">Cabin nooks with panoramic corners for reading.</div>
+      </div>
+      <!-- bullet 3 -->
+      <div class="flex items-start gap-3" vid="43">
+        <svg class="h-5 w-5 mt-0.5" viewBox="0 0 24 24" vid="44"><circle class="icon" cx="12" cy="12" r="7" vid="45"></circle><path class="icon" d="M8 12h8" vid="46"></path></svg>
+        <div class="text-[12px] leading-5" vid="47">Cafés that stamp your journal at each village.</div>
+      </div>
+      <!-- bullet 4 -->
+      <div class="flex items-start gap-3" vid="48">
+        <svg class="h-5 w-5 mt-0.5" viewBox="0 0 24 24" vid="49"><path class="icon" d="M6 18L18 6M6 6l12 12" vid="50"></path></svg>
+        <div class="text-[12px] leading-5" vid="51">Flexible ticket—pause for a night, rejoin next morning.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL 3: TESTIMONIAL / PROOF WITH BIG PERCENT
+       Evidence: reference’s “99%” rounded badge sitting on a dark card with large body copy.
+       Transfer: identical placement—badge top‑right, then a dense, multiline statement. -->
+  <section class="panel ring-subtle mt-4 p-5 relative" style="background:var(--ink)" vid="52">
+    <!-- The 99% pill in ref is ~64x40 with 10px radius; we mirror exact size -->
+    <div class="absolute right-4 top-4 badge h-10 min-w-[64px] px-3 flex items-center justify-center text-[18px] font-medium" vid="53">97%</div>
+    <div class="text-[11px] uppercase tracking-wide opacity-80" vid="54">Reader journeys</div>
+    <p class="mt-2 text-[18px] leading-[28px] max-w-[32ch]" vid="55">
+      Travelers who slow down with our novel routes finish more books and meet more people than any other style of trip.
+    </p>
+  </section>
+
+  <!-- PANEL 4: WHY NOW? CHART on TAN WITH MINT SIDEBAR
+       Evidence: tan chart card with a mint vertical bar reading “Why now?” and a right‑aligned
+       large percentage (124%). We keep the same lockup and spacing. -->
+  <section class="panel ring-subtle mt-4 overflow-hidden" style="background:var(--tan); color:var(--copy-dark)" vid="56">
+    <div class="grid grid-cols-[68px_1fr]" vid="57">
+      <!-- Mint vertical bar width ≈ 68px; rotated label in 14px -->
+      <div class="bg-[var(--mint-soft)] flex items-center justify-center" vid="58">
+        <div class="-rotate-90 text-[14px] font-medium tracking-wide" style="color:var(--ink)" vid="59">Why now?</div>
+      </div>
+      <div class="p-5" vid="60">
+        <!-- Minimal axis lines: 1px stroke, low contrast like ref -->
+        <div class="h-36 relative" vid="61">
+          <div class="absolute left-0 right-0 top-[20%] border-t border-black/20" vid="62"></div>
+          <div class="absolute left-0 right-0 top-[50%] border-t border-black/20" vid="63"></div>
+          <div class="absolute left-0 right-0 top-[80%] border-t border-black/20" vid="64"></div>
+          <!-- Chart polyline drawn with CSS by positioning dots along a simple path -->
+          <div class="absolute inset-0 flex items-end justify-between px-1" vid="65">
+            <!-- 9 dots spaced evenly; we position with relative bottom offsets (20–80%) -->
+            <div class="relative w-3 h-3 chart-dot rounded-full" style="bottom:60%" vid="66"></div>
+            <div class="relative w-3 h-3 chart-dot rounded-full" style="bottom:45%" vid="67"></div>
+            <div class="relative w-3 h-3 chart-dot rounded-full" style="bottom:50%" vid="68"></div>
+            <div class="relative w-3 h-3 chart-dot rounded-full" style="bottom:58%" vid="69"></div>
+            <div class="relative w-3 h-3 chart-dot rounded-full" style="bottom:64%" vid="70"></div>
+            <div class="relative w-3 h-3 chart-dot rounded-full" style="bottom:70%" vid="71"></div>
+            <div class="relative w-3 h-3 chart-dot rounded-full" style="bottom:76%" vid="72"></div>
+            <div class="relative w-3 h-3 chart-dot rounded-full" style="bottom:82%" vid="73"></div>
+            <div class="relative w-3 h-3 chart-dot rounded-full" style="bottom:86%" vid="74"></div>
+          </div>
+          <!-- connecting hairline (0.5px look via 1px with low opacity) -->
+          <svg class="absolute inset-0" viewBox="0 0 100 100" preserveAspectRatio="none" vid="75">
+            <polyline points="0,40 12,55 24,50 36,42 48,36 60,30 72,24 84,18 100,14" fill="none" stroke="rgba(0,0,0,0.35)" stroke-width="1.2" vid="76"></polyline>
+          </svg>
+        </div>
+        <!-- Right‑aligned big percent in mint, size 40px like ref -->
+        <div class="mt-2 flex items-end justify-between" vid="77">
+          <div class="text-[12px] opacity-80" vid="78">Readers joining per month</div>
+          <div class="text-[40px] font-semibold" style="color:var(--mint)" vid="79">+124%</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL 5: CURATOR / FOUNDER ANALOG
+       Evidence: “Meet the founders” block with large title left and a mint silhouette cutout.
+       Transfer: travel curator intro with circular mint portrait overlapping the text column. -->
+  <section class="panel ring-subtle mt-4 p-5" style="background:var(--tan); color:var(--copy-dark)" vid="80">
+    <div class="text-[28px] leading-[30px] font-semibold" vid="81">Meet the curator</div>
+    <div class="mt-3 grid grid-cols-[72px_1fr] gap-3 items-start" vid="82">
+      <!-- Mint circular portrait, 72px diameter like the ref avatar scale -->
+      <div class="h-[72px] w-[72px] rounded-full overflow-hidden" style="background:var(--mint-soft)" vid="83">
+        <img class="h-full w-full object-cover mix-blend-multiply" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&amp;w=600&amp;auto=format&amp;fit=crop" alt="curator portrait" vid="84">
+      </div>
+      <div vid="85">
+        <div class="text-[12px] font-semibold" vid="86">Ira Santos</div>
+        <p class="text-[12px] opacity-85 mt-1" vid="87">Former night‑train conductor who maps literature to landscapes. She’ll nudge you off the main squares.</p>
+        <div class="flex items-center gap-2 mt-3" vid="88">
+          <span class="badge px-2 py-1 text-[11px] font-semibold" vid="89">Sleeper cars</span>
+          <span class="badge px-2 py-1 text-[11px] font-semibold" vid="90">Book bars</span>
+          <span class="badge px-2 py-1 text-[11px] font-semibold" vid="91">Zines</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL 6: COMPETITIVE / TRUST BADGES ANALOG
+       Evidence: reference shows circular brand marks on a dark card.
+       Transfer: small partner icons arranged evenly; no card shadows, only inset ring. -->
+  <section class="panel ring-subtle mt-4 p-5" style="background:var(--ink)" vid="92">
+    <div class="text-[20px] font-medium mb-3" vid="93">Trusted by little railways</div>
+    <div class="grid grid-cols-4 gap-3" vid="94">
+      <!-- 48px circles to echo ref; light mint glyphs centered -->
+      <div class="h-12 w-12 rounded-full ring-subtle flex items-center justify-center" style="background:rgba(255,255,255,0.04)" vid="95">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" vid="96"><path class="icon" d="M3 17h18M3 7h18M7 7v10M17 7v10" vid="97"></path></svg>
+      </div>
+      <div class="h-12 w-12 rounded-full ring-subtle flex items-center justify-center" style="background:rgba(255,255,255,0.04)" vid="98">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" vid="99"><circle class="icon" cx="12" cy="12" r="7" vid="100"></circle><path class="icon" d="M5 12h14" vid="101"></path></svg>
+      </div>
+      <div class="h-12 w-12 rounded-full ring-subtle flex items-center justify-center" style="background:rgba(255,255,255,0.04)" vid="102">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" vid="103"><path class="icon" d="M6 18l6-12 6 12H6z" vid="104"></path></svg>
+      </div>
+      <div class="h-12 w-12 rounded-full ring-subtle flex items-center justify-center" style="background:rgba(255,255,255,0.04)" vid="105">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" vid="106"><rect class="icon" x="6" y="6" width="12" height="12" rx="2" vid="107"></rect></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERSISTENT CTA BAR
+       Evidence: reference density favors compact elements with squared edges; we keep a tight
+       56px height bar with mint primary action and outline secondary—no floating shadows. -->
+  <nav class="panel ring-subtle mt-4 p-3 flex items-center justify-between" style="background:var(--ink)" vid="108">
+    <div vid="109">
+      <div class="text-[12px] opacity-85" vid="110">Next departure</div>
+      <div class="text-[16px] font-semibold" style="color:var(--mint)" vid="111">07:42 — Ribeira Pier</div>
+    </div>
+    <div class="flex items-center gap-2" vid="112">
+      <button class="h-9 px-3 rounded-[10px] text-[12px] font-semibold ring-subtle" style="background:transparent; color:var(--mint); box-shadow:inset 0 0 0 1px rgba(218,245,217,0.45)" vid="113">Details</button>
+      <button class="h-9 px-4 rounded-[10px] text-[12px] font-semibold" style="background:var(--mint); color:#233228" vid="114">Book</button>
+    </div>
+  </nav>
+
+  <!-- FOOTER COPY (compact, no separators or shadows—consistent with ref minimalism) -->
+  <footer class="text-center text-[11px] opacity-70 mt-5 mb-2" vid="115">© <span id="year" vid="116"></span> NomadNovel</footer>
+
+  <script vid="117">
+    // small runtime stamp for footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+</body></html>

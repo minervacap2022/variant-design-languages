@@ -1,0 +1,424 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">Viscous Crypto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Archivo:wdth,wght@62..125,100..900&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        :root {
+            --c-bg: #eef1f5;
+            --c-ink: #0a0a0a;
+            --c-glass-highlight: rgba(255, 255, 255, 0.8);
+            --c-glass-shadow: rgba(0, 20, 40, 0.15);
+            --font-display: 'Anton', sans-serif;
+            --font-ui: 'Archivo', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--c-bg);
+            color: var(--c-ink);
+            font-family: var(--font-ui);
+            overflow: hidden; 
+            height: 100vh;
+            width: 100vw;
+            position: relative;
+        }
+
+        
+        .viscous-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            pointer-events: none; 
+            backdrop-filter: blur(2px); 
+            mix-blend-mode: hard-light;
+        }
+        
+        
+        .app-container {
+            position: relative;
+            z-index: 1;
+            height: 100%;
+            width: 100%;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            
+            filter: url(#content-warp);
+        }
+
+        
+        h1 {
+            font-family: var(--font-display);
+            font-size: 14vh;
+            line-height: 0.8;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+            transform: scaleX(1.1);
+            transform-origin: left;
+            word-break: break-all;
+            pointer-events: none;
+        }
+
+        .balance-label {
+            font-family: var(--font-ui);
+            font-weight: 700;
+            font-stretch: 125%;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            opacity: 0.7;
+        }
+
+        .balance-value {
+            font-family: var(--font-display);
+            font-size: 64px;
+            line-height: 1;
+            margin-bottom: 40px;
+            display: block;
+        }
+
+        
+        .actions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 60px;
+        }
+
+        .action-blob {
+            background: #000;
+            color: #fff;
+            border: none;
+            height: 80px;
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; 
+            font-family: var(--font-ui);
+            font-weight: 800;
+            font-stretch: 110%;
+            text-transform: uppercase;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-blob:nth-child(2) {
+            background: transparent;
+            color: #000;
+            border: 3px solid #000;
+            border-radius: 60% 40% 30% 70% / 50% 30% 50% 50%;
+        }
+
+        .action-blob:hover {
+            transform: scale(0.95);
+            border-radius: 50%;
+        }
+
+        
+        .asset-list {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            padding-bottom: 100px;
+        }
+
+        .asset-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid rgba(0,0,0,0.1);
+            padding-bottom: 16px;
+            position: relative;
+        }
+
+        .asset-left {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .asset-symbol {
+            font-family: var(--font-display);
+            font-size: 32px;
+            line-height: 1;
+        }
+
+        .asset-name {
+            font-family: var(--font-ui);
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.6;
+        }
+
+        .asset-right {
+            text-align: right;
+        }
+
+        .asset-price {
+            font-family: var(--font-ui);
+            font-weight: 900;
+            font-size: 20px;
+        }
+
+        .asset-change {
+            font-family: var(--font-ui);
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        .positive { color: #000; } 
+        .negative { color: #000; text-decoration: line-through; opacity: 0.5; }
+
+        
+        
+        .specular-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 20;
+            background: linear-gradient(135deg, 
+                rgba(255,255,255,0.4) 0%, 
+                rgba(255,255,255,0) 40%, 
+                rgba(255,255,255,0) 60%, 
+                rgba(255,255,255,0.2) 100%);
+            mix-blend-mode: overlay;
+            filter: url(#liquid-surface);
+        }
+
+        
+        .scanline {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: black;
+            opacity: 0.1;
+            animation: scan 6s linear infinite;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        @keyframes scan {
+            0% { top: -10%; }
+            100% { top: 110%; }
+        }
+
+        
+        .svg-filters {
+            position: absolute;
+            width: 0;
+            height: 0;
+            pointer-events: none;
+        }
+
+    </style>
+</head>
+<body vid="9">
+
+    
+    <svg class="svg-filters" vid="10">
+        <defs vid="11">
+            
+            <filter id="liquid-surface" x="-20%" y="-20%" width="140%" height="140%" vid="12">
+                <feTurbulence type="fractalNoise" baseFrequency="0.008" numOctaves="3" result="noise" seed="0" vid="13">
+                    <animate attributeName="baseFrequency" dur="20s" values="0.008;0.012;0.008" repeatCount="indefinite" vid="14"></animate>
+                </feTurbulence>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="50" xChannelSelector="R" yChannelSelector="G" result="distorted" vid="15"></feDisplacementMap>
+                
+                
+                <feSpecularLighting in="distorted" specularConstant="1.2" specularExponent="20" lighting-color="#dceeff" result="specular" vid="16">
+                    <fePointLight x="100" y="-100" z="200" vid="17"></fePointLight>
+                </feSpecularLighting>
+                
+                <feComposite in="specular" in2="SourceAlpha" operator="in" result="specular-clean" vid="18"></feComposite>
+                <feComposite in="specular-clean" in2="distorted" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" vid="19"></feComposite>
+            </filter>
+
+            
+            <filter id="content-warp" vid="20">
+                <feTurbulence type="turbulence" baseFrequency="0.01" numOctaves="1" result="turbulence" seed="5" vid="21">
+                    <animate attributeName="baseFrequency" dur="15s" values="0.01;0.015;0.01" repeatCount="indefinite" vid="22"></animate>
+                </feTurbulence>
+                <feDisplacementMap in="SourceGraphic" in2="turbulence" scale="8" xChannelSelector="R" yChannelSelector="G" vid="23"></feDisplacementMap>
+            </filter>
+        </defs>
+    </svg>
+
+    
+    <div class="app-container" id="scroll-container" vid="24">
+        <div class="scanline" vid="25"></div>
+        
+        <h1 id="main-header" vid="26">ASSET<br vid="27">FLUIDITY</h1>
+        
+        <div class="balance-section" vid="28">
+            <div class="balance-label" vid="29">Total Estimate</div>
+            <div class="balance-value" vid="30">$42,891.05</div>
+        </div>
+
+        <div class="actions-grid" vid="31">
+            <button class="action-blob" vid="32">Inject</button>
+            <button class="action-blob" vid="33">Extract</button>
+        </div>
+
+        <div class="asset-list" vid="34">
+            <div class="asset-row" vid="35">
+                <div class="asset-left" vid="36">
+                    <div class="asset-symbol" vid="37">BTC</div>
+                    <div class="asset-name" vid="38">Bitcoin Core</div>
+                </div>
+                <div class="asset-right" vid="39">
+                    <div class="asset-price" vid="40">$28,104</div>
+                    <div class="asset-change positive" vid="41">+2.4%</div>
+                </div>
+            </div>
+
+            <div class="asset-row" vid="42">
+                <div class="asset-left" vid="43">
+                    <div class="asset-symbol" vid="44">ETH</div>
+                    <div class="asset-name" vid="45">Ethereum Layer</div>
+                </div>
+                <div class="asset-right" vid="46">
+                    <div class="asset-price" vid="47">$1,782</div>
+                    <div class="asset-change negative" vid="48">-0.8%</div>
+                </div>
+            </div>
+
+            <div class="asset-row" vid="49">
+                <div class="asset-left" vid="50">
+                    <div class="asset-symbol" vid="51">SOL</div>
+                    <div class="asset-name" vid="52">Solana High Vel</div>
+                </div>
+                <div class="asset-right" vid="53">
+                    <div class="asset-price" vid="54">$24.50</div>
+                    <div class="asset-change positive" vid="55">+5.1%</div>
+                </div>
+            </div>
+
+            <div class="asset-row" vid="56">
+                <div class="asset-left" vid="57">
+                    <div class="asset-symbol" vid="58">XRP</div>
+                    <div class="asset-name" vid="59">Ripple Protocol</div>
+                </div>
+                <div class="asset-right" vid="60">
+                    <div class="asset-price" vid="61">$0.52</div>
+                    <div class="asset-change negative" vid="62">-1.2%</div>
+                </div>
+            </div>
+
+            <div class="asset-row" vid="63">
+                <div class="asset-left" vid="64">
+                    <div class="asset-symbol" vid="65">DOT</div>
+                    <div class="asset-name" vid="66">Polkadot Chain</div>
+                </div>
+                <div class="asset-right" vid="67">
+                    <div class="asset-price" vid="68">$6.30</div>
+                    <div class="asset-change positive" vid="69">+0.4%</div>
+                </div>
+            </div>
+            
+             <div class="asset-row" vid="70">
+                <div class="asset-left" vid="71">
+                    <div class="asset-symbol" vid="72">MATIC</div>
+                    <div class="asset-name" vid="73">Polygon</div>
+                </div>
+                <div class="asset-right" vid="74">
+                    <div class="asset-price" vid="75">$1.12</div>
+                    <div class="asset-change negative" vid="76">-3.4%</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="specular-overlay" vid="77"></div>
+
+    <script vid="78">
+        
+        const liquidFilter = document.querySelector('#liquid-surface feTurbulence');
+        const contentFilter = document.querySelector('#content-warp feDisplacementMap');
+        let baseFreq = 0.008;
+        let scale = 8;
+        let targetScale = 8;
+
+        
+        let lastX = 0;
+        let lastY = 0;
+        let speed = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            const dx = e.clientX - lastX;
+            const dy = e.clientY - lastY;
+            speed = Math.sqrt(dx*dx + dy*dy);
+            
+            
+            targetScale = 8 + (speed * 0.5); 
+            if(targetScale > 60) targetScale = 60;
+
+            lastX = e.clientX;
+            lastY = e.clientY;
+        });
+
+        
+        document.addEventListener('touchmove', (e) => {
+            const touch = e.touches[0];
+            const dx = touch.clientX - lastX;
+            const dy = touch.clientY - lastY;
+            speed = Math.sqrt(dx*dx + dy*dy);
+            
+            targetScale = 15 + (speed * 0.8);
+            
+            lastX = touch.clientX;
+            lastY = touch.clientY;
+        });
+
+        function animate() {
+            
+            scale += (targetScale - scale) * 0.1;
+            
+            
+            targetScale += (8 - targetScale) * 0.05;
+
+            
+            contentFilter.setAttribute('scale', scale);
+            
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        
+        const container = document.getElementById('scroll-container');
+        const header = document.getElementById('main-header');
+        
+        container.addEventListener('scroll', () => {
+            const scrollY = container.scrollTop;
+            
+            const stretch = 1 + (scrollY * 0.002);
+            header.style.transform = `scaleX(${1.1 + (scrollY * 0.001)}) skewX(${scrollY * 0.05}deg)`;
+            header.style.opacity = 1 - (scrollY * 0.003);
+        });
+
+    </script>
+
+</body></html>

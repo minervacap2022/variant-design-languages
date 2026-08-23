@@ -1,0 +1,347 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Uplane | Autonomous Ad Intelligence</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="6">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="7">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet" vid="8">
+    <style vid="9">
+        :root {
+            --c-salmon: #FF9678;
+            --c-periwinkle: #CCD7E4;
+            --c-sage: #C8DFA8;
+            --c-cream: #F5F2EA;
+            --c-ink: #1A1A18;
+            --c-paper: #FFFFFF;
+        }
+
+        body {
+            background-color: #000; 
+            font-family: 'Inter', sans-serif;
+            color: var(--c-ink);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .serif {
+            font-family: 'Instrument Serif', serif;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            line-height: 0.95;
+        }
+
+        .card {
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        
+        .blob-mask {
+            clip-path: path('M140.5,20.5 C220.5,-20.5 300.5,50.5 280.5,150.5 C260.5,250.5 180.5,300.5 100.5,280.5 C20.5,260.5 -20.5,100.5 40.5,40.5 C70.5,10.5 100.5,40.5 140.5,20.5 Z');
+        }
+
+        .blob-outline {
+            fill: transparent;
+            stroke: var(--c-ink);
+            stroke-width: 0.75px;
+        }
+
+        
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        @keyframes drift {
+            0% { transform: translate(0,0); }
+            100% { transform: translate(-20px, -10px); }
+        }
+
+        .animate-float {
+            animation: float 12s ease-in-out infinite;
+        }
+
+        .animate-drift {
+            animation: drift 20s linear infinite alternate;
+        }
+
+        
+        .text-balance {
+            text-wrap: balance;
+        }
+
+        
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+
+        .thin-line {
+            height: 1px;
+            background-color: var(--c-ink);
+            opacity: 0.2;
+            width: 100%;
+        }
+
+        .link-btn {
+            position: relative;
+            padding-bottom: 2px;
+        }
+        .link-btn::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 1px;
+            bottom: 0;
+            left: 0;
+            background-color: currentColor;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .link-btn:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+    </style>
+
+  <style type="text/css">
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{border:0 solid #e5e7eb;box-sizing:border-box}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-tap-highlight-color:transparent}body{line-height:inherit;margin:0}hr{border-top-width:1px;color:inherit;height:0}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-size:1em;font-variation-settings:normal}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-collapse:collapse;border-color:inherit;text-indent:0}button,input,optgroup,select,textarea{color:inherit;font-family:inherit;font-feature-settings:inherit;font-size:100%;font-variation-settings:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{color:#9ca3af;opacity:1}input::placeholder,textarea::placeholder{color:#9ca3af;opacity:1}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{height:auto;max-width:100%}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.-right-4{right:-1rem}.bottom-10{bottom:2.5rem}.bottom-8{bottom:2rem}.left-0{left:0}.right-8{right:2rem}.top-0{top:0}.top-8{top:2rem}.z-10{z-index:10}.z-50{z-index:50}.col-span-1{grid-column:span 1/span 1}.mx-auto{margin-left:auto;margin-right:auto}.mb-12{margin-bottom:3rem}.mb-2{margin-bottom:.5rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mt-24{margin-top:6rem}.mt-4{margin-top:1rem}.mt-8{margin-top:2rem}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.aspect-\[3\/4\]{aspect-ratio:3/4}.h-16{height:4rem}.h-64{height:16rem}.h-\[120px\]{height:120px}.h-\[1px\]{height:1px}.h-full{height:100%}.min-h-\[50vh\]{min-height:50vh}.min-h-\[60vh\]{min-height:60vh}.min-h-\[80vh\]{min-height:80vh}.w-16{width:4rem}.w-full{width:100%}.max-w-\[160px\]{max-width:160px}.max-w-\[1800px\]{max-width:1800px}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.max-w-xs{max-width:20rem}.flex-grow{flex-grow:1}.origin-center{transform-origin:center}.rotate-3{--tw-rotate:3deg}.rotate-3,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:.5rem}.gap-4{gap:1rem}.gap-8{gap:2rem}.gap-x-12{-moz-column-gap:3rem;column-gap:3rem}.gap-y-12{row-gap:3rem}.overflow-hidden{overflow:hidden}.overflow-visible{overflow:visible}.text-wrap{text-wrap:wrap}.text-balance{text-wrap:balance}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.border{border-width:1px}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.bg-\[\#1A1A18\]{--tw-bg-opacity:1;background-color:rgb(26 26 24/var(--tw-bg-opacity,1))}.bg-\[\#C8DFA8\]{--tw-bg-opacity:1;background-color:rgb(200 223 168/var(--tw-bg-opacity,1))}.bg-\[\#CCD7E4\]{--tw-bg-opacity:1;background-color:rgb(204 215 228/var(--tw-bg-opacity,1))}.bg-\[\#F5F2EA\]{--tw-bg-opacity:1;background-color:rgb(245 242 234/var(--tw-bg-opacity,1))}.bg-\[\#FF9678\]{--tw-bg-opacity:1;background-color:rgb(255 150 120/var(--tw-bg-opacity,1))}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.fill-white{fill:#fff}.p-2{padding:.5rem}.p-4{padding:1rem}.p-8{padding:2rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-3{padding-bottom:.75rem;padding-top:.75rem}.pr-4{padding-right:1rem}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-6xl{font-size:3.75rem;line-height:1}.text-\[14vw\]{font-size:14vw}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-light{font-weight:300}.font-medium{font-weight:500}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-\[0\.85\]{line-height:.85}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-.025em}.tracking-widest{letter-spacing:.1em}.text-\[\#F5F2EA\]{--tw-text-opacity:1;color:rgb(245 242 234/var(--tw-text-opacity,1))}.text-\[\#FF9678\]{--tw-text-opacity:1;color:rgb(255 150 120/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.underline-offset-4{text-underline-offset:4px}.opacity-10{opacity:.1}.opacity-30{opacity:.3}.opacity-60{opacity:.6}.opacity-70{opacity:.7}.opacity-80{opacity:.8}.opacity-90{opacity:.9}.mix-blend-difference{mix-blend-mode:difference}.mix-blend-exclusion{mix-blend-mode:exclusion}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.drop-shadow-2xl{--tw-drop-shadow:drop-shadow(0 25px 25px rgba(0,0,0,.15));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-duration:.15s;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-all{transition-duration:.15s;transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-opacity{transition-duration:.15s;transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-transform{transition-duration:.15s;transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1)}.duration-300{transition-duration:.3s}.duration-500{transition-duration:.5s}.duration-700{transition-duration:.7s}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}.hover\:no-underline:hover{text-decoration-line:none}.hover\:opacity-70:hover{opacity:.7}.group:hover .group-hover\:-translate-y-1{--tw-translate-y:-0.25rem}.group:hover .group-hover\:-rotate-6,.group:hover .group-hover\:-translate-y-1{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:-rotate-6{--tw-rotate:-6deg}.group:hover .group-hover\:rotate-6{--tw-rotate:6deg}.group:hover .group-hover\:rotate-6,.group:hover .group-hover\:scale-x-110{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-x-110{--tw-scale-x:1.1}.group:hover .group-hover\:stroke-\[1px\]{stroke-width:1px}@media (min-width:768px){.md\:col-span-12{grid-column:span 12/span 12}.md\:col-span-5{grid-column:span 5/span 5}.md\:col-span-7{grid-column:span 7/span 7}.md\:flex{display:flex}.md\:hidden{display:none}.md\:min-h-\[80vh\]{min-height:80vh}.md\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:flex-row{flex-direction:row}.md\:p-12{padding:3rem}.md\:p-16{padding:4rem}.md\:p-20{padding:5rem}.md\:p-4{padding:1rem}.md\:text-2xl{font-size:1.5rem;line-height:2rem}.md\:text-3xl{font-size:1.875rem;line-height:2.25rem}.md\:text-5xl{font-size:3rem;line-height:1}.md\:text-8xl{font-size:6rem;line-height:1}.md\:text-\[7vw\]{font-size:7vw}.md\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:1024px){.lg\:col-span-4{grid-column:span 4/span 4}.lg\:col-span-8{grid-column:span 8/span 8}.lg\:p-6{padding:1.5rem}}* {
+      -ms-overflow-style: none !important;
+      scrollbar-width: none !important;
+    }
+    
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+  </style></head>
+<body class="p-2 md:p-4 lg:p-6" vid="10">
+
+    
+    <nav class="fixed top-8 left-0 w-full z-50 pointer-events-none px-8 mix-blend-difference text-white" vid="11">
+        <div class="flex justify-between items-center max-w-[1800px] mx-auto" vid="12">
+            <div class="text-2xl serif pointer-events-auto cursor-pointer" vid="13">Uplane.</div>
+            <div class="hidden md:flex gap-8 text-sm font-medium pointer-events-auto" vid="14">
+                <a href="#" class="hover:opacity-70 transition-opacity" vid="15">Intelligence</a>
+                <a href="#" class="hover:opacity-70 transition-opacity" vid="16">Campaigns</a>
+                <a href="#" class="hover:opacity-70 transition-opacity" vid="17">Pricing</a>
+            </div>
+            <a href="#" class="text-sm underline underline-offset-4 pointer-events-auto hover:no-underline" vid="18">Log in</a>
+        </div>
+    </nav>
+
+    
+    <main class="grid grid-cols-1 md:grid-cols-12 gap-4 mx-auto max-w-[1800px]" vid="19">
+
+        
+        <section class="col-span-1 md:col-span-7 lg:col-span-8 bg-[#FF9678] card min-h-[80vh] relative flex flex-col justify-between p-8 md:p-16 group" vid="20">
+            
+            
+            <div class="absolute inset-0 opacity-10 pointer-events-none" vid="21">
+                <svg width="100%" height="100%" viewBox="0 0 800 800" vid="22">
+                    <path d="M 100 400 Q 400 100 700 400 T 100 400" fill="none" stroke="black" stroke-width="2" class="animate-drift" vid="23"></path>
+                    <path d="M 50 500 Q 350 200 650 500 T 50 500" fill="none" stroke="black" stroke-width="2" class="animate-drift" style="animation-delay: -5s" vid="24"></path>
+                </svg>
+            </div>
+
+            <div class="relative z-10 mt-24" vid="25">
+                <h1 class="text-[14vw] md:text-[7vw] leading-[0.85] mb-6" vid="26">
+                    Design that<br vid="27">
+                    <span class="italic pr-4" vid="28">learns</span> from<br vid="29">
+                    revenue.
+                </h1>
+            </div>
+
+            <div class="relative z-10 flex flex-col md:flex-row justify-between items-end gap-8" vid="30">
+                <p class="max-w-sm text-lg md:text-xl opacity-90 leading-relaxed" vid="31">
+                    Uplane doesn't just manage your ads. It iterates them. An autonomous creative director trained on $4B of ad spend.
+                </p>
+                
+                <div class="flex flex-col gap-2" vid="32">
+                    <span class="text-xs uppercase tracking-widest opacity-60 mb-2" vid="33">Performance</span>
+                    <div class="text-4xl serif" vid="34">23x ROAS</div>
+                    <div class="text-sm opacity-70" vid="35">Average uplift in Q3</div>
+                </div>
+
+                <button class="md:hidden bg-black text-[#FF9678] px-6 py-3 rounded-full w-full mt-4" vid="36">Start Trial</button>
+            </div>
+        </section>
+
+        
+        <section class="col-span-1 md:col-span-5 lg:col-span-4 bg-[#F5F2EA] card min-h-[50vh] md:min-h-[80vh] relative flex flex-col items-center justify-center p-8 overflow-hidden" vid="37">
+            
+            
+            <div class="relative w-full aspect-[3/4] max-w-md animate-float" vid="38">
+                <svg viewBox="0 0 200 250" class="absolute inset-0 w-full h-full drop-shadow-2xl" vid="39">
+                    <defs vid="40">
+                        <clipPath id="organic-blob" vid="41">
+                            <path d="M40,-60 C60,-45 75,-20 78,5 C81,30 72,55 55,72 C38,89 13,98 -10,95 C-33,92 -54,77 -68,56 C-82,35 -89,8 -85,-18 C-81,-44 -66,-69 -45,-83 C-24,-97 2,-100 25,-95 Z" transform="translate(100 125) scale(1.1)" vid="42"></path>
+                        </clipPath>
+                    </defs>
+                    <image href="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?q=80&amp;w=2564&amp;auto=format&amp;fit=crop" width="200" height="250" preserveAspectRatio="xMidYMid slice" clip-path="url(#organic-blob)" vid="43"></image>
+                    
+                    
+                     <path d="M40,-60 C60,-45 75,-20 78,5 C81,30 72,55 55,72 C38,89 13,98 -10,95 C-33,92 -54,77 -68,56 C-82,35 -89,8 -85,-18 C-81,-44 -66,-69 -45,-83 C-24,-97 2,-100 25,-95 Z" transform="translate(100 125) scale(1.15)" fill="none" stroke="#1A1A18" stroke-width="0.5" vid="44"></path>
+                </svg>
+
+                
+                <div class="absolute bottom-10 -right-4 bg-white p-4 rounded-2xl shadow-xl max-w-[160px] rotate-3" vid="45">
+                    <p class="serif text-xl leading-none italic" vid="46">"Generate variant B."</p>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="col-span-1 md:col-span-5 lg:col-span-4 bg-[#CCD7E4] card min-h-[60vh] p-8 md:p-12 flex flex-col justify-between" vid="47">
+            <div vid="48">
+                <h2 class="text-4xl md:text-5xl serif mb-6" vid="49">The Feedback Loop</h2>
+                <p class="text-lg opacity-80 text-balance" vid="50">
+                    Conventional tools post ads. Uplane watches user behavior to rewrite copy and adjust visuals in real-time.
+                </p>
+            </div>
+
+            
+            <div class="relative h-64 w-full mt-8" vid="51">
+                <svg class="w-full h-full overflow-visible" vid="52">
+                    
+                    <g transform="translate(50, 50)" vid="53">
+                        <circle cx="0" cy="0" r="40" fill="transparent" stroke="#1A1A18" stroke-width="0.5" vid="54"></circle>
+                        <text x="0" y="5" text-anchor="middle" font-family="Inter" font-size="10" vid="55">DATA IN</text>
+                    </g>
+                    
+                    
+                    <g transform="translate(250, 150)" vid="56">
+                        <circle cx="0" cy="0" r="45" fill="transparent" stroke="#1A1A18" stroke-width="0.5" vid="57"></circle>
+                         <text x="0" y="0" text-anchor="middle" font-family="Inter" font-size="10" vid="58">VARIANT</text>
+                         <text x="0" y="12" text-anchor="middle" font-family="Instrument Serif" font-style="italic" font-size="12" vid="59">Generation</text>
+                    </g>
+
+                    
+                    <g transform="translate(100, 220)" vid="60">
+                        <circle cx="0" cy="0" r="30" fill="transparent" stroke="#1A1A18" stroke-width="0.5" vid="61"></circle>
+                        <text x="0" y="5" text-anchor="middle" font-family="Inter" font-size="10" vid="62">SCALE</text>
+                    </g>
+
+                    
+                    <path d="M 90 50 C 150 50, 150 150, 205 150" fill="none" stroke="#1A1A18" stroke-width="0.5" marker-end="url(#arrow)" vid="63"></path>
+                    <path d="M 250 195 C 250 220, 180 220, 130 220" fill="none" stroke="#1A1A18" stroke-width="0.5" marker-end="url(#arrow)" vid="64"></path>
+                    <path d="M 50 90 C 50 150, 70 200, 80 200" fill="none" stroke="#1A1A18" stroke-width="0.5" stroke-dasharray="4 4" vid="65"></path>
+
+                    
+                    <defs vid="66">
+                        <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth" vid="67">
+                          <path d="M0,0 L0,6 L9,3 z" fill="#1A1A18" vid="68"></path>
+                        </marker>
+                    </defs>
+                </svg>
+            </div>
+        </section>
+
+        
+        <section class="col-span-1 md:col-span-7 lg:col-span-8 bg-[#C8DFA8] card min-h-[60vh] p-8 md:p-16 flex flex-col" vid="69">
+            <div class="mb-12" vid="70">
+                <h2 class="text-5xl serif mb-4" vid="71">Platform Capabilities</h2>
+                <div class="thin-line" vid="72"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-12 flex-grow" vid="73">
+                
+                <div class="group cursor-pointer" vid="74">
+                    <div class="h-[120px] w-full relative mb-4" vid="75">
+                         
+                        <svg viewBox="0 0 200 100" class="w-full h-full" vid="76">
+                            <path d="M10,50 Q50,0 100,50 T190,50" fill="none" stroke="#1A1A18" stroke-width="0.5" class="group-hover:stroke-[1px] transition-all duration-500" vid="77"></path>
+                            <circle cx="100" cy="50" r="5" fill="#1A1A18" vid="78"></circle>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl serif mb-2" vid="79">Multivariate Testing</h3>
+                    <p class="text-sm opacity-70 max-w-xs" vid="80">Automatically deploys 50+ variations across Meta, TikTok, and Google Ads simultaneously.</p>
+                    <div class="mt-4" vid="81">
+                        <span class="text-xs font-medium uppercase tracking-widest link-btn inline-block" vid="82">Explore +</span>
+                    </div>
+                </div>
+
+                
+                <div class="group cursor-pointer" vid="83">
+                    <div class="h-[120px] w-full relative mb-4" vid="84">
+                         
+                        <svg viewBox="0 0 200 100" class="w-full h-full" vid="85">
+                             <ellipse cx="100" cy="50" rx="80" ry="30" fill="none" stroke="#1A1A18" stroke-width="0.5" class="group-hover:rotate-6 transition-transform duration-700 origin-center" vid="86"></ellipse>
+                             <ellipse cx="100" cy="50" rx="30" ry="80" fill="none" stroke="#1A1A18" stroke-width="0.5" class="group-hover:-rotate-6 transition-transform duration-700 origin-center" vid="87"></ellipse>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl serif mb-2" vid="88">Audience Cloning</h3>
+                    <p class="text-sm opacity-70 max-w-xs" vid="89">Identifies your highest LTV customers and rebuilds lookalike models from scratch.</p>
+                    <div class="mt-4" vid="90">
+                        <span class="text-xs font-medium uppercase tracking-widest link-btn inline-block" vid="91">Explore +</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="col-span-1 md:col-span-12 bg-[#1A1A18] text-[#F5F2EA] card min-h-[50vh] p-8 md:p-20 flex flex-col items-center justify-center text-center relative overflow-hidden" vid="92">
+             
+             <div class="absolute top-0 left-0 w-full h-full opacity-10" vid="93">
+                 <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full" vid="94">
+                     <path d="M0 100 C 20 0 50 0 100 100 Z" fill="#FFFFFF" vid="95"></path>
+                 </svg>
+             </div>
+
+             <div class="relative z-10" vid="96">
+                 <h2 class="text-6xl md:text-8xl serif mb-8 tracking-tight" vid="97">
+                     Stop guessing.
+                 </h2>
+                 <p class="text-xl md:text-2xl opacity-70 mb-12 max-w-xl mx-auto font-light" vid="98">
+                     Join the 400+ brands using Uplane to automate their creative strategy.
+                 </p>
+                 
+                 <a href="#" class="group inline-flex flex-col items-center gap-2" vid="99">
+                     <div class="text-2xl md:text-3xl serif italic group-hover:-translate-y-1 transition-transform duration-300" vid="100">
+                         Request Access
+                     </div>
+                     <div class="h-[1px] w-full bg-[#F5F2EA] group-hover:scale-x-110 transition-transform duration-300" vid="101"></div>
+                 </a>
+             </div>
+
+             <div class="absolute bottom-8 left-0 w-full px-8 flex justify-between text-xs opacity-30 uppercase tracking-widest" vid="102">
+                 <span vid="103">© 2024 Uplane Inc.</span>
+                 <div class="flex gap-4" vid="104">
+                     <span vid="105">Privacy</span>
+                     <span vid="106">Terms</span>
+                 </div>
+             </div>
+        </section>
+
+    </main>
+
+    
+    <div class="fixed bottom-8 right-8 z-50 mix-blend-exclusion" vid="107">
+        <div class="w-16 h-16 rounded-full border border-white flex items-center justify-center animate-spin-slow" vid="108">
+            <svg viewBox="0 0 100 100" class="w-full h-full p-2 fill-white" vid="109">
+                <path id="curve" d="M 50 50 m -37 0 a 37 37 0 1 1 74 0 a 37 37 0 1 1 -74 0" fill="transparent" vid="110"></path>
+                <text font-size="14" letter-spacing="3" vid="111">
+                    <textPath href="#curve" vid="112">
+                        START NOW • START NOW •
+                    </textPath>
+                </text>
+            </svg>
+        </div>
+    </div>
+
+    <style vid="113">
+        .animate-spin-slow {
+            animation: spin 10s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+
+</body></html>

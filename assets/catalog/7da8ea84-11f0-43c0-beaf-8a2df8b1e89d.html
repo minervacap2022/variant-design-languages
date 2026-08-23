@@ -1,0 +1,283 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">AI Agent Log — Narrative Execution</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        :root {
+            --bg: #0a0a0a;
+            --text-main: #e8e6e1;
+            --text-muted: #737373;
+            --text-dimmed: #333333;
+            --asset-bg: #171717;
+            --asset-border: #262626;
+            --accent: #f0f0f0;
+            --font-serif: 'EB Garamond', serif;
+            --font-sans: 'Inter', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: var(--font-serif);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            padding: 2rem;
+            position: relative;
+        }
+
+        
+        header {
+            position: fixed;
+            top: 2rem;
+            left: 2rem;
+            font-family: var(--font-sans);
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            line-height: 1.5;
+            color: var(--text-muted);
+            z-index: 10;
+        }
+
+        header p strong {
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10vh 5vw;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .narrative-log {
+            font-size: clamp(2.5rem, 5vw, 6rem);
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            font-weight: 400;
+            text-align: left; 
+            max-width: 90%;
+        }
+
+        .log-entry {
+            transition: color 0.4s ease, opacity 0.4s ease;
+            display: inline;
+        }
+
+        .log-entry.dimmed {
+            color: var(--text-dimmed);
+        }
+
+        .log-entry.dimmed .inline-asset {
+            border-color: var(--text-dimmed);
+            opacity: 0.3;
+        }
+
+        
+        .inline-asset {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 0.8em;
+            width: 0.8em;
+            background-color: var(--asset-bg);
+            border: 1px solid var(--asset-border);
+            margin: 0 0.15em;
+            vertical-align: baseline; 
+            position: relative;
+            top: 0.05em; 
+            border-radius: 2px;
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+
+        .inline-asset svg {
+            width: 60%;
+            height: 60%;
+            fill: none;
+            stroke: var(--text-main);
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        
+        .asset-hubspot { background-color: #ff7a5915; border-color: #ff7a5940; }
+        .asset-hubspot svg { stroke: #ff7a59; }
+        
+        .asset-hints { background-color: #7b61ff15; border-color: #7b61ff40; }
+        .asset-hints svg { stroke: #7b61ff; }
+
+        .asset-success { background-color: #10b98115; border-color: #10b98140; }
+        .asset-success svg { stroke: #10b981; }
+
+        
+        footer {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            right: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            font-family: var(--font-sans);
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            border-top: 1px solid var(--asset-border);
+            padding-top: 1rem;
+            z-index: 10;
+        }
+
+        .filters {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .filter-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: inherit;
+            text-transform: inherit;
+            letter-spacing: inherit;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            color: var(--text-main);
+        }
+
+        .status-time {
+            text-align: right;
+        }
+
+        
+        @media (max-width: 768px) {
+            header { position: static; margin-bottom: 2rem; }
+            footer { position: static; flex-direction: column; align-items: flex-start; gap: 1rem; border-top: none; padding-top: 0; margin-top: 2rem; }
+            .filters { flex-wrap: wrap; gap: 1rem; }
+            body { padding: 1.5rem; }
+            main { padding: 5vh 0; }
+        }
+
+        
+        .entity-name {
+            font-style: italic;
+        }
+    </style>
+</head>
+<body vid="9">
+
+    <header vid="10">
+        <p vid="11">Run ID: #AE-782</p>
+        <p vid="12"><strong vid="13">CRM Enrichment Pipeline</strong></p>
+    </header>
+
+    <main vid="14">
+        <div class="narrative-log" id="log-container" vid="15">
+            <span class="log-entry" data-type="reasoning" vid="16">
+                Agent initiated sequence, evaluating parameter density via 
+                <span class="inline-asset" vid="17">
+                    <svg viewBox="0 0 24 24" vid="18"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83" vid="19"></path></svg>
+                </span> 
+                reasoning protocol, 
+            </span>
+            <span class="log-entry" data-type="synced" vid="20">
+                successfully 
+                <span class="inline-asset asset-hubspot" vid="21">
+                    <svg viewBox="0 0 24 24" vid="22"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z" vid="23"></path><circle cx="12" cy="12" r="2" vid="24"></circle></svg>
+                </span>
+                synced 10 contact records from source architecture, 
+            </span>
+            <span class="log-entry" data-type="created" vid="25">
+                subsequently created task ingestion payloads for 
+                <span class="inline-asset asset-hints" vid="26">
+                    <svg viewBox="0 0 24 24" vid="27"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" vid="28"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96" vid="29"></polyline><line x1="12" y1="22.08" x2="12" y2="12" vid="30"></line></svg>
+                </span> 
+                Hints CRM destination, 
+            </span>
+            <span class="log-entry" data-type="updated" vid="31">
+                resulting in updated deal stage status for <span class="entity-name" vid="32">Verizon Enterprise</span> 
+                <span class="inline-asset" vid="33">
+                    <svg viewBox="0 0 24 24" vid="34"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" vid="35"></path><path d="M13.73 21a2 2 0 0 1-3.46 0" vid="36"></path></svg>
+                </span>
+                to 'Enriched', 
+            </span>
+            <span class="log-entry" data-type="summary" vid="37">
+                finalizing summary: operation completed in exactly 
+                <span class="inline-asset asset-success" vid="38">
+                    <svg viewBox="0 0 24 24" vid="39"><polyline points="20 6 9 17 4 12" vid="40"></polyline></svg>
+                </span> 
+                8.0s.
+            </span>
+        </div>
+    </main>
+
+    <footer vid="41">
+        <div class="filters" id="filters" vid="42">
+            <button class="filter-btn active" data-filter="all" vid="43">All</button>
+            <button class="filter-btn" data-filter="reasoning" vid="44">Reasoning</button>
+            <button class="filter-btn" data-filter="synced" vid="45">Synced</button>
+            <button class="filter-btn" data-filter="created" vid="46">Created</button>
+            <button class="filter-btn" data-filter="updated" vid="47">Updated</button>
+            <button class="filter-btn" data-filter="summary" vid="48">Summary</button>
+        </div>
+        <div class="status-time" vid="49">
+            Execution Time: 8.0s
+        </div>
+    </footer>
+
+    <script vid="50">
+        document.addEventListener('DOMContentLoaded', () => {
+            const buttons = document.querySelectorAll('.filter-btn');
+            const entries = document.querySelectorAll('.log-entry');
+
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    
+                    buttons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    const filterType = btn.getAttribute('data-filter');
+
+                    
+                    entries.forEach(entry => {
+                        if (filterType === 'all') {
+                            entry.classList.remove('dimmed');
+                        } else {
+                            if (entry.getAttribute('data-type') === filterType) {
+                                entry.classList.remove('dimmed');
+                            } else {
+                                entry.classList.add('dimmed');
+                            }
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+
+</body></html>

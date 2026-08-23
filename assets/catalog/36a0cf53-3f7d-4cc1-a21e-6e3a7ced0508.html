@@ -1,0 +1,607 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">Mobile Spatial Navigation</title>
+    
+    <style vid="5">
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+        :root {
+            --accent: #FFFFFF;
+            --bg-glass: rgba(20, 20, 20, 0.3);
+            --border-glass: rgba(255, 255, 255, 0.12);
+            --border-glass-highlight: rgba(255, 255, 255, 0.25);
+            --text-primary: #FFFFFF;
+            --text-secondary: rgba(255, 255, 255, 0.5);
+            --text-tertiary: rgba(255, 255, 255, 0.25);
+            --danger: #FFFFFF;
+            --warning: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #000;
+            color: var(--text-primary);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            overflow: hidden;
+            width: 100vw;
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            overscroll-behavior: none;
+        }
+
+        
+        #webgl-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        
+        #ui-layer {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            pointer-events: none; 
+            padding: max(env(safe-area-inset-top), 24px) 16px max(env(safe-area-inset-bottom), 32px) 16px;
+        }
+
+        
+        .glass {
+            background: var(--bg-glass);
+            backdrop-filter: blur(20px) saturate(100%);
+            -webkit-backdrop-filter: blur(20px) saturate(100%);
+            border: 1px solid var(--border-glass);
+            box-shadow: 
+                0 24px 48px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 var(--border-glass-highlight);
+            pointer-events: auto;
+        }
+
+        
+        .header-directive {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            margin-top: 12px;
+            animation: slideDown 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .turn-card {
+            display: flex;
+            align-items: center;
+            padding: 16px 24px;
+            border-radius: 28px;
+            gap: 20px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .turn-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .turn-icon svg {
+            width: 28px;
+            height: 28px;
+            fill: none;
+            stroke: var(--text-primary);
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .turn-data {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .turn-distance {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1;
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+        }
+
+        .turn-distance span {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .turn-street {
+            font-size: 17px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            letter-spacing: -0.01em;
+        }
+
+        .lane-guidance {
+            display: flex;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 100px;
+        }
+
+        .lane {
+            width: 20px;
+            height: 20px;
+            opacity: 0.2;
+            color: #FFFFFF;
+        }
+        .lane.active {
+            opacity: 1;
+            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.6));
+        }
+
+        
+        .spatial-context {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .icon-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+        }
+        .icon-btn:active {
+            transform: scale(0.92);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .icon-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: var(--text-primary);
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        
+        .dashboard-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        
+        .telemetry-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding: 0 8px;
+        }
+
+        .speed-limit-badge {
+            width: 54px;
+            height: 64px;
+            background: #E0E0E0;
+            border: 2px solid #000;
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            font-weight: 700;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+            pointer-events: auto;
+        }
+
+        .speed-limit-badge .label {
+            font-size: 10px;
+            text-transform: uppercase;
+            line-height: 1;
+            margin-bottom: 2px;
+        }
+
+        .speed-limit-badge .value {
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: -0.05em;
+        }
+
+        .current-speed {
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.5);
+        }
+
+        .current-speed .value {
+            font-size: 64px;
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            line-height: 0.8;
+            font-variant-numeric: tabular-nums;
+            background: linear-gradient(180deg, #FFFFFF 0%, #D0D0D0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .current-speed .unit {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        
+        .dashboard-card {
+            border-radius: 32px;
+            padding: 20px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .trip-metrics {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .metric {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .metric .value {
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+
+        .metric.highlight .value {
+            color: #FFFFFF; 
+        }
+
+        .metric .label {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .metric.center { align-items: center; }
+        .metric.right { align-items: flex-end; }
+
+        
+        .progress-track {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 100px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 65%;
+            background: #FFFFFF;
+            border-radius: 100px;
+            box-shadow: 0 0 8px rgba(255,255,255,0.4);
+        }
+
+        
+        .action-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 8px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 15px;
+            font-weight: 500;
+            font-family: inherit;
+            cursor: pointer;
+            padding: 8px 0;
+            transition: color 0.2s;
+        }
+
+        .action-btn:active { color: var(--text-primary); }
+
+        .action-btn.end-route {
+            color: #FFFFFF;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 100px;
+            font-weight: 600;
+        }
+
+        
+        @keyframes slideDown {
+            from { transform: translateY(-40px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(40px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+    </style>
+</head>
+<body vid="6">
+
+    
+    <div id="webgl-container" vid="7"></div>
+
+    
+    <div id="ui-layer" vid="8">
+        
+        
+        <div class="header-directive" vid="9">
+            <div class="turn-card glass" vid="10">
+                <div class="turn-icon" vid="11">
+                    
+                    <svg viewBox="0 0 24 24" vid="12">
+                        <path d="M9 4L16 11L9 18" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vid="13"></path>
+                        <path d="M16 11H4" stroke-width="3" stroke-linecap="round" vid="14"></path>
+                    </svg>
+                </div>
+                <div class="turn-data" vid="15">
+                    <div class="turn-distance" vid="16">0.3 <span vid="17">mi</span></div>
+                    <div class="turn-street" vid="18">Temple St</div>
+                </div>
+            </div>
+
+            <div class="lane-guidance glass" vid="19">
+                <svg class="lane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" vid="20"><path d="M12 22V8m0 0l-4 4m4-4l4 4" stroke-linecap="round" stroke-linejoin="round" vid="21"></path><path d="M12 2v2" stroke-linecap="round" vid="22"></path></svg>
+                <svg class="lane active" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.5" vid="23"><path d="M12 22V8m0 0l-4 4m4-4l4 4" stroke-linecap="round" stroke-linejoin="round" vid="24"></path><path d="M12 2v2" stroke-linecap="round" vid="25"></path></svg>
+                <svg class="lane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" vid="26"><path d="M12 22V8m0 0l-4 4m4-4l4 4" stroke-linecap="round" stroke-linejoin="round" vid="27"></path><path d="M12 2v2" stroke-linecap="round" vid="28"></path></svg>
+            </div>
+        </div>
+
+        
+        <div class="spatial-context" vid="29">
+            <div class="icon-btn glass" vid="30">
+                <svg viewBox="0 0 24 24" vid="31"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" vid="32"></path><circle cx="12" cy="10" r="3" vid="33"></circle></svg>
+            </div>
+            <div class="icon-btn glass" vid="34">
+                <svg viewBox="0 0 24 24" vid="35"><polygon points="3 11 22 2 13 21 11 13 3 11" vid="36"></polygon></svg>
+            </div>
+            <div class="icon-btn glass" vid="37">
+                <svg viewBox="0 0 24 24" vid="38"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" vid="39"></path></svg>
+            </div>
+        </div>
+
+        
+        <div class="dashboard-container" vid="40">
+            
+            <div class="telemetry-row" vid="41">
+                <div class="speed-limit-badge" vid="42">
+                    <span class="label" vid="43">Speed</span>
+                    <span class="value" vid="44">55</span>
+                </div>
+                <div class="current-speed" vid="45">
+                    <span class="value" id="speed-val" vid="46">62</span>
+                    <span class="unit" vid="47">mph</span>
+                </div>
+            </div>
+
+            <div class="dashboard-card glass" vid="48">
+                <div class="trip-metrics" vid="49">
+                    <div class="metric highlight" vid="50">
+                        <span class="value" vid="51">4:28 PM</span>
+                        <span class="label" vid="52">Arrival</span>
+                    </div>
+                    <div class="metric center" vid="53">
+                        <span class="value" vid="54">42 min</span>
+                        <span class="label" vid="55">Time</span>
+                    </div>
+                    <div class="metric right" vid="56">
+                        <span class="value" vid="57">38 mi</span>
+                        <span class="label" vid="58">Distance</span>
+                    </div>
+                </div>
+
+                <div class="progress-track" vid="59">
+                    <div class="progress-fill" vid="60"></div>
+                </div>
+
+                <div class="action-bar" vid="61">
+                    <button class="action-btn" vid="62">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="63"><circle cx="12" cy="12" r="3" vid="64"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" vid="65"></path></svg>
+                        Settings
+                    </button>
+                    <button class="action-btn" vid="66">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="67"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" vid="68"></path></svg>
+                        Tolls
+                    </button>
+                    <button class="action-btn end-route" vid="69">
+                        Exit
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" vid="70"></script>
+    <script vid="71">
+        
+        const container = document.getElementById('webgl-container');
+        const scene = new THREE.Scene();
+        
+        
+        scene.background = new THREE.Color(0x050505);
+        scene.fog = new THREE.FogExp2(0x050505, 0.008);
+
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+        
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); 
+        container.appendChild(renderer.domElement);
+
+        
+        const curvePoints = [];
+        let zOffset = 0;
+        let xOffset = 0;
+        for (let i = 0; i < 50; i++) {
+            xOffset += (Math.random() - 0.5) * 40; 
+            if(i === 0) xOffset = 0; 
+            curvePoints.push(new THREE.Vector3(xOffset, 0, zOffset));
+            zOffset -= 40; 
+        }
+        const pathCurve = new THREE.CatmullRomCurve3(curvePoints);
+        pathCurve.tension = 0.5;
+
+        
+        const roadGeom = new THREE.TubeGeometry(pathCurve, 200, 12, 8, false);
+        const roadMat = new THREE.MeshBasicMaterial({ 
+            color: 0x0A0A0A, 
+            wireframe: false 
+        });
+        const road = new THREE.Mesh(roadGeom, roadMat);
+        road.position.y = -0.5; 
+        scene.add(road);
+
+        
+        const lineGeom = new THREE.TubeGeometry(pathCurve, 300, 0.8, 8, false);
+        const lineMat = new THREE.MeshBasicMaterial({ 
+            color: 0xD0D0D0,
+        });
+        const navLine = new THREE.Mesh(lineGeom, lineMat);
+        scene.add(navLine);
+
+        
+        const glowGeom = new THREE.TubeGeometry(pathCurve, 300, 2.8, 8, false);
+        const glowMat = new THREE.MeshBasicMaterial({ 
+            color: 0xFFFFFF,
+            transparent: true,
+            opacity: 0.1,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+        });
+        const glowLine = new THREE.Mesh(glowGeom, glowMat);
+        scene.add(glowLine);
+
+        
+        const particleGeo = new THREE.BufferGeometry();
+        const particleCount = 1000;
+        const posArray = new Float32Array(particleCount * 3);
+        for(let i = 0; i < particleCount * 3; i++) {
+            posArray[i] = (Math.random() - 0.5) * 200; 
+        }
+        particleGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        const particleMat = new THREE.PointsMaterial({
+            size: 0.3,
+            color: 0x888888,
+            transparent: true,
+            opacity: 0.3,
+            blending: THREE.AdditiveBlending
+        });
+        const particles = new THREE.Points(particleGeo, particleMat);
+        scene.add(particles);
+
+
+        
+        let progress = 0.02; 
+        const speed = 0.0003; 
+
+        
+        const speedElement = document.getElementById('speed-val');
+        let currentSpeedVal = 62;
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            progress += speed;
+            if (progress >= 0.95) progress = 0.02; 
+
+            const camPos = pathCurve.getPointAt(progress);
+            const lookAtPos = pathCurve.getPointAt(Math.min(progress + 0.03, 1.0)); 
+
+            camera.position.set(camPos.x, camPos.y + 4, camPos.z + 8);
+            camera.lookAt(lookAtPos.x, lookAtPos.y + 2, lookAtPos.z);
+
+            const positions = particles.geometry.attributes.position.array;
+            for(let i = 2; i < particleCount * 3; i += 3) {
+                positions[i] += 1.5;
+                if(positions[i] > camera.position.z) {
+                    positions[i] = camera.position.z - 200;
+                    positions[i-1] = camera.position.y + (Math.random() - 0.5) * 100; 
+                    positions[i-2] = camera.position.x + (Math.random() - 0.5) * 150; 
+                }
+            }
+            particles.geometry.attributes.position.needsUpdate = true;
+
+            if(Math.random() > 0.95) {
+                currentSpeedVal += (Math.random() > 0.5 ? 1 : -1);
+                if(currentSpeedVal < 58) currentSpeedVal = 58;
+                if(currentSpeedVal > 68) currentSpeedVal = 68;
+                speedElement.innerText = currentSpeedVal;
+            }
+
+            renderer.render(scene, camera);
+        }
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        animate();
+    </script>
+
+</body></html>

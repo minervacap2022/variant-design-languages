@@ -1,0 +1,895 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Dipsea | Aural Alchemy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;display=swap" rel="stylesheet" vid="7">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js" vid="8"></script>
+    <style vid="9">
+        :root {
+            --bg-base: #130e0c;
+            --gold-light: #f4ebd0;
+            --gold-mid: #e8d4a2;
+            --gold-dark: #a68a56;
+            --gold-dim: rgba(232, 212, 162, 0.3);
+            --gold-trace: rgba(232, 212, 162, 0.15);
+            
+            --font-serif: 'Cormorant Garamond', serif;
+            
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+            --spacing-xl: 8rem;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--gold-mid);
+            font-family: var(--font-serif);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+            line-height: 1.5;
+            selection-background: var(--gold-dark);
+            selection-color: var(--bg-base);
+        }
+
+        
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        
+        h1, h2, h3, .title {
+            font-weight: 400;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            text-align: center;
+        }
+
+        .meta-text {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            color: var(--gold-dark);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.4s ease;
+        }
+
+        a:hover {
+            color: var(--gold-light);
+        }
+
+        .star-icon {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background: currentColor;
+            mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 0L13.5 10.5L24 12L13.5 13.5L12 24L10.5 13.5L0 12L10.5 10.5L12 0Z"/></svg>') no-repeat center;
+            -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 0L13.5 10.5L24 12L13.5 13.5L12 24L10.5 13.5L0 12L10.5 10.5L12 0Z"/></svg>') no-repeat center;
+            opacity: 0.7;
+        }
+
+        
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 2.5rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            mix-blend-mode: screen;
+        }
+
+        .nav-logo {
+            font-size: 1.2rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        .nav-center-toggle {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .nav-center-toggle span {
+            display: block;
+            width: 24px;
+            height: 1px;
+            background-color: var(--gold-mid);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-center-toggle:hover span:last-child {
+            width: 16px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            font-size: 0.9rem;
+        }
+
+        
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding-top: 5vh;
+        }
+
+        .astrolabe-container {
+            position: relative;
+            width: 800px;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        
+        .astrolabe-geometry {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120%;
+            height: 120%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .astrolabe-geometry path,
+        .astrolabe-geometry circle,
+        .astrolabe-geometry line {
+            fill: none;
+            stroke: var(--gold-mid);
+            stroke-width: 1px;
+            opacity: 0.3;
+        }
+
+        .astrolabe-geometry .node {
+            fill: var(--bg-base);
+            stroke: var(--gold-mid);
+            stroke-width: 1px;
+            opacity: 0.8;
+        }
+        
+        .astrolabe-geometry .node-solid {
+            fill: var(--gold-mid);
+            opacity: 0.6;
+        }
+
+        
+        .focal-portal {
+            position: relative;
+            width: 380px;
+            height: 380px;
+            border-radius: 50%;
+            overflow: hidden;
+            z-index: 2;
+            box-shadow: 0 0 40px rgba(0,0,0,0.8), inset 0 0 60px rgba(0,0,0,0.9);
+            border: 1px solid var(--gold-dim);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .focal-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.6;
+            filter: contrast(1.2) brightness(0.8) sepia(0.3) hue-rotate(-15deg);
+            transform: scale(1.05);
+            transition: transform 10s ease-out;
+        }
+        
+        .astrolabe-container:hover .focal-image {
+            transform: scale(1.1);
+        }
+
+        .focal-overlay-text {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            pointer-events: none;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.8);
+        }
+
+        .focal-overlay-text h1 {
+            font-size: 4.5rem;
+            color: var(--gold-light);
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to bottom, var(--gold-light), var(--gold-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .focal-overlay-text .meta-text {
+            font-size: 0.75rem;
+        }
+
+        
+        .hero-metadata {
+            position: absolute;
+            bottom: 10%;
+            display: flex;
+            gap: 6rem;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .meta-block {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            text-align: center;
+        }
+
+        .meta-block .star-icon {
+            color: var(--gold-dark);
+        }
+
+        .meta-block span {
+            opacity: 0.7;
+        }
+
+        .meta-block:nth-child(2) span {
+            font-size: 0.9rem;
+            font-style: italic;
+            text-transform: none;
+            letter-spacing: 0.05em;
+            color: var(--gold-light);
+            opacity: 1;
+        }
+
+        
+        .section-spheres {
+            padding: var(--spacing-xl) 4rem;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+            position: relative;
+        }
+        
+        .section-header::before,
+        .section-header::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 100px;
+            height: 1px;
+            background: var(--gold-trace);
+        }
+        
+        .section-header::before { right: 55%; }
+        .section-header::after { left: 55%; }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-style: italic;
+            color: var(--gold-light);
+        }
+
+        .spheres-grid {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .sphere-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            cursor: pointer;
+            group;
+        }
+
+        .sphere-ring {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 1px solid var(--gold-trace);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 0.5s ease;
+        }
+
+        .sphere-card:hover .sphere-ring {
+            border-color: var(--gold-mid);
+        }
+
+        .sphere-ring::before {
+            content: '';
+            position: absolute;
+            inset: 10px;
+            border-radius: 50%;
+            border: 1px dashed var(--gold-dim);
+            animation: rotate-slow 30s linear infinite;
+        }
+
+        @keyframes rotate-slow {
+            100% { transform: rotate(360deg); }
+        }
+
+        .sphere-img-container {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            overflow: hidden;
+            position: relative;
+            z-index: 2;
+        }
+
+        .sphere-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.2) sepia(0.2);
+            transition: filter 0.5s ease, transform 0.8s ease;
+        }
+
+        .sphere-card:hover .sphere-img-container img {
+            filter: grayscale(0%) contrast(1.1) sepia(0.1);
+            transform: scale(1.05);
+        }
+
+        .sphere-label {
+            font-size: 1.2rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+        
+        .sphere-count {
+            font-size: 0.8rem;
+            font-style: italic;
+            color: var(--gold-dark);
+        }
+
+        
+        .section-oracles {
+            padding: var(--spacing-xl) 4rem;
+            background: linear-gradient(to bottom, transparent, rgba(10,8,7,0.8));
+            border-top: 1px solid var(--gold-trace);
+        }
+
+        .oracle-list {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .oracle-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--gold-trace);
+            cursor: pointer;
+            transition: padding-left 0.4s ease;
+        }
+
+        .oracle-row:hover {
+            padding-left: 1rem;
+            border-bottom-color: var(--gold-mid);
+        }
+
+        .oracle-info {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .oracle-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 1px solid var(--gold-dim);
+            object-fit: cover;
+            filter: sepia(0.5) brightness(0.8);
+        }
+
+        .oracle-name {
+            font-size: 1.5rem;
+            font-style: italic;
+        }
+
+        .oracle-tags {
+            display: flex;
+            gap: 1rem;
+        }
+
+        
+        .player-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 90px;
+            background: rgba(19, 14, 12, 0.85);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid var(--gold-trace);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 4rem;
+            z-index: 100;
+        }
+
+        .player-info {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            width: 30%;
+        }
+
+        .player-thumb {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--gold-dim);
+            overflow: hidden;
+        }
+        .player-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+        .player-text h4 {
+            font-size: 1.1rem;
+            font-weight: 400;
+            margin-bottom: 0.2rem;
+            color: var(--gold-light);
+        }
+
+        .player-controls {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            width: 40%;
+            justify-content: center;
+        }
+
+        .ctrl-btn {
+            background: none;
+            border: none;
+            color: var(--gold-mid);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s, color 0.2s;
+        }
+        
+        .ctrl-btn:hover {
+            color: var(--gold-light);
+            transform: scale(1.1);
+        }
+
+        .play-btn {
+            width: 44px;
+            height: 44px;
+            border: 1px solid var(--gold-dim);
+            border-radius: 50%;
+        }
+
+        .waveform-container {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            height: 30px;
+            width: 150px;
+        }
+
+        .wave-line {
+            width: 1px;
+            background-color: var(--gold-mid);
+            opacity: 0.4;
+            transition: height 0.1s ease;
+        }
+        
+        
+        .wave-line:nth-child(2n) { height: 40%; }
+        .wave-line:nth-child(3n) { height: 70%; }
+        .wave-line:nth-child(5n) { height: 100%; }
+        .wave-line:nth-child(7n) { height: 30%; }
+
+        .player-actions {
+            width: 30%;
+            display: flex;
+            justify-content: flex-end;
+            gap: 1.5rem;
+        }
+        
+        .player-actions .meta-text {
+            cursor: pointer;
+        }
+
+        
+        body { padding-bottom: 90px; }
+
+        @media (max-width: 1024px) {
+            nav { padding: 2rem; }
+            .astrolabe-container { transform: scale(0.7); }
+            .hero-metadata { gap: 2rem; bottom: 5%; }
+            .spheres-grid { flex-direction: column; align-items: center; }
+            .player-bar { padding: 0 2rem; }
+            .waveform-container { display: none; }
+        }
+    </style>
+</head>
+<body vid="10">
+
+    
+    <div id="canvas-container" vid="11"></div>
+
+    <nav vid="12">
+        <div class="nav-logo" vid="13">Dipsea</div>
+        <div class="nav-center-toggle" vid="14">
+            <span vid="15"></span>
+            <span vid="16"></span>
+        </div>
+        <div class="nav-links" vid="17">
+            <a href="#" vid="18">Collections</a>
+            <a href="#" vid="19">Oracles</a>
+            <a href="#" vid="20">Subscribe</a>
+        </div>
+    </nav>
+
+    <main vid="21">
+        
+        <section class="hero" vid="22">
+            <div class="astrolabe-container" vid="23">
+                
+                <svg class="astrolabe-geometry" viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg" vid="24">
+                    
+                    <line x1="0" y1="300" x2="1000" y2="300" vid="25"></line>
+                    
+                    <circle cx="150" cy="300" r="220" vid="26"></circle>
+                    <circle cx="850" cy="300" r="220" vid="27"></circle>
+                    
+                    <circle cx="500" cy="300" r="240" vid="28"></circle>
+                    <circle cx="500" cy="300" r="255" vid="29"></circle>
+                    
+                    
+                    <circle cx="50" cy="300" r="4" class="node" vid="30"></circle>
+                    <circle cx="280" cy="300" r="6" class="node-solid" vid="31"></circle>
+                    <circle cx="720" cy="300" r="6" class="node-solid" vid="32"></circle>
+                    <circle cx="950" cy="300" r="4" class="node" vid="33"></circle>
+
+                    
+                    <circle cx="500" cy="45" r="4" class="node-solid" vid="34"></circle>
+                    <circle cx="500" cy="555" r="4" class="node" vid="35"></circle>
+                    
+                    <path d="M 330 130 A 6 6 0 1 1 330 142 Z" class="node-solid" vid="36"></path>
+                    <path d="M 670 130 A 6 6 0 1 0 670 142 Z" class="node-solid" vid="37"></path>
+                    
+                    <circle cx="255" cy="300" r="5" class="node" vid="38"></circle>
+                    <circle cx="745" cy="300" r="5" class="node" vid="39"></circle>
+
+                    <path d="M 330 470 A 6 6 0 1 1 330 458 Z" class="node" vid="40"></path>
+                    <path d="M 670 470 A 6 6 0 1 0 670 458 Z" class="node" vid="41"></path>
+                </svg>
+
+                <div class="focal-portal" vid="42">
+                    <img src="https://images.pexels.com/photos/5604163/pexels-photo-5604163.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Sensual shadow texture" class="focal-image" vid="43">
+                    <div class="focal-overlay-text" vid="44">
+                        <h1 class="title" vid="45">Le Cabinet<br vid="46">Des Murmures</h1>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-metadata" vid="47">
+                <div class="meta-block" vid="48">
+                    <span class="star-icon" vid="49"></span>
+                    <span class="meta-text" vid="50">Collection I</span>
+                </div>
+                <div class="meta-block" vid="51">
+                    <span vid="52">Exclusive Audio<br vid="53">Experience</span>
+                </div>
+                <div class="meta-block" vid="54">
+                    <span class="star-icon" vid="55"></span>
+                    <span class="meta-text" vid="56">Unlock Now</span>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="section-spheres" vid="57">
+            <div class="section-header" vid="58">
+                <span class="meta-text" vid="59">Explore the Aether</span>
+                <h2 vid="60">Spheres of Desire</h2>
+            </div>
+            
+            <div class="spheres-grid" vid="61">
+                <div class="sphere-card" vid="62">
+                    <div class="sphere-ring" vid="63">
+                        <div class="sphere-img-container" vid="64">
+                            <img src="https://images.pexels.com/photos/6896086/pexels-photo-6896086.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" alt="Dark velvet" vid="65">
+                        </div>
+                    </div>
+                    <div class="meta-block" vid="66">
+                        <span class="sphere-label" vid="67">Erotica</span>
+                        <span class="sphere-count" vid="68">XXIV Stories</span>
+                    </div>
+                </div>
+
+                <div class="sphere-card" vid="69">
+                    <div class="sphere-ring" vid="70">
+                        <div class="sphere-img-container" vid="71">
+                            <img src="https://images.pexels.com/photos/7021652/pexels-photo-7021652.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" alt="Dimly lit room" vid="72">
+                        </div>
+                    </div>
+                    <div class="meta-block" vid="73">
+                        <span class="sphere-label" vid="74">Romance</span>
+                        <span class="sphere-count" vid="75">XIX Stories</span>
+                    </div>
+                </div>
+
+                <div class="sphere-card" vid="76">
+                    <div class="sphere-ring" vid="77">
+                        <div class="sphere-img-container" vid="78">
+                            <img src="https://images.pexels.com/photos/414660/pexels-photo-414660.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" alt="Moonlight reflection" vid="79">
+                        </div>
+                    </div>
+                    <div class="meta-block" vid="80">
+                        <span class="sphere-label" vid="81">Sleep</span>
+                        <span class="sphere-count" vid="82">XII Soundscapes</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="section-oracles" vid="83">
+            <div class="section-header" vid="84">
+                <span class="meta-text" vid="85">The Voices</span>
+                <h2 vid="86">The Oracles</h2>
+            </div>
+
+            <div class="oracle-list" vid="87">
+                <div class="oracle-row" vid="88">
+                    <div class="oracle-info" vid="89">
+                        <img src="https://images.pexels.com/photos/2701660/pexels-photo-2701660.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=150" alt="Julian" class="oracle-avatar" vid="90">
+                        <span class="oracle-name" vid="91">Julian</span>
+                    </div>
+                    <div class="oracle-tags meta-text" vid="92">
+                        <span vid="93">Deep</span> · <span vid="94">Commanding</span>
+                    </div>
+                </div>
+                <div class="oracle-row" vid="95">
+                    <div class="oracle-info" vid="96">
+                        <img src="https://images.pexels.com/photos/3482523/pexels-photo-3482523.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=150" alt="Elena" class="oracle-avatar" vid="97">
+                        <span class="oracle-name" vid="98">Elena</span>
+                    </div>
+                    <div class="oracle-tags meta-text" vid="99">
+                        <span vid="100">Whispered</span> · <span vid="101">Intimate</span>
+                    </div>
+                </div>
+                <div class="oracle-row" vid="102">
+                    <div class="oracle-info" vid="103">
+                        <img src="https://images.pexels.com/photos/2269872/pexels-photo-2269872.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=150" alt="Marcus" class="oracle-avatar" vid="104">
+                        <span class="oracle-name" vid="105">Marcus</span>
+                    </div>
+                    <div class="oracle-tags meta-text" vid="106">
+                        <span vid="107">Raspy</span> · <span vid="108">Warm</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    
+    <div class="player-bar" vid="109">
+        <div class="player-info" vid="110">
+            <div class="player-thumb" vid="111">
+                <img src="https://images.pexels.com/photos/5604163/pexels-photo-5604163.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=100" alt="Playing track art" vid="112">
+            </div>
+            <div class="player-text" vid="113">
+                <h4 vid="114">Midnight Confessions</h4>
+                <span class="meta-text" vid="115">Julian · Ch. 1</span>
+            </div>
+        </div>
+
+        <div class="player-controls" vid="116">
+            <button class="ctrl-btn" vid="117">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vid="118"><polygon points="19 20 9 12 19 4 19 20" vid="119"></polygon><line x1="5" y1="19" x2="5" y2="5" vid="120"></line></svg>
+            </button>
+            <button class="ctrl-btn play-btn" vid="121">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" vid="122"><polygon points="5 3 19 12 5 21 5 3" vid="123"></polygon></svg>
+            </button>
+            <button class="ctrl-btn" vid="124">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vid="125"><polygon points="5 4 15 12 5 20 5 4" vid="126"></polygon><line x1="19" y1="5" x2="19" y2="19" vid="127"></line></svg>
+            </button>
+            
+            <div class="waveform-container" id="waveform" vid="128">
+                
+            </div>
+        </div>
+
+        <div class="player-actions" vid="129">
+            <span class="meta-text" vid="130">Options</span>
+            <span class="meta-text" vid="131">HQ Audio</span>
+        </div>
+    </div>
+
+    
+    <script vid="132">
+        
+        
+        
+        const container = document.getElementById('canvas-container');
+        const scene = new THREE.Scene();
+        const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false });
+        
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        container.appendChild(renderer.domElement);
+
+        
+        const vertexShader = `
+            varying vec2 vUv;
+            void main() {
+                vUv = uv;
+                gl_Position = vec4(position, 1.0);
+            }
+        `;
+
+        const fragmentShader = `
+            uniform float u_time;
+            uniform vec2 u_resolution;
+            varying vec2 vUv;
+
+            // Random function
+            float random (in vec2 _st) {
+                return fract(sin(dot(_st.xy, vec2(12.9898,78.233))) * 43758.5453123);
+            }
+
+            // 2D Noise based on Morgan McGuire @morgan3d
+            float noise (in vec2 _st) {
+                vec2 i = floor(_st);
+                vec2 f = fract(_st);
+
+                // Four corners in 2D of a tile
+                float a = random(i);
+                float b = random(i + vec2(1.0, 0.0));
+                float c = random(i + vec2(0.0, 1.0));
+                float d = random(i + vec2(1.0, 1.0));
+
+                vec2 u = f * f * (3.0 - 2.0 * f);
+
+                return mix(a, b, u.x) +
+                        (c - a)* u.y * (1.0 - u.x) +
+                        (d - b) * u.x * u.y;
+            }
+
+            // Fractal Brownian Motion
+            #define NUM_OCTAVES 5
+            float fbm ( in vec2 _st) {
+                float v = 0.0;
+                float a = 0.5;
+                vec2 shift = vec2(100.0);
+                // Rotate to reduce axial bias
+                mat2 rot = mat2(cos(0.5), sin(0.5), -sin(0.5), cos(0.50));
+                for (int i = 0; i < NUM_OCTAVES; ++i) {
+                    v += a * noise(_st);
+                    _st = rot * _st * 2.0 + shift;
+                    a *= 0.5;
+                }
+                return v;
+            }
+
+            void main() {
+                vec2 st = gl_FragCoord.xy/u_resolution.xy;
+                // Scale noise
+                st *= 3.0;
+
+                // Animate slightly
+                vec2 q = vec2(0.);
+                q.x = fbm( st + 0.00 * u_time);
+                q.y = fbm( st + vec2(1.0));
+
+                vec2 r = vec2(0.);
+                r.x = fbm( st + 1.0*q + vec2(1.7,9.2)+ 0.05 * u_time );
+                r.y = fbm( st + 1.0*q + vec2(8.3,2.8)+ 0.02 * u_time);
+
+                float f = fbm(st+r);
+
+                // Color Palette (Dark warm umber/charcoal to match reference)
+                vec3 colorDark = vec3(0.07, 0.05, 0.04); // #120d0a
+                vec3 colorLight = vec3(0.13, 0.10, 0.08); // #211914
+
+                vec3 color = mix(colorDark, colorLight, clamp((f*f)*4.0,0.0,1.0));
+
+                // Add subtle vignette
+                float dist = distance(vUv, vec2(0.5));
+                color *= smoothstep(0.8, 0.2, dist * 0.8);
+
+                gl_FragColor = vec4(color, 1.0);
+            }
+        `;
+
+        const uniforms = {
+            u_time: { value: 0.0 },
+            u_resolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) }
+        };
+
+        const material = new THREE.ShaderMaterial({
+            vertexShader,
+            fragmentShader,
+            uniforms
+        });
+
+        const geometry = new THREE.PlaneGeometry(2, 2);
+        const mesh = new THREE.Mesh(geometry, material);
+        scene.add(mesh);
+
+        
+        window.addEventListener('resize', () => {
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            uniforms.u_resolution.value.set(window.innerWidth, window.innerHeight);
+        });
+
+        
+        function animate() {
+            requestAnimationFrame(animate);
+            uniforms.u_time.value += 0.01;
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        
+        const waveContainer = document.getElementById('waveform');
+        for(let i=0; i<30; i++) {
+            const line = document.createElement('div');
+            line.className = 'wave-line';
+            
+            let h = Math.random() * 60 + 20; 
+            line.style.height = `${h}%`;
+            waveContainer.appendChild(line);
+        }
+    </script>
+
+</body></html>

@@ -1,0 +1,427 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">S+V // THE UNION</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&amp;family=Inter:wght@300;400;600&amp;family=Space+Mono&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        :root {
+            --bg: #0D0D0D;
+            --surface: #161616;
+            --border: rgba(255, 255, 255, 0.1);
+            --text-main: #FFFFFF;
+            --text-dim: #888888;
+            --accent-1: #FF5C33;
+            --accent-2: #FFD166;
+            --accent-3: #B8B8FF;
+            --accent-4: #8CB369;
+            --radius-pill: 100px;
+            --radius-card: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: crosshair;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        
+        .ambient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: 
+                radial-gradient(circle at 80% 20%, rgba(184, 184, 255, 0.03) 0%, transparent 40%),
+                radial-gradient(circle at 20% 80%, rgba(255, 92, 51, 0.03) 0%, transparent 40%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        
+        nav {
+            position: fixed;
+            top: 32px;
+            left: 0;
+            width: 100%;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            line-height: 1;
+            font-weight: 300;
+        }
+
+        .nav-controls {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .pill {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-pill);
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-dim);
+            transition: all 0.3s ease;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            background: #4ADE80;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #4ADE80;
+            animation: pulse 2s infinite;
+        }
+
+        .btn-connect {
+            background: #FFFFFF;
+            color: #000;
+            padding: 10px 24px;
+            border-radius: var(--radius-pill);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            transition: transform 0.2s ease;
+        }
+
+        .btn-connect:hover {
+            transform: scale(1.02);
+            background: #f0f0f0;
+        }
+
+        
+        section.hero {
+            min-height: 85vh;
+            padding: 180px 6% 0 6%;
+            max-width: 1400px;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(48px, 6vw, 92px);
+            line-height: 1.05;
+            font-weight: 300;
+            margin-bottom: 40px;
+            max-width: 900px;
+        }
+
+        .scramble {
+            display: inline-block;
+            background: var(--surface);
+            padding: 0 12px;
+            border-radius: 8px;
+            font-style: italic;
+            transition: background 0.3s;
+        }
+
+        .scramble:hover {
+            background: #222;
+        }
+
+        
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1px;
+            background: var(--border);
+            padding: 1px;
+            margin-top: 100px;
+        }
+
+        .card {
+            background: var(--bg);
+            padding: 32px;
+            position: relative;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: background 0.4s ease;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            background: #121212;
+        }
+
+        .card-accent {
+            position: absolute;
+            left: 24px;
+            top: 32px;
+            bottom: 32px;
+            width: 4px;
+            border-radius: 2px;
+        }
+
+        .card-content {
+            padding-left: 20px;
+        }
+
+        .card-label {
+            font-size: 14px;
+            font-weight: 400;
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .card-subtext {
+            color: var(--text-dim);
+            font-size: 13px;
+        }
+
+        .card-glyph {
+            position: absolute;
+            right: 32px;
+            bottom: 32px;
+            opacity: 0.3;
+        }
+
+        
+        .detail-row {
+            padding: 40px 6%;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border);
+            align-items: baseline;
+        }
+
+        .detail-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+        }
+
+        .detail-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            font-style: italic;
+        }
+
+        
+        .icon-box {
+            width: 24px;
+            height: 24px;
+            border: 1px solid var(--text-dim);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        
+        @keyframes pulse {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        footer {
+            padding: 100px 6% 40px 6%;
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--text-dim);
+            font-family: 'Space Mono', monospace;
+        }
+
+        
+        .hero h1 span {
+            transition: color 0.3s;
+        }
+        .hero h1:hover span {
+            color: var(--text-dim);
+        }
+        .hero h1 span:hover {
+            color: var(--text-main);
+        }
+
+    </style>
+</head>
+<body vid="9">
+
+    <div class="ambient-bg" vid="10"></div>
+
+    <nav vid="11">
+        <div class="brand" vid="12">
+            Samuel &amp;<br vid="13">Victoria
+        </div>
+        <div class="nav-controls" vid="14">
+            <div class="pill" vid="15">
+                <div class="status-dot" vid="16"></div>
+                Live — Awaiting Arrival
+            </div>
+            <div class="pill" style="cursor: pointer;" vid="17">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" vid="18">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" vid="19"></path>
+                </svg>
+            </div>
+            <a href="#" class="btn-connect" vid="20">RSVP</a>
+        </div>
+    </nav>
+
+    <section class="hero" vid="21">
+        <h1 vid="22">
+            <span vid="23">We are a partnership</span> 
+            <span vid="24">of two souls,</span> 
+            <span vid="25">founded on</span> 
+            <span class="scramble" id="scramble-target" vid="26">ten years</span> 
+            <span vid="27">of shared history.</span>
+        </h1>
+
+        <div class="card-grid" vid="28">
+            
+            <div class="card" vid="29">
+                <div class="card-accent" style="background: var(--accent-1);" vid="30"></div>
+                <div class="card-content" vid="31">
+                    <span class="card-label" vid="32">The Ceremony</span>
+                    <span class="card-subtext" vid="33">St. Jude’s Cathedral<br vid="34">14:00 PM</span>
+                </div>
+                <div class="card-glyph" vid="35">
+                    <div class="icon-box" vid="36">*</div>
+                </div>
+            </div>
+
+            
+            <div class="card" vid="37">
+                <div class="card-accent" style="background: var(--accent-2);" vid="38"></div>
+                <div class="card-content" vid="39">
+                    <span class="card-label" vid="40">Cocktail Hour</span>
+                    <span class="card-subtext" vid="41">The Glass House<br vid="42">16:30 PM</span>
+                </div>
+                <div class="card-glyph" vid="43">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" vid="44">
+                        <rect x="4" y="4" width="16" height="16" rx="2" vid="45"></rect>
+                        <path d="M4 12h16M12 4v16" vid="46"></path>
+                    </svg>
+                </div>
+            </div>
+
+            
+            <div class="card" vid="47">
+                <div class="card-accent" style="background: var(--accent-3);" vid="48"></div>
+                <div class="card-content" vid="49">
+                    <span class="card-label" vid="50">Dinner &amp; Dance</span>
+                    <span class="card-subtext" vid="51">Grand Hall South<br vid="52">19:00 PM - Late</span>
+                </div>
+                <div class="card-glyph" vid="53">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" vid="54">
+                        <circle cx="12" cy="12" r="9" vid="55"></circle>
+                        <circle cx="12" cy="12" r="1" vid="56"></circle>
+                    </svg>
+                </div>
+            </div>
+
+            
+            <div class="card" vid="57">
+                <div class="card-accent" style="background: var(--accent-4);" vid="58"></div>
+                <div class="card-content" vid="59">
+                    <span class="card-label" vid="60">Guest Logistics</span>
+                    <span class="card-subtext" vid="61">Shuttle &amp; Stay<br vid="62">Information</span>
+                </div>
+                <div class="card-glyph" vid="63">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" vid="64">
+                        <path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z" vid="65"></path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="detail-row" vid="66">
+        <div class="detail-label" vid="67">Coordinate // Origin</div>
+        <div class="detail-value" vid="68">Florence, Italy</div>
+    </div>
+
+    <div class="detail-row" vid="69">
+        <div class="detail-label" vid="70">Date // Timestamp</div>
+        <div class="detail-value" vid="71">09.14.2024</div>
+    </div>
+
+    <div class="detail-row" vid="72">
+        <div class="detail-label" vid="73">Dress Code // Visual Identity</div>
+        <div class="detail-value" vid="74">Black Tie Required</div>
+    </div>
+
+    <footer vid="75">
+        <div vid="76">EST. 2014 // REV 2024</div>
+        <div vid="77">SAMUEL &amp; VICTORIA © ALL RIGHTS RESERVED</div>
+        <div vid="78">LAT: 43.7696° N, LONG: 11.2558° E</div>
+    </footer>
+
+    <script vid="79">
+        
+        const target = document.getElementById('scramble-target');
+        const originalText = target.innerText;
+        const chars = "$~,-/::.=+*[]{}<>";
+        let interval = null;
+
+        target.addEventListener('mouseenter', () => {
+            let iteration = 0;
+            clearInterval(interval);
+            
+            interval = setInterval(() => {
+                target.innerText = originalText
+                    .split("")
+                    .map((char, index) => {
+                        if(index < iteration) return originalText[index];
+                        return chars[Math.floor(Math.random() * chars.length)];
+                    })
+                    .join("");
+                
+                if(iteration >= originalText.length) clearInterval(interval);
+                iteration += 1 / 3;
+            }, 30);
+        });
+
+        target.addEventListener('mouseleave', () => {
+            clearInterval(interval);
+            target.innerText = originalText;
+        });
+
+        
+        const cards = document.querySelectorAll('.card');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        cards.forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'all 0.6s cubic-bezier(0.2, 0.8, 0.2, 1)';
+            observer.observe(card);
+        });
+    </script>
+
+</body></html>

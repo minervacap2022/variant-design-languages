@@ -1,0 +1,578 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Skeuomorphic MIDI Controller</title>
+    <style vid="5">
+        :root {
+            
+            --chassis-dark: #1a1c1f;
+            --chassis-light: #2a2e33;
+            --chassis-surface: #222529;
+            
+            --accent-cyan: #66C2D9;
+            --accent-cyan-dim: #3a6b77;
+            --accent-cyan-glow: rgba(102, 194, 217, 0.6);
+            
+            --accent-lime: #B8C96C;
+            --accent-lime-dim: #5c6436;
+            --accent-lime-glow: rgba(184, 201, 108, 0.4);
+            
+            --led-off: #333;
+            --led-red: #ff4d4d;
+            
+            --plastic-highlight: rgba(255, 255, 255, 0.07);
+            --plastic-shadow: rgba(0, 0, 0, 0.6);
+            
+            --knob-body: #181818;
+            --font-main: 'SF Mono', 'Roboto Mono', monospace;
+        }
+
+        body {
+            background-color: #0f0f10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: var(--font-main);
+            color: #888;
+            overflow: hidden;
+        }
+
+        
+        .midi-controller {
+            position: relative;
+            width: 720px;
+            height: 440px;
+            background: linear-gradient(145deg, var(--chassis-light), var(--chassis-dark));
+            border-radius: 32px;
+            
+            box-shadow: 
+                0 30px 60px -10px rgba(0,0,0,0.8),
+                0 10px 20px -5px rgba(0,0,0,0.4),
+                inset 0 1px 0 rgba(255,255,255,0.1),
+                inset 0 -1px 0 rgba(0,0,0,0.5);
+            padding: 24px;
+            box-sizing: border-box;
+            display: grid;
+            grid-template-columns: 1.2fr 1.5fr 0.8fr;
+            gap: 24px;
+            transform: perspective(1000px) rotateX(5deg);
+            transform-style: preserve-3d;
+            border: 1px solid #000;
+        }
+
+        
+        .screw {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: radial-gradient(circle at 30% 30%, #555, #111);
+            border-radius: 50%;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.8), inset 0 1px 1px rgba(255,255,255,0.2);
+            z-index: 10;
+        }
+        .screw::after { 
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 60%; height: 15%;
+            background: #000;
+            transform: translate(-50%, -50%) rotate(45deg);
+            border-radius: 1px;
+            opacity: 0.7;
+        }
+        .screw::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 15%; height: 60%;
+            background: #000;
+            transform: translate(-50%, -50%) rotate(45deg);
+            border-radius: 1px;
+            opacity: 0.7;
+        }
+        .screw.tl { top: 12px; left: 12px; transform: rotate(15deg); }
+        .screw.tr { top: 12px; right: 12px; transform: rotate(-30deg); }
+        .screw.bl { bottom: 12px; left: 12px; transform: rotate(60deg); }
+        .screw.br { bottom: 12px; right: 12px; transform: rotate(10deg); }
+
+        
+        .panel {
+            background: #151618;
+            border-radius: 16px;
+            box-shadow: 
+                inset 0 3px 6px rgba(0,0,0,0.8),
+                inset 0 1px 2px rgba(0,0,0,0.9),
+                0 1px 0 rgba(255,255,255,0.05);
+            position: relative;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        
+        .panel-transport {
+            align-items: center;
+        }
+
+        .xy-container {
+            width: 100%;
+            aspect-ratio: 1/1;
+            background: 
+                linear-gradient(rgba(0,0,0,0.3) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,0,0,0.3) 1px, transparent 1px),
+                radial-gradient(circle at center, #222, #111);
+            background-size: 20px 20px, 20px 20px, 100% 100%;
+            border-radius: 12px;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.9);
+            position: relative;
+            border: 1px solid #000;
+            margin-bottom: 20px;
+        }
+
+        .puck {
+            width: 48px;
+            height: 48px;
+            background: radial-gradient(circle at 30% 30%, var(--accent-cyan), var(--accent-cyan-dim));
+            border-radius: 50%;
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 
+                0 4px 8px rgba(0,0,0,0.5),
+                inset 0 2px 4px rgba(255,255,255,0.4),
+                inset 0 -2px 4px rgba(0,0,0,0.4),
+                0 0 15px var(--accent-cyan-glow);
+            cursor: grab;
+            border: 1px solid rgba(0,0,0,0.5);
+        }
+        .puck::after { 
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 12px; height: 12px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.2);
+            transform: translate(-50%, -50%);
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.6);
+        }
+
+        .transport-controls {
+            display: flex;
+            gap: 12px;
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        .btn-transport {
+            flex: 1;
+            height: 44px;
+            background: linear-gradient(180deg, #333, #222);
+            border-radius: 6px;
+            border: none;
+            box-shadow: 
+                0 2px 0 #000,
+                0 4px 4px rgba(0,0,0,0.4),
+                inset 0 1px 0 rgba(255,255,255,0.1);
+            color: #666;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.1s ease;
+        }
+        .btn-transport:active {
+            transform: translateY(2px);
+            box-shadow: 0 0 0 #000, inset 0 2px 4px rgba(0,0,0,0.6);
+            background: #1a1a1a;
+            color: var(--accent-cyan);
+        }
+        .btn-transport.rec {
+            color: #d84848;
+        }
+        .btn-transport.rec:active {
+            background: radial-gradient(circle, #500, #300);
+            box-shadow: 0 0 10px #f00 inset;
+            color: #ffaaaa;
+        }
+
+        
+        .panel-mix {
+            display: flex;
+            flex-direction: row;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        .fader-track-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex: 1;
+        }
+
+        .fader-track {
+            width: 12px;
+            height: 100%;
+            background: #080808;
+            border-radius: 6px;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.8), 0 1px 0 rgba(255,255,255,0.05);
+            position: relative;
+            margin: 10px 0;
+        }
+        
+        .fader-line {
+            position: absolute;
+            top: 10px; bottom: 10px; left: 50%;
+            width: 2px;
+            background: #000;
+            transform: translateX(-50%);
+            z-index: 1;
+        }
+
+        .fader-cap {
+            width: 36px;
+            height: 64px;
+            background: linear-gradient(180deg, #2a2a2a, #1a1a1a);
+            border-radius: 4px;
+            position: absolute;
+            left: 50%;
+            bottom: 30%; 
+            transform: translateX(-50%);
+            z-index: 2;
+            box-shadow: 
+                0 4px 8px rgba(0,0,0,0.6),
+                0 1px 2px rgba(0,0,0,0.8),
+                inset 0 1px 0 rgba(255,255,255,0.15);
+            cursor: ns-resize;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .fader-cap::before {
+            content: '';
+            width: 80%;
+            height: 40%;
+            background: linear-gradient(180deg, #111, #222);
+            border-radius: 2px;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.8);
+        }
+        
+        .fader-cap::after {
+            content: '';
+            position: absolute;
+            width: 80%;
+            height: 2px;
+            background: var(--accent-lime);
+            box-shadow: 0 0 5px var(--accent-lime-glow);
+        }
+
+        .track-label {
+            font-size: 10px;
+            letter-spacing: 1px;
+            margin-top: 8px;
+            color: #555;
+            text-transform: uppercase;
+        }
+
+        
+        .panel-master {
+            gap: 20px;
+        }
+
+        .knob-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .knob-surround {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: conic-gradient(from 180deg, #111 0%, #222 10%, #111 20%, #222 30%, #111 40%, #222 50%, #111 60%, #222 70%, #111 80%, #222 90%, #111 100%);
+            box-shadow: 
+                inset 0 0 10px #000,
+                0 5px 10px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .knob {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #333, #1a1a1a);
+            box-shadow: 
+                0 10px 15px rgba(0,0,0,0.6),
+                inset 0 1px 1px rgba(255,255,255,0.1);
+            position: relative;
+            transform: rotate(-45deg); 
+            cursor: pointer;
+            border: 1px solid #000;
+        }
+        
+        
+        .knob::before {
+            content: '';
+            position: absolute;
+            top: 2px; left: 2px; right: 2px; bottom: 2px;
+            border-radius: 50%;
+            border: 2px dashed #222;
+            opacity: 0.5;
+        }
+
+        
+        .knob-indicator {
+            position: absolute;
+            top: 5px; left: 50%;
+            width: 4px; height: 12px;
+            background: var(--accent-cyan);
+            transform: translateX(-50%);
+            border-radius: 2px;
+            box-shadow: 0 0 8px var(--accent-cyan-glow);
+        }
+
+        .pads-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .pad-btn {
+            background: #2a2a2a; 
+            border-radius: 8px;
+            border: none;
+            box-shadow: 
+                0 3px 0 #000,
+                0 5px 5px rgba(0,0,0,0.4),
+                inset 0 1px 0 rgba(255,255,255,0.05);
+            position: relative;
+            cursor: pointer;
+            transition: all 0.05s;
+        }
+        
+        
+        .pad-btn.active {
+            background: var(--accent-lime);
+            box-shadow: 
+                0 0 0 #000,
+                inset 0 2px 5px rgba(0,0,0,0.3),
+                0 0 20px var(--accent-lime-glow);
+            transform: translateY(3px);
+        }
+        
+        .pad-btn.active::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle, rgba(255,255,255,0.4), transparent);
+            border-radius: 8px;
+        }
+
+        
+        .label-text {
+            color: #666;
+            font-size: 9px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 -1px 0 #000;
+            margin-bottom: 4px;
+        }
+        
+        .brand-strip {
+            position: absolute;
+            top: 4px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #111;
+            padding: 4px 16px;
+            border-radius: 4px;
+            border: 1px solid #333;
+            color: #888;
+            font-size: 10px;
+            letter-spacing: 2px;
+            z-index: 20;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+        }
+
+        
+        .status-leds {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            display: flex;
+            gap: 8px;
+        }
+        .led {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: #333;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.9);
+            border: 1px solid #111;
+        }
+        .led.on {
+            background: #66ff66;
+            box-shadow: 0 0 8px #66ff66, inset 0 -1px 1px rgba(0,0,0,0.2);
+        }
+        .led.power {
+            background: var(--accent-cyan);
+            box-shadow: 0 0 6px var(--accent-cyan-glow);
+        }
+
+    </style>
+</head>
+<body vid="6">
+
+    <div class="midi-controller" vid="7">
+        
+        <div class="screw tl" vid="8"></div>
+        <div class="screw tr" vid="9"></div>
+        <div class="screw bl" vid="10"></div>
+        <div class="screw br" vid="11"></div>
+        <div class="brand-strip" vid="12">SYNTH-ONE</div>
+        
+        <div class="status-leds" vid="13">
+            <div class="led power" vid="14"></div>
+            <div class="led" vid="15"></div>
+            <div class="led" vid="16"></div>
+        </div>
+
+        
+        <div class="panel panel-transport" vid="17">
+            <div class="label-text" vid="18">Oscillator X/Y</div>
+            <div class="xy-container" vid="19">
+                <div class="puck" vid="20"></div>
+            </div>
+            
+            <div style="width:100%" vid="21">
+                <div class="label-text" style="margin-bottom:8px;" vid="22">Transport</div>
+                <div class="transport-controls" vid="23">
+                    <button class="btn-transport" vid="24">◀</button>
+                    <button class="btn-transport" vid="25">▶</button>
+                    <button class="btn-transport rec" vid="26">●</button>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="panel panel-mix" vid="27">
+            <div class="fader-track-container" vid="28">
+                <div class="fader-track" vid="29">
+                    <div class="fader-line" vid="30"></div>
+                    <div class="fader-cap" style="bottom: 70%;" vid="31"></div>
+                </div>
+                <div class="track-label" vid="32">atk</div>
+            </div>
+            <div class="fader-track-container" vid="33">
+                <div class="fader-track" vid="34">
+                    <div class="fader-line" vid="35"></div>
+                    <div class="fader-cap" style="bottom: 45%;" vid="36"></div>
+                </div>
+                <div class="track-label" vid="37">dec</div>
+            </div>
+            <div class="fader-track-container" vid="38">
+                <div class="fader-track" vid="39">
+                    <div class="fader-line" vid="40"></div>
+                    <div class="fader-cap" style="bottom: 20%;" vid="41"></div>
+                </div>
+                <div class="track-label" vid="42">sus</div>
+            </div>
+            <div class="fader-track-container" vid="43">
+                <div class="fader-track" vid="44">
+                    <div class="fader-line" vid="45"></div>
+                    <div class="fader-cap" style="bottom: 35%;" vid="46"></div>
+                </div>
+                <div class="track-label" vid="47">rel</div>
+            </div>
+        </div>
+
+        
+        <div class="panel panel-master" vid="48">
+            <div class="knob-container" vid="49">
+                <div class="label-text" vid="50">Master Filter</div>
+                <div class="knob-surround" vid="51">
+                    <div class="knob" vid="52">
+                        <div class="knob-indicator" vid="53"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pads-grid" vid="54">
+                <button class="pad-btn active" vid="55"></button>
+                <button class="pad-btn" vid="56"></button>
+                <button class="pad-btn" vid="57"></button>
+                <button class="pad-btn" vid="58"></button>
+            </div>
+            <div class="label-text" style="text-align: center;" vid="59">Sample Trigger</div>
+        </div>
+
+    </div>
+
+    <script vid="60">
+        
+        const puck = document.querySelector('.puck');
+        const xyContainer = document.querySelector('.xy-container');
+        
+        
+        document.querySelectorAll('.fader-cap').forEach(cap => {
+            cap.addEventListener('mousedown', (e) => {
+                
+                cap.style.filter = 'brightness(1.2)';
+            });
+            cap.addEventListener('mouseup', (e) => {
+                cap.style.filter = 'none';
+            });
+        });
+
+        
+        document.querySelectorAll('.pad-btn').forEach(pad => {
+            pad.addEventListener('click', () => {
+                pad.classList.toggle('active');
+            });
+        });
+
+        
+        const knob = document.querySelector('.knob');
+        let isDraggingKnob = false;
+        let startY = 0;
+        let currentRotation = -45;
+
+        knob.addEventListener('mousedown', (e) => {
+            isDraggingKnob = true;
+            startY = e.clientY;
+            document.body.style.cursor = 'ns-resize';
+        });
+
+        window.addEventListener('mouseup', () => {
+            isDraggingKnob = false;
+            document.body.style.cursor = 'default';
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (isDraggingKnob) {
+                const delta = startY - e.clientY;
+                let newRotation = currentRotation + delta;
+                
+                if (newRotation > 135) newRotation = 135;
+                if (newRotation < -135) newRotation = -135;
+                
+                knob.style.transform = `rotate(${newRotation}deg)`;
+                
+                if(Math.abs(delta) > 0) {
+                     
+                }
+            }
+        });
+    </script>
+
+</body></html>

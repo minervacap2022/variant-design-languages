@@ -1,0 +1,250 @@
+<html vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Fermenting Thought - Folio Archive</title>
+    <style vid="5">
+        @import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@300;400&display=swap');
+
+        :root {
+            --bg-paper: #08090a;
+            --text-ink: #e0e0e0;
+            --text-meta: #666;
+            --accent-mycelium: #8da376; 
+            --font-serif: 'Shippori Mincho', serif;
+            --font-sans: 'Zen Kaku Gothic New', sans-serif;
+            --divider: rgba(255, 255, 255, 0.1);
+            
+            --spring: #8da376;
+            --summer: #c9a66b;
+            --autumn: #a36a5e;
+            --winter: #5e7fa3;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-paper);
+            color: var(--text-ink);
+            font-family: var(--font-serif);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .navigation {
+            position: fixed;
+            top: 30px;
+            left: 40px;
+            right: 40px;
+            display: flex;
+            justify-content: space-between;
+            font-family: var(--font-sans);
+            font-size: 0.65rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--text-meta);
+            z-index: 100;
+        }
+
+        .hero-section {
+            flex: 2; 
+            padding: 120px 80px 60px 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            border-left: 8px solid var(--winter); 
+        }
+
+        .hero-label {
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4em;
+            color: var(--accent-mycelium);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title {
+            font-size: 5rem;
+            font-weight: 400;
+            width: 100%;
+            line-height: 1;
+            margin-bottom: 32px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-excerpt {
+            font-size: 1.25rem;
+            color: var(--text-meta);
+            max-width: 700px;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        .hero-meta {
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+
+        .archive-grid-row {
+            flex: 1; 
+            background: rgba(255, 255, 255, 0.02);
+            border-top: 1px solid var(--divider);
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            overflow-y: auto;
+            padding: 20px 40px;
+            gap: 15px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--divider) transparent;
+        }
+
+        .thumbnail-card {
+            height: 140px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--divider);
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .thumbnail-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .card-stripe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+        }
+
+        .thumbnail-num {
+            font-family: var(--font-sans);
+            font-size: 0.6rem;
+            color: var(--text-meta);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .thumbnail-title {
+            font-size: 1.1rem;
+            line-height: 1.2;
+            margin-bottom: 8px;
+            font-weight: 400;
+        }
+
+        .thumbnail-season {
+            margin-top: auto;
+            font-family: var(--font-sans);
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-meta);
+        }
+
+        .stripe-spring { background-color: var(--spring); }
+        .stripe-summer { background-color: var(--summer); }
+        .stripe-autumn { background-color: var(--autumn); }
+        .stripe-winter { background-color: var(--winter); }
+
+        .archive-grid-row::-webkit-scrollbar {
+            width: 4px;
+        }
+        .archive-grid-row::-webkit-scrollbar-thumb {
+            background: var(--divider);
+        }
+    </style>
+</head>
+<body vid="6">
+    <nav class="navigation" vid="7">
+        <div vid="8">← THE LIBRARY</div>
+        <div vid="9">CLOSE ARCHIVE [ESC]</div>
+    </nav>
+
+    <main class="hero-section" vid="10">
+        <span class="hero-label" vid="11">Folio 37 — Latest Entry</span>
+        <h1 class="hero-title" vid="12">The Dormant Phase</h1>
+        <p class="hero-excerpt" vid="13">The necessary stillness before the next great expansion of mind. A deep study into the quiet periods of intellectual hibernation.</p>
+        <div class="hero-meta" vid="14">WINTER / CHRONICLE OF SPORES</div>
+    </main>
+
+    <div class="archive-grid-row" vid="15">
+        <a href="#" class="thumbnail-card" vid="16">
+            <div class="card-stripe stripe-spring" vid="17"></div>
+            <span class="thumbnail-num" vid="18">Folio 01</span>
+            <div class="thumbnail-title" vid="19">First Germination</div>
+            <div class="thumbnail-season" vid="20">Spring</div>
+        </a>
+        <a href="#" class="thumbnail-card" vid="21">
+            <div class="card-stripe stripe-autumn" vid="22"></div>
+            <span class="thumbnail-num" vid="23">Folio 04</span>
+            <div class="thumbnail-title" vid="24">The Spore's Journey</div>
+            <div class="thumbnail-season" vid="25">Autumn</div>
+        </a>
+        <a href="#" class="thumbnail-card" vid="26">
+            <div class="card-stripe stripe-winter" vid="27"></div>
+            <span class="thumbnail-num" vid="28">Folio 09</span>
+            <div class="thumbnail-title" vid="29">Lichen &amp; Logic</div>
+            <div class="thumbnail-season" vid="30">Winter</div>
+        </a>
+        <a href="#" class="thumbnail-card" vid="31">
+            <div class="card-stripe stripe-winter" vid="32"></div>
+            <span class="thumbnail-num" vid="33">Folio 12</span>
+            <div class="thumbnail-title" vid="34">On Subterranean Growth</div>
+            <div class="thumbnail-season" vid="35">Winter</div>
+        </a>
+        <a href="#" class="thumbnail-card" vid="36">
+            <div class="card-stripe stripe-summer" vid="37"></div>
+            <span class="thumbnail-num" vid="38">Folio 19</span>
+            <div class="thumbnail-title" vid="39">Fruiting Bodies</div>
+            <div class="thumbnail-season" vid="40">Summer</div>
+        </a>
+        <a href="#" class="thumbnail-card" vid="41">
+            <div class="card-stripe stripe-autumn" vid="42"></div>
+            <span class="thumbnail-num" vid="43">Folio 24</span>
+            <div class="thumbnail-title" vid="44">The Humus of History</div>
+            <div class="thumbnail-season" vid="45">Autumn</div>
+        </a>
+        <a href="#" class="thumbnail-card" vid="46">
+            <div class="card-stripe stripe-spring" vid="47"></div>
+            <span class="thumbnail-num" vid="48">Folio 28</span>
+            <div class="thumbnail-title" vid="49">Symbiotic Logic</div>
+            <div class="thumbnail-season" vid="50">Spring</div>
+        </a>
+        <a href="#" class="thumbnail-card" vid="51">
+            <div class="card-stripe stripe-summer" vid="52"></div>
+            <span class="thumbnail-num" vid="53">Folio 32</span>
+            <div class="thumbnail-title" vid="54">Chlorophyll Dreams</div>
+            <div class="thumbnail-season" vid="55">Summer</div>
+        </a>
+    </div>
+
+    <script vid="56">
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.body.style.opacity = '0';
+                document.body.style.transition = 'opacity 0.8s ease';
+            }
+        });
+    </script>
+</body></html>

@@ -1,0 +1,430 @@
+<html lang="zh-CN" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">方寸 - Splash Screen</title>
+    <style vid="5">
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@200;400;700&display=swap');
+
+        :root {
+            --base-color: #8895A5;
+            --text-color: rgba(255, 255, 255, 0.95);
+            --text-glow: rgba(255, 255, 255, 0.4);
+            --ink-color: #1a1f24;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: var(--base-color);
+            font-family: 'Noto Serif SC', 'STSong', serif;
+        }
+
+        
+        #glcanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        
+        .scenery-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            z-index: 2;
+            pointer-events: none;
+            
+            mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.2) 30%, black 100%);
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.2) 30%, black 100%);
+        }
+
+        .mountain {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            transform-origin: bottom center;
+        }
+
+        
+        .mountain-1 {
+            fill: rgba(40, 50, 60, 0.85);
+            height: 45%;
+            filter: blur(1px);
+        }
+
+        
+        .mountain-2 {
+            fill: rgba(70, 85, 100, 0.6);
+            height: 65%;
+            filter: blur(3px);
+            opacity: 0.8;
+        }
+
+        
+        .mountain-3 {
+            fill: rgba(110, 125, 140, 0.4);
+            height: 85%;
+            filter: blur(8px);
+            opacity: 0.6;
+        }
+
+        
+        .ui-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15vh 0 8vh 0;
+            pointer-events: none; 
+        }
+
+        
+        .brand-core {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: float 8s ease-in-out infinite, fadeIn 3s ease-out forwards;
+            opacity: 0;
+        }
+
+        .logo-mark {
+            font-size: 5rem;
+            font-weight: 200;
+            color: var(--text-color);
+            letter-spacing: 0.2em;
+            margin-left: 0.2em; 
+            
+            text-shadow: 
+                0 0 20px rgba(255,255,255,0.2),
+                0 0 40px rgba(255,255,255,0.1),
+                0 4px 12px rgba(0,0,0,0.1);
+            line-height: 1;
+        }
+
+        
+        .seal-mark {
+            margin-top: 1.5rem;
+            width: 24px;
+            height: 24px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 2px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.7rem;
+            position: relative;
+        }
+        
+        .seal-mark::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            box-shadow: 0 0 10px rgba(255,255,255,0.2);
+        }
+
+        
+        .interaction-hint {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            animation: fadeIn 3s ease-out 1.5s forwards;
+            opacity: 0;
+        }
+
+        .hint-text {
+            
+            font-family: 'Noto Serif SC', serif;
+            font-weight: 200;
+            font-size: 0.85rem;
+            letter-spacing: 0.4em;
+            color: rgba(255, 255, 255, 0.7);
+            text-shadow: 0 0 8px rgba(255,255,255,0.2);
+            margin-left: 0.4em;
+        }
+
+        .swipe-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to top, rgba(255,255,255,0) 0%, rgba(255,255,255,0.6) 50%, rgba(255,255,255,0) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .swipe-dot {
+            position: absolute;
+            top: 100%;
+            left: -1.5px;
+            width: 4px;
+            height: 4px;
+            background-color: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #fff;
+            animation: swipeUp 2.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        
+        @keyframes fadeIn {
+            from { opacity: 0; filter: blur(10px); transform: translateY(10px); }
+            to { opacity: 1; filter: blur(0); transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes swipeUp {
+            0% { top: 100%; opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 0; }
+            100% { top: 0%; opacity: 0; }
+        }
+
+        
+        @keyframes breathe1 {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(1.02); }
+        }
+        @keyframes breathe2 {
+            0%, 100% { transform: scaleY(1) translateX(0); }
+            50% { transform: scaleY(1.03) translateX(-1%); }
+        }
+        @keyframes breathe3 {
+            0%, 100% { transform: scaleY(1) translateX(0); }
+            50% { transform: scaleY(1.05) translateX(1%); }
+        }
+
+        .mountain-1 { animation: breathe1 12s ease-in-out infinite; }
+        .mountain-2 { animation: breathe2 18s ease-in-out infinite; }
+        .mountain-3 { animation: breathe3 24s ease-in-out infinite; }
+
+    </style>
+</head>
+<body vid="6">
+
+    
+    <canvas id="glcanvas" vid="7"></canvas>
+
+    
+    <div class="scenery-container" vid="8">
+        
+        <svg class="mountain mountain-3" viewBox="0 0 1000 300" preserveAspectRatio="none" vid="9">
+            <path d="M0,300 L0,150 Q100,120 250,180 T500,100 T750,160 T1000,130 L1000,300 Z" vid="10"></path>
+        </svg>
+        
+        <svg class="mountain mountain-2" viewBox="0 0 1000 300" preserveAspectRatio="none" vid="11">
+            <path d="M0,300 L0,200 Q150,160 300,220 T600,150 T850,230 T1000,180 L1000,300 Z" vid="12"></path>
+        </svg>
+        
+        <svg class="mountain mountain-1" viewBox="0 0 1000 300" preserveAspectRatio="none" vid="13">
+            <path d="M0,300 L0,250 Q200,210 350,260 T700,220 T1000,260 L1000,300 Z" vid="14"></path>
+        </svg>
+    </div>
+
+    
+    <div class="ui-layer" vid="15">
+        <div class="brand-core" vid="16">
+            <h1 class="logo-mark" vid="17">方寸</h1>
+            <div class="seal-mark" vid="18">心</div>
+        </div>
+
+        <div class="interaction-hint" vid="19">
+            <span class="hint-text" vid="20">上滑拂去无明</span>
+            <div class="swipe-line" vid="21">
+                <div class="swipe-dot" vid="22"></div>
+            </div>
+        </div>
+    </div>
+
+    
+    <script vid="23">
+        const canvas = document.getElementById('glcanvas');
+        const gl = canvas.getContext('webgl');
+
+        if (!gl) {
+            console.error('WebGL not supported');
+            
+            canvas.style.background = 'radial-gradient(circle at 50% 40%, #FFFFFF 0%, #9BBDB0 30%, #8895A5 100%)';
+        } else {
+            
+            function resizeCanvas() {
+                canvas.width = window.innerWidth * window.devicePixelRatio;
+                canvas.height = window.innerHeight * window.devicePixelRatio;
+                gl.viewport(0, 0, canvas.width, canvas.height);
+            }
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+
+            
+            const vsSource = `
+                attribute vec4 aVertexPosition;
+                void main() {
+                    gl_Position = aVertexPosition;
+                }
+            `;
+
+            
+            
+            const fsSource = `
+                precision highp float;
+                uniform vec2 u_resolution;
+                uniform float u_time;
+
+                // Reference Colors
+                vec3 colorBase = vec3(0.533, 0.584, 0.647); // #8895A5 Muted slate
+                vec3 colorJade = vec3(0.608, 0.741, 0.690); // #9BBDB0 Pale green aura
+                vec3 colorWarm = vec3(0.784, 0.722, 0.627); // #C8B8A0 Muddy yellow aura
+                vec3 colorLight = vec3(1.0, 1.0, 1.0);      // Pure white healing glow
+
+                // Random function
+                float random (in vec2 st) {
+                    return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
+                }
+
+                // 2D Noise based on Morgan McGuire @morgan3d
+                float noise (in vec2 st) {
+                    vec2 i = floor(st);
+                    vec2 f = fract(st);
+                    float a = random(i);
+                    float b = random(i + vec2(1.0, 0.0));
+                    float c = random(i + vec2(0.0, 1.0));
+                    float d = random(i + vec2(1.0, 1.0));
+                    vec2 u = f * f * (3.0 - 2.0 * f);
+                    return mix(a, b, u.x) +
+                            (c - a)* u.y * (1.0 - u.x) +
+                            (d - b) * u.x * u.y;
+                }
+
+                // Fractal Brownian Motion for fluid mist
+                #define OCTAVES 5
+                float fbm (in vec2 st) {
+                    float value = 0.0;
+                    float amplitude = .5;
+                    float frequency = 0.;
+                    for (int i = 0; i < OCTAVES; i++) {
+                        value += amplitude * noise(st);
+                        st *= 2.0;
+                        amplitude *= .5;
+                    }
+                    return value;
+                }
+
+                void main() {
+                    vec2 st = gl_FragCoord.xy/u_resolution.xy;
+                    // Adjust aspect ratio for noise
+                    st.x *= u_resolution.x/u_resolution.y;
+
+                    // Slow upward drift
+                    vec2 pos = st * 3.0;
+                    pos.y -= u_time * 0.05;
+
+                    // Generate mist pattern
+                    float n = fbm(pos + fbm(pos + u_time * 0.1));
+                    
+                    // Center glow structure
+                    float distFromCenter = distance(gl_FragCoord.xy/u_resolution.xy, vec2(0.5, 0.4));
+                    float centerGlow = 1.0 - smoothstep(0.0, 0.6, distFromCenter);
+
+                    // Mix colors based on noise and center proximity to mimic the reference auras
+                    vec3 finalColor = colorBase;
+                    
+                    // Add Jade/Warm shifting mist
+                    finalColor = mix(finalColor, colorWarm, smoothstep(0.3, 0.7, n) * 0.6);
+                    finalColor = mix(finalColor, colorJade, smoothstep(0.5, 0.9, n) * (1.0 - centerGlow));
+                    
+                    // Add pure light core (The "Healed" stage reference)
+                    finalColor = mix(finalColor, colorLight, centerGlow * n * 1.5);
+
+                    // Add explicit film grain as requested by rules when reference shows it
+                    float grain = (random(st + u_time) - 0.5) * 0.08;
+                    finalColor += grain;
+
+                    gl_FragColor = vec4(finalColor, 1.0);
+                }
+            `;
+
+            
+            function loadShader(gl, type, source) {
+                const shader = gl.createShader(type);
+                gl.shaderSource(shader, source);
+                gl.compileShader(shader);
+                if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                    console.error('Shader error: ' + gl.getShaderInfoLog(shader));
+                    gl.deleteShader(shader);
+                    return null;
+                }
+                return shader;
+            }
+
+            const vertexShader = loadShader(gl, gl.VERTEX_SHADER, vsSource);
+            const fragmentShader = loadShader(gl, gl.FRAGMENT_SHADER, fsSource);
+
+            const shaderProgram = gl.createProgram();
+            gl.attachShader(shaderProgram, vertexShader);
+            gl.attachShader(shaderProgram, fragmentShader);
+            gl.linkProgram(shaderProgram);
+
+            if (!gl.getProgramParameter(shaderProgram, gl.LINK_STATUS)) {
+                console.error('Program error: ' + gl.getProgramInfoLog(shaderProgram));
+            }
+
+            
+            const positions = new Float32Array([
+                -1.0,  1.0,
+                 1.0,  1.0,
+                -1.0, -1.0,
+                 1.0, -1.0,
+            ]);
+
+            const positionBuffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+            gl.bufferData(gl.ARRAY_BUFFER, positions, gl.STATIC_DRAW);
+
+            const positionAttributeLocation = gl.getAttribLocation(shaderProgram, 'aVertexPosition');
+            gl.enableVertexAttribArray(positionAttributeLocation);
+            gl.vertexAttribPointer(positionAttributeLocation, 2, gl.FLOAT, false, 0, 0);
+
+            
+            const resolutionUniformLocation = gl.getUniformLocation(shaderProgram, 'u_resolution');
+            const timeUniformLocation = gl.getUniformLocation(shaderProgram, 'u_time');
+
+            
+            let startTime = Date.now();
+            function render() {
+                gl.useProgram(shaderProgram);
+
+                gl.uniform2f(resolutionUniformLocation, canvas.width, canvas.height);
+                gl.uniform1f(timeUniformLocation, (Date.now() - startTime) / 1000.0);
+
+                gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+                requestAnimationFrame(render);
+            }
+
+            render();
+        }
+    </script>
+
+</body></html>

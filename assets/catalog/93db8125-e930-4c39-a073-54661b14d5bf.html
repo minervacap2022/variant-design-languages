@@ -1,0 +1,373 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">Fitness Tracker</title>
+    <style vid="5">
+        :root {
+            --bg-acid: #EFFF71;
+            --text-main: #3A1E1E;
+            --card-pink: #FFC1E3;
+            --card-blue: #BCEFFF;
+            --card-green: #C3FF8B;
+            --border: 1px solid #3A1E1E;
+            --radius: 12px;
+            --font-display: "Impact", "Arial Narrow", sans-serif;
+            --font-serif: "Georgia", serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-acid);
+            color: var(--text-main);
+            font-family: var(--font-serif);
+            overflow-x: hidden;
+            width: 100vw;
+        }
+
+        
+        header {
+            padding: 24px 20px 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .user-greeting {
+            max-width: 60%;
+        }
+
+        .user-greeting h1 {
+            font-family: var(--font-display);
+            font-size: 42px;
+            line-height: 0.85;
+            text-transform: uppercase;
+            margin: 0;
+            letter-spacing: -1px;
+        }
+
+        .date-label {
+            font-size: 14px;
+            margin-top: 8px;
+            opacity: 0.8;
+        }
+
+        .profile-btn {
+            width: 48px;
+            height: 48px;
+            border: var(--border);
+            border-radius: 50%;
+            background-color: var(--card-pink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        
+        main {
+            padding: 10px 20px 100px;
+        }
+
+        
+        .hero-card {
+            background-color: var(--card-blue);
+            border: var(--border);
+            border-radius: var(--radius);
+            padding: 30px 20px;
+            position: relative;
+            margin-bottom: 24px;
+        }
+
+        .badge-circle {
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border: var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-family: var(--font-serif);
+        }
+
+        .hero-card .stat-large {
+            font-family: var(--font-display);
+            font-size: 120px;
+            line-height: 0.8;
+            margin: 0;
+            letter-spacing: -2px;
+        }
+
+        .hero-card .stat-label {
+            font-size: 16px;
+            margin-top: 12px;
+            line-height: 1.3;
+        }
+
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            border: var(--border);
+            border-radius: var(--radius);
+            padding: 16px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .stat-card.pink { background-color: var(--card-pink); }
+        .stat-card.green { background-color: var(--card-green); }
+
+        .stat-card .value {
+            font-family: var(--font-display);
+            font-size: 48px;
+            line-height: 1;
+            margin-top: 10px;
+        }
+
+        .stat-card .unit {
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 24px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title::after {
+            content: "";
+            flex-grow: 1;
+            height: 1px;
+            background: var(--text-main);
+            margin-left: 12px;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(58, 30, 30, 0.2);
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border: var(--border);
+            border-radius: 8px;
+            margin-right: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+        }
+
+        .activity-info {
+            flex-grow: 1;
+        }
+
+        .activity-info h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: normal;
+        }
+
+        .activity-info p {
+            margin: 4px 0 0;
+            font-size: 13px;
+            opacity: 0.7;
+        }
+
+        .activity-time {
+            font-family: var(--font-display);
+            font-size: 18px;
+        }
+
+        
+        nav {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            height: 64px;
+            background-color: var(--text-main);
+            border-radius: 32px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 0 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+
+        .nav-item {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--bg-acid);
+            text-decoration: none;
+            border-radius: 50%;
+            transition: background 0.2s;
+        }
+
+        .nav-item.active {
+            background-color: var(--bg-acid);
+            color: var(--text-main);
+        }
+
+        .nav-item svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        
+        .stat-card:active, .hero-card:active {
+            transform: scale(0.98);
+        }
+
+        .add-activity-btn {
+            position: fixed;
+            bottom: 100px;
+            right: 20px;
+            width: 56px;
+            height: 56px;
+            background-color: var(--text-main);
+            color: var(--bg-acid);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+    </style>
+</head>
+<body vid="6">
+
+    <header vid="7">
+        <div class="user-greeting" vid="8">
+            <h1 vid="9">Stay<br vid="10">Moving.</h1>
+            <div class="date-label" vid="11">Tuesday, May 14</div>
+        </div>
+        <div class="profile-btn" vid="12">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="13"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" vid="14"></path><circle cx="12" cy="7" r="4" vid="15"></circle></svg>
+        </div>
+    </header>
+
+    <main vid="16">
+        
+        <div class="hero-card" vid="17">
+            <div class="badge-circle" vid="18">01</div>
+            <p class="stat-label" vid="19">Daily movement goal<br vid="20">completed</p>
+            <h2 class="stat-large" vid="21">82%</h2>
+        </div>
+
+        
+        <div class="stats-grid" vid="22">
+            <div class="stat-card pink" vid="23">
+                <div class="badge-circle" vid="24">02</div>
+                <div class="unit" vid="25">Kilocalories</div>
+                <div class="value" vid="26">1,420</div>
+            </div>
+            <div class="stat-card green" vid="27">
+                <div class="badge-circle" vid="28">03</div>
+                <div class="unit" vid="29">Total Steps</div>
+                <div class="value" vid="30">8.5k</div>
+            </div>
+        </div>
+
+        <div class="section-title" vid="31">Recent Workouts</div>
+
+        <div class="activity-list" vid="32">
+            <div class="activity-item" vid="33">
+                <div class="activity-icon" style="background: var(--card-blue);" vid="34">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" vid="35"><path d="M13 4v5h7l-7 11v-5H6l7-11z" vid="36"></path></svg>
+                </div>
+                <div class="activity-info" vid="37">
+                    <h3 vid="38">HIIT Training</h3>
+                    <p vid="39">High Intensity • Gym</p>
+                </div>
+                <div class="activity-time" vid="40">45M</div>
+            </div>
+
+            <div class="activity-item" vid="41">
+                <div class="activity-icon" style="background: var(--card-pink);" vid="42">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" vid="43"><path d="M18.36 6.64a9 9 0 1 1-12.73 0" vid="44"></path><line x1="12" y1="2" x2="12" y2="12" vid="45"></line></svg>
+                </div>
+                <div class="activity-info" vid="46">
+                    <h3 vid="47">Yoga Flow</h3>
+                    <p vid="48">Recovery • Home</p>
+                </div>
+                <div class="activity-time" vid="49">20M</div>
+            </div>
+
+            <div class="activity-item" vid="50">
+                <div class="activity-icon" style="background: var(--card-green);" vid="51">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" vid="52"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" vid="53"></path><polyline points="9 22 9 12 15 12 15 22" vid="54"></polyline></svg>
+                </div>
+                <div class="activity-info" vid="55">
+                    <h3 vid="56">Power Walk</h3>
+                    <p vid="57">Cardio • Outdoors</p>
+                </div>
+                <div class="activity-time" vid="58">62M</div>
+            </div>
+        </div>
+    </main>
+
+    <button class="add-activity-btn" vid="59">+</button>
+
+    <nav vid="60">
+        <a href="#" class="nav-item active" vid="61">
+            <svg viewBox="0 0 24 24" vid="62"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" vid="63"></path></svg>
+        </a>
+        <a href="#" class="nav-item" vid="64">
+            <svg viewBox="0 0 24 24" vid="65"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14h-2V9h-2V7h4v10z" vid="66"></path></svg>
+        </a>
+        <a href="#" class="nav-item" vid="67">
+            <svg viewBox="0 0 24 24" vid="68"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" vid="69"></path></svg>
+        </a>
+        <a href="#" class="nav-item" vid="70">
+            <svg viewBox="0 0 24 24" vid="71"><circle cx="12" cy="12" r="3" vid="72"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" vid="73"></path></svg>
+        </a>
+    </nav>
+
+    <script vid="74">
+        
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector('.nav-item.active').classList.remove('active');
+                this.classList.add('active');
+            });
+        });
+    </script>
+
+</body></html>

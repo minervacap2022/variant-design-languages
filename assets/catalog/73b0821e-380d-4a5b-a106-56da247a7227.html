@@ -1,0 +1,631 @@
+<html lang="en" vid="0"><head vid="1">
+<meta charset="UTF-8" vid="2">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+<title vid="4">Creative Portfolio - Precision &amp; Plastic</title>
+
+<style vid="5">
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap');
+
+    :root {
+        
+        --bg-ambient: #414146;
+        --bg-base: #29292D;
+        --surface-dark: #111113;
+        --surface-mid: #1D1D21;
+        --accent-orange: #EA5C2B;
+        --text-cream: #EBE5D6;
+        --text-muted: #88888D;
+        --crosshair: #3A3A3D;
+        
+        
+        --spacing: 2rem;
+        --container: 1400px;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        cursor: none; 
+    }
+
+    body {
+        background-color: var(--bg-base);
+        background-image: radial-gradient(circle at 50% 0%, var(--bg-ambient) 0%, var(--bg-base) 80%);
+        color: var(--text-cream);
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    
+    #cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 0;
+        height: 0;
+        border-left: 8px solid transparent;
+        border-right: 8px solid transparent;
+        border-bottom: 16px solid var(--accent-orange);
+        transform: translate(-50%, -50%) rotate(45deg);
+        pointer-events: none;
+        z-index: 9999;
+        transition: transform 0.1s ease-out;
+        filter: drop-shadow(0px 4px 4px rgba(0,0,0,0.5));
+    }
+
+    
+    .massive-text {
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        font-weight: 900;
+        font-size: clamp(8rem, 15vw, 20rem);
+        line-height: 0.75;
+        letter-spacing: -0.07em;
+        text-transform: uppercase;
+        color: var(--text-cream);
+        margin: 0;
+        white-space: nowrap;
+        position: relative;
+        z-index: 10;
+    }
+
+    .massive-text span {
+        color: var(--surface-dark);
+        -webkit-text-stroke: 1px var(--text-cream);
+    }
+
+    .mono {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+    }
+
+    
+    nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        padding: var(--spacing);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 100;
+        mix-blend-mode: difference;
+    }
+
+    .nav-logo {
+        width: 24px;
+        height: 24px;
+        background: var(--text-cream);
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+    }
+    .nav-logo::after {
+        content: '';
+        width: 12px;
+        height: 12px;
+        background: var(--surface-dark);
+        border-radius: 50%;
+    }
+
+    .pill-btn {
+        background: var(--text-cream);
+        color: var(--surface-dark);
+        padding: 0.5rem 1.25rem;
+        border-radius: 100px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        border: none;
+    }
+
+    .pill-btn:hover {
+        background: var(--accent-orange);
+        color: white;
+        transform: scale(1.05);
+    }
+
+    .pill-btn.dark {
+        background: var(--surface-dark);
+        color: var(--text-cream);
+        border: 1px solid rgba(235, 229, 214, 0.2);
+    }
+    .pill-btn.dark:hover {
+        border-color: var(--accent-orange);
+    }
+
+    
+    .stack {
+        display: flex;
+        flex-direction: column;
+        padding-top: 15vh;
+        max-width: var(--container);
+        margin: 0 auto;
+        padding-inline: var(--spacing);
+    }
+
+    
+    .project-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+        margin-top: -5vh; 
+        margin-bottom: 20vh;
+        position: relative;
+        z-index: 20;
+    }
+
+    .project-row:nth-child(even) {
+        grid-template-columns: 1.2fr 0.8fr;
+    }
+    .project-row:nth-child(even) .meta-panel {
+        order: 2;
+    }
+    .project-row:nth-child(even) .3d-container {
+        order: 1;
+    }
+
+    
+    .meta-panel {
+        background: var(--surface-dark);
+        padding: 2rem;
+        border-radius: 24px;
+        border: 1px solid rgba(255,255,255,0.05);
+        box-shadow: 
+            inset 0 2px 0 rgba(255,255,255,0.05),
+            0 20px 40px rgba(0,0,0,0.5);
+        position: relative;
+        overflow: hidden;
+    }
+
+    
+    .meta-panel::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; right: 0; height: 10px;
+        background: repeating-linear-gradient(
+            to right,
+            var(--crosshair) 0,
+            var(--crosshair) 1px,
+            transparent 1px,
+            transparent 10px
+        );
+        opacity: 0.5;
+    }
+
+    .meta-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        border-bottom: 1px solid var(--crosshair);
+        padding-bottom: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .meta-index {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 2rem;
+        color: var(--text-cream);
+        font-weight: 700;
+        line-height: 1;
+    }
+
+    .meta-title {
+        font-size: 2.5rem;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        margin-bottom: 0.5rem;
+    }
+
+    .meta-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .meta-list li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding-bottom: 0.5rem;
+    }
+
+    .meta-list span:first-child {
+        color: var(--text-muted);
+    }
+
+    
+    .scene {
+        perspective: 1200px;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .case-wrapper {
+        position: relative;
+        transform-style: preserve-3d;
+        transition: transform 0.1s ease;
+        width: 100%;
+        max-width: 400px;
+        aspect-ratio: 1 / 1;
+    }
+
+    
+    .vinyl-sleeve {
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border: 1px solid rgba(235, 229, 214, 0.15);
+        border-radius: 4px;
+        position: relative;
+        box-shadow: 
+            inset 1px 1px 2px rgba(255,255,255,0.2),
+            inset -1px -1px 2px rgba(0,0,0,0.5),
+            10px 20px 40px rgba(0,0,0,0.6);
+        transform-style: preserve-3d;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    
+    .vinyl-sleeve::after {
+        content: '';
+        position: absolute;
+        top: -50%; left: -50%; width: 200%; height: 200%;
+        background: linear-gradient(
+            135deg, 
+            rgba(255,255,255,0) 0%, 
+            rgba(255,255,255,0.1) 40%, 
+            rgba(255,255,255,0.4) 50%, 
+            rgba(255,255,255,0) 60%
+        );
+        transform: rotate(30deg) translateY(-20%);
+        pointer-events: none;
+        z-index: 10;
+        transition: transform 0.5s ease-out;
+    }
+
+    .case-wrapper:hover .vinyl-sleeve::after {
+        transform: rotate(30deg) translateY(20%);
+    }
+
+    
+    .artwork {
+        width: 95%;
+        height: 95%;
+        object-fit: cover;
+        border-radius: 2px;
+        box-shadow: inset 0 0 20px rgba(0,0,0,0.8);
+        filter: grayscale(20%) contrast(1.2);
+    }
+
+    
+    .record {
+        position: absolute;
+        right: -20%;
+        top: 5%;
+        width: 90%;
+        height: 90%;
+        border-radius: 50%;
+        background: #0a0a0a;
+        z-index: -1;
+        box-shadow: 
+            0 0 10px rgba(0,0,0,0.8),
+            inset 0 0 0 5px #111,
+            inset 0 0 0 6px rgba(255,255,255,0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform: translateZ(-10px);
+        transition: right 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    
+    .record::before {
+        content: '';
+        position: absolute;
+        width: 95%; height: 95%;
+        border-radius: 50%;
+        background: repeating-radial-gradient(
+            circle,
+            #111 0,
+            #111 2px,
+            #0a0a0a 2.5px,
+            #0a0a0a 4px
+        );
+        opacity: 0.5;
+    }
+
+    
+    .record::after {
+        content: '';
+        position: absolute;
+        width: 33%; height: 33%;
+        border-radius: 50%;
+        background: var(--accent-orange);
+        box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    .case-wrapper:hover .record {
+        right: -40%;
+        transform: translateZ(-10px) rotate(45deg);
+    }
+
+    
+    .cd-case {
+        width: 100%;
+        max-width: 400px;
+        aspect-ratio: 1.14 / 1; 
+        background: rgba(20, 20, 22, 0.6);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255,255,255,0.2);
+        border-radius: 4px;
+        position: relative;
+        box-shadow: 
+            inset 2px 2px 5px rgba(255,255,255,0.3),
+            inset -2px -2px 5px rgba(0,0,0,0.8),
+            15px 25px 40px rgba(0,0,0,0.7);
+        transform-style: preserve-3d;
+    }
+
+    
+    .cd-case::before {
+        content: '';
+        position: absolute;
+        left: 0; top: 0; bottom: 0; width: 12%;
+        background: linear-gradient(to right, rgba(255,255,255,0.1), transparent);
+        border-right: 1px solid rgba(0,0,0,0.8);
+        box-shadow: 1px 0 0 rgba(255,255,255,0.1);
+        z-index: 5;
+    }
+
+    .cd-case .artwork {
+        position: absolute;
+        right: 2%; top: 2%; width: 84%; height: 96%;
+    }
+
+    
+    .cd-tray {
+        position: absolute;
+        right: 4%; top: 4%; width: 80%; height: 92%;
+        border-radius: 50%;
+        border: 1px solid rgba(0,0,0,0.5);
+        box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+        pointer-events: none;
+        z-index: 4;
+    }
+
+    
+    .bg-dial {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        width: 80vw;
+        height: 80vw;
+        max-width: 1000px;
+        max-height: 1000px;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        border: 2px solid rgba(235, 229, 214, 0.03);
+        z-index: 0;
+        pointer-events: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .bg-dial::before {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: conic-gradient(from 0deg, transparent 0deg, rgba(235, 229, 214, 0.05) 5deg, transparent 10deg);
+        animation: spin 120s linear infinite;
+    }
+
+    .bg-dial::after {
+        content: '+';
+        position: absolute;
+        font-size: 4rem;
+        color: rgba(235, 229, 214, 0.05);
+        font-family: 'Helvetica Neue', sans-serif;
+    }
+
+    @keyframes spin {
+        100% { transform: rotate(360deg); }
+    }
+
+    
+    .divider {
+        width: 100%;
+        height: 1px;
+        background: var(--crosshair);
+        margin: 4rem 0;
+        position: relative;
+    }
+    .divider::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: -4px;
+        width: 9px;
+        height: 9px;
+        background: var(--bg-base);
+        border: 1px solid var(--accent-orange);
+        border-radius: 50%;
+        transform: translateX(-50%);
+    }
+
+    
+    .badge {
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        background: var(--accent-orange);
+        color: white;
+        padding: 0.25rem 0.75rem;
+        border-radius: 100px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        box-shadow: 0 4px 10px rgba(234, 92, 43, 0.4);
+        z-index: 30;
+    }
+
+</style>
+</head>
+<body vid="6">
+
+    
+    <div id="cursor" vid="7"></div>
+
+    
+    <nav vid="8">
+        <div class="nav-logo" vid="9"></div>
+        <div style="display: flex; gap: 1rem;" vid="10">
+            <a href="#" class="pill-btn dark mono" vid="11">SYS.REQ</a>
+            <a href="#" class="pill-btn mono" vid="12">ARCHIVE</a>
+        </div>
+    </nav>
+
+    
+    <div class="bg-dial" vid="13"></div>
+
+    
+    <div class="stack" vid="14">
+        
+        
+        <h1 class="massive-text" vid="15">BRAND<span vid="16">SYS</span></h1>
+
+        
+        <div class="project-row" vid="17">
+            <div class="meta-panel" vid="18">
+                <div class="badge" vid="19">NEW</div>
+                <div class="meta-header" vid="20">
+                    <span class="meta-index" vid="21">01</span>
+                    <span class="mono" style="color: var(--accent-orange);" vid="22">VOL_01</span>
+                </div>
+                <h2 class="meta-title" vid="23">AURA Kinetics</h2>
+                <ul class="meta-list mono" vid="24">
+                    <li vid="25"><span vid="26">CLIENT</span> <span vid="27">Aura Tech</span></li>
+                    <li vid="28"><span vid="29">YEAR</span> <span vid="30">2024</span></li>
+                    <li vid="31"><span vid="32">OUTPUT</span> <span vid="33">Identity / Web</span></li>
+                </ul>
+            </div>
+            
+            <div class="scene" vid="34">
+                <div class="case-wrapper tilt-elem" vid="35">
+                    <div class="record" vid="36"></div>
+                    <div class="vinyl-sleeve" vid="37">
+                        <img src="https://images.pexels.com/photos/814499/pexels-photo-814499.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" class="artwork" alt="Abstract fluid art" vid="38">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <h1 class="massive-text" style="text-align: right;" vid="39"><span vid="40">V</span>ISUAL</h1>
+
+        
+        <div class="project-row" vid="41">
+            <div class="scene" vid="42">
+                <div class="case-wrapper tilt-elem" vid="43">
+                    <div class="cd-case" vid="44">
+                        <div class="cd-tray" vid="45"></div>
+                        <img src="https://images.pexels.com/photos/3109807/pexels-photo-3109807.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" class="artwork" alt="Geometric architecture" vid="46">
+                        
+                        <div style="position: absolute; top:0; left:0; width:100%; height:100%; background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.15) 45%, transparent 60%); pointer-events:none; z-index: 10;" vid="47"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="meta-panel" vid="48">
+                <div class="meta-header" vid="49">
+                    <span class="meta-index" vid="50">02</span>
+                    <span class="mono" vid="51">VOL_02</span>
+                </div>
+                <h2 class="meta-title" vid="52">Nexus Arch</h2>
+                <ul class="meta-list mono" vid="53">
+                    <li vid="54"><span vid="55">CLIENT</span> <span vid="56">Nexus</span></li>
+                    <li vid="57"><span vid="58">YEAR</span> <span vid="59">2023</span></li>
+                    <li vid="60"><span vid="61">OUTPUT</span> <span vid="62">Print / Strategy</span></li>
+                </ul>
+                <div style="margin-top: 2rem;" vid="63">
+                    <a href="#" class="pill-btn dark mono" style="width: 100%; justify-content: center;" vid="64">VIEW_CASE [↗]</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="divider" vid="65"></div>
+
+        
+        <h1 class="massive-text" style="margin-bottom: 10vh;" vid="66">MOTION</h1>
+
+    </div>
+
+    
+    <script vid="67">
+        
+        const cursor = document.getElementById('cursor');
+        
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            
+            const movementX = e.movementX;
+            const movementY = e.movementY;
+            if(Math.abs(movementX) > 1 || Math.abs(movementY) > 1) {
+                const angle = Math.atan2(movementY, movementX) * (180 / Math.PI) + 90;
+                cursor.style.transform = `translate(-50%, -50%) rotate(${angle}deg)`;
+            }
+        });
+
+        
+        const tiltElements = document.querySelectorAll('.tilt-elem');
+
+        tiltElements.forEach(el => {
+            const scene = el.parentElement;
+            
+            scene.addEventListener('mousemove', (e) => {
+                const rect = scene.getBoundingClientRect();
+                const x = e.clientX - rect.left; 
+                const y = e.clientY - rect.top;  
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                
+                const rotateX = ((y - centerY) / centerY) * -15;
+                const rotateY = ((x - centerX) / centerX) * 15;
+
+                el.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(20px)`;
+            });
+
+            scene.addEventListener('mouseleave', () => {
+                el.style.transform = `rotateX(0deg) rotateY(0deg) translateZ(0px)`;
+            });
+        });
+    </script>
+
+</body></html>

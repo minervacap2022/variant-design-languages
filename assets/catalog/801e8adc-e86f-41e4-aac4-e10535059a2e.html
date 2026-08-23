@@ -1,0 +1,552 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">AI Document Assistant</title>
+    <style vid="5">
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+
+        :root {
+            
+            --bg-app: #0F0F0F;       
+            --bg-card: #1A1A1A;      
+            --bg-surface: #262626;   
+            
+            --text-primary: #FFFFFF;
+            --text-secondary: #999999;
+            --text-tertiary: #666666;
+            
+            --accent-red: #F54436;   
+            --border-subtle: #333333;
+            
+            
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Inter', sans-serif;
+            
+            
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #050505; 
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            height: 100vh;
+            display: flex;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        
+        .layout-container {
+            display: flex;
+            width: 100%;
+            height: 100%;
+        }
+
+        
+        .document-context {
+            flex: 1;
+            padding: 60px 80px;
+            background: #FAFAFA; 
+            color: #111;
+            overflow-y: auto;
+            opacity: 0.9; 
+            transition: opacity 0.3s ease;
+        }
+
+        .document-paper {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .doc-title {
+            font-family: var(--font-serif);
+            font-size: 32px;
+            margin-bottom: 24px;
+            color: #000;
+        }
+
+        .doc-paragraph {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .highlight-change {
+            background-color: rgba(245, 68, 54, 0.1);
+            border-bottom: 2px solid var(--accent-red);
+        }
+
+        
+        .assistant-panel {
+            width: 420px;
+            background-color: var(--bg-app);
+            border-left: 1px solid #222;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            box-shadow: -20px 0 40px rgba(0,0,0,0.5);
+            position: relative;
+            z-index: 10;
+        }
+
+        
+        .panel-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 32px 24px;
+        }
+
+        
+        .panel-content::-webkit-scrollbar {
+            width: 6px;
+        }
+        .panel-content::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 3px;
+        }
+
+        
+        h1.panel-title {
+            font-family: var(--font-serif);
+            font-size: 28px;
+            font-weight: 400;
+            margin-bottom: 8px;
+            letter-spacing: -0.01em;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            line-height: 1.4;
+        }
+
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-subtle);
+            margin-bottom: 32px;
+            overflow: hidden;
+        }
+
+        .stat-item {
+            padding: 16px 0;
+            text-align: center;
+            border-right: 1px solid var(--border-subtle);
+        }
+
+        .stat-item:last-child {
+            border-right: none;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+            letter-spacing: 0.02em;
+        }
+
+        .stat-value {
+            font-family: var(--font-serif); 
+            font-size: 18px;
+            color: var(--text-primary);
+        }
+
+        
+        .audio-section {
+            margin-bottom: 32px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            gap: 8px;
+        }
+
+        .section-index {
+            color: var(--text-tertiary);
+            font-size: 12px;
+            font-family: var(--font-sans);
+            margin-right: 4px;
+        }
+
+        .section-title {
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .audio-player {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .play-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: transform 0.1s;
+        }
+
+        .play-btn:active {
+            transform: scale(0.95);
+        }
+
+        .play-btn svg {
+            fill: #000;
+            width: 14px;
+            height: 14px;
+            margin-left: 2px;
+        }
+
+        .audio-time {
+            font-family: var(--font-sans);
+            font-size: 14px;
+            color: var(--text-primary);
+            width: 40px;
+        }
+
+        .waveform {
+            flex: 1;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .bar {
+            width: 2px;
+            background-color: #444;
+            border-radius: 1px;
+        }
+        .bar.active { background-color: #FFF; }
+
+        
+        .insight-card {
+            background-color: var(--bg-card);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            margin-bottom: 32px;
+            position: relative;
+        }
+
+        .insight-text {
+            font-family: var(--font-sans);
+            font-size: 15px;
+            line-height: 1.5;
+            color: #E0E0E0;
+            margin-bottom: 12px;
+        }
+
+        .read-more {
+            font-size: 13px;
+            color: var(--accent-red);
+            text-decoration: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+        
+        .insight-dots {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-top: 16px;
+        }
+        
+        .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: #333;
+        }
+        .dot.active { background-color: #FFF; }
+
+        
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .version-item {
+            background: var(--bg-card);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .version-item:hover {
+            background: var(--bg-surface);
+        }
+
+        .version-info h3 {
+            font-family: var(--font-serif);
+            font-size: 16px;
+            font-weight: 400;
+            margin-bottom: 4px;
+            color: #FFF;
+        }
+
+        .version-meta {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .version-badge {
+            font-size: 10px;
+            padding: 4px 8px;
+            border-radius: 4px;
+            background: rgba(255,255,255,0.1);
+            color: #999;
+        }
+        
+        .version-badge.critical {
+            background: rgba(245, 68, 54, 0.15);
+            color: var(--accent-red);
+        }
+
+        .see-all {
+            font-size: 12px;
+            color: var(--text-secondary);
+            float: right;
+            cursor: pointer;
+        }
+
+        
+        .assistant-footer {
+            padding: 20px 24px;
+            background: var(--bg-app);
+            border-top: 1px solid #222;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .ai-input {
+            width: 100%;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 14px 16px;
+            padding-right: 40px;
+            color: white;
+            font-family: var(--font-sans);
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .ai-input:focus {
+            border-color: #555;
+        }
+
+        .send-icon {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            fill: var(--text-secondary);
+            cursor: pointer;
+        }
+
+        
+        .header-decoration {
+            color: var(--accent-red);
+            font-size: 12px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        
+        @media (max-width: 1000px) {
+            .document-context {
+                display: none;
+            }
+            .assistant-panel {
+                width: 100%;
+                border-left: none;
+            }
+        }
+    </style>
+</head>
+<body vid="6">
+
+    <div class="layout-container" vid="7">
+        
+        <div class="document-context" vid="8">
+            <div class="document-paper" vid="9">
+                <div class="doc-title" vid="10">Q3 Product Strategy Review</div>
+                <p class="doc-paragraph" vid="11">
+                    The strategic realignment for the third quarter focuses primarily on user retention mechanics and infrastructure scalability. Following the analysis of the Q2 churn metrics, we have identified three core areas of friction in the onboarding pipeline.
+                </p>
+                <p class="doc-paragraph highlight-change" vid="12">
+                    <span style="font-size:12px; color: #666; font-family: 'Inter', sans-serif; display:block; margin-bottom:4px;" vid="13">[AI Insight: This paragraph was heavily revised in v5.2]</span>
+                    Furthermore, the budget allocation for marketing initiatives has been adjusted to prioritize channel partnerships over direct acquisition, reflecting a 15% increase in CPA across paid social channels. This shift necessitates a reallocation of resources from the creative studio to the partnership management team.
+                </p>
+                <p class="doc-paragraph" vid="14">
+                    Technical debt accumulation in the legacy payment gateway continues to pose a risk to reliability during peak traffic events. The proposed mitigation strategy involves a phased migration to the new microservice architecture over the next six weeks.
+                </p>
+                <p class="doc-paragraph" vid="15">
+                    In conclusion, while top-line growth remains steady, operational efficiency metrics suggest an immediate need for the interventions outlined above.
+                </p>
+            </div>
+        </div>
+
+        
+        <div class="assistant-panel" vid="16">
+            <div class="panel-content" vid="17">
+                <span class="header-decoration" vid="18">Intelligence Layer</span>
+                <h1 class="panel-title" vid="19">Version History</h1>
+                <p class="subtitle" vid="20">AI-generated summary of document evolution and key strategic pivots.</p>
+
+                
+                <div class="stats-grid" vid="21">
+                    <div class="stat-item" vid="22">
+                        <div class="stat-label" vid="23">Versions</div>
+                        <div class="stat-value" vid="24">24</div>
+                    </div>
+                    <div class="stat-item" vid="25">
+                        <div class="stat-label" vid="26">Authors</div>
+                        <div class="stat-value" vid="27">3</div>
+                    </div>
+                    <div class="stat-item" vid="28">
+                        <div class="stat-label" vid="29">Insights</div>
+                        <div class="stat-value" vid="30">8</div>
+                    </div>
+                </div>
+
+                
+                <div class="audio-section" vid="31">
+                    <div class="section-header" vid="32">
+                        <span class="section-index" vid="33">01</span>
+                        <span class="section-title" vid="34">Audio Summary</span>
+                    </div>
+                    <p class="subtitle" style="margin-bottom: 16px; margin-top: -8px;" vid="35">Listen to a briefing of recent changes.</p>
+                    
+                    <div class="audio-player" vid="36">
+                        <div class="play-btn" vid="37">
+                            <svg viewBox="0 0 24 24" vid="38"><path d="M8 5v14l11-7z" vid="39"></path></svg>
+                        </div>
+                        <div class="audio-time" vid="40">02:14</div>
+                        <div class="waveform" vid="41">
+                            
+                            <div class="bar" style="height: 10px;" vid="42"></div>
+                            <div class="bar" style="height: 14px;" vid="43"></div>
+                            <div class="bar active" style="height: 18px;" vid="44"></div>
+                            <div class="bar active" style="height: 22px;" vid="45"></div>
+                            <div class="bar active" style="height: 16px;" vid="46"></div>
+                            <div class="bar active" style="height: 20px;" vid="47"></div>
+                            <div class="bar active" style="height: 24px;" vid="48"></div>
+                            <div class="bar active" style="height: 20px;" vid="49"></div>
+                            <div class="bar active" style="height: 14px;" vid="50"></div>
+                            <div class="bar" style="height: 10px;" vid="51"></div>
+                            <div class="bar" style="height: 8px;" vid="52"></div>
+                            <div class="bar" style="height: 12px;" vid="53"></div>
+                            <div class="bar" style="height: 16px;" vid="54"></div>
+                            <div class="bar" style="height: 12px;" vid="55"></div>
+                            <div class="bar" style="height: 8px;" vid="56"></div>
+                            <div class="bar" style="height: 10px;" vid="57"></div>
+                            <div class="bar" style="height: 6px;" vid="58"></div>
+                            <div class="bar" style="height: 10px;" vid="59"></div>
+                            <div class="bar" style="height: 14px;" vid="60"></div>
+                            <div class="bar" style="height: 18px;" vid="61"></div>
+                            <div class="bar" style="height: 12px;" vid="62"></div>
+                            <div class="bar" style="height: 8px;" vid="63"></div>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="section-header" vid="64">
+                    <span class="section-index" vid="65">02</span>
+                    <span class="section-title" vid="66">Critical Insight</span>
+                </div>
+                <div class="insight-card" vid="67">
+                    <p class="insight-text" vid="68">
+                        The tone of the "Budget Allocation" section shifted significantly from "Optimistic" to "Conservative" between v4.1 and v5.2, correlating with the new risk assessment data.
+                    </p>
+                    <a class="read-more" vid="69">View specific changes</a>
+                    <div class="insight-dots" vid="70">
+                        <div class="dot active" vid="71"></div>
+                        <div class="dot" vid="72"></div>
+                        <div class="dot" vid="73"></div>
+                    </div>
+                </div>
+
+                
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 12px;" vid="74">
+                    <div class="section-header" style="margin-bottom:0;" vid="75">
+                        <span class="section-index" vid="76">03</span>
+                        <span class="section-title" vid="77">Changelog</span>
+                    </div>
+                    <span class="see-all" vid="78">See All</span>
+                </div>
+
+                <div class="history-list" vid="79">
+                    <div class="version-item" vid="80">
+                        <div class="version-info" vid="81">
+                            <h3 vid="82">Version 5.2</h3>
+                            <div class="version-meta" vid="83">Sarah K. • 24 mins ago</div>
+                        </div>
+                        <div class="version-badge critical" vid="84">Major</div>
+                    </div>
+
+                    <div class="version-item" vid="85">
+                        <div class="version-info" vid="86">
+                            <h3 vid="87">Version 5.1</h3>
+                            <div class="version-meta" vid="88">Auto-Save • 2 hours ago</div>
+                        </div>
+                        <div class="version-badge" vid="89">Minor</div>
+                    </div>
+
+                    <div class="version-item" vid="90">
+                        <div class="version-info" vid="91">
+                            <h3 vid="92">Version 4.8</h3>
+                            <div class="version-meta" vid="93">David L. • Yesterday</div>
+                        </div>
+                        <div class="version-badge" vid="94">Review</div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="assistant-footer" vid="95">
+                <div class="input-wrapper" vid="96">
+                    <input type="text" class="ai-input" placeholder="Ask about document history..." vid="97">
+                    <svg class="send-icon" width="16" height="16" viewBox="0 0 24 24" vid="98">
+                        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" fill="#999" vid="99"></path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</body></html>

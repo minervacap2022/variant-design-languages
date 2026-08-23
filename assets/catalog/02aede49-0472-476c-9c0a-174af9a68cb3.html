@@ -1,0 +1,555 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Komorebi Tea House</title>
+    <style vid="5">
+        
+
+        :root {
+            --c-washi: #F9F7F2;
+            --c-sumi: #111111;
+            --c-sumi-wash: rgba(17, 17, 17, 0.8);
+            --c-clay: #C4B5A2;
+            --c-stone: #E6E2DD;
+            --c-stamp: #A83636;
+            
+            --f-serif: 'Playfair Display', 'Zen Old Mincho', serif;
+            --f-sans: 'Zen Kaku Gothic New', sans-serif;
+
+            --ease-ink: cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--c-washi);
+            color: var(--c-sumi);
+            font-family: var(--f-sans);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+        }
+
+        
+        .svg-filters {
+            position: absolute;
+            width: 0;
+            height: 0;
+            pointer-events: none;
+        }
+
+        
+        .vertical-text {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            letter-spacing: 0.2em;
+        }
+
+        .ink-bleed {
+            filter: url('#ink-bleed');
+        }
+
+        
+        main {
+            padding: 2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            z-index: 100;
+            pointer-events: none; 
+        }
+
+        .logo-mark {
+            pointer-events: auto;
+            width: 48px;
+            height: 48px;
+            border: 1px solid var(--c-sumi);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--f-serif);
+            font-weight: 700;
+            font-size: 1.2rem;
+            background: var(--c-washi);
+            position: relative;
+        }
+
+        .menu-trigger {
+            pointer-events: auto;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            position: relative;
+        }
+        .menu-trigger::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 1px;
+            background: var(--c-sumi);
+            bottom: -4px;
+            left: 0;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.6s var(--ease-ink);
+        }
+        .menu-trigger:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        
+        .hero {
+            height: 90vh;
+            display: flex;
+            flex-direction: row-reverse; 
+            justify-content: space-between;
+            align-items: flex-start;
+            padding-top: 6rem;
+            position: relative;
+        }
+
+        .hero-title {
+            font-family: var(--f-serif);
+            font-size: 3.5rem;
+            height: 100%;
+            line-height: 1.2;
+            z-index: 2;
+            mix-blend-mode: multiply;
+        }
+        
+        .hero-title span {
+            display: block;
+            margin-left: 1rem; 
+        }
+
+        .hero-subtitle {
+            writing-mode: vertical-rl;
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            color: #555;
+            margin-right: 1rem;
+            height: 60%;
+            border-left: 1px solid rgba(0,0,0,0.1); 
+            padding-left: 1rem;
+        }
+
+        
+        .clay-shape {
+            position: absolute;
+            background-color: var(--c-clay);
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            z-index: 0;
+            opacity: 0.8;
+            filter: url('#rough-paper');
+            animation: float 10s ease-in-out infinite;
+        }
+
+        .clay-shape.hero-bg {
+            top: 20%;
+            left: -10%;
+            width: 250px;
+            height: 300px;
+            mix-blend-mode: multiply;
+        }
+
+        .ink-stroke {
+            position: absolute;
+            z-index: 1;
+            fill: none;
+            stroke: var(--c-sumi);
+            stroke-width: 2;
+            stroke-linecap: round;
+            filter: url('#ink-bleed');
+            opacity: 0.9;
+        }
+
+        
+        .manifesto {
+            margin-top: -10vh;
+            padding-left: 10%;
+            margin-bottom: 8rem;
+            position: relative;
+            z-index: 5;
+        }
+
+        .manifesto p {
+            font-size: 0.85rem;
+            line-height: 2.4;
+            letter-spacing: 0.05em;
+            margin-bottom: 2rem;
+            max-width: 24ch; 
+        }
+
+        
+        .tea-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6rem;
+            padding-bottom: 4rem;
+        }
+
+        .tea-item {
+            position: relative;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .tea-item:nth-child(even) {
+            direction: rtl; 
+        }
+        .tea-item:nth-child(even) .tea-info {
+            direction: ltr;
+        }
+
+        .tea-visual {
+            width: 100%;
+            aspect-ratio: 3/4;
+            background: #e0e0e0;
+            position: relative;
+            overflow: hidden;
+            border-radius: 2px;
+            
+            filter: grayscale(100%) contrast(1.1) brightness(0.95);
+            transition: filter 0.8s var(--ease-ink);
+        }
+        
+        .tea-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+        }
+
+        .tea-item:hover .tea-visual {
+            filter: grayscale(0%) sepia(20%);
+        }
+
+        
+        .tea-visual::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            left: -20%;
+            width: 140%;
+            height: 140%;
+            background: radial-gradient(circle, rgba(0,0,0,0.1) 0%, transparent 70%);
+            z-index: 1;
+        }
+
+        .tea-info {
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .tea-name {
+            font-family: var(--f-serif);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+        
+        .tea-origin {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: #666;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--c-clay);
+            display: inline-block;
+            padding-bottom: 0.2rem;
+            width: max-content;
+        }
+
+        .tea-desc {
+            font-size: 0.75rem;
+            line-height: 1.8;
+            color: #444;
+        }
+
+        
+        .booking-cta {
+            margin: 4rem 0 2rem;
+            position: relative;
+            text-align: center;
+            padding: 4rem 1rem;
+        }
+
+        .stamp-button {
+            display: inline-block;
+            position: relative;
+            padding: 1.5rem 3rem;
+            color: var(--c-washi);
+            text-decoration: none;
+            font-family: var(--f-serif);
+            font-size: 1.1rem;
+            letter-spacing: 0.1em;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.4s var(--ease-ink);
+        }
+
+        
+        .stamp-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--c-sumi);
+            z-index: -1;
+            
+            clip-path: polygon(
+                2% 4%, 98% 1%, 100% 96%, 3% 98%
+            );
+            filter: url('#ink-bleed');
+            transition: background 0.4s var(--ease-ink), transform 0.4s var(--ease-ink);
+        }
+
+        .stamp-button:hover .stamp-bg {
+            background: var(--c-stamp);
+            transform: scale(1.05) rotate(1deg);
+        }
+
+        .stamp-button:active {
+            transform: scale(0.95);
+        }
+
+        
+        .hanko {
+            position: absolute;
+            bottom: 2rem;
+            right: 10%;
+            width: 60px;
+            height: 60px;
+            border: 2px solid var(--c-stamp);
+            color: var(--c-stamp);
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            font-size: 0.7rem;
+            font-weight: bold;
+            transform: rotate(-15deg);
+            opacity: 0.8;
+            mix-blend-mode: multiply;
+            filter: url('#rough-paper');
+            pointer-events: none;
+        }
+        
+        .hanko span {
+            writing-mode: vertical-rl;
+            line-height: 1;
+        }
+
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            text-align: center;
+            padding: 4rem 2rem;
+            font-size: 0.6rem;
+            color: #888;
+            letter-spacing: 0.2em;
+        }
+
+        
+        @media (max-width: 400px) {
+            .hero-title { font-size: 2.8rem; }
+            .clay-shape.hero-bg { width: 200px; height: 240px; }
+        }
+    </style>
+</head>
+<body vid="6">
+
+    
+    
+    <svg class="svg-filters" vid="7">
+        <defs vid="8">
+            <filter id="ink-bleed" x="-20%" y="-20%" width="140%" height="140%" vid="9">
+                <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="3" result="noise" vid="10"></feTurbulence>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" vid="11"></feDisplacementMap>
+                <feGaussianBlur stdDeviation="0.5" vid="12"></feGaussianBlur>
+            </filter>
+            
+            <filter id="rough-paper" vid="13">
+                <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" result="noise" vid="14"></feTurbulence>
+                <feDiffuseLighting in="noise" lighting-color="#fff" surfaceScale="1" vid="15">
+                    <feDistantLight azimuth="45" elevation="60" vid="16"></feDistantLight>
+                </feDiffuseLighting>
+                <feComposite operator="in" in2="SourceGraphic" vid="17"></feComposite>
+            </filter>
+        </defs>
+    </svg>
+
+    <nav vid="18">
+        <div class="logo-mark" vid="19">木</div>
+        <div class="menu-trigger" vid="20">Menu</div>
+    </nav>
+
+    <main vid="21">
+        
+        <section class="hero" vid="22">
+            <h1 class="hero-title vertical-text" vid="23">
+                <span vid="24">木漏れ日</span>
+                <span vid="25">静寂</span>
+            </h1>
+            <div class="hero-subtitle vertical-text" vid="26">
+                Komorebi: Sunlight filtering through trees
+            </div>
+            
+            
+            <div class="clay-shape hero-bg" vid="27"></div>
+            <svg class="ink-stroke" width="200" height="400" style="bottom: 0; right: -50px; opacity: 0.15;" vid="28">
+                <path d="M50,0 Q80,100 20,200 T80,350" fill="none" stroke="black" stroke-width="60" vid="29"></path>
+            </svg>
+        </section>
+
+        
+        <section class="manifesto reveal" vid="30">
+            <p vid="31">
+                In the space between noise and silence, we find the true flavor of time.
+            </p>
+            <p vid="32">
+                The ceremony is not about the tea. It is about the pause. The drift of steam. The texture of clay.
+            </p>
+            <p vid="33">
+                We invite you to stop.
+            </p>
+        </section>
+
+        
+        <section class="tea-list" vid="34">
+            
+            
+            <div class="tea-item reveal" vid="35">
+                <div class="tea-visual" vid="36">
+                    
+                    <div style="width:100%; height:100%; background: linear-gradient(to bottom right, #d3cbb8, #a89f91);" vid="37"></div>
+                </div>
+                <div class="tea-info" vid="38">
+                    <span class="tea-origin" vid="39">Kyoto, Uji</span>
+                    <h2 class="tea-name" vid="40">Gyokuro</h2>
+                    <p class="tea-desc" vid="41">
+                        Shaded for three weeks. A savory umami depth resembling the sea.
+                    </p>
+                </div>
+            </div>
+
+            
+            <div class="tea-item reveal" vid="42">
+                <div class="tea-visual" vid="43">
+                    
+                    <div style="width:100%; height:100%; background: linear-gradient(to top left, #5c554b, #8a8275);" vid="44"></div>
+                </div>
+                <div class="tea-info" vid="45">
+                    <span class="tea-origin" vid="46">Shizuoka</span>
+                    <h2 class="tea-name" vid="47">Hojicha</h2>
+                    <p class="tea-desc" vid="48">
+                        Roasted over charcoal. Low caffeine, warm notes of caramel and earth.
+                    </p>
+                </div>
+            </div>
+
+            
+            <div class="tea-item reveal" vid="49">
+                <div class="tea-visual" vid="50">
+                    
+                    <div style="width:100%; height:100%; background: linear-gradient(120deg, #9daaa1, #e0e5e2);" vid="51"></div>
+                </div>
+                <div class="tea-info" vid="52">
+                    <span class="tea-origin" vid="53">Fukuoka</span>
+                    <h2 class="tea-name" vid="54">Matcha</h2>
+                    <p class="tea-desc" vid="55">
+                        Stone-ground purity. A vibrant, frothy awakening of the senses.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+        
+        <div class="booking-cta reveal" vid="56">
+            <div class="hanko" vid="57"><span vid="58">承知</span></div>
+            <button class="stamp-button" vid="59">
+                <div class="stamp-bg" vid="60"></div>
+                Reserve Seat
+            </button>
+        </div>
+
+        <footer vid="61">
+            EST. 2024 TOKYO<br vid="62">
+            DESIGNED FOR SILENCE
+        </footer>
+
+    </main>
+
+    <script vid="63">
+        
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        
+        
+        document.addEventListener('mousemove', (e) => {
+            const shapes = document.querySelectorAll('.clay-shape');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            shapes.forEach(shape => {
+                shape.style.transform = `translate(${x * 20}px, ${y * 20}px)`;
+            });
+        });
+    </script>
+
+</body></html>

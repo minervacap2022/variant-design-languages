@@ -1,0 +1,341 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Shell Foundation | 2024 Impact Report</title>
+    <style vid="5">
+        :root {
+            
+            --color-primary: #0055FF;
+            --color-text: #FFFFFF;
+            --color-line: rgba(255, 255, 255, 0.25);
+            --font-main: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            
+            
+            --spacing-unit: 24px;
+            --border-width: 1px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: #E5E9F0; 
+            font-family: var(--font-main);
+            color: var(--color-text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px;
+        }
+
+        
+        .presentation-container {
+            background-color: var(--color-primary);
+            width: 100%;
+            max-width: 1400px;
+            min-height: 800px;
+            border-radius: 40px; 
+            box-shadow: 0 40px 80px -20px rgba(0, 85, 255, 0.4);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px 60px;
+            border-bottom: var(--border-width) solid var(--color-line);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 400; 
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: -0.02em;
+        }
+
+        .logo-mark {
+            width: 28px;
+            height: 28px;
+            border: 2px solid white;
+            border-radius: 50%;
+            position: relative;
+        }
+        
+        .logo-mark::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        
+        .menu-btn {
+            width: 32px;
+            height: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .menu-line {
+            width: 100%;
+            height: 2px;
+            background-color: white;
+            border-radius: 2px;
+        }
+
+        
+        main {
+            display: grid;
+            grid-template-columns: 40% 60%;
+            flex-grow: 1;
+        }
+
+        
+        .hero-section {
+            padding: 60px;
+            border-right: var(--border-width) solid var(--color-line);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        h1 {
+            font-size: 64px;
+            font-weight: 400; 
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            margin-bottom: 40px;
+        }
+
+        .hero-sub {
+            font-size: 18px;
+            line-height: 1.5;
+            opacity: 0.9;
+            max-width: 400px;
+        }
+
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-rows: repeat(2, 1fr);
+        }
+
+        .metric-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-bottom: var(--border-width) solid var(--color-line);
+        }
+        
+        .metric-row:last-child {
+            border-bottom: none;
+        }
+
+        
+        .info-cell {
+            padding: 40px;
+            border-right: var(--border-width) solid var(--color-line);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            transition: background-color 0.3s ease;
+        }
+
+        .info-cell:last-child {
+            border-right: none;
+        }
+
+        .info-cell:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .cell-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+
+        .icon {
+            width: 32px;
+            height: 32px;
+            stroke: white;
+            stroke-width: 1.5; 
+            fill: none;
+        }
+
+        .number {
+            font-size: 48px;
+            font-weight: 300; 
+            line-height: 1;
+        }
+
+        .cell-content h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            letter-spacing: 0.01em;
+        }
+
+        .cell-content p {
+            font-size: 14px;
+            opacity: 0.8;
+            line-height: 1.4;
+        }
+
+        
+        .arrow-icon {
+            margin-top: auto;
+            align-self: flex-start;
+        }
+
+        
+        .footer-strip {
+            padding: 30px 60px;
+            border-top: var(--border-width) solid var(--color-line);
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        
+        @media (max-width: 1024px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+            .hero-section {
+                border-right: none;
+                border-bottom: var(--border-width) solid var(--color-line);
+            }
+            .presentation-container {
+                height: auto;
+                border-radius: 20px;
+            }
+        }
+    </style>
+</head>
+<body vid="6">
+
+    <div class="presentation-container" vid="7">
+        <header vid="8">
+            <div class="logo" vid="9">
+                <div class="logo-mark" vid="10"></div>
+                Shell Foundation
+            </div>
+            <div class="menu-btn" vid="11">
+                <div class="menu-line" vid="12"></div>
+                <div class="menu-line" vid="13"></div>
+            </div>
+        </header>
+
+        <main vid="14">
+            
+            
+            
+            <section class="hero-section" vid="15">
+                <div vid="16">
+                    <h1 vid="17">Catalyzing<br vid="18">Inclusive<br vid="19">Energy Markets</h1>
+                </div>
+                <p class="hero-sub" vid="20">
+                    We co-create and scale business solutions to empower millions with renewable energy access and sustainable mobility.
+                </p>
+            </section>
+
+            <section class="metrics-grid" vid="21">
+                
+                <div class="metric-row" vid="22">
+                    
+                    <article class="info-cell" vid="23">
+                        <div class="cell-top" vid="24">
+                            
+                            <svg class="icon" viewBox="0 0 24 24" vid="25">
+                                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" stroke-linecap="round" vid="26"></path>
+                            </svg>
+                            <span class="number" vid="27">240M</span>
+                        </div>
+                        <div class="cell-content" vid="28">
+                            <h3 vid="29">Capital Deployed</h3>
+                            <p vid="30">Direct funding into early-stage energy enterprises.</p>
+                        </div>
+                    </article>
+
+                    
+                    <article class="info-cell" vid="31">
+                        <div class="cell-top" vid="32">
+                            
+                            <svg class="icon" viewBox="0 0 24 24" vid="33">
+                                <line x1="12" y1="5" x2="12" y2="19" vid="34"></line>
+                                <line x1="5" y1="12" x2="19" y2="12" vid="35"></line>
+                            </svg>
+                            <span class="number" vid="36">21M</span>
+                        </div>
+                        <div class="cell-content" vid="37">
+                            <h3 vid="38">Lives Impacted</h3>
+                            <p vid="39">People with improved access to clean energy.</p>
+                        </div>
+                    </article>
+                </div>
+
+                
+                <div class="metric-row" vid="40">
+                    
+                    <article class="info-cell" vid="41">
+                        <div class="cell-top" vid="42">
+                            
+                            <svg class="icon" viewBox="0 0 24 24" vid="43">
+                                <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" vid="44"></path>
+                            </svg>
+                            <span class="number" vid="45">128</span>
+                        </div>
+                        <div class="cell-content" vid="46">
+                            <h3 vid="47">Portfolio Partners</h3>
+                            <p vid="48">Startups and scale-ups supported globally.</p>
+                        </div>
+                    </article>
+
+                    
+                    <article class="info-cell" vid="49">
+                        <div class="cell-top" vid="50">
+                            
+                            <svg class="icon" viewBox="0 0 24 24" vid="51">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-linecap="round" stroke-linejoin="round" vid="52"></path>
+                            </svg>
+                            <span class="number" vid="53">4.2x</span>
+                        </div>
+                        <div class="cell-content" vid="54">
+                            <h3 vid="55">Leverage Ratio</h3>
+                            <p vid="56">Additional capital mobilized for every $1 spent.</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <div class="footer-strip" vid="57">
+            <span vid="58">© 2024 Shell Foundation</span>
+            <span vid="59">Registered Charity 1080999</span>
+        </div>
+    </div>
+
+
+</body></html>

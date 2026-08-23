@@ -1,0 +1,364 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Botanical Pixel Ledger</title>
+    <style vid="5">
+        
+
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+
+        :root {
+            
+            --grid-size: 8px; 
+            --major-grid-multiplier: 10;
+            --major-grid: calc(var(--grid-size) * var(--major-grid-multiplier));
+            
+            
+            --bg-paper: #F3EFE9;
+            --grid-line-minor: #E4DACB;
+            --grid-line-major: #D0C3B0;
+            --text-ink: #5C5248;
+
+            
+            --c-red-1: #5A2A2E; 
+            --c-red-2: #8C4349;
+            --c-red-3: #BA686E;
+            --c-red-4: #DCA0A4; 
+            
+            --c-grn-1: #2E3E2C;
+            --c-grn-2: #4E684A;
+            --c-grn-3: #759A6F;
+            --c-grn-4: #A3C59D;
+
+            --c-brn-1: #4A3525;
+            --c-brn-2: #755943;
+            
+            --c-gld-1: #9A773D;
+            --c-gld-2: #C8A561;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #1A1A1A; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: 'JetBrains Mono', monospace;
+            padding: 2rem;
+        }
+
+        
+        .pattern-ledger {
+            width: 100%;
+            max-width: 880px; 
+            height: 640px;    
+            background-color: var(--bg-paper);
+            position: relative;
+            box-shadow: 
+                0 20px 40px rgba(0,0,0,0.3),
+                0 0 0 1px #000,
+                inset 0 0 40px rgba(180, 160, 140, 0.1);
+            overflow: hidden;
+
+            
+            background-image: 
+                
+                linear-gradient(var(--grid-line-minor) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-line-minor) 1px, transparent 1px),
+                
+                linear-gradient(var(--grid-line-major) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-line-major) 1px, transparent 1px);
+            
+            background-size: 
+                var(--grid-size) var(--grid-size),
+                var(--grid-size) var(--grid-size),
+                var(--major-grid) var(--major-grid),
+                var(--major-grid) var(--major-grid);
+            
+            background-position: 
+                -1px -1px, 
+                -1px -1px, 
+                -1px -1px, 
+                -1px -1px;
+        }
+
+        
+        .pixel-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            
+            pointer-events: none; 
+        }
+
+        
+        .motif {
+            
+        }
+
+        
+        .metadata-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .legend {
+            position: absolute;
+            display: grid;
+            grid-template-columns: auto auto;
+            gap: 4px 8px;
+            background: rgba(243, 239, 233, 0.85); 
+            padding: 4px;
+            border-radius: 2px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .color-swatch {
+            width: var(--grid-size);
+            height: var(--grid-size);
+            border: 1px solid rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        
+        .color-swatch::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 4px;
+            height: 4px;
+            background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.4) 40%, rgba(255,255,255,0.4) 60%, transparent 60%),
+                        linear-gradient(-45deg, transparent 40%, rgba(255,255,255,0.4) 40%, rgba(255,255,255,0.4) 60%, transparent 60%);
+            transform: translate(-50%, -50%);
+        }
+        
+        
+        .swatch-light::after {
+            background: linear-gradient(45deg, transparent 40%, rgba(0,0,0,0.2) 40%, rgba(0,0,0,0.2) 60%, transparent 60%),
+                        linear-gradient(-45deg, transparent 40%, rgba(0,0,0,0.2) 40%, rgba(0,0,0,0.2) 60%, transparent 60%);
+        }
+
+        .color-code {
+            font-size: 8px;
+            color: var(--text-ink);
+            letter-spacing: 0.5px;
+            font-weight: 700;
+        }
+
+        
+        .legend-rose { top: calc(var(--grid-size) * 6); left: calc(var(--grid-size) * 44); }
+        .legend-fern { bottom: calc(var(--grid-size) * 14); left: calc(var(--grid-size) * 36); }
+        .legend-vine { top: calc(var(--grid-size) * 8); right: calc(var(--grid-size) * 6); }
+
+        
+        .page-marker {
+            position: absolute;
+            bottom: calc(var(--grid-size) * 1);
+            left: calc(var(--grid-size) * 2);
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-ink);
+            letter-spacing: 1px;
+            background: var(--bg-paper);
+            padding: 0 4px;
+        }
+
+        
+        .coord-label {
+            position: absolute;
+            font-size: 8px;
+            color: #A89D8F;
+        }
+        .coord-x { top: 2px; transform: translateX(-50%); }
+        .coord-y { left: 2px; transform: translateY(-50%); }
+
+    </style>
+</head>
+<body vid="6">
+
+    <div class="pattern-ledger" vid="7">
+        
+        
+        
+        <svg class="pixel-canvas" viewBox="0 0 110 80" xmlns="http://www.w3.org/2000/svg" vid="8">
+            
+            
+
+            
+            <g class="motif" transform="translate(10, 15)" vid="9">
+                
+                <path fill="var(--c-grn-1)" d="M14 28 h2 v2 h-2 Z M15 30 h2 v2 h-2 Z M16 32 h1 v10 h-1 Z M10 25 h2 v1 h-2 Z M8 26 h2 v2 h-2 Z M18 26 h2 v2 h-2 Z M20 28 h2 v1 h-2 Z" vid="10"></path>
+                <path fill="var(--c-grn-2)" d="M12 26 h3 v2 h-3 Z M13 28 h1 v2 h-1 Z M17 28 h2 v3 h-2 Z M19 26 h2 v2 h-2 Z M16 26 h2 v2 h-2 Z M6 25 h2 v1 h-2 Z M7 26 h1 v2 h-1 Z M22 27 h2 v1 h-2 Z" vid="11"></path>
+                <path fill="var(--c-grn-3)" d="M10 24 h2 v1 h-2 Z M8 25 h2 v1 h-2 Z M5 26 h2 v1 h-2 Z M20 27 h2 v1 h-2 Z M22 28 h1 v1 h-1 Z M14 24 h2 v2 h-2 Z M18 24 h2 v2 h-2 Z" vid="12"></path>
+                
+                
+                
+                <path fill="var(--c-red-1)" d="M12 12 h4 v3 h-4 Z M16 14 h3 v2 h-3 Z M10 16 h3 v2 h-3 Z M18 10 h2 v2 h-2 Z M10 10 h2 v2 h-2 Z M14 18 h4 v2 h-4 Z" vid="13"></path>
+                
+                <path fill="var(--c-red-2)" d="M14 10 h4 v2 h-4 Z M18 12 h2 v2 h-2 Z M19 14 h3 v3 h-3 Z M8 12 h4 v2 h-4 Z M6 14 h4 v2 h-4 Z M9 18 h5 v3 h-5 Z M18 16 h3 v3 h-3 Z M14 20 h4 v2 h-4 Z" vid="14"></path>
+                
+                <path fill="var(--c-red-3)" d="M12 8 h6 v2 h-6 Z M18 9 h3 v3 h-3 Z M20 12 h2 v2 h-2 Z M22 14 h2 v4 h-2 Z M21 18 h2 v2 h-2 Z M18 19 h3 v2 h-3 Z M14 22 h4 v2 h-4 Z M10 21 h4 v2 h-4 Z M6 18 h3 v3 h-3 Z M4 15 h2 v3 h-2 Z M6 12 h2 v2 h-2 Z M8 10 h2 v2 h-2 Z M10 7 h2 v2 h-2 Z" vid="15"></path>
+                
+                <path fill="var(--c-red-4)" d="M14 6 h4 v2 h-4 Z M18 7 h2 v2 h-2 Z M20 9 h2 v3 h-2 Z M22 12 h2 v2 h-2 Z M24 14 h1 v3 h-1 Z M23 17 h2 v2 h-2 Z M21 20 h2 v2 h-2 Z M18 21 h3 v2 h-3 Z M14 24 h4 v1 h-4 Z M10 23 h4 v1 h-4 Z M7 21 h3 v2 h-3 Z M5 18 h2 v2 h-2 Z M3 15 h1 v3 h-1 Z M4 12 h2 v3 h-2 Z M6 10 h2 v2 h-2 Z M8 8 h2 v2 h-2 Z M10 6 h2 v1 h-2 Z" vid="16"></path>
+            </g>
+
+            
+            <g class="motif" transform="translate(60, 5)" vid="17">
+                
+                <path fill="var(--c-grn-1)" d="M30 5 h2 v1 h-2 Z M28 6 h2 v1 h-2 Z M26 7 h2 v1 h-2 Z M25 8 h1 v2 h-1 Z M24 10 h1 v2 h-1 Z M22 11 h2 v1 h-2 Z M20 12 h2 v1 h-2 Z M18 13 h2 v1 h-2 Z M17 14 h1 v2 h-1 Z M16 16 h1 v2 h-1 Z M14 17 h2 v1 h-2 Z M12 18 h2 v1 h-2 Z M10 19 h2 v1 h-2 Z M9 20 h1 v2 h-1 Z M8 22 h1 v3 h-1 Z M6 24 h2 v1 h-2 Z M4 25 h2 v1 h-2 Z" vid="18"></path>
+                
+                
+                <path fill="var(--c-grn-2)" d="M28 3 h3 v2 h-3 Z M29 5 h2 v1 h-2 Z M22 5 h3 v2 h-3 Z M23 7 h2 v1 h-2 Z M28 9 h3 v2 h-3 Z M27 11 h2 v1 h-2 Z M18 8 h3 v2 h-3 Z M19 10 h2 v1 h-2 Z M22 13 h3 v2 h-3 Z M21 15 h2 v1 h-2 Z M12 13 h3 v2 h-3 Z M13 15 h2 v1 h-2 Z M16 18 h3 v2 h-3 Z M15 20 h2 v1 h-2 Z M8 17 h3 v2 h-3 Z M9 19 h2 v1 h-2 Z M10 23 h3 v2 h-3 Z M9 25 h2 v1 h-2 Z" vid="19"></path>
+                <path fill="var(--c-grn-4)" d="M29 2 h2 v1 h-2 Z M24 4 h2 v1 h-2 Z M29 8 h2 v1 h-2 Z M20 7 h2 v1 h-2 Z M23 12 h2 v1 h-2 Z M14 12 h2 v1 h-2 Z M17 17 h2 v1 h-2 Z M10 16 h2 v1 h-2 Z M11 22 h2 v1 h-2 Z" vid="20"></path>
+
+                
+                <path fill="var(--c-gld-1)" d="M32 7 h2 v2 h-2 Z M25 11 h2 v2 h-2 Z M20 15 h2 v2 h-2 Z M13 19 h2 v2 h-2 Z" vid="21"></path>
+                <path fill="var(--c-gld-2)" d="M32 6 h1 v1 h-1 Z M33 7 h1 v1 h-1 Z M25 10 h1 v1 h-1 Z M26 11 h1 v1 h-1 Z M20 14 h1 v1 h-1 Z M21 15 h1 v1 h-1 Z M13 18 h1 v1 h-1 Z M14 19 h1 v1 h-1 Z" vid="22"></path>
+                <path fill="var(--c-brn-1)" d="M32 9 h1 v1 h-1 Z M25 13 h1 v1 h-1 Z M20 17 h1 v1 h-1 Z M13 21 h1 v1 h-1 Z" vid="23"></path>
+            </g>
+
+            
+            <g class="motif" transform="translate(65, 45)" vid="24">
+                
+                <path fill="var(--c-grn-2)" d="M10 20 h1 v2 h-1 Z M9 18 h1 v2 h-1 Z M8 16 h1 v2 h-1 Z M7 14 h1 v2 h-1 Z M8 13 h2 v1 h-2 Z M6 15 h1 v1 h-1 Z M9 15 h2 v1 h-2 Z M7 17 h1 v1 h-1 Z M10 17 h2 v1 h-2 Z M8 19 h1 v1 h-1 Z M11 19 h2 v1 h-2 Z" vid="25"></path>
+                <path fill="var(--c-grn-3)" d="M7 13 h1 v1 h-1 Z M9 12 h1 v1 h-1 Z M6 14 h1 v1 h-1 Z M10 14 h1 v1 h-1 Z M7 16 h1 v1 h-1 Z M11 16 h1 v1 h-1 Z M8 18 h1 v1 h-1 Z M12 18 h1 v1 h-1 Z M9 20 h1 v1 h-1 Z M13 20 h1 v1 h-1 Z" vid="26"></path>
+                
+                
+                <path fill="var(--c-grn-1)" d="M25 20 h1 v2 h-1 Z M26 18 h1 v2 h-1 Z M27 16 h1 v2 h-1 Z M28 14 h1 v2 h-1 Z M26 13 h2 v1 h-2 Z M29 15 h1 v1 h-1 Z M25 15 h2 v1 h-2 Z M28 17 h1 v1 h-1 Z M24 17 h2 v1 h-2 Z M27 19 h1 v1 h-1 Z M23 19 h2 v1 h-2 Z" vid="27"></path>
+                <path fill="var(--c-grn-3)" d="M28 13 h1 v1 h-1 Z M26 12 h1 v1 h-1 Z M29 14 h1 v1 h-1 Z M25 14 h1 v1 h-1 Z M28 16 h1 v1 h-1 Z M24 16 h1 v1 h-1 Z M27 18 h1 v1 h-1 Z M23 18 h1 v1 h-1 Z M26 20 h1 v1 h-1 Z M22 20 h1 v1 h-1 Z" vid="28"></path>
+
+                
+                
+                <path fill="#DCD2C6" d="M17 16 h2 v6 h-2 Z M16 21 h4 v1 h-4 Z" vid="29"></path>
+                <path fill="#C4B8A9" d="M19 16 h1 v5 h-1 Z" vid="30"></path>
+                
+                <path fill="var(--c-brn-1)" d="M14 14 h8 v2 h-8 Z M13 15 h1 v1 h-1 Z M22 15 h1 v1 h-1 Z M15 13 h6 v1 h-6 Z M16 12 h4 v1 h-4 Z" vid="31"></path>
+                
+                <path fill="var(--c-brn-2)" d="M15 12 h1 v1 h-1 Z M20 12 h1 v1 h-1 Z M14 13 h1 v1 h-1 Z M21 13 h1 v1 h-1 Z M14 14 h2 v1 h-2 Z M20 14 h2 v1 h-2 Z M17 13 h2 v1 h-2 Z" vid="32"></path>
+                
+                <path fill="#F3EFE9" d="M15 14 h1 v1 h-1 Z M19 13 h1 v1 h-1 Z M17 15 h1 v1 h-1 Z" vid="33"></path>
+
+                
+                <path fill="var(--c-grn-1)" d="M5 22 h25 v1 h-25 Z M8 21 h3 v1 h-3 Z M14 21 h2 v1 h-2 Z M21 21 h4 v1 h-4 Z" vid="34"></path>
+            </g>
+
+            
+            <g class="motif" transform="translate(15, 60)" vid="35">
+                <path fill="var(--c-gld-2)" d="M2 2 h3 v2 h-3 Z M5 3 h1 v1 h-1 Z M1 3 h1 v1 h-1 Z" vid="36"></path>
+                <path fill="var(--c-gld-1)" d="M3 3 h2 v1 h-2 Z" vid="37"></path>
+                <path fill="var(--c-brn-1)" d="M0 4 h1 v1 h-1 Z M1 5 h1 v1 h-1 Z M6 1 h1 v1 h-1 Z" vid="38"></path>
+            </g>
+            <g class="motif" transform="translate(45, 25)" vid="39">
+                <path fill="var(--c-brn-2)" d="M0 0 h2 v2 h-2 Z" vid="40"></path>
+                <path fill="var(--c-brn-1)" d="M2 1 h1 v1 h-1 Z M1 2 h1 v1 h-1 Z" vid="41"></path>
+            </g>
+
+        </svg>
+
+        
+        <div class="metadata-layer" vid="42">
+            
+            
+            <div class="coord-label coord-x" style="left: calc(var(--grid-size) * 10);" vid="43">10</div>
+            <div class="coord-label coord-x" style="left: calc(var(--grid-size) * 30);" vid="44">30</div>
+            <div class="coord-label coord-x" style="left: calc(var(--grid-size) * 50);" vid="45">50</div>
+            <div class="coord-label coord-x" style="left: calc(var(--grid-size) * 70);" vid="46">70</div>
+            <div class="coord-label coord-x" style="left: calc(var(--grid-size) * 90);" vid="47">90</div>
+
+            <div class="coord-label coord-y" style="top: calc(var(--grid-size) * 10);" vid="48">10</div>
+            <div class="coord-label coord-y" style="top: calc(var(--grid-size) * 30);" vid="49">30</div>
+            <div class="coord-label coord-y" style="top: calc(var(--grid-size) * 50);" vid="50">50</div>
+            <div class="coord-label coord-y" style="top: calc(var(--grid-size) * 70);" vid="51">70</div>
+
+            
+            <div class="legend legend-rose" vid="52">
+                <div class="legend-item" vid="53">
+                    <div class="color-swatch swatch-light" style="background-color: var(--c-red-4);" vid="54"></div>
+                    <span class="color-code" vid="55">3713</span>
+                </div>
+                <div class="legend-item" vid="56">
+                    <div class="color-swatch" style="background-color: var(--c-red-3);" vid="57"></div>
+                    <span class="color-code" vid="58">347</span>
+                </div>
+                <div class="legend-item" vid="59">
+                    <div class="color-swatch" style="background-color: var(--c-red-2);" vid="60"></div>
+                    <span class="color-code" vid="61">815</span>
+                </div>
+                <div class="legend-item" vid="62">
+                    <div class="color-swatch" style="background-color: var(--c-red-1);" vid="63"></div>
+                    <span class="color-code" vid="64">814</span>
+                </div>
+            </div>
+
+            
+            <div class="legend legend-vine" vid="65">
+                <div class="legend-item" vid="66">
+                    <div class="color-swatch swatch-light" style="background-color: var(--c-grn-4);" vid="67"></div>
+                    <span class="color-code" vid="68">503</span>
+                </div>
+                <div class="legend-item" vid="69">
+                    <div class="color-swatch" style="background-color: var(--c-grn-3);" vid="70"></div>
+                    <span class="color-code" vid="71">502</span>
+                </div>
+                <div class="legend-item" vid="72">
+                    <div class="color-swatch" style="background-color: var(--c-grn-2);" vid="73"></div>
+                    <span class="color-code" vid="74">501</span>
+                </div>
+                <div class="legend-item" vid="75">
+                    <div class="color-swatch" style="background-color: var(--c-grn-1);" vid="76"></div>
+                    <span class="color-code" vid="77">319</span>
+                </div>
+                <div class="legend-item" vid="78">
+                    <div class="color-swatch" style="background-color: var(--c-gld-2);" vid="79"></div>
+                    <span class="color-code" vid="80">3829</span>
+                </div>
+                <div class="legend-item" vid="81">
+                    <div class="color-swatch" style="background-color: var(--c-gld-1);" vid="82"></div>
+                    <span class="color-code" vid="83">3828</span>
+                </div>
+            </div>
+
+            
+            <div class="legend legend-fern" vid="84">
+                <div class="legend-item" vid="85">
+                    <div class="color-swatch" style="background-color: var(--c-brn-2);" vid="86"></div>
+                    <span class="color-code" vid="87">434</span>
+                </div>
+                <div class="legend-item" vid="88">
+                    <div class="color-swatch" style="background-color: var(--c-brn-1);" vid="89"></div>
+                    <span class="color-code" vid="90">801</span>
+                </div>
+                <div class="legend-item" vid="91">
+                    <div class="color-swatch swatch-light" style="background-color: #DCD2C6;" vid="92"></div>
+                    <span class="color-code" vid="93">822</span>
+                </div>
+            </div>
+
+            
+            <div class="page-marker" vid="94">
+                73 BOTANICA // FLORA IN DEX
+            </div>
+
+        </div>
+    </div>
+
+
+</body></html>

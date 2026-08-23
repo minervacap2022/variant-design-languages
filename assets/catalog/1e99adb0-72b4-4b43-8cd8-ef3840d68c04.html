@@ -1,0 +1,537 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Kim Sun-ja — Textile Archive</title>
+    <style vid="5">
+        :root {
+            --c-black: #000000;
+            --c-white: #FFFFFF;
+            --border-width: 1.5px;
+            --f-display: 'Anton', 'Oswald', sans-serif;
+            --f-body: 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;
+        }
+
+        
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--c-white);
+            color: var(--c-black);
+            font-family: var(--f-body);
+            overflow-x: hidden;
+            width: 100vw;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        
+        .u-caps {
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        .u-bold {
+            font-weight: 700;
+        }
+
+        
+        .poster-container {
+            width: 100%;
+            max-width: 1400px;
+            border: var(--border-width) solid var(--c-black);
+            display: flex;
+            flex-direction: column;
+        }
+
+        
+        .header-grid {
+            display: grid;
+            grid-template-columns: 200px 1fr 250px;
+            border-bottom: var(--border-width) solid var(--c-black);
+        }
+
+        .header-cell {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-right: var(--border-width) solid var(--c-black);
+            position: relative;
+        }
+
+        .header-cell:last-child {
+            border-right: none;
+        }
+
+        
+        .pill-badge {
+            border: var(--border-width) solid var(--c-black);
+            border-radius: 999px;
+            padding: 0.25rem 0.8rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-block;
+            align-self: flex-start;
+            margin-bottom: 0.5rem;
+            background: transparent;
+            transition: all 0.2s ease;
+        }
+        
+        .pill-badge:hover {
+            background: var(--c-black);
+            color: var(--c-white);
+            cursor: default;
+        }
+
+        .brand-pill-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: var(--c-black);
+            color: var(--c-white);
+            border-radius: 999px;
+            width: 80px;
+            height: 140px;
+            margin: 0 auto;
+            border: var(--border-width) solid var(--c-black); 
+        }
+        
+        .brand-pill-container svg {
+            fill: var(--c-white);
+            width: 40px;
+        }
+
+        .meta-text {
+            font-size: 1.2rem;
+            line-height: 1.1;
+            font-weight: 700;
+        }
+
+        .sub-meta {
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            line-height: 1.4;
+        }
+
+        
+        .hero-title-section {
+            display: grid;
+            grid-template-columns: 1fr;
+            border-bottom: var(--border-width) solid var(--c-black);
+            overflow: hidden;
+        }
+
+        .massive-type {
+            font-family: var(--f-display);
+            font-size: 18vw;
+            line-height: 0.8;
+            text-transform: uppercase;
+            text-align: justify;
+            text-align-last: justify;
+            width: 100%;
+            display: block;
+            margin: 0;
+            padding: 0 1rem;
+            transform: scaleY(1.5); 
+            transform-origin: top center;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .title-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+        
+        .title-row-2 .massive-type {
+             font-size: 18vw;
+        }
+
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr; 
+            border-bottom: var(--border-width) solid var(--c-black);
+        }
+
+        .narrative-col {
+            padding: 3rem;
+            border-right: var(--border-width) solid var(--c-black);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .narrative-heading {
+            font-size: 4rem;
+            line-height: 0.9;
+            text-transform: uppercase;
+            font-family: var(--f-display);
+            margin-bottom: 2rem;
+        }
+
+        .narrative-body {
+            font-size: 1.1rem;
+            line-height: 1.5;
+            max-width: 60ch;
+        }
+
+        .image-col {
+            position: relative;
+            height: 600px;
+            overflow: hidden;
+            
+            filter: grayscale(100%) contrast(120%);
+            transition: filter 0.4s ease;
+        }
+
+        .image-col:hover {
+            filter: grayscale(0%) contrast(100%);
+        }
+
+        .image-col img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-bottom: var(--border-width) solid var(--c-black);
+        }
+
+        .gallery-item {
+            border-right: var(--border-width) solid var(--c-black);
+            height: 400px; 
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 1rem;
+            overflow: hidden;
+            transition: background 0.3s;
+        }
+        
+        .gallery-item:last-child {
+            border-right: none;
+        }
+
+        .gallery-item:hover {
+            background-color: #f0f0f0;
+        }
+
+        .gallery-img-wrapper {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70%;
+            height: 70%;
+            background-size: cover;
+            background-position: center;
+            filter: grayscale(100%);
+            transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+            border: 1px solid transparent;
+        }
+
+        .gallery-item:hover .gallery-img-wrapper {
+            width: 85%;
+            height: 85%;
+            filter: grayscale(0%);
+            border: 1px solid var(--c-black);
+        }
+
+        .gallery-meta {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 250px 1fr 300px;
+            min-height: 250px;
+        }
+
+        .footer-hash {
+            font-size: 8rem;
+            font-family: var(--f-display);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-right: var(--border-width) solid var(--c-black);
+        }
+
+        .footer-main {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-right: var(--border-width) solid var(--c-black);
+            position: relative;
+        }
+
+        .big-number {
+            font-size: 10rem;
+            font-family: var(--f-display);
+            line-height: 0.8;
+            font-weight: 700;
+        }
+
+        .footer-links {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .link-group a {
+            display: block;
+            color: var(--c-black);
+            text-decoration: none;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+        }
+
+        .link-group a:hover {
+            text-decoration: underline;
+        }
+
+        .circle-stamp {
+            border: var(--border-width) solid var(--c-black);
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 0.6rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            align-self: flex-end;
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        
+        .wavy-text {
+            display: inline-block;
+            position: relative;
+        }
+        
+        .wavy-char {
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+        
+        .wavy-text:hover .wavy-char:nth-child(odd) {
+            transform: translateY(-10px);
+        }
+        .wavy-text:hover .wavy-char:nth-child(even) {
+            transform: translateY(10px);
+        }
+
+        
+        @media (max-width: 1024px) {
+            .header-grid {
+                grid-template-columns: 1fr;
+            }
+            .header-cell {
+                border-right: none;
+                border-bottom: var(--border-width) solid var(--c-black);
+                flex-direction: row;
+                align-items: center;
+            }
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            .narrative-col {
+                border-right: none;
+                border-bottom: var(--border-width) solid var(--c-black);
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            .gallery-item {
+                border-right: none;
+                border-bottom: var(--border-width) solid var(--c-black);
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-hash, .footer-main {
+                border-right: none;
+                border-bottom: var(--border-width) solid var(--c-black);
+                padding: 2rem 0;
+            }
+            .massive-type {
+                font-size: 25vw;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Helvetica+Neue&amp;display=swap" rel="stylesheet" vid="6">
+</head>
+<body vid="7">
+
+    
+    <div class="poster-container" vid="8">
+        
+        
+        <header class="header-grid" vid="9">
+            
+            <div class="header-cell" style="align-items: center; justify-content: center; padding: 2rem 0;" vid="10">
+                <div class="brand-pill-container" vid="11">
+                    <span style="font-size: 2rem; font-weight: 700;" vid="12">KS</span>
+                    <span style="font-size: 2rem; font-weight: 700; transform: rotate(180deg)" vid="13">J</span>
+                    <span style="font-size: 0.8rem; margin-top: 10px; border-top: 1px solid white; padding-top: 5px;" vid="14">1942</span>
+                </div>
+            </div>
+
+            
+            <div class="header-cell" vid="15">
+                <div class="wavy-text" vid="16">
+                    <h1 class="meta-text" style="font-size: 3rem; text-transform: uppercase; font-family: var(--f-display);" vid="17">
+                        <span class="wavy-char" vid="18">K</span><span class="wavy-char" vid="19">I</span><span class="wavy-char" vid="20">M</span> 
+                        <span class="wavy-char" vid="21">S</span><span class="wavy-char" vid="22">U</span><span class="wavy-char" vid="23">N</span><span class="wavy-char" vid="24">-</span><span class="wavy-char" vid="25">J</span><span class="wavy-char" vid="26">A</span>
+                    </h1>
+                </div>
+                <div class="sub-meta" vid="27">
+                    MASTER OF POJAGI<br vid="28">
+                    TRADITIONAL KOREAN<br vid="29">
+                    PATCHWORK
+                </div>
+            </div>
+
+            
+            <div class="header-cell" vid="30">
+                <div style="text-align: right;" vid="31">
+                    <div class="pill-badge" vid="32">SEOUL</div>
+                    <div class="pill-badge" vid="33">BUSAN</div>
+                    <div class="sub-meta" style="text-align: right; margin-top: 2rem;" vid="34">
+                        Archived<br vid="35">
+                        Collection<br vid="36">
+                        Vol. 82
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        
+        <section class="hero-title-section" vid="37">
+            
+            <h2 class="massive-type" vid="38">POJAGI</h2>
+        </section>
+        
+        <section class="hero-title-section" style="border-bottom: var(--border-width) solid var(--c-black);" vid="39">
+             
+            <div class="title-row-2" vid="40">
+                <h2 class="massive-type" style="border-right: var(--border-width) solid var(--c-black);" vid="41">SILK</h2>
+                <h2 class="massive-type" vid="42">RAMIE</h2>
+            </div>
+        </section>
+
+        
+        <section class="content-grid" vid="43">
+            <div class="narrative-col" vid="44">
+                <h3 class="narrative-heading" vid="45">The Geometry<br vid="46">of Memory</h3>
+                <p class="narrative-body" vid="47">
+                    Pojagi (wrapping cloths) are not merely fabric; they are architectural prayers. Constructed from scraps of leftover silk and ramie, they represent the philosophy that nothing is wasted. 
+                    <br vid="48"><br vid="49">
+                    My grandmother, Kim Sun-ja, has spent eighty years stitching these geometric landscapes. Her needle creates a tension between the void and the material, much like the stark lines of this archive.
+                </p>
+                <div style="margin-top: 3rem;" vid="50">
+                    <span class="pill-badge" vid="51">READ BIOGRAPHY</span>
+                </div>
+            </div>
+            <div class="image-col" vid="52">
+                <img src="https://images.unsplash.com/photo-1598556673027-2c9e847c5d4b?q=80&amp;w=1000&amp;auto=format&amp;fit=crop" alt="Detailed fabric texture of Korean silk" vid="53">
+            </div>
+        </section>
+
+        
+        <section class="gallery-grid" vid="54">
+            <div class="gallery-item" vid="55">
+                <div class="gallery-meta" vid="56">
+                    <span vid="57">NO. 001</span>
+                    <span vid="58">1982</span>
+                </div>
+                <div class="gallery-img-wrapper" style="background-image: url('https://images.unsplash.com/photo-1523456846988-c7e5a8f9024c?q=80&amp;w=800&amp;auto=format&amp;fit=crop');" vid="59"></div>
+                <div class="gallery-meta" style="align-self: flex-end;" vid="60">
+                    <span vid="61">JOGAKBO</span>
+                </div>
+            </div>
+
+            <div class="gallery-item" vid="62">
+                <div class="gallery-meta" vid="63">
+                    <span vid="64">NO. 002</span>
+                    <span vid="65">1995</span>
+                </div>
+                <div class="gallery-img-wrapper" style="background-image: url('https://images.unsplash.com/photo-1623940250953-659f7df8025e?q=80&amp;w=800&amp;auto=format&amp;fit=crop');" vid="66"></div>
+                <div class="gallery-meta" style="align-self: flex-end;" vid="67">
+                    <span vid="68">RAMIE</span>
+                </div>
+            </div>
+
+            <div class="gallery-item" vid="69">
+                <div class="gallery-meta" vid="70">
+                    <span vid="71">NO. 003</span>
+                    <span vid="72">2004</span>
+                </div>
+                <div class="gallery-img-wrapper" style="background-image: url('https://images.unsplash.com/photo-1544265436-1e0e843f87b6?q=80&amp;w=800&amp;auto=format&amp;fit=crop');" vid="73"></div>
+                <div class="gallery-meta" style="align-self: flex-end;" vid="74">
+                    <span vid="75">SILK</span>
+                </div>
+            </div>
+        </section>
+
+        
+        <footer class="footer-grid" vid="76">
+            <div class="footer-hash" vid="77">
+                #
+            </div>
+            <div class="footer-main" vid="78">
+                <div class="big-number" vid="79">19</div>
+                <div class="big-number" vid="80">68</div>
+                <div class="pill-badge" style="position: absolute; bottom: 2rem; right: 2rem; background: white; z-index: 2;" vid="81">ESTABLISHED</div>
+            </div>
+            <div class="footer-links" vid="82">
+                <div class="link-group" vid="83">
+                    <div style="margin-bottom: 2rem;" vid="84">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="85"><circle cx="12" cy="12" r="10" vid="86"></circle><line x1="2" y1="12" x2="22" y2="12" vid="87"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" vid="88"></path></svg>
+                    </div>
+                    <a href="#" vid="89">Archive</a>
+                    <a href="#" vid="90">Exhibitions</a>
+                    <a href="#" vid="91">Inquiries</a>
+                </div>
+                
+                <div class="circle-stamp" vid="92">
+                    Hand<br vid="93">Made
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+
+</body></html>

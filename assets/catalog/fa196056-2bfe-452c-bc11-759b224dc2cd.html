@@ -1,0 +1,367 @@
+<html vid="0"><head vid="1">
+  <meta charset="UTF-8" vid="2">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+  
+  <script src="https://cdn.tailwindcss.com/3.4.17" vid="4"></script>
+  
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&amp;family=Rajdhani:wght@600;700&amp;display=swap" rel="stylesheet" vid="5">
+  <style vid="6">
+    :root{
+      
+      --bg:#0a0a0b;               
+      --panel:#161617;            
+      --panel-hi:#1b1b1d;         
+      --stroke:#2a2a2c;           
+      --muted:#8b8c90;            
+      --text:#e6e7ea;             
+      --accent:#e41e24;           
+      --accent-weak:#bb1a1e;      
+      --glow: 0 0 0.6rem rgba(228,30,36,0.35);
+      
+      --r:12px;                   
+      --radius:14px;              
+      --cap-h:0.72em;             
+    }
+    html, body { height:100%; }
+    body{
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .label{
+      font-family:'Rajdhani', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      letter-spacing:.06em; 
+      text-transform:uppercase;
+    }
+    .tile{
+      background: var(--panel);
+      border-radius: var(--radius);
+      box-shadow: inset 0 0 0 1px var(--stroke);
+    }
+    .tile:hover{ background: var(--panel-hi); }
+    .accent-num{ color: var(--accent); text-shadow: var(--glow); }
+    .dot-grid{
+      background:
+        radial-gradient(circle at 1px 1px, rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 8px 8px; 
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,.8), rgba(0,0,0,.2));
+    }
+    .knob-shadow{ box-shadow: 0 0 0 2px rgba(228,30,36,.45), 0 0 18px rgba(228,30,36,.35); }
+    .cap-ico{ height: var(--cap-h); width: auto; stroke-width:1.6; }
+    .truncate-1{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .hide-scroll::-webkit-scrollbar{ display:none; }
+  </style>
+
+  <style type="text/css">
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{border:0 solid #e5e7eb;box-sizing:border-box}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-tap-highlight-color:transparent}body{line-height:inherit;margin:0}hr{border-top-width:1px;color:inherit;height:0}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-size:1em;font-variation-settings:normal}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-collapse:collapse;border-color:inherit;text-indent:0}button,input,optgroup,select,textarea{color:inherit;font-family:inherit;font-feature-settings:inherit;font-size:100%;font-variation-settings:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{color:#9ca3af;opacity:1}input::placeholder,textarea::placeholder{color:#9ca3af;opacity:1}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{height:auto;max-width:100%}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.inset-y-0{bottom:0;top:0}.-top-\[6px\]{top:-6px}.bottom-0{bottom:0}.bottom-1{bottom:.25rem}.left-0{left:0}.left-2{left:.5rem}.right-0{right:0}.right-2{right:.5rem}.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.flex{display:flex}.grid{display:grid}.h-16{height:4rem}.h-3{height:.75rem}.h-5{height:1.25rem}.h-screen{height:100vh}.w-5{width:1.25rem}.w-screen{width:100vw}.flex-1{flex:1 1 0%}.grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.place-items-center{place-items:center}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-between{justify-content:space-between}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.25rem*var(--tw-space-y-reverse));margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.rounded-full{border-radius:9999px}.rounded-md{border-radius:.375rem}.border{border-width:1px}.border-r{border-right-width:1px}.border-\[\#2c2d31\]{--tw-border-opacity:1;border-color:rgb(44 45 49/var(--tw-border-opacity,1))}.border-\[\#333\]{--tw-border-opacity:1;border-color:rgb(51 51 51/var(--tw-border-opacity,1))}.border-\[var\(--accent\)\]{border-color:var(--accent)}.\!bg-transparent{background-color:transparent!important}.bg-\[\#222326\]{--tw-bg-opacity:1;background-color:rgb(34 35 38/var(--tw-bg-opacity,1))}.bg-\[var\(--accent\)\]{background-color:var(--accent)}.bg-\[var\(--bg\)\]{background-color:var(--bg)}.fill-none{fill:none}.stroke-\[var\(--muted\)\]{stroke:var(--muted)}.stroke-\[var\(--text\)\]{stroke:var(--text)}.stroke-\[1\.4\]{stroke-width:1.4}.p-3{padding:.75rem}.p-\[10px\]{padding:10px}.px-2{padding-left:.5rem;padding-right:.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-1{padding-bottom:.25rem;padding-top:.25rem}.py-2{padding-bottom:.5rem;padding-top:.5rem}.py-\[2px\]{padding-bottom:2px;padding-top:2px}.pb-2{padding-bottom:.5rem}.pb-24{padding-bottom:6rem}.pb-4{padding-bottom:1rem}.pt-4{padding-top:1rem}.text-right{text-align:right}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[12px\]{font-size:12px}.text-\[13px\]{font-size:13px}.text-\[18px\]{font-size:18px}.text-\[24px\]{font-size:24px}.text-\[28px\]{font-size:28px}.leading-none{line-height:1}.tracking-\[\.08em\]{letter-spacing:.08em}.text-\[var\(--muted\)\]{color:var(--muted)}.transition-all{transition-duration:.15s;transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1)}.duration-300{transition-duration:.3s}.hover\:border-\[var\(--accent\)\]:hover{border-color:var(--accent)}* {
+      -ms-overflow-style: none !important;
+      scrollbar-width: none !important;
+    }
+    
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+  </style></head>
+
+<body class="w-screen h-screen flex flex-col" vid="7">
+  
+
+  
+  <header class="px-5 pt-4 pb-2" vid="8">
+    <div class="flex items-center justify-between" vid="9">
+      <div class="label text-[13px] tracking-[.08em] text-[var(--muted)]" vid="10">H–01</div>
+      <div class="label text-[18px] tracking-[.08em]" vid="11">SENSOR HABITS</div>
+      <button id="settingsBtn" class="grid place-items-center tile !bg-transparent px-2 py-1 rounded-md" vid="12">
+        <svg viewBox="0 0 24 24" class="cap-ico stroke-[1.4] stroke-[var(--text)] fill-none" vid="13">
+          <path d="M12 8.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z" vid="14"></path>
+          <path d="M4 12h2M18 12h2M12 4v2M12 18v2M6.2 6.2l1.4 1.4M16.4 16.4l1.4 1.4M17.8 6.2l-1.4 1.4M6.2 17.8l1.4-1.4" vid="15"></path>
+        </svg>
+      </button>
+    </div>
+
+    
+    <div class="mt-3 tile p-[10px]" vid="16">
+      <div class="flex items-center justify-between" vid="17">
+        <span class="label text-[12px] text-[var(--muted)]" vid="18">Today</span>
+        <span id="dayPct" class="label text-[12px] text-[var(--muted)]" vid="19">0%</span>
+      </div>
+      <div class="mt-2 h-3 rounded-full bg-[#222326] relative overflow-hidden" vid="20">
+        <div id="dayBar" class="absolute inset-y-0 left-0 bg-[var(--accent)] transition-all duration-300" style="width:0%" vid="21"></div>
+        
+        <div class="absolute inset-0 grid grid-cols-12" vid="22">
+          <div class="border-r border-[#2c2d31]" vid="23"></div>
+          <div class="border-r border-[#2c2d31]" vid="24"></div>
+          <div class="border-r border-[#2c2d31]" vid="25"></div>
+          <div class="border-r border-[#2c2d31]" vid="26"></div>
+          <div class="border-r border-[#2c2d31]" vid="27"></div>
+          <div class="border-r border-[#2c2d31]" vid="28"></div>
+          <div class="border-r border-[#2c2d31]" vid="29"></div>
+          <div class="border-r border-[#2c2d31]" vid="30"></div>
+          <div class="border-r border-[#2c2d31]" vid="31"></div>
+          <div class="border-r border-[#2c2d31]" vid="32"></div>
+          <div class="border-r border-[#2c2d31]" vid="33"></div>
+          <div vid="34"></div>
+        </div>
+        
+        <div id="dayKnob" class="absolute -top-[6px] h-5 w-5 rounded-full bg-[var(--bg)] border border-[var(--accent)] knob-shadow transition-all duration-300" style="left:0%" vid="35"></div>
+      </div>
+      <div class="mt-1 flex items-center gap-2" vid="36">
+        <svg viewBox="0 0 24 24" class="cap-ico stroke-[var(--muted)] fill-none" vid="37"><circle cx="12" cy="12" r="4" vid="38"></circle><path d="M2 12h3M19 12h3M12 2v3M12 19v3M4.9 4.9l2.1 2.1M16.9 16.9l2.1 2.1M19.1 4.9l-2.1 2.1M4.9 19.1l2.1-2.1" vid="39"></path></svg>
+        <div class="label text-[11px] text-[var(--muted)]" vid="40">Complete 8 segments to seal the day</div>
+      </div>
+    </div>
+  </header>
+
+  
+  <main class="flex-1 px-5 pb-24 hide-scroll overflow-y-auto" vid="41">
+    
+    <section class="grid grid-cols-2 gap-3" vid="42">
+      
+      <div class="tile p-3" data-habit="" vid="43">
+        <div class="flex items-center justify-between" vid="44">
+          <div class="label text-[12px] text-[var(--muted)] truncate-1" vid="45">Hydrate</div>
+          <button class="toggle tile !bg-transparent px-2 py-[2px] rounded-md border border-[#333] hover:border-[var(--accent)]" vid="46">
+            <span class="label text-[11px]" vid="47">Mark</span>
+          </button>
+        </div>
+        <div class="mt-1 flex items-end justify-between" vid="48">
+          <div vid="49">
+            <div class="label text-[10px] text-[var(--muted)]" vid="50">Streak</div>
+            <div class="text-[28px] leading-none accent-num" vid="51"><span class="streak" vid="52">03</span>d</div>
+          </div>
+          <div class="text-right" vid="53">
+            <div class="label text-[10px] text-[var(--muted)]" vid="54">Today</div>
+            <div class="text-[24px] leading-none" vid="55"><span class="today" vid="56">0</span>/<span class="goal" vid="57">8</span></div>
+          </div>
+        </div>
+        <div class="mt-3 h-16 dot-grid rounded-md relative overflow-hidden" vid="58">
+          
+          <svg viewBox="0 0 200 64" class="absolute inset-0" vid="59">
+            <polyline points="0,48 20,56 40,44 60,40 80,30 100,34 120,18 140,22 160,14 180,10 200,8" fill="none" stroke="var(--accent-weak)" stroke-width="2" vid="60"></polyline>
+          </svg>
+          <div class="absolute left-2 bottom-1 label text-[10px] text-[var(--muted)]" vid="61">last 14 days</div>
+          <div class="absolute right-2 bottom-1 label text-[10px] text-[var(--muted)]" vid="62">goal: 8</div>
+        </div>
+      </div>
+
+      <div class="tile p-3" data-habit="" vid="63">
+        <div class="flex items-center justify-between" vid="64">
+          <div class="label text-[12px] text-[var(--muted)] truncate-1" vid="65">Meditate</div>
+          <button class="toggle tile !bg-transparent px-2 py-[2px] rounded-md border border-[#333] hover:border-[var(--accent)]" vid="66">
+            <span class="label text-[11px]" vid="67">Mark</span>
+          </button>
+        </div>
+        <div class="mt-1 flex items-end justify-between" vid="68">
+          <div vid="69">
+            <div class="label text-[10px] text-[var(--muted)]" vid="70">Streak</div>
+            <div class="text-[28px] leading-none accent-num" vid="71"><span class="streak" vid="72">12</span>d</div>
+          </div>
+          <div class="text-right" vid="73">
+            <div class="label text-[10px] text-[var(--muted)]" vid="74">Today</div>
+            <div class="text-[24px] leading-none" vid="75"><span class="today" vid="76">0</span>/<span class="goal" vid="77">1</span></div>
+          </div>
+        </div>
+        <div class="mt-3 h-16 dot-grid rounded-md relative overflow-hidden" vid="78">
+          <svg viewBox="0 0 200 64" class="absolute inset-0" vid="79">
+            <polyline points="0,62 20,50 40,58 60,44 80,32 100,38 120,26 140,12 160,16 180,8 200,14" fill="none" stroke="var(--accent-weak)" stroke-width="2" vid="80"></polyline>
+          </svg>
+          <div class="absolute left-2 bottom-1 label text-[10px] text-[var(--muted)]" vid="81">last 14 days</div>
+          <div class="absolute right-2 bottom-1 label text-[10px] text-[var(--muted)]" vid="82">goal: 1</div>
+        </div>
+      </div>
+
+      <div class="tile p-3" data-habit="" vid="83">
+        <div class="flex items-center justify-between" vid="84">
+          <div class="label text-[12px] text-[var(--muted)] truncate-1" vid="85">Read</div>
+          <button class="toggle tile !bg-transparent px-2 py-[2px] rounded-md border border-[#333] hover:border-[var(--accent)]" vid="86">
+            <span class="label text-[11px]" vid="87">Mark</span>
+          </button>
+        </div>
+        <div class="mt-1 flex items-end justify-between" vid="88">
+          <div vid="89">
+            <div class="label text-[10px] text-[var(--muted)]" vid="90">Streak</div>
+            <div class="text-[28px] leading-none accent-num" vid="91"><span class="streak" vid="92">05</span>d</div>
+          </div>
+          <div class="text-right" vid="93">
+            <div class="label text-[10px] text-[var(--muted)]" vid="94">Today</div>
+            <div class="text-[24px] leading-none" vid="95"><span class="today" vid="96">0</span>/<span class="goal" vid="97">2</span></div>
+          </div>
+        </div>
+        <div class="mt-3 h-16 dot-grid rounded-md relative overflow-hidden" vid="98">
+          <svg viewBox="0 0 200 64" class="absolute inset-0" vid="99">
+            <polyline points="0,40 20,42 40,38 60,36 80,30 100,28 120,24 140,22 160,20 180,18 200,12" fill="none" stroke="var(--accent-weak)" stroke-width="2" vid="100"></polyline>
+          </svg>
+          <div class="absolute left-2 bottom-1 label text-[10px] text-[var(--muted)]" vid="101">last 14 days</div>
+          <div class="absolute right-2 bottom-1 label text-[10px] text-[var(--muted)]" vid="102">goal: 2</div>
+        </div>
+      </div>
+
+      <div class="tile p-3" data-habit="" vid="103">
+        <div class="flex items-center justify-between" vid="104">
+          <div class="label text-[12px] text-[var(--muted)] truncate-1" vid="105">Workout</div>
+          <button class="toggle tile !bg-transparent px-2 py-[2px] rounded-md border border-[#333] hover:border-[var(--accent)]" vid="106">
+            <span class="label text-[11px]" vid="107">Mark</span>
+          </button>
+        </div>
+        <div class="mt-1 flex items-end justify-between" vid="108">
+          <div vid="109">
+            <div class="label text-[10px] text-[var(--muted)]" vid="110">Streak</div>
+            <div class="text-[28px] leading-none accent-num" vid="111"><span class="streak" vid="112">21</span>d</div>
+          </div>
+          <div class="text-right" vid="113">
+            <div class="label text-[10px] text-[var(--muted)]" vid="114">Today</div>
+            <div class="text-[24px] leading-none" vid="115"><span class="today" vid="116">0</span>/<span class="goal" vid="117">1</span></div>
+          </div>
+        </div>
+        <div class="mt-3 h-16 dot-grid rounded-md relative overflow-hidden" vid="118">
+          <svg viewBox="0 0 200 64" class="absolute inset-0" vid="119">
+            <polyline points="0,56 20,54 40,50 60,42 80,44 100,36 120,28 140,20 160,14 180,20 200,16" fill="none" stroke="var(--accent-weak)" stroke-width="2" vid="120"></polyline>
+          </svg>
+          <div class="absolute left-2 bottom-1 label text-[10px] text-[var(--muted)]" vid="121">last 14 days</div>
+          <div class="absolute right-2 bottom-1 label text-[10px] text-[var(--muted)]" vid="122">goal: 1</div>
+        </div>
+      </div>
+
+      <div class="tile p-3" data-habit="" vid="123">
+        <div class="flex items-center justify-between" vid="124">
+          <div class="label text-[12px] text-[var(--muted)] truncate-1" vid="125">Practice language</div>
+          <button class="toggle tile !bg-transparent px-2 py-[2px] rounded-md border border-[#333] hover:border-[var(--accent)]" vid="126">
+            <span class="label text-[11px]" vid="127">Mark</span>
+          </button>
+        </div>
+        <div class="mt-1 flex items-end justify-between" vid="128">
+          <div vid="129">
+            <div class="label text-[10px] text-[var(--muted)]" vid="130">Streak</div>
+            <div class="text-[28px] leading-none accent-num" vid="131"><span class="streak" vid="132">09</span>d</div>
+          </div>
+          <div class="text-right" vid="133">
+            <div class="label text-[10px] text-[var(--muted)]" vid="134">Today</div>
+            <div class="text-[24px] leading-none" vid="135"><span class="today" vid="136">0</span>/<span class="goal" vid="137">3</span></div>
+          </div>
+        </div>
+        <div class="mt-3 h-16 dot-grid rounded-md relative overflow-hidden" vid="138">
+          <svg viewBox="0 0 200 64" class="absolute inset-0" vid="139">
+            <polyline points="0,20 20,24 40,22 60,26 80,28 100,30 120,34 140,40 160,48 180,46 200,42" fill="none" stroke="var(--accent-weak)" stroke-width="2" vid="140"></polyline>
+          </svg>
+          <div class="absolute left-2 bottom-1 label text-[10px] text-[var(--muted)]" vid="141">last 14 days</div>
+          <div class="absolute right-2 bottom-1 label text-[10px] text-[var(--muted)]" vid="142">goal: 3</div>
+        </div>
+      </div>
+
+      <div class="tile p-3" data-habit="" vid="143">
+        <div class="flex items-center justify-between" vid="144">
+          <div class="label text-[12px] text-[var(--muted)] truncate-1" vid="145">Sleep by 23:00</div>
+          <button class="toggle tile !bg-transparent px-2 py-[2px] rounded-md border border-[#333] hover:border-[var(--accent)]" vid="146">
+            <span class="label text-[11px]" vid="147">Mark</span>
+          </button>
+        </div>
+        <div class="mt-1 flex items-end justify-between" vid="148">
+          <div vid="149">
+            <div class="label text-[10px] text-[var(--muted)]" vid="150">Streak</div>
+            <div class="text-[28px] leading-none accent-num" vid="151"><span class="streak" vid="152">04</span>d</div>
+          </div>
+          <div class="text-right" vid="153">
+            <div class="label text-[10px] text-[var(--muted)]" vid="154">Today</div>
+            <div class="text-[24px] leading-none" vid="155"><span class="today" vid="156">0</span>/<span class="goal" vid="157">1</span></div>
+          </div>
+        </div>
+        <div class="mt-3 h-16 dot-grid rounded-md relative overflow-hidden" vid="158">
+          <svg viewBox="0 0 200 64" class="absolute inset-0" vid="159">
+            <polyline points="0,14 20,18 40,12 60,16 80,20 100,14 120,10 140,8 160,12 180,16 200,10" fill="none" stroke="var(--accent-weak)" stroke-width="2" vid="160"></polyline>
+          </svg>
+          <div class="absolute left-2 bottom-1 label text-[10px] text-[var(--muted)]" vid="161">last 14 days</div>
+          <div class="absolute right-2 bottom-1 label text-[10px] text-[var(--muted)]" vid="162">goal: 1</div>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="mt-3 tile p-3" vid="163">
+      <div class="flex items-center justify-between" vid="164">
+        <div class="label text-[12px] text-[var(--muted)]" vid="165">Log</div>
+        <button id="addNote" class="label text-[11px] px-2 py-[2px] rounded-md border border-[#333] hover:border-[var(--accent)]" vid="166">Add</button>
+      </div>
+      <div id="notes" class="mt-2 space-y-1" vid="167">
+        <div class="label text-[11px] text-[var(--muted)]" vid="168">No notes yet</div>
+      </div>
+    </section>
+  </main>
+
+  
+  <footer class="fixed left-0 right-0 bottom-0 px-5 pb-4" vid="169">
+    <div class="tile px-3 py-2 flex items-center justify-between" vid="170">
+      <div class="flex items-center gap-2" vid="171">
+        <svg viewBox="0 0 24 24" class="cap-ico stroke-[var(--muted)] fill-none" vid="172">
+          <path d="M4 12h16M12 4v16" vid="173"></path>
+        </svg>
+        <span class="label text-[12px] text-[var(--muted)]" vid="174">Last sync</span>
+        <span id="lastSync" class="label text-[12px]" vid="175">– – : – –</span>
+      </div>
+      <div class="flex items-center gap-3" vid="176">
+        <div class="label text-[12px] text-[var(--muted)]" vid="177">7 days</div>
+        <svg viewBox="0 0 24 24" class="cap-ico stroke-[var(--muted)] fill-none" vid="178">
+          <circle cx="12" cy="12" r="9" vid="179"></circle>
+          <path d="M12 7v6l4 2" vid="180"></path>
+        </svg>
+      </div>
+    </div>
+  </footer>
+
+  <script vid="181">
+    
+    const habits = document.querySelectorAll('[data-habit]');
+    const lastSync = document.getElementById('lastSync');
+    const dayPct = document.getElementById('dayPct');
+    const dayBar = document.getElementById('dayBar');
+    const dayKnob = document.getElementById('dayKnob');
+
+    function updateDayProgress(){
+      const totals = [...habits].reduce((acc, tile)=>{
+        const today = parseInt(tile.querySelector('.today').textContent,10);
+        const goal = parseInt(tile.querySelector('.goal').textContent,10);
+        return [acc[0]+today, acc[1]+goal];
+      }, [0,0]);
+      const pct = totals[1] ? Math.min(100, Math.round((totals[0]/totals[1])*100)) : 0;
+      dayPct.textContent = pct + '%';
+      dayBar.style.width = pct + '%';
+      dayKnob.style.left = `calc(${pct}% - 10px)`; 
+    }
+
+    function pad2(n){ return String(n).padStart(2,'0'); }
+
+    habits.forEach(tile=>{
+      const btn = tile.querySelector('.toggle');
+      btn.addEventListener('click', ()=>{
+        const todayEl = tile.querySelector('.today');
+        const goal = parseInt(tile.querySelector('.goal').textContent,10);
+        let v = parseInt(todayEl.textContent,10);
+        v = (v + 1) > goal ? 0 : v + 1;
+        todayEl.textContent = v;
+
+        
+        if(v === goal){
+          const sEl = tile.querySelector('.streak');
+          let s = parseInt(sEl.textContent,10);
+          sEl.textContent = pad2(s + 1);
+        }
+
+        
+        tile.style.boxShadow = "inset 0 0 0 1px var(--accent)";
+        setTimeout(()=> tile.style.boxShadow = "inset 0 0 0 1px var(--stroke)", 300);
+
+        
+        const d = new Date();
+        lastSync.textContent = `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+        updateDayProgress();
+      });
+    });
+
+    
+    const d = new Date();
+    lastSync.textContent = `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+    updateDayProgress();
+  </script>
+
+</body></html>

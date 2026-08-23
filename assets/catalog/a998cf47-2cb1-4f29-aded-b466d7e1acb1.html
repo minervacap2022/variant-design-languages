@@ -1,0 +1,433 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">Handshake Protocol</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=VT323&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        :root {
+            
+            --lcd-bg: #8FA876; 
+            
+            --lcd-ink: #0F120D; 
+            --lcd-dim: rgba(15, 18, 13, 0.2);
+            --pixel-size: 4px;
+            --grid-unit: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--lcd-bg);
+            color: var(--lcd-ink);
+            font-family: 'VT323', monospace;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+        }
+
+        
+        h1, h2, h3, p {
+            margin: 0;
+            line-height: 1.1;
+            text-transform: uppercase;
+        }
+
+        .pixel-text-lg {
+            font-size: 3rem;
+            letter-spacing: -1px;
+        }
+
+        .pixel-text-md {
+            font-size: 1.5rem;
+            letter-spacing: 0px;
+        }
+
+        .pixel-text-sm {
+            font-size: 1.1rem;
+        }
+
+        
+        header {
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 2px solid var(--lcd-ink);
+            height: 80px;
+            z-index: 10;
+            background: var(--lcd-bg);
+        }
+
+        main {
+            flex: 1;
+            overflow-y: auto;
+            position: relative;
+            padding: 0 0 80px 0; 
+        }
+
+        .content-block {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        
+        .dither-zone {
+            width: 100%;
+            height: 200px;
+            display: grid;
+            grid-template-columns: repeat(20, 1fr);
+            grid-template-rows: repeat(10, 1fr);
+            gap: 1px;
+            margin-bottom: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pixel-cell {
+            background-color: var(--lcd-ink);
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.4s steps(4);
+        }
+
+        
+        
+        
+        .lcd-card {
+            border: 2px solid var(--lcd-ink);
+            padding: 1rem;
+            position: relative;
+            background: rgba(143, 168, 118, 0.5); 
+            box-shadow: 4px 4px 0px var(--lcd-ink);
+            transition: transform 0.1s;
+        }
+
+        .lcd-card:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px var(--lcd-ink);
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .input-field {
+            background: transparent;
+            border: 2px solid var(--lcd-ink);
+            font-family: 'VT323', monospace;
+            font-size: 1.5rem;
+            color: var(--lcd-ink);
+            padding: 0.5rem;
+            outline: none;
+            border-radius: 0;
+            appearance: none;
+        }
+
+        .input-field:focus {
+            background: var(--lcd-ink);
+            color: var(--lcd-bg);
+        }
+
+        .btn-primary {
+            background: var(--lcd-ink);
+            color: var(--lcd-bg);
+            border: none;
+            padding: 1rem;
+            font-family: 'VT323', monospace;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary:hover {
+            
+            background: transparent;
+            color: var(--lcd-ink);
+            border: 2px solid var(--lcd-ink);
+            
+            padding: calc(1rem - 2px);
+        }
+        
+        
+        .connection-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.2rem;
+            margin-top: 0.5rem;
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            background: var(--lcd-ink);
+            animation: blink 1s steps(2) infinite;
+        }
+
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--lcd-bg);
+            border-top: 2px solid var(--lcd-ink);
+            display: flex;
+            height: 60px;
+            z-index: 100;
+        }
+
+        .nav-item {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.4rem;
+            border-right: 2px solid var(--lcd-ink);
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .nav-item:last-child {
+            border-right: none;
+        }
+
+        .nav-item.active {
+            background: var(--lcd-ink);
+            color: var(--lcd-bg);
+        }
+
+        
+        .scanline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                transparent 50%,
+                rgba(0, 0, 0, 0.05) 50%
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        
+        .loader-track {
+            display: flex;
+            gap: 4px;
+            margin-top: 10px;
+        }
+        .loader-bit {
+            width: 12px;
+            height: 12px;
+            border: 2px solid var(--lcd-ink);
+        }
+        .loader-bit.filled {
+            background: var(--lcd-ink);
+        }
+
+        
+        .ticker-wrap {
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+            border-bottom: 2px solid var(--lcd-ink);
+            padding: 4px 0;
+            background: var(--lcd-ink);
+            color: var(--lcd-bg);
+        }
+        
+        .ticker {
+            display: inline-block;
+            animation: ticker 20s linear infinite;
+            font-size: 1.2rem;
+        }
+
+        @keyframes ticker {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+    </style>
+</head>
+<body vid="9">
+
+    <div class="scanline" vid="10"></div>
+
+    <header vid="11">
+        <div style="display: flex; flex-direction: column;" vid="12">
+            <span class="pixel-text-sm" vid="13">PROTOCOL:</span>
+            <span class="pixel-text-lg" style="line-height: 0.8;" vid="14">V-LINK</span>
+        </div>
+        <div style="text-align: right;" vid="15">
+            <span class="pixel-text-sm" vid="16">NET: 4G</span><br vid="17">
+            <span class="pixel-text-sm" vid="18">BAT: 89%</span>
+        </div>
+    </header>
+
+    <div class="ticker-wrap" vid="19">
+        <div class="ticker" vid="20">
+            ESTABLISHING SECURE HANDSHAKE // ENCRYPTING PACKETS // NODE VERIFIED // WAITING FOR PEER // SYNCING 
+        </div>
+    </div>
+
+    <main vid="21">
+        <div class="content-block" vid="22">
+            
+            
+            <div class="lcd-card" vid="23">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;" vid="24">
+                    <h2 class="pixel-text-md" vid="25">SIGNAL TOPOLOGY</h2>
+                    <div class="status-dot" vid="26"></div>
+                </div>
+                
+                
+                <div class="dither-zone" id="pixelGrid" vid="27">
+                    
+                </div>
+                
+                <div style="display: flex; justify-content: space-between;" vid="28">
+                    <span class="pixel-text-sm" vid="29">PACKETS: 402</span>
+                    <span class="pixel-text-sm" vid="30">LOSS: 0%</span>
+                </div>
+            </div>
+
+            
+            <div class="input-group" vid="31">
+                <label class="pixel-text-md" vid="32">TARGET NODE ID</label>
+                <input type="text" class="input-field" placeholder="XXX-XXX-XXX" value="84-99-12" vid="33">
+            </div>
+
+            <div class="input-group" vid="34">
+                <label class="pixel-text-md" vid="35">ENCRYPTION KEY</label>
+                <input type="password" class="input-field" value="PASSWORD" vid="36">
+            </div>
+
+            
+            <div style="margin-top: 1rem;" vid="37">
+                <label class="pixel-text-sm" vid="38">BUFFERING STREAM</label>
+                <div class="loader-track" id="loader" vid="39">
+                    <div class="loader-bit filled" vid="40"></div>
+                    <div class="loader-bit filled" vid="41"></div>
+                    <div class="loader-bit filled" vid="42"></div>
+                    <div class="loader-bit" vid="43"></div>
+                    <div class="loader-bit" vid="44"></div>
+                    <div class="loader-bit" vid="45"></div>
+                    <div class="loader-bit" vid="46"></div>
+                    <div class="loader-bit" vid="47"></div>
+                </div>
+            </div>
+
+            <button class="btn-primary" style="margin-top: 1rem;" onclick="initiateHandshake()" vid="48">
+                INITIATE SYNC
+            </button>
+
+            
+            <div class="lcd-card" style="border: none; padding: 0; box-shadow: none; background: transparent;" vid="49">
+                <h3 class="pixel-text-md" style="margin-bottom: 0.5rem; text-decoration: underline;" vid="50">SYSTEM LOG</h3>
+                <div style="font-size: 0.9rem; opacity: 0.8; display: flex; flex-direction: column; gap: 4px;" vid="51">
+                    <span vid="52">&gt; 10:42:01 request_sent</span>
+                    <span vid="53">&gt; 10:42:03 ack_received</span>
+                    <span vid="54">&gt; 10:42:05 handshake_pending...</span>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <nav class="bottom-nav" vid="55">
+        <div class="nav-item active" vid="56">DIAL</div>
+        <div class="nav-item" vid="57">LOGS</div>
+        <div class="nav-item" vid="58">CONF</div>
+    </nav>
+
+    <script vid="59">
+        
+        
+        const grid = document.getElementById('pixelGrid');
+        const cols = 20;
+        const rows = 10;
+        
+        for (let i = 0; i < cols * rows; i++) {
+            const cell = document.createElement('div');
+            cell.classList.add('pixel-cell');
+            grid.appendChild(cell);
+        }
+
+        function animateGrid() {
+            const cells = document.querySelectorAll('.pixel-cell');
+            cells.forEach(cell => {
+                
+                if (Math.random() > 0.7) {
+                    cell.style.opacity = Math.random() > 0.5 ? '1' : '0';
+                }
+            });
+        }
+
+        
+        setInterval(animateGrid, 200);
+
+        
+        const loaderBits = document.querySelectorAll('.loader-bit');
+        let loaderIndex = 3;
+        
+        setInterval(() => {
+            loaderBits.forEach(bit => bit.classList.remove('filled'));
+            loaderIndex = (loaderIndex + 1) % (loaderBits.length + 1);
+            
+            for(let i=0; i<loaderIndex; i++) {
+                if(loaderBits[i]) loaderBits[i].classList.add('filled');
+            }
+        }, 300);
+
+        
+        function initiateHandshake() {
+            const btn = document.querySelector('.btn-primary');
+            const originalText = btn.innerText;
+            btn.innerText = "CONNECTING...";
+            
+            
+            document.body.style.backgroundColor = "var(--lcd-ink)";
+            setTimeout(() => {
+                document.body.style.backgroundColor = "var(--lcd-bg)";
+            }, 50);
+
+            setTimeout(() => {
+                btn.innerText = "LINK ESTABLISHED";
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                }, 2000);
+            }, 1500);
+        }
+    </script>
+
+</body></html>

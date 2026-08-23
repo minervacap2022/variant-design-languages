@@ -1,0 +1,238 @@
+<html vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    
+    <style vid="5">
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f8f8f8;
+            height: 100vh;
+            width: 100%;
+            margin: 0;
+        }
+        
+        .zero-font {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-variant-numeric: slashed-zero;
+        }
+        
+        .progress-bar {
+            height: 4px;
+            background-color: #e0e0e0;
+            border-radius: 2px;
+            position: relative;
+        }
+        
+        .progress-indicator {
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            background-color: white;
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .card {
+            border-radius: 24px;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+        
+        .dark-card {
+            border-radius: 24px;
+            background-color: #1c1c1e;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .time-pill {
+            background-color: rgba(52, 199, 89, 0.15);
+            border-radius: 16px;
+            padding: 4px 8px;
+            color: #34c759;
+            font-weight: 500;
+        }
+    </style>
+
+  <style type="text/css">
+/*! tailwindcss v4.1.11 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-rotate-x:initial;--tw-rotate-y:initial;--tw-rotate-z:initial;--tw-skew-x:initial;--tw-skew-y:initial;--tw-font-weight:initial}}}@layer theme{:root,:host{--font-sans:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--color-gray-400:oklch(70.7% .022 261.325);--color-gray-500:oklch(55.1% .027 264.364);--color-gray-700:oklch(37.3% .034 259.733);--color-gray-800:oklch(27.8% .033 256.848);--color-black:#000;--color-white:#fff;--spacing:.25rem;--text-xs:.75rem;--text-xs--line-height:calc(1/.75);--text-4xl:2.25rem;--text-4xl--line-height:calc(2.5/2.25);--font-weight-bold:700;--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring{outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab,currentcolor 50%,transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.mt-2{margin-top:calc(var(--spacing)*2)}.mt-4{margin-top:calc(var(--spacing)*4)}.mr-2{margin-right:calc(var(--spacing)*2)}.mb-2{margin-bottom:calc(var(--spacing)*2)}.mb-6{margin-bottom:calc(var(--spacing)*6)}.mb-8{margin-bottom:calc(var(--spacing)*8)}.flex{display:flex}.grid{display:grid}.inline-block{display:inline-block}.h-4{height:calc(var(--spacing)*4)}.h-8{height:calc(var(--spacing)*8)}.h-full{height:100%}.w-4{width:calc(var(--spacing)*4)}.w-8{width:calc(var(--spacing)*8)}.w-full{width:100%}.transform{transform:var(--tw-rotate-x,)var(--tw-rotate-y,)var(--tw-rotate-z,)var(--tw-skew-x,)var(--tw-skew-y,)}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.items-center{align-items:center}.items-start{align-items:flex-start}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.gap-4{gap:calc(var(--spacing)*4)}.rounded-full{border-radius:3.40282e38px}.bg-black{background-color:var(--color-black)}.bg-gray-700{background-color:var(--color-gray-700)}.bg-gray-800{background-color:var(--color-gray-800)}.p-4{padding:calc(var(--spacing)*4)}.text-4xl{font-size:var(--text-4xl);line-height:var(--tw-leading,var(--text-4xl--line-height))}.text-xs{font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height))}.font-bold{--tw-font-weight:var(--font-weight-bold);font-weight:var(--font-weight-bold)}.text-gray-400{color:var(--color-gray-400)}.text-gray-500{color:var(--color-gray-500)}.text-white{color:var(--color-white)}}@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}
+  </style></head>
+<body class="w-full h-full" vid="6">
+    <div class="w-full h-full p-4 flex flex-col" vid="7">
+        <!-- Header with navigation dots -->
+        <div class="flex items-center mb-8 mt-2" vid="8">
+            <div class="w-8 h-8 bg-black rounded-full flex items-center justify-center mr-2" vid="9">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="10">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z" vid="11"></path>
+                </svg>
+            </div>
+            <div class="w-8 h-8 bg-black rounded-full flex items-center justify-center mr-2" vid="12">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="13">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" vid="14"></path>
+                </svg>
+            </div>
+            <div class="w-8 h-8 bg-black rounded-full flex items-center justify-center" vid="15">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="16">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" vid="17"></path>
+                </svg>
+            </div>
+        </div>
+        
+        <!-- Workout Cards Grid -->
+        <div class="grid grid-cols-2 gap-4" vid="18">
+            <!-- Morning Run Card -->
+            <div class="card p-4" vid="19">
+                <div class="flex justify-between items-start mb-2" vid="20">
+                    <div vid="21">
+                        <h3 class="text-gray-500 text-xs" vid="22">Morning Run</h3>
+                        <p class="text-xs text-gray-400" vid="23">Today</p>
+                    </div>
+                    <button class="text-gray-400" vid="24">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="25">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" vid="26"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <div class="progress-bar mt-4 mb-6" vid="27">
+                    <div class="progress-indicator" style="left: 30%" vid="28"></div>
+                </div>
+                
+                <div class="mt-4" vid="29">
+                    <div class="text-gray-400 text-xs" vid="30">Distance</div>
+                    <div class="zero-font text-4xl font-bold" vid="31">05:30</div>
+                    <div class="time-pill text-xs mt-2 inline-block" vid="32">+2.5km</div>
+                </div>
+            </div>
+            
+            <!-- Evening Workout Card -->
+            <div class="dark-card p-4" vid="33">
+                <div class="flex justify-between items-start mb-2" vid="34">
+                    <div vid="35">
+                        <h3 class="text-gray-400 text-xs" vid="36">Evening Workout</h3>
+                        <p class="text-xs text-gray-500" vid="37">Today</p>
+                    </div>
+                    <button class="text-gray-500" vid="38">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="39">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" vid="40"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <div class="progress-bar mt-4 mb-6 bg-gray-800" vid="41">
+                    <div class="progress-indicator bg-gray-700" style="left: 65%" vid="42"></div>
+                </div>
+                
+                <div class="mt-4" vid="43">
+                    <div class="text-gray-500 text-xs" vid="44">Duration</div>
+                    <div class="zero-font text-4xl font-bold text-white" vid="45">09:30</div>
+                </div>
+            </div>
+            
+            <!-- Cycling Card -->
+            <div class="card p-4" vid="46">
+                <div class="flex justify-between items-start mb-2" vid="47">
+                    <div vid="48">
+                        <h3 class="text-gray-500 text-xs" vid="49">Cycling</h3>
+                        <p class="text-xs text-gray-400" vid="50">Yesterday</p>
+                    </div>
+                    <button class="text-gray-400" vid="51">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="52">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" vid="53"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <div class="progress-bar mt-4 mb-6" vid="54">
+                    <div class="progress-indicator" style="left: 80%" vid="55"></div>
+                </div>
+                
+                <div class="mt-4" vid="56">
+                    <div class="text-gray-400 text-xs" vid="57">Distance</div>
+                    <div class="zero-font text-4xl font-bold" vid="58">08:30</div>
+                    <div class="time-pill text-xs mt-2 inline-block" vid="59">+11km</div>
+                </div>
+            </div>
+            
+            <!-- Strength Training Card -->
+            <div class="card p-4" vid="60">
+                <div class="flex justify-between items-start mb-2" vid="61">
+                    <div vid="62">
+                        <h3 class="text-gray-500 text-xs" vid="63">Strength</h3>
+                        <p class="text-xs text-gray-400" vid="64">Yesterday</p>
+                    </div>
+                    <button class="text-gray-400" vid="65">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="66">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" vid="67"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <div class="progress-bar mt-4 mb-6" vid="68">
+                    <div class="progress-indicator" style="left: 45%" vid="69"></div>
+                </div>
+                
+                <div class="mt-4" vid="70">
+                    <div class="text-gray-400 text-xs" vid="71">Duration</div>
+                    <div class="zero-font text-4xl font-bold" vid="72">07:30</div>
+                    <div class="time-pill text-xs mt-2 inline-block" vid="73">+10min</div>
+                </div>
+            </div>
+            
+            <!-- Swimming Card -->
+            <div class="card p-4" vid="74">
+                <div class="flex justify-between items-start mb-2" vid="75">
+                    <div vid="76">
+                        <h3 class="text-gray-500 text-xs" vid="77">Swimming</h3>
+                        <p class="text-xs text-gray-400" vid="78">Oct 19</p>
+                    </div>
+                    <button class="text-gray-400" vid="79">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="80">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" vid="81"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <div class="progress-bar mt-4 mb-6" vid="82">
+                    <div class="progress-indicator" style="left: 60%" vid="83"></div>
+                </div>
+                
+                <div class="mt-4" vid="84">
+                    <div class="text-gray-400 text-xs" vid="85">Distance</div>
+                    <div class="zero-font text-4xl font-bold" vid="86">11:30</div>
+                    <div class="time-pill text-xs mt-2 inline-block" vid="87">+14 laps</div>
+                </div>
+            </div>
+            
+            <!-- Yoga Card -->
+            <div class="card p-4" vid="88">
+                <div class="flex justify-between items-start mb-2" vid="89">
+                    <div vid="90">
+                        <h3 class="text-gray-500 text-xs" vid="91">Yoga</h3>
+                        <p class="text-xs text-gray-400" vid="92">Oct 19</p>
+                    </div>
+                    <button class="text-gray-400" vid="93">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="94">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" vid="95"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <div class="progress-bar mt-4 mb-6" vid="96">
+                    <div class="progress-indicator" style="left: 25%" vid="97"></div>
+                </div>
+                
+                <div class="mt-4" vid="98">
+                    <div class="text-gray-400 text-xs" vid="99">Duration</div>
+                    <div class="zero-font text-4xl font-bold" vid="100">07:30</div>
+                    <div class="time-pill text-xs mt-2 inline-block" vid="101">+10min</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body></html>

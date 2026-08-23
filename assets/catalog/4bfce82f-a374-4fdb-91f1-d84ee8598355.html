@@ -1,0 +1,399 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Interactive Voxel Space</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&amp;family=Silkscreen&amp;display=swap" rel="stylesheet" vid="7">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" vid="8"></script>
+    <style vid="9">
+        :root {
+            --bg-color: #F5F4EF;
+            --text-color: #111111;
+            --block-bg: #EAEAE4;
+            --pill-purple: #EAE1F8;
+            --pill-pink: #FAD5F1;
+            --highlight-yellow: #FBEE8E;
+            
+            --font-sans: 'Space Grotesk', sans-serif;
+            --font-pixel: 'Silkscreen', cursive;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: crosshair;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-sans);
+            overflow: hidden; 
+            height: 100vh;
+            width: 100vw;
+            position: relative;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        
+        #canvas-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1; 
+            pointer-events: auto; 
+        }
+
+        
+        .ui-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            pointer-events: none; 
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 2rem;
+        }
+
+        
+        .edge-nav {
+            pointer-events: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            width: 100%;
+        }
+
+        .edge-nav.bottom {
+            align-items: flex-end;
+        }
+
+        .logo-block {
+            background: var(--text-color);
+            color: var(--bg-color);
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+            font-size: 0.85rem;
+            border-radius: 4px;
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 2rem;
+            background: rgba(245, 244, 239, 0.8);
+            backdrop-filter: blur(4px);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        .main-nav a, .meta-text, .action-text {
+            text-decoration: none;
+            color: var(--text-color);
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 500;
+        }
+
+        .main-nav a:hover {
+            opacity: 0.6;
+        }
+
+        .action-text {
+            background: rgba(245, 244, 239, 0.8);
+            backdrop-filter: blur(4px);
+            padding: 0.5rem;
+        }
+
+        .contact-block {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            pointer-events: auto;
+        }
+
+        .say-hi {
+            background-color: var(--highlight-yellow);
+            padding: 0.25rem 0.5rem;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+        }
+
+        .email-link {
+            font-size: 0.75rem;
+            text-decoration: none;
+            color: var(--text-color);
+        }
+
+        
+        .hero-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -40%); 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            width: 100%;
+            pointer-events: none; 
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .row-2 {
+            margin-top: -1rem; 
+        }
+
+        
+        .pill {
+            font-family: var(--font-sans);
+            font-size: 2.2rem;
+            font-weight: 400;
+            padding: 0.3rem 1.5rem 0.5rem 1.5rem;
+            border-radius: 50px;
+            line-height: 1;
+            letter-spacing: -0.02em;
+            display: inline-block;
+        }
+
+        .pill.purple { background-color: var(--pill-purple); }
+        .pill.pink { background-color: var(--pill-pink); }
+
+        
+        .pixel-block {
+            font-family: var(--font-pixel);
+            font-size: 5.5rem;
+            line-height: 0.9;
+            background-color: var(--block-bg);
+            padding: 0.5rem 1rem;
+            display: inline-block;
+            text-transform: capitalize;
+            
+            text-shadow: 1px 1px 0px rgba(0,0,0,0.1);
+        }
+
+        
+        .pixel-block sup {
+            font-size: 2.5rem;
+            vertical-align: super;
+            line-height: 0;
+        }
+
+        
+        @media (max-width: 900px) {
+            .pixel-block { font-size: 4rem; }
+            .pill { font-size: 1.8rem; }
+            .main-nav { gap: 1rem; }
+        }
+
+        @media (max-width: 600px) {
+            .pixel-block { font-size: 2.5rem; padding: 0.5rem; }
+            .pill { font-size: 1.2rem; padding: 0.3rem 1rem; }
+            .row { gap: 0.5rem; }
+            .row-2 { margin-top: -0.5rem; }
+            .main-nav { display: none; } 
+            .ui-layer { padding: 1rem; }
+        }
+    </style>
+</head>
+<body vid="10">
+
+    <div id="canvas-container" vid="11"></div>
+
+    <div class="ui-layer" vid="12">
+        <div class="edge-nav top" vid="13">
+            <div class="logo-block" vid="14">S:</div>
+            <nav class="main-nav" vid="15">
+                <a href="#" vid="16">System</a>
+                <a href="#" vid="17">Modules</a>
+                <a href="#" vid="18">Archive</a>
+                <a href="#" vid="19">Index</a>
+            </nav>
+            <div class="action-text" vid="20">Drag / Rotate Scene</div>
+        </div>
+
+        <div class="hero-center" vid="21">
+            <div class="row row-1" vid="22">
+                <span class="pill purple" vid="23">The</span>
+                <span class="pixel-block" vid="24">Interactive</span>
+            </div>
+            <div class="row row-2" vid="25">
+                <span class="pixel-block" vid="26">Voxel<sup vid="27">®</sup></span>
+                <span class="pixel-block" vid="28">Space</span>
+                <span class="pill pink" vid="29">Array</span>
+            </div>
+        </div>
+
+        <div class="edge-nav bottom" vid="30">
+            <div class="meta-text" vid="31">Render Engine V.02</div>
+            <div class="contact-block" vid="32">
+                <span class="say-hi" vid="33">Init</span>
+                <a href="#" class="email-link" vid="34">system@voxel.co</a>
+            </div>
+        </div>
+    </div>
+
+    <script vid="35">
+        
+        const container = document.getElementById('canvas-container');
+        
+        const scene = new THREE.Scene();
+        
+        scene.background = new THREE.Color('#F5F4EF');
+        
+        scene.fog = new THREE.FogExp2('#F5F4EF', 0.015);
+
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.z = 25;
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); 
+        
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        container.appendChild(renderer.domElement);
+
+        
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+        scene.add(ambientLight);
+
+        const dirLight = new THREE.DirectionalLight(0xffffff, 0.8);
+        dirLight.position.set(10, 20, 10);
+        dirLight.castShadow = true;
+        dirLight.shadow.mapSize.width = 1024;
+        dirLight.shadow.mapSize.height = 1024;
+        scene.add(dirLight);
+
+        const fillLight = new THREE.DirectionalLight(0xebe5df, 0.4);
+        fillLight.position.set(-10, 0, -10);
+        scene.add(fillLight);
+
+        
+        const voxelGroup = new THREE.Group();
+        scene.add(voxelGroup);
+
+        
+        
+        const geometry = new THREE.BoxGeometry(1, 1, 1);
+        
+        
+        const materials = [
+            new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.2, metalness: 0.1 }),
+            new THREE.MeshStandardMaterial({ color: 0xf0f0f0, roughness: 0.3, metalness: 0.05 }),
+            new THREE.MeshStandardMaterial({ color: 0xe8e8e8, roughness: 0.1, metalness: 0.2 })
+        ];
+
+        
+        const cubeCount = 60;
+        const spread = 6;
+
+        for (let i = 0; i < cubeCount; i++) {
+            const material = materials[Math.floor(Math.random() * materials.length)];
+            const cube = new THREE.Mesh(geometry, material);
+            
+            
+            const r = spread * Math.cbrt(Math.random());
+            const theta = Math.random() * 2 * Math.PI;
+            const phi = Math.acos(2 * Math.random() - 1);
+            
+            cube.position.x = r * Math.sin(phi) * Math.cos(theta);
+            cube.position.y = r * Math.sin(phi) * Math.sin(theta);
+            cube.position.z = r * Math.cos(phi);
+
+            
+            cube.rotation.x = Math.floor(Math.random() * 4) * (Math.PI / 2);
+            cube.rotation.y = Math.floor(Math.random() * 4) * (Math.PI / 2);
+            cube.rotation.z = Math.floor(Math.random() * 4) * (Math.PI / 2);
+
+            
+            const scale = 0.5 + Math.random() * 1.5;
+            cube.scale.set(scale, scale, scale);
+
+            cube.castShadow = true;
+            cube.receiveShadow = true;
+
+            voxelGroup.add(cube);
+        }
+
+        
+        let mouseX = 0;
+        let mouseY = 0;
+        let targetX = 0;
+        let targetY = 0;
+        const windowHalfX = window.innerWidth / 2;
+        const windowHalfY = window.innerHeight / 2;
+
+        
+        document.addEventListener('mousemove', (event) => {
+            mouseX = (event.clientX - windowHalfX);
+            mouseY = (event.clientY - windowHalfY);
+        });
+
+        
+        const clock = new THREE.Clock();
+
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            const time = clock.getElapsedTime();
+
+            
+            targetX = mouseX * 0.001;
+            targetY = mouseY * 0.001;
+
+            
+            voxelGroup.rotation.y += 0.05 * (targetX - voxelGroup.rotation.y);
+            voxelGroup.rotation.x += 0.05 * (targetY - voxelGroup.rotation.x);
+            
+            
+            voxelGroup.rotation.y += 0.002;
+            
+            
+            voxelGroup.position.y = Math.sin(time * 0.5) * 0.5;
+
+            
+            voxelGroup.children.forEach((cube, index) => {
+                const scaleBase = cube.userData.scaleBase || cube.scale.x;
+                if(!cube.userData.scaleBase) cube.userData.scaleBase = scaleBase;
+                
+                const scaleMod = Math.sin(time * 2 + index) * 0.05;
+                cube.scale.setScalar(scaleBase + scaleMod);
+            });
+
+            renderer.render(scene, camera);
+        }
+
+        
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        animate();
+    </script>
+
+</body></html>

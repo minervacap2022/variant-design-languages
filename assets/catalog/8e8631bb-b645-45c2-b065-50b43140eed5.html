@@ -1,0 +1,660 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Resume / CV</title>
+    <style vid="5">
+        
+
+        :root {
+            
+            --bg-base: #f5f4f0;
+            --bg-surface: #e9e8e2;
+            --bg-surface-hover: #dfded6;
+            --bg-input: #ffffff;
+            
+            --text-main: #242424;
+            --text-muted: #62615a;
+            --text-dark: #8e8d83;
+            
+            --hl-green-bg: #e6edd1;
+            --hl-green-text: #4a5420;
+            --hl-blue-bg: #e1edf5;
+            --hl-blue-text: #2d5066;
+            
+            --accent-yellow: #bf8d2c;
+            --line-color: rgba(0, 0, 0, 0.06);
+            --border-color: #dcdbd3;
+
+            
+            --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: "JetBrains Mono", "SF Mono", "Roboto Mono", monospace;
+            
+            
+            --rhythm: 44px; 
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden; 
+        }
+
+        
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 24px;
+            background-color: var(--bg-base);
+            border-bottom: 1px solid var(--border-color);
+            height: 64px;
+            flex-shrink: 0;
+            z-index: 10;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-placeholder {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-yellow), #e74c3c, #89bcdb);
+            position: relative;
+            box-shadow: inset 0 0 0 2px var(--bg-base);
+        }
+        
+        .logo-placeholder::after {
+            content: '';
+            position: absolute;
+            inset: 4px;
+            border-radius: 50%;
+            background-color: var(--bg-base);
+        }
+
+        .breadcrumbs {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .breadcrumbs span:last-child {
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background-color: var(--bg-surface);
+            border-radius: 6px;
+            padding: 6px 12px;
+            width: 240px;
+            border: 1px solid var(--border-color);
+            transition: border-color 0.2s;
+        }
+
+        .search-bar:focus-within {
+            border-color: var(--accent-yellow);
+        }
+
+        .search-bar svg {
+            width: 14px;
+            height: 14px;
+            fill: var(--text-muted);
+            margin-right: 8px;
+        }
+
+        .search-bar input {
+            background: none;
+            border: none;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 13px;
+            width: 100%;
+            outline: none;
+        }
+
+        .search-bar input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .icon-btn {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            width: 32px;
+            height: 32px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .icon-btn:hover {
+            background-color: var(--bg-surface-hover);
+            color: var(--text-main);
+        }
+
+        .icon-btn svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+
+        
+        .transcript-container {
+            flex-grow: 1;
+            overflow-y: auto;
+            position: relative;
+            
+            background-image: repeating-linear-gradient(
+                to bottom,
+                transparent 0px,
+                transparent calc(var(--rhythm) - 1px),
+                var(--line-color) calc(var(--rhythm) - 1px),
+                var(--line-color) var(--rhythm)
+            );
+            background-attachment: local; 
+            padding-bottom: 160px; 
+        }
+
+        .content-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            padding-top: var(--rhythm); 
+        }
+
+        .segment {
+            display: grid;
+            grid-template-columns: 40px 180px 1fr;
+            gap: 16px;
+            margin-bottom: calc(var(--rhythm) * 1);
+            position: relative;
+        }
+
+        
+        .segment::before {
+            content: '';
+            position: absolute;
+            left: -20px;
+            right: -20px;
+            top: 0;
+            bottom: 0;
+            background-color: rgba(0,0,0,0.02);
+            opacity: 0;
+            transition: opacity 0.2s;
+            pointer-events: none;
+            border-radius: 8px;
+        }
+        .segment:hover::before {
+            opacity: 1;
+        }
+
+        
+        .segment-num {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-dark);
+            text-align: right;
+            padding-top: calc((var(--rhythm) - 16px) / 2); 
+        }
+
+        .segment-meta {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding-top: calc((var(--rhythm) - 18px) / 2);
+        }
+
+        .meta-details {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .meta-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .meta-title svg {
+            width: 12px;
+            height: 12px;
+            fill: var(--text-muted);
+        }
+
+        .meta-subtitle {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .play-indicator {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            background-color: var(--bg-surface);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            cursor: pointer;
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+        }
+        
+        .play-indicator svg {
+            width: 10px;
+            height: 10px;
+            fill: currentColor;
+            margin-left: 2px;
+        }
+        
+        .segment:hover .play-indicator {
+            background-color: var(--bg-surface-hover);
+            color: var(--text-main);
+        }
+
+        
+        .segment-text {
+            font-size: 17px;
+            line-height: var(--rhythm);
+            color: var(--text-muted);
+            letter-spacing: 0.2px;
+            
+            padding-top: 1px; 
+        }
+
+        .segment-text p {
+            margin: 0; 
+            display: inline; 
+        }
+
+        
+        .hl-green, .hl-blue {
+            display: inline;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+            
+            padding: 2px 4px;
+            border-radius: 2px;
+            margin: 0 -4px; 
+        }
+
+        .hl-green {
+            background-color: var(--hl-green-bg);
+            color: var(--hl-green-text);
+        }
+
+        .hl-blue {
+            background-color: var(--hl-blue-bg);
+            color: var(--hl-blue-text);
+        }
+        
+        .text-active {
+            color: var(--text-main);
+        }
+
+        
+        .timeline-dock {
+            position: fixed;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 64px);
+            max-width: 1000px;
+            background-color: var(--bg-surface);
+            border-radius: 12px;
+            padding: 20px 24px;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,0.8);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            z-index: 20;
+            border: 1px solid var(--border-color);
+        }
+
+        .timeline-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .controls-left, .controls-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            width: 100px; 
+        }
+        
+        .controls-right {
+            justify-content: flex-end;
+        }
+
+        .time-display {
+            font-family: var(--font-mono);
+            font-size: 18px;
+            color: var(--text-main);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .time-display span:last-child {
+            color: var(--text-dark);
+        }
+        
+        .play-btn-large {
+            color: var(--text-main);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+        .play-btn-large svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        
+        .scrubber-area {
+            position: relative;
+            height: 24px;
+            width: 100%;
+        }
+
+        .tick-marks {
+            position: absolute;
+            top: 10px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            
+            background-image: repeating-linear-gradient(
+                to right,
+                var(--border-color) 0px,
+                var(--border-color) 1px,
+                transparent 1px,
+                transparent 20px 
+            );
+            opacity: 1;
+        }
+
+        .tick-labels {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: space-between;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--text-muted);
+            padding: 0 2px;
+        }
+        
+        .tick-labels span {
+            transform: translateX(-50%);
+        }
+        .tick-labels span:first-child { transform: none; }
+        .tick-labels span:last-child { transform: translateX(-100%); }
+
+        .playhead {
+            position: absolute;
+            top: -2px;
+            left: 45%; 
+            height: 28px;
+            width: 2px;
+            background-color: var(--accent-yellow);
+            z-index: 2;
+        }
+
+        .playhead::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-top: 5px solid var(--accent-yellow);
+        }
+        
+        .playhead-label {
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--accent-yellow);
+            font-weight: bold;
+        }
+
+        
+        .transcript-container::-webkit-scrollbar {
+            width: 8px;
+        }
+        .transcript-container::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .transcript-container::-webkit-scrollbar-thumb {
+            background-color: var(--border-color);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body vid="6">
+
+    <header vid="7">
+        <div class="header-left" vid="8">
+            <div class="logo-placeholder" vid="9"></div>
+            <div class="breadcrumbs" vid="10">
+                <span vid="11">Portfolio</span>
+                <span vid="12">/</span>
+                <span vid="13">Resume</span>
+                <span vid="14">/</span>
+                <span vid="15">Alex Chen - Product Designer</span>
+            </div>
+        </div>
+        
+        <div class="header-right" vid="16">
+            <div class="search-bar" vid="17">
+                <svg viewBox="0 0 24 24" vid="18"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" vid="19"></path></svg>
+                <input type="text" placeholder="Search experience..." vid="20">
+            </div>
+            <button class="icon-btn" vid="21">
+                <svg viewBox="0 0 24 24" vid="22"><path d="M3 18h6v-2H3v2zM3 6v2h18V6H3zm0 7h12v-2H3v2z" vid="23"></path></svg>
+            </button>
+            <button class="icon-btn" vid="24">
+                <svg viewBox="0 0 24 24" vid="25"><path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z" vid="26"></path></svg>
+            </button>
+            <button class="icon-btn" vid="27">
+                <svg viewBox="0 0 24 24" vid="28"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z" vid="29"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="transcript-container" vid="30">
+        <div class="content-wrapper" vid="31">
+            
+            
+            <article class="segment" vid="32">
+                <div class="segment-num" vid="33">2023</div>
+                <div class="segment-meta" vid="34">
+                    <div class="play-indicator" vid="35">
+                        <svg viewBox="0 0 24 24" vid="36"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z" vid="37"></path></svg>
+                    </div>
+                    <div class="meta-details" vid="38">
+                        <div class="meta-title" vid="39">
+                            Senior Product Designer
+                            <svg viewBox="0 0 24 24" vid="40"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" vid="41"></path></svg>
+                        </div>
+                        <div class="meta-subtitle" vid="42">Stripe · San Francisco</div>
+                    </div>
+                </div>
+                <div class="segment-text text-active" vid="43">
+                    <p vid="44">Leading design for the Payments team, focusing on checkout experience and developer tools. Shipped the new embedded checkout components used by 50k+ merchants. Established design system governance across 12 product teams. Mentored 3 junior designers and led cross-functional design sprints.</p>
+                </div>
+            </article>
+
+            
+            <article class="segment" vid="45">
+                <div class="segment-num" vid="46">2020</div>
+                <div class="segment-meta" vid="47">
+                    <div class="play-indicator" vid="48">
+                        <svg viewBox="0 0 24 24" vid="49"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z" vid="50"></path></svg>
+                    </div>
+                    <div class="meta-details" vid="51">
+                        <div class="meta-title" vid="52">
+                            Product Designer
+                            <svg viewBox="0 0 24 24" vid="53"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" vid="54"></path></svg>
+                        </div>
+                        <div class="meta-subtitle" vid="55">Figma · Remote</div>
+                    </div>
+                </div>
+                <div class="segment-text" vid="56">
+                    <p vid="57">Joined as the 15th designer, grew the team to 45+. <span class="hl-green" vid="58">Led the design of Figma's prototyping features including smart animate and advanced transitions.</span> Collaborated with engineering to ship interactive components, now used by 4M+ designers. Spoke at Config 2021 on motion design systems.</p>
+                </div>
+            </article>
+
+            
+            <article class="segment" vid="59">
+                <div class="segment-num" vid="60">2018</div>
+                <div class="segment-meta" vid="61">
+                    <div class="play-indicator" vid="62">
+                        <svg viewBox="0 0 24 24" vid="63"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z" vid="64"></path></svg>
+                    </div>
+                    <div class="meta-details" vid="65">
+                        <div class="meta-title" vid="66">
+                            UX Designer
+                        </div>
+                        <div class="meta-subtitle" vid="67">Dropbox · San Francisco</div>
+                    </div>
+                </div>
+                <div class="segment-text" vid="68">
+                    <p vid="69">Worked on the Paper team, designing collaborative document editing features. <span class="hl-blue" vid="70">Shipped commenting system and real-time cursors used by 10M+ users.</span> Conducted user research with 50+ enterprise customers to inform the sharing permissions redesign.</p>
+                </div>
+            </article>
+            
+            
+            <article class="segment" vid="71">
+                <div class="segment-num" vid="72">2016</div>
+                <div class="segment-meta" vid="73">
+                    <div class="play-indicator" vid="74">
+                        <svg viewBox="0 0 24 24" vid="75"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z" vid="76"></path></svg>
+                    </div>
+                    <div class="meta-details" vid="77">
+                        <div class="meta-title" vid="78">
+                            B.S. Design &amp; CS
+                        </div>
+                        <div class="meta-subtitle" vid="79">Carnegie Mellon University</div>
+                    </div>
+                </div>
+                <div class="segment-text" vid="80">
+                    <p vid="81">Dual degree in Communication Design and Computer Science. Graduated with honors. Senior thesis on gesture-based interfaces for AR environments. Teaching assistant for Interaction Design Studio.</p>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    
+    <nav class="timeline-dock" vid="82">
+        <div class="timeline-controls" vid="83">
+            <div class="controls-left" vid="84">
+                <span style="font-size: 11px; color: var(--text-dark); font-family: var(--font-mono); font-weight: 600; letter-spacing: 0.05em;" vid="85">EXPERIENCE</span>
+            </div>
+            
+            <div class="time-display" vid="86" style="gap: 32px;">
+                <div style="display: flex; flex-direction: column; align-items: center; gap: 2px;" vid="87">
+                    <span style="font-size: 20px; font-weight: 700; color: var(--text-main);" vid="88">8+</span>
+                    <span style="font-size: 10px; color: var(--text-dark); font-family: var(--font-mono); font-weight: 600;" vid="89">YEARS</span>
+                </div>
+                <div style="display: flex; flex-direction: column; align-items: center; gap: 2px;" vid="90">
+                    <span style="font-size: 20px; font-weight: 700; color: var(--text-main);" vid="91">12</span>
+                    <span style="font-size: 10px; color: var(--text-dark); font-family: var(--font-mono); font-weight: 600;" vid="92">PRODUCTS</span>
+                </div>
+                <div style="display: flex; flex-direction: column; align-items: center; gap: 2px;" vid="93">
+                    <span style="font-size: 20px; font-weight: 700; color: var(--accent-yellow);" vid="94">3</span>
+                    <span style="font-size: 10px; color: var(--accent-yellow); font-family: var(--font-mono); font-weight: 600;" vid="95">COMPANIES</span>
+                </div>
+            </div>
+            
+            <div class="controls-right" vid="96">
+                <button class="icon-btn" vid="97" style="width: 36px; height: 36px; border-radius: 8px;">
+                    <svg viewBox="0 0 24 24" vid="98"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" vid="99"></path></svg>
+                </button>
+                <button class="icon-btn" vid="100" style="width: 36px; height: 36px; border-radius: 8px; background: var(--accent-yellow); color: #fff; border: none;">
+                    <svg viewBox="0 0 24 24" vid="101"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" vid="102"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="scrubber-area" vid="103">
+            <div class="tick-labels" vid="104">
+                <span vid="105">2016</span>
+                <span vid="106">2017</span>
+                <span vid="107">2018</span>
+                <span vid="108">2019</span>
+                <span vid="109">2020</span>
+                <span vid="110">2021</span>
+                <span vid="111">2022</span>
+                <span vid="112">2024</span>
+            </div>
+            <div class="tick-marks" vid="113"></div>
+            <div class="playhead" vid="114" style="left: 88%;">
+                <div class="playhead-label" vid="115">2024</div>
+            </div>
+        </div>
+    </nav>
+
+    <script vid="116">
+        
+        const container = document.querySelector('.transcript-container');
+        const playhead = document.querySelector('.playhead');
+        const yearLabels = ['2016', '2017', '2018', '2019', '2020', '2021', '2022', '2024'];
+        
+        container.addEventListener('scroll', () => {
+            const scrollPercentage = container.scrollTop / (container.scrollHeight - container.clientHeight);
+            
+            const position = 5 + (scrollPercentage * 90); 
+            playhead.style.left = `${position}%`;
+            
+            const yearIndex = Math.floor(scrollPercentage * (yearLabels.length - 1));
+            const currentYear = yearLabels[Math.min(yearIndex, yearLabels.length - 1)];
+            document.querySelector('.playhead-label').textContent = currentYear;
+        });
+    </script>
+
+</body></html>

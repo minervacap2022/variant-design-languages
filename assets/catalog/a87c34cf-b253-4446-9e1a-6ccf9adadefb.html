@@ -1,0 +1,766 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Active Recording Session</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;500;600;700&amp;display=swap" rel="stylesheet" vid="7">
+    
+    <style vid="8">
+        :root {
+            
+            --bg-env: #e8e6e1;
+            --panel-white: #ffffff;
+            --panel-soft: #f7f6f3;
+            --panel-taupe: #efece7;
+            
+            --text-main: #111111;
+            --text-muted: #8b8985;
+            --text-light: #b0ada8;
+            
+            --border-light: rgba(0,0,0,0.06);
+            --border-white: rgba(255,255,255,0.6);
+            
+            --accent-red: #ea4335;
+            --accent-red-glow: rgba(234, 67, 53, 0.3);
+            --dark-btn: #1a1a1a;
+            
+            
+            --r-outer: 32px;
+            --r-card: 24px;
+            --r-inner: 16px;
+            --r-pill: 100px;
+            
+            
+            --shadow-panel: 0 20px 60px rgba(0,0,0,0.05), 0 4px 12px rgba(0,0,0,0.02);
+            --shadow-glass: 0 8px 32px rgba(0,0,0,0.08);
+            --shadow-btn: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            background-color: var(--bg-env);
+            background-image: radial-gradient(circle at 50% 0%, #f4f3f0 0%, var(--bg-env) 100%);
+            font-family: 'Manrope', sans-serif;
+            color: var(--text-main);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        
+        .dashboard {
+            width: 1200px;
+            height: 760px;
+            background: var(--panel-white);
+            border-radius: var(--r-outer);
+            box-shadow: var(--shadow-panel);
+            padding: 24px;
+            display: grid;
+            grid-template-rows: auto 1fr;
+            gap: 24px;
+            position: relative;
+        }
+
+        
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 8px;
+        }
+
+        .brand-time {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .time-display {
+            font-size: 1.25rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+        }
+        .time-display span {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: -0.03em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .logo-icon {
+            width: 16px;
+            height: 16px;
+            background: var(--text-main);
+            border-radius: 50%;
+            position: relative;
+        }
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            top: 4px;
+            right: -4px;
+            width: 8px;
+            height: 8px;
+            background: var(--bg-env);
+            border-radius: 50%;
+        }
+
+        .top-controls {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .pill-tag {
+            background: var(--panel-soft);
+            border: 1px solid var(--border-light);
+            padding: 8px 16px;
+            border-radius: var(--r-pill);
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .pill-tag:hover {
+            background: var(--panel-taupe);
+            color: var(--text-main);
+        }
+        .pill-tag svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 20px;
+            height: 100%;
+        }
+
+        
+        .hero-panel {
+            background: var(--panel-soft);
+            border-radius: var(--r-card);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 32px;
+        }
+
+        .hero-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            z-index: 10;
+        }
+
+        .session-title {
+            font-size: 2.5rem;
+            font-weight: 600;
+            letter-spacing: -0.04em;
+            line-height: 1.1;
+            max-width: 300px;
+        }
+        .session-title span {
+            color: var(--text-muted);
+            font-weight: 400;
+            display: block;
+            font-size: 1rem;
+            margin-top: 8px;
+            letter-spacing: 0;
+        }
+
+        .input-source {
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(10px);
+            padding: 8px 16px;
+            border-radius: var(--r-pill);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        
+        .waveform-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            z-index: 1;
+            mask-image: linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%);
+            -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0) 100%);
+        }
+        canvas {
+            width: 100%;
+            height: 100%;
+        }
+
+        
+        .timer-overlay {
+            position: absolute;
+            bottom: 32px;
+            left: 32px;
+            right: 32px;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-white);
+            border-radius: var(--r-card);
+            padding: 24px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+            box-shadow: var(--shadow-glass);
+        }
+
+        .timer-display {
+            font-size: 5rem;
+            font-weight: 200;
+            letter-spacing: -0.05em;
+            color: var(--text-main);
+            font-variant-numeric: tabular-nums;
+            line-height: 1;
+        }
+
+        .timer-meta {
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .meta-tag {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        
+        .controls-grid {
+            display: grid;
+            grid-template-rows: auto 1fr auto;
+            gap: 20px;
+        }
+
+        
+        .status-card {
+            background: var(--panel-taupe);
+            border-radius: var(--r-card);
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .status-label {
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+        .status-sub {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .rec-indicator-group {
+            position: relative;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .rec-pulse-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: var(--accent-red);
+            opacity: 0;
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+
+        .rec-dot {
+            position: relative;
+            width: 16px;
+            height: 16px;
+            background: var(--accent-red);
+            border-radius: 50%;
+            box-shadow: 0 0 16px var(--accent-red-glow);
+            z-index: 2;
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(0.5); opacity: 0.8; }
+            80% { transform: scale(1.5); opacity: 0; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+
+        
+        .nodes-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .node-card {
+            background: var(--panel-white);
+            border: 1px solid var(--border-light);
+            border-radius: var(--r-card);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+
+        .node-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 16px;
+            width: 100%;
+            text-align: left;
+        }
+
+        
+        .radial-gauge {
+            width: 100px;
+            height: 100px;
+            position: relative;
+        }
+        .radial-gauge svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+        .gauge-bg {
+            fill: none;
+            stroke: var(--panel-soft);
+            stroke-width: 6;
+        }
+        .gauge-fg {
+            fill: none;
+            stroke: var(--text-main);
+            stroke-width: 6;
+            stroke-linecap: round;
+            stroke-dasharray: 283; 
+            stroke-dashoffset: 283;
+            transition: stroke-dashoffset 0.1s ease-out;
+        }
+        
+        .node-value {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            text-align: center;
+        }
+        .node-value span {
+            display: block;
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            margin-top: -2px;
+        }
+
+        
+        .freq-card {
+            grid-column: span 2;
+            background: var(--panel-soft);
+            border-radius: var(--r-card);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .freq-bars {
+            display: flex;
+            gap: 4px;
+            height: 30px;
+            align-items: flex-end;
+        }
+        .f-bar {
+            width: 4px;
+            background: var(--text-light);
+            border-radius: 2px;
+            transition: height 0.1s ease;
+        }
+
+        
+        .action-panel {
+            background: var(--panel-white);
+            border: 1px solid var(--border-light);
+            border-radius: var(--r-card);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .action-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .btn-stop {
+            width: 100%;
+            background: var(--dark-btn);
+            color: #ffffff;
+            border: none;
+            padding: 20px;
+            border-radius: var(--r-pill);
+            font-family: inherit;
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            cursor: pointer;
+            box-shadow: var(--shadow-btn);
+            transition: transform 0.2s ease, background 0.2s;
+        }
+        .btn-stop:hover {
+            transform: translateY(-2px);
+            background: #000000;
+        }
+        .btn-stop:active {
+            transform: translateY(0);
+        }
+        
+        .stop-icon {
+            width: 12px;
+            height: 12px;
+            background: var(--accent-red);
+            border-radius: 2px;
+        }
+
+        
+        .circle-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            cursor: pointer;
+            color: var(--text-main);
+        }
+        .circle-btn:hover {
+            background: var(--panel-soft);
+        }
+
+    </style>
+</head>
+<body vid="9">
+
+    <div class="dashboard" vid="10">
+        
+        <header class="top-bar" vid="11">
+            <div class="brand-time" vid="12">
+                <div class="time-display" id="clock" vid="13">09.30 <span vid="14">AM</span></div>
+                <div class="logo" vid="15">
+                    <div class="logo-icon" vid="16"></div>
+                    a.Record
+                </div>
+            </div>
+            
+            <div class="top-controls" vid="17">
+                <div class="pill-tag" vid="18">
+                    about session
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" vid="19"><path d="M6 9l6 6 6-6" vid="20"></path></svg>
+                </div>
+                <div class="pill-tag" vid="21">
+                    settings.
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" vid="22"><path d="M6 9l6 6 6-6" vid="23"></path></svg>
+                </div>
+                <div class="circle-btn" vid="24">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="25"><circle cx="12" cy="12" r="3" vid="26"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" vid="27"></path></svg>
+                </div>
+            </div>
+        </header>
+
+        
+        <main class="main-grid" vid="28">
+            
+            
+            <section class="hero-panel" vid="29">
+                <div class="hero-header" vid="30">
+                    <h1 class="session-title" vid="31">
+                        Vocal tracking.
+                        <span vid="32">capturing high-fidelity audio data for current project.</span>
+                    </h1>
+                    <div class="input-source" vid="33">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="34"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" vid="35"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2" vid="36"></path><line x1="12" y1="19" x2="12" y2="22" vid="37"></line></svg>
+                        Neumann U87
+                    </div>
+                </div>
+
+                
+                <div class="waveform-container" vid="38">
+                    <canvas id="waveCanvas" vid="39"></canvas>
+                </div>
+
+                
+                <div class="timer-overlay" vid="40">
+                    <div class="timer-display" id="timer" vid="41">00:14:32</div>
+                    <div class="timer-meta" vid="42">
+                        <div class="meta-tag" vid="43">Session Duration</div>
+                        <div style="font-size:0.8rem; color:var(--text-main); font-weight:500;" vid="44">Block A - Take 04</div>
+                    </div>
+                </div>
+            </section>
+
+            
+            <aside class="controls-grid" vid="45">
+                
+                
+                <div class="status-card" vid="46">
+                    <div vid="47">
+                        <div class="status-label" vid="48">Recording Active</div>
+                        <div class="status-sub" vid="49">Writing to local disk</div>
+                    </div>
+                    <div class="rec-indicator-group" vid="50">
+                        <div class="rec-pulse-ring" vid="51"></div>
+                        <div class="rec-dot" vid="52"></div>
+                    </div>
+                </div>
+
+                
+                <div class="nodes-container" vid="53">
+                    
+                    <div class="node-card" vid="54">
+                        <div class="node-title" vid="55">Input Level</div>
+                        <div class="radial-gauge" vid="56">
+                            <svg vid="57">
+                                <circle class="gauge-bg" cx="50" cy="50" r="45" vid="58"></circle>
+                                <circle class="gauge-fg" id="levelGauge" cx="50" cy="50" r="45" vid="59"></circle>
+                            </svg>
+                            <div class="node-value" id="levelVal" vid="60">-12 <span vid="61">dBFS</span></div>
+                        </div>
+                    </div>
+                    
+                    
+                    <div class="node-card" vid="62">
+                        <div class="node-title" vid="63">Loudness</div>
+                        <div class="radial-gauge" vid="64">
+                            <svg vid="65">
+                                <circle class="gauge-bg" cx="50" cy="50" r="45" vid="66"></circle>
+                                <circle class="gauge-fg" id="lufsGauge" cx="50" cy="50" r="45" style="stroke: var(--text-light)" vid="67"></circle>
+                            </svg>
+                            <div class="node-value" id="lufsVal" vid="68">-18 <span vid="69">LUFS</span></div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="freq-card" vid="70">
+                        <div style="font-size:0.8rem; font-weight:600; color:var(--text-muted);" vid="71">Spectrum</div>
+                        <div class="freq-bars" id="freqBars" vid="72">
+                            
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="action-panel" vid="73">
+                    <div class="action-meta" vid="74">
+                        <span vid="75">Format: 24-bit / 48kHz WAV</span>
+                        <span vid="76">Avail: 4.2 TB</span>
+                    </div>
+                    <button class="btn-stop" vid="77">
+                        <div class="stop-icon" vid="78"></div>
+                        stop session.
+                    </button>
+                </div>
+
+            </aside>
+        </main>
+    </div>
+
+    <script vid="79">
+        
+        function updateClock() {
+            const now = new Date();
+            let hours = now.getHours();
+            let ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12;
+            hours = hours ? hours : 12; 
+            let minutes = now.getMinutes().toString().padStart(2, '0');
+            document.getElementById('clock').innerHTML = `${hours.toString().padStart(2, '0')}.${minutes} <span>${ampm}</span>`;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        let seconds = 14 * 60 + 32; 
+        function updateTimer() {
+            seconds++;
+            const h = Math.floor(seconds / 3600).toString().padStart(2, '0');
+            const m = Math.floor((seconds % 3600) / 60).toString().padStart(2, '0');
+            const s = (seconds % 60).toString().padStart(2, '0');
+            document.getElementById('timer').innerText = `${h}:${m}:${s}`;
+        }
+        setInterval(updateTimer, 1000);
+
+        
+        const canvas = document.getElementById('waveCanvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let time = 0;
+
+        function resizeCanvas() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            
+            canvas.width = rect.width * 2;
+            canvas.height = rect.height * 2;
+            ctx.scale(2, 2);
+            width = rect.width;
+            height = rect.height;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function drawWave() {
+            ctx.clearRect(0, 0, width, height);
+            
+            const lines = 3;
+            for(let j=0; j<lines; j++) {
+                ctx.beginPath();
+                ctx.moveTo(0, height);
+                
+                let opacity = 1 - (j * 0.3);
+                let color = j === 0 ? 'rgba(230, 228, 222, 0.8)' : `rgba(200, 198, 190, ${opacity * 0.5})`;
+                
+                for(let i = 0; i <= width; i += 10) {
+                    
+                    let freq1 = 0.005 + (j * 0.001);
+                    let freq2 = 0.01 + (j * 0.002);
+                    
+                    
+                    let jitter = Math.random() * 5 * (j===0 ? 1 : 0.5); 
+                    
+                    let y = Math.sin(i * freq1 + time + j) * 40;
+                    y += Math.sin(i * freq2 - time * 1.5) * 20;
+                    
+                    
+                    y = (height / 2) + y - 40; 
+                    
+                    ctx.lineTo(i, y + jitter);
+                }
+                
+                ctx.lineTo(width, height);
+                ctx.lineTo(0, height);
+                ctx.fillStyle = color;
+                ctx.fill();
+            }
+            
+            time += 0.03;
+            requestAnimationFrame(drawWave);
+        }
+        drawWave();
+
+        
+        const levelGauge = document.getElementById('levelGauge');
+        const lufsGauge = document.getElementById('lufsGauge');
+        const levelVal = document.getElementById('levelVal');
+        const lufsVal = document.getElementById('lufsVal');
+        const totalDash = 283; 
+
+        function updateNodes() {
+            
+            
+            let r1 = Math.random();
+            let db = -18 + (r1 * 15);
+            
+            let percent1 = Math.max(0, (db + 60) / 60);
+            let offset1 = totalDash - (percent1 * totalDash);
+            
+            levelGauge.style.strokeDashoffset = offset1;
+            levelVal.innerHTML = `${Math.round(db)} <span>dBFS</span>`;
+
+            
+            let r2 = Math.random();
+            let lufs = -20 + (r2 * 6);
+            let percent2 = Math.max(0, (lufs + 40) / 40); 
+            let offset2 = totalDash - (percent2 * totalDash);
+            
+            lufsGauge.style.strokeDashoffset = offset2;
+            lufsVal.innerHTML = `${Math.round(lufs)} <span>LUFS</span>`;
+        }
+        setInterval(updateNodes, 150); 
+
+        
+        const freqContainer = document.getElementById('freqBars');
+        const numBars = 16;
+        for(let i=0; i<numBars; i++) {
+            let bar = document.createElement('div');
+            bar.className = 'f-bar';
+            bar.style.height = '10px';
+            freqContainer.appendChild(bar);
+        }
+
+        function updateFreqs() {
+            const bars = document.querySelectorAll('.f-bar');
+            bars.forEach((bar, index) => {
+                
+                let centerFactor = 1 - Math.abs((index / numBars) - 0.5) * 2;
+                let height = 5 + (Math.random() * 25 * centerFactor);
+                bar.style.height = `${height}px`;
+            });
+        }
+        setInterval(updateFreqs, 100);
+
+    </script>
+
+</body></html>

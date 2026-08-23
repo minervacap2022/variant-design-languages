@@ -1,0 +1,648 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">AVIAN.DITHER_SIM</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        :root {
+            --bg: #ffffff;
+            --fg: #000000;
+            --border-thick: 2px solid var(--fg);
+            --border-thin: 1px solid var(--fg);
+            --font-main: 'Space Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--fg);
+            font-family: var(--font-main);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-size: 12px;
+            line-height: 1.2;
+            -webkit-font-smoothing: none; 
+            text-transform: uppercase;
+        }
+
+        
+        body.inverted {
+            --bg: #000000;
+            --fg: #ffffff;
+        }
+
+        .sys-container {
+            width: 100%;
+            max-width: 1200px;
+            height: 100%;
+            max-height: 800px;
+            border: var(--border-thick);
+            display: grid;
+            grid-template-columns: 250px 1fr 250px;
+            grid-template-rows: 40px 1fr 40px;
+            background: var(--bg);
+            position: relative;
+        }
+
+        
+        .sys-container::before, .sys-container::after {
+            content: '+';
+            position: absolute;
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--fg);
+            z-index: 10;
+        }
+        .sys-container::before { top: -9px; left: -5px; }
+        .sys-container::after { bottom: -9px; right: -5px; }
+
+        header, footer {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px;
+            border-bottom: var(--border-thick);
+        }
+
+        footer {
+            border-bottom: none;
+            border-top: var(--border-thick);
+        }
+
+        .col {
+            display: flex;
+            flex-direction: column;
+            border-right: var(--border-thick);
+            padding: 15px;
+            gap: 20px;
+        }
+        .col:last-child {
+            border-right: none;
+        }
+
+        .center-console {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        
+        canvas#render {
+            width: 100%;
+            height: 100%;
+            max-width: 600px;
+            max-height: 600px;
+            object-fit: contain;
+            image-rendering: pixelated; 
+            border: var(--border-thin);
+            cursor: crosshair;
+        }
+
+        .data-block {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .data-block .label {
+            font-size: 10px;
+            opacity: 0.6;
+            letter-spacing: 1px;
+        }
+
+        .data-block .value {
+            font-size: 14px;
+            font-weight: bold;
+            word-break: break-all;
+        }
+
+        .data-block.large .value {
+            font-size: 32px;
+            letter-spacing: -2px;
+        }
+
+        .divider {
+            height: 1px;
+            background-color: var(--fg);
+            width: 100%;
+            opacity: 0.3;
+        }
+
+        
+        canvas#telemetry {
+            width: 100%;
+            height: 80px;
+            border: var(--border-thin);
+            image-rendering: pixelated;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background-color: var(--fg);
+            margin-right: 5px;
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        .btn {
+            border: var(--border-thin);
+            padding: 10px;
+            text-align: center;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0s;
+        }
+        .btn:hover, .btn:active, .btn.active {
+            background: var(--fg);
+            color: var(--bg);
+        }
+
+        .overlay-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--bg);
+            color: var(--fg);
+            padding: 10px 20px;
+            border: var(--border-thick);
+            font-size: 24px;
+            font-weight: bold;
+            z-index: 100;
+            text-align: center;
+            pointer-events: none;
+            display: none;
+        }
+        .overlay-text.visible { display: block; }
+        
+        .sys-log {
+            font-size: 10px;
+            opacity: 0.7;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            overflow: hidden;
+            flex-grow: 1;
+        }
+        .log-line { white-space: nowrap; }
+
+    </style>
+</head>
+<body vid="9">
+
+    <div class="sys-container" vid="10">
+        <header vid="11">
+            <div vid="12">OP_ID: FLIGHT_TEST_0x4A</div>
+            <div style="font-weight: bold; letter-spacing: 2px;" vid="13">AVIAN.DITHER_SIM // V1.0</div>
+            <div vid="14">SYS: ONLINE</div>
+        </header>
+
+        <aside class="col" vid="15">
+            <div class="data-block" vid="16">
+                <div class="label" vid="17">STATUS</div>
+                <div class="value" vid="18"><span class="status-indicator" vid="19"></span><span id="ui-state" vid="20">AWAITING IMPULSE</span></div>
+            </div>
+            <div class="divider" vid="21"></div>
+            <div class="data-block" vid="22">
+                <div class="label" vid="23">Y_AXIS (ALTITUDE)</div>
+                <div class="value" id="ui-alt" vid="24">0.000</div>
+            </div>
+            <div class="data-block" vid="25">
+                <div class="label" vid="26">Y_VELOCITY</div>
+                <div class="value" id="ui-vel" vid="27">0.000</div>
+            </div>
+            <div class="divider" vid="28"></div>
+            <div class="data-block" vid="29">
+                <div class="label" vid="30">ALTITUDE HISTORY</div>
+                <canvas id="telemetry" width="220" height="80" vid="31"></canvas>
+            </div>
+            <div class="sys-log" id="sys-log" vid="32">
+                <div class="log-line" vid="33">&gt; INIT RENDER ENGINE... OK</div>
+                <div class="log-line" vid="34">&gt; ALLOCATING BUFFER... OK</div>
+                <div class="log-line" vid="35">&gt; FLOYD-STEINBERG DIFFUSION... ACTIVE</div>
+            </div>
+        </aside>
+
+        <main class="center-console" vid="36">
+            
+            <canvas id="render" width="400" height="400" vid="37"></canvas>
+            <div class="overlay-text" id="start-overlay" vid="38">INITIALIZE [SPACE]</div>
+            <div class="overlay-text" id="over-overlay" vid="39">CRITICAL FAILURE<br vid="40"><span style="font-size:12px" vid="41">REBOOT [SPACE]</span></div>
+        </main>
+
+        <aside class="col" vid="42">
+            <div class="data-block large" vid="43">
+                <div class="label" vid="44">OBJ_CLEARED</div>
+                <div class="value" id="ui-score" vid="45">000</div>
+            </div>
+            <div class="divider" vid="46"></div>
+            <div class="data-block" vid="47">
+                <div class="label" vid="48">MAX_CLEARED</div>
+                <div class="value" id="ui-high" vid="49">000</div>
+            </div>
+            <div class="divider" vid="50"></div>
+            <div class="data-block" vid="51">
+                <div class="label" vid="52">NEXT_OBS_DIST</div>
+                <div class="value" id="ui-dist" vid="53">---</div>
+            </div>
+            <div class="divider" vid="54"></div>
+            <div style="flex-grow: 1;" vid="55"></div>
+            <div class="data-block" vid="56">
+                <div class="label" vid="57">INPUT CONTROL</div>
+                <div class="btn" id="btn-impulse" vid="58">SPACEBAR // CLICK</div>
+            </div>
+        </aside>
+
+        <footer vid="59">
+            <div vid="60">MEM: 64KB ALLOCATED</div>
+            <div vid="61">RENDER: ERROR_DIFFUSION</div>
+            <div vid="62">SEC: 0x992FA</div>
+        </footer>
+    </div>
+
+    <script vid="63">
+        
+
+        const RENDER_SIZE = 300; 
+        
+        
+        const displayCanvas = document.getElementById('render');
+        const displayCtx = displayCanvas.getContext('2d');
+        displayCanvas.width = RENDER_SIZE;
+        displayCanvas.height = RENDER_SIZE;
+
+        
+        const bufferCanvas = document.createElement('canvas');
+        bufferCanvas.width = RENDER_SIZE;
+        bufferCanvas.height = RENDER_SIZE;
+        const bufferCtx = bufferCanvas.getContext('2d', { willReadFrequently: true });
+
+        
+        const telCanvas = document.getElementById('telemetry');
+        const telCtx = telCanvas.getContext('2d');
+        let telemetryData = new Array(telCanvas.width).fill(RENDER_SIZE/2);
+
+        
+        const GRAVITY = 0.25;
+        const JUMP = -4.5;
+        const PIPE_SPEED = 3.5;
+        const PIPE_WIDTH = 40;
+        const PIPE_GAP = 85;
+        const BIRD_RADIUS = 8;
+
+        
+        let state = 'START'; 
+        let frames = 0;
+        let score = 0;
+        let highScore = 0;
+        let bird = { x: RENDER_SIZE / 3, y: RENDER_SIZE / 2, vy: 0, jumpPulse: 0 };
+        let pipes = [];
+        let particles = [];
+        let bgOffset = 0;
+
+        
+        const uiAlt = document.getElementById('ui-alt');
+        const uiVel = document.getElementById('ui-vel');
+        const uiScore = document.getElementById('ui-score');
+        const uiHigh = document.getElementById('ui-high');
+        const uiDist = document.getElementById('ui-dist');
+        const uiState = document.getElementById('ui-state');
+        const startOverlay = document.getElementById('start-overlay');
+        const overOverlay = document.getElementById('over-overlay');
+        const btnImpulse = document.getElementById('btn-impulse');
+        const sysLog = document.getElementById('sys-log');
+
+        function addLog(msg) {
+            const div = document.createElement('div');
+            div.className = 'log-line';
+            div.innerText = `> ${msg}`;
+            sysLog.appendChild(div);
+            if (sysLog.children.length > 8) sysLog.removeChild(sysLog.firstChild);
+        }
+
+        function reset() {
+            bird = { x: RENDER_SIZE / 3, y: RENDER_SIZE / 2, vy: 0, jumpPulse: 0 };
+            pipes = [];
+            particles = [];
+            score = 0;
+            frames = 0;
+            state = 'START';
+            document.body.classList.remove('inverted');
+            startOverlay.classList.add('visible');
+            overOverlay.classList.remove('visible');
+            uiState.innerText = "AWAITING IMPULSE";
+            addLog("SYSTEM RESET.");
+        }
+
+        function impulse() {
+            btnImpulse.classList.add('active');
+            setTimeout(() => btnImpulse.classList.remove('active'), 100);
+
+            if (state === 'START') {
+                state = 'PLAY';
+                startOverlay.classList.remove('visible');
+                uiState.innerText = "SIMULATION ACTIVE";
+                addLog("IMPULSE INITIATED.");
+                bird.vy = JUMP;
+            } else if (state === 'PLAY') {
+                bird.vy = JUMP;
+                bird.jumpPulse = 1.0; 
+            } else if (state === 'OVER') {
+                reset();
+            }
+        }
+
+        function spawnPipe() {
+            const minH = 30;
+            const maxH = RENDER_SIZE - PIPE_GAP - minH - 20; 
+            const topH = Math.floor(Math.random() * (maxH - minH + 1) + minH);
+            pipes.push({
+                x: RENDER_SIZE,
+                topH: topH,
+                bottomY: topH + PIPE_GAP,
+                passed: false
+            });
+            addLog(`OBS_GENERATED @ X:${RENDER_SIZE}`);
+        }
+
+        function die() {
+            state = 'OVER';
+            uiState.innerText = "CRITICAL FAILURE";
+            overOverlay.classList.add('visible');
+            document.body.classList.add('inverted');
+            addLog("COLLISION DETECTED.");
+            addLog("INITIATING CORE DUMP...");
+            
+            
+            for(let i=0; i<30; i++) {
+                particles.push({
+                    x: bird.x + (Math.random()-0.5)*10,
+                    y: bird.y + (Math.random()-0.5)*10,
+                    vx: (Math.random()-0.5)*5,
+                    vy: (Math.random()-1)*5
+                });
+            }
+        }
+
+        function update() {
+            if (state === 'PLAY') {
+                bird.vy += GRAVITY;
+                bird.y += bird.vy;
+                if (bird.jumpPulse > 0) bird.jumpPulse -= 0.1;
+
+                
+                if (bird.y + BIRD_RADIUS >= RENDER_SIZE || bird.y - BIRD_RADIUS <= 0) {
+                    die();
+                }
+
+                
+                if (frames % 60 === 0) spawnPipe();
+
+                for (let i = pipes.length - 1; i >= 0; i--) {
+                    let p = pipes[i];
+                    p.x -= PIPE_SPEED;
+
+                    
+                    if (bird.x + BIRD_RADIUS > p.x && bird.x - BIRD_RADIUS < p.x + PIPE_WIDTH) {
+                        if (bird.y - BIRD_RADIUS < p.topH || bird.y + BIRD_RADIUS > p.bottomY) {
+                            die();
+                        }
+                    }
+
+                    
+                    if (p.x + PIPE_WIDTH < bird.x && !p.passed) {
+                        p.passed = true;
+                        score++;
+                        if (score > highScore) highScore = score;
+                    }
+
+                    
+                    if (p.x + PIPE_WIDTH < 0) pipes.splice(i, 1);
+                }
+                
+                bgOffset += 1.0;
+            } else if (state === 'OVER') {
+                particles.forEach(p => {
+                    p.vy += GRAVITY;
+                    p.x += p.vx;
+                    p.y += p.vy;
+                });
+            }
+
+            frames++;
+            updateUI();
+        }
+
+        function updateUI() {
+            uiAlt.innerText = (RENDER_SIZE - bird.y).toFixed(3);
+            uiVel.innerText = (-bird.vy).toFixed(3);
+            uiScore.innerText = score.toString().padStart(3, '0');
+            uiHigh.innerText = highScore.toString().padStart(3, '0');
+
+            let nextPipe = pipes.find(p => p.x + PIPE_WIDTH > bird.x);
+            if (nextPipe && state === 'PLAY') {
+                uiDist.innerText = (nextPipe.x - bird.x).toFixed(1);
+            } else {
+                uiDist.innerText = "---";
+            }
+
+            
+            telemetryData.shift();
+            telemetryData.push(bird.y);
+            
+            telCtx.fillStyle = '#ffffff';
+            telCtx.fillRect(0, 0, telCanvas.width, telCanvas.height);
+            telCtx.strokeStyle = '#000000';
+            telCtx.lineWidth = 1;
+            telCtx.beginPath();
+            for(let i=0; i<telemetryData.length; i++) {
+                
+                let ty = (telemetryData[i] / RENDER_SIZE) * telCanvas.height;
+                if(i===0) telCtx.moveTo(i, ty);
+                else telCtx.lineTo(i, ty);
+            }
+            telCtx.stroke();
+        }
+
+        
+
+        function drawGrayscaleScene() {
+            
+            let grad = bufferCtx.createLinearGradient(0, 0, 0, RENDER_SIZE);
+            grad.addColorStop(0, '#e0e0e0'); 
+            grad.addColorStop(1, '#606060'); 
+            bufferCtx.fillStyle = grad;
+            bufferCtx.fillRect(0, 0, RENDER_SIZE, RENDER_SIZE);
+
+            
+            bufferCtx.fillStyle = '#808080';
+            for(let i=0; i<10; i++) {
+                let bx = ((i * 60) - (bgOffset * 0.5)) % (RENDER_SIZE + 60);
+                let bw = 40;
+                let bh = 50 + Math.sin(i)*30;
+                bufferCtx.fillRect(bx, RENDER_SIZE - bh, bw, bh);
+            }
+
+            
+            bufferCtx.fillStyle = '#ffffff';
+            bufferCtx.beginPath();
+            bufferCtx.arc(RENDER_SIZE * 0.7, RENDER_SIZE * 0.3, 40, 0, Math.PI*2);
+            bufferCtx.fill();
+
+            
+            pipes.forEach(p => {
+                let pGradTop = bufferCtx.createLinearGradient(p.x, 0, p.x+PIPE_WIDTH, 0);
+                pGradTop.addColorStop(0, '#222');
+                pGradTop.addColorStop(0.5, '#444');
+                pGradTop.addColorStop(1, '#111');
+                bufferCtx.fillStyle = pGradTop;
+                
+                
+                bufferCtx.fillRect(p.x, 0, PIPE_WIDTH, p.topH);
+                
+                bufferCtx.fillRect(p.x, p.bottomY, PIPE_WIDTH, RENDER_SIZE - p.bottomY);
+                
+                
+                bufferCtx.fillStyle = '#000';
+                bufferCtx.fillRect(p.x - 2, p.topH - 10, PIPE_WIDTH + 4, 10);
+                bufferCtx.fillRect(p.x - 2, p.bottomY, PIPE_WIDTH + 4, 10);
+            });
+
+            
+            if (state !== 'OVER') {
+                
+                if (bird.jumpPulse > 0) {
+                    bufferCtx.fillStyle = `rgba(255, 255, 255, ${bird.jumpPulse})`;
+                    bufferCtx.beginPath();
+                    bufferCtx.arc(bird.x, bird.y, BIRD_RADIUS * 2.5, 0, Math.PI*2);
+                    bufferCtx.fill();
+                }
+
+                
+                bufferCtx.fillStyle = '#ffffff';
+                bufferCtx.strokeStyle = '#000000';
+                bufferCtx.lineWidth = 3;
+                
+                
+                bufferCtx.beginPath();
+                bufferCtx.arc(bird.x, bird.y, BIRD_RADIUS, 0, Math.PI*2);
+                bufferCtx.fill();
+                bufferCtx.stroke();
+                
+                
+                bufferCtx.fillStyle = '#000';
+                bufferCtx.fillRect(bird.x, bird.y - 1, BIRD_RADIUS, 2);
+            } else {
+                
+                bufferCtx.fillStyle = '#000000';
+                particles.forEach(p => {
+                    bufferCtx.fillRect(p.x, p.y, 4, 4);
+                });
+            }
+            
+            
+            if (state !== 'OVER') {
+                bufferCtx.strokeStyle = 'rgba(0,0,0,0.3)';
+                bufferCtx.lineWidth = 1;
+                bufferCtx.beginPath();
+                bufferCtx.moveTo(0, bird.y); bufferCtx.lineTo(RENDER_SIZE, bird.y);
+                bufferCtx.moveTo(bird.x, 0); bufferCtx.lineTo(bird.x, RENDER_SIZE);
+                bufferCtx.stroke();
+            }
+        }
+
+        function applyFloydSteinbergDither() {
+            let imgData = bufferCtx.getImageData(0, 0, RENDER_SIZE, RENDER_SIZE);
+            let data = imgData.data;
+            const w = RENDER_SIZE;
+            const h = RENDER_SIZE;
+
+            for (let y = 0; y < h; y++) {
+                for (let x = 0; x < w; x++) {
+                    let idx = (y * w + x) * 4;
+                    
+                    
+                    let oldPixel = data[idx]; 
+                    
+                    
+                    let newPixel = oldPixel < 128 ? 0 : 255;
+                    
+                    
+                    data[idx] = data[idx+1] = data[idx+2] = newPixel;
+                    
+                    
+                    let err = oldPixel - newPixel;
+
+                    
+                    
+                    if (x + 1 < w) {
+                        data[idx + 4] = Math.min(255, Math.max(0, data[idx + 4] + err * 7 / 16));
+                    }
+                    if (y + 1 < h) {
+                        if (x - 1 >= 0) {
+                            data[idx + (w - 1) * 4] = Math.min(255, Math.max(0, data[idx + (w - 1) * 4] + err * 3 / 16));
+                        }
+                        data[idx + w * 4] = Math.min(255, Math.max(0, data[idx + w * 4] + err * 5 / 16));
+                        if (x + 1 < w) {
+                            data[idx + (w + 1) * 4] = Math.min(255, Math.max(0, data[idx + (w + 1) * 4] + err * 1 / 16));
+                        }
+                    }
+                }
+            }
+            
+            
+            displayCtx.putImageData(imgData, 0, 0);
+        }
+
+        function render() {
+            
+            drawGrayscaleScene();
+            
+            applyFloydSteinbergDither();
+        }
+
+        function loop() {
+            update();
+            render();
+            requestAnimationFrame(loop);
+        }
+
+        
+        window.addEventListener('keydown', (e) => {
+            if (e.code === 'Space') {
+                e.preventDefault();
+                impulse();
+            }
+        });
+        document.querySelector('.center-console').addEventListener('mousedown', impulse);
+        btnImpulse.addEventListener('mousedown', impulse);
+
+        
+        reset();
+        addLog("SYSTEM BOOT SEQUENCE COMPLETED.");
+        requestAnimationFrame(loop);
+
+    </script>
+
+</body></html>

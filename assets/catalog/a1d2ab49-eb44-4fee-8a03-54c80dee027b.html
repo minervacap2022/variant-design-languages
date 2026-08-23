@@ -1,0 +1,698 @@
+<html lang="en" vid="0"><head vid="1">
+<meta charset="UTF-8" vid="2">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+<title vid="4">Spatial Lineage | Connection Map</title>
+
+<style vid="5">
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    :root {
+        --bg-color: #f2f4f8;
+        --text-main: #334155;
+        --text-muted: #94a3b8;
+        
+        --blue-main: #2d7df6;
+        --blue-light: #4892fc;
+        --blue-shadow: rgba(45, 125, 246, 0.4);
+        
+        --shadow-ambient: rgba(20, 35, 70, 0.04);
+        --shadow-cast: rgba(20, 35, 70, 0.08);
+        --shadow-deep: rgba(20, 35, 70, 0.12);
+
+        --font-stack: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        user-select: none;
+    }
+
+    body, html {
+        width: 100%;
+        height: 100%;
+        background-color: var(--bg-color);
+        font-family: var(--font-stack);
+        overflow: hidden;
+        
+        background-image: radial-gradient(circle at 50% 0%, #ffffff 0%, var(--bg-color) 80%);
+    }
+
+    
+    .ui-layer {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 1000;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 40px;
+    }
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        pointer-events: auto;
+    }
+
+    .brand {
+        font-weight: 600;
+        font-size: 14px;
+        color: var(--text-main);
+        letter-spacing: -0.02em;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .brand::before {
+        content: '';
+        display: block;
+        width: 12px;
+        height: 12px;
+        background: var(--blue-main);
+        border-radius: 4px;
+    }
+
+    .controls {
+        display: flex;
+        gap: 12px;
+    }
+
+    .btn {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-family: var(--font-stack);
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text-main);
+        cursor: pointer;
+        box-shadow: 0 4px 12px var(--shadow-ambient);
+        transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+        background: #fff;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px var(--shadow-cast);
+    }
+
+    .instructions {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--text-muted);
+        text-align: center;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        pointer-events: auto;
+    }
+
+    
+    .viewport {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        perspective: 2000px; 
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: grab;
+    }
+    
+    .viewport:active {
+        cursor: grabbing;
+    }
+
+    .camera {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        transition: transform 0.1s cubic-bezier(0.2, 0, 0, 1);
+        
+        transform: translateZ(-500px) rotateX(45deg) rotateZ(-15deg);
+    }
+
+    .world {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        transform-style: preserve-3d;
+    }
+
+    
+    .connections-layer {
+        position: absolute;
+        top: -2000px;
+        left: -2000px;
+        width: 4000px;
+        height: 4000px;
+        pointer-events: none;
+        transform: translateZ(-1px); 
+    }
+
+    .link-path {
+        fill: none;
+        stroke: #e2e8f0;
+        stroke-width: 6;
+        stroke-linecap: round;
+        
+        filter: drop-shadow(0px 4px 6px var(--shadow-ambient));
+        transition: stroke 0.3s ease;
+    }
+
+    
+    .node-container {
+        position: absolute;
+        transform-style: preserve-3d;
+        transition: filter 0.4s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        will-change: transform, filter;
+    }
+
+    .node {
+        position: absolute;
+        top: -40px; 
+        left: -40px;
+        width: 80px;
+        height: 80px;
+        border-radius: 24px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        pointer-events: auto;
+        cursor: pointer;
+        transform-style: preserve-3d;
+    }
+
+    
+    .node-white {
+        background: #ffffff;
+        
+        box-shadow: 
+            inset 2px 2px 4px rgba(255, 255, 255, 1),
+            inset -2px -4px 8px rgba(0, 0, 0, 0.02),
+            0px 4px 8px rgba(0, 0, 0, 0.04),
+            20px 30px 40px -10px var(--shadow-cast),
+            0px 10px 20px var(--shadow-ambient);
+        border: 1px solid rgba(255,255,255,0.8);
+    }
+
+    
+    .node-blue {
+        width: 100px;
+        height: 100px;
+        top: -50px;
+        left: -50px;
+        border-radius: 32px;
+        background: linear-gradient(135deg, var(--blue-light), var(--blue-main));
+        
+        box-shadow: 
+            inset 2px 2px 6px rgba(255, 255, 255, 0.4),
+            inset -2px -6px 12px rgba(0, 0, 0, 0.15),
+            0px 10px 20px var(--blue-shadow),
+            25px 40px 50px -10px var(--shadow-deep);
+    }
+
+    
+    .node-blue::after {
+        content: '';
+        position: absolute;
+        top: 6px;
+        left: 6px;
+        right: 6px;
+        bottom: 6px;
+        border-radius: 26px;
+        background: linear-gradient(135deg, #5b9dff, #3281f6);
+        box-shadow: 
+            inset 1px 1px 3px rgba(255, 255, 255, 0.5),
+            0px 4px 10px rgba(0, 0, 0, 0.1);
+        z-index: -1;
+    }
+
+    
+    .node-glass {
+        background: rgba(255, 255, 255, 0.5);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        box-shadow: 
+            0 8px 32px 0 rgba(31, 38, 135, 0.05),
+            inset 2px 2px 5px rgba(255, 255, 255, 0.6);
+        
+        border-radius: 16px;
+    }
+    
+    .node-glass.bond-marriage {
+        background: rgba(45, 125, 246, 0.15);
+        border-color: rgba(255, 255, 255, 0.6);
+    }
+
+    
+    .node-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        transform: translateZ(20px); 
+    }
+
+    .node-blue .node-content {
+        color: white;
+    }
+
+    .avatar-initial {
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: -0.05em;
+        margin-bottom: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .node-blue .avatar-initial {
+        font-size: 28px;
+    }
+
+    .node-name {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--text-main);
+        white-space: nowrap;
+    }
+
+    .node-blue .node-name {
+        color: white;
+        font-size: 13px;
+    }
+
+    .node-relation {
+        font-size: 9px;
+        font-weight: 500;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-top: 2px;
+    }
+
+    .node-blue .node-relation {
+        color: rgba(255, 255, 255, 0.8);
+    }
+
+    
+    .node-container:hover {
+        transform: translateZ(40px) scale(1.05);
+        z-index: 100;
+    }
+
+    .node-container:hover .node-white {
+        box-shadow: 
+            inset 2px 2px 4px rgba(255, 255, 255, 1),
+            inset -2px -4px 8px rgba(0, 0, 0, 0.02),
+            0px 8px 16px rgba(0, 0, 0, 0.06),
+            30px 50px 60px -10px var(--shadow-deep);
+    }
+
+    
+    .blur-light { filter: blur(2px) opacity(0.8); }
+    .blur-medium { filter: blur(4px) opacity(0.6); }
+    .blur-heavy { filter: blur(8px) opacity(0.4); }
+    .focus { filter: blur(0px) opacity(1); }
+
+    
+    .meta-panel {
+        position: absolute;
+        bottom: -50px;
+        left: 50%;
+        transform: translateX(-50%) translateZ(30px);
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(20px);
+        padding: 8px 12px;
+        border-radius: 12px;
+        box-shadow: 0 10px 24px var(--shadow-cast);
+        border: 1px solid rgba(255, 255, 255, 1);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.2s ease;
+        pointer-events: none;
+        white-space: nowrap;
+        display: flex;
+        gap: 12px;
+    }
+
+    .node-container:hover .meta-panel {
+        opacity: 1;
+        visibility: visible;
+        bottom: -60px;
+    }
+
+    .meta-item {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .meta-label {
+        font-size: 8px;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        font-weight: 600;
+    }
+
+    .meta-value {
+        font-size: 10px;
+        color: var(--text-main);
+        font-weight: 500;
+    }
+
+    
+    .down-arrow {
+        width: 14px;
+        height: 14px;
+        background: currentColor;
+        clip-path: polygon(40% 0, 60% 0, 60% 50%, 100% 50%, 50% 100%, 0 50%, 40% 50%);
+        margin-top: 4px;
+    }
+    
+    .node-blue .down-arrow {
+        color: white;
+    }
+
+</style>
+</head>
+<body vid="6">
+
+<div class="ui-layer" vid="7">
+    <div class="header" vid="8">
+        <div class="brand" vid="9">Genealogy Spatial</div>
+        <div class="controls" vid="10">
+            <button class="btn" onclick="resetView()" vid="11">Reset View</button>
+        </div>
+    </div>
+    <div class="instructions" vid="12">Drag to Pan • Scroll to Zoom • Hover for Details</div>
+</div>
+
+<div class="viewport" id="viewport" vid="13">
+    <div class="camera" id="camera" vid="14">
+        <div class="world" id="world" vid="15">
+            
+            <svg class="connections-layer" id="connections" vid="16"></svg>
+            
+        </div>
+    </div>
+</div>
+
+<script vid="17">
+    
+    const lineageData = [
+        
+        { id: 'me', name: 'Alexander', relation: 'Primary', dob: '1988', blood: 'A+', type: 'primary', x: 0, y: 0, z: 40 },
+        { id: 'spouse', name: 'Sarah', relation: 'Spouse', dob: '1990', blood: 'O+', type: 'relative', x: 140, y: 0, z: 40 },
+        
+        
+        { id: 'father', name: 'Robert', relation: 'Father', dob: '1960', blood: 'A-', type: 'relative', x: -60, y: -160, z: 0 },
+        { id: 'mother', name: 'Elena', relation: 'Mother', dob: '1962', blood: 'AB+', type: 'relative', x: 60, y: -160, z: 0 },
+        
+        
+        { id: 's_father', name: 'David', relation: 'Father-in-law', dob: '1958', blood: 'O+', type: 'relative', x: 200, y: -160, z: 0 },
+        { id: 's_mother', name: 'Maria', relation: 'Mother-in-law', dob: '1961', blood: 'B-', type: 'relative', x: 320, y: -160, z: 0 },
+
+        
+        { id: 'child1', name: 'Leo', relation: 'Son', dob: '2015', blood: 'A+', type: 'relative', x: 20, y: 160, z: 60 },
+        { id: 'child2', name: 'Mia', relation: 'Daughter', dob: '2018', blood: 'O+', type: 'relative', x: 120, y: 160, z: 60 },
+
+        
+        { id: 'sibling1', name: 'James', relation: 'Brother', dob: '1985', blood: 'A+', type: 'relative', x: -160, y: 20, z: 20 },
+        
+        
+        { id: 'gf_p', name: 'Arthur', relation: 'Grandfather', dob: '1935', blood: 'A+', type: 'relative', x: -100, y: -300, z: -40 },
+        { id: 'gm_p', name: 'Rose', relation: 'Grandmother', dob: '1938', blood: 'A-', type: 'relative', x: -20, y: -300, z: -40 },
+        
+        
+        { id: 'aunt1', name: 'Clara', relation: 'Aunt', dob: '1965', blood: 'A+', type: 'relative', x: -220, y: -140, z: -10 },
+        { id: 'cousin1', name: 'Tom', relation: 'Cousin', dob: '1992', blood: 'A-', type: 'relative', x: -280, y: 0, z: 0 }
+    ];
+
+    
+    const links = [
+        
+        { source: 'me', target: 'spouse', type: 'marriage' },
+        { source: 'father', target: 'mother', type: 'marriage' },
+        { source: 's_father', target: 's_mother', type: 'marriage' },
+        { source: 'gf_p', target: 'gm_p', type: 'marriage' },
+        
+        
+        { source: 'father', target: 'me', type: 'descent' },
+        { source: 'mother', target: 'me', type: 'descent' },
+        { source: 'father', target: 'sibling1', type: 'descent' },
+        { source: 'mother', target: 'sibling1', type: 'descent' },
+        
+        { source: 's_father', target: 'spouse', type: 'descent' },
+        { source: 's_mother', target: 'spouse', type: 'descent' },
+
+        { source: 'me', target: 'child1', type: 'descent' },
+        { source: 'spouse', target: 'child1', type: 'descent' },
+        { source: 'me', target: 'child2', type: 'descent' },
+        { source: 'spouse', target: 'child2', type: 'descent' },
+
+        { source: 'gf_p', target: 'father', type: 'descent' },
+        { source: 'gm_p', target: 'father', type: 'descent' },
+        { source: 'gf_p', target: 'aunt1', type: 'descent' },
+        { source: 'gm_p', target: 'aunt1', type: 'descent' },
+        
+        { source: 'aunt1', target: 'cousin1', type: 'descent' }
+    ];
+
+    const world = document.getElementById('world');
+    const svgLayer = document.getElementById('connections');
+    const camera = document.getElementById('camera');
+    const viewport = document.getElementById('viewport');
+
+    
+    let currentRotX = 45;
+    let currentRotZ = -15;
+    let currentTransZ = -300;
+    let panX = 0;
+    let panY = 0;
+    
+    let isDragging = false;
+    let startX, startY;
+
+    function renderScene() {
+        
+        world.innerHTML = '<svg class="connections-layer" id="connections"></svg>';
+        const newSvgLayer = document.getElementById('connections');
+
+        
+        links.forEach(link => {
+            const s = lineageData.find(n => n.id === link.source);
+            const t = lineageData.find(n => n.id === link.target);
+            if (!s || !t) return;
+
+            if (link.type === 'descent') {
+                
+                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                
+                
+                const sx = s.x + 2000;
+                const sy = s.y + 2000;
+                const tx = t.x + 2000;
+                const ty = t.y + 2000;
+                
+                
+                const cx1 = sx;
+                const cy1 = sy + Math.abs(ty - sy) / 2;
+                const cx2 = tx;
+                const cy2 = ty - Math.abs(ty - sy) / 2;
+
+                path.setAttribute('d', `M ${sx} ${sy} C ${cx1} ${cy1}, ${cx2} ${cy2}, ${tx} ${ty}`);
+                path.classList.add('link-path');
+                
+                if(s.z < 0 || t.z < 0) {
+                    path.style.opacity = '0.3';
+                    path.style.strokeWidth = '4';
+                }
+                newSvgLayer.appendChild(path);
+            } 
+            else if (link.type === 'marriage') {
+                
+                const bridge = document.createElement('div');
+                bridge.className = 'node-container';
+                
+                
+                const mx = (s.x + t.x) / 2;
+                const my = (s.y + t.y) / 2;
+                const mz = Math.min(s.z, t.z) - 5; 
+                
+                
+                const dist = Math.sqrt(Math.pow(t.x - s.x, 2) + Math.pow(t.y - s.y, 2));
+                
+                bridge.style.transform = `translate3d(${mx}px, ${my}px, ${mz}px)`;
+                
+                bridge.innerHTML = `
+                    <div class="node node-glass bond-marriage" style="width: ${dist + 20}px; height: 40px; top: -20px; left: -${(dist+20)/2}px;"></div>
+                `;
+                world.appendChild(bridge);
+            }
+        });
+
+        
+        lineageData.forEach(node => {
+            const el = document.createElement('div');
+            el.className = 'node-container';
+            el.dataset.id = node.id;
+            
+            
+            el.style.transform = `translate3d(${node.x}px, ${node.y}px, ${node.z}px)`;
+
+            
+            if (node.z < -20) el.classList.add('blur-medium');
+            else if (node.z < 0) el.classList.add('blur-light');
+
+            const isPrimary = node.type === 'primary';
+            const nodeClass = isPrimary ? 'node-blue' : 'node-white';
+            
+            
+            let visual = `<div class="avatar-initial">${node.name.charAt(0)}</div>`;
+            if (isPrimary) {
+                
+                visual = `<div class="down-arrow"></div>`;
+            }
+
+            el.innerHTML = `
+                <div class="node ${nodeClass}">
+                    <div class="node-content">
+                        ${visual}
+                        <div class="node-name">${node.name}</div>
+                        <div class="node-relation">${node.relation}</div>
+                    </div>
+                </div>
+                <div class="meta-panel">
+                    <div class="meta-item">
+                        <span class="meta-label">DOB</span>
+                        <span class="meta-value">${node.dob}</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">SYS</span>
+                        <span class="meta-value">${node.blood}</span>
+                    </div>
+                </div>
+            `;
+            
+            
+            el.addEventListener('mouseenter', () => {
+                document.querySelectorAll('.node-container').forEach(n => {
+                    if (n !== el) {
+                        n.classList.remove('blur-light', 'blur-medium');
+                        n.classList.add('blur-heavy');
+                    }
+                });
+                
+                const relatedLinks = links.filter(l => l.source === node.id || l.target === node.id);
+                relatedLinks.forEach(l => {
+                    const relativeId = l.source === node.id ? l.target : l.source;
+                    const relNode = document.querySelector(`[data-id="${relativeId}"]`);
+                    if(relNode) {
+                        relNode.classList.remove('blur-heavy');
+                        relNode.classList.add('blur-light'); 
+                    }
+                });
+            });
+
+            el.addEventListener('mouseleave', () => {
+                
+                document.querySelectorAll('.node-container').forEach(n => {
+                    n.classList.remove('blur-heavy', 'blur-light', 'blur-medium');
+                    const z = parseFloat(n.style.transform.split(', ')[2]) || 0;
+                    if (z < -20) n.classList.add('blur-medium');
+                    else if (z < 0) n.classList.add('blur-light');
+                });
+            });
+
+            world.appendChild(el);
+        });
+        
+        updateCamera();
+    }
+
+    
+    function updateCamera() {
+        camera.style.transform = `translateZ(${currentTransZ}px) rotateX(${currentRotX}deg) rotateZ(${currentRotZ}deg) translateX(${panX}px) translateY(${panY}px)`;
+    }
+
+    
+    viewport.addEventListener('mousedown', (e) => {
+        if(e.target.closest('.node-container') || e.target.closest('.btn')) return;
+        isDragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+    });
+
+    window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        
+        
+        
+        panX += dx * 0.5;
+        panY += dy * 0.5;
+        
+        startX = e.clientX;
+        startY = e.clientY;
+        updateCamera();
+    });
+
+    window.addEventListener('mouseup', () => { isDragging = false; });
+
+    
+    viewport.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        currentTransZ -= e.deltaY * 0.5;
+        
+        currentTransZ = Math.max(-1500, Math.min(200, currentTransZ));
+        updateCamera();
+    }, { passive: false });
+
+    
+    viewport.addEventListener('mousemove', (e) => {
+        if(isDragging) return;
+        const x = (e.clientX / window.innerWidth - 0.5) * 2;
+        const y = (e.clientY / window.innerHeight - 0.5) * 2;
+        
+        
+        const targetRotX = 45 - (y * 5);
+        const targetRotZ = -15 + (x * 5);
+        
+        camera.style.transform = `translateZ(${currentTransZ}px) rotateX(${targetRotX}deg) rotateZ(${targetRotZ}deg) translateX(${panX}px) translateY(${panY}px)`;
+    });
+
+    viewport.addEventListener('mouseleave', () => {
+         updateCamera(); 
+    });
+
+    function resetView() {
+        currentRotX = 45;
+        currentRotZ = -15;
+        currentTransZ = -300;
+        panX = 0;
+        panY = 0;
+        updateCamera();
+    }
+
+    
+    renderScene();
+
+</script>
+
+</body></html>

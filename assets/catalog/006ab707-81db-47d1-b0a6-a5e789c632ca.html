@@ -1,0 +1,443 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">Ecosystem Monitor</title>
+    <style vid="5">
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+        :root {
+            --bg: #050505;
+            --text-primary: #FFFFFF;
+            --text-secondary: #8E8E93;
+            --bar-active: #FFFFFF;
+            --bar-inactive: #333333;
+            --pad: 24px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-primary);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        
+        #ecosystem-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        
+        .glass-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            background: radial-gradient(circle at 50% 50%, transparent 40%, rgba(0,0,0,0.8) 100%);
+            pointer-events: none;
+        }
+
+        
+        .ui-container {
+            position: relative;
+            z-index: 10;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: var(--pad);
+        }
+
+        
+        header {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .story-bars {
+            display: flex;
+            gap: 4px;
+            width: 100%;
+        }
+
+        .bar {
+            height: 2px;
+            flex: 1;
+            background-color: var(--bar-inactive);
+            border-radius: 1px;
+        }
+
+        .bar.active {
+            background-color: var(--bar-active);
+        }
+
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 8px;
+        }
+
+        .title {
+            font-size: 17px;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            color: var(--text-secondary);
+        }
+
+        .actions {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        
+        .icon-ellipsis {
+            display: flex;
+            gap: 3px;
+        }
+        .icon-ellipsis span {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            border: 1.5px solid var(--text-primary);
+        }
+
+        
+        .hero-data {
+            margin-top: 24px;
+            display: flex;
+            align-items: baseline;
+            
+        }
+
+        .hero-value {
+            font-size: clamp(80px, 22vw, 120px);
+            font-weight: 500;
+            letter-spacing: -0.05em;
+            line-height: 0.9;
+        }
+
+        .hero-unit {
+            font-size: clamp(32px, 8vw, 48px);
+            font-weight: 500;
+            letter-spacing: -0.03em;
+            margin-left: 4px;
+        }
+
+        
+        footer {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            margin-bottom: 24px;
+        }
+
+        .status-text {
+            font-size: clamp(24px, 6.5vw, 32px);
+            font-weight: 500;
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            max-width: 90%;
+        }
+
+        
+        .controls {
+            display: flex;
+            gap: 24px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 24px;
+        }
+
+        .control-item {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            cursor: pointer;
+            opacity: 0.6;
+            transition: opacity 0.2s ease;
+        }
+
+        .control-item:hover, .control-item.active {
+            opacity: 1;
+        }
+
+        .control-item svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--text-primary);
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .control-label {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+    </style>
+</head>
+<body vid="6">
+
+    
+    <canvas id="ecosystem-canvas" vid="7"></canvas>
+    <div class="glass-overlay" vid="8"></div>
+
+    
+    <div class="ui-container" vid="9">
+        
+        <header vid="10">
+            <div class="story-bars" vid="11">
+                <div class="bar active" vid="12"></div>
+                <div class="bar active" vid="13"></div>
+                <div class="bar active" vid="14"></div>
+                <div class="bar" vid="15"></div>
+                <div class="bar" vid="16"></div>
+                <div class="bar" vid="17"></div>
+            </div>
+            <div class="top-nav" vid="18">
+                <div class="title" vid="19">Zone 03 — Bioluminescence</div>
+                <div class="actions" vid="20">
+                    <button class="icon-btn" vid="21">
+                        <div class="icon-ellipsis" vid="22">
+                            <span vid="23"></span><span vid="24"></span><span vid="25"></span>
+                        </div>
+                    </button>
+                    <button class="icon-btn" vid="26">
+                        <svg viewBox="0 0 24 24" vid="27">
+                            <line x1="18" y1="6" x2="6" y2="18" vid="28"></line>
+                            <line x1="6" y1="6" x2="18" y2="18" vid="29"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="hero-data" vid="30">
+                
+                <div class="hero-value" vid="31">84,5</div>
+                <div class="hero-unit" vid="32">%</div>
+            </div>
+        </header>
+
+        <footer vid="33">
+            <div class="status-text" vid="34">
+                Flora stabilized.<br vid="35">
+                Spores propagating.<br vid="36">
+                Gentle condensation<br vid="37">
+                cycle in 12 minutes.
+            </div>
+
+            
+            <div class="controls" vid="38">
+                <div class="control-item active" vid="39">
+                    <svg viewBox="0 0 24 24" vid="40"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" vid="41"></path></svg>
+                    <span class="control-label" vid="42">Humid</span>
+                </div>
+                <div class="control-item" vid="43">
+                    <svg viewBox="0 0 24 24" vid="44"><circle cx="12" cy="12" r="5" vid="45"></circle><line x1="12" y1="1" x2="12" y2="3" vid="46"></line><line x1="12" y1="21" x2="12" y2="23" vid="47"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" vid="48"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" vid="49"></line><line x1="1" y1="12" x2="3" y2="12" vid="50"></line><line x1="21" y1="12" x2="23" y2="12" vid="51"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" vid="52"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" vid="53"></line></svg>
+                    <span class="control-label" vid="54">Light</span>
+                </div>
+                <div class="control-item" vid="55">
+                    <svg viewBox="0 0 24 24" vid="56"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z" vid="57"></path><circle cx="12" cy="10" r="3" vid="58"></circle></svg>
+                    <span class="control-label" vid="59">Species</span>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <script vid="60">
+        
+        const canvas = document.getElementById('ecosystem-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let width, height;
+        let tendrils = [];
+        let spores = [];
+
+        
+        const colors = {
+            cyan: 'rgba(0, 255, 204, ',
+            blue: 'rgba(0, 153, 255, ',
+            purple: 'rgba(153, 51, 255, '
+        };
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            initEcosystem();
+        }
+
+        class Tendril {
+            constructor() {
+                this.x = Math.random() * width;
+                this.baseX = this.x;
+                this.segments = Math.floor(Math.random() * 5) + 5;
+                this.length = (Math.random() * height * 0.4) + height * 0.2;
+                this.segmentLength = this.length / this.segments;
+                this.swaySpeed = (Math.random() * 0.002) + 0.001;
+                this.offset = Math.random() * Math.PI * 2;
+                this.color = Object.values(colors)[Math.floor(Math.random() * 3)];
+                this.alpha = (Math.random() * 0.3) + 0.1;
+            }
+
+            draw(time) {
+                ctx.beginPath();
+                ctx.moveTo(this.baseX, height);
+                
+                let currentX = this.baseX;
+                let currentY = height;
+
+                for (let i = 1; i <= this.segments; i++) {
+                    
+                    let sway = Math.sin(time * this.swaySpeed + this.offset + (i * 0.5)) * (i * 5);
+                    let targetX = this.baseX + sway;
+                    let targetY = height - (i * this.segmentLength);
+                    
+                    
+                    ctx.quadraticCurveTo(currentX, currentY, targetX, targetY);
+                    
+                    currentX = targetX;
+                    currentY = targetY;
+                }
+
+                ctx.strokeStyle = `${this.color}${this.alpha})`;
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                
+                ctx.beginPath();
+                ctx.arc(currentX, currentY, 3, 0, Math.PI * 2);
+                ctx.fillStyle = `${this.color}${this.alpha + 0.5})`;
+                ctx.fill();
+            }
+        }
+
+        class Spore {
+            constructor() {
+                this.reset(true);
+            }
+
+            reset(randomY = false) {
+                this.x = Math.random() * width;
+                this.y = randomY ? Math.random() * height : -10;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedY = (Math.random() * 0.5) + 0.1;
+                this.speedX = (Math.random() - 0.5) * 0.5;
+                this.color = Object.values(colors)[Math.floor(Math.random() * 3)];
+                this.alpha = Math.random() * 0.8;
+                this.pulseSpeed = (Math.random() * 0.05) + 0.01;
+            }
+
+            draw(time) {
+                this.y += this.speedY;
+                this.x += this.speedX + Math.sin(time * 0.001 + this.y * 0.01) * 0.2; 
+
+                if (this.y > height + 10) this.reset();
+                if (this.x < 0) this.x = width;
+                if (this.x > width) this.x = 0;
+
+                
+                let currentAlpha = this.alpha + Math.sin(time * this.pulseSpeed) * 0.2;
+                currentAlpha = Math.max(0, Math.min(1, currentAlpha));
+
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `${this.color}${currentAlpha})`;
+                
+                
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = `${this.color}1)`;
+                ctx.fill();
+                ctx.shadowBlur = 0; 
+            }
+        }
+
+        function initEcosystem() {
+            tendrils = [];
+            spores = [];
+            
+            
+            const numTendrils = Math.floor(width / 30);
+            const numSpores = Math.floor(width / 10);
+
+            for (let i = 0; i < numTendrils; i++) tendrils.push(new Tendril());
+            for (let i = 0; i < numSpores; i++) spores.push(new Spore());
+        }
+
+        function animate(time) {
+            
+            ctx.fillStyle = 'rgba(5, 5, 5, 0.2)'; 
+            ctx.fillRect(0, 0, width, height);
+
+            
+            tendrils.forEach(t => t.draw(time));
+            spores.forEach(s => s.draw(time));
+
+            
+            if (Math.random() > 0.95) {
+                ctx.beginPath();
+                let rx = Math.random() * width;
+                ctx.moveTo(rx, Math.random() * height);
+                ctx.lineTo(rx, height);
+                ctx.strokeStyle = 'rgba(255,255,255,0.03)';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resize);
+        
+        
+        resize();
+        requestAnimationFrame(animate);
+
+    </script>
+
+</body></html>

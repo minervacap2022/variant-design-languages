@@ -1,0 +1,426 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">SQUARE GRID — STUDIO ARCHE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&amp;family=Playfair+Display:ital,wght@1,400;1,700&amp;family=JetBrains+Mono:wght@300&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        :root {
+            --bg: #D1D1CB;
+            --bg-deep: #BEBEB7;
+            --text: #1A1A1A;
+            --border: #B8B8B2;
+            --accent: #E2FF00;
+            --unit: 80px;
+            --transition: 0.6s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: none; 
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        
+        #cursor {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: multiply;
+            transition: transform 0.1s ease-out;
+        }
+
+        
+        .master-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            border-left: 1px solid var(--border);
+            min-height: 100vh;
+        }
+
+        .grid-col {
+            border-right: 1px solid var(--border);
+            height: 100%;
+            position: relative;
+        }
+
+        
+        .content-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 10;
+        }
+
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 24px;
+            width: 100%;
+            font-size: 11px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .logo {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 18px;
+            letter-spacing: -0.02em;
+            text-align: center;
+        }
+
+        
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background-color: var(--border);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            margin-top: 40px;
+        }
+
+        .square {
+            aspect-ratio: 1 / 1;
+            background-color: var(--bg);
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            transition: background-color var(--transition);
+        }
+
+        .square:hover {
+            background-color: #C8C8C1;
+        }
+
+        .square.double-width {
+            grid-column: span 2;
+            aspect-ratio: 2 / 1;
+        }
+
+        .square.double-height {
+            grid-row: span 2;
+            aspect-ratio: 1 / 2;
+        }
+
+        
+        .num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            opacity: 0.6;
+        }
+
+        .square h2 {
+            font-size: 32px;
+            font-weight: 400;
+            line-height: 0.9;
+            letter-spacing: -0.04em;
+        }
+
+        .square h2 em {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .meta-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 8px;
+            display: block;
+        }
+
+        
+        .stack-detail {
+            height: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: -20px;
+        }
+
+        .stack-line {
+            height: 1px;
+            background: var(--border);
+            margin-bottom: 4px;
+        }
+
+        
+        .image-card {
+            background-size: cover;
+            background-position: center;
+            filter: grayscale(1) contrast(1.1) brightness(0.9);
+            transition: filter var(--transition), transform var(--transition);
+        }
+
+        .image-card:hover {
+            filter: grayscale(0.2) contrast(1);
+            transform: scale(1.02);
+            z-index: 5;
+        }
+
+        
+        .list-module {
+            border-top: 1px solid var(--border);
+            margin-top: 100px;
+        }
+
+        .list-item {
+            display: grid;
+            grid-template-columns: 80px 1fr 200px;
+            padding: 32px 24px;
+            border-bottom: 1px solid var(--border);
+            align-items: baseline;
+            transition: background var(--transition);
+        }
+
+        .list-item:hover {
+            background: var(--bg-deep);
+        }
+
+        .list-item .title {
+            font-size: 48px;
+            font-weight: 400;
+            letter-spacing: -0.03em;
+        }
+
+        .list-item .tags {
+            font-size: 11px;
+            text-transform: uppercase;
+            opacity: 0.5;
+            text-align: right;
+        }
+
+        
+        footer {
+            padding: 60px 24px 40px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-links a {
+            color: inherit;
+            text-decoration: none;
+            opacity: 0.6;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        
+        @media (max-width: 900px) {
+            .grid-container { grid-template-columns: repeat(2, 1fr); }
+            .square.double-width { grid-column: span 2; }
+            .list-item { grid-template-columns: 40px 1fr; }
+            .list-item .tags { display: none; }
+            .list-item .title { font-size: 28px; }
+        }
+    </style>
+</head>
+<body vid="9">
+
+    <div id="cursor" vid="10"></div>
+
+    <div class="master-grid" vid="11">
+        <div class="grid-col" vid="12"></div>
+        <div class="grid-col" vid="13"></div>
+        <div class="grid-col" vid="14"></div>
+        <div class="grid-col" vid="15"></div>
+        <div class="grid-col" vid="16"></div>
+        <div class="grid-col" vid="17"></div>
+        <div class="grid-col" vid="18"></div>
+        <div class="grid-col" vid="19"></div>
+        <div class="grid-col" vid="20"></div>
+        <div class="grid-col" vid="21"></div>
+        <div class="grid-col" vid="22"></div>
+        <div class="grid-col" vid="23"></div>
+    </div>
+
+    <div class="content-overlay" vid="24">
+        <nav vid="25">
+            <div vid="26">Menu</div>
+            <div class="logo" vid="27">STUDIO <br vid="28">ARCHE</div>
+            <div vid="29">Contacts</div>
+        </nav>
+
+        <header style="text-align: center; padding: 120px 0 60px 0;" vid="30">
+            <div class="stack-detail" vid="31">
+                <div class="stack-line" style="width: 120px; opacity: 0.2;" vid="32"></div>
+                <div class="stack-line" style="width: 160px; opacity: 0.4;" vid="33"></div>
+                <div class="stack-line" style="width: 200px; opacity: 0.6;" vid="34"></div>
+                <div class="stack-line" style="width: 240px;" vid="35"></div>
+            </div>
+            <span class="meta-label" vid="36">Square Grid System v.04</span>
+            <h1 style="font-size: 8vw; font-weight: 400; letter-spacing: -0.05em; line-height: 0.85; margin-top: 20px;" vid="37">
+                Shaping <em vid="38">the</em> <br vid="39">future grid
+            </h1>
+        </header>
+
+        <section class="grid-container" vid="40">
+            
+            <div class="square" vid="41">
+                <span class="num" vid="42">01</span>
+                <h2 vid="43">Modular <em vid="44">Logic</em></h2>
+                <span class="meta-label" vid="45">System Architecture</span>
+            </div>
+
+            
+            <div class="square image-card" style="background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&amp;fit=crop&amp;q=80&amp;w=1000');" vid="46">
+                <div style="background: rgba(209, 209, 203, 0.8); padding: 4px 8px; font-size: 9px; align-self: flex-start;" vid="47">EST. 1994</div>
+            </div>
+
+            
+            <div class="square" vid="48">
+                <span class="num" vid="49">03</span>
+                <h2 vid="50">Precision <em vid="51">Craft</em></h2>
+                <span class="meta-label" vid="52">Materiality</span>
+            </div>
+
+            
+            <div class="square double-width image-card" style="background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&amp;fit=crop&amp;q=80&amp;w=1200');" vid="53">
+                <div style="color: white; padding: 32px;" vid="54">
+                    <span class="num" style="color: white; opacity: 0.9;" vid="55">04</span>
+                    <h2 style="color: white;" vid="56">Internal <em vid="57">Spaces</em></h2>
+                </div>
+            </div>
+
+            
+            <div class="square double-height" vid="58">
+                <span class="num" vid="59">05</span>
+                <h2 vid="60">Sustainable <br vid="61"><em vid="62">Ethos</em></h2>
+                <div style="margin-top: 40px; font-size: 13px; line-height: 1.4; opacity: 0.8;" vid="63">
+                    Our methodology centers on the intersection of grid-based rationality and organic texture. Every pixel is a calculated risk.
+                </div>
+                <span class="meta-label" vid="64">Core Philosophy</span>
+            </div>
+
+            
+            <div class="square" style="background: var(--text); color: var(--bg);" vid="65">
+                <span class="num" style="color: var(--bg); opacity: 0.4;" vid="66">06</span>
+                <h2 style="color: var(--bg);" vid="67">The <em vid="68">Void</em></h2>
+                <div class="status-dot" vid="69"></div>
+            </div>
+
+            
+            <div class="square" vid="70">
+                <span class="num" vid="71">07</span>
+                <h2 vid="72">Global <em vid="73">reach</em></h2>
+                <span class="meta-label" vid="74">Milan / Paris / NYC</span>
+            </div>
+
+            
+            <div class="square image-card" style="background-image: url('https://images.unsplash.com/photo-1518005020251-095c1824ccde?auto=format&amp;fit=crop&amp;q=80&amp;w=1000');" vid="75">
+            </div>
+        </section>
+
+        <section class="list-module" vid="76">
+            <div class="list-item" vid="77">
+                <span class="num" vid="78">01</span>
+                <span class="title" vid="79">Azienda</span>
+                <span class="tags" vid="80">Heritage / Vision</span>
+            </div>
+            <div class="list-item" vid="81">
+                <span class="num" vid="82">02</span>
+                <span class="title" vid="83">Cultura</span>
+                <span class="tags" vid="84">Exhibitions / Press</span>
+            </div>
+            <div class="list-item" vid="85">
+                <span class="num" vid="86">03</span>
+                <span class="title" vid="87">Prototipia</span>
+                <span class="tags" vid="88">Research / Development</span>
+            </div>
+            <div class="list-item" vid="89">
+                <span class="num" vid="90">04</span>
+                <span class="title" vid="91">Produzione</span>
+                <span class="tags" vid="92">Scalability / Craft</span>
+            </div>
+        </section>
+
+        <footer vid="93">
+            <div vid="94">
+                <p vid="95">Tel +39 098982362 — Studio Arche S.r.l</p>
+                <p style="opacity: 0.4; margin-top: 4px;" vid="96">Via Montenapoleone, 27, Milano</p>
+            </div>
+            <div class="footer-links" vid="97">
+                <a href="#" vid="98">Privacy</a>
+                <a href="#" vid="99">Cookie</a>
+                <a href="#" vid="100">Credits</a>
+                <a href="#" vid="101">Instagram</a>
+                <a href="#" vid="102">LinkedIn</a>
+            </div>
+        </footer>
+    </div>
+
+    <script vid="103">
+        const cursor = document.getElementById('cursor');
+        
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.transform = `translate(${e.clientX - 4}px, ${e.clientY - 4}px)`;
+        });
+
+        document.querySelectorAll('a, .square, .list-item').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.style.transform += ' scale(4)';
+                cursor.style.backgroundColor = 'var(--text)';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.style.transform = cursor.style.transform.replace(' scale(4)', '');
+                cursor.style.backgroundColor = 'var(--accent)';
+            });
+        });
+
+        
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            document.querySelectorAll('.image-card').forEach(img => {
+                const speed = 0.05;
+                img.style.backgroundPositionY = `${scrolled * speed}px`;
+            });
+        });
+    </script>
+
+</body></html>

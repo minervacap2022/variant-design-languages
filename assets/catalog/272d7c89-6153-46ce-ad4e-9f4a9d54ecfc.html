@@ -1,0 +1,404 @@
+<html lang="en" vid="0"><head vid="1">
+<meta charset="UTF-8" vid="2">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+<title vid="4">zen.ai — Brand Identity Component</title>
+<style vid="5">
+    
+    :root {
+        --black: #111111;
+        --cream: #EAE6DF;
+        
+        --border-dark: rgba(234, 230, 223, 0.15); 
+        --border-light: rgba(17, 17, 17, 0.15); 
+        
+        --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        --font-mono: "JetBrains Mono", "SF Mono", "Roboto Mono", monospace;
+        
+        --grid-step: 1rem;
+    }
+
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+        font-family: var(--font-sans);
+        background-color: var(--black);
+        color: var(--cream);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        line-height: 1.2;
+        overflow-x: hidden;
+    }
+
+    
+    h1 {
+        font-size: 8vw;
+        font-weight: 500;
+        letter-spacing: -0.04em;
+        line-height: 0.9;
+        text-transform: lowercase;
+    }
+
+    .wordmark {
+        font-weight: 600;
+        letter-spacing: -0.03em;
+    }
+
+    .meta {
+        font-family: var(--font-mono);
+        font-size: 0.65rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        font-weight: 500;
+        opacity: 0.7;
+    }
+
+    .label {
+        font-size: 0.75rem;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+    }
+
+    
+    .layout-wrapper {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        border: 1px solid var(--border-dark);
+        margin: 1rem;
+    }
+
+    .section-border-b { border-bottom: 1px solid var(--border-dark); }
+    .section-border-r { border-right: 1px solid var(--border-dark); }
+
+    
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-padding: center;
+        padding: 1rem;
+    }
+
+    
+    .hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 8rem 2rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero-logo-container {
+        width: 100%;
+        max-width: 500px;
+        aspect-ratio: 1;
+        position: relative;
+    }
+
+    
+    .context-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .context-pane {
+        padding: 4rem 2rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        position: relative;
+    }
+
+    .context-pane.light {
+        background-color: var(--cream);
+        color: var(--black);
+        border-left: 1px solid var(--border-dark);
+    }
+
+    
+    .scale-test {
+        padding: 4rem 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        background-color: var(--cream);
+        color: var(--black);
+    }
+
+    .scale-row {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 4rem;
+        flex-wrap: wrap;
+    }
+
+    .scale-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    
+    .crosshair {
+        position: absolute;
+        width: 1rem;
+        height: 1rem;
+        opacity: 0.5;
+    }
+    .crosshair::before, .crosshair::after {
+        content: '';
+        position: absolute;
+        background: currentColor;
+    }
+    .crosshair::before { top: 50%; left: 0; right: 0; height: 1px; transform: translateY(-50%); }
+    .crosshair::after { left: 50%; top: 0; bottom: 0; width: 1px; transform: translateX(-50%); }
+
+    .ch-tl { top: 1rem; left: 1rem; }
+    .ch-tr { top: 1rem; right: 1rem; }
+    .ch-bl { bottom: 1rem; left: 1rem; }
+    .ch-br { bottom: 1rem; right: 1rem; }
+
+    .annotation {
+        position: absolute;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .annotation-line {
+        height: 1px;
+        width: 40px;
+        background: currentColor;
+        opacity: 0.3;
+    }
+    .annotation-text {
+        font-family: var(--font-mono);
+        font-size: 0.6rem;
+        letter-spacing: 0.05em;
+        white-space: nowrap;
+    }
+
+    
+    .zen-mark {
+        width: 100%;
+        height: 100%;
+        display: block;
+    }
+
+    
+    @media (max-width: 768px) {
+        .context-grid { grid-template-columns: 1fr; }
+        .context-pane.light { border-left: none; border-top: 1px solid var(--border-dark); }
+        h1 { font-size: 15vw; }
+        .scale-row { gap: 2rem; }
+    }
+</style>
+</head>
+<body vid="6">
+
+
+<svg aria-hidden="true" style="position: absolute; width: 0; height: 0; overflow: hidden;" version="1.1" xmlns="http://www.w3.org/2000/svg" vid="7">
+    <defs vid="8">
+        
+        
+        <linearGradient id="dither-driver" x1="40%" y1="0%" x2="100%" y2="0%" vid="9">
+            <stop offset="0%" stop-color="#000" vid="10"></stop>
+            <stop offset="100%" stop-color="#fff" vid="11"></stop>
+        </linearGradient>
+
+        
+        <filter id="analog-dither" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB" vid="12">
+            
+            <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" result="noise" vid="13"></feTurbulence>
+            
+            
+            <feColorMatrix type="matrix" values="0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0.33 0.33 0.33 0 0  0 0 0 1 0" in="noise" result="grayNoise" vid="14"></feColorMatrix>
+
+            
+            
+            <feComposite operator="arithmetic" k1="0" k2="1" k3="1" k4="-0.5" in="SourceGraphic" in2="grayNoise" result="combined" vid="15"></feComposite>
+
+            
+            <feComponentTransfer in="combined" result="threshold" vid="16">
+                <feFuncR type="step" stepv="0.5" vid="17"></feFuncR>
+                <feFuncG type="step" stepv="0.5" vid="18"></feFuncG>
+                <feFuncB type="step" stepv="0.5" vid="19"></feFuncB>
+            </feComponentTransfer>
+
+            
+            
+            
+            
+            <feColorMatrix type="matrix" values="
+                0.8510 0 0 0 0.0666
+                0.8353 0 0 0 0.0666
+                0.8079 0 0 0 0.0666
+                0 0 0 1 0
+            " in="threshold" vid="20"></feColorMatrix>
+        </filter>
+        
+        
+        <clipPath id="mark-circle-clip" vid="21">
+            <circle cx="50" cy="50" r="50" vid="22"></circle>
+        </clipPath>
+    </defs>
+</svg>
+
+<div class="layout-wrapper" vid="23">
+    
+    
+    <header class="section-border-b" vid="24">
+        <div class="meta" vid="25">SYS.ID: ZEN-MARK-01</div>
+        <div class="meta" vid="26">AI-NATIVE PODCAST STUDIO</div>
+        <div class="meta" vid="27">STATUS: FINAL</div>
+    </header>
+
+    
+    <section class="hero section-border-b" vid="28">
+        <div class="crosshair ch-tl" vid="29"></div>
+        <div class="crosshair ch-tr" vid="30"></div>
+        <div class="crosshair ch-bl" vid="31"></div>
+        <div class="crosshair ch-br" vid="32"></div>
+        
+        <div class="hero-logo-container" vid="33">
+            
+            <svg viewBox="0 0 100 100" class="zen-mark" preserveAspectRatio="xMidYMid meet" vid="34">
+                <g clip-path="url(#mark-circle-clip)" vid="35">
+                    
+                    <rect x="0" y="0" width="100" height="100" fill="var(--cream)" vid="36"></rect>
+                    
+                    
+                    <rect x="0" y="0" width="100" height="100" fill="url(#dither-driver)" filter="url(#analog-dither)" vid="37"></rect>
+                    
+                    
+                    
+                    <path d="M 50,0 C 75,25 25,75 50,100 L 0,100 L 0,0 Z" fill="var(--black)" vid="38"></path>
+                </g>
+            </svg>
+
+            
+            <div class="annotation" style="top: 20%; left: -10%;" vid="39">
+                <div class="annotation-text" vid="40">CUBIC BEZIER [75,25 25,75]</div>
+                <div class="annotation-line" vid="41"></div>
+            </div>
+            <div class="annotation" style="bottom: 25%; right: -15%;" vid="42">
+                <div class="annotation-line" vid="43"></div>
+                <div class="annotation-text" vid="44">STOCHASTIC THRESHOLD</div>
+            </div>
+        </div>
+
+        <div style="margin-top: 4rem; text-align: center;" vid="45">
+            <h1 style="margin-bottom: 0.5rem;" vid="46">zen.ai</h1>
+            <div class="label" vid="47">Primary Identity Mark</div>
+        </div>
+    </section>
+
+    
+    <section class="context-grid section-border-b" vid="48">
+        
+        
+        <div class="context-pane dark" vid="49">
+            <div class="meta" style="position: absolute; top: 1rem; left: 1rem;" vid="50">FIG 01. DARK CONTEXT</div>
+            
+            <div style="width: 120px; height: 120px;" vid="51">
+                <svg viewBox="0 0 100 100" class="zen-mark" vid="52">
+                    <g clip-path="url(#mark-circle-clip)" vid="53">
+                        <rect x="0" y="0" width="100" height="100" fill="var(--cream)" vid="54"></rect>
+                        <rect x="0" y="0" width="100" height="100" fill="url(#dither-driver)" filter="url(#analog-dither)" vid="55"></rect>
+                        <path d="M 50,0 C 75,25 25,75 50,100 L 0,100 L 0,0 Z" fill="var(--black)" vid="56"></path>
+                    </g>
+                </svg>
+            </div>
+            
+            <div style="display: flex; align-items: center; gap: 0.75rem;" vid="57">
+                <div style="width: 24px; height: 24px;" vid="58">
+                    <svg viewBox="0 0 100 100" class="zen-mark" vid="59">
+                        <g clip-path="url(#mark-circle-clip)" vid="60"><rect x="0" y="0" width="100" height="100" fill="url(#dither-driver)" filter="url(#analog-dither)" vid="61"></rect><path d="M 50,0 C 75,25 25,75 50,100 L 0,100 L 0,0 Z" fill="var(--black)" vid="62"></path></g>
+                    </svg>
+                </div>
+                <span class="wordmark" style="font-size: 1.5rem; letter-spacing: -0.05em;" vid="63">zen.ai</span>
+            </div>
+        </div>
+
+        
+        <div class="context-pane light" vid="64">
+            <div class="meta" style="position: absolute; top: 1rem; left: 1rem;" vid="65">FIG 02. LIGHT CONTEXT</div>
+            
+            <div style="width: 120px; height: 120px;" vid="66">
+                <svg viewBox="0 0 100 100" class="zen-mark" vid="67">
+                    <g clip-path="url(#mark-circle-clip)" vid="68">
+                        <rect x="0" y="0" width="100" height="100" fill="var(--cream)" vid="69"></rect>
+                        <rect x="0" y="0" width="100" height="100" fill="url(#dither-driver)" filter="url(#analog-dither)" vid="70"></rect>
+                        <path d="M 50,0 C 75,25 25,75 50,100 L 0,100 L 0,0 Z" fill="var(--black)" vid="71"></path>
+                    </g>
+                </svg>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 0.75rem;" vid="72">
+                <span class="wordmark" style="font-size: 1.5rem; letter-spacing: -0.05em;" vid="73">zen.ai</span>
+                <div style="width: 24px; height: 24px;" vid="74">
+                    <svg viewBox="0 0 100 100" class="zen-mark" vid="75">
+                        <g clip-path="url(#mark-circle-clip)" vid="76"><rect x="0" y="0" width="100" height="100" fill="url(#dither-driver)" filter="url(#analog-dither)" vid="77"></rect><path d="M 50,0 C 75,25 25,75 50,100 L 0,100 L 0,0 Z" fill="var(--black)" vid="78"></path></g>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    
+    <section class="scale-test" vid="79">
+        <header style="padding: 0 0 2rem 0; justify-content: flex-start; gap: 2rem;" vid="80">
+            <div class="meta" vid="81">FIG 03. SCALE STABILITY</div>
+            <div class="meta" style="opacity: 0.5;" vid="82">PROCEDURAL NOISE RETAINS INTEGRITY AT MICRO SCALES</div>
+        </header>
+
+        <div class="scale-row" vid="83">
+            <div class="scale-item" vid="84">
+                <div style="width: 128px; height: 128px;" vid="85">
+                    <svg viewBox="0 0 100 100" class="zen-mark" vid="86">
+                        <g clip-path="url(#mark-circle-clip)" vid="87"><rect x="0" y="0" width="100" height="100" fill="url(#dither-driver)" filter="url(#analog-dither)" vid="88"></rect><path d="M 50,0 C 75,25 25,75 50,100 L 0,100 L 0,0 Z" fill="var(--black)" vid="89"></path></g>
+                    </svg>
+                </div>
+                <div class="meta" vid="90">128PX</div>
+            </div>
+            
+            <div class="scale-item" vid="91">
+                <div style="width: 64px; height: 64px;" vid="92">
+                    <svg viewBox="0 0 100 100" class="zen-mark" vid="93">
+                        <g clip-path="url(#mark-circle-clip)" vid="94"><rect x="0" y="0" width="100" height="100" fill="url(#dither-driver)" filter="url(#analog-dither)" vid="95"></rect><path d="M 50,0 C 75,25 25,75 50,100 L 0,100 L 0,0 Z" fill="var(--black)" vid="96"></path></g>
+                    </svg>
+                </div>
+                <div class="meta" vid="97">64PX</div>
+            </div>
+
+            <div class="scale-item" vid="98">
+                <div style="width: 32px; height: 32px;" vid="99">
+                    <svg viewBox="0 0 100 100" class="zen-mark" vid="100">
+                        <g clip-path="url(#mark-circle-clip)" vid="101"><rect x="0" y="0" width="100" height="100" fill="url(#dither-driver)" filter="url(#analog-dither)" vid="102"></rect><path d="M 50,0 C 75,25 25,75 50,100 L 0,100 L 0,0 Z" fill="var(--black)" vid="103"></path></g>
+                    </svg>
+                </div>
+                <div class="meta" vid="104">32PX</div>
+            </div>
+
+            <div class="scale-item" vid="105">
+                <div style="width: 16px; height: 16px;" vid="106">
+                    <svg viewBox="0 0 100 100" class="zen-mark" vid="107">
+                        <g clip-path="url(#mark-circle-clip)" vid="108"><rect x="0" y="0" width="100" height="100" fill="url(#dither-driver)" filter="url(#analog-dither)" vid="109"></rect><path d="M 50,0 C 75,25 25,75 50,100 L 0,100 L 0,0 Z" fill="var(--black)" vid="110"></path></g>
+                    </svg>
+                </div>
+                <div class="meta" vid="111">16PX</div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+
+</body></html>

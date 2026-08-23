@@ -1,0 +1,572 @@
+<html lang="en" vid="0"><head vid="1">
+<meta charset="UTF-8" vid="2">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+<title vid="4">Orphaned Asset Ledger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" vid="7">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" vid="8"></script>
+
+<style vid="9">
+    :root {
+        --bg-canvas: #FAFAFA;
+        --bg-surface: #FFFFFF;
+        --bg-hover: #F3F4F6;
+        --bg-active: #E5E7EB;
+        
+        --border-main: #E5E7EB;
+        --border-focus: #9CA3AF;
+        
+        --text-primary: #111827;
+        --text-secondary: #6B7280;
+        --text-tertiary: #9CA3AF;
+        
+        --accent-blue: #2563EB;
+        --accent-blue-bg: #DBEAFE;
+        
+        --status-red: #EF4444;
+        --status-orange: #F59E0B;
+        --status-green: #10B981;
+        --status-blue: #3B82F6;
+
+        --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        
+        --radius-sm: 4px;
+        --radius-md: 6px;
+        --radius-lg: 8px;
+        
+        --space-1: 4px;
+        --space-2: 8px;
+        --space-3: 12px;
+        --space-4: 16px;
+        --space-6: 24px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+        font-family: var(--font-sans);
+        background-color: #000; 
+        color: var(--text-primary);
+        font-size: 13px;
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+        display: flex;
+        justify-content: center;
+        min-height: 100vh;
+    }
+
+    
+    .app-container {
+        width: 100%;
+        max-width: 414px; 
+        background-color: var(--bg-canvas);
+        min-height: 100vh;
+        position: relative;
+        overflow-x: hidden;
+        border-left: 1px solid #333;
+        border-right: 1px solid #333;
+        display: flex;
+        flex-direction: column;
+    }
+
+    
+    h1, h2, h3 { font-weight: 500; letter-spacing: -0.02em; }
+    .text-xs { font-size: 11px; }
+    .text-sm { font-size: 12px; }
+    .font-mono { font-family: var(--font-mono); font-size: 0.95em; }
+    .text-secondary { color: var(--text-secondary); }
+    .text-tertiary { color: var(--text-tertiary); }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    
+    
+    .flex { display: flex; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .gap-1 { gap: var(--space-1); }
+    .gap-2 { gap: var(--space-2); }
+    .gap-3 { gap: var(--space-3); }
+    .gap-4 { gap: var(--space-4); }
+
+    
+    .border-b { border-bottom: 1px solid var(--border-main); }
+    .border-t { border-top: 1px solid var(--border-main); }
+    
+    .status-dot {
+        width: 6px; height: 6px; border-radius: 50%;
+        display: inline-block; flex-shrink: 0;
+    }
+    .dot-red { background-color: var(--status-red); }
+    .dot-orange { background-color: var(--status-orange); }
+    .dot-green { background-color: var(--status-green); }
+    .dot-blue { background-color: var(--status-blue); }
+
+    .pill {
+        display: inline-flex; align-items: center; justify-content: center;
+        padding: 2px 6px; border-radius: var(--radius-sm);
+        background: var(--bg-hover); border: 1px solid var(--border-main);
+        font-family: var(--font-mono); font-size: 10px; color: var(--text-secondary);
+    }
+    
+    button {
+        appearance: none; background: transparent; border: none;
+        cursor: pointer; font-family: inherit; font-size: inherit;
+    }
+
+    
+    header {
+        position: sticky; top: 0; z-index: 10;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border-main);
+    }
+
+    .top-bar {
+        padding: var(--space-3) var(--space-4);
+        display: flex; justify-content: space-between; align-items: center;
+    }
+
+    .search-container {
+        padding: 0 var(--space-4) var(--space-3);
+    }
+
+    .search-box {
+        display: flex; align-items: center; width: 100%;
+        background: var(--bg-canvas); border: 1px solid var(--border-main);
+        border-radius: var(--radius-md); padding: 6px var(--space-2);
+        box-shadow: inset 0 1px 2px rgba(0,0,0,0.02);
+    }
+
+    .search-box input {
+        border: none; background: transparent; outline: none;
+        width: 100%; font-family: var(--font-mono); font-size: 12px;
+        color: var(--text-primary); padding-left: var(--space-2);
+    }
+    .search-box input::placeholder { color: var(--text-tertiary); }
+
+    .view-tabs {
+        display: flex; overflow-x: auto;
+        padding: 0 var(--space-4); border-bottom: 1px solid var(--border-main);
+        background: var(--bg-surface);
+        scrollbar-width: none; 
+    }
+    .view-tabs::-webkit-scrollbar { display: none;  }
+    
+    .tab {
+        padding: var(--space-2) var(--space-3);
+        color: var(--text-secondary); white-space: nowrap;
+        border-bottom: 2px solid transparent; margin-bottom: -1px;
+    }
+    .tab.active {
+        color: var(--text-primary); font-weight: 500;
+        border-bottom-color: var(--text-primary);
+    }
+
+    
+    .feed { flex-grow: 1; background: var(--bg-canvas); }
+
+    .artifact-row {
+        background: var(--bg-surface);
+        border-bottom: 1px solid var(--border-main);
+        padding: var(--space-4);
+        display: flex; flex-direction: column; gap: var(--space-3);
+        transition: background-color 0.2s ease;
+    }
+    .artifact-row:active { background-color: var(--bg-hover); }
+
+    
+    .specimen-container {
+        display: flex; gap: var(--space-3);
+    }
+
+    .specimen-window {
+        width: 64px; height: 64px; flex-shrink: 0;
+        border: 1px solid var(--border-main);
+        border-radius: var(--radius-sm);
+        background: var(--bg-canvas);
+        position: relative; overflow: hidden;
+        display: flex; align-items: center; justify-content: center;
+        box-shadow: inset 0 1px 4px rgba(0,0,0,0.04);
+    }
+
+    
+    .specimen-glitch {
+        width: 100%; height: 100%;
+        background: repeating-linear-gradient(
+            0deg,
+            #fff,
+            #fff 2px,
+            #f0f0f0 2px,
+            #f0f0f0 4px
+        );
+        position: relative;
+    }
+    .specimen-glitch::after {
+        content: ''; position: absolute; top: 20%; left: -10%; right: -10%; height: 20%;
+        background: rgba(37, 99, 235, 0.2); mix-blend-mode: multiply;
+        transform: skewY(-5deg); filter: blur(1px);
+    }
+    .specimen-glitch::before {
+        content: ''; position: absolute; bottom: 30%; left: -20%; right: 0; height: 15%;
+        background: rgba(239, 68, 68, 0.2); mix-blend-mode: color-burn;
+        transform: skewY(2deg);
+    }
+
+    #webgl-container { width: 100%; height: 100%; }
+
+    .specimen-text {
+        font-family: var(--font-mono); font-size: 8px; line-height: 1;
+        color: var(--text-tertiary); word-break: break-all;
+        padding: 4px; text-align: left; opacity: 0.7;
+    }
+    
+    .specimen-redacted {
+        background: repeating-linear-gradient(
+            45deg,
+            var(--border-main),
+            var(--border-main) 2px,
+            var(--bg-canvas) 2px,
+            var(--bg-canvas) 4px
+        );
+        width: 100%; height: 100%;
+    }
+
+    
+    .artifact-meta { flex-grow: 1; min-width: 0; }
+    
+    .artifact-header {
+        display: flex; justify-content: space-between; align-items: flex-start;
+        margin-bottom: 2px;
+    }
+    
+    .artifact-id {
+        font-family: var(--font-mono); font-size: 13px;
+        color: var(--text-primary); font-weight: 500;
+        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .artifact-type {
+        font-size: 11px; color: var(--text-secondary);
+        display: flex; align-items: center; gap: 4px;
+    }
+
+    .artifact-desc {
+        color: var(--text-secondary); margin-top: 4px;
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;  
+        overflow: hidden;
+    }
+
+    
+    .row-actions {
+        display: flex; justify-content: space-between; align-items: center;
+        margin-top: var(--space-2);
+        padding-top: var(--space-3); border-top: 1px dashed var(--border-main);
+    }
+
+    .btn-claim {
+        background: var(--bg-surface); border: 1px solid var(--border-main);
+        padding: 4px 12px; border-radius: var(--radius-sm);
+        color: var(--text-primary); font-weight: 500; font-size: 11px;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+    }
+    .btn-claim:active { background: var(--bg-hover); }
+
+    
+    .analysis-panel {
+        background: var(--bg-surface);
+        border-bottom: 1px solid var(--border-main);
+        padding: var(--space-4);
+    }
+
+    .analysis-header {
+        display: flex; justify-content: space-between; align-items: center;
+        margin-bottom: var(--space-3);
+    }
+
+    .chart-container {
+        height: 120px; border: 1px solid var(--border-main);
+        border-radius: var(--radius-sm); background: var(--bg-canvas);
+        position: relative; overflow: hidden;
+        display: flex; align-items: flex-end; padding: 0 8px; gap: 2px;
+    }
+
+    
+    .bar {
+        flex: 1; background: var(--border-main); border-radius: 1px 1px 0 0;
+        min-width: 4px;
+    }
+    .bar.recovered { background: var(--status-blue); opacity: 0.8; }
+    .bar.corrupted { background: var(--status-red); opacity: 0.5; }
+    
+    .chart-overlay {
+        position: absolute; top: 8px; left: 8px;
+        background: rgba(255,255,255,0.9); border: 1px solid var(--border-main);
+        padding: 4px 8px; border-radius: var(--radius-sm); box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    
+    .system-status {
+        padding: var(--space-3) var(--space-4); background: var(--bg-canvas);
+        font-family: var(--font-mono); font-size: 10px; color: var(--text-tertiary);
+        display: flex; justify-content: space-between; align-items: center;
+        border-bottom: 1px solid var(--border-main);
+    }
+
+    
+    svg { display: block; }
+    .icon { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+</head>
+<body vid="10">
+
+<main class="app-container" vid="11">
+    
+    <div class="system-status" vid="12">
+        <div class="flex items-center gap-1" vid="13">
+            <div class="status-dot dot-green" vid="14"></div>
+            <span vid="15">SYS.OP.NORMAL</span>
+        </div>
+        <span vid="16">UPTIME: 9482h</span>
+    </div>
+
+    <header vid="17">
+        <div class="top-bar" vid="18">
+            <h1 class="text-sm font-semibold" vid="19">Orphaned Asset Ledger</h1>
+            <button aria-label="Settings" vid="20">
+                <svg class="icon text-secondary" viewBox="0 0 24 24" vid="21"><path d="M12 15a3 3 0 100-6 3 3 0 000 6z" vid="22"></path><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z" vid="23"></path></svg>
+            </button>
+        </div>
+        
+        <div class="search-container" vid="24">
+            <div class="search-box" vid="25">
+                <svg class="icon text-tertiary" style="width:12px;height:12px;" viewBox="0 0 24 24" vid="26"><circle cx="11" cy="11" r="8" vid="27"></circle><path d="M21 21l-4.35-4.35" vid="28"></path></svg>
+                <input type="text" placeholder="Query registry via hash or ID..." vid="29">
+                <div class="pill text-xs" vid="30">⌘K</div>
+            </div>
+        </div>
+
+        <nav class="view-tabs" vid="31">
+            <div class="tab active text-sm" vid="32">All Entities</div>
+            <div class="tab text-sm" vid="33">Meshes</div>
+            <div class="tab text-sm" vid="34">Media</div>
+            <div class="tab text-sm" vid="35">Text Blocks</div>
+        </nav>
+    </header>
+
+    <section class="feed" vid="36">
+        
+        
+        <article class="artifact-row" vid="37">
+            <div class="specimen-container" vid="38">
+                <div class="specimen-window" vid="39">
+                    <div id="webgl-container" vid="40"></div>
+                </div>
+                <div class="artifact-meta" vid="41">
+                    <div class="artifact-header" vid="42">
+                        <div class="artifact-id" vid="43">OBJ_0x7A9B.geo</div>
+                        <span class="pill" vid="44">8.2 MB</span>
+                    </div>
+                    <div class="artifact-type" vid="45">
+                        <div class="status-dot dot-orange" vid="46"></div> Partial Mesh Data
+                    </div>
+                    <p class="text-xs artifact-desc" vid="47">Recovered from unallocated sector on physical drive volume /dev/disk2s1. Topology unstable.</p>
+                </div>
+            </div>
+            <div class="row-actions" vid="48">
+                <div class="flex gap-2 text-xs text-tertiary font-mono" vid="49">
+                    <span vid="50">IP: 192.168.1.♦♦</span>
+                    <span vid="51">1998-04-12</span>
+                </div>
+                <button class="btn-claim" vid="52">Initialize Adoption</button>
+            </div>
+        </article>
+
+        
+        <div class="analysis-panel" vid="53">
+            <div class="analysis-header text-sm" vid="54">
+                <span class="font-medium" vid="55">Signal Integrity Analysis</span>
+                <span class="font-mono text-tertiary text-xs" vid="56">SEQ-992</span>
+            </div>
+            <div class="chart-container" vid="57">
+                <div class="chart-overlay font-mono text-xs" vid="58">
+                    <div style="color:var(--text-primary);" vid="59">Integrity: 42%</div>
+                    <div class="text-tertiary" vid="60">Est. Loss: 58%</div>
+                </div>
+                
+                <div class="bar corrupted" style="height: 20%" vid="61"></div>
+                <div class="bar corrupted" style="height: 15%" vid="62"></div>
+                <div class="bar" style="height: 40%" vid="63"></div>
+                <div class="bar recovered" style="height: 60%" vid="64"></div>
+                <div class="bar recovered" style="height: 55%" vid="65"></div>
+                <div class="bar" style="height: 30%" vid="66"></div>
+                <div class="bar corrupted" style="height: 10%" vid="67"></div>
+                <div class="bar" style="height: 25%" vid="68"></div>
+                <div class="bar recovered" style="height: 80%" vid="69"></div>
+                <div class="bar recovered" style="height: 85%" vid="70"></div>
+                <div class="bar recovered" style="height: 70%" vid="71"></div>
+                <div class="bar" style="height: 50%" vid="72"></div>
+                <div class="bar corrupted" style="height: 5%" vid="73"></div>
+                <div class="bar corrupted" style="height: 12%" vid="74"></div>
+                <div class="bar" style="height: 35%" vid="75"></div>
+                <div class="bar recovered" style="height: 65%" vid="76"></div>
+                <div class="bar recovered" style="height: 90%" vid="77"></div>
+                <div class="bar recovered" style="height: 95%" vid="78"></div>
+                <div class="bar recovered" style="height: 88%" vid="79"></div>
+                <div class="bar" style="height: 45%" vid="80"></div>
+            </div>
+            <div class="flex justify-between items-center mt-2 text-xs text-secondary font-mono" vid="81">
+                <span vid="82">Start <span class="text-tertiary" vid="83">— Frame 0</span></span>
+                <span class="pill text-tertiary" vid="84">View Raw Hex</span>
+            </div>
+        </div>
+
+        
+        <article class="artifact-row" vid="85">
+            <div class="specimen-container" vid="86">
+                <div class="specimen-window" vid="87">
+                    <div class="specimen-glitch" vid="88"></div>
+                </div>
+                <div class="artifact-meta" vid="89">
+                    <div class="artifact-header" vid="90">
+                        <div class="artifact-id" vid="91">IMG_FRAG_82.png</div>
+                        <span class="pill" vid="92">12 KB</span>
+                    </div>
+                    <div class="artifact-type" vid="93">
+                        <div class="status-dot dot-red" vid="94"></div> Severely Corrupted
+                    </div>
+                    <p class="text-xs artifact-desc" vid="95">Header missing. Colorspace data completely overwritten by null bytes. Traces of human figure detected.</p>
+                </div>
+            </div>
+            <div class="row-actions" vid="96">
+                <div class="flex gap-2 text-xs text-tertiary font-mono" vid="97">
+                    <span vid="98">SRC: Unknown</span>
+                    <span vid="99">2004-11-02</span>
+                </div>
+                <button class="btn-claim" vid="100">Initialize Adoption</button>
+            </div>
+        </article>
+
+        
+        <article class="artifact-row" vid="101">
+            <div class="specimen-container" vid="102">
+                <div class="specimen-window" vid="103">
+                    <div class="specimen-text" vid="104">
+                        0x00 00 04 F1<br vid="105">
+                        ERR_NO_MEM<br vid="106">
+                        ...please...<br vid="107">
+                        0x8A 0x9B 0xFF
+                    </div>
+                </div>
+                <div class="artifact-meta" vid="108">
+                    <div class="artifact-header" vid="109">
+                        <div class="artifact-id" vid="110">str_orphan_v2.txt</div>
+                        <span class="pill" vid="111">412 B</span>
+                    </div>
+                    <div class="artifact-type" vid="112">
+                        <div class="status-dot dot-blue" vid="113"></div> Plaintext Fragment
+                    </div>
+                    <p class="text-xs artifact-desc" vid="114">Extracted from deeply nested temporary directory. Appears to be an incomplete log file or unsaved draft.</p>
+                </div>
+            </div>
+            <div class="row-actions" vid="115">
+                <div class="flex gap-2 text-xs text-tertiary font-mono" vid="116">
+                    <span vid="117">ENC: UTF-8</span>
+                    <span vid="118">2012-08-21</span>
+                </div>
+                <button class="btn-claim" vid="119">Initialize Adoption</button>
+            </div>
+        </article>
+        
+        
+        <article class="artifact-row" style="opacity: 0.6;" vid="120">
+            <div class="specimen-container" vid="121">
+                <div class="specimen-window" vid="122">
+                    <div class="specimen-redacted" vid="123"></div>
+                </div>
+                <div class="artifact-meta" vid="124">
+                    <div class="artifact-header" vid="125">
+                        <div class="artifact-id" style="background:var(--border-main); color:transparent; border-radius:2px;" vid="126">NULL_ENTITY_BLOCK</div>
+                        <span class="pill" vid="127">---</span>
+                    </div>
+                    <div class="artifact-type" vid="128">
+                        <div class="status-dot" style="background:var(--text-tertiary)" vid="129"></div> Unclassified Anomaly
+                    </div>
+                    <p class="text-xs artifact-desc" style="background:var(--bg-active); color:transparent; border-radius:2px; margin-top:6px; display:inline-block; width:80%;" vid="130">Data structure unrecognized.</p>
+                </div>
+            </div>
+            <div class="row-actions" vid="131">
+                <div class="flex gap-2 text-xs text-tertiary font-mono" vid="132">
+                    <span vid="133">QUARANTINED</span>
+                </div>
+                <button class="btn-claim" disabled="" style="opacity:0.5; cursor:not-allowed;" vid="134">Locked</button>
+            </div>
+        </article>
+
+    </section>
+</main>
+
+<script vid="135">
+    
+    function initWebGL() {
+        const container = document.getElementById('webgl-container');
+        if (!container) return;
+
+        const scene = new THREE.Scene();
+        
+        scene.background = new THREE.Color('#FAFAFA');
+
+        const camera = new THREE.PerspectiveCamera(50, container.clientWidth / container.clientHeight, 0.1, 1000);
+        camera.position.z = 4;
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        container.appendChild(renderer.domElement);
+
+        
+        const geometry = new THREE.TorusKnotGeometry(1, 0.3, 64, 8);
+        
+        
+        const material = new THREE.MeshBasicMaterial({ 
+            color: 0x2563EB, 
+            wireframe: true,
+            transparent: true,
+            opacity: 0.6
+        });
+        
+        const torusKnot = new THREE.Mesh(geometry, material);
+        
+        
+        torusKnot.rotation.x = 0.5;
+        torusKnot.rotation.y = 0.5;
+        
+        scene.add(torusKnot);
+
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            torusKnot.rotation.x += 0.005;
+            torusKnot.rotation.y += 0.005;
+            renderer.render(scene, camera);
+        }
+
+        animate();
+
+        
+        window.addEventListener('resize', () => {
+            if(container.clientWidth > 0) {
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            }
+        });
+    }
+
+    
+    window.addEventListener('DOMContentLoaded', initWebGL);
+</script>
+
+
+</body></html>

@@ -1,0 +1,638 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Fabric —— WebGL Playground</title>
+    <style vid="5">
+        :root {
+            
+            --bg-paper: #ECEAE4; 
+            --ink-primary: #181818; 
+            --ink-secondary: #555555; 
+            --line-color: #CECBC2; 
+            --line-active: #181818;
+            
+            
+            --font-main: 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;
+            --font-size-base: 14px;
+            --font-size-lg: 28px;
+            --font-size-xs: 11px;
+            
+            
+            --space-unit: 24px;
+            --layout-padding: 48px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-paper);
+            color: var(--ink-primary);
+            font-family: var(--font-main);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        
+        header {
+            height: 120px;
+            padding: 0 var(--layout-padding);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 0px solid transparent; 
+            flex-shrink: 0;
+            z-index: 10;
+        }
+
+        .brand-lockup {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 16px;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-line {
+            width: 60px;
+            height: 1px;
+            background-color: var(--ink-primary);
+        }
+
+        .header-meta {
+            display: flex;
+            gap: 60px;
+            text-align: right;
+        }
+
+        .meta-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .meta-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--ink-secondary);
+        }
+
+        .meta-value {
+            font-size: 11px;
+            line-height: 1.4;
+        }
+
+        
+        main {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            height: calc(100vh - 120px);
+        }
+
+        
+        aside {
+            padding: 0 var(--layout-padding) 40px var(--layout-padding);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            border-right: 1px solid transparent; 
+        }
+
+        .sidebar-title {
+            font-size: 24px;
+            font-weight: 400;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: 40px;
+            max-width: 280px;
+        }
+
+        .control-group {
+            margin-bottom: 40px;
+        }
+
+        .group-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: block;
+            color: var(--ink-primary);
+        }
+
+        
+        .control-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-top: 1px solid var(--line-color);
+            transition: border-color 0.3s ease;
+        }
+        
+        .control-row:last-child {
+            border-bottom: 1px solid var(--line-color);
+        }
+
+        .control-row:hover {
+            border-color: var(--ink-primary);
+        }
+
+        .control-name {
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+        }
+
+        .control-input-wrapper {
+            width: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 12px;
+            width: 12px;
+            background: var(--ink-primary);
+            border-radius: 0; 
+            cursor: pointer;
+            margin-top: -5px;
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 1px;
+            background: var(--ink-secondary);
+            cursor: pointer;
+        }
+
+        input[type=range]:focus {
+            outline: none;
+        }
+
+        
+        .value-display {
+            font-size: 11px;
+            font-variant-numeric: tabular-nums;
+            width: 30px;
+            text-align: right;
+            opacity: 0.6;
+        }
+
+        
+        .action-row {
+            margin-top: auto;
+            border-top: 1px solid var(--ink-primary);
+            padding-top: 24px;
+        }
+
+        .btn-text {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            background: none;
+            border: none;
+            font-family: inherit;
+            font-size: 14px;
+            cursor: pointer;
+            padding: 12px 0;
+            text-align: left;
+            border-bottom: 1px solid var(--line-color);
+            color: var(--ink-primary);
+            transition: all 0.2s ease;
+        }
+
+        .btn-text:hover {
+            border-bottom-color: var(--ink-primary);
+            padding-left: 10px;
+        }
+
+        
+        #canvas-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            padding: 0 48px 48px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            
+            cursor: grab;
+        }
+        
+        canvas:active {
+            cursor: grabbing;
+        }
+
+        
+        .viewport-meta {
+            position: absolute;
+            bottom: 48px;
+            right: 48px;
+            font-size: 11px;
+            letter-spacing: 0.05em;
+            pointer-events: none;
+        }
+
+        
+        #file-input {
+            display: none;
+        }
+
+        .upload-trigger {
+            font-style: italic;
+            opacity: 0.7;
+        }
+
+    </style>
+</head>
+<body vid="6">
+
+    <header vid="7">
+        <div class="brand-lockup" vid="8">
+            <span vid="9">Fabric</span>
+            <div class="brand-line" vid="10"></div>
+            <span vid="11">playground</span>
+        </div>
+        
+        <div class="header-meta" vid="12">
+            <div class="meta-group" vid="13">
+                <span class="meta-label" vid="14">Version</span>
+                <span class="meta-value" vid="15">Beta 1.0.4</span>
+            </div>
+            <div class="meta-group" vid="16">
+                <span class="meta-label" vid="17">Renderer</span>
+                <span class="meta-value" vid="18">WebGL 2.0</span>
+            </div>
+            <div class="meta-group" vid="19">
+                <span class="meta-label" vid="20">License</span>
+                <span class="meta-value" vid="21">MIT / CC0</span>
+            </div>
+        </div>
+    </header>
+
+    <main vid="22">
+        <aside vid="23">
+            <div class="sidebar-title" vid="24">
+                Generative grid distortion engine<br vid="25">
+                with fluid dynamics.
+            </div>
+
+            <div class="control-group" vid="26">
+                <span class="group-label" vid="27">Physics Parameters</span>
+                
+                <div class="control-row" vid="28">
+                    <span class="control-name" vid="29">Warp Intensity</span>
+                    <div class="control-input-wrapper" vid="30">
+                        <input type="range" id="param-intensity" min="0" max="100" value="40" vid="31">
+                        <span class="value-display" id="val-intensity" vid="32">40</span>
+                    </div>
+                </div>
+
+                <div class="control-row" vid="33">
+                    <span class="control-name" vid="34">Flow Speed</span>
+                    <div class="control-input-wrapper" vid="35">
+                        <input type="range" id="param-speed" min="0" max="100" value="15" vid="36">
+                        <span class="value-display" id="val-speed" vid="37">15</span>
+                    </div>
+                </div>
+
+                <div class="control-row" vid="38">
+                    <span class="control-name" vid="39">Grid Density</span>
+                    <div class="control-input-wrapper" vid="40">
+                        <input type="range" id="param-density" min="5" max="50" value="20" vid="41">
+                        <span class="value-display" id="val-density" vid="42">20</span>
+                    </div>
+                </div>
+                
+                <div class="control-row" vid="43">
+                    <span class="control-name" vid="44">Noise Scale</span>
+                    <div class="control-input-wrapper" vid="45">
+                        <input type="range" id="param-noise" min="1" max="100" value="35" vid="46">
+                        <span class="value-display" id="val-noise" vid="47">35</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-group" vid="48">
+                <span class="group-label" vid="49">Camera &amp; Render</span>
+
+                <div class="control-row" vid="50">
+                    <span class="control-name" vid="51">Perspective X</span>
+                    <div class="control-input-wrapper" vid="52">
+                        <input type="range" id="param-cam-x" min="-50" max="50" value="0" vid="53">
+                        <span class="value-display" id="val-cam-x" vid="54">0</span>
+                    </div>
+                </div>
+
+                <div class="control-row" vid="55">
+                    <span class="control-name" vid="56">Perspective Y</span>
+                    <div class="control-input-wrapper" vid="57">
+                        <input type="range" id="param-cam-y" min="-50" max="50" value="0" vid="58">
+                        <span class="value-display" id="val-cam-y" vid="59">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-group" vid="60">
+                <span class="group-label" vid="61">Input Source</span>
+                <div class="control-row" vid="62">
+                    <span class="control-name" vid="63">Texture Map</span>
+                    <button class="btn-text upload-trigger" onclick="document.getElementById('file-input').click()" style="width: auto; padding: 0; border: none; font-size: 12px;" vid="64">
+                        Select Image...
+                    </button>
+                    <input type="file" id="file-input" accept="image/*" vid="65">
+                </div>
+            </div>
+
+            <div class="action-row" vid="66">
+                <button class="btn-text" id="btn-render" vid="67">
+                    <span vid="68">Export 4K Frame</span>
+                    <span vid="69">→</span>
+                </button>
+                <button class="btn-text" id="btn-pause" vid="70">
+                    <span vid="71">Pause Simulation</span>
+                    <span vid="72">II</span>
+                </button>
+            </div>
+        </aside>
+
+        <div id="canvas-container" vid="73">
+            <canvas id="gl-canvas" vid="74"></canvas>
+            <div class="viewport-meta" vid="75">
+                XYZ.00 —— RENDER VIEW
+            </div>
+        </div>
+    </main>
+
+    <script vid="76">
+        
+        
+        
+
+        class FabricEngine {
+            constructor(canvasId) {
+                this.canvas = document.getElementById(canvasId);
+                this.ctx = this.canvas.getContext('2d');
+                this.width = this.canvas.parentElement.clientWidth;
+                this.height = this.canvas.parentElement.clientHeight;
+                
+                
+                this.time = 0;
+                this.isPlaying = true;
+                this.mouse = { x: 0, y: 0, active: false };
+                
+                
+                this.params = {
+                    intensity: 40,
+                    speed: 15,
+                    density: 20, 
+                    noise: 35,
+                    camX: 0,
+                    camY: 0
+                };
+
+                
+                this.image = new Image();
+                
+                this.image.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='1000'%3E%3Crect width='1000' height='1000' fill='%23EAE7DE'/%3E%3Cg stroke='%23111' stroke-width='2'%3E%3Cpath d='M0 200h1000M0 400h1000M0 600h1000M0 800h1000M200 0v1000M400 0v1000M600 0v1000M800 0v1000'/%3E%3C/g%3E%3Ccircle cx='500' cy='500' r='300' fill='%23d45e48' /%3E%3Crect x='100' y='100' width='200' height='200' fill='%232c4f38' /%3E%3C/svg%3E";
+                
+                this.image.onload = () => this.resize();
+
+                this.initEvents();
+                this.resize();
+                this.loop();
+            }
+
+            initEvents() {
+                window.addEventListener('resize', () => this.resize());
+                
+                this.canvas.addEventListener('mousemove', (e) => {
+                    const rect = this.canvas.getBoundingClientRect();
+                    this.mouse.x = e.clientX - rect.left;
+                    this.mouse.y = e.clientY - rect.top;
+                    this.mouse.active = true;
+                });
+                
+                this.canvas.addEventListener('mouseleave', () => {
+                    this.mouse.active = false;
+                });
+            }
+
+            resize() {
+                this.width = this.canvas.parentElement.clientWidth;
+                this.height = this.canvas.parentElement.clientHeight;
+                this.canvas.width = this.width * 2; 
+                this.canvas.height = this.height * 2;
+                this.canvas.style.width = `${this.width}px`;
+                this.canvas.style.height = `${this.height}px`;
+                this.ctx.scale(2, 2);
+            }
+
+            updateParams(key, value) {
+                this.params[key] = parseFloat(value);
+            }
+
+            loadImage(src) {
+                this.image.src = src;
+            }
+
+            
+            noise(x, y, z) {
+                return Math.sin(x) * Math.cos(y) * Math.sin(z);
+            }
+
+            draw() {
+                if (!this.image.complete) return;
+
+                
+                this.ctx.fillStyle = '#EAE7DE'; 
+                this.ctx.fillRect(0, 0, this.width, this.height);
+
+                const cols = this.params.density;
+                const rows = this.params.density * (this.height / this.width);
+                
+                const cellW = this.width / cols;
+                const cellH = this.height / rows;
+
+                
+                for (let i = 0; i <= cols; i++) {
+                    for (let j = 0; j <= rows; j++) {
+                        
+                        let x = i * cellW;
+                        let y = j * cellH;
+
+                        
+                        const normX = i / cols;
+                        const normY = j / rows;
+                        
+                        
+                        const t = this.time * (this.params.speed * 0.001);
+                        
+                        
+                        const frequency = this.params.noise * 0.01;
+                        const amplitude = this.params.intensity;
+
+                        
+                        let mouseDist = 0;
+                        if(this.mouse.active) {
+                            const dx = x - this.mouse.x;
+                            const dy = y - this.mouse.y;
+                            const dist = Math.sqrt(dx*dx + dy*dy);
+                            mouseDist = Math.max(0, 1 - dist / 300) * 50; 
+                        }
+
+                        
+                        const perspX = (normX - 0.5) * this.params.camX;
+                        const perspY = (normY - 0.5) * this.params.camY;
+
+                        
+                        const wave = Math.sin(normX * 10 + t) * Math.cos(normY * 10 + t) * amplitude;
+                        
+                        let dx = x + (Math.sin(normY * Math.PI + t) * amplitude) + perspX + (Math.random() * 0.5);
+                        let dy = y + (Math.cos(normX * Math.PI + t) * amplitude) + perspY;
+
+                        
+                        
+                        
+                        
+                        if (i < cols && j < rows) {
+                            
+                            
+                            
+                            
+                            this.ctx.save();
+                            this.ctx.translate(dx, dy);
+                            
+                            
+                            
+                            
+                            
+                            const ix = (i / cols) * this.image.width;
+                            const iy = (j / rows) * this.image.height;
+                            const iw = (this.image.width / cols);
+                            const ih = (this.image.height / rows);
+
+                            
+                            
+                            
+                            
+                            
+                            
+                            this.ctx.beginPath();
+                            this.ctx.rect(-cellW/2, -cellH/2, cellW + 1, cellH + 1); 
+                            this.ctx.clip();
+                            
+                            
+                            this.ctx.drawImage(
+                                this.image,
+                                ix, iy, iw, ih,
+                                -cellW/2, -cellH/2, cellW + 1, cellH + 1
+                            );
+                            
+                            this.ctx.restore();
+                        }
+                    }
+                }
+            }
+
+            loop() {
+                if (this.isPlaying) {
+                    this.time++;
+                    this.draw();
+                }
+                requestAnimationFrame(() => this.loop());
+            }
+
+            togglePlay() {
+                this.isPlaying = !this.isPlaying;
+            }
+        }
+
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const engine = new FabricEngine('gl-canvas');
+            
+            
+            const bindParam = (id, paramKey) => {
+                const input = document.getElementById(id);
+                const display = document.getElementById(id.replace('param-', 'val-'));
+                
+                input.addEventListener('input', (e) => {
+                    display.innerText = e.target.value;
+                    engine.updateParams(paramKey, e.target.value);
+                });
+            };
+
+            bindParam('param-intensity', 'intensity');
+            bindParam('param-speed', 'speed');
+            bindParam('param-density', 'density');
+            bindParam('param-noise', 'noise');
+            bindParam('param-cam-x', 'camX');
+            bindParam('param-cam-y', 'camY');
+
+            
+            document.getElementById('file-input').addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (evt) => engine.loadImage(evt.target.result);
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            
+            const btnPause = document.getElementById('btn-pause');
+            btnPause.addEventListener('click', () => {
+                engine.togglePlay();
+                const spans = btnPause.querySelectorAll('span');
+                if (engine.isPlaying) {
+                    spans[0].innerText = "Pause Simulation";
+                    spans[1].innerText = "II";
+                } else {
+                    spans[0].innerText = "Resume Simulation";
+                    spans[1].innerText = "▶";
+                }
+            });
+            
+            
+            document.getElementById('btn-render').addEventListener('click', () => {
+                const btn = document.getElementById('btn-render');
+                const originalText = btn.querySelector('span').innerText;
+                btn.querySelector('span').innerText = "Rendering...";
+                setTimeout(() => {
+                    btn.querySelector('span').innerText = originalText;
+                    alert("Frame exported to /downloads");
+                }, 1000);
+            });
+        });
+    </script>
+
+</body></html>

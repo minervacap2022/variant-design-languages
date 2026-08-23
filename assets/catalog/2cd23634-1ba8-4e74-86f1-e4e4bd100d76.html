@@ -1,0 +1,453 @@
+<html lang="en" vid="0"><head vid="1">
+<meta charset="UTF-8" vid="2">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+<title vid="4">Scan &amp; Go Checkout</title>
+<style vid="5">
+  :root {
+    
+    --color-white: #FFFFFF;
+    --color-deep-green: #063820; 
+    --color-vibrant-green: #00A859; 
+    --color-sand: #F2EBE1; 
+    --color-sand-dark: #E5DCCF; 
+    --color-text-main: #1A1A1A;
+    --color-text-inverse: #FFFFFF;
+    --color-text-muted: #757575;
+    
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-xl: 32px;
+    --radius-pill: 999px;
+    
+    --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    
+    
+    --safe-bottom: env(safe-area-inset-bottom, 24px);
+    --padding-x: 20px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: var(--font-family);
+    background-color: var(--color-white);
+    color: var(--color-text-main);
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: none;
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  
+  h1 {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  
+  h2 {
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    font-size: 15px;
+  }
+
+  
+  .nav-pills {
+    display: flex;
+    gap: 4px;
+    background: var(--color-sand);
+    padding: 4px;
+    border-radius: var(--radius-pill);
+    align-self: flex-start;
+  }
+
+  .nav-pill {
+    padding: 8px 16px;
+    border-radius: var(--radius-pill);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-text-main);
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .nav-pill.active {
+    background: var(--color-deep-green);
+    color: var(--color-text-inverse);
+  }
+
+  
+  header {
+    padding: 24px var(--padding-x) 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--color-white);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .store-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .store-subtitle {
+    font-size: 13px;
+    color: var(--color-text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--color-vibrant-green);
+    border-radius: 50%;
+  }
+
+  main {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 var(--padding-x) 120px; 
+  }
+
+  
+  .cart-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 24px;
+  }
+
+  .cart-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .item-image-placeholder {
+    width: 56px;
+    height: 56px;
+    background: var(--color-sand);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .item-details {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .item-name {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .item-price {
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  
+  .inline-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-sand);
+    color: var(--color-text-main);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 6px;
+    vertical-align: middle;
+    margin-right: 4px;
+    margin-bottom: 2px;
+  }
+  
+  .inline-badge.promo {
+    background: var(--color-vibrant-green);
+    color: var(--color-white);
+  }
+
+  .item-meta {
+    font-size: 13px;
+    color: var(--color-text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 4px;
+  }
+
+  .qty-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--color-sand);
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+  }
+
+  .qty-btn {
+    background: none;
+    border: none;
+    font-size: 16px;
+    color: var(--color-text-main);
+    cursor: pointer;
+    padding: 0 4px;
+  }
+
+  .qty-value {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  
+  .checkout-sheet {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: var(--color-deep-green);
+    color: var(--color-text-inverse);
+    border-top-left-radius: var(--radius-xl);
+    border-top-right-radius: var(--radius-xl);
+    padding: 24px var(--padding-x) calc(var(--safe-bottom) + 24px);
+    z-index: 20;
+    
+    background-image: repeating-radial-gradient(
+      circle at 110% 50%, 
+      transparent, 
+      transparent 30px, 
+      rgba(255, 255, 255, 0.04) 31px, 
+      rgba(255, 255, 255, 0.04) 32px
+    );
+    box-shadow: 0 -10px 40px rgba(0,0,0,0.1);
+  }
+
+  .sheet-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .total-label {
+    font-size: 14px;
+    opacity: 0.8;
+  }
+
+  .total-amount {
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+
+  
+  .fab-scan {
+    position: absolute;
+    top: -28px;
+    right: var(--padding-x);
+    background: var(--color-sand);
+    color: var(--color-text-main);
+    border: none;
+    padding: 14px 24px;
+    border-radius: var(--radius-pill);
+    font-size: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    cursor: pointer;
+  }
+
+  .fab-scan svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  
+  .btn-primary {
+    width: 100%;
+    background: var(--color-vibrant-green);
+    color: var(--color-white);
+    border: none;
+    padding: 18px;
+    border-radius: var(--radius-pill);
+    font-size: 16px;
+    font-weight: 600;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  
+  .btn-primary:active {
+    opacity: 0.8;
+  }
+
+  .pill-tag {
+    background: rgba(255,255,255,0.1);
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .pill-tag-icon {
+    width: 12px;
+    height: 12px;
+    background: var(--color-sand);
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+</style>
+</head>
+<body vid="6">
+
+  <header vid="7">
+    <div class="store-info" vid="8">
+      <h1 vid="9">Marketplace</h1>
+      <div class="store-subtitle" vid="10">
+        <span class="status-dot" vid="11"></span>
+        Location verified • Aisle 4
+      </div>
+    </div>
+    <div class="nav-pills" vid="12">
+      <a href="#" class="nav-pill active" vid="13">Cart</a>
+      <a href="#" class="nav-pill" vid="14">Receipts</a>
+    </div>
+  </header>
+
+  <main vid="15">
+    <div class="cart-list" vid="16">
+      
+      <div class="cart-item" vid="17">
+        <div class="item-image-placeholder" vid="18">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="19"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" vid="20"></path></svg>
+        </div>
+        <div class="item-details" vid="21">
+          <div class="item-header" vid="22">
+            <span class="item-name" vid="23">
+              <span class="inline-badge" vid="24">Org</span>
+              Oat Milk, Barista Edition
+            </span>
+            <span class="item-price" vid="25">$4.99</span>
+          </div>
+          <div class="item-meta" vid="26">
+            <span vid="27">1L • Dairy-free</span>
+            <div class="qty-control" vid="28">
+              <button class="qty-btn" vid="29">−</button>
+              <span class="qty-value" vid="30">1</span>
+              <button class="qty-btn" vid="31">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="cart-item" vid="32">
+        <div class="item-image-placeholder" vid="33">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="34"><circle cx="12" cy="12" r="10" vid="35"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2" vid="36"></path><line x1="9" y1="9" x2="9.01" y2="9" vid="37"></line><line x1="15" y1="9" x2="15.01" y2="9" vid="38"></line></svg>
+        </div>
+        <div class="item-details" vid="39">
+          <div class="item-header" vid="40">
+            <span class="item-name" vid="41">
+              <span class="inline-badge promo" vid="42">Sale</span>
+              Avocados, Hass
+            </span>
+            <span class="item-price" vid="43">$3.50</span>
+          </div>
+          <div class="item-meta" vid="44">
+            <span vid="45">Bag of 4</span>
+            <div class="qty-control" vid="46">
+              <button class="qty-btn" vid="47">−</button>
+              <span class="qty-value" vid="48">1</span>
+              <button class="qty-btn" vid="49">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="cart-item" vid="50">
+        <div class="item-image-placeholder" vid="51">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="52"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" vid="53"></path><line x1="3" y1="6" x2="21" y2="6" vid="54"></line><path d="M16 10a4 4 0 0 1-8 0" vid="55"></path></svg>
+        </div>
+        <div class="item-details" vid="56">
+          <div class="item-header" vid="57">
+            <span class="item-name" vid="58">Sourdough Bread, Fresh</span>
+            <span class="item-price" vid="59">$6.00</span>
+          </div>
+          <div class="item-meta" vid="60">
+            <span vid="61">Bakery • 500g</span>
+            <div class="qty-control" vid="62">
+              <button class="qty-btn" vid="63">−</button>
+              <span class="qty-value" vid="64">2</span>
+              <button class="qty-btn" vid="65">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="checkout-sheet" vid="66">
+    <button class="fab-scan" vid="67">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="68"><path d="M3 7V5a2 2 0 0 1 2-2h2" vid="69"></path><path d="M17 3h2a2 2 0 0 1 2 2v2" vid="70"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2" vid="71"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2" vid="72"></path><line x1="7" y1="12" x2="17" y2="12" vid="73"></line></svg>
+      Scan Item
+    </button>
+    
+    <div class="sheet-header" vid="74">
+      <div vid="75">
+        <div class="total-label" vid="76">Live Subtotal</div>
+        <div class="total-amount" vid="77">$20.49</div>
+      </div>
+      <div class="pill-tag" vid="78">
+        <span class="pill-tag-icon" vid="79"></span>
+        4 Items
+      </div>
+    </div>
+    
+    <button class="btn-primary" vid="80">
+      Pay &amp; Go
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="81"><line x1="5" y1="12" x2="19" y2="12" vid="82"></line><polyline points="12 5 19 12 12 19" vid="83"></polyline></svg>
+    </button>
+  </div>
+
+
+</body></html>

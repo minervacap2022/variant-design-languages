@@ -1,0 +1,109 @@
+<html vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    
+    <style vid="5">
+        body {
+            font-family: 'Helvetica Neue', sans-serif;
+        }
+        .numbered-item::before {
+            content: attr(data-number);
+            display: inline-block;
+            font-size: 0.75rem;
+            margin-right: 0.5rem;
+            color: #666;
+        }
+    </style>
+
+  <style type="text/css">
+/*! tailwindcss v4.1.11 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-space-x-reverse:0;--tw-border-style:solid;--tw-leading:initial;--tw-font-weight:initial;--tw-tracking:initial}}}@layer theme{:root,:host{--font-sans:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--color-gray-200:oklch(92.8% .006 264.531);--color-gray-500:oklch(55.1% .027 264.364);--color-gray-600:oklch(44.6% .03 256.802);--color-gray-700:oklch(37.3% .034 259.733);--color-white:#fff;--spacing:.25rem;--container-md:28rem;--text-xs:.75rem;--text-xs--line-height:calc(1/.75);--text-sm:.875rem;--text-sm--line-height:calc(1.25/.875);--text-xl:1.25rem;--text-xl--line-height:calc(1.75/1.25);--font-weight-light:300;--font-weight-medium:500;--tracking-wide:.025em;--leading-tight:1.25;--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring{outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab,currentcolor 50%,transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.mx-auto{margin-inline:auto}.mr-2{margin-right:calc(var(--spacing)*2)}.mb-1{margin-bottom:calc(var(--spacing)*1)}.mb-2{margin-bottom:calc(var(--spacing)*2)}.mb-6{margin-bottom:calc(var(--spacing)*6)}.flex{display:flex}.grid{display:grid}.h-48{height:calc(var(--spacing)*48)}.h-screen{height:100vh}.w-full{width:100%}.max-w-md{max-width:var(--container-md)}.flex-1{flex:1}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.flex-col{flex-direction:column}.items-center{align-items:center}.items-start{align-items:flex-start}.justify-between{justify-content:space-between}.gap-6{gap:calc(var(--spacing)*6)}:where(.space-x-3>:not(:last-child)){--tw-space-x-reverse:0;margin-inline-start:calc(calc(var(--spacing)*3)*var(--tw-space-x-reverse));margin-inline-end:calc(calc(var(--spacing)*3)*calc(1 - var(--tw-space-x-reverse)))}.overflow-y-auto{overflow-y:auto}.border-t{border-top-style:var(--tw-border-style);border-top-width:1px}.border-b{border-bottom-style:var(--tw-border-style);border-bottom-width:1px}.border-gray-200{border-color:var(--color-gray-200)}.bg-white{background-color:var(--color-white)}.object-cover{object-fit:cover}.p-6{padding:calc(var(--spacing)*6)}.px-6{padding-inline:calc(var(--spacing)*6)}.py-3{padding-block:calc(var(--spacing)*3)}.py-4{padding-block:calc(var(--spacing)*4)}.pt-4{padding-top:calc(var(--spacing)*4)}.text-center{text-align:center}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.text-xl{font-size:var(--text-xl);line-height:var(--tw-leading,var(--text-xl--line-height))}.text-xs{font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height))}.leading-tight{--tw-leading:var(--leading-tight);line-height:var(--leading-tight)}.font-light{--tw-font-weight:var(--font-weight-light);font-weight:var(--font-weight-light)}.font-medium{--tw-font-weight:var(--font-weight-medium);font-weight:var(--font-weight-medium)}.tracking-wide{--tw-tracking:var(--tracking-wide);letter-spacing:var(--tracking-wide)}.text-gray-500{color:var(--color-gray-500)}.text-gray-600{color:var(--color-gray-600)}.text-gray-700{color:var(--color-gray-700)}.uppercase{text-transform:uppercase}}@property --tw-space-x-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}
+  </style></head>
+<body class="bg-white" vid="6">
+    <div class="max-w-md mx-auto h-screen flex flex-col" vid="7">
+        <!-- Header -->
+        <header class="flex justify-between items-center py-4 px-6 border-b border-gray-200" vid="8">
+            <div class="text-xs uppercase tracking-wide text-gray-500" vid="9">VITA</div>
+            <div class="text-xs text-center tracking-wide text-gray-500" vid="10">Nutrition Health Assistant</div>
+            <div class="text-xs uppercase tracking-wide text-gray-500" vid="11">MENU</div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-y-auto" vid="12">
+            <div class="p-6" vid="13">
+                <h1 class="text-xl font-light text-gray-700 mb-6 leading-tight" vid="14">
+                    Personalized nutrition tracking with a focus on balanced macronutrients.
+                </h1>
+
+                <div class="grid grid-cols-1 gap-6" vid="15">
+                    <!-- Meal tracking section -->
+                    <div class="border-t border-gray-200 pt-4" vid="16">
+                        <div class="flex items-start" vid="17">
+                            <span class="text-xs text-gray-500 mr-2 numbered-item" data-number="01" vid="18">•</span>
+                            <div class="flex-1" vid="19">
+                                <h2 class="text-sm font-medium mb-2" vid="20">Daily Food Intake</h2>
+                                <div class="aspect-w-16 aspect-h-9 mb-2" vid="21">
+                                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c" alt="Healthy meal" class="w-full h-48 object-cover" vid="22">
+                                </div>
+                                <p class="text-xs text-gray-600 mb-1" vid="23">Track your meals and snacks throughout the day with detailed nutritional breakdown.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nutritional information section -->
+                    <div class="border-t border-gray-200 pt-4" vid="24">
+                        <div class="flex items-start" vid="25">
+                            <span class="text-xs text-gray-500 mr-2 numbered-item" data-number="02" vid="26">•</span>
+                            <div class="flex-1" vid="27">
+                                <h2 class="text-sm font-medium mb-2" vid="28">Nutritional Analysis</h2>
+                                <div class="aspect-w-16 aspect-h-9 mb-2" vid="29">
+                                    <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061" alt="Nutrition data" class="w-full h-48 object-cover" vid="30">
+                                </div>
+                                <p class="text-xs text-gray-600 mb-1" vid="31">View detailed macronutrient and micronutrient information for all foods in your diet.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Goals section -->
+                    <div class="border-t border-gray-200 pt-4" vid="32">
+                        <div class="flex items-start" vid="33">
+                            <span class="text-xs text-gray-500 mr-2 numbered-item" data-number="03" vid="34">•</span>
+                            <div class="flex-1" vid="35">
+                                <h2 class="text-sm font-medium mb-2" vid="36">Dietary Goals</h2>
+                                <div class="aspect-w-16 aspect-h-9 mb-2" vid="37">
+                                    <img src="https://images.unsplash.com/photo-1505576399279-565b52d4ac71" alt="Goal setting" class="w-full h-48 object-cover" vid="38">
+                                </div>
+                                <p class="text-xs text-gray-600 mb-1" vid="39">Set personalized nutrition goals and track your progress with visual analytics.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recommendations section -->
+                    <div class="border-t border-gray-200 pt-4" vid="40">
+                        <div class="flex items-start" vid="41">
+                            <span class="text-xs text-gray-500 mr-2 numbered-item" data-number="04" vid="42">•</span>
+                            <div class="flex-1" vid="43">
+                                <h2 class="text-sm font-medium mb-2" vid="44">Smart Recommendations</h2>
+                                <div class="aspect-w-16 aspect-h-9 mb-2" vid="45">
+                                    <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352" alt="Food recommendations" class="w-full h-48 object-cover" vid="46">
+                                </div>
+                                <p class="text-xs text-gray-600 mb-1" vid="47">Receive personalized food suggestions based on your nutritional needs and preferences.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="py-3 px-6 border-t border-gray-200 flex justify-between items-center text-xs text-gray-500" vid="48">
+            <div vid="49">© VITA Health</div>
+            <div class="flex space-x-3" vid="50">
+                <span vid="51">Privacy</span>
+                <span vid="52">Terms</span>
+                <span vid="53">Contact</span>
+            </div>
+        </footer>
+    </div>
+
+</body></html>

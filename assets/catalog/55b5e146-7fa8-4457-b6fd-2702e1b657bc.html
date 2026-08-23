@@ -1,0 +1,327 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Mars Expedition | Architectural Edition</title>
+    <style vid="5">
+        
+
+        :root {
+            --c-taupe: #6B655F;
+            --c-cream: #EBE8E3;
+            --c-moss: #2A3826;
+            --c-black: #111111;
+            --c-white: #FFFFFF;
+            
+            --f-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            --f-serif: 'Times New Roman', Times, serif; 
+            
+            --spacing-unit: 2rem;
+            --page-padding: 3rem;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--c-black);
+            font-family: var(--f-sans);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        
+        .viewport {
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background-color: var(--c-taupe);
+            position: relative;
+            overflow: hidden;
+        }
+
+        
+        .col-visual {
+            position: relative;
+            background-color: var(--c-taupe);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: var(--page-padding);
+        }
+
+        
+        .mars-orb {
+            width: 380px;
+            height: 380px;
+            border-radius: 50%;
+            box-shadow: 
+                inset -40px -40px 80px rgba(0,0,0,0.8),
+                0 0 50px rgba(193, 68, 14, 0.15);
+            position: relative;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .mars-orb::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 30% 30%, rgba(255,200,180,0.1), transparent 40%),
+                url('https://upload.wikimedia.org/wikipedia/commons/0/02/OSIRIS_Mars_true_color.jpg');
+            background-size: 150%;
+            background-position: 0% center;
+            border-radius: 50%;
+            animation: rotateMars 120s linear infinite;
+        }
+
+        @keyframes rotateMars {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        
+        .visual-inset {
+            position: absolute;
+            bottom: var(--page-padding);
+            left: var(--page-padding);
+            width: 280px;
+            height: 180px;
+            background-image: url('https://images.unsplash.com/photo-1614728853913-1e22ba0e9803?q=80&w=1000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            
+            border-radius: 0px; 
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+        
+        .visual-inset:hover {
+            opacity: 1;
+        }
+
+        
+        .col-content {
+            background-color: var(--c-cream);
+            color: var(--c-black);
+            padding: var(--page-padding);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        
+        .header-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        
+
+
+        .headline {
+            font-family: var(--f-sans); 
+            font-size: 3rem;
+            line-height: 1.1;
+            font-weight: 400;
+            max-width: 90%;
+            margin-bottom: 3rem;
+            letter-spacing: -0.02em;
+        }
+
+        
+        .headline-serif {
+            font-family: var(--f-serif);
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .body-text {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            max-width: 320px;
+            color: #444;
+        }
+
+        
+        .emphasis {
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-thickness: 1px;
+            text-decoration-color: rgba(0,0,0,0.4);
+            cursor: pointer;
+            transition: text-decoration-color 0.2s;
+        }
+        
+        .emphasis:hover {
+            text-decoration-color: rgba(0,0,0,1);
+        }
+
+        .block-group {
+            margin-top: auto;
+            margin-bottom: auto;
+        }
+
+        
+        .nav-anchor {
+            position: absolute;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            color: var(--c-black);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        
+        .pos-bl { bottom: var(--page-padding); left: var(--page-padding); }
+        .pos-br { bottom: var(--page-padding); right: var(--page-padding); }
+        .pos-tr { top: var(--page-padding); right: var(--page-padding); }
+
+        
+        .pagination {
+            display: flex;
+            gap: 12px;
+            position: absolute;
+            bottom: var(--page-padding);
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background-color: rgba(0,0,0,0.2);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .dot.active {
+            background-color: var(--c-black);
+        }
+
+        
+
+
+        
+        .white-text {
+            color: var(--c-white);
+        }
+
+        .label-white {
+            color: rgba(255,255,255,0.7);
+        }
+        
+        .label-white::after {
+            color: rgba(255,255,255,0.7);
+        }
+
+        
+        .taupe-overlay {
+            position: absolute;
+            top: var(--page-padding);
+            left: var(--page-padding);
+            z-index: 20;
+        }
+        
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-entry {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        
+        .delay-1 { animation-delay: 0.2s; opacity: 0; }
+        .delay-2 { animation-delay: 0.4s; opacity: 0; }
+
+    </style>
+</head>
+<body vid="6">
+
+    <div class="viewport" vid="7">
+        
+        <div class="col-visual" vid="8">
+            <div class="taupe-overlay" vid="9">
+                <div class="header-label label-white animate-entry" vid="10">Project 04</div>
+            </div>
+
+            
+            <div class="mars-orb animate-entry delay-1" title="Mars Surface View" vid="11"></div>
+
+            
+            <div class="visual-inset animate-entry delay-2" vid="12"></div>
+            
+            <div class="nav-anchor pos-bl label-white animate-entry delay-2" vid="13">
+                ( Surface Topology )
+            </div>
+        </div>
+
+        
+        <div class="col-content" vid="14">
+            
+            <div class="nav-anchor pos-tr animate-entry" vid="15">
+                Close ( X )
+            </div>
+
+            <div class="block-group" vid="16">
+                <div class="header-label animate-entry" vid="17">Exceptional Horizons</div>
+                
+                <h1 class="headline animate-entry delay-1" vid="18">
+                    Successful colonization is a balance between functionality and <span class="headline-serif emphasis" vid="19">humanity</span> with complement your needs.
+                </h1>
+
+                <div class="body-text animate-entry delay-2" vid="20">
+                    <p style="margin-bottom: 1.5rem;" vid="21">
+                        Get to know your experience and knowledge. Choosing the right habitat style will help you to <span class="emphasis" vid="22">choose colors</span> that have a big impact on the well-being of the colony. Gentle combinations of light and dark regolith with the right tone.
+                    </p>
+                    <p vid="23">
+                        The correct arrangement of modules in combination with their functionality. Keep things in your dome clean and tidy when storing and organizing interior design. The interior should be harmonious.
+                    </p>
+                </div>
+            </div>
+
+            
+            <div class="nav-anchor pos-bl animate-entry delay-2" vid="24">
+                ( More Visible Area )
+            </div>
+
+            <div class="pagination animate-entry delay-2" vid="25">
+                <div class="dot active" vid="26"></div>
+                <div class="dot" vid="27"></div>
+                <div class="dot" vid="28"></div>
+            </div>
+
+            <div class="nav-anchor pos-br animate-entry delay-2" vid="29">
+                Book Flight ( + )
+            </div>
+        </div>
+    </div>
+
+
+</body></html>

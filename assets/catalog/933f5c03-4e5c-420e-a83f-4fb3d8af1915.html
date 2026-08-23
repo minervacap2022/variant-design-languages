@@ -1,0 +1,1493 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Vortex Portfolio</title>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" vid="6"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" vid="7"></script>
+    <style vid="8">
+        @import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+        
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Space Mono', monospace;
+            background-color: #94a3b8; 
+        }
+
+        #canvas-container {
+            width: 100vw;
+            height: 100vh;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .ui-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .modal-layer {
+            pointer-events: auto;
+        }
+
+        
+        .custom-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #1F1F1B;
+        }
+
+        .text-shadow {
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #1F1F1B;
+            z-index: 50;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #E9E6D4;
+            transition: opacity 0.5s ease;
+        }
+    </style>
+
+  <style type="text/css">
+*, ::before, ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}
+
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}/*
+! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com
+*//*
+1. Prevent padding and border from affecting element width. (https://github.com/mozdevs/cssremedy/issues/4)
+2. Allow adding a border to an element by just adding a border-width. (https://github.com/tailwindcss/tailwindcss/pull/116)
+*/
+
+*,
+::before,
+::after {
+  box-sizing: border-box; /* 1 */
+  border-width: 0; /* 2 */
+  border-style: solid; /* 2 */
+  border-color: #e5e7eb; /* 2 */
+}
+
+::before,
+::after {
+  --tw-content: '';
+}
+
+/*
+1. Use a consistent sensible line-height in all browsers.
+2. Prevent adjustments of font size after orientation changes in iOS.
+3. Use a more readable tab size.
+4. Use the user's configured `sans` font-family by default.
+5. Use the user's configured `sans` font-feature-settings by default.
+6. Use the user's configured `sans` font-variation-settings by default.
+7. Disable tap highlights on iOS
+*/
+
+html,
+:host {
+  line-height: 1.5; /* 1 */
+  -webkit-text-size-adjust: 100%; /* 2 */
+  -moz-tab-size: 4; /* 3 */
+  tab-size: 4; /* 3 */
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; /* 4 */
+  font-feature-settings: normal; /* 5 */
+  font-variation-settings: normal; /* 6 */
+  -webkit-tap-highlight-color: transparent; /* 7 */
+}
+
+/*
+1. Remove the margin in all browsers.
+2. Inherit line-height from `html` so users can set them as a class directly on the `html` element.
+*/
+
+body {
+  margin: 0; /* 1 */
+  line-height: inherit; /* 2 */
+}
+
+/*
+1. Add the correct height in Firefox.
+2. Correct the inheritance of border color in Firefox. (https://bugzilla.mozilla.org/show_bug.cgi?id=190655)
+3. Ensure horizontal rules are visible by default.
+*/
+
+hr {
+  height: 0; /* 1 */
+  color: inherit; /* 2 */
+  border-top-width: 1px; /* 3 */
+}
+
+/*
+Add the correct text decoration in Chrome, Edge, and Safari.
+*/
+
+abbr:where([title]) {
+  text-decoration: underline dotted;
+}
+
+/*
+Remove the default font size and weight for headings.
+*/
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/*
+Reset links to optimize for opt-in styling instead of opt-out.
+*/
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+/*
+Add the correct font weight in Edge and Safari.
+*/
+
+b,
+strong {
+  font-weight: bolder;
+}
+
+/*
+1. Use the user's configured `mono` font-family by default.
+2. Use the user's configured `mono` font-feature-settings by default.
+3. Use the user's configured `mono` font-variation-settings by default.
+4. Correct the odd `em` font sizing in all browsers.
+*/
+
+code,
+kbd,
+samp,
+pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; /* 1 */
+  font-feature-settings: normal; /* 2 */
+  font-variation-settings: normal; /* 3 */
+  font-size: 1em; /* 4 */
+}
+
+/*
+Add the correct font size in all browsers.
+*/
+
+small {
+  font-size: 80%;
+}
+
+/*
+Prevent `sub` and `sup` elements from affecting the line height in all browsers.
+*/
+
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+sup {
+  top: -0.5em;
+}
+
+/*
+1. Remove text indentation from table contents in Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=999088, https://bugs.webkit.org/show_bug.cgi?id=201297)
+2. Correct table border color inheritance in all Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=935729, https://bugs.webkit.org/show_bug.cgi?id=195016)
+3. Remove gaps between table borders by default.
+*/
+
+table {
+  text-indent: 0; /* 1 */
+  border-color: inherit; /* 2 */
+  border-collapse: collapse; /* 3 */
+}
+
+/*
+1. Change the font styles in all browsers.
+2. Remove the margin in Firefox and Safari.
+3. Remove default padding in all browsers.
+*/
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: inherit; /* 1 */
+  font-feature-settings: inherit; /* 1 */
+  font-variation-settings: inherit; /* 1 */
+  font-size: 100%; /* 1 */
+  font-weight: inherit; /* 1 */
+  line-height: inherit; /* 1 */
+  letter-spacing: inherit; /* 1 */
+  color: inherit; /* 1 */
+  margin: 0; /* 2 */
+  padding: 0; /* 3 */
+}
+
+/*
+Remove the inheritance of text transform in Edge and Firefox.
+*/
+
+button,
+select {
+  text-transform: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Remove default button styles.
+*/
+
+button,
+input:where([type='button']),
+input:where([type='reset']),
+input:where([type='submit']) {
+  -webkit-appearance: button; /* 1 */
+  background-color: transparent; /* 2 */
+  background-image: none; /* 2 */
+}
+
+/*
+Use the modern Firefox focus style for all focusable elements.
+*/
+
+:-moz-focusring {
+  outline: auto;
+}
+
+/*
+Remove the additional `:invalid` styles in Firefox. (https://github.com/mozilla/gecko-dev/blob/2f9eacd9d3d995c937b4251a5557d95d494c9be1/layout/style/res/forms.css#L728-L737)
+*/
+
+:-moz-ui-invalid {
+  box-shadow: none;
+}
+
+/*
+Add the correct vertical alignment in Chrome and Firefox.
+*/
+
+progress {
+  vertical-align: baseline;
+}
+
+/*
+Correct the cursor style of increment and decrement buttons in Safari.
+*/
+
+::-webkit-inner-spin-button,
+::-webkit-outer-spin-button {
+  height: auto;
+}
+
+/*
+1. Correct the odd appearance in Chrome and Safari.
+2. Correct the outline style in Safari.
+*/
+
+[type='search'] {
+  -webkit-appearance: textfield; /* 1 */
+  outline-offset: -2px; /* 2 */
+}
+
+/*
+Remove the inner padding in Chrome and Safari on macOS.
+*/
+
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Change font properties to `inherit` in Safari.
+*/
+
+::-webkit-file-upload-button {
+  -webkit-appearance: button; /* 1 */
+  font: inherit; /* 2 */
+}
+
+/*
+Add the correct display in Chrome and Safari.
+*/
+
+summary {
+  display: list-item;
+}
+
+/*
+Removes the default spacing and border for appropriate elements.
+*/
+
+blockquote,
+dl,
+dd,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+hr,
+figure,
+p,
+pre {
+  margin: 0;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+ol,
+ul,
+menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+Reset default styling for dialogs.
+*/
+dialog {
+  padding: 0;
+}
+
+/*
+Prevent resizing textareas horizontally by default.
+*/
+
+textarea {
+  resize: vertical;
+}
+
+/*
+1. Reset the default placeholder opacity in Firefox. (https://github.com/tailwindlabs/tailwindcss/issues/3300)
+2. Set the default placeholder color to the user's configured gray 400 color.
+*/
+
+input::placeholder,
+textarea::placeholder {
+  opacity: 1; /* 1 */
+  color: #9ca3af; /* 2 */
+}
+
+/*
+Set the default cursor for buttons.
+*/
+
+button,
+[role="button"] {
+  cursor: pointer;
+}
+
+/*
+Make sure disabled buttons don't get the pointer cursor.
+*/
+:disabled {
+  cursor: default;
+}
+
+/*
+1. Make replaced elements `display: block` by default. (https://github.com/mozdevs/cssremedy/issues/14)
+2. Add `vertical-align: middle` to align replaced elements more sensibly by default. (https://github.com/jensimmons/cssremedy/issues/14#issuecomment-634934210)
+   This can trigger a poorly considered lint error in some tools but is included by design.
+*/
+
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block; /* 1 */
+  vertical-align: middle; /* 2 */
+}
+
+/*
+Constrain images and videos to the parent width and preserve their intrinsic aspect ratio. (https://github.com/mozdevs/cssremedy/issues/14)
+*/
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Make elements with the HTML hidden attribute stay hidden by default */
+[hidden]:where(:not([hidden="until-found"])) {
+  display: none;
+}
+.fixed {
+  position: fixed;
+}
+.absolute {
+  position: absolute;
+}
+.relative {
+  position: relative;
+}
+.inset-0 {
+  inset: 0px;
+}
+.left-4 {
+  left: 1rem;
+}
+.right-4 {
+  right: 1rem;
+}
+.top-4 {
+  top: 1rem;
+}
+.z-40 {
+  z-index: 40;
+}
+.z-50 {
+  z-index: 50;
+}
+.float-right {
+  float: right;
+}
+.mb-1 {
+  margin-bottom: 0.25rem;
+}
+.mb-2 {
+  margin-bottom: 0.5rem;
+}
+.mb-4 {
+  margin-bottom: 1rem;
+}
+.mb-6 {
+  margin-bottom: 1.5rem;
+}
+.mb-8 {
+  margin-bottom: 2rem;
+}
+.mt-1 {
+  margin-top: 0.25rem;
+}
+.mt-8 {
+  margin-top: 2rem;
+}
+.mt-auto {
+  margin-top: auto;
+}
+.flex {
+  display: flex;
+}
+.grid {
+  display: grid;
+}
+.hidden {
+  display: none;
+}
+.h-10 {
+  height: 2.5rem;
+}
+.h-64 {
+  height: 16rem;
+}
+.h-full {
+  height: 100%;
+}
+.max-h-\[90vh\] {
+  max-height: 90vh;
+}
+.w-10 {
+  width: 2.5rem;
+}
+.w-full {
+  width: 100%;
+}
+.max-w-4xl {
+  max-width: 56rem;
+}
+.max-w-md {
+  max-width: 28rem;
+}
+.max-w-none {
+  max-width: none;
+}
+.flex-grow {
+  flex-grow: 1;
+}
+.scale-100 {
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.scale-95 {
+  --tw-scale-x: .95;
+  --tw-scale-y: .95;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.transform {
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+@keyframes pulse {
+
+  50% {
+    opacity: .5;
+  }
+}
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+.resize {
+  resize: both;
+}
+.grid-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.grid-cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.flex-col {
+  flex-direction: column;
+}
+.flex-wrap {
+  flex-wrap: wrap;
+}
+.items-center {
+  align-items: center;
+}
+.justify-center {
+  justify-content: center;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.gap-2 {
+  gap: 0.5rem;
+}
+.gap-4 {
+  gap: 1rem;
+}
+.space-y-1 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(0.25rem * var(--tw-space-y-reverse));
+}
+.overflow-hidden {
+  overflow: hidden;
+}
+.overflow-y-auto {
+  overflow-y: auto;
+}
+.rounded-sm {
+  border-radius: 0.125rem;
+}
+.border {
+  border-width: 1px;
+}
+.border-2 {
+  border-width: 2px;
+}
+.border-b {
+  border-bottom-width: 1px;
+}
+.border-b-2 {
+  border-bottom-width: 2px;
+}
+.border-t {
+  border-top-width: 1px;
+}
+.border-\[\#1F1F1B\] {
+  --tw-border-opacity: 1;
+  border-color: rgb(31 31 27 / var(--tw-border-opacity, 1));
+}
+.border-\[\#1F1F1B\]\/20 {
+  border-color: rgb(31 31 27 / 0.2);
+}
+.bg-\[\#1F1F1B\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(31 31 27 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#1F1F1B\]\/10 {
+  background-color: rgb(31 31 27 / 0.1);
+}
+.bg-\[\#E9E6D4\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(233 230 212 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#f8f6e9\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(248 246 233 / var(--tw-bg-opacity, 1));
+}
+.bg-black\/40 {
+  background-color: rgb(0 0 0 / 0.4);
+}
+.bg-gray-200 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(229 231 235 / var(--tw-bg-opacity, 1));
+}
+.bg-white {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+}
+.object-cover {
+  object-fit: cover;
+}
+.p-2 {
+  padding: 0.5rem;
+}
+.p-3 {
+  padding: 0.75rem;
+}
+.p-4 {
+  padding: 1rem;
+}
+.p-8 {
+  padding: 2rem;
+}
+.px-2 {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+.px-3 {
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+.py-1 {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+.pb-2 {
+  padding-bottom: 0.5rem;
+}
+.pb-4 {
+  padding-bottom: 1rem;
+}
+.pt-4 {
+  padding-top: 1rem;
+}
+.pt-6 {
+  padding-top: 1.5rem;
+}
+.text-center {
+  text-align: center;
+}
+.font-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+.font-sans {
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+.text-3xl {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+}
+.text-4xl {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+}
+.text-6xl {
+  font-size: 3.75rem;
+  line-height: 1;
+}
+.text-\[10px\] {
+  font-size: 10px;
+}
+.text-lg {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+.text-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.text-xs {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+.font-bold {
+  font-weight: 700;
+}
+.uppercase {
+  text-transform: uppercase;
+}
+.leading-relaxed {
+  line-height: 1.625;
+}
+.tracking-tight {
+  letter-spacing: -0.025em;
+}
+.tracking-tighter {
+  letter-spacing: -0.05em;
+}
+.tracking-wider {
+  letter-spacing: 0.05em;
+}
+.text-\[\#1F1F1B\] {
+  --tw-text-opacity: 1;
+  color: rgb(31 31 27 / var(--tw-text-opacity, 1));
+}
+.text-\[\#E9E6D4\] {
+  --tw-text-opacity: 1;
+  color: rgb(233 230 212 / var(--tw-text-opacity, 1));
+}
+.text-gray-500 {
+  --tw-text-opacity: 1;
+  color: rgb(107 114 128 / var(--tw-text-opacity, 1));
+}
+.text-gray-600 {
+  --tw-text-opacity: 1;
+  color: rgb(75 85 99 / var(--tw-text-opacity, 1));
+}
+.text-white {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}
+.opacity-0 {
+  opacity: 0;
+}
+.opacity-60 {
+  opacity: 0.6;
+}
+.opacity-70 {
+  opacity: 0.7;
+}
+.opacity-90 {
+  opacity: 0.9;
+}
+.shadow-2xl {
+  --tw-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  --tw-shadow-colored: 0 25px 50px -12px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.backdrop-blur-sm {
+  --tw-backdrop-blur: blur(4px);
+  -webkit-backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+  backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+}
+.transition {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.transition-colors {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.transition-opacity {
+  transition-property: opacity;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.transition-transform {
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.duration-300 {
+  transition-duration: 300ms;
+}
+.hover\:bg-\[\#FF5837\]:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 88 55 / var(--tw-bg-opacity, 1));
+}
+@media (min-width: 768px) {
+
+  .md\:h-auto {
+    height: auto;
+  }
+
+  .md\:w-1\/2 {
+    width: 50%;
+  }
+
+  .md\:flex-row {
+    flex-direction: row;
+  }
+
+  .md\:border-b-0 {
+    border-bottom-width: 0px;
+  }
+
+  .md\:border-r-2 {
+    border-right-width: 2px;
+  }
+
+  .md\:text-base {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+}* {
+      -ms-overflow-style: none !important;
+      scrollbar-width: none !important;
+    }
+
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+  </style></head>
+<body class="text-[#1F1F1B]" vid="9">
+
+    
+    <div id="loader" vid="10">
+        <div class="text-center" vid="11">
+            <h1 class="text-4xl font-bold mb-4" vid="12">INITIALIZING VORTEX</h1>
+            <p class="animate-pulse" vid="13">Loading Assets...</p>
+        </div>
+    </div>
+
+    
+    <div id="canvas-container" vid="14"></div>
+
+    
+    <div class="ui-layer p-8 flex flex-col justify-between" vid="15">
+        
+        <div class="max-w-md" vid="16">
+            <h1 class="text-6xl font-bold mb-6 tracking-tighter" vid="17">tube</h1>
+            
+            <div class="space-y-1 text-sm md:text-base font-bold text-[#1F1F1B] opacity-90" vid="18">
+                <p vid="19">vortex shape <span class="float-right" vid="20">0.0</span></p>
+                <p vid="21">show parameters overlay <span class="float-right" vid="22">1.0</span></p>
+                <p vid="23">photo resolution <span class="float-right" vid="24">1000.0</span></p>
+                <p vid="25">animation stiffness <span class="float-right" vid="26">0.03</span></p>
+                
+                <div class="pt-4 pb-2 text-xs uppercase opacity-70" vid="27">Tube Parameters</div>
+                <p vid="28">Radius <span class="float-right" vid="29">4.5</span></p>
+                <p vid="30">Rows <span class="float-right" vid="31">12.0</span></p>
+                <p vid="32">Columns <span class="float-right" vid="33">8.0</span></p>
+                <p vid="34">Height <span class="float-right" vid="35">18.06</span></p>
+
+                <div class="pt-4 pb-2 text-xs uppercase opacity-70" vid="36">Supersquad Parameters</div>
+                <p vid="37">XY Exponent <span class="float-right" vid="38">0.84</span></p>
+                <p vid="39">Z Exponent <span class="float-right" vid="40">0.69</span></p>
+            </div>
+        </div>
+
+        
+        <div class="text-sm opacity-60" vid="41">
+            <p vid="42">SCROLL TO ROTATE // CLICK TO EXPAND</p>
+            <p class="mt-1" vid="43">MULTI-MODAL PORTFOLIO_V1.0</p>
+        </div>
+    </div>
+
+    
+    <div id="modal-backdrop" class="fixed inset-0 bg-black/40 backdrop-blur-sm z-40 hidden opacity-0 transition-opacity duration-300 flex items-center justify-center p-4" vid="44">
+        <div id="modal-content" class="bg-[#E9E6D4] w-full max-w-4xl max-h-[90vh] overflow-hidden shadow-2xl transform scale-95 transition-transform duration-300 relative border-2 border-[#1F1F1B]" vid="45">
+            
+            <button id="close-modal" class="absolute top-4 right-4 z-50 bg-[#1F1F1B] text-white w-10 h-10 flex items-center justify-center hover:bg-[#FF5837] transition-colors" vid="46">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="round" vid="47"><line x1="18" y1="6" x2="6" y2="18" vid="48"></line><line x1="6" y1="6" x2="18" y2="18" vid="49"></line></svg>
+            </button>
+
+            <div class="flex flex-col md:flex-row h-full" vid="50">
+                
+                <div class="w-full md:w-1/2 h-64 md:h-auto relative bg-gray-200 border-b-2 md:border-b-0 md:border-r-2 border-[#1F1F1B]" vid="51">
+                    <img id="modal-image" src="" alt="Detail" class="w-full h-full object-cover absolute inset-0" vid="52">
+                    <div id="modal-type-badge" class="absolute top-4 left-4 px-3 py-1 text-xs font-bold uppercase tracking-wider border border-[#1F1F1B] bg-white" vid="53">
+                        CATEGORY
+                    </div>
+                </div>
+
+                
+                <div class="w-full md:w-1/2 flex flex-col h-full bg-[#f8f6e9]" vid="54">
+                    <div class="p-8 overflow-y-auto custom-scroll flex-grow" vid="55">
+                        <div id="modal-header" class="mb-6 border-b border-[#1F1F1B]/20 pb-4" vid="56">
+                            <h2 id="modal-title" class="text-3xl font-bold mb-2 font-sans tracking-tight" vid="57">Project Title</h2>
+                            <p id="modal-subtitle" class="text-sm text-gray-600 font-mono" vid="58">Client / Year</p>
+                        </div>
+
+                        <div id="modal-metrics" class="grid grid-cols-3 gap-4 mb-8 hidden" vid="59">
+                            <div class="text-center p-2 bg-white border border-[#1F1F1B]" vid="60">
+                                <div class="text-xs text-gray-500 uppercase mb-1" vid="61">Impact</div>
+                                <div class="font-bold text-lg" vid="62">2.4M</div>
+                            </div>
+                            <div class="text-center p-2 bg-white border border-[#1F1F1B]" vid="63">
+                                <div class="text-xs text-gray-500 uppercase mb-1" vid="64">ROAS</div>
+                                <div class="font-bold text-lg" vid="65">450%</div>
+                            </div>
+                            <div class="text-center p-2 bg-white border border-[#1F1F1B]" vid="66">
+                                <div class="text-xs text-gray-500 uppercase mb-1" vid="67">Conv.</div>
+                                <div class="font-bold text-lg" vid="68">3.2%</div>
+                            </div>
+                        </div>
+
+                        <div id="modal-bio-stats" class="grid grid-cols-2 gap-4 mb-8 hidden" vid="69">
+                            <div class="p-3 bg-white border border-[#1F1F1B]" vid="70">
+                                <div class="text-xs text-gray-500 uppercase mb-1" vid="71">Mood</div>
+                                <div class="font-bold" vid="72">Ecstatic</div>
+                            </div>
+                            <div class="p-3 bg-white border border-[#1F1F1B]" vid="73">
+                                <div class="text-xs text-gray-500 uppercase mb-1" vid="74">Location</div>
+                                <div class="font-bold" vid="75">Brooklyn, NY</div>
+                            </div>
+                        </div>
+
+                        <div class="prose prose-sm max-w-none font-sans text-[#1F1F1B]" vid="76">
+                            <p id="modal-description" class="leading-relaxed" vid="77">
+                                Description goes here.
+                            </p>
+                        </div>
+                        
+                        <div class="mt-8 pt-6 border-t border-[#1F1F1B]/20" vid="78">
+                            <div class="flex flex-wrap gap-2" id="modal-tags" vid="79">
+                                
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="modal-footer" class="p-4 bg-[#1F1F1B] text-[#E9E6D4] text-xs font-mono flex justify-between items-center mt-auto" vid="80">
+                        <span vid="81">ID: <span id="modal-id" vid="82">#001</span></span>
+                        <span vid="83">STATUS: ARCHIVED</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script vid="84">
+        
+        
+        const COLORS = {
+            creative: '#FFFB26',
+            media: '#FF5837',
+            editing: '#8BFF01',
+            coding: '#E9E6D4',
+            personal: '#FFFFFF',
+            dog: '#E9E6D4', 
+            black: '#1F1F1B',
+            bg: '#9FB1C1' 
+        };
+
+        const CARD_DATA = [
+            
+            { type: 'creative', title: 'Nike Air Max', client: 'Nike', img: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&q=80&w=600', desc: 'Creative direction for the global launch campaign. Focused on urban motion and kinetic energy.', metrics: true },
+            { type: 'personal', title: 'Studio Vibes', client: 'Life', img: 'https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&q=80&w=600', desc: 'Late nights in the studio. Coffee, synthesizers, and code.', bio: true },
+            { type: 'media', title: 'Spotify Wrapped', client: 'Spotify', img: 'https://images.unsplash.com/photo-1614680376593-902f74cf0d41?auto=format&fit=crop&q=80&w=600', desc: 'Paid social strategy for end-of-year campaigns across 14 markets.', metrics: true },
+            { type: 'dog', title: 'Barkley at the Park', client: 'Personal', img: 'https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&q=80&w=600', desc: 'Barkley loves the golden hour just as much as any photographer.', bio: true },
+            { type: 'coding', title: 'ThreeJS Portfolio', client: 'Self', img: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=600', desc: 'Developing immersive 3D web experiences using WebGL and GLSL shaders.', metrics: false },
+            
+            
+            { type: 'editing', title: 'Fashion Week Cut', client: 'Vogue', img: 'https://images.unsplash.com/photo-1537832816519-689ad163238b?auto=format&fit=crop&q=80&w=600', desc: 'Fast-paced editing for social reels covering NYFW backstage moments.', metrics: true },
+            { type: 'creative', title: 'Abstract Geometry', client: 'Personal Art', img: 'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&q=80&w=600', desc: 'Exploration of form and color in digital medium.', metrics: false },
+            { type: 'dog', title: 'Nap Time', client: 'Personal', img: 'https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&q=80&w=600', desc: 'Productivity levels drop to zero when he looks like this.', bio: true },
+            { type: 'media', title: 'Tech Launch', client: 'Samsung', img: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80&w=600', desc: 'Global display campaign management with dynamic creative optimization.', metrics: true },
+            { type: 'personal', title: 'Travel Diaries', client: 'Tokyo', img: 'https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&q=80&w=600', desc: 'Lost in translation, found in the neon lights of Shinjuku.', bio: true },
+
+            
+            { type: 'coding', title: 'Crypto Dashboard', client: 'FinTech Co', img: 'https://images.unsplash.com/photo-1642104704074-907c0698cbd9?auto=format&fit=crop&q=80&w=600', desc: 'React-based dashboard with real-time websocket data visualization.', metrics: true },
+            { type: 'creative', title: 'Brand Identity', client: 'Lumina', img: 'https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&fit=crop&q=80&w=600', desc: 'Complete rebrand including logo, typography, and motion guidelines.', metrics: false },
+            { type: 'dog', title: 'Snow Day', client: 'Personal', img: 'https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?auto=format&fit=crop&q=80&w=600', desc: 'His first time seeing snow. Pure chaos ensued.', bio: true },
+            { type: 'media', title: 'Search Strategy', client: 'Google', img: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=600', desc: 'SEO and SEM integration project for enterprise cloud solutions.', metrics: true },
+            { type: 'editing', title: 'Music Video', client: 'Indie Label', img: 'https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?auto=format&fit=crop&q=80&w=600', desc: 'Color grading and VFX for a psychedelic rock music video.', metrics: false },
+
+            
+            { type: 'personal', title: 'Coffee Run', client: 'Routine', img: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=600', desc: 'The most important meeting of the day.', bio: true },
+            { type: 'coding', title: 'AI Integration', client: 'Startup', img: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&q=80&w=600', desc: 'Integrating LLMs into customer support workflows.', metrics: true },
+            { type: 'creative', title: 'Editorial Shoot', client: 'Magazine', img: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&q=80&w=600', desc: 'Art direction for the Fall/Winter cover story.', metrics: false },
+            { type: 'dog', title: 'Good Boy', client: 'Personal', img: 'https://images.unsplash.com/photo-1530281700549-e82e7bf110d6?auto=format&fit=crop&q=80&w=600', desc: 'Just a really good boy.', bio: true },
+            { type: 'media', title: 'Retargeting', client: 'E-comm', img: 'https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&q=80&w=600', desc: 'Dynamic product ads setup for cart abandoners.', metrics: true },
+            
+             
+            { type: 'creative', title: 'Minimalist UX', client: 'App', img: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&q=80&w=600', desc: 'User experience design for a productivity application.', metrics: true },
+            { type: 'personal', title: 'Hiking Trip', client: 'Nature', img: 'https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&q=80&w=600', desc: 'Disconnected for the weekend. 10,000ft elevation.', bio: true },
+            { type: 'media', title: 'Influencer Ops', client: 'Beauty Brand', img: 'https://images.unsplash.com/photo-1522335789203-abd142049433?auto=format&fit=crop&q=80&w=600', desc: 'Coordinating 50+ micro-influencers for a synchronized launch.', metrics: true },
+            { type: 'dog', title: 'Beach Day', client: 'Personal', img: 'https://images.unsplash.com/photo-1505628346881-b72b27e84530?auto=format&fit=crop&q=80&w=600', desc: 'Sand everywhere. Absolutely everywhere.', bio: true },
+            { type: 'coding', title: 'WebGL Shader', client: 'Experiment', img: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=600', desc: 'Custom vertex shader experiments for fluid simulation.', metrics: false },
+        ];
+
+
+        
+
+        let scene, camera, renderer;
+        let vortexGroup;
+        let cards = [];
+        let raycaster, mouse;
+        let isDragging = false;
+        let previousMousePosition = { x: 0, y: 0 };
+        let targetRotationY = 0;
+        let currentRotationY = 0;
+        let scrollPos = 0;
+        let targetScrollPos = 0;
+
+        function init() {
+            
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(COLORS.bg);
+            scene.fog = new THREE.Fog(COLORS.bg, 10, 40);
+
+            
+            camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.set(0, 0, 22);
+            camera.lookAt(0, 0, 0);
+
+            
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            document.getElementById('canvas-container').appendChild(renderer.domElement);
+
+            
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+            scene.add(ambientLight);
+
+            const dirLight = new THREE.DirectionalLight(0xffffff, 0.8);
+            dirLight.position.set(10, 20, 10);
+            scene.add(dirLight);
+
+            
+            vortexGroup = new THREE.Group();
+            scene.add(vortexGroup);
+
+            
+            raycaster = new THREE.Raycaster();
+            mouse = new THREE.Vector2();
+
+            
+            createVortex();
+            createWireframe();
+
+            
+            window.addEventListener('resize', onWindowResize, false);
+            document.addEventListener('mousemove', onMouseMove, false);
+            document.addEventListener('mousedown', onMouseDown, false);
+            document.addEventListener('mouseup', onMouseUp, false);
+            document.addEventListener('wheel', onWheel, { passive: false });
+            
+            
+            setTimeout(() => {
+                const loader = document.getElementById('loader');
+                loader.style.opacity = '0';
+                setTimeout(() => loader.remove(), 500);
+            }, 1000);
+
+            
+            animate();
+        }
+
+        function createVortex() {
+            const textureLoader = new THREE.TextureLoader();
+            const cardGeometry = new THREE.PlaneGeometry(3, 2.2); 
+
+            const radius = 6;
+            const heightStep = 1.8;
+            const angleStep = Math.PI / 3.5; 
+
+            CARD_DATA.forEach((data, i) => {
+                
+                let borderColor = COLORS[data.type] || '#ffffff';
+                
+                
+                textureLoader.load(data.img, (texture) => {
+                    texture.minFilter = THREE.LinearFilter;
+                    
+                    
+                    const material = new THREE.MeshBasicMaterial({ 
+                        map: texture,
+                        side: THREE.DoubleSide
+                    });
+
+                    
+                    const card = new THREE.Mesh(cardGeometry, material);
+                    
+                    
+                    const angle = i * angleStep;
+                    const y = (i * heightStep) - (CARD_DATA.length * heightStep / 2);
+                    const x = Math.cos(angle) * radius;
+                    const z = Math.sin(angle) * radius;
+
+                    card.position.set(x, y, z);
+                    
+                    
+                    card.lookAt(0, y, 0);
+                    card.rotateY(Math.PI); 
+                    
+                    
+                    card.rotateX((Math.random() - 0.5) * 0.2);
+                    card.rotateZ((Math.random() - 0.5) * 0.2);
+
+                    
+                    const borderGeo = new THREE.PlaneGeometry(3.1, 2.3);
+                    const borderMat = new THREE.MeshBasicMaterial({ color: borderColor, side: THREE.BackSide });
+                    const border = new THREE.Mesh(borderGeo, borderMat);
+                    border.position.z = -0.05; 
+                    card.add(border);
+
+                    
+                    card.userData = { ...data, id: i };
+                    
+                    vortexGroup.add(card);
+                    cards.push(card);
+                });
+            });
+        }
+
+        function createWireframe() {
+            
+            const points = [];
+            const radius = 6;
+            const heightStep = 1.8;
+            const angleStep = Math.PI / 3.5;
+            const totalItems = CARD_DATA.length;
+
+            for (let i = 0; i < totalItems; i++) {
+                 const angle = i * angleStep;
+                 const y = (i * heightStep) - (totalItems * heightStep / 2);
+                 const x = Math.cos(angle) * radius;
+                 const z = Math.sin(angle) * radius;
+                 points.push(new THREE.Vector3(x, y, z));
+            }
+
+            const geometry = new THREE.BufferGeometry().setFromPoints(points);
+            const material = new THREE.LineBasicMaterial({ 
+                color: 0x1F1F1B,
+                opacity: 0.3,
+                transparent: true,
+                linewidth: 1
+            });
+            const spiralLine = new THREE.Line(geometry, material);
+            vortexGroup.add(spiralLine);
+
+            
+            
+            const itemsPerRotation = Math.floor((Math.PI * 2) / angleStep);
+            
+            const verticalPoints = [];
+            for (let i = 0; i < totalItems - itemsPerRotation; i++) {
+                const p1 = points[i];
+                const p2 = points[i + itemsPerRotation];
+                if(p1 && p2) {
+                    verticalPoints.push(p1);
+                    verticalPoints.push(p2);
+                }
+            }
+            
+            const vGeometry = new THREE.BufferGeometry().setFromPoints(verticalPoints);
+            const vLines = new THREE.LineSegments(vGeometry, material);
+            vortexGroup.add(vLines);
+
+            
+            const axisPoints = [
+                new THREE.Vector3(0, -30, 0),
+                new THREE.Vector3(0, 30, 0)
+            ];
+            const axisGeo = new THREE.BufferGeometry().setFromPoints(axisPoints);
+            const axisLine = new THREE.Line(axisGeo, new THREE.LineBasicMaterial({ color: 0x1F1F1B, opacity: 0.1, transparent: true }));
+            vortexGroup.add(axisLine);
+        }
+
+        function onWindowResize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+
+        function onMouseMove(event) {
+            mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+            mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+
+            if (isDragging) {
+                const deltaX = event.clientX - previousMousePosition.x;
+                const deltaY = event.clientY - previousMousePosition.y;
+                
+                targetRotationY += deltaX * 0.005;
+                targetScrollPos += deltaY * 0.05;
+                
+                previousMousePosition = { x: event.clientX, y: event.clientY };
+            }
+        }
+
+        function onMouseDown(event) {
+            isDragging = true;
+            previousMousePosition = { x: event.clientX, y: event.clientY };
+        }
+
+        function onMouseUp(event) {
+            isDragging = false;
+            
+            
+            raycaster.setFromCamera(mouse, camera);
+            const intersects = raycaster.intersectObjects(cards);
+
+            if (intersects.length > 0) {
+                
+                
+                openModal(intersects[0].object.userData);
+            }
+        }
+
+        function onWheel(event) {
+            event.preventDefault();
+            
+            targetScrollPos += event.deltaY * 0.01;
+            targetRotationY += event.deltaY * 0.001;
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            
+            currentRotationY += (targetRotationY - currentRotationY) * 0.05;
+            vortexGroup.rotation.y = currentRotationY;
+
+            
+            scrollPos += (targetScrollPos - scrollPos) * 0.05;
+            
+            
+            const maxScroll = 15;
+            if(scrollPos > maxScroll) { targetScrollPos = maxScroll; }
+            if(scrollPos < -maxScroll) { targetScrollPos = -maxScroll; }
+            
+            vortexGroup.position.y = scrollPos;
+
+            
+            if (!isDragging) {
+                targetRotationY += 0.0005; 
+            }
+
+            renderer.render(scene, camera);
+        }
+
+        
+        
+        const modalBackdrop = document.getElementById('modal-backdrop');
+        const modalContent = document.getElementById('modal-content');
+        const closeModalBtn = document.getElementById('close-modal');
+
+        function openModal(data) {
+            const modalImage = document.getElementById('modal-image');
+            const modalTitle = document.getElementById('modal-title');
+            const modalSubtitle = document.getElementById('modal-subtitle');
+            const modalDesc = document.getElementById('modal-description');
+            const modalTypeBadge = document.getElementById('modal-type-badge');
+            const modalMetrics = document.getElementById('modal-metrics');
+            const modalBioStats = document.getElementById('modal-bio-stats');
+            const modalTags = document.getElementById('modal-tags');
+            const modalId = document.getElementById('modal-id');
+
+            
+            modalImage.src = data.img;
+            modalTitle.innerText = data.title;
+            modalSubtitle.innerText = `${data.client} // 2023`;
+            modalDesc.innerText = data.desc;
+            modalTypeBadge.innerText = data.type;
+            modalId.innerText = `#0${data.id < 10 ? '0'+data.id : data.id}`;
+
+            
+            const typeColor = COLORS[data.type] || '#1F1F1B';
+            modalTypeBadge.style.color = data.type === 'coding' || data.type === 'personal' || data.type === 'dog' ? '#1F1F1B' : typeColor;
+            if (data.type === 'creative') modalTypeBadge.style.backgroundColor = '#1F1F1B'; 
+
+            
+            if (data.metrics) {
+                modalMetrics.classList.remove('hidden');
+                modalMetrics.classList.add('grid');
+                modalBioStats.classList.add('hidden');
+                modalBioStats.classList.remove('grid');
+            } else if (data.bio) {
+                modalMetrics.classList.add('hidden');
+                modalMetrics.classList.remove('grid');
+                modalBioStats.classList.remove('hidden');
+                modalBioStats.classList.add('grid');
+            } else {
+                modalMetrics.classList.add('hidden');
+                modalBioStats.classList.add('hidden');
+            }
+
+            
+            modalTags.innerHTML = '';
+            const tags = getTagsForType(data.type);
+            tags.forEach(tag => {
+                const span = document.createElement('span');
+                span.className = 'px-2 py-1 bg-[#1F1F1B]/10 text-[10px] uppercase font-bold text-[#1F1F1B] rounded-sm';
+                span.innerText = tag;
+                modalTags.appendChild(span);
+            });
+
+            
+            modalBackdrop.classList.remove('hidden');
+            
+            setTimeout(() => {
+                modalBackdrop.classList.remove('opacity-0');
+                modalContent.classList.remove('scale-95');
+                modalContent.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            modalBackdrop.classList.add('opacity-0');
+            modalContent.classList.remove('scale-100');
+            modalContent.classList.add('scale-95');
+            
+            setTimeout(() => {
+                modalBackdrop.classList.add('hidden');
+            }, 300);
+        }
+
+        closeModalBtn.addEventListener('click', closeModal);
+        modalBackdrop.addEventListener('click', (e) => {
+            if (e.target === modalBackdrop) closeModal();
+        });
+
+        function getTagsForType(type) {
+            const map = {
+                'creative': ['Art Direction', 'Concept', 'Visuals'],
+                'media': ['Paid Social', 'Analytics', 'Strategy'],
+                'editing': ['Premiere', 'After Effects', 'Sound'],
+                'coding': ['JavaScript', 'WebGL', 'Frontend'],
+                'personal': ['Lifestyle', 'Travel', 'Portrait'],
+                'dog': ['Good Boy', 'Treats', 'Walks']
+            };
+            return map[type] || ['General'];
+        }
+
+        
+        init();
+
+    </script>
+
+</body></html>

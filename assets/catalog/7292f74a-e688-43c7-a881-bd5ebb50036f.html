@@ -1,0 +1,477 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Targeting Computer</title>
+    <style vid="5">
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #000;
+            
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none;
+        }
+        canvas {
+            display: block;
+            width: 100vw;
+            height: 100vh;
+        }
+    </style>
+    
+    <script type="importmap" vid="6">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body vid="7">
+    <script type="module" vid="8">
+        import * as THREE from 'three';
+        import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+        import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+        import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+        import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+        import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+        
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x000000);
+        
+        scene.fog = new THREE.FogExp2(0x000000, 0.005);
+
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 500);
+        camera.position.set(0, 0, 0); 
+
+        const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "high-performance" });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); 
+        renderer.toneMapping = THREE.ReinhardToneMapping;
+        renderer.toneMappingExposure = 1.2;
+        document.body.appendChild(renderer.domElement);
+
+        
+        const NEON_RED = 0xff3300;
+        const NEON_RED_DARK = 0x881100;
+        const TARGET_WHITE = 0xffffff;
+
+        
+        
+        function createTrenchGeometry() {
+            const geo = new THREE.BufferGeometry();
+            const pos = [];
+            const uv = [];
+            
+            const zStart = 40;
+            const zEnd = -250;
+            const length = zStart - zEnd;
+            const uvLen = length / 10; 
+
+            const floorY = -12;
+            const trenchWidth = 12; 
+            const wallTopY = 15;
+            const wallTopWidth = 35; 
+
+            
+            pos.push(
+                -trenchWidth, floorY, zStart,   trenchWidth, floorY, zStart,  -trenchWidth, floorY, zEnd,
+                 trenchWidth, floorY, zStart,   trenchWidth, floorY, zEnd,  -trenchWidth, floorY, zEnd
+            );
+            uv.push(
+                0, 0,  2.4, 0,  0, uvLen,
+                2.4, 0,  2.4, uvLen,  0, uvLen
+            );
+
+            
+            const uvWallW = 3.5; 
+            pos.push(
+                -wallTopWidth, wallTopY, zStart,  -trenchWidth, floorY, zStart,  -wallTopWidth, wallTopY, zEnd,
+                -trenchWidth, floorY, zStart,  -trenchWidth, floorY, zEnd,  -wallTopWidth, wallTopY, zEnd
+            );
+            uv.push(
+                0, 0,  uvWallW, 0,  0, uvLen,
+                uvWallW, 0,  uvWallW, uvLen,  0, uvLen
+            );
+
+            
+            pos.push(
+                 trenchWidth, floorY, zStart,   wallTopWidth, wallTopY, zStart,   trenchWidth, floorY, zEnd,
+                 wallTopWidth, wallTopY, zStart,   wallTopWidth, wallTopY, zEnd,   trenchWidth, floorY, zEnd
+            );
+            uv.push(
+                0, 0,  uvWallW, 0,  0, uvLen,
+                uvWallW, 0,  uvWallW, uvLen,  0, uvLen
+            );
+
+            geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+            geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+            return geo;
+        }
+
+        const trenchShaderMaterial = new THREE.ShaderMaterial({
+            uniforms: {
+                time: { value: 0 },
+                color: { value: new THREE.Color(NEON_RED) },
+                speed: { value: 4.0 }
+            },
+            vertexShader: `
+                varying vec2 vUv;
+                varying vec3 vWorldPosition;
+                void main() {
+                    vUv = uv;
+                    vec4 worldPos = modelMatrix * vec4(position, 1.0);
+                    vWorldPosition = worldPos.xyz;
+                    gl_Position = projectionMatrix * viewMatrix * worldPos;
+                }
+            `,
+            fragmentShader: `
+                #extension GL_OES_standard_derivatives : enable
+                
+                uniform float time;
+                uniform vec3 color;
+                uniform float speed;
+                varying vec2 vUv;
+                varying vec3 vWorldPosition;
+
+                void main() {
+                    vec2 gridPos = vec2(vUv.x, vUv.y - time * speed);
+
+                    // Primary thick grid
+                    vec2 grid = abs(fract(gridPos - 0.5) - 0.5) / fwidth(gridPos);
+                    float thickness = 1.2;
+                    float line = min(grid.x, grid.y) * thickness;
+                    float glow = smoothstep(1.0, 0.0, line);
+                    
+                    // Secondary faint subdivision grid
+                    vec2 grid2 = abs(fract(gridPos * 5.0 - 0.5) - 0.5) / fwidth(gridPos * 5.0);
+                    float line2 = min(grid2.x, grid2.y) * thickness * 1.5;
+                    float glow2 = smoothstep(1.0, 0.0, line2) * 0.25;
+
+                    float totalGlow = max(glow, glow2);
+
+                    // Fade out deep in the z-axis
+                    float distFade = smoothstep(-220.0, -40.0, vWorldPosition.z);
+
+                    float alpha = totalGlow * distFade;
+                    if (alpha < 0.01) discard;
+
+                    gl_FragColor = vec4(color, alpha);
+                }
+            `,
+            transparent: true,
+            side: THREE.DoubleSide
+        });
+
+        const trench = new THREE.Mesh(createTrenchGeometry(), trenchShaderMaterial);
+        scene.add(trench);
+
+        
+        const targetGroup = new THREE.Group();
+        scene.add(targetGroup);
+
+        
+        const targetGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(10, 10, 10));
+        const targetMat = new THREE.LineBasicMaterial({ color: TARGET_WHITE, linewidth: 2 });
+        const targetMesh = new THREE.LineSegments(targetGeo, targetMat);
+        targetGroup.add(targetMesh);
+
+        
+        const coreGeo = new THREE.BoxGeometry(4, 4, 4);
+        const coreMat = new THREE.MeshBasicMaterial({ color: TARGET_WHITE, wireframe: true, transparent: true, opacity: 0.5 });
+        const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+        targetGroup.add(coreMesh);
+
+        targetGroup.position.set(0, -5, -180); 
+
+        
+        const hudGroup = new THREE.Group();
+        hudGroup.position.set(0, 0, -5); 
+        camera.add(hudGroup);
+        scene.add(camera);
+
+        const lineMatPrimary = new THREE.LineBasicMaterial({ color: NEON_RED });
+        const lineMatSecondary = new THREE.LineBasicMaterial({ color: NEON_RED_DARK, transparent: true, opacity: 0.5 });
+        const lineMatWhite = new THREE.LineBasicMaterial({ color: TARGET_WHITE });
+
+        
+        function createCircle(radius, material, segments = 64) {
+            const points = [];
+            for(let i=0; i<=segments; i++) {
+                const theta = (i / segments) * Math.PI * 2;
+                points.push(new THREE.Vector3(Math.cos(theta)*radius, Math.sin(theta)*radius, 0));
+            }
+            const geo = new THREE.BufferGeometry().setFromPoints(points);
+            return new THREE.Line(geo, material);
+        }
+
+        
+        const outerRing = createCircle(2.2, lineMatPrimary);
+        hudGroup.add(outerRing);
+
+        
+        const innerRadius = 1.1;
+        const dashCurve = new THREE.EllipseCurve(0, 0, innerRadius, innerRadius, 0, 2 * Math.PI, false, 0);
+        const dashPoints = dashCurve.getSpacedPoints(48);
+        const dashGeo = new THREE.BufferGeometry().setFromPoints(dashPoints);
+        const dashMat = new THREE.LineDashedMaterial({ color: NEON_RED, dashSize: 0.15, gapSize: 0.1 });
+        const innerRing = new THREE.Line(dashGeo, dashMat);
+        innerRing.computeLineDistances();
+        hudGroup.add(innerRing);
+
+        
+        const crosshairPoints = [
+            new THREE.Vector3(0, 2.4, 0), new THREE.Vector3(0, 0.6, 0),
+            new THREE.Vector3(0, -2.4, 0), new THREE.Vector3(0, -0.6, 0),
+            new THREE.Vector3(2.4, 0, 0), new THREE.Vector3(0.6, 0, 0),
+            new THREE.Vector3(-2.4, 0, 0), new THREE.Vector3(-0.6, 0, 0),
+        ];
+        const crosshairGeo = new THREE.BufferGeometry().setFromPoints(crosshairPoints);
+        const crosshairs = new THREE.LineSegments(crosshairGeo, lineMatPrimary);
+        hudGroup.add(crosshairs);
+
+        
+        const corridorPoints = [
+            new THREE.Vector3(-3.8, 2.5, 0), new THREE.Vector3(-0.8, 0.8, 0),
+            new THREE.Vector3(3.8, 2.5, 0), new THREE.Vector3(0.8, 0.8, 0),
+            new THREE.Vector3(-3.8, -2.5, 0), new THREE.Vector3(-0.8, -0.8, 0),
+            new THREE.Vector3(3.8, -2.5, 0), new THREE.Vector3(0.8, -0.8, 0)
+        ];
+        const corridorGeo = new THREE.BufferGeometry().setFromPoints(corridorPoints);
+        const corridorLines = new THREE.LineSegments(corridorGeo, lineMatSecondary);
+        hudGroup.add(corridorLines);
+
+        
+        const bracketGroup = new THREE.Group();
+        hudGroup.add(bracketGroup);
+
+        const buildBracket = (isLeft) => {
+            const sign = isLeft ? -1 : 1;
+            const points = [
+                new THREE.Vector3(sign * 0.4, 0.4, 0),
+                new THREE.Vector3(sign * 0.8, 0.4, 0),
+                new THREE.Vector3(sign * 0.8, -0.4, 0),
+                new THREE.Vector3(sign * 0.4, -0.4, 0)
+            ];
+            return new THREE.Line(new THREE.BufferGeometry().setFromPoints(points), lineMatPrimary.clone());
+        };
+        const leftBracket = buildBracket(true);
+        const rightBracket = buildBracket(false);
+        bracketGroup.add(leftBracket);
+        bracketGroup.add(rightBracket);
+
+        
+        const dotGeo = new THREE.CircleGeometry(0.04, 16);
+        const dotMat = new THREE.MeshBasicMaterial({ color: NEON_RED });
+        const centerDot = new THREE.Mesh(dotGeo, dotMat);
+        hudGroup.add(centerDot);
+
+        
+        
+        const waveGeo = new THREE.BufferGeometry();
+        const waveLine = new THREE.Line(waveGeo, lineMatPrimary);
+        waveLine.position.set(-3.5, 0, 0);
+        hudGroup.add(waveLine);
+
+        
+        const barBgGeo = new THREE.PlaneGeometry(0.15, 4);
+        const barBgMat = new THREE.MeshBasicMaterial({ color: NEON_RED_DARK, transparent: true, opacity: 0.3 });
+        const barBg = new THREE.Mesh(barBgGeo, barBgMat);
+        barBg.position.set(3.5, 0, 0);
+        hudGroup.add(barBg);
+
+        const barFillGeo = new THREE.PlaneGeometry(0.15, 4);
+        barFillGeo.translate(0, 2, 0); 
+        const barFillMat = new THREE.MeshBasicMaterial({ color: NEON_RED });
+        const barFill = new THREE.Mesh(barFillGeo, barFillMat);
+        barFill.position.set(3.5, -2, 0.01); 
+        hudGroup.add(barFill);
+
+        
+        const screenGrid = new THREE.GridHelper(12, 24, NEON_RED_DARK, NEON_RED_DARK);
+        screenGrid.rotation.x = Math.PI / 2;
+        screenGrid.position.z = -0.1;
+        screenGrid.material.transparent = true;
+        screenGrid.material.opacity = 0.15;
+        hudGroup.add(screenGrid);
+
+
+        
+        const renderScene = new RenderPass(scene, camera);
+
+        
+        const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 1.5, 0.4, 0.85);
+        bloomPass.threshold = 0.0;
+        bloomPass.strength = 1.8; 
+        bloomPass.radius = 0.6;
+
+        
+        const CRTShaderDef = {
+            uniforms: {
+                "tDiffuse": { value: null },
+                "time": { value: 0.0 }
+            },
+            vertexShader: `
+                varying vec2 vUv;
+                void main() {
+                    vUv = uv;
+                    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+                }
+            `,
+            fragmentShader: `
+                uniform sampler2D tDiffuse;
+                uniform float time;
+                varying vec2 vUv;
+
+                // CRT screen curvature distortion
+                vec2 curve(vec2 uv) {
+                    uv = (uv - 0.5) * 2.0;
+                    uv *= 1.1;	
+                    uv.x *= 1.0 + pow((abs(uv.y) / 4.5), 2.0);
+                    uv.y *= 1.0 + pow((abs(uv.x) / 3.5), 2.0);
+                    uv  = (uv / 2.0) + 0.5;
+                    uv =  uv *0.92 + 0.04;
+                    return uv;
+                }
+
+                void main() {
+                    vec2 q = vUv;
+                    vec2 uv = curve(q);
+                    
+                    // Out of bounds becomes deep black
+                    if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) {
+                        gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0);
+                        return;
+                    }
+
+                    vec3 col;
+                    // Chromatic aberration (RGB splitting)
+                    float offset = 0.0025;
+                    col.r = texture2D(tDiffuse, vec2(uv.x + offset, uv.y)).r;
+                    col.g = texture2D(tDiffuse, uv).g;
+                    col.b = texture2D(tDiffuse, vec2(uv.x - offset, uv.y)).b;
+
+                    // Heavy horizontal scanlines
+                    float scanline = sin(uv.y * 1200.0) * 0.06;
+                    col -= scanline;
+
+                    // Brightness correction due to scanlines
+                    col *= 1.1;
+
+                    // Edge vignette
+                    float vig = (16.0 * uv.x * uv.y * (1.0 - uv.x) * (1.0 - uv.y));
+                    col *= pow(vig, 0.3);
+
+                    // High-frequency phosphor flicker
+                    col *= (1.0 - 0.03 * sin(time * 75.0));
+
+                    gl_FragColor = vec4(col, 1.0);
+                }
+            `
+        };
+        const crtPass = new ShaderPass(CRTShaderDef);
+        const outputPass = new OutputPass();
+
+        const composer = new EffectComposer(renderer);
+        composer.addPass(renderScene);
+        composer.addPass(bloomPass);
+        composer.addPass(crtPass);
+        composer.addPass(outputPass);
+
+
+        
+        const clock = new THREE.Clock();
+        let sequenceTime = 0;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            const delta = clock.getDelta();
+            const time = clock.getElapsedTime();
+
+            
+            trenchShaderMaterial.uniforms.time.value = time;
+            crtPass.uniforms['time'].value = time;
+
+            
+            targetGroup.position.x = Math.sin(time * 1.2) * 12.0 + Math.cos(time * 2.8) * 3.0;
+            targetGroup.position.y = -6 + Math.sin(time * 2.1) * 4.0;
+            targetGroup.rotation.x = time * 0.3;
+            targetGroup.rotation.y = time * 0.5;
+
+            
+            innerRing.rotation.z -= delta * 0.8; 
+
+            
+            const wavePts = [];
+            for(let i=0; i<=40; i++) {
+                const y = (i / 40) * 4 - 2; 
+                
+                const val = Math.sin(y * 4.0 + time * 12.0) * 0.4 + Math.sin(y * 15.0 - time * 5.0) * 0.1;
+                wavePts.push(new THREE.Vector3(val, y, 0));
+            }
+            waveLine.geometry.setFromPoints(wavePts);
+
+            
+            sequenceTime += delta;
+            const cycleDuration = 6.0;
+            const cycle = sequenceTime % cycleDuration;
+            
+            let bracketScale = 1.0;
+            let isLocked = false;
+
+            if (cycle < 3.5) {
+                
+                bracketScale = 1.0 - (cycle / 3.5) * 0.6; 
+                leftBracket.material.color.setHex(NEON_RED);
+                rightBracket.material.color.setHex(NEON_RED);
+            } else if (cycle < 4.5) {
+                
+                bracketScale = 0.25;
+                isLocked = true;
+                const flash = Math.floor(time * 15) % 2 === 0;
+                const flashColor = flash ? TARGET_WHITE : NEON_RED;
+                leftBracket.material.color.setHex(flashColor);
+                rightBracket.material.color.setHex(flashColor);
+            } else {
+                
+                bracketScale = 1.0;
+                leftBracket.material.color.setHex(NEON_RED);
+                rightBracket.material.color.setHex(NEON_RED);
+            }
+
+            bracketGroup.scale.set(bracketScale, bracketScale, 1);
+            
+            
+            const drainLevel = Math.max(0, 1.0 - (cycle / cycleDuration));
+            barFill.scale.y = drainLevel;
+
+            
+            if (isLocked) {
+                hudGroup.position.x = (Math.random() - 0.5) * 0.02;
+                hudGroup.position.y = (Math.random() - 0.5) * 0.02;
+            } else {
+                
+                hudGroup.position.x = Math.sin(time * 0.5) * 0.01;
+                hudGroup.position.y = Math.cos(time * 0.3) * 0.01;
+            }
+
+            
+            composer.render();
+        }
+
+        
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            composer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        
+        animate();
+    </script>
+
+</body></html>

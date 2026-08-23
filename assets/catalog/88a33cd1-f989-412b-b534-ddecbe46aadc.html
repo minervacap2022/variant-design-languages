@@ -1,0 +1,534 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Processing Modal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        :root {
+            --bg-deep: #09110F;
+            --bg-surface: #121E1B;
+            --bg-surface-elevated: #182723;
+            --accent-green: #2EED8E;
+            --accent-green-dim: rgba(46, 237, 142, 0.15);
+            --text-primary: #FFFFFF;
+            --text-secondary: #78968F;
+            --border-color: #1B2C28;
+            
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(9, 17, 15, 0.85);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        
+        .processing-modal {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 28px;
+            width: 100%;
+            max-width: 440px;
+            overflow: hidden;
+            box-shadow: 0 24px 48px rgba(0,0,0,0.4);
+            position: relative;
+        }
+
+        
+        .global-progress-bar {
+            height: 3px;
+            background: var(--border-color);
+            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 10;
+        }
+
+        .global-progress-fill {
+            height: 100%;
+            background: var(--accent-green);
+            width: 0%;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 0 10px var(--accent-green-dim);
+        }
+
+        
+        .modal-header {
+            padding: 32px 32px 24px 32px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        .pulse-dot {
+            width: 6px;
+            height: 6px;
+            background-color: var(--accent-green);
+            border-radius: 50%;
+            box-shadow: 0 0 0 0 rgba(46, 237, 142, 0.4);
+            animation: pulse 2s infinite cubic-bezier(0.66, 0, 0, 1);
+        }
+
+        @keyframes pulse {
+            to {
+                box-shadow: 0 0 0 12px rgba(46, 237, 142, 0);
+            }
+        }
+
+        .timer-display {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: 500;
+            letter-spacing: -0.5px;
+            color: var(--text-primary);
+        }
+
+        
+        .stages-container {
+            padding: 16px 32px 32px 32px;
+        }
+
+        .stage-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 16px 0;
+            position: relative;
+            transition: opacity 0.3s ease;
+        }
+
+        .stage-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 11px; 
+            top: 40px;
+            bottom: -8px;
+            width: 1px;
+            background-color: var(--border-color);
+            z-index: 1;
+        }
+
+        
+        .stage-icon-wrapper {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 2;
+            background-color: var(--bg-surface);
+        }
+
+        
+        .stage-item[data-state="pending"] .stage-icon-wrapper {
+            border: 1px solid var(--border-color);
+        }
+        
+        .stage-item[data-state="pending"] .stage-text {
+            color: var(--text-secondary);
+        }
+        
+        .stage-item[data-state="pending"] .stage-code {
+            opacity: 0;
+        }
+
+        
+        .stage-item[data-state="active"] .stage-icon-wrapper {
+            border: 1px solid var(--accent-green);
+            background-color: var(--accent-green-dim);
+        }
+
+        .stage-item[data-state="active"] .stage-icon-wrapper::inner {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-green);
+            border-radius: 50%;
+        }
+
+        .spinner {
+            width: 14px;
+            height: 14px;
+            border: 2px solid transparent;
+            border-top-color: var(--accent-green);
+            border-right-color: var(--accent-green);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .stage-item[data-state="active"] .stage-text {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .stage-item[data-state="active"] .stage-code {
+            color: var(--accent-green);
+            opacity: 1;
+        }
+
+        
+        .stage-item[data-state="complete"] .stage-icon-wrapper {
+            background-color: var(--accent-green);
+            border: 1px solid var(--accent-green);
+        }
+
+        .stage-item[data-state="complete"] .stage-text {
+            color: var(--text-primary);
+            opacity: 0.8;
+        }
+        
+        .stage-item[data-state="complete"] .stage-code {
+            color: var(--text-secondary);
+            opacity: 1;
+        }
+
+        
+        .stage-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding-top: 2px;
+        }
+
+        .stage-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stage-text {
+            font-size: 15px;
+            transition: color 0.3s ease, font-weight 0.3s ease;
+        }
+
+        .stage-code {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+
+        .stage-details {
+            font-size: 12px;
+            color: var(--text-secondary);
+            height: 0;
+            overflow: hidden;
+            transition: height 0.3s ease, opacity 0.3s ease;
+            opacity: 0;
+        }
+
+        .stage-item[data-state="active"] .stage-details {
+            height: 18px;
+            opacity: 1;
+            margin-top: 2px;
+        }
+
+        
+        .icon-check {
+            width: 12px;
+            height: 12px;
+            stroke: var(--bg-deep);
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+        }
+
+        
+        .modal-footer {
+            padding: 0 32px 32px 32px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .btn-cancel {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-family: var(--font-sans);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            padding: 12px 24px;
+            border-radius: 100px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+        }
+
+        .btn-cancel:hover {
+            border-color: var(--text-secondary);
+            color: var(--text-primary);
+            background: var(--bg-surface-elevated);
+        }
+
+        
+        .data-stream {
+            display: inline-block;
+            overflow: hidden;
+            white-space: nowrap;
+            animation: typing 2s steps(20, end) infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+    </style>
+</head>
+<body vid="9">
+
+    <div class="modal-overlay" vid="10">
+        <div class="processing-modal" vid="11">
+            
+            <div class="global-progress-bar" vid="12">
+                <div class="global-progress-fill" id="globalProgress" vid="13"></div>
+            </div>
+
+            <div class="modal-header" vid="14">
+                <div class="header-meta" vid="15">
+                    <div class="status-badge" id="headerStatus" vid="16">
+                        <div class="pulse-dot" vid="17"></div>
+                        SYSTEM PROCESSING
+                    </div>
+                    <div class="timer-display" id="elapsedTime" vid="18">00:00.00</div>
+                </div>
+                <h2 class="modal-title" vid="19">Generating insights</h2>
+            </div>
+
+            <div class="stages-container" id="stagesList" vid="20">
+                
+                
+                <div class="stage-item" data-state="pending" data-stage="0" vid="21">
+                    <div class="stage-icon-wrapper" vid="22">
+                        
+                    </div>
+                    <div class="stage-content" vid="23">
+                        <div class="stage-header-row" vid="24">
+                            <span class="stage-text" vid="25">Amassing Evidence</span>
+                            <span class="stage-code" vid="26">SYS_01</span>
+                        </div>
+                        <div class="stage-details" vid="27">Querying historical data clusters...</div>
+                    </div>
+                </div>
+
+                
+                <div class="stage-item" data-state="pending" data-stage="1" vid="28">
+                    <div class="stage-icon-wrapper" vid="29"></div>
+                    <div class="stage-content" vid="30">
+                        <div class="stage-header-row" vid="31">
+                            <span class="stage-text" vid="32">Calculating movement</span>
+                            <span class="stage-code" vid="33">SYS_02</span>
+                        </div>
+                        <div class="stage-details" vid="34">Analyzing vector shifts <span class="data-stream" vid="35">...</span></div>
+                    </div>
+                </div>
+
+                
+                <div class="stage-item" data-state="pending" data-stage="2" vid="36">
+                    <div class="stage-icon-wrapper" vid="37"></div>
+                    <div class="stage-content" vid="38">
+                        <div class="stage-header-row" vid="39">
+                            <span class="stage-text" vid="40">Updating evidence base</span>
+                            <span class="stage-code" vid="41">SYS_03</span>
+                        </div>
+                        <div class="stage-details" vid="42">Syncing local models...</div>
+                    </div>
+                </div>
+
+                
+                <div class="stage-item" data-state="pending" data-stage="3" vid="43">
+                    <div class="stage-icon-wrapper" vid="44"></div>
+                    <div class="stage-content" vid="45">
+                        <div class="stage-header-row" vid="46">
+                            <span class="stage-text" vid="47">Calculating baseline</span>
+                            <span class="stage-code" vid="48">SYS_04</span>
+                        </div>
+                        <div class="stage-details" vid="49">Establishing new monitoring thresholds...</div>
+                    </div>
+                </div>
+
+                
+                <div class="stage-item" data-state="pending" data-stage="4" vid="50">
+                    <div class="stage-icon-wrapper" vid="51"></div>
+                    <div class="stage-content" vid="52">
+                        <div class="stage-header-row" vid="53">
+                            <span class="stage-text" vid="54">Formatting outputs</span>
+                            <span class="stage-code" vid="55">SYS_05</span>
+                        </div>
+                        <div class="stage-details" vid="56">Getting things ready for next conversation...</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="modal-footer" vid="57">
+                <button class="btn-cancel" onclick="location.reload()" vid="58">ABORT PROCESS</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script vid="59">
+        const stages = document.querySelectorAll('.stage-item');
+        const progressBar = document.getElementById('globalProgress');
+        const timeDisplay = document.getElementById('elapsedTime');
+        const headerStatus = document.getElementById('headerStatus');
+        
+        const svgCheck = `<svg class="icon-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+        const htmlSpinner = `<div class="spinner"></div>`;
+
+        let currentStageIndex = 0;
+        let startTime = Date.now();
+        let timerInterval;
+
+        function updateTimer() {
+            const now = Date.now();
+            const diff = now - startTime;
+            const minutes = Math.floor(diff / 60000);
+            const seconds = Math.floor((diff % 60000) / 1000);
+            const milliseconds = Math.floor((diff % 1000) / 10);
+            
+            timeDisplay.textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}.${milliseconds.toString().padStart(2, '0')}`;
+        }
+
+        function setStageState(index, state) {
+            if (index < 0 || index >= stages.length) return;
+            
+            const stage = stages[index];
+            const iconWrapper = stage.querySelector('.stage-icon-wrapper');
+            const code = stage.querySelector('.stage-code');
+            
+            stage.setAttribute('data-state', state);
+            
+            if (state === 'active') {
+                iconWrapper.innerHTML = htmlSpinner;
+                code.textContent = `PROC_${(index + 1).toString().padStart(2, '0')}`;
+            } else if (state === 'complete') {
+                iconWrapper.innerHTML = svgCheck;
+                code.textContent = `DONE_${(index + 1).toString().padStart(2, '0')}`;
+            } else {
+                iconWrapper.innerHTML = '';
+                code.textContent = `SYS_${(index + 1).toString().padStart(2, '0')}`;
+            }
+        }
+
+        function updateOverallProgress() {
+            const percentage = ((currentStageIndex) / stages.length) * 100;
+            progressBar.style.width = `${percentage}%`;
+        }
+
+        function processNextStage() {
+            
+            if (currentStageIndex > 0) {
+                setStageState(currentStageIndex - 1, 'complete');
+            }
+
+            
+            if (currentStageIndex >= stages.length) {
+                finishProcess();
+                return;
+            }
+
+            
+            setStageState(currentStageIndex, 'active');
+            updateOverallProgress();
+
+            
+            const processingTime = Math.random() * 1500 + 1500;
+            
+            currentStageIndex++;
+            setTimeout(processNextStage, processingTime);
+        }
+
+        function finishProcess() {
+            clearInterval(timerInterval);
+            progressBar.style.width = '100%';
+            headerStatus.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--accent-green)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> PROCESSING COMPLETE`;
+            headerStatus.style.color = 'var(--accent-green)';
+            document.querySelector('.modal-title').textContent = "Insights Ready";
+            
+            const btn = document.querySelector('.btn-cancel');
+            btn.textContent = "CONTINUE";
+            btn.style.borderColor = "var(--accent-green)";
+            btn.style.color = "var(--accent-green)";
+        }
+
+        
+        function init() {
+            
+            stages.forEach((_, index) => setStageState(index, 'pending'));
+            
+            
+            timerInterval = setInterval(updateTimer, 10);
+            
+            
+            setTimeout(processNextStage, 500);
+        }
+
+        
+        init();
+
+    </script>
+
+</body></html>

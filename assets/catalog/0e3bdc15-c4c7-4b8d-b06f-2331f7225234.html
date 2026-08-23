@@ -1,0 +1,636 @@
+<html lang="en" vid="0"><head vid="1">
+<meta charset="UTF-8" vid="2">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+<title vid="4">Scenic - Collaborative Canvas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" vid="7">
+<style vid="8">
+    :root {
+        --bg: #FFFFFF;
+        --canvas-bg: #FAFAFA;
+        --fg: #0B0B0B;
+        --fg-muted: #8E8E93;
+        --border: #EBEBEB;
+        --border-hover: #D1D1D1;
+        --fill-subtle: #F5F5F5;
+        --accent: #000000;
+        
+        --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-mono: 'JetBrains Mono', SFMono-Regular, Consolas, monospace;
+        
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: var(--font-sans);
+        background-color: var(--bg);
+        color: var(--fg);
+        height: 100vh;
+        display: flex;
+        overflow: hidden;
+        font-size: 13px;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    
+    h1, h2, h3 { font-weight: 600; }
+    .text-mono { font-family: var(--font-mono); }
+    .text-muted { color: var(--fg-muted); }
+    .text-small { font-size: 11px; }
+    .text-tiny { font-size: 9px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    
+    svg {
+        width: 16px;
+        height: 16px;
+        stroke: currentColor;
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        fill: none;
+    }
+
+    
+    
+    .panel-left {
+        width: 320px;
+        height: 100%;
+        border-right: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        background: var(--bg);
+        z-index: 10;
+        flex-shrink: 0;
+    }
+
+    .canvas-area {
+        flex-grow: 1;
+        height: 100%;
+        background-color: var(--canvas-bg);
+        position: relative;
+        overflow: hidden;
+        
+        background-image: radial-gradient(var(--border) 1px, transparent 0);
+        background-size: 24px 24px;
+        background-position: -12px -12px;
+    }
+
+    
+
+    .panel-header {
+        height: 48px;
+        padding: 0 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+        font-weight: 600;
+        font-size: 14px;
+        letter-spacing: -0.02em;
+    }
+
+    .panel-content {
+        flex-grow: 1;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    
+    .panel-content::-webkit-scrollbar { width: 4px; }
+    .panel-content::-webkit-scrollbar-track { background: transparent; }
+    .panel-content::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+    .section {
+        padding: 20px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+    }
+
+    
+    .model-selector {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 12px;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        cursor: pointer;
+        transition: border-color 0.2s var(--ease);
+    }
+    .model-selector:hover { border-color: var(--fg-muted); }
+    .model-info { display: flex; flex-direction: column; gap: 2px; }
+    .model-name { font-weight: 500; }
+    .model-version { font-family: var(--font-mono); font-size: 10px; color: var(--fg-muted); }
+
+    
+    .prompt-section {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .prompt-container {
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        background: var(--bg);
+        display: flex;
+        flex-direction: column;
+        transition: all 0.3s var(--ease);
+        position: relative;
+    }
+
+    .prompt-container:focus-within {
+        border-color: var(--accent);
+    }
+
+    
+    .prompt-editor {
+        padding: 12px;
+        min-height: 120px;
+        max-height: 200px;
+        overflow-y: auto;
+        font-size: 13px;
+        line-height: 1.5;
+        outline: none;
+        resize: vertical;
+    }
+
+    .prompt-editor:empty:before {
+        content: attr(data-placeholder);
+        color: var(--fg-muted);
+        pointer-events: none;
+    }
+
+    
+    .prompt-container.is-expanded .prompt-editor {
+        min-height: 400px;
+        max-height: 60vh;
+    }
+
+    
+    .mention {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        background: var(--fill-subtle);
+        padding: 0 6px;
+        border-radius: 3px;
+        border: 1px solid var(--border);
+        color: var(--fg);
+        font-weight: 500;
+        font-size: 12px;
+        cursor: pointer;
+        user-select: none;
+    }
+    .mention svg { width: 10px; height: 10px; stroke-width: 2; }
+    .mention.type-shape { border-style: dashed; }
+
+    .prompt-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 12px;
+        border-top: 1px solid var(--border);
+        background: var(--fill-subtle);
+        border-bottom-left-radius: 3px;
+        border-bottom-right-radius: 3px;
+    }
+
+    .char-count {
+        font-family: var(--font-mono);
+        font-size: 10px;
+        color: var(--fg-muted);
+    }
+
+    .icon-btn {
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: var(--fg-muted);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 4px;
+        border-radius: 3px;
+    }
+    .icon-btn:hover { background: var(--border); color: var(--fg); }
+
+    
+    .ref-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+    }
+    .ref-item {
+        aspect-ratio: 1;
+        border: 1px dashed var(--border-hover);
+        border-radius: 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--fg-muted);
+        cursor: pointer;
+        overflow: hidden;
+        position: relative;
+    }
+    .ref-item:hover { border-style: solid; border-color: var(--fg); color: var(--fg); }
+    .ref-item img { width: 100%; height: 100%; object-fit: cover; }
+    
+    
+    .param-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+    }
+    .param-row:last-child { margin-bottom: 0; }
+    .slider-container { width: 60%; display: flex; align-items: center; gap: 8px; }
+    
+    input[type=range] {
+        -webkit-appearance: none;
+        width: 100%;
+        background: transparent;
+    }
+    input[type=range]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        height: 12px;
+        width: 12px;
+        border-radius: 50%;
+        background: #ffffff;
+        border: 1px solid #000;
+        cursor: pointer;
+        margin-top: -5px;
+    }
+    input[type=range]::-webkit-slider-runnable-track {
+        width: 100%;
+        height: 2px;
+        cursor: pointer;
+        background: var(--border-hover);
+    }
+
+    .param-value {
+        font-family: var(--font-mono);
+        font-size: 11px;
+        width: 30px;
+        text-align: right;
+        border: 1px solid transparent;
+        padding: 2px;
+    }
+    .param-value:focus { border-color: var(--border); outline: none; }
+
+    
+    .generate-area {
+        padding: 20px;
+        border-top: 1px solid var(--border);
+        background: var(--bg);
+        margin-top: auto; 
+    }
+
+    .btn-primary {
+        width: 100%;
+        background: var(--accent);
+        color: var(--bg);
+        border: none;
+        padding: 12px;
+        font-family: var(--font-sans);
+        font-weight: 500;
+        font-size: 14px;
+        border-radius: 4px;
+        cursor: pointer;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.9; }
+
+    
+
+    .canvas-nav {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        display: flex;
+        gap: 8px;
+        background: var(--bg);
+        padding: 4px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+
+    .node {
+        position: absolute;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .node-header {
+        height: 32px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        padding: 0 12px;
+        cursor: grab;
+        background: var(--bg);
+        border-top-left-radius: 6px;
+        border-top-right-radius: 6px;
+    }
+    .node-header:active { cursor: grabbing; }
+    
+    .node-icon { color: var(--fg-muted); margin-right: 8px; }
+    .node-title { font-weight: 500; font-size: 12px; flex-grow: 1; }
+    .node-meta { font-family: var(--font-mono); font-size: 10px; color: var(--fg-muted); }
+
+    
+    .node-prompt-shape {
+        top: 100px;
+        left: 100px;
+        width: 340px;
+    }
+
+    .node-prompt-shape .node-content {
+        padding: 12px;
+        font-size: 13px;
+        line-height: 1.5;
+        color: var(--fg);
+        
+        max-height: 150px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .node-prompt-shape .node-content::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 40px;
+        background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,1));
+    }
+
+    .node-footer {
+        padding: 8px 12px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: var(--fill-subtle);
+        border-bottom-left-radius: 6px;
+        border-bottom-right-radius: 6px;
+    }
+
+    
+    .node-image {
+        top: 80px;
+        left: 500px;
+        width: 280px;
+    }
+    .node-image .image-container {
+        width: 100%;
+        aspect-ratio: 16/9;
+        background: var(--fill-subtle);
+        position: relative;
+    }
+    .node-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+    .node-badge {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        background: rgba(0,0,0,0.6);
+        color: white;
+        padding: 2px 6px;
+        border-radius: 3px;
+        font-family: var(--font-mono);
+        font-size: 9px;
+        backdrop-filter: blur(4px);
+    }
+
+    
+    .connection-layer {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+    }
+    .connection-line {
+        stroke: var(--border-hover);
+        stroke-width: 1.5;
+        stroke-dasharray: 4 4;
+        fill: none;
+    }
+
+    
+    .flex-row { display: flex; align-items: center; }
+    .gap-2 { gap: 8px; }
+    .gap-1 { gap: 4px; }
+</style>
+</head>
+<body vid="9">
+
+<div class="panel-left" vid="10">
+    <div class="panel-header" vid="11">
+        <div class="logo" vid="12">Scenic</div>
+        <div class="flex-row gap-2" vid="13">
+            <button class="icon-btn" vid="14"><svg vid="15"><path d="M12 20h9" vid="16"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" vid="17"></path></svg></button>
+            <button class="icon-btn" vid="18"><svg vid="19"><circle cx="12" cy="12" r="1" vid="20"></circle><circle cx="12" cy="5" r="1" vid="21"></circle><circle cx="12" cy="19" r="1" vid="22"></circle></svg></button>
+        </div>
+    </div>
+
+    <div class="panel-content" vid="23">
+        
+        <div class="section" vid="24">
+            <div class="text-tiny text-muted mb-2" style="margin-bottom: 8px;" vid="25">Target Model</div>
+            <div class="model-selector" vid="26">
+                <div class="model-info" vid="27">
+                    <span class="model-name" vid="28">Kling Video V1.5</span>
+                    <span class="model-version" vid="29">fal.ai endpoint</span>
+                </div>
+                <svg vid="30"><polyline points="6 9 12 15 18 9" vid="31"></polyline></svg>
+            </div>
+        </div>
+
+        
+        <div class="section prompt-section" vid="32">
+            <div class="section-header" vid="33">
+                <span class="text-tiny text-muted" vid="34">Primary Prompt</span>
+                <button class="icon-btn" title="Clear" vid="35"><svg viewBox="0 0 24 24" vid="36"><path d="M3 6h18" vid="37"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" vid="38"></path></svg></button>
+            </div>
+            
+            <div class="prompt-container" id="main-prompt" vid="39">
+                
+                <div class="prompt-editor" contenteditable="true" data-placeholder="Describe the scene, action, and atmosphere..." vid="40">A sweeping cinematic drone shot descending through a dense, neon-lit cyberpunk city canyon. Rain slicing through the volumetric lighting. 
+
+Follow the movement style defined in <span class="mention type-shape" contenteditable="false" vid="41"><svg viewBox="0 0 24 24" vid="42"><rect x="3" y="3" width="18" height="18" rx="2" ry="2" vid="43"></rect></svg> Camera_Moves_01</span>.
+
+The subject is a solitary figure standing on a balcony, matching the character design from <span class="mention" contenteditable="false" vid="44"><svg viewBox="0 0 24 24" vid="45"><rect x="3" y="3" width="18" height="18" rx="2" ry="2" vid="46"></rect><circle cx="8.5" cy="8.5" r="1.5" vid="47"></circle><polyline points="21 15 16 10 5 21" vid="48"></polyline></svg> Hero_Reference</span>. Focus on stark shadows and high contrast architectural geometry.</div>
+                
+                <div class="prompt-footer" vid="49">
+                    <div class="flex-row gap-2" vid="50">
+                        <button class="icon-btn" title="Insert Canvas Reference" vid="51"><svg viewBox="0 0 24 24" vid="52"><line x1="12" y1="5" x2="12" y2="19" vid="53"></line><line x1="5" y1="12" x2="19" y2="12" vid="54"></line></svg></button>
+                        <button class="icon-btn" title="Save as PromptShape" vid="55"><svg viewBox="0 0 24 24" vid="56"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" vid="57"></path><polyline points="17 21 17 13 7 13 7 21" vid="58"></polyline><polyline points="7 3 7 8 15 8" vid="59"></polyline></svg></button>
+                    </div>
+                    <div class="flex-row gap-2" vid="60">
+                        <span class="char-count" vid="61">412 / 4000</span>
+                        <button class="icon-btn" id="expand-prompt" title="Expand Editor" vid="62"><svg viewBox="0 0 24 24" vid="63"><polyline points="15 3 21 3 21 9" vid="64"></polyline><polyline points="9 21 3 21 3 15" vid="65"></polyline><line x1="21" y1="3" x2="14" y2="10" vid="66"></line><line x1="3" y1="21" x2="10" y2="14" vid="67"></line></svg></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="section" vid="68">
+            <div class="section-header" vid="69">
+                <span class="text-tiny text-muted" vid="70">Input Assets</span>
+            </div>
+            <div class="ref-grid" vid="71">
+                <div class="ref-item" title="Hero_Reference" vid="72">
+                    <img src="https://images.pexels.com/photos/3735655/pexels-photo-3735655.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=150&amp;h=150&amp;dpr=2" alt="Ref 1" vid="73">
+                </div>
+                <div class="ref-item" vid="74">
+                    <svg viewBox="0 0 24 24" vid="75"><line x1="12" y1="5" x2="12" y2="19" vid="76"></line><line x1="5" y1="12" x2="19" y2="12" vid="77"></line></svg>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="section" style="border-bottom: none;" vid="78">
+            <div class="section-header" vid="79">
+                <span class="text-tiny text-muted" vid="80">Parameters</span>
+            </div>
+            
+            <div class="param-row" vid="81">
+                <label class="text-small" vid="82">Guidance Scale</label>
+                <div class="slider-container" vid="83">
+                    <input type="range" min="1" max="10" step="0.1" value="5.5" vid="84">
+                    <input type="text" class="param-value" value="5.5" vid="85">
+                </div>
+            </div>
+            <div class="param-row" vid="86">
+                <label class="text-small" vid="87">Motion Range</label>
+                <div class="slider-container" vid="88">
+                    <input type="range" min="1" max="128" value="64" vid="89">
+                    <input type="text" class="param-value" value="64" vid="90">
+                </div>
+            </div>
+            <div class="param-row" vid="91">
+                <label class="text-small" vid="92">Steps</label>
+                <div class="slider-container" vid="93">
+                    <input type="range" min="10" max="50" value="30" vid="94">
+                    <input type="text" class="param-value" value="30" vid="95">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="generate-area" vid="96">
+        <button class="btn-primary" vid="97">
+            <svg viewBox="0 0 24 24" style="stroke: var(--bg);" vid="98"><polygon points="5 3 19 12 5 21 5 3" vid="99"></polygon></svg>
+            Generate Video
+        </button>
+    </div>
+</div>
+
+<main class="canvas-area" vid="100">
+    
+    <svg class="connection-layer" vid="101">
+        
+        <path class="connection-line" d="M 440 120 C 480 120, 460 160, 500 160" vid="102"></path>
+    </svg>
+
+    
+    <div class="canvas-nav" vid="103">
+        <button class="icon-btn" vid="104"><svg viewBox="0 0 24 24" vid="105"><circle cx="11" cy="11" r="8" vid="106"></circle><line x1="21" y1="21" x2="16.65" y2="16.65" vid="107"></line><line x1="11" y1="8" x2="11" y2="14" vid="108"></line><line x1="8" y1="11" x2="14" y2="11" vid="109"></line></svg></button>
+        <button class="icon-btn" vid="110"><svg viewBox="0 0 24 24" vid="111"><circle cx="11" cy="11" r="8" vid="112"></circle><line x1="21" y1="21" x2="16.65" y2="16.65" vid="113"></line><line x1="8" y1="11" x2="14" y2="11" vid="114"></line></svg></button>
+        <div style="width: 1px; background: var(--border); margin: 0 4px;" vid="115"></div>
+        <button class="icon-btn" style="font-family: var(--font-mono); font-size: 10px; width: 36px;" vid="116">100%</button>
+    </div>
+
+    
+    <div class="node node-prompt-shape" vid="117">
+        <div class="node-header" vid="118">
+            <svg class="node-icon" viewBox="0 0 24 24" vid="119"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" vid="120"></path><polyline points="14 2 14 8 20 8" vid="121"></polyline><line x1="16" y1="13" x2="8" y2="13" vid="122"></line><line x1="16" y1="17" x2="8" y2="17" vid="123"></line><polyline points="10 9 9 9 8 9" vid="124"></polyline></svg>
+            <div class="node-title" vid="125">Camera_Moves_01</div>
+            <div class="node-meta" vid="126">id:ps_a9x2</div>
+        </div>
+        <div class="node-content" vid="127">
+            Establish with a slow, deliberate crane down. The camera must feel heavy and mechanical. Track forward slightly on the Z-axis while rotating right to reveal the scale of the environment. Ensure focal length mimics a 35mm anamorphic lens with slight barrel distortion at the edges. Keep the tracking speed constant, no easing.
+        </div>
+        <div class="node-footer" vid="128">
+            <span class="text-tiny text-muted" vid="129">Reusable Text Block</span>
+            <button class="icon-btn text-small" style="font-family: var(--font-mono); padding: 2px 6px;" vid="130">Expand</button>
+        </div>
+    </div>
+
+    
+    <div class="node node-image" vid="131">
+        <div class="node-header" vid="132">
+            <svg class="node-icon" viewBox="0 0 24 24" vid="133"><polygon points="23 7 16 12 23 17 23 7" vid="134"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2" vid="135"></rect></svg>
+            <div class="node-title" vid="136">Scene_01_Take3.mp4</div>
+            <div class="node-meta" vid="137">00:04s</div>
+        </div>
+        <div class="image-container" vid="138">
+            <img src="https://images.pexels.com/photos/3052361/pexels-photo-3052361.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600&amp;dpr=2" alt="Generated Scene" vid="139">
+            <div class="node-badge" vid="140">Kling 1.5</div>
+        </div>
+        <div class="node-footer" style="padding: 6px 12px;" vid="141">
+            <div class="flex-row gap-1" vid="142">
+                <svg viewBox="0 0 24 24" style="width: 12px; height: 12px;" vid="143"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" vid="144"></path><polyline points="7 10 12 15 17 10" vid="145"></polyline><line x1="12" y1="15" x2="12" y2="3" vid="146"></line></svg>
+                <span class="text-small text-muted" vid="147">Download</span>
+            </div>
+            <div class="flex-row gap-1" vid="148">
+                <span class="text-small text-muted" style="font-family: var(--font-mono);" vid="149">Seed: 8492019</span>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<script vid="150">
+    
+    document.getElementById('expand-prompt').addEventListener('click', function() {
+        const container = document.getElementById('main-prompt');
+        container.classList.toggle('is-expanded');
+        
+        
+        const isExpanded = container.classList.contains('is-expanded');
+        this.innerHTML = isExpanded 
+            ? '<svg viewBox="0 0 24 24"><polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline><line x1="14" y1="10" x2="21" y2="3"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>'
+            : '<svg viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>';
+    });
+</script>
+
+</body></html>

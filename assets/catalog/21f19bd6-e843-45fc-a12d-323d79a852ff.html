@@ -1,0 +1,163 @@
+<html vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&amp;display=swap" vid="5">
+    <style vid="6">
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background-color: #f0efe9;
+            color: #333333;
+        }
+        .diagram-line {
+            position: relative;
+        }
+        .diagram-line::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            right: 0;
+            width: 15%;
+            height: 1px;
+            background-color: #333333;
+        }
+        .nested-box {
+            border: 0.5px solid #333333;
+        }
+        .dot {
+            width: 4px;
+            height: 4px;
+            background-color: #333333;
+            border-radius: 50%;
+        }
+    </style>
+
+  <style type="text/css">
+/*! tailwindcss v4.1.11 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-border-style:solid;--tw-font-weight:initial;--tw-tracking:initial}}}@layer theme{:root,:host{--font-sans:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--color-gray-400:oklch(70.7% .022 261.325);--color-gray-600:oklch(44.6% .03 256.802);--color-gray-800:oklch(27.8% .033 256.848);--spacing:.25rem;--container-md:28rem;--text-xs:.75rem;--text-xs--line-height:calc(1/.75);--text-sm:.875rem;--text-sm--line-height:calc(1.25/.875);--text-lg:1.125rem;--text-lg--line-height:calc(1.75/1.125);--text-xl:1.25rem;--text-xl--line-height:calc(1.75/1.25);--text-3xl:1.875rem;--text-3xl--line-height:calc(2.25/1.875);--font-weight-light:300;--tracking-wide:.025em;--tracking-widest:.1em;--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring{outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab,currentcolor 50%,transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.absolute{position:absolute}.relative{position:relative}.top-4{top:calc(var(--spacing)*4)}.right-4{right:calc(var(--spacing)*4)}.mx-auto{margin-inline:auto}.my-2{margin-block:calc(var(--spacing)*2)}.my-3{margin-block:calc(var(--spacing)*3)}.my-4{margin-block:calc(var(--spacing)*4)}.my-8{margin-block:calc(var(--spacing)*8)}.mt-1{margin-top:calc(var(--spacing)*1)}.mt-4{margin-top:calc(var(--spacing)*4)}.mt-6{margin-top:calc(var(--spacing)*6)}.mb-2{margin-bottom:calc(var(--spacing)*2)}.mb-3{margin-bottom:calc(var(--spacing)*3)}.mb-4{margin-bottom:calc(var(--spacing)*4)}.mb-6{margin-bottom:calc(var(--spacing)*6)}.mb-8{margin-bottom:calc(var(--spacing)*8)}.mb-10{margin-bottom:calc(var(--spacing)*10)}.mb-14{margin-bottom:calc(var(--spacing)*14)}.flex{display:flex}.h-1{height:calc(var(--spacing)*1)}.h-6{height:calc(var(--spacing)*6)}.h-12{height:calc(var(--spacing)*12)}.h-px{height:1px}.min-h-screen{min-height:100vh}.w-1{width:calc(var(--spacing)*1)}.w-1\/2{width:50%}.w-4\/5{width:80%}.w-6{width:calc(var(--spacing)*6)}.w-full{width:100%}.max-w-md{max-width:var(--container-md)}.items-baseline{align-items:baseline}.items-center{align-items:center}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.rounded-full{border-radius:3.40282e38px}.border{border-style:var(--tw-border-style);border-width:1px}.border-t{border-top-style:var(--tw-border-style);border-top-width:1px}.border-gray-400{border-color:var(--color-gray-400)}.border-gray-800{border-color:var(--color-gray-800)}.bg-gray-400{background-color:var(--color-gray-400)}.p-2{padding:calc(var(--spacing)*2)}.p-3{padding:calc(var(--spacing)*3)}.p-4{padding:calc(var(--spacing)*4)}.p-5{padding:calc(var(--spacing)*5)}.p-6{padding:calc(var(--spacing)*6)}.pt-2{padding-top:calc(var(--spacing)*2)}.pr-4{padding-right:calc(var(--spacing)*4)}.pl-8{padding-left:calc(var(--spacing)*8)}.text-center{text-align:center}.text-right{text-align:right}.text-3xl{font-size:var(--text-3xl);line-height:var(--tw-leading,var(--text-3xl--line-height))}.text-lg{font-size:var(--text-lg);line-height:var(--tw-leading,var(--text-lg--line-height))}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.text-xl{font-size:var(--text-xl);line-height:var(--tw-leading,var(--text-xl--line-height))}.text-xs{font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height))}.font-light{--tw-font-weight:var(--font-weight-light);font-weight:var(--font-weight-light)}.tracking-wide{--tw-tracking:var(--tracking-wide);letter-spacing:var(--tracking-wide)}.tracking-widest{--tw-tracking:var(--tracking-widest);letter-spacing:var(--tracking-widest)}.text-gray-600{color:var(--color-gray-600)}.uppercase{text-transform:uppercase}.italic{font-style:italic}.opacity-50{opacity:.5}}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}
+  </style></head>
+<body class="min-h-screen" vid="7">
+    <div class="max-w-md mx-auto p-6" vid="8">
+        <!-- Header with serif typography -->
+        <header class="mb-10 mt-4" vid="9">
+            <div class="flex justify-between items-baseline" vid="10">
+                <h1 class="text-xl tracking-wide uppercase font-light" vid="11">User Activity</h1>
+                <span class="text-sm tracking-wide uppercase font-light" vid="12">Analytics</span>
+            </div>
+            <div class="h-px w-full bg-gray-400 mt-1 mb-6" vid="13"></div>
+        </header>
+
+        <!-- Main content -->
+        <main vid="14">
+            <!-- First section with diagram-like structure -->
+            <section class="mb-14" vid="15">
+                <div class="mb-6" vid="16">
+                    <div class="flex justify-between items-center mb-8" vid="17">
+                        <div class="w-1/2 diagram-line pr-4" vid="18">
+                            <p class="text-sm tracking-wide" vid="19">Active users this month</p>
+                        </div>
+                        <div class="w-1/2 pl-8" vid="20">
+                            <p class="text-sm tracking-wide" vid="21">1,247 users engaged with the platform, an increase of 12% from previous period</p>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center mb-8" vid="22">
+                        <div class="w-1/2 diagram-line pr-4" vid="23">
+                            <p class="text-sm tracking-wide" vid="24">Inactive accounts</p>
+                        </div>
+                        <div class="w-1/2 pl-8" vid="25">
+                            <p class="text-sm tracking-wide" vid="26">328 users have been inactive for more than 30 days, requiring attention</p>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center mb-8" vid="27">
+                        <div class="w-1/2 diagram-line pr-4" vid="28">
+                            <p class="text-sm tracking-wide" vid="29">New registrations</p>
+                        </div>
+                        <div class="w-1/2 pl-8" vid="30">
+                            <p class="text-sm tracking-wide" vid="31">95 new users joined this week, conversion rate at 4.2%</p>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center" vid="32">
+                        <div class="w-1/2 diagram-line pr-4" vid="33">
+                            <p class="text-sm tracking-wide" vid="34">At risk of churning</p>
+                        </div>
+                        <div class="w-1/2 pl-8" vid="35">
+                            <p class="text-sm tracking-wide" vid="36">142 users showing decreased engagement patterns</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Second section with nested boxes -->
+            <section class="mb-14" vid="37">
+                <div class="relative border border-gray-800 p-5" vid="38">
+                    <div class="absolute right-4 top-4 text-xs tracking-wide" vid="39">Status</div>
+                    
+                    <div class="nested-box mx-auto my-4 p-4 w-4/5" vid="40">
+                        <div class="text-center text-sm mb-3" vid="41">Active</div>
+                        
+                        <div class="nested-box mx-auto my-3 p-3 w-4/5" vid="42">
+                            <div class="text-center text-sm mb-2" vid="43">Daily</div>
+                            
+                            <div class="nested-box mx-auto my-2 p-2 w-4/5" vid="44">
+                                <div class="flex justify-center items-center h-12" vid="45">
+                                    <div class="dot" vid="46"></div>
+                                </div>
+                                <div class="text-center text-xs mt-1" vid="47">Core Users</div>
+                            </div>
+                        </div>
+                        
+                        <div class="nested-box mx-auto my-3 p-3 w-4/5" vid="48">
+                            <div class="text-center text-sm mb-2" vid="49">Weekly</div>
+                            <div class="text-center text-xs mt-1" vid="50">Regular Users</div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center text-sm uppercase tracking-widest mt-6" vid="51">Engagement</div>
+                </div>
+            </section>
+
+            <!-- Activity metrics section -->
+            <section vid="52">
+                <div class="mb-2 text-right text-xs" vid="53">2023</div>
+                <h2 class="text-3xl italic mb-4" vid="54">Activity Metrics</h2>
+                <div class="mb-6" vid="55">
+                    <p class="text-sm tracking-wide" vid="56">User retention analysis</p>
+                    <p class="text-xs text-gray-600 mt-1" vid="57">Engagement patterns</p>
+                </div>
+                
+                <div class="flex justify-center items-center my-8" vid="58">
+                    <div class="w-6 h-6 border border-gray-400 rounded-full flex items-center justify-center" vid="59">
+                        <div class="w-1 h-1 bg-gray-400 rounded-full" vid="60"></div>
+                    </div>
+                </div>
+                
+                <div class="text-center italic text-lg mt-4 mb-10" vid="61">Insight</div>
+                
+                <div class="border-t border-gray-400 pt-2 text-xs text-gray-600" vid="62">
+                    <p vid="63">Data refreshed automatically every 24 hours. Last updated: Today, 09:45 AM</p>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script vid="64">
+        // Simple interaction to toggle between sections
+        document.addEventListener('DOMContentLoaded', function() {
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                section.addEventListener('click', function() {
+                    sections.forEach(s => s.classList.remove('opacity-50'));
+                    sections.forEach(s => {
+                        if (s !== section) {
+                            s.classList.add('opacity-50');
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+
+</body></html>

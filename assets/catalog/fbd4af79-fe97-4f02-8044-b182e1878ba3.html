@@ -1,0 +1,536 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Lucid - Dream Archive</title>
+    
+    <style vid="5">
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap');
+
+        :root {
+            --bg-app: #FAFAFC;
+            --bg-surface: #FFFFFF;
+            --bg-control: #F2F2F7;
+            --text-main: #111827;
+            --text-muted: #8A8A8E;
+            --text-light: #C4C4C6;
+            --border: #E5E6EB;
+            --border-light: #F3F4F6;
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --shadow-subtle: 0 2px 8px rgba(0,0,0,0.03);
+            --shadow-control: 0 1px 3px rgba(0,0,0,0.08), 0 1px 1px rgba(0,0,0,0.02);
+            
+            --orb-1: #4A00E0;
+            --orb-2: #8E2DE2;
+            --orb-3: #FF416C;
+            --orb-4: #FF4B2B;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-app);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            
+            background-image: 
+                linear-gradient(to right, rgba(0,0,0,0.02) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0,0,0,0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-position: center top;
+        }
+
+        
+        .device {
+            width: 100%;
+            max-width: 428px;
+            background: var(--bg-app);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            border-left: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+            box-shadow: 0 0 40px rgba(0,0,0,0.05);
+        }
+
+        
+        header {
+            padding: 24px 16px 16px;
+            position: sticky;
+            top: 0;
+            background: rgba(250, 250, 252, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 100;
+        }
+
+        .search-container {
+            display: flex;
+            align-items: center;
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 8px 12px;
+            box-shadow: var(--shadow-subtle);
+        }
+
+        .search-container svg {
+            color: var(--text-muted);
+            width: 16px;
+            height: 16px;
+            margin-right: 8px;
+        }
+
+        .search-container input {
+            border: none;
+            background: transparent;
+            font-family: inherit;
+            font-size: 14px;
+            color: var(--text-main);
+            outline: none;
+            flex: 1;
+        }
+
+        .search-container input::placeholder {
+            color: var(--text-light);
+        }
+
+        .avatar {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+            margin-left: 8px;
+        }
+
+        
+        .section {
+            padding: 8px 16px 24px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .badge {
+            background: var(--bg-control);
+            color: var(--text-muted);
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-weight: 500;
+        }
+
+        
+        .segmented-control {
+            display: flex;
+            background: var(--bg-control);
+            padding: 2px;
+            border-radius: 8px;
+        }
+
+        .segment {
+            padding: 4px 10px;
+            border-radius: var(--radius-sm);
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .segment svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .segment.active {
+            background: var(--bg-surface);
+            color: var(--text-main);
+            box-shadow: var(--shadow-control);
+            border: 0.5px solid rgba(0,0,0,0.04);
+        }
+
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-subtle);
+            display: flex;
+            flex-direction: column;
+        }
+
+        
+        .art-container {
+            height: 110px;
+            background: #1a1a1a;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        
+        .art-1 { background: radial-gradient(circle at 50% 50%, #0B192C, #000000); }
+        .art-1::before {
+            content: ''; position: absolute; width: 150%; height: 150%; top: -25%; left: -25%;
+            background: conic-gradient(from 0deg, #1E3E62 transparent 60%, #0B192C);
+            filter: blur(20px); mix-blend-mode: screen;
+            animation: rotateSlow 20s linear infinite;
+        }
+        .art-1::after {
+            content: ''; position: absolute; width: 80%; height: 80%; top: 10%; left: 10%;
+            background: radial-gradient(circle, #00FFCC22, transparent);
+            filter: blur(15px);
+            animation: pulse 8s ease-in-out infinite alternate;
+        }
+
+        
+        .art-2 { background: #2b0a0a; }
+        .art-2::before {
+            content: ''; position: absolute; width: 200%; height: 200%; top: -50%; left: -50%;
+            background: radial-gradient(ellipse at center, #ff400033 0%, transparent 50%);
+            filter: blur(25px);
+            animation: drift 15s ease-in-out infinite alternate;
+        }
+        .art-2::after {
+            content: ''; position: absolute; width: 60%; height: 60%; right: -10%; bottom: -10%;
+            background: radial-gradient(circle, #ffaa0044, transparent);
+            filter: blur(10px);
+        }
+
+        
+        .art-3 { background: #0F172A; }
+        .art-3::before {
+            content: ''; position: absolute; width: 100%; height: 100%;
+            background: repeating-linear-gradient(45deg, #ffffff05 0px, #ffffff05 1px, transparent 1px, transparent 10px);
+        }
+        .art-3::after {
+            content: ''; position: absolute; width: 40px; height: 40px; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            background: #ffffff; border-radius: 50%; filter: blur(8px); mix-blend-mode: overlay;
+            animation: pulse 4s infinite alternate;
+        }
+
+        
+        .art-4 { background: linear-gradient(180deg, #111, #000); }
+        .art-4::before {
+            content: ''; position: absolute; width: 2px; height: 100%; left: 50%; top: -100%;
+            background: linear-gradient(to bottom, transparent, #fff, transparent);
+            animation: fall 3s linear infinite;
+        }
+
+        @keyframes rotateSlow { 100% { transform: rotate(360deg); } }
+        @keyframes pulse { 0% { transform: scale(0.8); opacity: 0.5; } 100% { transform: scale(1.2); opacity: 1; } }
+        @keyframes drift { 0% { transform: translate(0,0); } 100% { transform: translate(10%, 10%); } }
+        @keyframes fall { 100% { top: 100%; } }
+
+        .card-info {
+            padding: 12px;
+        }
+
+        .card-title {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-main);
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .card-title svg {
+            width: 14px; height: 14px; color: var(--text-light);
+        }
+
+        .card-meta {
+            font-size: 11px;
+            color: var(--text-muted);
+            letter-spacing: 0.1px;
+        }
+
+        
+        .list-header {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .list-header svg {
+            width: 12px; height: 12px;
+        }
+
+        .list-item {
+            display: flex;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .list-item:last-child {
+            border-bottom: none;
+        }
+
+        .list-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-md);
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            box-shadow: var(--shadow-subtle);
+            font-size: 16px;
+        }
+
+        .list-content {
+            flex: 1;
+        }
+
+        .list-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-main);
+            margin-bottom: 2px;
+        }
+
+        .list-meta {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .chevron {
+            color: var(--text-light);
+            width: 16px;
+            height: 16px;
+        }
+
+        
+        .insight-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            box-shadow: var(--shadow-subtle);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .insight-header {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .insight-header svg {
+            width: 14px; height: 14px; color: #8E2DE2;
+        }
+
+        .insight-text {
+            font-family: 'Newsreader', serif;
+            font-size: 16px;
+            line-height: 1.4;
+            color: var(--text-main);
+            font-style: italic;
+        }
+
+        .insight-meta {
+            margin-top: 12px;
+            font-size: 11px;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .divider {
+            height: 1px;
+            background: var(--border-light);
+            margin: 8px 0;
+        }
+
+    </style>
+</head>
+<body vid="6">
+
+<div class="device" vid="7">
+    
+    <header vid="8">
+        <div class="search-container" vid="9">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="10"><circle cx="11" cy="11" r="8" vid="11"></circle><line x1="21" y1="21" x2="16.65" y2="16.65" vid="12"></line></svg>
+            <input type="text" placeholder="Search archive..." vid="13">
+            <div class="avatar" vid="14"></div>
+        </div>
+    </header>
+
+    <div class="section" vid="15">
+        <div class="section-header" vid="16">
+            <div class="section-title" vid="17">
+                Visualizations <span class="badge" vid="18">4</span>
+            </div>
+            <div class="segmented-control" vid="19">
+                <div class="segment active" vid="20">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="21"><rect x="3" y="3" width="7" height="7" vid="22"></rect><rect x="14" y="3" width="7" height="7" vid="23"></rect><rect x="14" y="14" width="7" height="7" vid="24"></rect><rect x="3" y="14" width="7" height="7" vid="25"></rect></svg>
+                </div>
+                <div class="segment" vid="26">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="27"><line x1="8" y1="6" x2="21" y2="6" vid="28"></line><line x1="8" y1="12" x2="21" y2="12" vid="29"></line><line x1="8" y1="18" x2="21" y2="18" vid="30"></line><line x1="3" y1="6" x2="3.01" y2="6" vid="31"></line><line x1="3" y1="12" x2="3.01" y2="12" vid="32"></line><line x1="3" y1="18" x2="3.01" y2="18" vid="33"></line></svg>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid" vid="34">
+            
+            <div class="card" vid="35">
+                <div class="art-container art-1" vid="36"></div>
+                <div class="card-info" vid="37">
+                    <div class="card-title" vid="38">
+                        The Submerged City
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="39"><circle cx="12" cy="12" r="1" vid="40"></circle><circle cx="19" cy="12" r="1" vid="41"></circle><circle cx="5" cy="12" r="1" vid="42"></circle></svg>
+                    </div>
+                    <div class="card-meta" vid="43">REM 4 · 120m · Lucid</div>
+                </div>
+            </div>
+            
+            
+            <div class="card" vid="44">
+                <div class="art-container art-2" vid="45"></div>
+                <div class="card-info" vid="46">
+                    <div class="card-title" vid="47">
+                        Burning Architecture
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="48"><circle cx="12" cy="12" r="1" vid="49"></circle><circle cx="19" cy="12" r="1" vid="50"></circle><circle cx="5" cy="12" r="1" vid="51"></circle></svg>
+                    </div>
+                    <div class="card-meta" vid="52">Light Sleep · 45m</div>
+                </div>
+            </div>
+
+            
+            <div class="card" vid="53">
+                <div class="art-container art-3" vid="54"></div>
+                <div class="card-info" vid="55">
+                    <div class="card-title" vid="56">
+                        Fractal Stairway
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="57"><circle cx="12" cy="12" r="1" vid="58"></circle><circle cx="19" cy="12" r="1" vid="59"></circle><circle cx="5" cy="12" r="1" vid="60"></circle></svg>
+                    </div>
+                    <div class="card-meta" vid="61">REM 2 · 80m · Lucid</div>
+                </div>
+            </div>
+
+            
+            <div class="card" vid="62">
+                <div class="art-container art-4" vid="63"></div>
+                <div class="card-info" vid="64">
+                    <div class="card-title" vid="65">
+                        Endless Fall
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="66"><circle cx="12" cy="12" r="1" vid="67"></circle><circle cx="19" cy="12" r="1" vid="68"></circle><circle cx="5" cy="12" r="1" vid="69"></circle></svg>
+                    </div>
+                    <div class="card-meta" vid="70">Fragment · 12m</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider" vid="71"></div>
+
+    <div class="section" vid="72">
+        <div class="section-header" vid="73">
+            <div class="section-title" vid="74">Analysis &amp; Insights</div>
+        </div>
+        
+        <div class="insight-card" vid="75">
+            <div class="insight-header" vid="76">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="77"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" vid="78"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96" vid="79"></polyline><line x1="12" y1="22.08" x2="12" y2="12" vid="80"></line></svg>
+                System Synthesis
+            </div>
+            <div class="insight-text" vid="81">
+                "The recurrence of collapsing architecture suggests a waking mind struggling with structural boundaries. You are building walls out of glass, waiting for them to shatter."
+            </div>
+            <div class="insight-meta" vid="82">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:10px; height:10px;" vid="83"><circle cx="12" cy="12" r="10" vid="84"></circle><polyline points="12 6 12 12 16 14" vid="85"></polyline></svg>
+                Generated 2h ago based on 4 recent entries
+            </div>
+        </div>
+    </div>
+
+    <div class="section" vid="86">
+        <div class="list-header" vid="87">
+            Sort by Frequency 
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="88"><polyline points="6 9 12 15 18 9" vid="89"></polyline></svg>
+        </div>
+
+        <div class="list-item" vid="90">
+            <div class="list-icon" vid="91">🌊</div>
+            <div class="list-content" vid="92">
+                <div class="list-title" vid="93">Tidal Water</div>
+                <div class="list-meta" vid="94">14 occurrences · High emotional correlation</div>
+            </div>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="95"><polyline points="9 18 15 12 9 6" vid="96"></polyline></svg>
+        </div>
+
+        <div class="list-item" vid="97">
+            <div class="list-icon" vid="98">🦷</div>
+            <div class="list-content" vid="99">
+                <div class="list-title" vid="100">Teeth Falling</div>
+                <div class="list-meta" vid="101">8 occurrences · Anxiety correlation</div>
+            </div>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="102"><polyline points="9 18 15 12 9 6" vid="103"></polyline></svg>
+        </div>
+
+        <div class="list-item" vid="104">
+            <div class="list-icon" vid="105">🕰️</div>
+            <div class="list-content" vid="106">
+                <div class="list-title" vid="107">Melting Clocks</div>
+                <div class="list-meta" vid="108">3 occurrences · Temporal distortion</div>
+            </div>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="109"><polyline points="9 18 15 12 9 6" vid="110"></polyline></svg>
+        </div>
+    </div>
+
+</div>
+
+
+</body></html>

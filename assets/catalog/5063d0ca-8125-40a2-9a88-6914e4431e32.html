@@ -1,0 +1,604 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">Cosmic Excuse Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&amp;family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400;1,500;1,600&amp;family=Inter:wght@300;400&amp;display=swap" rel="stylesheet" vid="7">
+    
+    <style vid="8">
+        :root {
+            --bg-deep: #092a3f;
+            --bg-mid: #164f6b;
+            --aurora-1: rgba(49, 130, 158, 0.4);
+            --aurora-2: rgba(19, 58, 77, 0.6);
+            
+            --text-luminous: #f4ead5;
+            --text-dim: rgba(244, 234, 213, 0.6);
+            --text-muted: #88a9b8;
+            
+            --border-glow: rgba(244, 234, 213, 0.2);
+            --border-faint: rgba(244, 234, 213, 0.08);
+            --glass-bg: rgba(22, 79, 107, 0.15);
+            
+            --font-display: 'Cormorant Garamond', serif;
+            --font-caps: 'Cinzel', serif;
+            --font-ui: 'Inter', sans-serif;
+            
+            --ease-slow: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body, html {
+            height: 100dvh;
+            width: 100vw;
+            background-color: var(--bg-deep);
+            color: var(--text-luminous);
+            font-family: var(--font-ui);
+            overflow: hidden; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        
+        .cosmos {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            background: linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 100%);
+            overflow: hidden;
+        }
+
+        .aurora {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.8;
+            mix-blend-mode: screen;
+            animation: drift 20s infinite alternate ease-in-out;
+        }
+
+        .aurora-1 {
+            width: 80vw;
+            height: 80vw;
+            background: var(--aurora-1);
+            top: -20%;
+            left: -20%;
+        }
+
+        .aurora-2 {
+            width: 90vw;
+            height: 90vw;
+            background: var(--aurora-2);
+            bottom: -30%;
+            right: -10%;
+            animation-delay: -10s;
+            animation-duration: 25s;
+        }
+
+        @keyframes drift {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(10%, 15%) scale(1.1); }
+        }
+
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(1px 1px at 10% 20%, #fff, transparent),
+                radial-gradient(1.5px 1.5px at 40% 60%, rgba(255,255,255,0.8), transparent),
+                radial-gradient(1px 1px at 80% 30%, #fff, transparent),
+                radial-gradient(2px 2px at 90% 80%, rgba(244, 234, 213, 0.9), transparent),
+                radial-gradient(1px 1px at 30% 90%, #fff, transparent),
+                radial-gradient(1.5px 1.5px at 60% 10%, rgba(255,255,255,0.6), transparent);
+            background-size: 150px 150px;
+            animation: twinkle 8s infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        
+        .app-container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 480px;
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            padding: 2rem 1.5rem;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+        }
+
+        
+        .app-container::-webkit-scrollbar { display: none; }
+        .app-container { -ms-overflow-style: none; scrollbar-width: none; }
+
+        
+        .decor-star {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background: currentColor;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            box-shadow: 0 0 10px currentColor;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 2rem 0;
+            opacity: 0.6;
+        }
+
+        .divider::before, .divider::after {
+            content: '';
+            height: 1px;
+            width: 40px;
+            background: linear-gradient(90deg, transparent, var(--text-luminous), transparent);
+        }
+
+        .divider-diamond {
+            width: 6px;
+            height: 6px;
+            border: 1px solid var(--text-luminous);
+            transform: rotate(45deg);
+            margin: 0 1rem;
+        }
+
+        
+        .h-display {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            line-height: 1.1;
+            font-weight: 400;
+            text-align: center;
+            text-shadow: 0 0 24px rgba(244, 234, 213, 0.4);
+            letter-spacing: -0.02em;
+        }
+
+        .h-display.italic {
+            font-style: italic;
+        }
+
+        .label-micro {
+            font-family: var(--font-caps);
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--text-dim);
+            text-align: center;
+        }
+
+        
+        .screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100%;
+            width: 100%;
+            animation: fadeIn 0.8s var(--ease-slow) forwards;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        
+        .btn-primary {
+            background: transparent;
+            border: 1px solid var(--border-glow);
+            color: var(--text-luminous);
+            font-family: var(--font-caps);
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            padding: 1rem 2rem;
+            border-radius: 100px;
+            cursor: pointer;
+            transition: all 0.4s var(--ease-slow);
+            backdrop-filter: blur(10px);
+            margin-top: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(244,234,213,0.1), transparent);
+            transition: left 0.6s;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+            background: var(--glass-bg);
+        }
+
+        
+        .sign-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            width: 100%;
+            margin-top: 2rem;
+        }
+
+        .sign-btn {
+            background: var(--glass-bg);
+            border: 1px solid var(--border-faint);
+            border-radius: 8px;
+            padding: 1.5rem 0.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(4px);
+        }
+
+        .sign-btn:active {
+            border-color: var(--border-glow);
+            background: rgba(244, 234, 213, 0.05);
+            box-shadow: 0 0 20px rgba(244, 234, 213, 0.1) inset;
+        }
+
+        .sign-icon {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: var(--text-luminous);
+        }
+
+        .sign-name {
+            font-family: var(--font-caps);
+            font-size: 0.6rem;
+            letter-spacing: 0.15em;
+            color: var(--text-dim);
+        }
+
+        
+        .action-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            width: 100%;
+            margin-top: 2rem;
+        }
+
+        .action-btn {
+            background: transparent;
+            border: 1px solid var(--border-faint);
+            padding: 1.25rem 1rem;
+            text-align: center;
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            color: var(--text-luminous);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        
+        .action-btn::before, .action-btn::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border: 1px solid var(--border-glow);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .action-btn::before { top: -2px; left: -2px; }
+        .action-btn::after { bottom: -2px; right: -2px; }
+
+        .action-btn:active {
+            background: var(--glass-bg);
+            border-color: var(--border-glow);
+            text-shadow: 0 0 10px rgba(244,234,213,0.3);
+        }
+        .action-btn:active::before, .action-btn:active::after {
+            opacity: 1;
+        }
+
+        
+        .excuse-text {
+            font-family: var(--font-display);
+            font-style: italic;
+            font-size: 1.8rem;
+            line-height: 1.4;
+            text-align: center;
+            margin: 2rem 0;
+            color: var(--text-luminous);
+            text-shadow: 0 0 15px rgba(244, 234, 213, 0.3);
+        }
+
+        .metadata {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            border-top: 1px solid var(--border-faint);
+            border-bottom: 1px solid var(--border-faint);
+            padding: 0.75rem 0;
+            margin-top: 2rem;
+        }
+
+        .meta-col {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+        .meta-col:last-child {
+            text-align: right;
+        }
+
+        .meta-value {
+            font-family: var(--font-caps);
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+            color: var(--text-luminous);
+        }
+
+        
+        .frame-top {
+            position: absolute;
+            top: 2rem;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 2rem;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        
+        .fade-out {
+            animation: fadeOut 0.4s forwards;
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; transform: translateY(0); }
+            to { opacity: 0; transform: translateY(-10px); }
+        }
+
+    </style>
+</head>
+<body vid="9">
+
+    <div class="cosmos" vid="10">
+        <div class="aurora aurora-1" vid="11"></div>
+        <div class="aurora aurora-2" vid="12"></div>
+        <div class="stars" vid="13"></div>
+    </div>
+
+    <main class="app-container" vid="14">
+        
+        <div class="frame-top" vid="15">
+            <span class="label-micro" vid="16">Astro-Logic</span>
+            <span class="decor-star" style="width:6px; height:6px;" vid="17"></span>
+            <span class="label-micro" vid="18">V. 1.0</span>
+        </div>
+
+        
+        <section class="screen active" id="screen-intro" vid="19">
+            <span class="label-micro" style="margin-bottom: 2rem;" vid="20">A Moment Held Still</span>
+            
+            <h1 class="h-display" vid="21">It's Not You,</h1>
+            <h1 class="h-display italic" style="margin-top: -0.2em;" vid="22">It's The Stars.</h1>
+            
+            <div class="divider" vid="23">
+                <div class="divider-diamond" vid="24"></div>
+            </div>
+            
+            <p class="label-micro" style="line-height: 1.8; max-width: 80%;" vid="25">
+                Absolve yourself of earthly accountability.<br vid="26">
+                Let the cosmos take the blame.
+            </p>
+            
+            <button class="btn-primary" onclick="navTo('screen-sign')" vid="27">Consult the Heavens</button>
+        </section>
+
+        
+        <section class="screen" id="screen-sign" vid="28">
+            <span class="label-micro" vid="29">Step I</span>
+            <h2 class="h-display italic" style="font-size: 2.5rem; margin-top: 0.5rem;" vid="30">Identify Your Vessel</h2>
+            
+            <div class="sign-grid" vid="31">
+                
+            </div>
+        </section>
+
+        
+        <section class="screen" id="screen-action" vid="32">
+            <span class="label-micro" vid="33">Step II</span>
+            <h2 class="h-display italic" style="font-size: 2.5rem; margin-top: 0.5rem; text-align: center;" vid="34">What Transpired?</h2>
+            
+            <div class="action-list" vid="35">
+                
+            </div>
+        </section>
+
+        
+        <section class="screen" id="screen-result" vid="36">
+            <span class="decor-star" vid="37"></span>
+            <div class="divider" style="margin: 1rem 0;" vid="38">
+                <div class="divider-diamond" vid="39"></div>
+            </div>
+            
+            <span class="label-micro" vid="40">The Cosmic Verdict</span>
+            
+            <div class="excuse-text" id="final-excuse" vid="41">
+                
+            </div>
+
+            <div class="metadata" vid="42">
+                <div class="meta-col" vid="43">
+                    <span class="label-micro" vid="44">Subject</span>
+                    <span class="meta-value" id="meta-sign" vid="45">Aries</span>
+                </div>
+                <div class="meta-col" vid="46">
+                    <span class="label-micro" vid="47">Transgression</span>
+                    <span class="meta-value" id="meta-action" vid="48">Ghosting</span>
+                </div>
+            </div>
+
+            <button class="btn-primary" onclick="navTo('screen-intro')" style="margin-top: 3rem;" vid="49">Absolve Again</button>
+        </section>
+
+    </main>
+
+    <script vid="50">
+        
+        const signs = [
+            { id: 'aries', name: 'Aries', icon: '♈︎' },
+            { id: 'taurus', name: 'Taurus', icon: '♉︎' },
+            { id: 'gemini', name: 'Gemini', icon: '♊︎' },
+            { id: 'cancer', name: 'Cancer', icon: '♋︎' },
+            { id: 'leo', name: 'Leo', icon: '♌︎' },
+            { id: 'virgo', name: 'Virgo', icon: '♍︎' },
+            { id: 'libra', name: 'Libra', icon: '♎︎' },
+            { id: 'scorpio', name: 'Scorpio', icon: '♏︎' },
+            { id: 'sagittarius', name: 'Sagittarius', icon: '♐︎' },
+            { id: 'capricorn', name: 'Capricorn', icon: '♑︎' },
+            { id: 'aquarius', name: 'Aquarius', icon: '♒︎' },
+            { id: 'pisces', name: 'Pisces', icon: '♓︎' }
+        ];
+
+        const actions = [
+            { id: 'ghosted', text: 'Ghosted Them', short: 'Ghosting' },
+            { id: 'cancelled', text: 'Cancelled at 8 PM', short: 'Flaking' },
+            { id: 'texted_ex', text: 'Texted My Ex', short: 'Relapse' },
+            { id: 'mean', text: 'Started Drama for Fun', short: 'Instigation' },
+            { id: 'late', text: 'Showed Up 2 Hours Late', short: 'Tardiness' }
+        ];
+
+        const excuses = {
+            ghosted: [
+                "Mercury entering its shadow period disrupted my communication sector. Silence was the only spiritually safe boundary.",
+                "My 12th house is heavy right now. I didn't ghost them, my astral body simply retreated to heal.",
+                "The Moon squaring my natal Saturn forced a harsh karmic severance. I couldn't reply, I was protecting their aura."
+            ],
+            cancelled: [
+                "I didn't cancel. The universe rescheduled me to align with a higher vibrational timeline at home.",
+                "Venus was in detriment. Forcing social interaction tonight would have cursed our dynamic for three lunar cycles.",
+                "A sudden cosmic shift required me to immediately ground my energy. Going out was spiritually dangerous."
+            ],
+            texted_ex: [
+                "Pluto retrograde dragged up unresolved karmic debris. My thumbs were possessed by past-life attachments.",
+                "I was merely checking the energetic chords. It wasn't a 'u up' text, it was an esoteric wellness check.",
+                "Chiron was conjunct my Sun. I reached out from the wounded healer archetype, not desperation."
+            ],
+            mean: [
+                "Mars transiting my communication house demanded conflict to clear stagnant energy. I was performing a public service.",
+                "I wasn't being dramatic. I was simply honoring my fire placements and vibrating at a frequency they couldn't handle.",
+                "The eclipse energy made me a conduit for absolute, unfiltered truth. If it hurt, it was a necessary lesson for their soul growth."
+            ],
+            late: [
+                "Time is a capitalist construct. My soul arrived exactly when the planetary alignments ordained.",
+                "I was caught in a heavy Neptune transit, rendering physical reality and schedules completely fluid.",
+                "My ruling planet was retrograde. I was moving as fast as the cosmic currents would allow."
+            ]
+        };
+
+        
+        let currentSign = null;
+        let currentAction = null;
+
+        
+        function init() {
+            
+            const signGrid = document.querySelector('.sign-grid');
+            signs.forEach(sign => {
+                const btn = document.createElement('div');
+                btn.className = 'sign-btn';
+                btn.onclick = () => selectSign(sign);
+                btn.innerHTML = `
+                    <span class="sign-icon">${sign.icon}</span>
+                    <span class="sign-name">${sign.name}</span>
+                `;
+                signGrid.appendChild(btn);
+            });
+
+            
+            const actionList = document.querySelector('.action-list');
+            actions.forEach(action => {
+                const btn = document.createElement('button');
+                btn.className = 'action-btn';
+                btn.onclick = () => selectAction(action);
+                btn.innerText = action.text;
+                actionList.appendChild(btn);
+            });
+        }
+
+        
+        function navTo(screenId) {
+            
+            const current = document.querySelector('.screen.active');
+            if(current) {
+                current.classList.remove('active');
+            }
+            
+            
+            const next = document.getElementById(screenId);
+            next.classList.add('active');
+            
+            
+            document.querySelector('.app-container').scrollTo(0, 0);
+        }
+
+        function selectSign(sign) {
+            currentSign = sign;
+            navTo('screen-action');
+        }
+
+        function selectAction(action) {
+            currentAction = action;
+            generateExcuse();
+            navTo('screen-result');
+        }
+
+        function generateExcuse() {
+            const possibleExcuses = excuses[currentAction.id];
+            const randomExcuse = possibleExcuses[Math.floor(Math.random() * possibleExcuses.length)];
+            
+            
+            const signFlair = Math.random() > 0.6 ? ` As a ${currentSign.name}, I had no choice.` : "";
+            
+            document.getElementById('final-excuse').innerText = `"${randomExcuse}${signFlair}"`;
+            document.getElementById('meta-sign').innerText = currentSign.name;
+            document.getElementById('meta-action').innerText = currentAction.short;
+        }
+
+        
+        init();
+
+    </script>
+
+</body></html>

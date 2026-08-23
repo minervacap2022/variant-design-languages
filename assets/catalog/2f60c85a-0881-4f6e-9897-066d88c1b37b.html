@@ -1,0 +1,537 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Retune - Live Lecture Insights</title>
+    <style vid="5">
+        :root {
+            
+            --bg-deep: #030808;
+            --bg-panel: #061111;
+            --bg-panel-light: #0B1A1A;
+            
+            --text-main: #EAECE8;
+            --text-muted: #5C6B69;
+            --text-dim: #2A3836;
+            
+            --accent-olive: #9CAA7E; 
+            --accent-orange: #C44D30; 
+            --accent-cyan: #00D1E6; 
+            
+            --grid-line: rgba(156, 170, 126, 0.1);
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            
+            --space-xs: 0.5rem;
+            --space-s: 1.5rem;
+            --space-m: 3rem;
+            --space-l: 6rem;
+            --space-xl: 10rem;
+            
+            --font-display: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            --font-mono: "Courier New", Courier, monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            font-family: var(--font-display);
+            line-height: 1.4;
+            overflow-x: hidden;
+        }
+
+        
+        h1, h2, h3 {
+            font-weight: 500;
+            letter-spacing: -0.04em;
+        }
+
+        .label {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--accent-olive);
+            margin-bottom: var(--space-s);
+            display: block;
+        }
+
+        .label::before {
+            content: '[';
+            margin-right: 0.5em;
+            color: var(--text-muted);
+        }
+        .label::after {
+            content: ']';
+            margin-left: 0.5em;
+            color: var(--text-muted);
+        }
+
+        .display-text {
+            font-size: clamp(3rem, 8vw, 9rem);
+            line-height: 0.85;
+            color: var(--text-main);
+            mix-blend-mode: exclusion;
+        }
+
+        .body-text {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            max-width: 32ch;
+            font-weight: 400;
+        }
+
+        
+        .grid-frame {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 100;
+            border: 1px solid var(--border-subtle);
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+        
+        .grid-frame div {
+            border-right: 1px solid var(--border-subtle);
+            height: 100%;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: var(--space-s);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            z-index: 1000;
+            mix-blend-mode: difference;
+        }
+
+        .logo {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            font-size: 1.5rem;
+        }
+
+        .nav-cta {
+            font-family: var(--font-mono);
+            font-size: 0.875rem;
+            color: var(--text-main);
+            text-decoration: none;
+            border: 1px solid var(--text-main);
+            padding: 0.5rem 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-cta:hover {
+            background: var(--accent-olive);
+            border-color: var(--accent-olive);
+            color: var(--bg-deep);
+        }
+
+        section {
+            min-height: 100vh;
+            position: relative;
+            padding: var(--space-s);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        
+        .hero-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+            display: grid;
+            grid-template-columns: repeat(20, 1fr);
+            grid-template-rows: repeat(12, 1fr);
+        }
+
+        .shard {
+            width: 100%;
+            height: 100%;
+            border: 1px solid var(--border-subtle);
+            position: relative;
+            opacity: 0;
+            transform: scale(0.5) rotate(45deg);
+            animation: assemble 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .shard::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 4px;
+            height: 4px;
+            background: var(--accent-olive);
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+        }
+
+        @keyframes assemble {
+            0% {
+                opacity: 0;
+                transform: translate(var(--rx), var(--ry)) rotate(var(--rrot)) scale(0);
+            }
+            100% {
+                opacity: 1;
+                transform: translate(0, 0) rotate(0) scale(1);
+            }
+        }
+
+        .hero-content {
+            z-index: 10;
+            padding-top: 20vh;
+            max-width: 90vw;
+        }
+
+        
+        .feature-listen {
+            background: var(--bg-panel);
+            overflow: hidden;
+        }
+
+        .wave-grid {
+            display: flex;
+            gap: 2px;
+            height: 400px;
+            align-items: center;
+            mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
+            margin: var(--space-m) 0;
+        }
+
+        .fin {
+            flex: 1;
+            background: var(--accent-orange);
+            height: 20%;
+            border-radius: 0 100px 100px 0;
+            transform-origin: left center;
+            opacity: 0.8;
+            animation: listen-pulse 2s infinite ease-in-out;
+        }
+
+        @keyframes listen-pulse {
+            0%, 100% { height: 10%; opacity: 0.4; }
+            50% { height: 80%; opacity: 1; border-radius: 0 200px 200px 0; }
+        }
+
+        
+        .feature-graph {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-s);
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .feature-graph { grid-template-columns: 1fr; }
+        }
+
+        .tech-grid {
+            width: 100%;
+            aspect-ratio: 1;
+            background-image: 
+                linear-gradient(var(--border-subtle) 1px, transparent 1px),
+                linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px);
+            background-size: 40px 40px;
+            position: relative;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .node {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--accent-cyan);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--accent-cyan);
+            background: rgba(0, 209, 230, 0.1);
+            box-shadow: 0 0 20px rgba(0, 209, 230, 0.2);
+            transition: all 1s ease;
+        }
+
+        .node::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 150px;
+            height: 1px;
+            background: linear-gradient(90deg, var(--accent-cyan), transparent);
+            transform-origin: left;
+            transform: rotate(var(--angle));
+            opacity: 0.5;
+            z-index: -1;
+        }
+
+        
+        .feature-tattoos {
+            background: var(--bg-deep);
+            color: var(--text-main);
+        }
+
+        .tattoo-text span {
+            display: inline-block;
+            opacity: 0.1;
+            filter: blur(4px);
+            transition: all 0.5s ease;
+        }
+        
+        .tattoo-text:hover span {
+            opacity: 1;
+            filter: blur(0);
+        }
+
+        
+        .btn-large {
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: var(--space-s) 0;
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+            margin-top: var(--space-l);
+            color: var(--accent-olive);
+            text-decoration: none;
+            font-size: 2rem;
+            transition: background 0.3s;
+        }
+
+        .btn-large:hover {
+            background: var(--bg-panel-light);
+            padding-left: var(--space-s);
+        }
+
+        .btn-icon {
+            font-family: var(--font-mono);
+            border: 1px solid var(--accent-olive);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        
+        .texture-dots {
+            background-image: radial-gradient(var(--text-dim) 1px, transparent 1px);
+            background-size: 10px 10px;
+            opacity: 0.3;
+        }
+
+        
+        .scan-line {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 4px;
+            height: 100vh;
+            background: var(--bg-panel);
+            z-index: 90;
+            border-left: 1px solid var(--border-subtle);
+        }
+        .scan-indicator {
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(to bottom, transparent, var(--accent-cyan), transparent);
+            position: absolute;
+            top: 0;
+            animation: scan 5s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { top: -100px; }
+            100% { top: 100vh; }
+        }
+        
+        @media (max-width: 600px) {
+            .display-text { font-size: 3rem; }
+            .grid-frame { grid-template-columns: 1fr; border: none; }
+            .grid-frame div { border-right: none; border-left: 1px solid var(--border-subtle); width: 1px; margin-left: var(--space-s); }
+        }
+
+    </style>
+</head>
+<body vid="6">
+
+    
+    <div class="grid-frame" vid="7">
+        <div vid="8"></div>
+        <div vid="9"></div>
+        <div vid="10"></div>
+    </div>
+
+    <div class="scan-line" vid="11"><div class="scan-indicator" vid="12"></div></div>
+
+    <nav vid="13">
+        <div class="logo" vid="14">Retune</div>
+        <a href="#" class="nav-cta" vid="15">GET ACCESS</a>
+    </nav>
+
+    
+    <section vid="16">
+        <div class="hero-canvas" id="heroGrid" vid="17">
+            
+        </div>
+        <div class="hero-content" vid="18">
+            <span class="label" vid="19">v 1.0 [System Active]</span>
+            <h1 class="display-text" vid="20">Understanding<br vid="21">Clicking Into<br vid="22">Place.</h1>
+            <p class="body-text" style="margin-top: var(--space-m)" vid="23">
+                Live lecture analysis. Neural processing. <br vid="24">
+                Generating insights in real-time.
+            </p>
+        </div>
+    </section>
+
+    
+    <section class="feature-listen" vid="25">
+        <div style="z-index: 10; width: 100%;" vid="26">
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: var(--space-m);" vid="27">
+                <div vid="28">
+                    <span class="label" vid="29">Input Stream</span>
+                    <h2 style="font-size: 3rem; color: var(--accent-orange);" vid="30">Real-Time<br vid="31">Detection</h2>
+                </div>
+                <p class="body-text" vid="32">
+                    Retune listens to the audio stream, separating signal from noise. It builds a structural map of the lecture as it happens.
+                </p>
+            </div>
+            
+            <div class="wave-grid" id="waveGrid" vid="33">
+                
+            </div>
+        </div>
+        <div class="texture-dots" style="position: absolute; inset: 0; pointer-events: none;" vid="34"></div>
+    </section>
+
+    
+    <section vid="35">
+        <div class="feature-graph" vid="36">
+            <div class="tech-grid" vid="37">
+                
+                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 80%; height: 80%; border: 1px solid var(--border-subtle); border-radius: 50%;" vid="38"></div>
+                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 60%; height: 60%; border: 1px solid var(--border-subtle); border-radius: 50%;" vid="39"></div>
+                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 40%; height: 40%; border: 1px solid var(--border-subtle); border-radius: 50%;" vid="40"></div>
+                
+                <div class="node" style="top: 30%; left: 30%; --angle: 45deg;" vid="41">A</div>
+                <div class="node" style="top: 60%; left: 70%; --angle: 180deg;" vid="42">B</div>
+                <div class="node" style="top: 70%; left: 30%; --angle: -45deg;" vid="43">C</div>
+                <div class="node" style="top: 20%; left: 60%; --angle: 90deg;" vid="44">D</div>
+            </div>
+            
+            <div style="padding-left: var(--space-s);" vid="45">
+                <span class="label" vid="46">Contextual Mapping</span>
+                <h2 style="font-size: 2.5rem; margin-bottom: var(--space-s); color: var(--accent-cyan);" vid="47">Gap Detection</h2>
+                <p class="body-text" vid="48">
+                    Identifying missing prerequisites in real-time. The system maps your current knowledge graph against the incoming stream.
+                </p>
+                
+                <div style="margin-top: var(--space-m); border-left: 1px solid var(--accent-cyan); padding-left: var(--space-s);" vid="49">
+                    <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-cyan); margin-bottom: 0.5rem;" vid="50">ACTIVE PROCESSES</div>
+                    <div style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted);" vid="51">
+                        &gt; Parsing syntax...<br vid="52">
+                        &gt; Linking concepts...<br vid="53">
+                        &gt; 98% clarity achieved.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="feature-tattoos" vid="54">
+        <span class="label" vid="55">Output Generation</span>
+        <h2 class="display-text tattoo-text" vid="56">
+            <span vid="57">Brain</span><br vid="58">
+            <span vid="59">Tattoos</span>
+        </h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--space-s); margin-top: var(--space-l); width: 100%;" vid="60">
+            <div style="border-top: 1px solid var(--accent-olive); padding-top: var(--space-xs);" vid="61">
+                <p class="body-text" style="font-size: 0.9rem;" vid="62">
+                    Personalized summaries generated instantly. Not just transcripts, but restructured logic models tailored to your thinking style.
+                </p>
+            </div>
+            <div style="border-top: 1px solid var(--text-dim); padding-top: var(--space-xs);" vid="63">
+                <p class="body-text" style="font-size: 0.9rem; color: var(--text-dim);" vid="64">
+                    MEMORY RETENTION +400%<br vid="65">
+                    SYNTHESIS SPEED +12x
+                </p>
+            </div>
+        </div>
+
+        <a href="#" class="btn-large" vid="66">
+            <span vid="67">Initiate Download</span>
+            <span class="btn-icon" vid="68">↓</span>
+        </a>
+    </section>
+
+    <footer style="padding: var(--space-m) var(--space-s); border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted);" vid="69">
+        <div vid="70">RETUNE SYS © 2024</div>
+        <div vid="71">ESTABLISHED CONNECTION</div>
+        <div vid="72">[END OF STREAM]</div>
+    </footer>
+
+    <script vid="73">
+        
+        const heroGrid = document.getElementById('heroGrid');
+        for(let i = 0; i < 100; i++) {
+            const shard = document.createElement('div');
+            shard.className = 'shard';
+            
+            shard.style.setProperty('--rx', (Math.random() - 0.5) * 200 + 'px');
+            shard.style.setProperty('--ry', (Math.random() - 0.5) * 200 + 'px');
+            shard.style.setProperty('--rrot', (Math.random() - 0.5) * 360 + 'deg');
+            shard.style.animationDelay = Math.random() * 1 + 's';
+            heroGrid.appendChild(shard);
+        }
+
+        
+        const waveGrid = document.getElementById('waveGrid');
+        for(let i = 0; i < 50; i++) {
+            const fin = document.createElement('div');
+            fin.className = 'fin';
+            fin.style.animationDelay = (i * 0.05) + 's';
+            fin.style.opacity = Math.random() * 0.5 + 0.2;
+            waveGrid.appendChild(fin);
+        }
+
+        
+        const textSpans = document.querySelectorAll('.tattoo-text span');
+        textSpans.forEach(span => {
+            span.addEventListener('mouseover', () => {
+                span.style.filter = 'blur(0)';
+                span.style.opacity = '1';
+            });
+            span.addEventListener('mouseout', () => {
+                
+                span.style.filter = 'blur(2px)';
+                span.style.opacity = '0.6';
+            });
+        });
+    </script>
+
+</body></html>

@@ -1,0 +1,475 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Symphony — Human-First Automation</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" vid="5"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="6">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="7">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet" vid="8">
+    <style vid="9">
+        
+
+        :root {
+            --bg: #F9F9F9;
+            --ink: #1A1D23;
+            --muted: #64748B;
+            --border: #E5E7EB;
+            --accent: #2D3642;
+            --h-font: 'Plus Jakarta Sans', sans-serif;
+            --b-font: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--ink);
+            font-family: var(--b-font);
+            overflow-x: hidden;
+        }
+
+        
+        .line {
+            width: 100%;
+            height: 1px;
+            background-color: var(--border);
+        }
+
+        
+        nav {
+            padding: 2.5rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-family: var(--h-font);
+            font-weight: 700;
+            font-size: 1.25rem;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo .dot {
+            width: 6px;
+            height: 6px;
+            background: var(--ink);
+            border-radius: 50%;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--muted);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--ink);
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .contact-info {
+            font-size: 0.8rem;
+            color: var(--ink);
+            font-weight: 500;
+        }
+
+        .cta-btn {
+            background: var(--accent);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 100px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: transform 0.2s ease;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        
+        .hero {
+            padding: 8rem 4rem 4rem 4rem;
+        }
+
+        h1 {
+            font-family: var(--h-font);
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 400;
+            line-height: 1.05;
+            letter-spacing: -0.04em;
+            max-width: 900px;
+            margin-bottom: 3rem;
+        }
+
+        .hero-controls {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 5rem;
+        }
+
+        .circle-btn {
+            width: 44px;
+            height: 44px;
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .circle-btn:hover {
+            border-color: var(--ink);
+            background: #fff;
+        }
+
+        .pill-link {
+            padding: 0.75rem 2rem;
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-decoration: none;
+            color: var(--ink);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        
+        .ticker {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .ticker-item {
+            padding: 2.5rem 2rem;
+            border-right: 1px solid var(--border);
+        }
+
+        .ticker-item:last-child {
+            border-right: none;
+        }
+
+        .ticker-value {
+            font-family: var(--h-font);
+            font-size: 2.2rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.25rem;
+        }
+
+        .ticker-label {
+            font-size: 0.7rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+        }
+
+        
+        .showcase {
+            width: 100%;
+            height: 70vh;
+            position: relative;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .showcase img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.85;
+            filter: grayscale(20%) contrast(1.1);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            right: 4rem;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        
+        .grid-section {
+            padding: 6rem 4rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8rem;
+        }
+
+        .sub-header {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--muted);
+            margin-bottom: 2rem;
+            display: block;
+        }
+
+        .content-block h2 {
+            font-family: var(--h-font);
+            font-size: 2.5rem;
+            font-weight: 400;
+            line-height: 1.2;
+            margin-bottom: 2rem;
+        }
+
+        .content-block p {
+            color: var(--muted);
+            line-height: 1.7;
+            font-size: 1.1rem;
+            max-width: 500px;
+        }
+
+        
+        .pulse-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 4rem;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background: #10B981;
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .pulse-dot::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-radius: 50%;
+            border: 1px solid #10B981;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(3); opacity: 0; }
+        }
+
+        .pulse-text {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #10B981;
+        }
+
+        
+        footer {
+            padding: 4rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            color: var(--muted);
+            font-size: 0.75rem;
+        }
+
+        .copyright-stack div {
+            margin-bottom: 4px;
+        }
+
+        
+        svg {
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .reveal-text {
+            overflow: hidden;
+            display: block;
+        }
+    </style>
+</head>
+<body vid="10">
+
+    <nav vid="11">
+        <div class="logo" vid="12">
+            <div class="dot" vid="13"></div>
+            SYMPHONY
+        </div>
+        <div class="nav-links" vid="14">
+            <a href="#" vid="15">The Method</a>
+            <a href="#" vid="16">Orchestration</a>
+            <a href="#" vid="17">Flow States</a>
+            <a href="#" vid="18">Journal</a>
+        </div>
+        <div class="nav-right" vid="19">
+            <div class="contact-info" vid="20">+1 (800) FLOW-AUTO</div>
+            <a href="#" class="cta-btn" vid="21">Design Your Flow</a>
+        </div>
+    </nav>
+
+    <section class="hero" vid="22">
+        <span class="sub-header" vid="23">Automations for the ambitious</span>
+        <h1 vid="24">Gentle Orchestration for Complex Human Ambition.</h1>
+        <div class="hero-controls" vid="25">
+            <div class="circle-btn" vid="26">
+                <svg width="20" height="20" viewBox="0 0 24 24" vid="27"><path d="M19 12H5M12 19l-7-7 7-7" vid="28"></path></svg>
+            </div>
+            <div class="circle-btn" vid="29">
+                <svg width="20" height="20" viewBox="0 0 24 24" vid="30"><path d="M5 12h14M12 5l7 7-7 7" vid="31"></path></svg>
+            </div>
+            <a href="#" class="pill-link" vid="32">View All Workflows</a>
+        </div>
+    </section>
+
+    <div class="ticker" vid="33">
+        <div class="ticker-item" vid="34">
+            <div class="ticker-value" vid="35">14.2k</div>
+            <div class="ticker-label" vid="36">Hours Reclaimed</div>
+        </div>
+        <div class="ticker-item" vid="37">
+            <div class="ticker-value" vid="38">99.9%</div>
+            <div class="ticker-label" vid="39">Execution Fidelity</div>
+        </div>
+        <div class="ticker-item" vid="40">
+            <div class="ticker-value" vid="41">410</div>
+            <div class="ticker-label" vid="42">Custom Modules</div>
+        </div>
+        <div class="ticker-item" vid="43">
+            <div class="ticker-value" vid="44">12ms</div>
+            <div class="ticker-label" vid="45">Latency Average</div>
+        </div>
+        <div class="ticker-item" vid="46">
+            <div class="ticker-value" vid="47">2.4x</div>
+            <div class="ticker-label" vid="48">Output Velocity</div>
+        </div>
+        <div class="ticker-item" vid="49">
+            <div class="ticker-value" vid="50">∞</div>
+            <div class="ticker-label" vid="51">Human Potential</div>
+        </div>
+    </div>
+
+    <div class="showcase" vid="52">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&amp;fit=crop&amp;q=80&amp;w=2000" alt="Minimal architectural workspace" vid="53">
+        <div class="scroll-indicator" vid="54">
+            <svg width="20" height="20" viewBox="0 0 24 24" vid="55"><path d="M7 13l5 5 5-5M7 6l5 5 5-5" vid="56"></path></svg>
+        </div>
+    </div>
+
+    <section class="grid-section" vid="57">
+        <div class="content-block" vid="58">
+            <span class="sub-header" vid="59">Our Thesis</span>
+            <h2 vid="60">Technology should whisper, not shout.</h2>
+            <p vid="61">We build invisible infrastructure that handles the mechanical, so you can focus on the meaningful. Automation is not about replacing people—it's about honoring their time.</p>
+            
+            <div class="pulse-container" vid="62">
+                <div class="pulse-dot" vid="63"></div>
+                <div class="pulse-text" vid="64">System Status: Harmonized</div>
+            </div>
+        </div>
+        <div class="content-block" style="padding-top: 12rem;" vid="65">
+            <span class="sub-header" vid="66">The Architecture</span>
+            <h2 vid="67">Modular logic designed for organic growth.</h2>
+            <p vid="68">Our frameworks adapt to your specific cadence. No rigid templates, only fluid systems that evolve as your team matures and your vision expands.</p>
+        </div>
+    </section>
+
+    <div class="line" vid="69"></div>
+
+    <footer vid="70">
+        <div class="copyright-stack" vid="71">
+            <div vid="72">© 2024 Symphony Systems. All rights reserved.</div>
+            <div vid="73">Built for precision and human intent.</div>
+        </div>
+        <div class="nav-links" vid="74">
+            <a href="#" vid="75">Privacy</a>
+            <a href="#" vid="76">Security</a>
+            <a href="#" vid="77">LinkedIn</a>
+        </div>
+    </footer>
+
+    <script vid="78">
+        
+        window.addEventListener('DOMContentLoaded', () => {
+            gsap.from("nav", {
+                y: -20,
+                opacity: 0,
+                duration: 1,
+                ease: "power3.out"
+            });
+
+            gsap.from("h1", {
+                y: 40,
+                opacity: 0,
+                duration: 1.5,
+                delay: 0.3,
+                ease: "power4.out"
+            });
+
+            gsap.from(".ticker-item", {
+                opacity: 0,
+                y: 20,
+                duration: 1,
+                stagger: 0.1,
+                delay: 0.8,
+                ease: "power2.out"
+            });
+
+            gsap.from(".showcase img", {
+                scale: 1.1,
+                duration: 2.5,
+                ease: "power2.out"
+            });
+        });
+
+        
+        const tickerItems = document.querySelectorAll('.ticker-item');
+        tickerItems.forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                gsap.to(item, { backgroundColor: '#ffffff', duration: 0.3 });
+            });
+            item.addEventListener('mouseleave', () => {
+                gsap.to(item, { backgroundColor: 'transparent', duration: 0.3 });
+            });
+        });
+    </script>
+
+</body></html>

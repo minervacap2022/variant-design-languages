@@ -1,0 +1,294 @@
+<html lang="en" vid="0"><head vid="1">
+<meta charset="UTF-8" vid="2">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+<title vid="4">Ledger - Empty State</title>
+<style vid="5">
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+    :root {
+        
+        --bg-color: #F5F4F2;
+        --surface-color: #FFFFFF;
+        
+        --text-primary: #1A1A1A;
+        --text-secondary: #7A7A78;
+        --border-color: #E8E7E4;
+        
+        --action-black: #1A1A1A;
+        --action-text: #FFFFFF;
+        
+        
+        --accent-sage: #C2DAA6;
+        --accent-peach: #FFA984;
+        
+        --font-sans: 'Inter', -apple-system, blinkmacsystemfont, sans-serif;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: var(--font-sans);
+        background-color: var(--bg-color);
+        color: var(--text-primary);
+        height: 100vh;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow: hidden;
+    }
+
+    
+    .app-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 24px;
+        flex-shrink: 0;
+    }
+
+    .nav-btn {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background-color: var(--surface-color);
+        border: 1px solid var(--border-color);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: var(--text-primary);
+        cursor: pointer;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.01);
+        transition: transform 0.15s ease;
+    }
+
+    .nav-btn:active {
+        transform: scale(0.95);
+    }
+
+    .nav-btn svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .header-title {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+    }
+
+    
+    .main-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 0 32px;
+        text-align: center;
+        margin-top: -6vh; 
+    }
+
+    
+    .illustration-stage {
+        position: relative;
+        width: 180px;
+        height: 180px;
+        margin-bottom: 48px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .geo-circle {
+        position: absolute;
+        width: 116px;
+        height: 116px;
+        background-color: var(--accent-sage);
+        border-radius: 50%;
+        top: 8px;
+        left: 12px;
+        opacity: 0.9;
+    }
+
+    .geo-square {
+        position: absolute;
+        width: 96px;
+        height: 96px;
+        background-color: var(--accent-peach);
+        border-radius: 28px;
+        bottom: 24px;
+        right: 16px;
+        transform: rotate(14deg);
+        opacity: 0.9;
+    }
+
+    .geo-card {
+        position: relative;
+        width: 104px;
+        height: 128px;
+        background-color: var(--surface-color);
+        border-radius: 20px;
+        box-shadow: 0 16px 32px rgba(26,26,26,0.06), 0 4px 8px rgba(26,26,26,0.02);
+        border: 1px solid rgba(0,0,0,0.03);
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        z-index: 2;
+        transform: rotate(-4deg);
+    }
+
+    .card-skeleton-line {
+        height: 6px;
+        background-color: #F0EFED;
+        border-radius: 4px;
+        margin-bottom: 12px;
+    }
+
+    .w-short { width: 45%; }
+    .w-med { width: 80%; }
+
+    .card-footer {
+        margin-top: auto;
+        border-top: 2px dashed #EAE9E6;
+        padding-top: 12px;
+    }
+
+    .card-skeleton-total {
+        height: 6px;
+        width: 60%;
+        background-color: #E2E1DE;
+        border-radius: 4px;
+        margin-left: auto;
+    }
+
+    
+    .illustration-badge {
+        position: absolute;
+        bottom: -10px;
+        right: -10px;
+        width: 36px;
+        height: 36px;
+        background-color: var(--action-black);
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: var(--surface-color);
+        box-shadow: 0 4px 12px rgba(26,26,26,0.15);
+        z-index: 3;
+    }
+
+    
+    .empty-title {
+        font-size: 24px;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+        margin-bottom: 12px;
+        color: var(--text-primary);
+    }
+
+    .empty-desc {
+        font-size: 15px;
+        line-height: 1.5;
+        color: var(--text-secondary);
+        max-width: 260px;
+    }
+
+    
+    .app-footer {
+        padding: 24px;
+        padding-bottom: calc(24px + env(safe-area-inset-bottom));
+        flex-shrink: 0;
+    }
+
+    .cta-button {
+        width: 100%;
+        background-color: var(--action-black);
+        color: var(--action-text);
+        border: none;
+        padding: 20px 24px;
+        border-radius: 999px;
+        font-size: 16px;
+        font-weight: 500;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+        transition: transform 0.2s ease, opacity 0.2s ease;
+        box-shadow: 0 8px 16px rgba(26,26,26,0.08);
+    }
+
+    .cta-button:active {
+        transform: scale(0.98);
+        opacity: 0.9;
+    }
+
+    .cta-button svg {
+        width: 18px;
+        height: 18px;
+    }
+</style>
+</head>
+<body vid="6">
+
+    <header class="app-header" vid="7">
+        <button class="nav-btn" aria-label="Go back" vid="8">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vid="9">
+                <path d="M19 12H5" vid="10"></path>
+                <path d="M12 19l-7-7 7-7" vid="11"></path>
+            </svg>
+        </button>
+        <h1 class="header-title" vid="12">Bali Trip 2024</h1>
+        <button class="nav-btn" aria-label="More options" vid="13">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vid="14">
+                <circle cx="12" cy="5" r="1.5" fill="currentColor" stroke="none" vid="15"></circle>
+                <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" vid="16"></circle>
+                <circle cx="12" cy="19" r="1.5" fill="currentColor" stroke="none" vid="17"></circle>
+            </svg>
+        </button>
+    </header>
+
+    <main class="main-content" vid="18">
+        <div class="illustration-stage" vid="19">
+            <div class="geo-circle" vid="20"></div>
+            <div class="geo-square" vid="21"></div>
+            <div class="geo-card" vid="22">
+                <div class="card-skeleton-line w-med" vid="23"></div>
+                <div class="card-skeleton-line w-short" vid="24"></div>
+                <div class="card-footer" vid="25">
+                    <div class="card-skeleton-total" vid="26"></div>
+                </div>
+                <div class="illustration-badge" vid="27">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" vid="28">
+                        <line x1="12" y1="5" x2="12" y2="19" vid="29"></line>
+                        <line x1="5" y1="12" x2="19" y2="12" vid="30"></line>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        
+        <h2 class="empty-title" vid="31">No expenses yet</h2>
+        <p class="empty-desc" vid="32">Add your first shared transaction to start tracking the group balance.</p>
+    </main>
+
+    <footer class="app-footer" vid="33">
+        <button class="cta-button" vid="34">
+            Add Expense
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="35">
+                <line x1="12" y1="5" x2="12" y2="19" vid="36"></line>
+                <line x1="5" y1="12" x2="19" y2="12" vid="37"></line>
+            </svg>
+        </button>
+    </footer>
+
+
+</body></html>

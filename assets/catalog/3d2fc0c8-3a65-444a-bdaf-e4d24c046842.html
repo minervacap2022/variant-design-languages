@@ -1,0 +1,462 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">Voice Interface // Structural</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,400&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        :root {
+            --bg: #050505;
+            --line: #2A2A2A;
+            --text-main: #EAEAEA;
+            --text-muted: #737373;
+            --accent: #D4AF37; 
+            --grad-1: #4A00E0;
+            --grad-2: #2563EB;
+            --grad-3: #8E2DE2;
+            
+            --font-sans: 'Inter', -apple-system, sans-serif;
+            --font-serif: 'Newsreader', Georgia, serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            height: 100dvh;
+            width: 100vw;
+            overflow: hidden;
+            display: grid;
+            grid-template-rows: auto auto 1fr auto auto;
+            
+            border: 1px solid var(--line);
+        }
+
+        
+        .serif { font-family: var(--font-serif); font-weight: 300; }
+        .sans { font-family: var(--font-sans); }
+        .micro { font-size: 0.55rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); font-weight: 500; }
+        .label { font-size: 0.7rem; font-weight: 500; letter-spacing: -0.01em; }
+        
+        
+        .b-b { border-bottom: 1px solid var(--line); }
+        .b-r { border-right: 1px solid var(--line); }
+        .b-l { border-left: 1px solid var(--line); }
+        .b-t { border-top: 1px solid var(--line); }
+
+        
+        .header-tabs {
+            display: grid;
+            grid-template-columns: 20% 25% 25% 30%; 
+            height: 44px;
+        }
+        .tab {
+            padding: 10px 12px;
+            display: flex;
+            align-items: flex-end;
+            background-color: var(--bg);
+            color: var(--text-muted);
+            transition: color 0.2s;
+        }
+        .tab.active {
+            background-color: #111;
+            color: var(--text-main);
+        }
+        .tab span { display: block; }
+
+        
+        .sub-header {
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            background-color: var(--bg);
+        }
+        .session-title {
+            font-size: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+        .session-id {
+            color: var(--accent);
+        }
+
+        
+        .hero-container {
+            position: relative;
+            background-color: #000;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        
+        canvas#waveCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px;
+        }
+
+        .db-meter {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+        .db-value {
+            font-size: 5rem;
+            line-height: 0.8;
+            letter-spacing: -0.05em;
+            color: #fff;
+            mix-blend-mode: overlay; 
+            text-shadow: 0 0 20px rgba(0,0,0,0.5); 
+        }
+
+        
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            height: 80px;
+        }
+        .meta-cell {
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .meta-value {
+            font-size: 1.25rem;
+            letter-spacing: -0.03em;
+            margin-top: 4px;
+        }
+
+        
+        .controls-grid {
+            display: grid;
+            grid-template-columns: 1fr 120px;
+            height: 90px;
+        }
+        
+        .mic-btn-container {
+            padding: 0;
+            background: var(--bg);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: background 0.3s;
+        }
+        
+        .mic-btn-container:active {
+            background: #111;
+        }
+
+        .mic-content {
+            padding: 16px 20px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .record-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            background-color: var(--text-muted);
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+        .is-recording .status-dot {
+            background-color: #FF3366;
+            box-shadow: 0 0 8px rgba(255,51,102,0.6);
+        }
+        .is-recording .mic-btn-container {
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .action-text {
+            font-size: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        
+        .page-indicators {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 16px 20px;
+            align-items: flex-end;
+            background-color: #0A0A0A;
+        }
+        .page-num {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+        .page-num.active {
+            color: var(--text-main);
+            position: relative;
+        }
+        .page-num.active::before {
+            content: '[';
+            position: absolute;
+            left: -10px;
+            color: var(--accent);
+        }
+        .page-num.active::after {
+            content: ']';
+            position: absolute;
+            right: -10px;
+            color: var(--accent);
+        }
+
+        
+        .crosshair {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            pointer-events: none;
+        }
+        .crosshair::before, .crosshair::after {
+            content: '';
+            position: absolute;
+            background-color: var(--text-muted);
+        }
+        .crosshair::before { top: 2px; left: 0; width: 5px; height: 1px; }
+        .crosshair::after { top: 0; left: 2px; width: 1px; height: 5px; }
+
+    </style>
+</head>
+<body vid="9">
+
+    
+    <div class="header-tabs b-b" vid="10">
+        <div class="tab b-r micro" vid="11">SYS.01</div>
+        <div class="tab b-r active label" vid="12">Input</div>
+        <div class="tab b-r label" vid="13">Processing</div>
+        <div class="tab label" vid="14">Output</div>
+    </div>
+
+    
+    <div class="sub-header b-b" vid="15">
+        <div class="serif session-title" vid="16">Session _<span id="sessionTimer" vid="17">00:00:00</span></div>
+        <div class="micro session-id" vid="18">ID.8934.A</div>
+    </div>
+
+    
+    <div class="hero-container b-b" vid="19">
+        <canvas id="waveCanvas" vid="20"></canvas>
+        
+        <div class="hero-overlay" vid="21">
+            <div class="micro" vid="22">Live Feed Array</div>
+            <div class="db-meter" vid="23">
+                <div class="serif db-value" id="dbReadout" vid="24">-42.0</div>
+                <div class="micro" style="margin-top: 4px;" vid="25">Peak dBFS</div>
+            </div>
+        </div>
+        
+        
+        <div class="crosshair" style="top: 0; left: 0;" vid="26"></div>
+        <div class="crosshair" style="top: 0; right: 0;" vid="27"></div>
+        <div class="crosshair" style="bottom: 0; left: 0;" vid="28"></div>
+        <div class="crosshair" style="bottom: 0; right: 0;" vid="29"></div>
+    </div>
+
+    
+    <div class="meta-grid b-b" vid="30">
+        <div class="meta-cell b-r" vid="31">
+            <div class="micro" vid="32">Format</div>
+            <div class="serif meta-value" vid="33">FLAC</div>
+        </div>
+        <div class="meta-cell b-r" vid="34">
+            <div class="micro" vid="35">Sample Rate</div>
+            <div class="serif meta-value" vid="36">48<span class="micro" style="color:var(--text-main); font-size: 0.6rem" vid="37">kHz</span></div>
+        </div>
+        <div class="meta-cell b-r" vid="38">
+            <div class="micro" vid="39">Bit Depth</div>
+            <div class="serif meta-value" vid="40">24</div>
+        </div>
+        <div class="meta-cell" vid="41">
+            <div class="micro" vid="42">Channels</div>
+            <div class="serif meta-value" vid="43">Mono</div>
+        </div>
+    </div>
+
+    
+    <div class="controls-grid" vid="44">
+        <div class="mic-btn-container b-r" id="micButton" vid="45">
+            <div class="mic-content" vid="46">
+                <div class="record-status" vid="47">
+                    <div class="status-dot" vid="48"></div>
+                    <div class="micro" id="statusText" vid="49">STANDBY</div>
+                </div>
+                <div class="serif action-text" id="actionText" vid="50">Press to Record</div>
+            </div>
+        </div>
+        <div class="page-indicators" vid="51">
+            <div class="micro" vid="52">PAGE</div>
+            <div class="serif page-num active" vid="53">01</div>
+            <div class="serif page-num" vid="54">02</div>
+            <div class="serif page-num" vid="55">03</div>
+        </div>
+    </div>
+
+    <script vid="56">
+        
+        const canvas = document.getElementById('waveCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        let width, height;
+        function resize() {
+            width = canvas.parentElement.clientWidth;
+            height = canvas.parentElement.clientHeight;
+            
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+            ctx.scale(dpr, dpr);
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        
+        let isRecording = false;
+        let time = 0;
+        let targetAmplitude = 0.1; 
+        let currentAmplitude = 0.1;
+        
+        
+        setInterval(() => {
+            if(isRecording) {
+                targetAmplitude = 0.4 + Math.random() * 0.6; 
+                document.getElementById('dbReadout').innerText = '-' + (Math.random() * 12).toFixed(1);
+            } else {
+                targetAmplitude = 0.05 + Math.random() * 0.1; 
+                document.getElementById('dbReadout').innerText = '-42.0';
+            }
+        }, 150);
+
+        
+        let seconds = 0;
+        let timerInterval;
+        function formatTime(sec) {
+            const h = Math.floor(sec / 3600).toString().padStart(2, '0');
+            const m = Math.floor((sec % 3600) / 60).toString().padStart(2, '0');
+            const s = (sec % 60).toString().padStart(2, '0');
+            return `${h}:${m}:${s}`;
+        }
+
+        function drawWave() {
+            ctx.clearRect(0, 0, width, height);
+            
+            
+            currentAmplitude += (targetAmplitude - currentAmplitude) * 0.1;
+            time += 0.02;
+
+            
+            const gradient = ctx.createLinearGradient(0, 0, width, height);
+            gradient.addColorStop(0, '#4A00E0'); 
+            gradient.addColorStop(0.5, '#8E2DE2'); 
+            gradient.addColorStop(1, '#2563EB'); 
+
+            ctx.fillStyle = gradient;
+
+            
+            const layers = 3;
+            for(let j = 0; j < layers; j++) {
+                ctx.beginPath();
+                ctx.moveTo(0, height); 
+                
+                const yOffset = height / 2;
+                const layerOffset = j * 100;
+                
+                
+                for (let i = 0; i <= width; i += 5) {
+                    
+                    const freq1 = (i * 0.01) + time + layerOffset;
+                    const freq2 = (i * 0.02) - (time * 1.5);
+                    
+                    const sinValue = Math.sin(freq1) * Math.cos(freq2);
+                    
+                    
+                    const edgeDampening = Math.sin((i / width) * Math.PI); 
+                    
+                    const y = yOffset + (sinValue * (height/2) * currentAmplitude * edgeDampening);
+                    
+                    if(i === 0) ctx.lineTo(i, y);
+                    else ctx.lineTo(i, y);
+                }
+                
+                ctx.lineTo(width, height); 
+                ctx.closePath();
+                
+                
+                ctx.globalAlpha = j === 0 ? 0.8 : 0.4;
+                ctx.fill();
+            }
+            
+            ctx.globalAlpha = 1.0;
+            requestAnimationFrame(drawWave);
+        }
+
+        drawWave();
+
+        
+        const micBtn = document.getElementById('micButton');
+        const statusText = document.getElementById('statusText');
+        const actionText = document.getElementById('actionText');
+        const dbReadout = document.getElementById('dbReadout');
+
+        micBtn.addEventListener('click', () => {
+            isRecording = !isRecording;
+            document.body.classList.toggle('is-recording');
+            
+            if (isRecording) {
+                statusText.innerText = 'RECORDING';
+                statusText.style.color = '#fff';
+                actionText.innerText = 'Stop Session';
+                
+                timerInterval = setInterval(() => {
+                    seconds++;
+                    document.getElementById('sessionTimer').innerText = formatTime(seconds);
+                }, 1000);
+            } else {
+                statusText.innerText = 'STANDBY';
+                statusText.style.color = 'var(--text-muted)';
+                actionText.innerText = 'Press to Record';
+                clearInterval(timerInterval);
+                dbReadout.innerText = '-42.0';
+            }
+        });
+    </script>
+
+</body></html>

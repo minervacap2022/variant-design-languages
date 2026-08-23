@@ -1,0 +1,508 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">Haven - Space Ambiance</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&amp;family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap" rel="stylesheet" vid="7">
+    
+    <style vid="8">
+        :root {
+            --bg-cream: #FDF3E7;
+            --text-dark: #6D4330;
+            --accent-clay: #B67A5D;
+            --accent-light: rgba(182, 122, 93, 0.15);
+            --white: #FFFFFF;
+            
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Montserrat', sans-serif;
+            
+            --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            background-color: #E8DCCB; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: var(--font-sans);
+            color: var(--text-dark);
+        }
+
+        
+        .app-container {
+            width: 100%;
+            max-width: 414px;
+            height: 100vh;
+            max-height: 896px;
+            background-color: var(--bg-cream);
+            position: relative;
+            overflow-y: scroll;
+            overflow-x: hidden;
+            box-shadow: 0 20px 40px rgba(109, 67, 48, 0.15);
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .app-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        
+        .app-header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            max-width: 414px;
+            padding: 24px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0) 100%);
+            pointer-events: none;
+        }
+
+        .logo-mark {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .logo-svg {
+            width: 32px;
+            height: 40px;
+            fill: none;
+            stroke: var(--white);
+            stroke-width: 1.5;
+        }
+
+        
+        .space-post {
+            position: relative;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        
+        .post-media {
+            position: relative;
+            width: 100%;
+            height: 70vh;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .media-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0) 30%, rgba(0,0,0,0.1) 100%);
+        }
+
+        
+        .post-author {
+            position: absolute;
+            top: 40px;
+            left: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 10;
+        }
+
+        .author-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: var(--white);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2px;
+        }
+
+        .author-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .author-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+        }
+
+        .author-name {
+            color: var(--white);
+            font-family: var(--font-sans);
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .post-location {
+            color: rgba(255,255,255,0.8);
+            font-family: var(--font-serif);
+            font-size: 13px;
+            font-style: italic;
+        }
+
+        
+        .editorial-vertical {
+            position: absolute;
+            right: 24px;
+            top: 30%;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            transform: rotate(180deg);
+            font-family: var(--font-serif);
+            font-size: 42px;
+            color: var(--white);
+            line-height: 1;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+
+        .editorial-vertical span {
+            font-style: italic;
+            font-weight: 300;
+        }
+
+        .starburst {
+            display: inline-block;
+            margin: 20px 0;
+            transform: rotate(90deg);
+        }
+
+        .starburst svg {
+            width: 16px;
+            height: 16px;
+            fill: var(--white);
+        }
+
+        
+        .organic-transition {
+            position: absolute;
+            bottom: -2px; 
+            left: 0;
+            width: 100%;
+            height: auto;
+            z-index: 20;
+            fill: var(--bg-cream);
+        }
+
+        
+        .post-details {
+            position: relative;
+            background-color: var(--bg-cream);
+            padding: 40px 32px 100px 32px;
+            flex-grow: 1;
+            z-index: 10;
+        }
+
+        .space-title {
+            font-family: var(--font-serif);
+            font-size: 36px;
+            font-weight: 400;
+            color: var(--text-dark);
+            line-height: 1.1;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .space-title em {
+            font-style: italic;
+            color: var(--accent-clay);
+        }
+
+        .space-description {
+            font-family: var(--font-sans);
+            font-size: 12px;
+            line-height: 1.8;
+            color: var(--text-dark);
+            text-align: center;
+            font-weight: 300;
+            margin-bottom: 40px;
+        }
+
+        
+        .ambiance-metrics {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            border-top: 1px solid var(--accent-light);
+            border-bottom: 1px solid var(--accent-light);
+            padding: 24px 0;
+            position: relative;
+        }
+
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .metric-label {
+            font-family: var(--font-sans);
+            font-size: 10px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--accent-clay);
+        }
+
+        .metric-value {
+            font-family: var(--font-serif);
+            font-size: 16px;
+            font-style: italic;
+            color: var(--text-dark);
+        }
+
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 414px;
+            background: linear-gradient(to top, var(--bg-cream) 60%, rgba(253, 243, 231, 0) 100%);
+            padding: 20px 40px 30px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            opacity: 0.6;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-item.active {
+            opacity: 1;
+        }
+
+        .nav-item svg {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: var(--text-dark);
+            stroke-width: 1.2;
+        }
+
+        .nav-item.active svg {
+            stroke: var(--accent-clay);
+            stroke-width: 1.5;
+        }
+
+        
+        .story-progress {
+            position: absolute;
+            top: 16px;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            gap: 4px;
+            z-index: 100;
+        }
+
+        .progress-segment {
+            height: 2px;
+            background-color: rgba(255,255,255,0.3);
+            flex-grow: 1;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--white);
+            width: 0%; 
+        }
+
+    </style>
+</head>
+<body vid="9">
+
+<div class="app-container" vid="10">
+    
+    
+    <div class="story-progress" vid="11">
+        <div class="progress-segment" vid="12"><div class="progress-fill" style="width: 100%;" vid="13"></div></div>
+        <div class="progress-segment" vid="14"><div class="progress-fill" style="width: 45%;" vid="15"></div></div>
+        <div class="progress-segment" vid="16"></div>
+    </div>
+
+    
+    <article class="space-post" vid="17">
+        
+        <div class="post-media" style="background-image: url('https://images.pexels.com/photos/6283965/pexels-photo-6283965.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800');" vid="18">
+            <div class="media-overlay" vid="19"></div>
+            
+            <div class="post-author" vid="20">
+                <div class="author-avatar" vid="21">
+                    <img src="https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=100" alt="User" vid="22">
+                </div>
+                <div class="author-meta" vid="23">
+                    <span class="author-name" vid="24">Clara Mendés</span>
+                    <span class="post-location" vid="25">Oaxaca, Mexico</span>
+                </div>
+            </div>
+
+            
+            <div class="editorial-vertical" vid="26">
+                curate your<br vid="27">
+                <div class="starburst" vid="28">
+                    <svg viewBox="0 0 24 24" vid="29"><path d="M12 0C12 6.627 6.627 12 0 12C6.627 12 12 17.373 12 24C12 17.373 17.373 12 24 12C17.373 12 12 6.627 12 0Z" vid="30"></path></svg>
+                </div><br vid="31">
+                <span vid="32">sanctuary</span>
+            </div>
+
+            
+            <svg class="organic-transition" viewBox="0 0 1440 180" preserveAspectRatio="none" vid="33">
+                <path d="M0,96L48,106.7C96,117,192,139,288,149.3C384,160,480,160,576,144C672,128,768,96,864,85.3C960,75,1056,85,1152,106.7C1248,128,1344,160,1392,176L1440,192L1440,180L1392,180C1344,180,1248,180,1152,180C1056,180,960,180,864,180C768,180,672,180,576,180C480,180,384,180,288,180C192,180,96,180,48,180L0,180Z" vid="34"></path>
+            </svg>
+        </div>
+
+        
+        <div class="post-details" vid="35">
+            <h2 class="space-title" vid="36">The Morning<br vid="37"><em vid="38">Sunroom</em></h2>
+            
+            <p class="space-description" vid="39">
+                Nestled at the back of the house, this space is defined by its relationship with the sunrise. Raw terracotta tiles ground the room, while sheer linen filters the intense morning light into a soft, enveloping glow. Designed for slow coffees and quiet reflection.
+            </p>
+
+            
+            <div class="ambiance-metrics" vid="40">
+                <div class="metric-row" vid="41">
+                    <span class="metric-label" vid="42">Lighting</span>
+                    <span class="metric-value" vid="43">Dappled &amp; Golden</span>
+                </div>
+                <div class="metric-row" vid="44">
+                    <span class="metric-label" vid="45">Texture</span>
+                    <span class="metric-value" vid="46">Raw Clay, Washed Linen</span>
+                </div>
+                <div class="metric-row" vid="47">
+                    <span class="metric-label" vid="48">Energy</span>
+                    <span class="metric-value" vid="49">Restorative</span>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    
+    <article class="space-post" vid="50">
+        <div class="post-media" style="background-image: url('https://images.pexels.com/photos/3773574/pexels-photo-3773574.png?auto=compress&amp;cs=tinysrgb&amp;w=800');" vid="51">
+            <div class="media-overlay" vid="52"></div>
+            
+            <div class="post-author" vid="53">
+                <div class="author-avatar" vid="54">
+                    <img src="https://images.pexels.com/photos/1043471/pexels-photo-1043471.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=100" alt="User" vid="55">
+                </div>
+                <div class="author-meta" vid="56">
+                    <span class="author-name" vid="57">Studio Arva</span>
+                    <span class="post-location" vid="58">Brooklyn, NY</span>
+                </div>
+            </div>
+
+            <svg class="organic-transition" viewBox="0 0 1440 160" preserveAspectRatio="none" vid="59">
+                
+                 <path d="M0,64L80,80C160,96,320,128,480,122.7C640,117,800,75,960,69.3C1120,64,1280,96,1360,112L1440,128L1440,160L1360,160C1280,160,1120,160,960,160C800,160,640,160,480,160C320,160,160,160,80,160L0,160Z" vid="60"></path>
+            </svg>
+        </div>
+
+        <div class="post-details" vid="61">
+            <h2 class="space-title" vid="62">Evening<br vid="63"><em vid="64">Reading Nook</em></h2>
+            
+            <p class="space-description" vid="65">
+                A sanctuary carved out of a larger living space. Deep, warm shadows create an immediate sense of intimacy. The tactile nature of the velvet upholstery contrasts with the smooth, cool plaster walls.
+            </p>
+
+            <div class="ambiance-metrics" vid="66">
+                <div class="metric-row" vid="67">
+                    <span class="metric-label" vid="68">Lighting</span>
+                    <span class="metric-value" vid="69">Ambient &amp; Dim</span>
+                </div>
+                <div class="metric-row" vid="70">
+                    <span class="metric-label" vid="71">Texture</span>
+                    <span class="metric-value" vid="72">Velvet, Plaster</span>
+                </div>
+                <div class="metric-row" vid="73">
+                    <span class="metric-label" vid="74">Energy</span>
+                    <span class="metric-value" vid="75">Intimate</span>
+                </div>
+            </div>
+            
+            
+            <div style="height: 60px;" vid="76"></div>
+        </div>
+    </article>
+
+    
+    <nav class="bottom-nav" vid="77">
+        
+        <div class="nav-item active" vid="78">
+            <svg viewBox="0 0 24 24" vid="79">
+                <path d="M3 10L12 3L21 10V21H3V10Z" stroke-linejoin="round" vid="80"></path>
+                <path d="M9 21V12H15V21" stroke-linejoin="round" vid="81"></path>
+            </svg>
+        </div>
+        
+        <div class="nav-item" vid="82">
+            <svg viewBox="0 0 24 24" vid="83">
+                <circle cx="11" cy="11" r="8" vid="84"></circle>
+                <path d="M21 21L16.65 16.65" stroke-linecap="round" vid="85"></path>
+            </svg>
+        </div>
+        
+        <div class="nav-item" style="opacity: 1;" vid="86">
+            
+            <svg viewBox="0 0 32 40" style="width: 28px; height: 35px; stroke: var(--accent-clay); stroke-width: 1.5;" vid="87">
+                <path d="M4 20V36H28V20C28 13.3726 22.6274 8 16 8C9.37258 8 4 13.3726 4 20Z" vid="88"></path>
+                <path d="M16 8V36" vid="89"></path>
+                <path d="M4 20H28" vid="90"></path>
+                <circle cx="16" cy="20" r="3" fill="var(--accent-clay)" vid="91"></circle>
+            </svg>
+        </div>
+        
+        <div class="nav-item" vid="92">
+            <svg viewBox="0 0 24 24" vid="93">
+                <path d="M19 21L12 16L5 21V5C5 3.89543 5.89543 3 7 3H17C18.1046 3 19 3.89543 19 5V21Z" stroke-linejoin="round" vid="94"></path>
+            </svg>
+        </div>
+        
+        <div class="nav-item" vid="95">
+            <svg viewBox="0 0 24 24" vid="96">
+                <circle cx="12" cy="8" r="4" vid="97"></circle>
+                <path d="M20 21C20 16.5817 16.4183 13 12 13C7.58172 13 4 16.5817 4 21" stroke-linecap="round" vid="98"></path>
+            </svg>
+        </div>
+    </nav>
+
+</div>
+
+
+</body></html>

@@ -1,0 +1,617 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">Typographic Terrain Map</title>
+    
+    <style vid="5">
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        :root {
+            --bg-dark: #1c1c1c;
+            --color-yellow: #e9f0a6;
+            --color-white: #f2ebe5;
+            --color-pink: #f1d3c5;
+            --color-text-dark: #1a1a1a;
+            
+            --font-display: 'Impact', 'Arial Narrow Bold', sans-serif;
+            --font-serif: 'Georgia', 'Times New Roman', serif;
+            --font-mono: 'Courier New', 'SFMono-Regular', Consolas, monospace;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-dark);
+            overflow: hidden;
+            
+            touch-action: none; 
+            overscroll-behavior: none;
+        }
+
+        
+        #map-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            cursor: crosshair;
+        }
+
+        
+        .ui-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            pointer-events: none; 
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 24px;
+        }
+
+        
+        .hud-top {
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+            color: var(--color-text-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tab span.label {
+            font-family: var(--font-mono);
+            font-size: 0.6rem;
+            letter-spacing: 1px;
+            opacity: 0.7;
+            margin-bottom: 2px;
+        }
+
+        
+        #tab-lat {
+            background-color: var(--color-yellow);
+            border-top-left-radius: 12px;
+            border-bottom-left-radius: 12px;
+            border-top-right-radius: 4px;
+        }
+
+        #tab-lng {
+            background-color: var(--color-white);
+            border-radius: 4px;
+        }
+
+        #tab-alt {
+            background-color: var(--color-pink);
+            border-radius: 4px;
+            border-bottom-right-radius: 12px;
+        }
+
+        #tab-zoom {
+            background-color: transparent;
+            border: 2px solid var(--color-yellow);
+            color: var(--color-yellow);
+            border-radius: 12px;
+            border-top-left-radius: 4px;
+            margin-left: 16px;
+        }
+
+        #tab-zoom .label { opacity: 0.8; }
+
+        
+        .hud-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            width: 100%;
+        }
+
+        
+        .brand-title {
+            font-family: var(--font-display);
+            font-size: 14vw;
+            line-height: 0.8;
+            color: var(--color-yellow);
+            margin: 0;
+            letter-spacing: -2px;
+            transform: scaleY(1.2);
+            transform-origin: bottom left;
+        }
+
+        
+        .info-block {
+            width: 300px;
+            text-align: right;
+            pointer-events: auto; 
+        }
+
+        .info-header {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            color: var(--color-white);
+            font-style: italic;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        
+        .geo-icon {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background-color: var(--color-yellow);
+            clip-path: polygon(0 0, 100% 0, 100% 40%, 40% 100%, 0 100%);
+        }
+
+        .info-text {
+            font-family: var(--font-serif);
+            font-size: 0.8rem;
+            color: rgba(242, 235, 229, 0.6);
+            line-height: 1.4;
+            text-align: right;
+        }
+
+        
+        .pill-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            gap: 120px;
+            pointer-events: none;
+        }
+
+        .pill {
+            background-color: var(--color-yellow);
+            color: var(--color-text-dark);
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 20px;
+            border: 2px solid var(--color-bg-dark); 
+            box-shadow: 0 0 0 2px var(--color-yellow); 
+        }
+        
+        .pill.secondary {
+            background-color: transparent;
+            color: var(--color-yellow);
+            border: 1px solid var(--color-yellow);
+            box-shadow: none;
+        }
+
+        
+        .grid-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: 
+                linear-gradient(rgba(233, 240, 166, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(233, 240, 166, 0.03) 1px, transparent 1px);
+            background-size: 100px 100px;
+            pointer-events: none;
+            z-index: 2;
+        }
+        
+        
+        .reticle {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px; height: 40px;
+            pointer-events: none;
+            z-index: 3;
+        }
+        .reticle::before, .reticle::after {
+            content: ''; position: absolute; background: var(--color-yellow); opacity: 0.5;
+        }
+        .reticle::before { top: 50%; left: 0; width: 100%; height: 1px; }
+        .reticle::after { left: 50%; top: 0; height: 100%; width: 1px; }
+
+    </style>
+</head>
+<body vid="6">
+
+    <canvas id="map-canvas" vid="7"></canvas>
+    <div class="grid-overlay" vid="8"></div>
+    <div class="reticle" vid="9"></div>
+
+    <div class="ui-layer" vid="10">
+        
+        <div class="hud-top" vid="11">
+            <div class="tab" id="tab-lat" vid="12">
+                <span class="label" vid="13">LATITUDE</span>
+                <span id="val-lat" vid="14">45.92</span>
+            </div>
+            <div class="tab" id="tab-lng" vid="15">
+                <span class="label" vid="16">LONGITUDE</span>
+                <span id="val-lng" vid="17">-12.04</span>
+            </div>
+            <div class="tab" id="tab-alt" vid="18">
+                <span class="label" vid="19">ELEVATION</span>
+                <span id="val-alt" vid="20">BASE</span>
+            </div>
+            <div class="tab" id="tab-zoom" vid="21">
+                <span class="label" vid="22">SCALE</span>
+                <span id="val-zoom" vid="23">x1.00</span>
+            </div>
+        </div>
+
+        <div class="pill-container" vid="24">
+            <div class="pill" vid="25">(TOPOLOGY)</div>
+            <div class="pill secondary" vid="26">(UNMAPPED)</div>
+        </div>
+
+        <div class="hud-bottom" vid="27">
+            <h1 class="brand-title" vid="28">TERRAIN</h1>
+            
+            <div class="info-block" vid="29">
+                <div class="info-header" vid="30">
+                    We render <br vid="31"> loud &amp; clear
+                    <div class="geo-icon" vid="32"></div>
+                </div>
+                <p class="info-text" vid="33">
+                    Cartographic data represented purely through typographical contours. 
+                    Zoom integration reflows string density to reveal micro-fissures and 
+                    sub-level lore fragments. Data strata dynamically adjust.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <script vid="34">
+        
+
+        const canvas = document.getElementById('map-canvas');
+        const ctx = canvas.getContext('2d', { alpha: false }); 
+
+        
+        const elLat = document.getElementById('val-lat');
+        const elLng = document.getElementById('val-lng');
+        const elZoom = document.getElementById('val-zoom');
+        const elAlt = document.getElementById('val-alt');
+
+        
+        let width, height;
+        let dpr = window.devicePixelRatio || 1;
+        
+        let view = {
+            x: 0,
+            y: 0,
+            zoom: 1,
+            minZoom: 0.2,
+            maxZoom: 15
+        };
+
+        let isDragging = false;
+        let lastMouse = { x: 0, y: 0 };
+        let currentMouse = { x: 0, y: 0 };
+
+        
+        const peaks = [
+            { cx: 0, cy: 0, height: 100, radius: 800, complexity: 6 },
+            { cx: 1200, cy: -800, height: 80, radius: 600, complexity: 4 },
+            { cx: -1500, cy: 1000, height: 120, radius: 1000, complexity: 8 }
+        ];
+
+        
+        const textData = {
+            broad: "BOUNDARY_ZONE // REGION_ALPHA // ELEVATION_STEADY // ",
+            medium: "STRATA_7: SECURE // NO_ANOMALIES_DETECTED // TOPOLOGY_NOMINAL // ",
+            tight: "FRAG_882: data_erosion_present // struct_integrity_98% // geo_variance_detected // ",
+            micro: "x:33.2 y:91.1 z:04 // sys_err // null_pointer_in_stratum // "
+        };
+
+        
+        function resize() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+            ctx.scale(dpr, dpr);
+            
+            
+            if(view.x === 0 && view.y === 0) {
+                view.x = width / 2;
+                view.y = height / 2;
+            }
+            render();
+        }
+        window.addEventListener('resize', resize);
+
+        
+
+        
+        document.addEventListener('wheel', (e) => { e.preventDefault(); }, { passive: false });
+        document.addEventListener('touchmove', (e) => { e.preventDefault(); }, { passive: false });
+        document.addEventListener('touchstart', (e) => { if(e.touches.length > 1) e.preventDefault(); }, { passive: false });
+
+        canvas.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            lastMouse.x = e.clientX;
+            lastMouse.y = e.clientY;
+            canvas.style.cursor = 'grabbing';
+        });
+
+        window.addEventListener('mouseup', () => {
+            isDragging = false;
+            canvas.style.cursor = 'crosshair';
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            currentMouse.x = e.clientX;
+            currentMouse.y = e.clientY;
+
+            if (isDragging) {
+                const dx = e.clientX - lastMouse.x;
+                const dy = e.clientY - lastMouse.y;
+                view.x += dx;
+                view.y += dy;
+                lastMouse.x = e.clientX;
+                lastMouse.y = e.clientY;
+                updateHUD();
+                requestAnimationFrame(render);
+            }
+        });
+
+        
+        canvas.addEventListener('wheel', (e) => {
+            const zoomSensitivity = 0.002;
+            const delta = -e.deltaY * zoomSensitivity;
+            
+            const newZoom = Math.min(Math.max(view.zoom * Math.exp(delta), view.minZoom), view.maxZoom);
+            
+            
+            const rect = canvas.getBoundingClientRect();
+            const mouseX = e.clientX - rect.left;
+            const mouseY = e.clientY - rect.top;
+
+            
+            view.x = mouseX - (mouseX - view.x) * (newZoom / view.zoom);
+            view.y = mouseY - (mouseY - view.y) * (newZoom / view.zoom);
+            
+            view.zoom = newZoom;
+            
+            updateHUD();
+            requestAnimationFrame(render);
+        });
+
+        function updateHUD() {
+            
+            const mapCenterX = (width / 2 - view.x) / view.zoom;
+            const mapCenterY = (height / 2 - view.y) / view.zoom;
+            
+            elLat.innerText = (mapCenterY * -0.01).toFixed(2);
+            elLng.innerText = (mapCenterX * 0.01).toFixed(2);
+            elZoom.innerText = 'x' + view.zoom.toFixed(2);
+            
+            if(view.zoom > 5) elAlt.innerText = "MICRO";
+            else if(view.zoom > 2) elAlt.innerText = "TIGHT";
+            else elAlt.innerText = "BASE";
+        }
+
+
+        
+
+        
+        function generatePath(cx, cy, radius, complexity, phase) {
+            const points = [];
+            const segments = 100; 
+            
+            for (let i = 0; i <= segments; i++) {
+                const angle = (i / segments) * Math.PI * 2;
+                
+                const noise = Math.sin(angle * complexity + phase) * (radius * 0.1) + 
+                              Math.cos(angle * (complexity * 1.5)) * (radius * 0.05);
+                
+                const r = radius + noise;
+                points.push({
+                    x: cx + Math.cos(angle) * r,
+                    y: cy + Math.sin(angle) * r
+                });
+            }
+            return points;
+        }
+
+        
+        function drawTextAlongPath(path, text, fontSize) {
+            ctx.font = `${fontSize}px var(--font-mono)`;
+            ctx.fillStyle = '#e9f0a6'; 
+            ctx.textBaseline = 'middle';
+
+            
+            let totalLength = 0;
+            const segmentLengths = [];
+            for (let i = 0; i < path.length - 1; i++) {
+                const dx = path[i+1].x - path[i].x;
+                const dy = path[i+1].y - path[i].y;
+                const dist = Math.sqrt(dx*dx + dy*dy);
+                segmentLengths.push(dist);
+                totalLength += dist;
+            }
+
+            
+            const charWidthCache = {};
+            let currentStr = "";
+            let textWidth = 0;
+            
+            
+            const getCharWidth = (char) => {
+                if(!charWidthCache[char]) charWidthCache[char] = ctx.measureText(char).width;
+                return charWidthCache[char];
+            };
+
+            
+            const singleStrWidth = ctx.measureText(text).width;
+            const repeats = Math.ceil(totalLength / singleStrWidth) + 1;
+            const fullText = text.repeat(repeats);
+
+            
+            let pathDist = 0; 
+            let pathIndex = 0; 
+
+            for (let i = 0; i < fullText.length; i++) {
+                const char = fullText[i];
+                const charW = getCharWidth(char);
+                
+                
+                const targetDist = pathDist + charW / 2;
+
+                
+                if (targetDist > totalLength) break;
+
+                
+                let currentSegDist = 0;
+                let tempIndex = 0;
+                let accumulatedDist = 0;
+                
+                while(tempIndex < segmentLengths.length) {
+                    if (accumulatedDist + segmentLengths[tempIndex] >= targetDist) {
+                        pathIndex = tempIndex;
+                        currentSegDist = targetDist - accumulatedDist;
+                        break;
+                    }
+                    accumulatedDist += segmentLengths[tempIndex];
+                    tempIndex++;
+                }
+
+                if(pathIndex >= path.length - 1) break;
+
+                
+                const p0 = path[pathIndex];
+                const p1 = path[pathIndex + 1];
+                const segmentL = segmentLengths[pathIndex];
+                const t = currentSegDist / segmentL;
+
+                const x = p0.x + (p1.x - p0.x) * t;
+                const y = p0.y + (p1.y - p0.y) * t;
+                const angle = Math.atan2(p1.y - p0.y, p1.x - p0.x);
+
+                
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(angle);
+                ctx.fillText(char, -charW/2, 0);
+                ctx.restore();
+
+                
+                pathDist += charW + 2; 
+            }
+        }
+
+        function render() {
+            
+            ctx.fillStyle = '#1c1c1c';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.save();
+            
+            ctx.translate(view.x, view.y);
+            ctx.scale(view.zoom, view.zoom);
+
+            
+            
+            let baseStep = 100;
+            let currentText = textData.broad;
+            let fontSize = 12 / view.zoom; 
+
+            if (view.zoom > 1.5) {
+                baseStep = 50;
+                currentText = textData.medium;
+            }
+            if (view.zoom > 3) {
+                baseStep = 25;
+                currentText = textData.tight;
+                fontSize = 8 / view.zoom;
+            }
+            if (view.zoom > 6) {
+                baseStep = 10;
+                currentText = textData.micro;
+                fontSize = 4 / view.zoom;
+            }
+
+            
+            peaks.forEach((peak, index) => {
+                
+                const rings = Math.floor(peak.radius / baseStep);
+                
+                for (let r = 1; r <= rings; r++) {
+                    const currentRadius = r * baseStep;
+                    
+                    
+                    
+                    const screenX = view.x + peak.cx * view.zoom;
+                    const screenY = view.y + peak.cy * view.zoom;
+                    const screenR = currentRadius * view.zoom;
+                    
+                    if (screenX + screenR < 0 || screenX - screenR > width ||
+                        screenY + screenR < 0 || screenY - screenR > height) {
+                        continue; 
+                    }
+
+                    
+                    
+                    const path = generatePath(peak.cx, peak.cy, currentRadius, peak.complexity, r * 0.5);
+                    
+                    
+                    ctx.globalAlpha = 0.3 + (1 - (r / rings)) * 0.7;
+                    
+                    
+                    if (r % 3 === 0 && view.zoom > 1.5) {
+                        ctx.fillStyle = '#f2ebe5'; 
+                        drawTextAlongPath(path, "--- DATALINE_SECURE --- ", fontSize * 0.8);
+                    } else {
+                        drawTextAlongPath(path, currentText, fontSize);
+                    }
+                }
+            });
+
+            ctx.restore();
+            
+            
+            ctx.save();
+            ctx.translate(view.x, view.y);
+            ctx.scale(view.zoom, view.zoom);
+            ctx.strokeStyle = '#e9f0a6';
+            ctx.lineWidth = 1 / view.zoom;
+            ctx.beginPath();
+            ctx.moveTo(-20, 0); ctx.lineTo(20, 0);
+            ctx.moveTo(0, -20); ctx.lineTo(0, 20);
+            ctx.stroke();
+            ctx.restore();
+        }
+
+        
+        resize();
+        updateHUD();
+        
+        
+        
+
+    </script>
+
+</body></html>

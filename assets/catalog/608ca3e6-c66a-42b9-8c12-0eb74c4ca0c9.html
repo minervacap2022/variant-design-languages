@@ -1,0 +1,486 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Editorial UI - Light &amp; Lavender</title>
+    
+    
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" vid="7">
+
+    <style vid="8">
+        :root {
+            
+            --bg: #F5F5F7;
+            --text-main: #111111;
+            --text-muted: #555555;
+            --accent: #A38FE1; 
+            --accent-dark: #826CBF;
+            --border: #D1D1D6;
+            
+            
+            --font-display: 'Instrument Serif', serif;
+            --font-sans: 'Inter', sans-serif;
+            
+            
+            --grid-cols: 12;
+            --grid-gap: 24px;
+            --page-pad: 24px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            overflow-x: hidden;
+            line-height: 1.4;
+        }
+
+        
+        .container {
+            display: grid;
+            grid-template-columns: repeat(var(--grid-cols), 1fr);
+            gap: var(--grid-gap);
+            padding: var(--page-pad);
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        
+        header {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 2rem;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            font-weight: 500;
+        }
+
+        .logo {
+            display: flex;
+            gap: 4px;
+        }
+        
+        .logo-shape {
+            width: 12px;
+            height: 12px;
+            background: var(--text-main);
+        }
+        .logo-shape.circle {
+            border-radius: 50%;
+        }
+
+        .meta-center, .meta-right {
+            color: var(--text-muted);
+        }
+
+        .hamburger {
+            width: 20px;
+            height: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+        .hamburger span {
+            display: block;
+            height: 1px;
+            background: var(--text-main);
+            width: 100%;
+        }
+
+        
+        .hero {
+            grid-column: 1 / -1;
+            margin-bottom: 1rem;
+        }
+
+        h1.display-title {
+            font-family: var(--font-display);
+            font-size: clamp(6rem, 16vw, 18rem);
+            line-height: 0.8;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.2em;
+            text-transform: none;
+            color: var(--text-main);
+            white-space: nowrap;
+        }
+
+        .hero-image-wrapper {
+            width: 100%;
+            height: 60vh;
+            min-height: 500px;
+            position: relative;
+            background-color: var(--border);
+            overflow: hidden;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.2);
+        }
+
+        
+        .hero-gradient {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            background: linear-gradient(to top, var(--accent) 0%, rgba(163, 143, 225, 0) 100%);
+            mix-blend-mode: multiply;
+        }
+
+        
+        .intro-quote {
+            grid-column: 1 / -1;
+            font-size: clamp(1.8rem, 3vw, 3rem);
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            font-weight: 400;
+            margin: 3rem 0 4rem 0;
+            max-width: 90%;
+        }
+
+        
+        .article-grid {
+            display: grid;
+            grid-template-columns: repeat(var(--grid-cols), 1fr);
+            gap: var(--grid-gap);
+            grid-column: 1 / -1;
+            margin-bottom: 4rem;
+        }
+
+        
+        .avatar-col {
+            grid-column: 1 / 2;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+        }
+        
+        .avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+            filter: grayscale(100%);
+        }
+
+        
+        .text-col-1 { grid-column: 4 / 7; }
+        .text-col-2 { grid-column: 7 / 10; }
+        .text-col-3 { grid-column: 10 / 13; }
+
+        .body-text {
+            font-size: 0.8rem;
+            line-height: 1.5;
+            color: var(--text-main);
+        }
+        
+        .body-text.muted {
+            color: var(--text-muted);
+        }
+
+        .body-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        
+        .interview-row {
+            display: grid;
+            grid-template-columns: repeat(var(--grid-cols), 1fr);
+            gap: var(--grid-gap);
+            grid-column: 1 / -1;
+            margin-bottom: 2rem;
+            align-items: baseline;
+        }
+
+        .interviewer {
+            grid-column: 4 / 7;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .interviewee-answer {
+            grid-column: 7 / 13;
+            font-size: 0.8rem;
+            line-height: 1.5;
+        }
+
+        
+        .data-section {
+            display: grid;
+            grid-template-columns: repeat(var(--grid-cols), 1fr);
+            gap: var(--grid-gap);
+            grid-column: 1 / -1;
+            margin-top: 4rem;
+            margin-bottom: 6rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .data-labels {
+            grid-column: 4 / 7;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .data-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .legend {
+            display: flex;
+            gap: 2rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .legend-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        
+        .legend-icon {
+            font-size: 10px;
+        }
+        .legend-icon.up { color: var(--accent); }
+        .legend-icon.down { color: var(--text-main); }
+
+        .chart-container {
+            grid-column: 7 / 13;
+            position: relative;
+            padding-top: 2rem; 
+        }
+
+        .chart-row {
+            display: flex;
+            align-items: center;
+            height: 40px;
+            position: relative;
+        }
+
+        .y-axis-label {
+            width: 40px;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        .chart-line {
+            flex-grow: 1;
+            height: 1px;
+            background-color: var(--border);
+            position: relative;
+        }
+
+        
+        .marker {
+            position: absolute;
+            font-size: 10px;
+            transform: translateX(-50%);
+            line-height: 0;
+        }
+        
+        
+        .marker.up { color: var(--accent); bottom: 4px; }
+        .marker.down { color: var(--text-main); top: 4px; }
+
+        
+        .r100 .marker.up:nth-child(1) { left: 80%; }
+        
+        
+        .r75 .marker.up:nth-child(1) { left: 20%; }
+        .r75 .marker.up:nth-child(2) { left: 60%; }
+        
+        
+        .r50 .marker.up:nth-child(1) { left: 40%; bottom: 8px;}
+        .r50 .marker.up:nth-child(2) { left: 90%; }
+        .r50 .marker.down:nth-child(3) { left: 10%; }
+        .r50 .marker.down:nth-child(4) { left: 30%; }
+        
+        
+        .r25 .marker.down:nth-child(1) { left: 50%; }
+        .r25 .marker.down:nth-child(2) { left: 75%; }
+        .r25 .marker.down:nth-child(3) { left: 95%; }
+
+        
+        @media (max-width: 1024px) {
+            .text-col-1, .text-col-2, .text-col-3 {
+                grid-column: 3 / -1;
+            }
+            .text-col-2, .text-col-3 { margin-top: 1rem; }
+            .interviewer, .data-labels { grid-column: 3 / -1; margin-bottom: 1rem;}
+            .interviewee-answer, .chart-container { grid-column: 3 / -1; }
+            .avatar-col { grid-column: 1 / 3; }
+        }
+        
+        @media (max-width: 768px) {
+            h1.display-title { font-size: 4rem; }
+            .intro-quote { font-size: 1.5rem; }
+            .avatar-col { display: none; }
+            .text-col-1, .text-col-2, .text-col-3, 
+            .interviewer, .interviewee-answer, 
+            .data-labels, .chart-container {
+                grid-column: 1 / -1;
+            }
+        }
+    </style>
+</head>
+<body vid="9">
+
+<div class="container" vid="10">
+    
+    <header vid="11">
+        <div class="logo" vid="12">
+            <div class="logo-shape circle" vid="13"></div>
+            <div class="logo-shape circle" vid="14"></div>
+        </div>
+        <div class="meta-center" vid="15">Architecture &amp; Sensory, issue 04</div>
+        <div class="meta-right" vid="16">On the structural aesthetics of calm.</div>
+        <div class="hamburger" vid="17">
+            <span vid="18"></span>
+            <span vid="19"></span>
+            <span vid="20"></span>
+        </div>
+    </header>
+
+    <section class="hero" vid="21">
+        <h1 class="display-title" vid="22">Elias Vånne</h1>
+        <div class="hero-image-wrapper" vid="23">
+            
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&amp;w=2000&amp;auto=format&amp;fit=crop" alt="Portrait" class="hero-image" vid="24">
+            <div class="hero-gradient" vid="25"></div>
+        </div>
+    </section>
+
+    <section class="intro-quote" vid="26">
+        Arrives at our studio in a tailored linen suit, perfectly precise and wrapped in soft tones, ready to deconstruct the geometry of silence.
+    </section>
+
+    <section class="article-grid" vid="27">
+        <div class="avatar-col" vid="28">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&amp;w=100&amp;auto=format&amp;fit=crop" alt="Author" class="avatar" vid="29">
+            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&amp;w=100&amp;auto=format&amp;fit=crop" alt="Photographer" class="avatar" vid="30">
+        </div>
+
+        <div class="text-col-1 body-text" vid="31">
+            <p vid="32">As the principal architect of the Institute for Spatial Serenity in Copenhagen, he is at the forefront of a new wave of designers researching the therapeutic potential of minimalist environments.</p>
+            <p vid="33">Their early prototypes have indicated that specific geometric proportions, such as the subtle curvature found in their 'Iso-Rooms', could work as powerful non-chemical interventions for a range of modern cognitive exhaustions including sensory overload and chronic fatigue.</p>
+            <p vid="34">It has been a complex journey to be able to study the effects of these spaces rigorously. After promising initial architectural theories in the late '90s, these austere concepts were dismissed as overly clinical, putting a stop to institutional funding for over a decade, before finally beginning to open up again.</p>
+        </div>
+
+        <div class="text-col-2 body-text" vid="35">
+            <p vid="36">Sitting in a brutalist loft in the bright afternoon light of Vesterbro, near his studio, he navigates deftly between two languages to speak about spatial calm: the meticulous designer with a deep knowledge of acoustics and light diffusion, and the visionary who speaks of the near-spiritual experience his spatial participants undergo, using terms like "architectural weightlessness."</p>
+        </div>
+
+        <div class="text-col-3 body-text muted" vid="37">
+            <p vid="38">Photography: Elena Rostova. Styling: Studio K using Jil Sander and Lemaire.</p>
+        </div>
+    </section>
+
+    <section class="interview-row" vid="39">
+        <div class="interviewer" vid="40">
+            Tom Faber:
+        </div>
+        <div class="interviewee-answer" vid="41">
+            <strong vid="42">What were the first spatial trials with these geometries?</strong>
+        </div>
+    </section>
+
+    <section class="interview-row" vid="43">
+        <div class="interviewer" vid="44">
+            Elias Vånne:
+        </div>
+        <div class="interviewee-answer" vid="45">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;" vid="46">
+                <div vid="47">
+                    It was tested in clinical settings throughout the early 2000s. During that same period, researchers also synthesized acoustic dampening materials in the lab, which is the compound that naturally absorbs high-frequency noise. In that period, there were around 4,000 subjects worldwide who were given these spatial conditions in a controlled setting and a thousand structural publications, so it attracted a lot of interest in the design and wellness communities.
+                </div>
+                <div vid="48">
+                    The results showed these environments might be effective in treating chronic stress and hyper-vigilance, and some prominent urban planners like Robert Kennedy spoke warmly about these architectural interventions.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="data-section" vid="49">
+        <div class="data-labels" vid="50">
+            <div class="data-title" vid="51">
+                Prevalence<br vid="52">of Sensory Adaptation
+            </div>
+            <div class="legend" vid="53">
+                <div class="legend-item" vid="54">
+                    <span class="legend-icon up" vid="55">▲</span>
+                    <span vid="56">Improved<br vid="57">Focus</span>
+                </div>
+                <div class="legend-item" vid="58">
+                    <span class="legend-icon down" vid="59">▼</span>
+                    <span vid="60">Reduced<br vid="61">Anxiety</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="chart-container" vid="62">
+            <div class="chart-row r100" vid="63">
+                <div class="y-axis-label" vid="64">100%</div>
+                <div class="chart-line" vid="65">
+                    <span class="marker up" vid="66">▲</span>
+                </div>
+            </div>
+            <div class="chart-row r75" vid="67">
+                <div class="y-axis-label" vid="68">75%</div>
+                <div class="chart-line" vid="69">
+                    <span class="marker up" vid="70">▲</span>
+                    <span class="marker up" vid="71">▲</span>
+                </div>
+            </div>
+            <div class="chart-row r50" vid="72">
+                <div class="y-axis-label" vid="73">50%</div>
+                <div class="chart-line" vid="74">
+                    <span class="marker up" vid="75">▲</span>
+                    <span class="marker up" vid="76">▲</span>
+                    <span class="marker down" vid="77">▼</span>
+                    <span class="marker down" vid="78">▼</span>
+                </div>
+            </div>
+            <div class="chart-row r25" vid="79">
+                <div class="y-axis-label" vid="80">25%</div>
+                <div class="chart-line" vid="81">
+                    <span class="marker down" vid="82">▼</span>
+                    <span class="marker down" vid="83">▼</span>
+                    <span class="marker down" vid="84">▼</span>
+                </div>
+            </div>
+            <div class="chart-row" vid="85">
+                <div class="y-axis-label" vid="86">0%</div>
+                <div class="chart-line" vid="87"></div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+
+</body></html>

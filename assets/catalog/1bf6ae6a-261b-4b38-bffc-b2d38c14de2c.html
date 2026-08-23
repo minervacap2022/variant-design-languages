@@ -1,0 +1,339 @@
+<html lang="zh-CN" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Workout Detail - Morning Run</title>
+    <style vid="5">
+        :root {
+            --bg-color: #000000;
+            --text-primary: #FFFFFF;
+            --text-secondary: #888888;
+            --border-color: #333333;
+            --accent-color: #FFFFFF;
+            --surface-hover: #111111;
+            
+            --spacing-xs: 4px;
+            --spacing-s: 8px;
+            --spacing-m: 16px;
+            --spacing-l: 24px;
+            --spacing-xl: 32px;
+            
+            --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'Space Mono', 'Roboto Mono', monospace;
+            
+            --radius-pill: 999px;
+            --radius-s: 12px;
+            
+            --stroke-width: 1px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .device-wrapper {
+            width: 100%;
+            max-width: 400px;
+            height: 867px;
+            background-color: var(--bg-color);
+            padding: var(--spacing-m);
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-l);
+            position: relative;
+            overflow-y: auto;
+            border-radius: 20px;
+        }
+
+        .text-hero {
+            font-size: 48px;
+            font-weight: 300;
+            line-height: 1;
+            letter-spacing: -1px;
+        }
+
+        .text-label {
+            font-family: var(--font-main);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .text-mono {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .text-value {
+            font-size: 18px;
+            font-weight: 400;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: var(--spacing-s);
+        }
+
+        .back-btn {
+            border: var(--stroke-width) solid var(--text-primary);
+            border-radius: var(--radius-pill);
+            padding: 6px 14px;
+            font-size: 11px;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .icon-btn {
+            width: 32px;
+            height: 32px;
+            border: var(--stroke-width) solid var(--border-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: none;
+            color: white;
+        }
+
+        .workout-summary {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xs);
+        }
+
+        .main-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-m);
+            margin-top: var(--spacing-m);
+        }
+
+        .graph-section {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-m);
+            border-top: var(--stroke-width) solid var(--border-color);
+            padding-top: var(--spacing-m);
+        }
+
+        .waveform-container {
+            width: 100%;
+            height: 120px;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            gap: 2px;
+        }
+
+        .bar {
+            flex: 1;
+            background: #222;
+            border-radius: 1px;
+            transition: background 0.3s;
+        }
+
+        .bar.active {
+            background: #FFFFFF;
+        }
+
+        .elevation-map {
+            width: 100%;
+            height: 140px;
+            background: #0a0a0a;
+            border: var(--stroke-width) solid var(--border-color);
+            border-radius: var(--radius-s);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .map-svg {
+            width: 100%;
+            height: 100%;
+            stroke: #444;
+            stroke-width: 1;
+            fill: none;
+        }
+
+        .splits-table {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 40px;
+        }
+
+        .split-row {
+            display: grid;
+            grid-template-columns: 40px 1fr 1fr;
+            padding: 12px 0;
+            border-top: var(--stroke-width) solid var(--border-color);
+            align-items: center;
+        }
+
+        .split-num {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .split-pace {
+            font-size: 14px;
+        }
+
+        .split-hr {
+            text-align: right;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .tech-marker {
+            font-family: var(--font-mono);
+            font-size: 9px;
+            color: #333;
+            position: absolute;
+        }
+        .tm-tr { top: 10px; right: 10px; }
+
+        ::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body vid="6">
+
+    <div class="device-wrapper" vid="7">
+        <header vid="8">
+            <div class="back-btn" vid="9">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" vid="10">
+                    <polyline points="15 18 9 12 15 6" vid="11"></polyline>
+                </svg>
+                <span vid="12">返回</span>
+            </div>
+            <div class="icon-btn" vid="13">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" vid="14">
+                    <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" vid="15"></path>
+                    <polyline points="16 6 12 2 8 6" vid="16"></polyline>
+                    <line x1="12" y1="2" x2="12" y2="15" vid="17"></line>
+                </svg>
+            </div>
+        </header>
+
+        <section class="workout-summary" vid="18">
+            <span class="tech-marker tm-tr" vid="19">WKT_LOG_2109</span>
+            <div class="text-label" vid="20">10月27日 • 06:30 AM</div>
+            <div class="text-hero" vid="21">5.20<span style="font-size: 18px; margin-left: 4px;" vid="22">KM</span></div>
+            <div class="text-label" style="margin-top: 4px" vid="23">晨间跑步 — 森林公园路线</div>
+        </section>
+
+        <section class="main-stats" vid="24">
+            <div class="stat-card" vid="25">
+                <div class="text-label" vid="26">AVG PACE • 平均配速</div>
+                <div class="text-value" vid="27">5'12"<span style="font-size: 12px; color: #888" vid="28"> /KM</span></div>
+            </div>
+            <div class="stat-card" vid="29">
+                <div class="text-label" vid="30">DURATION • 用时</div>
+                <div class="text-value" vid="31">27:04<span style="font-size: 12px; color: #888" vid="32"> MIN</span></div>
+            </div>
+            <div class="stat-card" vid="33">
+                <div class="text-label" vid="34">ELEVATION • 爬升</div>
+                <div class="text-value" vid="35">42<span style="font-size: 12px; color: #888" vid="36"> M</span></div>
+            </div>
+            <div class="stat-card" vid="37">
+                <div class="text-label" vid="38">CALORIES • 消耗</div>
+                <div class="text-value" vid="39">420<span style="font-size: 12px; color: #888" vid="40"> KCAL</span></div>
+            </div>
+        </section>
+
+        <section class="graph-section" vid="41">
+            <div class="text-label" vid="42">HEART RATE ZONES • 心率区间</div>
+            <div class="waveform-container" vid="43">
+                <div class="bar" style="height: 30%" vid="44"></div>
+                <div class="bar" style="height: 45%" vid="45"></div>
+                <div class="bar active" style="height: 65%" vid="46"></div>
+                <div class="bar active" style="height: 80%" vid="47"></div>
+                <div class="bar active" style="height: 95%" vid="48"></div>
+                <div class="bar active" style="height: 85%" vid="49"></div>
+                <div class="bar active" style="height: 75%" vid="50"></div>
+                <div class="bar active" style="height: 90%" vid="51"></div>
+                <div class="bar active" style="height: 60%" vid="52"></div>
+                <div class="bar active" style="height: 70%" vid="53"></div>
+                <div class="bar active" style="height: 85%" vid="54"></div>
+                <div class="bar active" style="height: 75%" vid="55"></div>
+                <div class="bar active" style="height: 65%" vid="56"></div>
+                <div class="bar" style="height: 40%" vid="57"></div>
+                <div class="bar" style="height: 25%" vid="58"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between;" vid="59">
+                <span class="text-mono" vid="60">110 BPM</span>
+                <span class="text-mono" vid="61">AVG 154 BPM</span>
+                <span class="text-mono" vid="62">MAX 172</span>
+            </div>
+        </section>
+
+        <section class="graph-section" vid="63">
+            <div class="text-label" vid="64">ROUTE &amp; ELEVATION • 路线与海拔</div>
+            <div class="elevation-map" vid="65">
+                <svg class="map-svg" viewBox="0 0 300 100" vid="66">
+                    <path d="M0,80 Q50,70 100,50 T200,30 T300,60" stroke="#FFFFFF" stroke-width="1.5" vid="67"></path>
+                    <path d="M0,100 L0,80 Q50,70 100,50 T200,30 T300,60 L300,100 Z" fill="rgba(255,255,255,0.05)" vid="68"></path>
+                </svg>
+                <div style="position: absolute; bottom: 10px; right: 10px;" class="text-mono" vid="69">MAP DATA OPS_01</div>
+            </div>
+        </section>
+
+        <section class="workout-section" vid="70">
+            <div class="text-label" vid="71">SPLITS • 分段</div>
+            <div class="splits-table" vid="72">
+                <div class="split-row" vid="73">
+                    <span class="split-num" vid="74">1</span>
+                    <span class="split-pace" vid="75">5'22"</span>
+                    <span class="split-hr" vid="76">138 BPM</span>
+                </div>
+                <div class="split-row" vid="77">
+                    <span class="split-num" vid="78">2</span>
+                    <span class="split-pace" vid="79">5'10"</span>
+                    <span class="split-hr" vid="80">145 BPM</span>
+                </div>
+                <div class="split-row" vid="81">
+                    <span class="split-num" vid="82">3</span>
+                    <span class="split-pace" vid="83">5'08"</span>
+                    <span class="split-hr" vid="84">158 BPM</span>
+                </div>
+                <div class="split-row" vid="85">
+                    <span class="split-num" vid="86">4</span>
+                    <span class="split-pace" vid="87">5'05"</span>
+                    <span class="split-hr" vid="88">164 BPM</span>
+                </div>
+                <div class="split-row" vid="89">
+                    <span class="split-num" vid="90">5</span>
+                    <span class="split-pace" vid="91">5'15"</span>
+                    <span class="split-hr" vid="92">161 BPM</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+</body></html>

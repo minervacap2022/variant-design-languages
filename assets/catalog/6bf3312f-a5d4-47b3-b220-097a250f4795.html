@@ -1,0 +1,200 @@
+<html vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    
+    <style vid="5">
+        @font-face {
+            font-family: 'MonoFont';
+            src: url('https://fonts.cdnfonts.com/css/ibm-plex-mono') format('woff2');
+        }
+        
+        body {
+            font-family: 'MonoFont', monospace;
+            letter-spacing: 0.05em;
+        }
+        
+        .grid-container {
+            display: grid;
+            grid-template-rows: auto;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 1px;
+        }
+        
+        .diagonal-line {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+        }
+        
+        .diagonal-line::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            height: 1px;
+            width: 141.4%; /* 100% * sqrt(2) */
+            background-color: #000;
+            transform: rotate(45deg);
+            transform-origin: bottom right;
+        }
+    </style>
+
+  <style type="text/css">
+/*! tailwindcss v4.1.11 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-rotate-x:initial;--tw-rotate-y:initial;--tw-rotate-z:initial;--tw-skew-x:initial;--tw-skew-y:initial;--tw-border-style:solid;--tw-tracking:initial}}}@layer theme{:root,:host{--font-sans:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--color-red-500:oklch(63.7% .237 25.331);--color-gray-800:oklch(27.8% .033 256.848);--color-black:#000;--spacing:.25rem;--container-md:28rem;--text-xl:1.25rem;--text-xl--line-height:calc(1.75/1.25);--text-2xl:1.5rem;--text-2xl--line-height:calc(2/1.5);--tracking-wider:.05em;--radius-lg:.5rem;--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring{outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab,currentcolor 50%,transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.relative{position:relative}.col-span-2{grid-column:span 2/span 2}.mx-auto{margin-inline:auto}.mb-4{margin-bottom:calc(var(--spacing)*4)}.flex{display:flex}.min-h-screen{min-height:100vh}.max-w-md{max-width:var(--container-md)}.transform{transform:var(--tw-rotate-x,)var(--tw-rotate-y,)var(--tw-rotate-z,)var(--tw-skew-x,)var(--tw-skew-y,)}.items-center{align-items:center}.justify-between{justify-content:space-between}.overflow-hidden{overflow:hidden}.rounded-lg{border-radius:var(--radius-lg)}.border{border-style:var(--tw-border-style);border-width:1px}.border-t{border-top-style:var(--tw-border-style);border-top-width:1px}.border-r{border-right-style:var(--tw-border-style);border-right-width:1px}.border-b{border-bottom-style:var(--tw-border-style);border-bottom-width:1px}.border-black{border-color:var(--color-black)}.bg-gray-800{background-color:var(--color-gray-800)}.bg-red-500{background-color:var(--color-red-500)}.p-3{padding:calc(var(--spacing)*3)}.p-4{padding:calc(var(--spacing)*4)}.text-2xl{font-size:var(--text-2xl);line-height:var(--tw-leading,var(--text-2xl--line-height))}.text-xl{font-size:var(--text-xl);line-height:var(--tw-leading,var(--text-xl--line-height))}.tracking-wider{--tw-tracking:var(--tracking-wider);letter-spacing:var(--tracking-wider)}.text-black{color:var(--color-black)}.uppercase{text-transform:uppercase}}@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-tracking{syntax:"*";inherits:false}
+  </style></head>
+<body class="bg-gray-800 text-black min-h-screen p-4" vid="6">
+    <div class="max-w-md mx-auto" vid="7">
+        <!-- Main Container -->
+        <div class="rounded-lg overflow-hidden border border-black mb-4" vid="8">
+            <!-- App Title -->
+            <div class="bg-red-500 p-3 border-b border-black" vid="9">
+                <h1 class="text-2xl uppercase tracking-wider" vid="10">TEMPEST</h1>
+            </div>
+            
+            <!-- App Subtitle -->
+            <div class="bg-red-500 p-3 border-b border-black" vid="11">
+                <h2 class="text-xl uppercase tracking-wider" vid="12">WEATHER™</h2>
+            </div>
+        </div>
+        
+        <!-- Current Weather -->
+        <div class="rounded-lg overflow-hidden border border-black mb-4" vid="13">
+            <div class="bg-red-500 p-3 border-b border-black" vid="14">
+                <div class="flex justify-between items-center" vid="15">
+                    <span class="uppercase tracking-wider" vid="16">CURRENT &gt;&gt; LOCATION DATA &gt;&gt; NOW</span>
+                </div>
+            </div>
+            
+            <div class="grid-container" vid="17">
+                <div class="bg-red-500 p-3 border-r border-black" vid="18">
+                    <div class="uppercase tracking-wider" vid="19">LOCATION™</div>
+                </div>
+                <div class="bg-red-500 p-3 border-r border-black col-span-2 relative" vid="20">
+                    <div class="uppercase tracking-wider" vid="21">SAN FRANCISCO, CA</div>
+                    <div class="diagonal-line" vid="22"></div>
+                </div>
+            </div>
+            
+            <div class="grid-container" vid="23">
+                <div class="bg-red-500 p-3 border-r border-t border-black" vid="24">
+                    <div class="uppercase tracking-wider" vid="25">TEMPERATURE</div>
+                </div>
+                <div class="bg-red-500 p-3 border-t border-black col-span-2" vid="26">
+                    <div class="uppercase tracking-wider" vid="27">22°C / 72°F</div>
+                </div>
+            </div>
+            
+            <div class="grid-container" vid="28">
+                <div class="bg-red-500 p-3 border-r border-t border-black" vid="29">
+                    <div class="uppercase tracking-wider" vid="30">CONDITION</div>
+                </div>
+                <div class="bg-red-500 p-3 border-t border-black col-span-2" vid="31">
+                    <div class="uppercase tracking-wider" vid="32">PARTLY CLOUDY</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Forecast -->
+        <div class="rounded-lg overflow-hidden border border-black mb-4" vid="33">
+            <div class="bg-red-500 p-3 border-b border-black" vid="34">
+                <div class="uppercase tracking-wider" vid="35">FORECAST &gt;&gt; 5-DAY OUTLOOK &gt;&gt; DAILY</div>
+            </div>
+            
+            <div class="grid-container" vid="36">
+                <div class="bg-red-500 p-3 border-r border-b border-black" vid="37">
+                    <div class="uppercase tracking-wider" vid="38">MON</div>
+                </div>
+                <div class="bg-red-500 p-3 border-r border-b border-black" vid="39">
+                    <div class="uppercase tracking-wider" vid="40">23°C</div>
+                </div>
+                <div class="bg-red-500 p-3 border-b border-black" vid="41">
+                    <div class="uppercase tracking-wider" vid="42">SUNNY</div>
+                </div>
+            </div>
+            
+            <div class="grid-container" vid="43">
+                <div class="bg-red-500 p-3 border-r border-b border-black" vid="44">
+                    <div class="uppercase tracking-wider" vid="45">TUE</div>
+                </div>
+                <div class="bg-red-500 p-3 border-r border-b border-black" vid="46">
+                    <div class="uppercase tracking-wider" vid="47">21°C</div>
+                </div>
+                <div class="bg-red-500 p-3 border-b border-black" vid="48">
+                    <div class="uppercase tracking-wider" vid="49">CLOUDY</div>
+                </div>
+            </div>
+            
+            <div class="grid-container" vid="50">
+                <div class="bg-red-500 p-3 border-r border-b border-black" vid="51">
+                    <div class="uppercase tracking-wider" vid="52">WED</div>
+                </div>
+                <div class="bg-red-500 p-3 border-r border-b border-black" vid="53">
+                    <div class="uppercase tracking-wider" vid="54">20°C</div>
+                </div>
+                <div class="bg-red-500 p-3 border-b border-black" vid="55">
+                    <div class="uppercase tracking-wider" vid="56">RAIN</div>
+                </div>
+            </div>
+            
+            <div class="grid-container" vid="57">
+                <div class="bg-red-500 p-3 border-r border-b border-black" vid="58">
+                    <div class="uppercase tracking-wider" vid="59">THU</div>
+                </div>
+                <div class="bg-red-500 p-3 border-r border-b border-black" vid="60">
+                    <div class="uppercase tracking-wider" vid="61">19°C</div>
+                </div>
+                <div class="bg-red-500 p-3 border-b border-black" vid="62">
+                    <div class="uppercase tracking-wider" vid="63">RAIN</div>
+                </div>
+            </div>
+            
+            <div class="grid-container" vid="64">
+                <div class="bg-red-500 p-3 border-r border-black" vid="65">
+                    <div class="uppercase tracking-wider" vid="66">FRI</div>
+                </div>
+                <div class="bg-red-500 p-3 border-r border-black" vid="67">
+                    <div class="uppercase tracking-wider" vid="68">22°C</div>
+                </div>
+                <div class="bg-red-500 p-3" vid="69">
+                    <div class="uppercase tracking-wider" vid="70">CLEAR</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom Bar -->
+        <div class="rounded-lg overflow-hidden border border-black" vid="71">
+            <div class="grid-container" vid="72">
+                <div class="bg-red-500 p-3 border-r border-black" vid="73">
+                    <div class="uppercase tracking-wider" vid="74">MORE DATA →</div>
+                </div>
+                <div class="bg-red-500 p-3 border-r border-black relative" vid="75">
+                    <div class="uppercase tracking-wider" vid="76">REFRESH NOW</div>
+                </div>
+                <div class="bg-red-500 p-3 relative" vid="77">
+                    <div class="uppercase tracking-wider" vid="78">V1.0</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script vid="79">
+        // Simple script to update time
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', {
+                hour12: false,
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            document.getElementById('current-time').textContent = timeString;
+        }
+        
+        updateTime();
+        setInterval(updateTime, 60000);
+    </script>
+
+</body></html>

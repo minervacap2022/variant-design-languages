@@ -1,0 +1,248 @@
+<html lang="en" vid="0"><head vid="1">
+<meta charset="UTF-8" vid="2">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+<title vid="4">Liquid Glass Sphere</title>
+<style vid="5">
+    :root {
+        
+        --bg-color: #FAFAFD;
+        --glass-yellow: rgba(255, 230, 180, 0.7);
+        --glass-cyan: rgba(140, 205, 220, 0.6);
+        --glass-blue: rgba(86, 120, 160, 0.85);
+        --dispersion-pink: rgba(255, 170, 170, 0.8);
+        --dispersion-cyan: rgba(140, 205, 220, 0.5);
+        
+        --sphere-size: 380px;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        background-color: var(--bg-color);
+        background-image: radial-gradient(circle at 50% 0%, #FFFFFF 0%, #F0F0F5 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    
+    .scene {
+        position: relative;
+        width: var(--sphere-size);
+        height: var(--sphere-size);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        perspective: 1000px;
+    }
+
+    
+    .dispersion-shadow {
+        position: absolute;
+        bottom: -80px;
+        width: 240px;
+        height: 30px;
+        border-radius: 50%;
+        background: linear-gradient(90deg, 
+            rgba(255,255,255,0) 0%, 
+            var(--dispersion-cyan) 20%, 
+            var(--dispersion-pink) 50%, 
+            var(--glass-yellow) 80%, 
+            rgba(255,255,255,0) 100%
+        );
+        filter: blur(12px);
+        opacity: 0.9;
+        animation: shadow-pulse 6s ease-in-out infinite;
+        transform-origin: center;
+        z-index: 1;
+    }
+
+    
+    .sphere-container {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        animation: float 6s ease-in-out infinite;
+        z-index: 2;
+        transform-style: preserve-3d;
+    }
+
+    
+    .sphere {
+        position: absolute;
+        inset: 0;
+        
+        border-radius: 49% 51% 50% 50% / 50% 50% 49% 51%;
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        overflow: hidden;
+        
+        
+        box-shadow: 
+            
+            inset 0 4px 6px rgba(255, 255, 255, 0.9),
+            
+            inset 0 -20px 60px rgba(86, 120, 160, 0.5),
+            
+            inset -20px 0 50px rgba(140, 205, 220, 0.3),
+            inset 20px 0 50px rgba(255, 230, 180, 0.2),
+            
+            0 15px 35px rgba(0, 0, 0, 0.03);
+            
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        transition: border-radius 2s ease;
+    }
+
+    
+    .chromatic-layer {
+        position: absolute;
+        inset: -30%; 
+        border-radius: 50%;
+        background: radial-gradient(
+            circle at 50% 30%,
+            var(--glass-yellow) 10%,
+            var(--glass-cyan) 45%,
+            var(--glass-blue) 80%
+        );
+        filter: blur(15px);
+        opacity: 0.85;
+        mix-blend-mode: multiply;
+        transition: transform 0.1s linear;
+        pointer-events: none;
+    }
+
+    
+    .scratch-layer {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cg stroke='%23ffffff' stroke-linecap='round'%3E%3Cpath d='M40 80l30 5M120 40l-20 60M300 90l40-10M250 150l70 20M80 200l-40 30M150 250l60-15M280 280l-50 40M350 220l15 40M90 320l50-10M200 350l-20 30' stroke-width='0.5' opacity='0.7'/%3E%3Cpath d='M60 120l50-30M180 80l20 70M320 160l-60-20M220 220l40 50M100 260l-30-40M160 310l40-20M290 340l50-60' stroke-width='0.3' opacity='0.5'/%3E%3Cpath d='M10 40l80 80M380 60l-120 100M20 360l100-120M390 380l-140-80' stroke-width='0.2' opacity='0.3'/%3E%3Cpath d='M150 150l30 10M170 140l-10 30M240 180l20-10M250 160l-10 40' stroke-width='1' opacity='0.9'/%3E%3C/g%3E%3C/svg%3E");
+        background-size: cover;
+        background-position: center;
+        mix-blend-mode: overlay;
+        opacity: 0.8;
+        pointer-events: none;
+        transition: transform 0.1s linear;
+    }
+
+    
+    .specular {
+        position: absolute;
+        top: 5%;
+        left: 15%;
+        width: 70%;
+        height: 30%;
+        border-radius: 50%;
+        background: radial-gradient(ellipse at center, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 60%);
+        filter: blur(4px);
+        transform: rotate(-15deg);
+        pointer-events: none;
+        transition: transform 0.1s linear;
+    }
+
+    
+    .reflection {
+        position: absolute;
+        bottom: -10%;
+        left: -10%;
+        width: 120%;
+        height: 60%;
+        border-radius: 50%;
+        background: radial-gradient(ellipse at bottom, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 70%);
+        filter: blur(8px);
+        pointer-events: none;
+    }
+
+    
+    @keyframes float {
+        0%, 100% {
+            transform: translateY(0) rotateX(0deg) rotateY(0deg);
+        }
+        25% {
+            transform: translateY(-15px) rotateX(2deg) rotateY(-2deg);
+        }
+        50% {
+            transform: translateY(-25px) rotateX(0deg) rotateY(0deg);
+        }
+        75% {
+            transform: translateY(-15px) rotateX(-2deg) rotateY(2deg);
+        }
+    }
+
+    @keyframes shadow-pulse {
+        0%, 100% {
+            transform: scale(1);
+            opacity: 0.9;
+        }
+        50% {
+            transform: scale(0.85);
+            opacity: 0.6;
+        }
+    }
+
+</style>
+</head>
+<body vid="6">
+
+<div class="scene" id="scene" vid="7">
+    <div class="dispersion-shadow" vid="8"></div>
+    <div class="sphere-container" id="container" vid="9">
+        <div class="sphere" id="sphere" vid="10">
+            <div class="chromatic-layer" id="chromatic" vid="11"></div>
+            <div class="scratch-layer" id="scratches" vid="12"></div>
+            <div class="reflection" vid="13"></div>
+            <div class="specular" id="specular" vid="14"></div>
+        </div>
+    </div>
+</div>
+
+<script vid="15">
+    const scene = document.getElementById('scene');
+    const chromatic = document.getElementById('chromatic');
+    const scratches = document.getElementById('scratches');
+    const specular = document.getElementById('specular');
+    const sphere = document.getElementById('sphere');
+
+    
+    document.addEventListener('mousemove', (e) => {
+        const xAxis = (window.innerWidth / 2 - e.pageX) / 20;
+        const yAxis = (window.innerHeight / 2 - e.pageY) / 20;
+
+        
+        chromatic.style.transform = `translate(${xAxis}px, ${yAxis}px)`;
+        
+        
+        scratches.style.transform = `translate(${xAxis * -0.2}px, ${yAxis * -0.2}px)`;
+        
+        
+        specular.style.transform = `translate(${xAxis * -0.5}px, ${yAxis * -0.5}px) rotate(-15deg)`;
+
+        
+        const distortX = 50 + (xAxis * 0.1);
+        const distortY = 50 + (yAxis * 0.1);
+        const invDistortX = 100 - distortX;
+        const invDistortY = 100 - distortY;
+        
+        sphere.style.borderRadius = `${distortX}% ${invDistortX}% ${distortY}% ${invDistortY}% / ${invDistortX}% ${distortX}% ${invDistortY}% ${distortY}%`;
+    });
+
+    
+    document.addEventListener('mouseleave', () => {
+        chromatic.style.transform = `translate(0px, 0px)`;
+        scratches.style.transform = `translate(0px, 0px)`;
+        specular.style.transform = `translate(0px, 0px) rotate(-15deg)`;
+        sphere.style.borderRadius = `49% 51% 50% 50% / 50% 50% 49% 51%`;
+    });
+</script>
+
+
+</body></html>

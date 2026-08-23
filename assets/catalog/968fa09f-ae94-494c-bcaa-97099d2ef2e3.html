@@ -1,0 +1,586 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Mosaic — Structured Datasets</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Newsreader:opsz,wght@6..72,200;6..72,400;6..72,500&amp;display=swap" rel="stylesheet" vid="7">
+    
+    
+
+    <style vid="8">
+        :root {
+            
+            --color-sky: #175C88;      
+            --color-coral: #CE5A48;    
+            --color-forest: #10362A;   
+            --color-paper: #F1EADD;    
+            --color-ink: #2B3B48;      
+            --color-sand: #D5C4A1;     
+            
+            --line-ink: rgba(43, 59, 72, 0.2);
+            --line-paper: rgba(241, 234, 221, 0.25);
+
+            --font-serif: 'Newsreader', 'Times New Roman', serif;
+            --font-sans: 'Inter', -apple-system, sans-serif;
+            
+            --space-xs: 0.5rem;
+            --space-sm: 1rem;
+            --space-md: 2.5rem;
+            --space-lg: 5rem;
+            --space-xl: 12vh;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            background-color: var(--color-paper);
+            color: var(--color-ink);
+            font-family: var(--font-sans);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background: var(--color-coral);
+            color: var(--color-paper);
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: opacity 0.2s ease;
+        }
+
+        a:hover {
+            opacity: 0.6;
+        }
+
+        
+        .announcement {
+            background-color: var(--color-ink);
+            color: var(--color-paper);
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            text-align: center;
+            padding: var(--space-xs) var(--space-sm);
+            font-weight: 500;
+        }
+
+        
+        .hero-environment {
+            background-color: var(--color-sky);
+            color: var(--color-paper);
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        
+        .cloud-line {
+            position: absolute;
+            height: 1px;
+            background-color: var(--line-paper);
+            left: 0;
+            right: 0;
+            z-index: 1;
+        }
+        .cloud-line:nth-child(1) { top: 25%; right: 20%; }
+        .cloud-line:nth-child(2) { top: 40%; left: 10%; right: 40%; }
+        .cloud-line:nth-child(3) { top: 55%; left: 30%; right: 10%; }
+        .cloud-line:nth-child(4) { top: 75%; left: 5%; right: 60%; }
+
+        
+        .fuji-mass {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 65vw;
+            height: 80vh;
+            background-color: var(--color-coral);
+            border-top-left-radius: 100%; 
+            z-index: 2;
+            transform-origin: bottom right;
+        }
+
+        
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-sm) var(--space-md);
+            border-bottom: 1px solid var(--line-paper);
+            backdrop-filter: blur(4px);
+        }
+
+        .nav-brand {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--space-md);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 500;
+        }
+
+        .btn {
+            background-color: var(--color-paper);
+            color: var(--color-sky);
+            padding: 8px 16px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn:hover {
+            background-color: var(--color-coral);
+            color: var(--color-paper);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--color-paper);
+            border: 1px solid var(--color-paper);
+        }
+        .btn-outline:hover {
+            background: var(--color-paper);
+            color: var(--color-sky);
+        }
+
+        
+        .hero-content {
+            position: relative;
+            z-index: 5; 
+            padding: var(--space-xl) var(--space-md);
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            max-width: 75vw;
+            pointer-events: none; 
+        }
+        
+        .hero-content > * {
+            pointer-events: auto; 
+        }
+
+        .hero-label {
+            display: inline-flex;
+            border: 1px solid var(--line-paper);
+            padding: 4px 12px;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: var(--space-md);
+            align-self: flex-start;
+        }
+
+        .hero-headline {
+            font-family: var(--font-serif);
+            font-size: clamp(4rem, 8vw, 9rem);
+            line-height: 0.95;
+            font-weight: 400;
+            letter-spacing: -0.03em;
+            margin-bottom: var(--space-sm);
+            
+            color: var(--color-paper);
+            text-shadow: 0 4px 24px rgba(23, 92, 136, 0.2); 
+        }
+
+        .hero-subtext {
+            font-size: 1rem;
+            max-width: 32ch;
+            line-height: 1.6;
+            opacity: 0.9;
+            margin-bottom: var(--space-md);
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: var(--space-sm);
+        }
+
+        
+        .logos {
+            background-color: var(--color-paper);
+            border-bottom: 1px solid var(--line-ink);
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+        }
+
+        .logo-cell {
+            padding: var(--space-md) var(--space-sm);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-right: 1px solid var(--line-ink);
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            color: var(--color-ink);
+            opacity: 0.6;
+            letter-spacing: -0.01em;
+        }
+        .logo-cell:last-child {
+            border-right: none;
+        }
+
+        
+        .testimonials {
+            background-color: var(--color-paper);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-bottom: 1px solid var(--line-ink);
+        }
+
+        .test-cell {
+            padding: var(--space-lg) var(--space-md);
+            border-right: 1px solid var(--line-ink);
+            border-bottom: 1px solid var(--line-ink);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .test-cell:nth-child(2n) {
+            border-right: none;
+        }
+        .test-cell:nth-child(n+3) {
+            border-bottom: none;
+        }
+
+        .test-quote {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: var(--space-md);
+            color: var(--color-ink);
+        }
+
+        .test-author {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+        }
+        .test-company {
+            color: var(--color-coral);
+            font-weight: 400;
+        }
+
+        
+        .blog-section {
+            background-color: var(--color-sand);
+            padding: var(--space-lg) var(--space-md);
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: 3rem;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            margin-bottom: var(--space-lg);
+            color: var(--color-ink);
+        }
+
+        .blog-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .blog-table th {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 500;
+            padding-bottom: var(--space-sm);
+            border-bottom: 1px solid var(--color-ink);
+            color: var(--color-ink);
+            opacity: 0.7;
+        }
+
+        .blog-table td {
+            padding: var(--space-md) 0;
+            border-bottom: 1px solid var(--line-ink);
+            transition: all 0.2s ease;
+        }
+
+        .blog-table tr:hover td {
+            color: var(--color-coral);
+            padding-left: 8px; 
+        }
+
+        .blog-date {
+            width: 15%;
+            font-size: 0.8rem;
+        }
+        .blog-cat {
+            width: 20%;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .blog-title {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        
+        .footer {
+            background-color: var(--color-forest);
+            color: var(--color-sand);
+            padding: var(--space-lg) var(--space-md) var(--space-md);
+            border-top: 1px solid var(--color-ink);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: var(--space-md);
+            margin-bottom: var(--space-lg);
+        }
+
+        .footer-brand {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            margin-bottom: var(--space-sm);
+            color: var(--color-paper);
+        }
+
+        .footer-desc {
+            font-size: 0.8rem;
+            max-width: 30ch;
+            opacity: 0.8;
+            line-height: 1.5;
+        }
+
+        .footer-col-title {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--color-paper);
+            margin-bottom: var(--space-sm);
+            font-weight: 600;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .footer-links li {
+            font-size: 0.8rem;
+            opacity: 0.8;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: var(--space-md);
+            border-top: 1px solid rgba(213, 196, 161, 0.2);
+            font-size: 0.7rem;
+            opacity: 0.6;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        
+        @media (max-width: 1024px) {
+            .hero-headline { font-size: 10vw; }
+            .fuji-mass { width: 80vw; height: 70vh; }
+            .logos { grid-template-columns: repeat(3, 1fr); }
+            .logo-cell:nth-child(3n) { border-right: none; }
+            .logo-cell:nth-child(-n+3) { border-bottom: 1px solid var(--line-ink); }
+            .logo-cell:nth-child(3) { border-right: none; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-content { max-width: 100%; padding: var(--space-lg) var(--space-sm); }
+            .fuji-mass { width: 100vw; height: 60vh; border-top-left-radius: 80vw; }
+            .testimonials { grid-template-columns: 1fr; }
+            .test-cell { border-right: none; border-bottom: 1px solid var(--line-ink); }
+            .blog-table, .blog-table tbody, .blog-table tr, .blog-table td, .blog-table th { display: block; }
+            .blog-table tr { border-bottom: 1px solid var(--line-ink); padding: var(--space-md) 0; }
+            .blog-table td { border: none; padding: 4px 0; width: 100%; }
+            .blog-table th { display: none; }
+            .blog-title { margin-top: 8px; }
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: var(--space-lg); }
+            .footer-brand-col { grid-column: 1 / -1; }
+        }
+    </style>
+</head>
+<body vid="9">
+
+    <div class="announcement" vid="10">
+        Mosaic Model 2.0 is now available in early preview
+    </div>
+
+    <div class="hero-environment" vid="11">
+        
+        <div class="cloud-line" vid="12"></div>
+        <div class="cloud-line" vid="13"></div>
+        <div class="cloud-line" vid="14"></div>
+        <div class="cloud-line" vid="15"></div>
+
+        
+        <div class="fuji-mass" vid="16"></div>
+
+        <nav vid="17">
+            <a href="#" class="nav-brand" vid="18">Mosaic</a>
+            <div class="nav-links" vid="19">
+                <a href="#" vid="20">Datasets</a>
+                <a href="#" vid="21">Platform</a>
+                <a href="#" vid="22">Research</a>
+                <a href="#" vid="23">Company</a>
+            </div>
+            <button class="btn btn-outline" vid="24">Start Building</button>
+        </nav>
+
+        <header class="hero-content" vid="25">
+            <div class="hero-label" vid="26">High-fidelity structure</div>
+            <h1 class="hero-headline" vid="27">Truth,<br vid="28">extracted.</h1>
+            <p class="hero-subtext" vid="29">We build perfectly structured, verifiable datasets for the world's most capable AI agents and human analysts. Pure signal from infinite noise.</p>
+            <div class="hero-cta" vid="30">
+                <button class="btn" vid="31">Explore Datasets</button>
+            </div>
+        </header>
+    </div>
+
+    <section class="logos" vid="32">
+        <div class="logo-cell" vid="33">Stripe</div>
+        <div class="logo-cell" vid="34">OpenAI</div>
+        <div class="logo-cell" vid="35">Linear</div>
+        <div class="logo-cell" vid="36">Figma</div>
+        <div class="logo-cell" vid="37">Vercel</div>
+        <div class="logo-cell" vid="38">Notion</div>
+    </section>
+
+    <section class="testimonials" vid="39">
+        <div class="test-cell" vid="40">
+            <h3 class="test-quote" vid="41">"Mosaic eliminated months of manual data cleaning. Their structures are flawless."</h3>
+            <div vid="42">
+                <span class="test-author" vid="43">Sarah Jenks</span> — <span class="test-company" vid="44">OpenAI</span>
+            </div>
+        </div>
+        <div class="test-cell" vid="45">
+            <h3 class="test-quote" vid="46">"The financial models our agents produce are only as good as the inputs. Mosaic provides the gold standard."</h3>
+            <div vid="47">
+                <span class="test-author" vid="48">David Chen</span> — <span class="test-company" vid="49">Stripe</span>
+            </div>
+        </div>
+        <div class="test-cell" vid="50">
+            <h3 class="test-quote" vid="51">"Unprecedented precision. We point our pipeline at their endpoint and it just works."</h3>
+            <div vid="52">
+                <span class="test-author" vid="53">Elena Rostova</span> — <span class="test-company" vid="54">Linear</span>
+            </div>
+        </div>
+        <div class="test-cell" vid="55">
+            <h3 class="test-quote" vid="56">"They treat data engineering as a craft. It shows in every JSON response."</h3>
+            <div vid="57">
+                <span class="test-author" vid="58">Marcus Webb</span> — <span class="test-company" vid="59">Vercel</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="blog-section" vid="60">
+        <h2 class="section-title" vid="61">Research &amp; Updates</h2>
+        <table class="blog-table" vid="62">
+            <thead vid="63">
+                <tr vid="64">
+                    <th class="blog-date" vid="65">Date</th>
+                    <th class="blog-cat" vid="66">Category</th>
+                    <th class="blog-title" vid="67">Publication</th>
+                </tr>
+            </thead>
+            <tbody vid="68">
+                <tr vid="69">
+                    <td class="blog-date" vid="70">Oct 12, 2023</td>
+                    <td class="blog-cat" vid="71">Research</td>
+                    <td class="blog-title" vid="72">The Tokenization of Real-World Event Streams</td>
+                </tr>
+                <tr vid="73">
+                    <td class="blog-date" vid="74">Sep 28, 2023</td>
+                    <td class="blog-cat" vid="75">Product</td>
+                    <td class="blog-title" vid="76">Introducing Dynamic Schema Versioning</td>
+                </tr>
+                <tr vid="77">
+                    <td class="blog-date" vid="78">Aug 14, 2023</td>
+                    <td class="blog-cat" vid="79">Engineering</td>
+                    <td class="blog-title" vid="80">How We Parse Inconsistent SEC Filings at Scale</td>
+                </tr>
+                <tr vid="81">
+                    <td class="blog-date" vid="82">Jul 02, 2023</td>
+                    <td class="blog-cat" vid="83">Case Study</td>
+                    <td class="blog-title" vid="84">Training LLMs on Mosaic Financial Arrays</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <footer class="footer" vid="85">
+        <div class="footer-grid" vid="86">
+            <div class="footer-brand-col" vid="87">
+                <div class="footer-brand" vid="88">Mosaic</div>
+                <p class="footer-desc" vid="89">Structured truth for human minds and machine logic. San Francisco, CA.</p>
+            </div>
+            <div vid="90">
+                <h4 class="footer-col-title" vid="91">Datasets</h4>
+                <ul class="footer-links" vid="92">
+                    <li vid="93"><a href="#" vid="94">Financial Markets</a></li>
+                    <li vid="95"><a href="#" vid="96">Geopolitical Events</a></li>
+                    <li vid="97"><a href="#" vid="98">Supply Chain</a></li>
+                    <li vid="99"><a href="#" vid="100">Custom Extraction</a></li>
+                </ul>
+            </div>
+            <div vid="101">
+                <h4 class="footer-col-title" vid="102">Company</h4>
+                <ul class="footer-links" vid="103">
+                    <li vid="104"><a href="#" vid="105">About Us</a></li>
+                    <li vid="106"><a href="#" vid="107">Careers</a></li>
+                    <li vid="108"><a href="#" vid="109">Research Blog</a></li>
+                    <li vid="110"><a href="#" vid="111">Contact</a></li>
+                </ul>
+            </div>
+            <div vid="112">
+                <h4 class="footer-col-title" vid="113">Social</h4>
+                <ul class="footer-links" vid="114">
+                    <li vid="115"><a href="#" vid="116">Twitter (X)</a></li>
+                    <li vid="117"><a href="#" vid="118">LinkedIn</a></li>
+                    <li vid="119"><a href="#" vid="120">GitHub</a></li>
+                    <li vid="121"><a href="#" vid="122">Hugging Face</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom" vid="123">
+            <span vid="124">© 2023 Mosaic Data Inc.</span>
+            <span vid="125">All systems nominal</span>
+        </div>
+    </footer>
+
+
+</body></html>

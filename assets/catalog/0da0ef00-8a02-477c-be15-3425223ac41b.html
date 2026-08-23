@@ -1,0 +1,357 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">April Origin - Indian Process Label</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&amp;family=Eczar:wght@400;500;600&amp;family=Gotu&amp;display=swap" rel="stylesheet" vid="7">
+    
+    <style vid="8">
+        :root {
+            --paper-base: #fdfbf7;
+            --paper-grain: #f4f1ea;
+            
+            
+            --dye-indigo: hsla(225, 40%, 45%, 0.85);
+            --dye-indigo-wash: hsla(225, 40%, 65%, 0.4);
+            --dye-madder: hsla(345, 35%, 55%, 0.7);
+            --dye-madder-wash: hsla(345, 45%, 75%, 0.3);
+            --dye-turmeric: hsla(45, 60%, 70%, 0.5);
+            --dye-charcoal: #2a2a2c;
+            
+            --spacing-unit: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #e6e2dd;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
+            overflow: hidden; 
+        }
+
+        
+        .label-container {
+            width: 380px;
+            height: 600px; 
+            background-color: var(--paper-base);
+            position: relative;
+            box-shadow: 
+                0 20px 40px -10px rgba(0,0,0,0.1),
+                0 0 0 1px rgba(0,0,0,0.02);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: calc(var(--spacing-unit) * 5);
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            cursor: pointer;
+        }
+
+        .label-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 30px 60px -15px rgba(0,0,0,0.15),
+                0 0 0 1px rgba(0,0,0,0.02);
+        }
+
+        
+        .paper-texture {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.6;
+            mix-blend-mode: multiply;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.5'/%3E%3C/svg%3E");
+        }
+
+        
+        .watercolor-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            
+            mix-blend-mode: multiply; 
+        }
+
+        
+        .ink-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        
+        .content-layer {
+            position: relative;
+            z-index: 10;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: center;
+        }
+
+        .brand-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            margin-top: 12px;
+        }
+
+        .brand-en {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 14px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--dye-charcoal);
+            font-weight: 600;
+            opacity: 0.8;
+        }
+
+        .brand-hi {
+            font-family: 'Gotu', sans-serif; 
+            font-size: 14px;
+            color: var(--dye-charcoal);
+            opacity: 0.6;
+            letter-spacing: 0.05em;
+        }
+
+        .product-title {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            pointer-events: none; 
+        }
+
+        .title-hi {
+            font-family: 'Eczar', serif; 
+            font-size: 42px;
+            font-weight: 600;
+            color: var(--dye-indigo);
+            line-height: 1.1;
+            margin-bottom: 8px;
+            
+            background: linear-gradient(45deg, var(--dye-indigo), #1a237e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: url(#ink-bleed); 
+        }
+
+        .title-en {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-style: italic;
+            color: var(--dye-charcoal);
+            font-weight: 400;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            border-top: 1px solid rgba(0,0,0,0.1);
+            padding-top: 24px;
+            margin-bottom: 12px;
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .meta-label {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: #888;
+        }
+
+        .meta-value {
+            font-family: 'Gotu', sans-serif;
+            font-size: 13px;
+            color: var(--dye-charcoal);
+            line-height: 1.4;
+        }
+
+        
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(2px, -3px) rotate(1deg); }
+            66% { transform: translate(-1px, 2px) rotate(-0.5deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+
+        @keyframes breathe {
+            0%, 100% { r: 40; opacity: 0.4; }
+            50% { r: 42; opacity: 0.5; }
+        }
+
+        .watercolor-blob {
+            animation: float 12s ease-in-out infinite;
+            transform-origin: center;
+        }
+
+        .watercolor-blob:nth-child(2) {
+            animation-delay: -4s;
+            animation-duration: 15s;
+        }
+        
+        .watercolor-blob:nth-child(3) {
+            animation-delay: -7s;
+            animation-duration: 18s;
+        }
+
+        
+        .batch-stamp {
+            position: absolute;
+            bottom: 80px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border: 1px solid var(--dye-madder);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 10px;
+            color: var(--dye-madder);
+            opacity: 0.7;
+            transform: rotate(-15deg);
+            mix-blend-mode: multiply;
+        }
+        
+        
+        .edge-mask {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border: 12px solid #e6e2dd;
+            z-index: 60;
+            pointer-events: none;
+            filter: url(#rough-edge);
+        }
+
+    </style>
+</head>
+<body vid="9">
+
+    
+    <svg style="position: absolute; width: 0; height: 0; overflow: hidden;" aria-hidden="true" vid="10">
+        <defs vid="11">
+            
+            
+            <filter id="watercolor" x="-50%" y="-50%" width="200%" height="200%" vid="12">
+                <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="5" result="noise" vid="13"></feTurbulence>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="15" xChannelSelector="R" yChannelSelector="G" vid="14"></feDisplacementMap>
+                <feGaussianBlur stdDeviation="0.5" vid="15"></feGaussianBlur>
+            </filter>
+
+            
+            
+            <filter id="ink-bleed" vid="16">
+                <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" result="noise" vid="17"></feTurbulence>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.5" vid="18"></feDisplacementMap>
+            </filter>
+
+            
+            <filter id="rough-edge" vid="19">
+                <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="5" result="noise" vid="20"></feTurbulence>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="10" vid="21"></feDisplacementMap>
+            </filter>
+        </defs>
+    </svg>
+
+    <div class="label-container" vid="22">
+        
+        
+        
+        <svg class="watercolor-layer" viewBox="0 0 300 500" preserveAspectRatio="xMidYMid slice" vid="23">
+            
+            <circle cx="150" cy="250" r="120" fill="var(--dye-turmeric)" filter="url(#watercolor)" opacity="0.3" class="watercolor-blob" vid="24"></circle>
+            
+            
+            
+            <path d="M150,350 C90,350 50,280 50,200 C50,120 120,80 150,80 C180,80 250,120 250,200 C250,280 210,350 150,350 Z" fill="var(--dye-indigo-wash)" filter="url(#watercolor)" opacity="0.4" class="watercolor-blob" vid="25"></path>
+            
+            <path d="M150,320 C110,320 80,250 80,200 C80,150 150,120 150,120 C150,120 220,150 220,200 C220,250 190,320 150,320 Z" fill="var(--dye-indigo)" filter="url(#watercolor)" opacity="0.2" class="watercolor-blob" vid="26"></path>
+
+            
+            <circle cx="120" cy="180" r="15" fill="var(--dye-madder)" filter="url(#watercolor)" opacity="0.5" vid="27"></circle>
+            <circle cx="180" cy="220" r="10" fill="var(--dye-madder)" filter="url(#watercolor)" opacity="0.4" vid="28"></circle>
+        </svg>
+
+        
+        
+        <svg class="ink-layer" viewBox="0 0 300 500" preserveAspectRatio="xMidYMid slice" vid="29">
+            
+            <path d="M150,450 C140,400 160,380 150,320" stroke="var(--dye-charcoal)" stroke-width="0.7" fill="none" opacity="0.6" filter="url(#ink-bleed)" vid="30"></path>
+            <path d="M150,320 C130,280 120,250 150,120" stroke="var(--dye-charcoal)" stroke-width="0.5" fill="none" opacity="0.4" stroke-dasharray="2,4" filter="url(#ink-bleed)" vid="31"></path>
+            
+            <path d="M80,200 Q70,150 150,120" stroke="var(--dye-charcoal)" stroke-width="0.5" fill="none" opacity="0.3" filter="url(#ink-bleed)" vid="32"></path>
+            <path d="M220,200 Q230,150 150,120" stroke="var(--dye-charcoal)" stroke-width="0.5" fill="none" opacity="0.3" filter="url(#ink-bleed)" vid="33"></path>
+        </svg>
+
+        
+        <div class="paper-texture" vid="34"></div>
+        <div class="edge-mask" vid="35"></div>
+
+        
+        <div class="content-layer" vid="36">
+            <header class="brand-header" vid="37">
+                <span class="brand-en" vid="38">April Origin</span>
+                <span class="brand-hi" vid="39">कॉफ़ी रोस्टर्स</span>
+            </header>
+
+            <div class="product-title" vid="40">
+                <h1 class="title-hi" vid="41">अराकू वैली</h1>
+                <h2 class="title-en" vid="42">Araku Valley</h2>
+            </div>
+
+            <div class="batch-stamp" vid="43">
+                BATCH<br vid="44">042
+            </div>
+
+            <footer class="meta-grid" vid="45">
+                <div class="meta-item" vid="46">
+                    <span class="meta-label" vid="47">Process</span>
+                    <span class="meta-value" vid="48">Washed<br vid="49">धुला हुआ</span>
+                </div>
+                <div class="meta-item" vid="50">
+                    <span class="meta-label" vid="51">Roast</span>
+                    <span class="meta-value" vid="52">Light<br vid="53">हल्का</span>
+                </div>
+                <div class="meta-item" vid="54">
+                    <span class="meta-label" vid="55">Notes</span>
+                    <span class="meta-value" vid="56">Jasmine<br vid="57">Citrus</span>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+
+</body></html>

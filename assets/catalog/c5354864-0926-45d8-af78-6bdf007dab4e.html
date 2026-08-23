@@ -1,0 +1,404 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">404 // SEQUENCE ERR</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet" vid="7">
+    
+    <style vid="8">
+        :root {
+            --bg: #111E16;
+            --fg: #D5E8D4;
+            --fg-dim: rgba(213, 232, 212, 0.4);
+            --border: 1px solid var(--fg);
+            --border-dim: 1px solid var(--fg-dim);
+            
+            --font-display: 'Instrument Serif', serif;
+            --font-mono: 'Space Mono', monospace;
+            
+            --pad: 2rem;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            cursor: crosshair;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--fg);
+            font-family: var(--font-mono);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.05em;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection {
+            background: var(--fg);
+            color: var(--bg);
+        }
+
+        
+        .header {
+            display: grid;
+            grid-template-columns: 200px 1fr auto;
+            align-items: center;
+            padding: 1.5rem var(--pad);
+            border-bottom: var(--border-dim);
+            flex-shrink: 0;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            text-transform: lowercase;
+            font-size: 1.2rem;
+            letter-spacing: -0.02em;
+        }
+
+        .logo-mark {
+            width: 24px;
+            height: 24px;
+            fill: var(--fg);
+            animation: rotate 20s linear infinite;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            color: var(--fg-dim);
+        }
+
+        .nav-links span {
+            transition: color 0.2s;
+        }
+        
+        .nav-links span:hover {
+            color: var(--fg);
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .pill-btn {
+            border: var(--border);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-family: inherit;
+            font-size: 0.75rem;
+            background: transparent;
+            color: var(--fg);
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .pill-btn:hover {
+            background: var(--fg);
+            color: var(--bg);
+        }
+
+        
+        .main-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            flex-grow: 1;
+            overflow: hidden;
+        }
+
+        .left-panel {
+            border-right: var(--border-dim);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: var(--pad);
+            position: relative;
+        }
+
+        .error-code {
+            font-family: var(--font-display);
+            font-size: clamp(8rem, 15vw, 18rem);
+            line-height: 0.8;
+            font-weight: 400;
+            text-transform: none;
+            margin-bottom: 2rem;
+            letter-spacing: -0.03em;
+        }
+
+        .error-msg {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            line-height: 1.1;
+            text-transform: none;
+            color: var(--fg);
+            margin-bottom: 2rem;
+            max-width: 90%;
+        }
+
+        .tech-details {
+            font-size: 0.7rem;
+            color: var(--fg-dim);
+            line-height: 1.6;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 1rem 2rem;
+            margin-top: auto;
+            border-top: var(--border-dim);
+            padding-top: 1rem;
+        }
+
+        .tech-label {
+            color: var(--fg);
+        }
+
+        
+        .right-panel {
+            position: relative;
+            background: #0D1710; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        #ascii-canvas {
+            font-family: var(--font-mono);
+            font-size: 14px;
+            line-height: 14px;
+            white-space: pre;
+            color: var(--fg);
+            text-align: center;
+            user-select: none;
+            filter: drop-shadow(0 0 8px rgba(213, 232, 212, 0.2));
+            transition: color 0.1s;
+        }
+
+        
+        .crosshair {
+            position: absolute;
+            background: var(--fg-dim);
+        }
+        .ch-h { width: 100%; height: 1px; top: 50%; left: 0; }
+        .ch-v { height: 100%; width: 1px; left: 50%; top: 0; }
+
+        .panel-label {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 0.65rem;
+            color: var(--fg-dim);
+            border: var(--border-dim);
+            padding: 0.2rem 0.5rem;
+        }
+
+        .interaction-hint {
+            position: absolute;
+            bottom: 1rem;
+            right: 1rem;
+            font-size: 0.65rem;
+            animation: pulse 2s infinite;
+        }
+
+        
+        .footer {
+            border-top: var(--border-dim);
+            padding: 0.5rem var(--pad);
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.65rem;
+            color: var(--fg-dim);
+            flex-shrink: 0;
+        }
+
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .blink {
+            animation: blinker 1s linear infinite;
+        }
+        @keyframes blinker {
+            50% { opacity: 0; }
+        }
+
+        
+        @media (max-width: 1024px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto 1fr;
+            }
+            .left-panel {
+                border-right: none;
+                border-bottom: var(--border-dim);
+                padding: 2rem var(--pad);
+            }
+            .error-code {
+                font-size: 6rem;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body vid="9">
+
+    <header class="header" vid="10">
+        <div class="logo-area" vid="11">
+            <svg class="logo-mark" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" vid="12">
+                <path d="M12 2C10.5 2 9 3.5 9 5C9 6.5 10.5 8 12 8C13.5 8 15 6.5 15 5C15 3.5 13.5 2 12 2ZM6 10C4.5 10 3 11.5 3 13C3 14.5 4.5 16 6 16C7.5 16 9 14.5 9 13C9 11.5 7.5 10 6 10ZM18 10C16.5 10 15 11.5 15 13C15 14.5 16.5 16 18 16C19.5 16 21 14.5 21 13C21 11.5 19.5 10 18 10ZM12 16C10.5 16 9 17.5 9 19C9 20.5 10.5 22 12 22C13.5 22 15 20.5 15 19C15 17.5 13.5 16 12 16Z" vid="13"></path>
+            </svg>
+            caladan
+        </div>
+        <div class="nav-links" vid="14">
+            <span vid="15">Systems</span>
+            <span vid="16">Protocols</span>
+            <span vid="17">Database</span>
+            <span vid="18">Terminal</span>
+        </div>
+        <button class="pill-btn" vid="19">Re-sequence</button>
+    </header>
+
+    <main class="main-container" vid="20">
+        <section class="left-panel" vid="21">
+            <h1 class="error-code" vid="22">404</h1>
+            <h2 class="error-msg" vid="23">Sequence anomaly detected.</h2>
+            
+            <div class="tech-details" vid="24">
+                <span class="tech-label" vid="25">DIAGNOSTIC:</span>
+                <span vid="26">The requested biological or digital routing sequence could not be located in the current host organism database.</span>
+                
+                <span class="tech-label" vid="27">TRACE ID:</span>
+                <span vid="28">CRITICAL_FAIL // 0x88FE2A // LOC_NULL</span>
+                
+                <span class="tech-label" vid="29">ACTION:</span>
+                <span vid="30">Stand by for automated cellular recalibration or return to root structure.</span>
+            </div>
+        </section>
+
+        <section class="right-panel" vid="31">
+            <div class="crosshair ch-h" vid="32"></div>
+            <div class="crosshair ch-v" vid="33"></div>
+            <div class="panel-label" vid="34">LIVE FEED // BIOSCAN.TER</div>
+            <div class="interaction-hint" vid="35">[ MOUSE X/Y TO MANIPULATE KINETICS ]</div>
+            
+            <div id="ascii-canvas" vid="36"></div>
+        </section>
+    </main>
+
+    <footer class="footer" vid="37">
+        <div vid="38">STATUS: ORPHANED <span class="blink" vid="39">_</span></div>
+        <div vid="40">CALADAN BIO-SYSTEMS v9.2.4</div>
+        <div vid="41">LAT: 45.92 // LONG: -12.44</div>
+    </footer>
+
+    <script vid="42">
+        
+        const canvas = document.getElementById('ascii-canvas');
+        
+        
+        const rows = 30;
+        const width = 60;
+        const baseChars = ['@', '8', '0', 'G', 'C', 'A', 'T', '+', '=', '-', '.', ' '];
+        const mutationChars = ['#', 'X', '%', '?', '!', '>', '<', '*', '\\', '/'];
+        
+        let time = 0;
+        let mouseX = 0.5; 
+        let mouseY = 0.5; 
+        
+        
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX / window.innerWidth;
+            mouseY = e.clientY / window.innerHeight;
+        });
+
+        function renderFrame() {
+            let output = '';
+            
+            
+            const twistSpeed = 0.05 + (mouseX * 0.15);
+            const mutationRate = mouseY * 0.2; 
+            const baseAmplitude = 15;
+            
+            for (let i = 0; i < rows; i++) {
+                let rowStr = Array(width).fill(' ');
+                
+                
+                
+                const wave1 = Math.sin((i * 0.3) + (time * twistSpeed));
+                const wave2 = Math.sin((i * 0.3) + (time * twistSpeed) + Math.PI);
+                
+                
+                const pos1 = Math.floor((wave1 + 1) * baseAmplitude) + (width / 2 - baseAmplitude);
+                const pos2 = Math.floor((wave2 + 1) * baseAmplitude) + (width / 2 - baseAmplitude);
+                
+                const pMin = Math.min(pos1, pos2);
+                const pMax = Math.max(pos1, pos2);
+                
+                
+                if (i % 2 === 0) {
+                    for (let j = pMin + 1; j < pMax; j++) {
+                        
+                        if (Math.random() < mutationRate) {
+                            rowStr[j] = mutationChars[Math.floor(Math.random() * mutationChars.length)];
+                        } else {
+                            rowStr[j] = '-';
+                        }
+                    }
+                }
+                
+                
+                const char1 = (Math.random() < mutationRate) ? 'X' : 'O';
+                const char2 = (Math.random() < mutationRate) ? 'X' : 'O';
+                
+                if (pos1 >= 0 && pos1 < width) rowStr[pos1] = char1;
+                if (pos2 >= 0 && pos2 < width) rowStr[pos2] = char2;
+                
+                
+                if (mutationRate > 0.15) {
+                    for (let j=0; j<width; j++) {
+                        if (rowStr[j] === ' ' && Math.random() < 0.02) {
+                            rowStr[j] = '.';
+                        }
+                    }
+                }
+
+                output += rowStr.join('') + '\n';
+            }
+            
+            canvas.textContent = output;
+            
+            
+            if (mouseY > 0.8 && Math.random() > 0.8) {
+                canvas.style.color = 'var(--bg)';
+                canvas.style.backgroundColor = 'var(--fg)';
+            } else {
+                canvas.style.color = 'var(--fg)';
+                canvas.style.backgroundColor = 'transparent';
+            }
+
+            time++;
+            requestAnimationFrame(renderFrame);
+        }
+
+        
+        renderFrame();
+    </script>
+
+</body></html>

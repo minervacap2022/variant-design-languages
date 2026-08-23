@@ -1,0 +1,336 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">OMNI-01 Dot Matrix Interface</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        :root {
+            --bg: #000000;
+            --active: #ffffff;
+            --dim: #1a1a1a;
+            --grid: #0d0d0d;
+            --label: #555555;
+            --accent: #ff3300;
+            --font-main: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--active);
+            font-family: var(--font-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            cursor: crosshair;
+        }
+
+        
+        .widget {
+            position: relative;
+            width: 480px;
+            height: 480px;
+            background: var(--bg);
+            border: 1px solid #111;
+            display: flex;
+            flex-direction: column;
+            padding: 16px;
+            box-shadow: 0 0 40px rgba(0,0,0,0.5);
+        }
+
+        
+        .metadata {
+            display: flex;
+            justify-content: space-between;
+            font-size: 8px;
+            letter-spacing: 0.1em;
+            color: var(--label);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .metadata.bottom {
+            margin-top: 8px;
+            margin-bottom: 0;
+        }
+
+        .metadata span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-dot {
+            width: 4px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: blink 1s steps(2) infinite;
+        }
+
+        @keyframes blink { 0% { opacity: 0; } 100% { opacity: 1; } }
+
+        
+        .matrix-container {
+            position: relative;
+            flex-grow: 1;
+            background: var(--grid);
+            border: 1px solid #1a1a1a;
+            overflow: hidden;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            image-rendering: pixelated;
+        }
+
+        
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: #111;
+            margin-top: 16px;
+            border: 1px solid #111;
+        }
+
+        .btn {
+            background: var(--bg);
+            border: none;
+            color: var(--label);
+            font-family: var(--font-main);
+            font-size: 9px;
+            padding: 12px 0;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.1s ease;
+            position: relative;
+        }
+
+        .btn:hover {
+            color: var(--active);
+            background: #0a0a0a;
+        }
+
+        .btn.active {
+            color: var(--active);
+            background: #111;
+        }
+
+        .btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 2px;
+            background: var(--active);
+        }
+
+        
+        .scanlines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.2) 50%
+            );
+            background-size: 100% 4px;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        
+        .tag {
+            position: absolute;
+            background: #111;
+            color: #444;
+            font-size: 7px;
+            padding: 2px 4px;
+            top: -5px;
+            right: 12px;
+            z-index: 15;
+        }
+    </style>
+</head>
+<body vid="9">
+
+    <div class="widget" vid="10">
+        <div class="tag" vid="11">REF. 26-B // KINETIC AI</div>
+        
+        <div class="metadata" vid="12">
+            <span vid="13">System: OMNI-01</span>
+            <span vid="14">Mode: <span id="mode-label" vid="15">NEUTRAL</span></span>
+            <span vid="16"><div class="status-dot" vid="17"></div> Live Telemetry</span>
+        </div>
+
+        <div class="matrix-container" vid="18">
+            <div class="scanlines" vid="19"></div>
+            <canvas id="matrixCanvas" vid="20"></canvas>
+        </div>
+
+        <div class="metadata bottom" vid="21">
+            <span vid="22">Coord: <span id="coord-val" vid="23">00,00</span></span>
+            <span vid="24">Frequency: 44.1kHz</span>
+            <span vid="25">Mem: 8.42GB</span>
+        </div>
+
+        <div class="controls" vid="26">
+            <button class="btn active" data-mode="neutral" vid="27">Neutral</button>
+            <button class="btn" data-mode="think" vid="28">Think</button>
+            <button class="btn" data-mode="listen" vid="29">Listen</button>
+            <button class="btn" data-mode="alert" vid="30">Alert</button>
+        </div>
+    </div>
+
+    <script vid="31">
+        const canvas = document.getElementById('matrixCanvas');
+        const ctx = canvas.getContext('2d');
+        const modeLabel = document.getElementById('mode-label');
+        const coordVal = document.getElementById('coord-val');
+        
+        
+        const DOT_SPACING = 14;
+        const DOT_SIZE = 4.5;
+        let width, height, cols, rows;
+        let mode = 'neutral';
+        let frame = 0;
+
+        function resize() {
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+            cols = Math.floor(canvas.width / DOT_SPACING);
+            rows = Math.floor(canvas.height / DOT_SPACING);
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+
+        
+        function getIntensity(c, r, time) {
+            const x = c / cols;
+            const y = r / rows;
+            const centerX = 0.5;
+            const centerY = 0.5;
+            const dist = Math.sqrt((x - centerX)**2 + (y - centerY)**2);
+
+            switch(mode) {
+                case 'neutral':
+                    
+                    const pulse = (Math.sin(time * 0.05) + 1) / 2;
+                    const ring = Math.abs(dist - pulse * 0.4);
+                    return ring < 0.05 ? 1 : (ring < 0.1 ? 0.2 : 0);
+
+                case 'think':
+                    
+                    const angle = Math.atan2(y - centerY, x - centerX);
+                    const orbit = (Math.sin(dist * 20 - time * 0.2 + angle * 3)) ;
+                    return orbit > 0.8 ? 1 : (orbit > 0.4 ? 0.2 : 0);
+
+                case 'listen':
+                    
+                    const wave = Math.sin(x * 10 + time * 0.3) * 0.3 + 0.5;
+                    const thickness = 0.05;
+                    return Math.abs(y - wave) < thickness ? 1 : 0.1;
+
+                case 'alert':
+                    
+                    const gridPos = Math.floor(time * 0.2) % 2;
+                    if (gridPos === 0) {
+                        return (c % 4 === 0 || r % 4 === 0) ? (Math.random() > 0.5 ? 1 : 0) : 0;
+                    } else {
+                        return (dist < 0.3) ? 1 : 0;
+                    }
+                
+                default:
+                    return 0;
+            }
+        }
+
+        function draw() {
+            ctx.fillStyle = '#000';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            const time = frame++;
+
+            for (let i = 0; i < cols; i++) {
+                for (let j = 0; j < rows; j++) {
+                    const x = i * DOT_SPACING + DOT_SPACING / 2;
+                    const y = j * DOT_SPACING + DOT_SPACING / 2;
+                    
+                    const intensity = getIntensity(i, j, time);
+                    
+                    
+                    ctx.beginPath();
+                    ctx.arc(x, y, 1, 0, Math.PI * 2);
+                    ctx.fillStyle = '#111';
+                    ctx.fill();
+
+                    if (intensity > 0) {
+                        
+                        
+                        if (intensity === 1) {
+                            ctx.shadowBlur = 4;
+                            ctx.shadowColor = 'rgba(255,255,255,0.3)';
+                        }
+                        
+                        ctx.beginPath();
+                        ctx.arc(x, y, DOT_SIZE, 0, Math.PI * 2);
+                        
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${intensity})`;
+                        ctx.lineWidth = 2.5; 
+                        ctx.stroke();
+                        
+                        
+                        ctx.beginPath();
+                        ctx.arc(x, y, 0.5, 0, Math.PI * 2);
+                        ctx.fillStyle = `rgba(255, 255, 255, ${intensity * 0.5})`;
+                        ctx.fill();
+                        
+                        ctx.shadowBlur = 0;
+                    }
+                }
+            }
+
+            requestAnimationFrame(draw);
+        }
+
+        
+        canvas.addEventListener('mousemove', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            const mouseX = Math.floor((e.clientX - rect.left) / DOT_SPACING);
+            const mouseY = Math.floor((e.clientY - rect.top) / DOT_SPACING);
+            coordVal.innerText = `${String(mouseX).padStart(2, '0')},${String(mouseY).padStart(2, '0')}`;
+        });
+
+        const btns = document.querySelectorAll('.btn');
+        btns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                btns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                mode = btn.dataset.mode;
+                modeLabel.innerText = mode.toUpperCase();
+            });
+        });
+
+        draw();
+    </script>
+
+</body></html>

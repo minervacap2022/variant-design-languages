@@ -1,0 +1,505 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Engineered Materials</title>
+    <style vid="5">
+        :root {
+            --bg: #F4F3F0;
+            --ink: #111111;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--ink);
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            padding: 4vw;
+            
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .layout {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .content-left {
+            width: 35%;
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+        }
+
+        h1 {
+            font-family: "Ogg", "Canela", "Times New Roman", Times, serif;
+            font-size: clamp(2rem, 3.5vw, 4rem);
+            font-weight: 400;
+            line-height: 1.3;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+        }
+
+        .caption {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            line-height: 1.6;
+            font-weight: 500;
+            color: var(--ink);
+        }
+
+        .canvas-container {
+            width: 55%;
+            height: 100%;
+            background: var(--bg); 
+            overflow: hidden;
+        }
+
+        .site-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(17, 17, 17, 0.1);
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-weight: 600;
+        }
+
+        .site-nav {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .site-nav a {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 500;
+            color: var(--ink);
+            text-decoration: none;
+            opacity: 0.5;
+            transition: opacity 0.2s;
+        }
+
+        .site-nav a:hover {
+            opacity: 1;
+        }
+
+        .cta-btn {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+            background: var(--ink);
+            color: var(--bg);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .cta-btn:hover {
+            opacity: 0.8;
+        }
+
+        .site-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid rgba(17, 17, 17, 0.1);
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-weight: 600;
+        }
+
+        .site-nav {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .site-nav a {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 500;
+            color: var(--ink);
+            text-decoration: none;
+            opacity: 0.5;
+            transition: opacity 0.2s;
+        }
+
+        .site-nav a:hover {
+            opacity: 1;
+        }
+
+        .cta-btn {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+            background: var(--ink);
+            color: var(--bg);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .cta-btn:hover {
+            opacity: 0.8;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            
+            image-rendering: pixelated;
+        }
+    </style>
+</head>
+<body vid="6">
+
+    <header class="site-header" vid="7">
+        <div class="logo" vid="8">Engineered Materials</div>
+        <nav class="site-nav" vid="9">
+            <a href="#" vid="10">Research</a>
+            <a href="#" vid="11">Platform</a>
+            <a href="#" vid="12">Publications</a>
+            <a href="#" vid="13">About</a>
+        </nav>
+        <button class="cta-btn" vid="14">Request Access</button>
+    </header>
+    <div class="layout" vid="15">
+        <div class="content-left" vid="16">
+            <h1 vid="17">Autonomous pattern<br vid="18">formation in synthetic<br vid="19">biological materials.</h1>
+            <div class="caption" vid="20">
+                System protocol alpha<br vid="21">
+                Reaction kinetics visualized
+            </div>
+        </div>
+        <div class="canvas-container" vid="22">
+            <canvas id="sim-canvas" vid="23"></canvas>
+        </div>
+    </div>
+
+    <script vid="24">
+        const canvas = document.getElementById('sim-canvas');
+        
+        const gl = canvas.getContext('webgl2', { antialias: false, depth: false });
+
+        if (!gl) {
+            console.error('WebGL2 not supported');
+            document.querySelector('.canvas-container').innerHTML = '<div style="padding:2rem; border:1px solid #111;">WebGL2 required for simulation.</div>';
+        } else {
+            
+
+            const vsSource = `#version 300 es
+            in vec2 a_position;
+            out vec2 v_uv;
+            void main() {
+                v_uv = a_position * 0.5 + 0.5;
+                gl_Position = vec4(a_position, 0.0, 1.0);
+            }`;
+
+            
+            const fsComputeSource = `#version 300 es
+            precision highp float;
+            precision highp sampler2D;
+
+            in vec2 v_uv;
+            out vec4 outColor;
+
+            uniform sampler2D u_state;
+            uniform vec2 u_res;
+            uniform float u_f;
+            uniform float u_k;
+            uniform float u_da;
+            uniform float u_db;
+            uniform float u_dt;
+
+            void main() {
+                vec2 step = 1.0 / u_res;
+                
+                vec2 center = texture(u_state, v_uv).xy;
+                
+                // 3x3 Laplacian with specific weights
+                vec2 n  = texture(u_state, v_uv + vec2(0.0, step.y)).xy;
+                vec2 s  = texture(u_state, v_uv - vec2(0.0, step.y)).xy;
+                vec2 e  = texture(u_state, v_uv + vec2(step.x, 0.0)).xy;
+                vec2 w  = texture(u_state, v_uv - vec2(step.x, 0.0)).xy;
+                
+                vec2 ne = texture(u_state, v_uv + vec2(step.x, step.y)).xy;
+                vec2 nw = texture(u_state, v_uv + vec2(-step.x, step.y)).xy;
+                vec2 se = texture(u_state, v_uv + vec2(step.x, -step.y)).xy;
+                vec2 sw = texture(u_state, v_uv + vec2(-step.x, -step.y)).xy;
+
+                vec2 laplace = 0.2 * (n + s + e + w) + 0.05 * (ne + nw + se + sw) - 1.0 * center;
+
+                float a = center.x;
+                float b = center.y;
+                float abb = a * b * b;
+
+                float nextA = a + (u_da * laplace.x - abb + u_f * (1.0 - a)) * u_dt;
+                float nextB = b + (u_db * laplace.y + abb - (u_k + u_f) * b) * u_dt;
+
+                outColor = vec4(clamp(nextA, 0.0, 1.0), clamp(nextB, 0.0, 1.0), 0.0, 1.0);
+            }`;
+
+            
+            const fsRenderSource = `#version 300 es
+            precision highp float;
+            in vec2 v_uv;
+            out vec4 outColor;
+            
+            uniform sampler2D u_state;
+
+            void main() {
+                vec2 state = texture(u_state, v_uv).xy;
+                // Thresholding based on chemical B concentration
+                // Crisp step function creates the ragged 1-bit edge
+                float val = step(0.3, state.y); 
+
+                // Cream: #F4F3F0 (244, 243, 240)
+                vec3 cream = vec3(0.9568, 0.9529, 0.9411);
+                // Black: #111111 (17, 17, 17)
+                vec3 black = vec3(0.0666, 0.0666, 0.0666);
+
+                // Mix based on threshold. If val is 1 (B is high), render black.
+                vec3 finalColor = mix(cream, black, val);
+                
+                outColor = vec4(finalColor, 1.0);
+            }`;
+
+            
+
+            function createShader(gl, type, source) {
+                const shader = gl.createShader(type);
+                gl.shaderSource(shader, source);
+                gl.compileShader(shader);
+                if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                    console.error(gl.getShaderInfoLog(shader));
+                    gl.deleteShader(shader);
+                    return null;
+                }
+                return shader;
+            }
+
+            function createProgram(gl, vs, fs) {
+                const program = gl.createProgram();
+                gl.attachShader(program, vs);
+                gl.attachShader(program, fs);
+                gl.linkProgram(program);
+                if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+                    console.error(gl.getProgramInfoLog(program));
+                    return null;
+                }
+                return program;
+            }
+
+            const vs = createShader(gl, gl.VERTEX_SHADER, vsSource);
+            const fsCompute = createShader(gl, gl.FRAGMENT_SHADER, fsComputeSource);
+            const fsRender = createShader(gl, gl.FRAGMENT_SHADER, fsRenderSource);
+
+            const progCompute = createProgram(gl, vs, fsCompute);
+            const progRender = createProgram(gl, vs, fsRender);
+
+            
+            const positionBuffer = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
+                -1, -1,  1, -1, -1,  1,
+                -1,  1,  1, -1,  1,  1,
+            ]), gl.STATIC_DRAW);
+
+            
+            gl.getExtension('EXT_color_buffer_float');
+
+            let width, height;
+            let texA, texB, fbA, fbB;
+
+            function initTextures() {
+                const rect = canvas.getBoundingClientRect();
+                
+                width = Math.floor(rect.width);
+                height = Math.floor(rect.height);
+                canvas.width = width;
+                canvas.height = height;
+
+                
+                const data = new Float32Array(width * height * 4);
+                for (let i = 0; i < width * height * 4; i += 4) {
+                    data[i] = 1.0;     
+                    data[i + 1] = 0.0; 
+                    data[i + 2] = 0.0;
+                    data[i + 3] = 1.0;
+                }
+
+                
+                function addSeed(cx, cy, radius) {
+                    const r2 = radius * radius;
+                    for (let y = 0; y < height; y++) {
+                        for (let x = 0; x < width; x++) {
+                            const dx = x - cx;
+                            const dy = y - cy;
+                            if (dx * dx + dy * dy < r2) {
+                                
+                                data[(y * width + x) * 4 + 1] = 1.0; 
+                            }
+                        }
+                    }
+                }
+
+                addSeed(width * 0.3, height * 0.3, 12);
+                addSeed(width * 0.7, height * 0.6, 15);
+                addSeed(width * 0.45, height * 0.8, 10);
+
+                function createTexture(data) {
+                    const tex = gl.createTexture();
+                    gl.bindTexture(gl.TEXTURE_2D, tex);
+                    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, width, height, 0, gl.RGBA, gl.FLOAT, data);
+                    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+                    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+                    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+                    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+                    return tex;
+                }
+
+                texA = createTexture(data);
+                texB = createTexture(null);
+
+                fbA = gl.createFramebuffer();
+                gl.bindFramebuffer(gl.FRAMEBUFFER, fbA);
+                gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texA, 0);
+
+                fbB = gl.createFramebuffer();
+                gl.bindFramebuffer(gl.FRAMEBUFFER, fbB);
+                gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texB, 0);
+            }
+
+            initTextures();
+
+            window.addEventListener('resize', () => {
+                
+                
+                
+                initTextures();
+            });
+
+            
+            
+            const base_f = 0.0545;
+            const k = 0.062;
+            const da = 1.0;
+            const db = 0.5;
+            const dt = 1.0;
+            const iterationsPerFrame = 12; 
+
+            
+            const uResLoc = gl.getUniformLocation(progCompute, 'u_res');
+            const uFLoc = gl.getUniformLocation(progCompute, 'u_f');
+            const uKLoc = gl.getUniformLocation(progCompute, 'u_k');
+            const uDaLoc = gl.getUniformLocation(progCompute, 'u_da');
+            const uDbLoc = gl.getUniformLocation(progCompute, 'u_db');
+            const uDtLoc = gl.getUniformLocation(progCompute, 'u_dt');
+            const uStateLocCompute = gl.getUniformLocation(progCompute, 'u_state');
+            
+            const uStateLocRender = gl.getUniformLocation(progRender, 'u_state');
+
+            
+            const vao = gl.createVertexArray();
+            gl.bindVertexArray(vao);
+            const posAttrComp = gl.getAttribLocation(progCompute, 'a_position');
+            gl.enableVertexAttribArray(posAttrComp);
+            gl.vertexAttribPointer(posAttrComp, 2, gl.FLOAT, false, 0, 0);
+
+            
+            let pingpong = 0;
+            let startTime = performance.now();
+
+            function render() {
+                const currentTime = performance.now();
+                const elapsed = currentTime - startTime;
+
+                
+                
+                const sineWave = Math.sin(elapsed * (Math.PI * 2 / 30000));
+                
+                const current_f = base_f + (sineWave * 0.0015);
+
+                gl.viewport(0, 0, width, height);
+                gl.useProgram(progCompute);
+                gl.bindVertexArray(vao);
+
+                
+                gl.uniform2f(uResLoc, width, height);
+                gl.uniform1f(uKLoc, k);
+                gl.uniform1f(uDaLoc, da);
+                gl.uniform1f(uDbLoc, db);
+                gl.uniform1f(uDtLoc, dt);
+                gl.uniform1f(uFLoc, current_f);
+                gl.uniform1i(uStateLocCompute, 0);
+
+                
+                for (let i = 0; i < iterationsPerFrame; i++) {
+                    gl.bindFramebuffer(gl.FRAMEBUFFER, pingpong % 2 === 0 ? fbB : fbA);
+                    gl.activeTexture(gl.TEXTURE0);
+                    gl.bindTexture(gl.TEXTURE_2D, pingpong % 2 === 0 ? texA : texB);
+                    gl.drawArrays(gl.TRIANGLES, 0, 6);
+                    pingpong++;
+                }
+
+                
+                gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+                gl.useProgram(progRender);
+                gl.activeTexture(gl.TEXTURE0);
+                
+                gl.bindTexture(gl.TEXTURE_2D, pingpong % 2 === 0 ? texA : texB);
+                gl.uniform1i(uStateLocRender, 0);
+                gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+                requestAnimationFrame(render);
+            }
+
+            requestAnimationFrame(render);
+        }
+    </script>
+
+</body></html>

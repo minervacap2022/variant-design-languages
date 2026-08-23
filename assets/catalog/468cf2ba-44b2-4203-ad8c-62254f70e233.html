@@ -1,0 +1,447 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">AETHERIS // COSMIC ORRERY</title>
+    <style vid="5">
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Cormorant+Garamond:ital,wght@0,300;1,300&family=JetBrains+Mono:wght@300&display=swap');
+
+        :root {
+            --bg: #000000;
+            --fg: #ffffff;
+            --accent: #ffffff;
+            --dim: rgba(255, 255, 255, 0.4);
+            --border: rgba(255, 255, 255, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--fg);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            height: 100vh;
+            user-select: none;
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        
+        .ui-layer {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            padding: 24px;
+            pointer-events: none;
+        }
+
+        .ui-layer * {
+            pointer-events: auto;
+        }
+
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px dotted var(--border);
+            padding-bottom: 12px;
+            margin-bottom: 24px;
+        }
+
+        .meta-group {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            line-height: 1.4;
+        }
+
+        .meta-val {
+            color: var(--fg);
+            display: block;
+        }
+
+        .meta-label {
+            color: var(--dim);
+        }
+
+        
+        .title-block {
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            font-size: 38px;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            margin-bottom: 4px;
+        }
+
+        .subtitle {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--dim);
+        }
+
+        
+        .orrery-view {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .humanoid-marker {
+            width: 40px;
+            height: 60px;
+            opacity: 0.8;
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.2));
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        
+        .insights-panel {
+            background: linear-gradient(to top, black 80%, transparent);
+            padding-top: 40px;
+            margin: 0 -24px;
+            padding-left: 24px;
+            padding-right: 24px;
+        }
+
+        .card {
+            border-top: 1px dotted var(--border);
+            padding: 20px 0;
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            gap: 16px;
+        }
+
+        .card-meta {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9px;
+            color: var(--dim);
+            text-transform: uppercase;
+        }
+
+        .card-content h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-weight: 300;
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .card-content p {
+            font-size: 13px;
+            line-height: 1.6;
+            color: rgba(255,255,255,0.7);
+            font-weight: 300;
+        }
+
+        
+        .zenith-nav {
+            position: fixed;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 200px;
+            width: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 100;
+        }
+
+        .zenith-line {
+            width: 1px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, var(--border), transparent);
+            position: absolute;
+            left: 15px;
+            z-index: -1;
+        }
+
+        .zenith-node {
+            width: 4px;
+            height: 4px;
+            background: var(--fg);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .zenith-node.active {
+            transform: scale(2.5);
+            box-shadow: 0 0 10px white;
+        }
+
+        .data-stream {
+            position: fixed;
+            left: 12px;
+            bottom: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 8px;
+            color: var(--dim);
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 1px;
+            background: white;
+            z-index: 1000;
+        }
+
+        
+        .stipple-spiral {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body vid="6">
+
+    <div class="scroll-indicator" id="progress" vid="7"></div>
+
+    <canvas id="starfield" vid="8"></canvas>
+
+    <div class="data-stream" vid="9">
+        SYS.LOG: FETCHING_ASTRAL_COORD...<br vid="10">
+        RA: 05h 35m 17s | DEC: -05° 23′ 28″<br vid="11">
+        LUMINOSITY: 0.882 VAR<br vid="12">
+        PHASE: WAXING_GIBBOUS
+    </div>
+
+    <div class="zenith-nav" vid="13">
+        <div class="zenith-line" vid="14"></div>
+        <div class="zenith-node active" vid="15"></div>
+        <div class="zenith-node" vid="16"></div>
+        <div class="zenith-node" vid="17"></div>
+        <div class="zenith-node" vid="18"></div>
+    </div>
+
+    <main class="ui-layer" vid="19">
+        <header class="header" vid="20">
+            <div class="meta-group" vid="21">
+                <span class="meta-label" vid="22">EPOCH</span>
+                <span class="meta-val" vid="23">2024.Q4</span>
+            </div>
+            <div class="meta-group" style="text-align: right;" vid="24">
+                <span class="meta-label" vid="25">LOCATION</span>
+                <span class="meta-val" vid="26">LAT 40.71 / LON -74.00</span>
+            </div>
+        </header>
+
+        <section class="title-block" vid="27">
+            <h1 vid="28">The Great Conjunction</h1>
+            <p class="subtitle" vid="29">Recursive Insights // Volume IV</p>
+        </section>
+
+        <section class="orrery-view" id="orrery" vid="30">
+            
+            <svg class="humanoid-marker" viewBox="0 0 100 150" fill="none" xmlns="http://www.w3.org/2000/svg" vid="31">
+                <path d="M50 10C53.3137 10 56 7.31371 56 4C56 0.686292 53.3137 -2 50 -2C46.6863 -2 44 0.686292 44 4C44 7.31371 46.6863 10 50 10ZM45 100L40 140H48L50 110L52 140H60L55 100L65 40C65 30 60 25 50 25C40 25 35 30 35 40L45 100Z" fill="white" vid="32"></path>
+            </svg>
+            <svg class="humanoid-marker" style="margin-left: -10px; animation-delay: -3s;" viewBox="0 0 100 150" fill="none" xmlns="http://www.w3.org/2000/svg" vid="33">
+                <path d="M50 10C53.3137 10 56 7.31371 56 4C56 0.686292 53.3137 -2 50 -2C46.6863 -2 44 0.686292 44 4C44 7.31371 46.6863 10 50 10ZM45 100L40 140H48L50 110L52 140H60L55 100L65 40C65 30 60 25 50 25C40 25 35 30 35 40L45 100Z" fill="white" vid="34"></path>
+            </svg>
+        </section>
+
+        <section class="insights-panel" vid="35">
+            <div class="card" vid="36">
+                <div class="card-meta" vid="37">
+                    01. SUN<br vid="38">SCORPIO
+                </div>
+                <div class="card-content" vid="39">
+                    <h2 vid="40">Deep Waters Stir</h2>
+                    <p vid="41">The transition into the void requires a shedding of old skin. As the sun descends into the eighth house, your recursive patterns become visible.</p>
+                </div>
+            </div>
+
+            <div class="card" vid="42">
+                <div class="card-meta" vid="43">
+                    02. MOON<br vid="44">PISCES
+                </div>
+                <div class="card-content" vid="45">
+                    <h2 vid="46">Dream-State Logic</h2>
+                    <p vid="47">Intuition is no longer a whisper, but a resonant frequency. Trust the stippled edges of your subconscious; the blurring is where the truth resides.</p>
+                </div>
+            </div>
+
+            <div class="card" vid="48">
+                <div class="card-meta" vid="49">
+                    03. VOID<br vid="50">NULL
+                </div>
+                <div class="card-content" vid="51">
+                    <h2 vid="52">The Quiet Reach</h2>
+                    <p vid="53">Alignment is found not in the stars, but in the space between them. Silence the signal to hear the background radiation of your own purpose.</p>
+                </div>
+            </div>
+            
+            <div style="height: 100px;" vid="54"></div>
+        </section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" vid="55"></script>
+    <script vid="56">
+        
+        const canvas = document.getElementById('starfield');
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+        const geometry = new THREE.PlaneGeometry(2, 2);
+        const material = new THREE.ShaderMaterial({
+            uniforms: {
+                u_time: { value: 0 },
+                u_resolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
+                u_scroll: { value: 0 }
+            },
+            vertexShader: `
+                varying vec2 vUv;
+                void main() {
+                    vUv = uv;
+                    gl_Position = vec4(position, 1.0);
+                }
+            `,
+            fragmentShader: `
+                uniform float u_time;
+                uniform vec2 u_resolution;
+                uniform float u_scroll;
+                varying vec2 vUv;
+
+                float random(vec2 st) {
+                    return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
+                }
+
+                float noise(vec2 st) {
+                    vec2 i = floor(st);
+                    vec2 f = fract(st);
+                    float a = random(i);
+                    float b = random(i + vec2(1.0, 0.0));
+                    float c = random(i + vec2(0.0, 1.0));
+                    float d = random(i + vec2(1.0, 1.0));
+                    vec2 u = f*f*(3.0-2.0*f);
+                    return mix(a, b, u.x) + (c - a)* u.y * (1.0 - u.x) + (d - b) * u.x * u.y;
+                }
+
+                void main() {
+                    vec2 uv = (gl_FragCoord.xy * 2.0 - u_resolution.xy) / min(u_resolution.y, u_resolution.x);
+                    
+                    // Stippled Galaxy Logic
+                    float angle = atan(uv.y, uv.x);
+                    float dist = length(uv);
+                    
+                    // Spiral formation
+                    float spiral = sin(dist * 10.0 - angle * 3.0 + u_time * 0.2 + u_scroll * 5.0);
+                    float spiral2 = sin(dist * 15.0 - angle * 2.0 - u_time * 0.1);
+                    
+                    float density = mix(spiral, spiral2, 0.5);
+                    density *= exp(-dist * 1.5); // Fade at edges
+                    
+                    // The "Stipple" effect - comparing density to random noise
+                    float grain = random(gl_FragCoord.xy + u_time * 0.01);
+                    float color = step(1.0 - (density * 0.5 + 0.1), grain);
+                    
+                    // Random background stars
+                    float stars = step(0.998, random(gl_FragCoord.xy));
+                    
+                    float final = max(color * 0.6, stars);
+                    
+                    gl_FragColor = vec4(vec3(final), 1.0);
+                }
+            `
+        });
+
+        const mesh = new THREE.Mesh(geometry, material);
+        scene.add(mesh);
+
+        function animate(time) {
+            material.uniforms.u_time.value = time * 0.001;
+            material.uniforms.u_scroll.value = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+            
+            
+            document.getElementById('progress').style.width = (material.uniforms.u_scroll.value * 100) + '%';
+            
+            renderer.render(scene, camera);
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', () => {
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            material.uniforms.u_resolution.value.set(window.innerWidth, window.innerHeight);
+        });
+
+        requestAnimationFrame(animate);
+
+        
+        const orrery = document.getElementById('orrery');
+        let scrollY = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.scrollY;
+            const markers = document.querySelectorAll('.humanoid-marker');
+            
+            markers.forEach((m, i) => {
+                const scale = 1 + (currentScroll * 0.002) + (i * 0.2);
+                const opacity = 1 - (currentScroll * 0.001);
+                m.style.transform = `scale(${scale}) translateY(${currentScroll * -0.2}px)`;
+                m.style.opacity = Math.max(0, opacity);
+            });
+
+            
+            const nodes = document.querySelectorAll('.zenith-node');
+            const index = Math.floor((currentScroll / (document.body.scrollHeight - window.innerHeight)) * nodes.length);
+            nodes.forEach((n, i) => {
+                n.classList.toggle('active', i === Math.min(index, nodes.length - 1));
+            });
+        });
+
+        
+        for (let i = 0; i < 5; i++) {
+            const clone = orrery.innerHTML;
+            const wrapper = document.createElement('div');
+            wrapper.style.position = 'absolute';
+            wrapper.style.transform = `scale(${1 - (i * 0.15)})`;
+            wrapper.style.opacity = 0.5 - (i * 0.1);
+            wrapper.innerHTML = clone;
+            orrery.appendChild(wrapper);
+        }
+    </script>
+
+</body></html>

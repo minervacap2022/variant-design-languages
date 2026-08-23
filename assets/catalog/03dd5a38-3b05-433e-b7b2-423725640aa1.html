@@ -1,0 +1,631 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Ship List / Log</title>
+    <style vid="5">
+        
+
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@100;400;700&display=swap');
+
+        :root {
+            --bg-void: #030303;
+            --bg-surface: #0a0a0a;
+            --text-stark: #ffffff;
+            --text-dim: #888888;
+            --text-dark: #444444;
+            --line-color: #1a1a1a;
+            --glow-color: rgba(255, 255, 255, 0.6);
+            
+            --font-sans: 'Inter', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            background-color: var(--bg-void);
+            color: var(--text-stark);
+            font-family: var(--font-sans);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            
+            background-image: radial-gradient(circle at 15% 15%, #151515 0%, var(--bg-void) 60%);
+            background-attachment: fixed;
+            line-height: 1.5;
+        }
+
+        
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 80px;
+            padding: 80px;
+            position: relative;
+        }
+
+        
+        header {
+            position: sticky;
+            top: 80px;
+            height: calc(100vh - 160px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .brand-mark {
+            width: 64px;
+            height: 64px;
+            margin-bottom: 40px;
+        }
+
+        
+        .brand-svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        .brand-svg path {
+            transform-origin: center;
+        }
+
+        .title-block h1 {
+            font-size: 24px;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            margin-bottom: 8px;
+        }
+
+        .title-block p {
+            color: var(--text-dim);
+            font-size: 14px;
+            font-weight: 300;
+            max-width: 280px;
+        }
+
+        .system-status {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-dark);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            border-top: 1px solid var(--line-color);
+            padding-top: 24px;
+        }
+
+        .status-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .status-value {
+            color: var(--text-stark);
+        }
+
+        
+        .legend {
+            margin-top: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .legend-node {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            position: relative;
+        }
+        
+        .legend-node.shipped { background: #fff; }
+        .legend-node.wip { border: 1px solid #fff; border-top-color: transparent; border-right-color: transparent; transform: rotate(45deg); border-radius: 50%; }
+        .legend-node.planned { border: 1px solid #333; }
+
+
+        
+        .ledger {
+            position: relative;
+            padding-bottom: 120px;
+        }
+
+        
+        .ledger::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 19px; 
+            width: 1px;
+            background: linear-gradient(to bottom, var(--line-color) 0%, var(--line-color) 80%, transparent 100%);
+            z-index: 0;
+        }
+
+        .entry {
+            display: flex;
+            gap: 40px;
+            position: relative;
+            z-index: 1;
+            margin-bottom: 64px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        
+        .entry:nth-child(1) { animation-delay: 0.1s; }
+        .entry:nth-child(2) { animation-delay: 0.2s; }
+        .entry:nth-child(3) { animation-delay: 0.3s; }
+        .entry:nth-child(4) { animation-delay: 0.4s; }
+        .entry:nth-child(5) { animation-delay: 0.5s; }
+        .entry:nth-child(6) { animation-delay: 0.6s; }
+        .entry:nth-child(7) { animation-delay: 0.7s; }
+
+        @keyframes fadeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        
+        .node-container {
+            position: relative;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            
+            padding-top: 6px; 
+            flex-shrink: 0;
+        }
+
+        .node {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            position: relative;
+            z-index: 2;
+            background-color: var(--bg-void);
+            transition: all 0.3s ease;
+        }
+
+        
+        .entry.shipped .node {
+            background-color: var(--text-stark);
+            box-shadow: 0 0 10px 2px rgba(255,255,255,0.2);
+        }
+
+        .entry.shipped .node::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background-color: var(--text-stark);
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            animation: pulseGlow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+            50% { transform: translate(-50%, -50%) scale(3.5); opacity: 0; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+        }
+
+        
+        .entry.wip .node {
+            background: transparent;
+            border: 2px solid #555;
+            border-top-color: #fff;
+            animation: spin 4s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        
+        .entry.planned .node {
+            border: 1px solid #333;
+            background: var(--bg-void);
+        }
+        
+        .entry.planned .content {
+            opacity: 0.5;
+            transition: opacity 0.3s ease;
+        }
+        
+        .entry.planned:hover .content {
+            opacity: 0.8;
+        }
+
+
+        
+        .content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-top: 2px;
+        }
+
+        
+        .meta {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 4px;
+        }
+
+        .meta span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        
+        .meta span:not(:last-child)::after {
+            content: '';
+            display: block;
+            width: 4px;
+            height: 1px;
+            background-color: #333;
+        }
+
+        .version {
+            color: #ccc;
+            font-weight: 700;
+        }
+
+        h2.title {
+            font-size: 20px;
+            font-weight: 400;
+            color: var(--text-stark);
+            letter-spacing: -0.01em;
+            margin: 0;
+            transition: color 0.2s ease;
+        }
+
+        .entry:hover h2.title {
+            text-shadow: 0 0 15px rgba(255,255,255,0.3);
+        }
+
+        p.desc {
+            font-size: 15px;
+            color: #aaa;
+            font-weight: 300;
+            line-height: 1.6;
+            max-width: 700px;
+            margin-top: 4px;
+        }
+
+        
+        .tags {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .tag {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            padding: 4px 8px;
+            border: 1px solid #222;
+            border-radius: 2px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: all 0.2s ease;
+        }
+
+        .entry:hover .tag {
+            border-color: #444;
+            color: #999;
+        }
+
+        
+        .entry-card {
+            padding: 24px;
+            margin: -24px;
+            border-radius: 8px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+
+        .entry-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: linear-gradient(145deg, rgba(255,255,255,0.03) 0%, rgba(0,0,0,0) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .entry:hover .entry-card::before {
+            opacity: 1;
+        }
+
+
+        
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 40px;
+            }
+            
+            header {
+                position: relative;
+                top: 0;
+                height: auto;
+                flex-direction: row;
+                flex-wrap: wrap;
+                align-items: flex-start;
+                gap: 40px;
+            }
+
+            .system-status {
+                border-top: none;
+                border-left: 1px solid var(--line-color);
+                padding-top: 0;
+                padding-left: 24px;
+            }
+            
+            .legend {
+                margin-top: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 24px; }
+            header { flex-direction: column; gap: 24px; }
+            .system-status { border-left: none; padding-left: 0; border-top: 1px solid var(--line-color); padding-top: 24px; width: 100%; }
+            .entry { gap: 20px; }
+            .ledger::before { left: 19px; }
+            .node-container { width: 40px; }
+            .entry-card { padding: 16px; margin: -16px; }
+            .meta { flex-wrap: wrap; gap: 8px; }
+            .meta span:not(:last-child)::after { display: none; }
+        }
+
+    </style>
+</head>
+<body vid="6">
+
+    <div class="container" vid="7">
+        <header vid="8">
+            <div class="title-block" vid="9">
+                <div class="brand-mark" vid="10">
+                    
+                    <svg class="brand-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" vid="11">
+                        <defs vid="12">
+                            <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%" vid="13">
+                                <stop offset="0%" stop-color="#ffffff" vid="14"></stop>
+                                <stop offset="100%" stop-color="#333333" vid="15"></stop>
+                            </linearGradient>
+                            <linearGradient id="grad2" x1="100%" y1="0%" x2="0%" y2="100%" vid="16">
+                                <stop offset="0%" stop-color="#111111" vid="17"></stop>
+                                <stop offset="100%" stop-color="#888888" vid="18"></stop>
+                            </linearGradient>
+                            <linearGradient id="grad3" x1="50%" y1="100%" x2="50%" y2="0%" vid="19">
+                                <stop offset="0%" stop-color="#050505" vid="20"></stop>
+                                <stop offset="100%" stop-color="#cccccc" vid="21"></stop>
+                            </linearGradient>
+                        </defs>
+                        
+                        
+                        <path d="M20 20 L80 50 L20 80 Z" fill="#000" filter="blur(10px)" opacity="0.5" vid="22"></path>
+                        
+                        
+                        <path d="M30 20 C40 10, 60 30, 80 50 L50 65 C40 50, 40 30, 30 20 Z" fill="url(#grad1)" vid="23"></path>
+                        <path d="M80 50 C90 60, 50 90, 30 80 L45 55 C55 65, 70 55, 80 50 Z" fill="url(#grad2)" vid="24"></path>
+                        <path d="M30 80 C10 70, 10 30, 30 20 L45 40 C35 45, 35 65, 30 80 Z" fill="url(#grad3)" vid="25"></path>
+                        
+                        
+                        <path d="M45 40 L70 52 L45 60 Z" fill="#050505" vid="26"></path>
+                    </svg>
+                </div>
+                <h1 vid="27">Ledger / 01</h1>
+                <p vid="28">Continuous shipping manifest. System architecture, product updates, and planned topologies.</p>
+                
+                <div class="legend" vid="29">
+                    <div class="legend-item" vid="30"><div class="legend-node shipped" vid="31"></div> Shipped / Active</div>
+                    <div class="legend-item" vid="32"><div class="legend-node wip" vid="33"></div> In Progress / Compiling</div>
+                    <div class="legend-item" vid="34"><div class="legend-node planned" vid="35"></div> Planned / Queue</div>
+                </div>
+            </div>
+
+            <div class="system-status" vid="36">
+                <div class="status-row" vid="37">
+                    <span vid="38">Uptime</span>
+                    <span class="status-value" vid="39">99.998%</span>
+                </div>
+                <div class="status-row" vid="40">
+                    <span vid="41">Last Deploy</span>
+                    <span class="status-value" vid="42">T-02:14:00</span>
+                </div>
+                <div class="status-row" vid="43">
+                    <span vid="44">Nodes</span>
+                    <span class="status-value" vid="45">1,024 Active</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="ledger" vid="46">
+            
+            
+            <div class="entry shipped" vid="47">
+                <div class="node-container" vid="48"><div class="node" vid="49"></div></div>
+                <div class="entry-card" vid="50">
+                    <div class="content" vid="51">
+                        <div class="meta" vid="52">
+                            <span class="version" vid="53">v3.1.0</span>
+                            <span class="tag-cat" vid="54">Core Compute</span>
+                            <span class="date" vid="55">OCT 26 2023</span>
+                        </div>
+                        <h2 class="title" vid="56">Volumetric Caching Matrix</h2>
+                        <p class="desc" vid="57">Deployed the new distributed memory structure. Read latency across European regions reduced by 47%. The architecture now supports predictive pre-fetching based on user velocity.</p>
+                        <div class="tags" vid="58">
+                            <span class="tag" vid="59">Redis</span>
+                            <span class="tag" vid="60">Topology</span>
+                            <span class="tag" vid="61">Latency</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry shipped" vid="62">
+                <div class="node-container" vid="63"><div class="node" vid="64"></div></div>
+                <div class="entry-card" vid="65">
+                    <div class="content" vid="66">
+                        <div class="meta" vid="67">
+                            <span class="version" vid="68">v3.0.5</span>
+                            <span class="tag-cat" vid="69">Interface</span>
+                            <span class="date" vid="70">OCT 12 2023</span>
+                        </div>
+                        <h2 class="title" vid="71">Optical Depth Rendering</h2>
+                        <p class="desc" vid="72">Overhauled the primary dashboard UI. Replaced flat shadows with WebGL-powered ambient light falloff, creating a strictly monochromatic but spatially deep interface.</p>
+                        <div class="tags" vid="73">
+                            <span class="tag" vid="74">WebGL</span>
+                            <span class="tag" vid="75">Shaders</span>
+                            <span class="tag" vid="76">UI/UX</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry shipped" vid="77">
+                <div class="node-container" vid="78"><div class="node" vid="79"></div></div>
+                <div class="entry-card" vid="80">
+                    <div class="content" vid="81">
+                        <div class="meta" vid="82">
+                            <span class="version" vid="83">v3.0.0</span>
+                            <span class="tag-cat" vid="84">Auth</span>
+                            <span class="date" vid="85">SEP 28 2023</span>
+                        </div>
+                        <h2 class="title" vid="86">Zero-Knowledge Authentication Protocol</h2>
+                        <p class="desc" vid="87">Transitioned all user validation to a zero-knowledge proof system. Server logs no longer contain identifiable payload hashes during the handshake sequence.</p>
+                        <div class="tags" vid="88">
+                            <span class="tag" vid="89">Security</span>
+                            <span class="tag" vid="90">Cryptography</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="entry wip" vid="91">
+                <div class="node-container" vid="92"><div class="node" vid="93"></div></div>
+                <div class="entry-card" vid="94">
+                    <div class="content" vid="95">
+                        <div class="meta" vid="96">
+                            <span class="version" vid="97">v3.2.0-rc</span>
+                            <span class="tag-cat" vid="98">Data Pipeline</span>
+                            <span class="date" vid="99">IN PROGRESS</span>
+                        </div>
+                        <h2 class="title" vid="100">Real-time Telemetry Ingestion</h2>
+                        <p class="desc" vid="101">Rewriting the Kafka consumer logic to handle 5x the current throughput. Currently running shadow tests in staging. Adjusting partition balancing to prevent bottlenecking on hot shards.</p>
+                        <div class="tags" vid="102">
+                            <span class="tag" vid="103">Kafka</span>
+                            <span class="tag" vid="104">Streaming</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="entry planned" vid="105">
+                <div class="node-container" vid="106"><div class="node" vid="107"></div></div>
+                <div class="entry-card" vid="108">
+                    <div class="content" vid="109">
+                        <div class="meta" vid="110">
+                            <span class="version" vid="111">TBD</span>
+                            <span class="tag-cat" vid="112">Infrastructure</span>
+                            <span class="date" vid="113">Q1 2024</span>
+                        </div>
+                        <h2 class="title" vid="114">Edge Computing Migration</h2>
+                        <p class="desc" vid="115">Move static asset rendering and lightweight API logic directly to edge nodes via Cloudflare Workers to bypass primary cluster routing entirely.</p>
+                        <div class="tags" vid="116">
+                            <span class="tag" vid="117">Edge</span>
+                            <span class="tag" vid="118">Routing</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry planned" vid="119">
+                <div class="node-container" vid="120"><div class="node" vid="121"></div></div>
+                <div class="entry-card" vid="122">
+                    <div class="content" vid="123">
+                        <div class="meta" vid="124">
+                            <span class="version" vid="125">TBD</span>
+                            <span class="tag-cat" vid="126">Database</span>
+                            <span class="date" vid="127">Q1 2024</span>
+                        </div>
+                        <h2 class="title" vid="128">PostgreSQL Sharding Strategy</h2>
+                        <p class="desc" vid="129">Architectural planning for splitting the primary monolith database into logical tenant-based shards as we approach 10TB of active row data.</p>
+                        <div class="tags" vid="130">
+                            <span class="tag" vid="131">DBA</span>
+                            <span class="tag" vid="132">Scaling</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entry planned" vid="133">
+                <div class="node-container" vid="134"><div class="node" vid="135"></div></div>
+                <div class="entry-card" vid="136">
+                    <div class="content" vid="137">
+                        <div class="meta" vid="138">
+                            <span class="version" vid="139">TBD</span>
+                            <span class="tag-cat" vid="140">Design System</span>
+                            <span class="date" vid="141">Q2 2024</span>
+                        </div>
+                        <h2 class="title" vid="142">Component Library Deprecation</h2>
+                        <p class="desc" vid="143">Phase out legacy React class components in favor of purely functional, headless UI hooks styled with the new internal token system.</p>
+                        <div class="tags" vid="144">
+                            <span class="tag" vid="145">React</span>
+                            <span class="tag" vid="146">Design Tokens</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+
+</body></html>

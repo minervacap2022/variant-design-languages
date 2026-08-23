@@ -1,0 +1,734 @@
+<html lang="en" vid="0"><head vid="1">
+<meta charset="UTF-8" vid="2">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+<title vid="4">ParkLog - Field Journal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&amp;display=swap" rel="stylesheet" vid="7">
+
+<style vid="8">
+    :root {
+        --parchment: #F5F0E8;
+        --parchment-dark: #E8E0D1;
+        --moss: #4A7C59;
+        --moss-dark: #355C41;
+        --sage: #8FAF8F;
+        --sage-light: #B8CBB8;
+        --gold: #C9A84C;
+        --ink: #2C2C2C;
+        --ink-light: #5A5A5A;
+        --berry: #D46A6A;
+        
+        --radius-sm: 8px;
+        --radius-md: 16px;
+        --radius-lg: 24px;
+        --radius-pill: 999px;
+        
+        --shadow-float: 0 12px 32px rgba(44, 44, 44, 0.12), 0 4px 8px rgba(44, 44, 44, 0.05);
+        --shadow-soft-inset: inset 0 2px 0 rgba(255, 255, 255, 0.6), inset 0 -2px 0 rgba(0, 0, 0, 0.04);
+        --shadow-button: 0 4px 0 var(--moss-dark), 0 8px 12px rgba(74, 124, 89, 0.3);
+        
+        --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+        --timing: 0.6s;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        font-family: 'Nunito', sans-serif;
+        background-color: #DFE4DF; 
+        color: var(--ink);
+        overflow: hidden;
+        height: 100vh;
+        width: 100vw;
+        position: relative;
+    }
+
+    h1, h2, h3, .serif {
+        font-family: 'Playfair Display', serif;
+    }
+
+    
+    #map-layer {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+        background-image: 
+            radial-gradient(circle at 20% 30%, transparent 20%, rgba(143, 175, 143, 0.1) 21%, transparent 22%),
+            radial-gradient(circle at 20% 30%, transparent 40%, rgba(143, 175, 143, 0.1) 41%, transparent 42%),
+            radial-gradient(circle at 20% 30%, transparent 60%, rgba(143, 175, 143, 0.1) 61%, transparent 62%),
+            radial-gradient(circle at 80% 80%, transparent 15%, rgba(143, 175, 143, 0.15) 16%, transparent 17%),
+            radial-gradient(circle at 80% 80%, transparent 35%, rgba(143, 175, 143, 0.15) 36%, transparent 37%);
+        background-size: 150vmax 150vmax;
+        background-position: center;
+        background-color: #E8ECE8;
+    }
+
+    
+    .trail {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+    }
+
+    .trail path {
+        fill: none;
+        stroke: var(--sage-light);
+        stroke-width: 2;
+        stroke-dasharray: 6 6;
+        stroke-linecap: round;
+    }
+
+    
+    #markers-layer {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 2;
+    }
+
+    .marker {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        cursor: pointer;
+        transition: transform 0.3s var(--spring);
+    }
+
+    .marker:hover {
+        transform: translate(-50%, -50%) scale(1.15);
+    }
+
+    
+    .marker.visited {
+        width: 36px;
+        height: 36px;
+        background: var(--moss);
+        border-radius: 50%;
+        border: 3px solid var(--parchment);
+        box-shadow: 0 4px 8px rgba(74, 124, 89, 0.4), var(--shadow-soft-inset);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10;
+        top: 45%;
+        left: 55%;
+    }
+
+    .marker.visited svg {
+        width: 18px;
+        height: 18px;
+        fill: var(--parchment);
+    }
+
+    
+    .marker.unvisited {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 2px dashed var(--sage);
+        background: rgba(245, 240, 232, 0.6);
+        backdrop-filter: blur(2px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        top: 25%;
+        left: 70%;
+    }
+
+    .marker.unvisited::after {
+        content: '';
+        width: 8px;
+        height: 8px;
+        background: var(--sage);
+        border-radius: 50%;
+        opacity: 0.5;
+    }
+
+    
+    .marker.cluster {
+        top: 65%;
+        left: 30%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+    }
+
+    .cluster-berries {
+        position: relative;
+        width: 100%;
+        height: 100%;
+    }
+
+    .berry {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: var(--berry);
+        border-radius: 50%;
+        border: 2px solid var(--parchment);
+        box-shadow: inset -2px -2px 0 rgba(0,0,0,0.1), inset 2px 2px 0 rgba(255,255,255,0.4);
+    }
+    
+    .berry:nth-child(1) { top: 4px; left: 14px; }
+    .berry:nth-child(2) { top: 18px; left: 4px; background: var(--gold); }
+    .berry:nth-child(3) { top: 20px; left: 22px; }
+
+    .cluster-count {
+        position: absolute;
+        bottom: -4px;
+        right: -4px;
+        background: var(--ink);
+        color: var(--parchment);
+        font-size: 11px;
+        font-weight: 800;
+        padding: 2px 6px;
+        border-radius: var(--radius-pill);
+        border: 2px solid var(--parchment);
+        z-index: 2;
+    }
+
+    
+    #header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        padding: 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 10;
+        pointer-events: none; 
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--parchment);
+        padding: 8px 16px;
+        border-radius: var(--radius-pill);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08), var(--shadow-soft-inset);
+        pointer-events: auto;
+    }
+
+    .logo-icon {
+        width: 20px;
+        height: 20px;
+        background: var(--moss);
+        border-radius: 6px;
+        position: relative;
+        transform: rotate(45deg);
+    }
+    .logo-icon::after {
+        content: '';
+        position: absolute;
+        top: 50%; left: 50%;
+        width: 8px; height: 8px;
+        background: var(--parchment);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    .logo-text {
+        font-family: 'Playfair Display', serif;
+        font-weight: 700;
+        font-size: 18px;
+        color: var(--ink);
+        letter-spacing: -0.5px;
+    }
+
+    .progress-pill {
+        background: var(--gold);
+        color: var(--ink);
+        font-weight: 800;
+        font-size: 13px;
+        padding: 8px 16px;
+        border-radius: var(--radius-pill);
+        box-shadow: 0 4px 12px rgba(201, 168, 76, 0.3), var(--shadow-soft-inset);
+        pointer-events: auto;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .progress-pill svg {
+        width: 14px;
+        height: 14px;
+    }
+
+    
+    #ui-layer {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 16px;
+        gap: 16px;
+        z-index: 5;
+    }
+
+    .card {
+        background: var(--parchment);
+        border-radius: var(--radius-lg);
+        pointer-events: auto;
+        box-shadow: var(--shadow-float), var(--shadow-soft-inset);
+        border: 1px solid rgba(255,255,255,0.8);
+        position: relative;
+        overflow: hidden;
+        animation: springUp 0.8s var(--spring) backwards;
+    }
+
+    
+    .card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background-image: radial-gradient(var(--parchment-dark) 1px, transparent 1px);
+        background-size: 12px 12px;
+        opacity: 0.3;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    
+    .park-info {
+        padding: 24px;
+        animation-delay: 0.1s;
+    }
+
+    .park-info > * { position: relative; z-index: 1; }
+
+    .meta-label {
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: var(--sage);
+        font-weight: 800;
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .park-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 16px;
+    }
+
+    .park-title {
+        font-size: 28px;
+        line-height: 1.1;
+        color: var(--ink);
+        margin-bottom: 6px;
+    }
+
+    .park-region {
+        font-size: 14px;
+        color: var(--ink-light);
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .park-region svg {
+        width: 12px; height: 12px;
+        fill: var(--sage);
+    }
+
+    .badge-wrap {
+        background: var(--parchment-dark);
+        border-radius: 50%;
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: inset 0 2px 4px rgba(0,0,0,0.05), 0 1px 0 rgba(255,255,255,0.8);
+    }
+
+    .badge-wrap img {
+        width: 32px;
+        height: 32px;
+        object-fit: cover;
+        border-radius: 50%;
+    }
+
+    .park-stats {
+        display: flex;
+        gap: 16px;
+        margin-bottom: 24px;
+        padding-top: 16px;
+        border-top: 2px dashed var(--parchment-dark);
+    }
+
+    .stat {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .stat-val {
+        font-family: 'Playfair Display', serif;
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--ink);
+    }
+
+    .btn-primary {
+        width: 100%;
+        background: var(--moss);
+        color: var(--parchment);
+        border: none;
+        padding: 16px;
+        border-radius: var(--radius-md);
+        font-family: 'Nunito', sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        box-shadow: var(--shadow-button), inset 0 2px 0 rgba(255,255,255,0.2);
+        transition: transform 0.1s, box-shadow 0.1s;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .btn-primary:active {
+        transform: translateY(4px);
+        box-shadow: 0 0 0 var(--moss-dark), inset 0 2px 0 rgba(0,0,0,0.1);
+    }
+
+    .btn-primary svg {
+        width: 18px;
+        height: 18px;
+        fill: currentColor;
+    }
+
+    
+    .timeline-card {
+        padding: 0;
+        background: transparent;
+        box-shadow: none;
+        border: none;
+        animation-delay: 0.2s;
+    }
+    
+    .timeline-card::before { display: none; } 
+
+    
+    .scallop-header {
+        height: 24px;
+        background-image: radial-gradient(circle at 12px 24px, var(--parchment) 12px, transparent 13px);
+        background-size: 24px 24px;
+        background-repeat: repeat-x;
+        width: 100%;
+        position: relative;
+        z-index: 2;
+        filter: drop-shadow(0 -4px 4px rgba(0,0,0,0.03));
+    }
+
+    .timeline-body {
+        background: var(--parchment);
+        padding: 24px;
+        border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+        box-shadow: var(--shadow-float), var(--shadow-soft-inset);
+        position: relative;
+        margin-top: -1px; 
+    }
+
+    
+    .timeline-body::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background-image: radial-gradient(var(--parchment-dark) 1px, transparent 1px);
+        background-size: 12px 12px;
+        opacity: 0.3;
+        pointer-events: none;
+    }
+
+    .timeline-header-text {
+        font-size: 16px;
+        font-weight: 800;
+        color: var(--ink);
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        position: relative;
+    }
+    
+    .timeline-header-text::after {
+        content: '';
+        flex-grow: 1;
+        height: 2px;
+        background-image: linear-gradient(to right, var(--sage-light) 50%, transparent 50%);
+        background-size: 8px 100%;
+    }
+
+    .timeline-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        position: relative;
+    }
+
+    
+    .timeline-list::before {
+        content: '';
+        position: absolute;
+        top: 10px;
+        bottom: 20px;
+        left: 7px;
+        width: 2px;
+        background-image: linear-gradient(to bottom, var(--sage) 50%, transparent 50%);
+        background-size: 100% 8px;
+        z-index: 1;
+    }
+
+    .timeline-item {
+        display: flex;
+        gap: 16px;
+        padding-bottom: 20px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .timeline-item:last-child {
+        padding-bottom: 0;
+    }
+
+    .node {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--parchment);
+        border: 3px solid var(--sage);
+        margin-top: 4px;
+        flex-shrink: 0;
+        box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
+        z-index: 2;
+    }
+
+    .timeline-item.active .node {
+        background: var(--gold);
+        border-color: var(--parchment);
+        box-shadow: 0 0 0 2px var(--gold), inset 0 2px 0 rgba(255,255,255,0.5);
+    }
+
+    .timeline-content {
+        background: rgba(255, 255, 255, 0.4);
+        border: 1px solid var(--parchment-dark);
+        padding: 12px 16px;
+        border-radius: var(--radius-md);
+        flex-grow: 1;
+        box-shadow: 0 2px 0 rgba(0,0,0,0.02);
+    }
+
+    .time-date {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--sage);
+        margin-bottom: 4px;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .time-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--ink);
+    }
+    
+    .time-desc {
+        font-size: 13px;
+        color: var(--ink-light);
+        margin-top: 2px;
+        line-height: 1.4;
+    }
+
+    @keyframes springUp {
+        0% { transform: translateY(100px); opacity: 0; }
+        100% { transform: translateY(0); opacity: 1; }
+    }
+
+    
+    @media (min-width: 768px) {
+        #ui-layer {
+            flex-direction: column;
+            justify-content: center;
+            width: 420px;
+            padding-left: 32px;
+            padding-bottom: 32px; 
+            pointer-events: none;
+        }
+
+        #header {
+            padding: 32px;
+        }
+
+        .card {
+            box-shadow: 0 24px 48px rgba(44, 44, 44, 0.15), var(--shadow-soft-inset);
+        }
+        
+        .marker.visited { top: 40%; left: 60%; }
+        .marker.unvisited { top: 30%; left: 75%; }
+        .marker.cluster { top: 70%; left: 40%; }
+    }
+
+</style>
+</head>
+<body vid="9">
+
+    
+    <div id="map-layer" vid="10">
+        <svg class="trail" viewBox="0 0 100 100" preserveAspectRatio="none" vid="11">
+            <path d="M-10,50 Q20,30 40,60 T90,40 T120,60" vid="12"></path>
+            <path d="M20,-10 Q30,40 60,30 T80,80 T110,90" vid="13"></path>
+        </svg>
+    </div>
+
+    
+    <div id="markers-layer" vid="14">
+        
+        
+        <div class="marker unvisited" title="Unvisited Park" vid="15"></div>
+        
+        
+        <div class="marker cluster" title="3 Parks Nearby" vid="16">
+            <div class="cluster-berries" vid="17">
+                <div class="berry" vid="18"></div>
+                <div class="berry" vid="19"></div>
+                <div class="berry" vid="20"></div>
+            </div>
+            <div class="cluster-count" vid="21">3</div>
+        </div>
+
+        
+        <div class="marker visited" title="Yosemite National Park" vid="22">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" vid="23">
+                <path d="M17 8C17 5.24 14.76 3 12 3C9.24 3 7 5.24 7 8C7 13 12 21 12 21C12 21 17 13 17 8ZM12 10C10.9 10 10 9.1 10 8C10 6.9 10.9 6 12 6C13.1 6 14 6.9 14 8C14 9.1 13.1 10 12 10Z" vid="24"></path>
+            </svg>
+        </div>
+    </div>
+
+    
+    <header id="header" vid="25">
+        <div class="logo" vid="26">
+            <div class="logo-icon" vid="27"></div>
+            <div class="logo-text" vid="28">ParkLog</div>
+        </div>
+        <div class="progress-pill" vid="29">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vid="30">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" vid="31"></path>
+                <polyline points="22 4 12 14.01 9 11.01" vid="32"></polyline>
+            </svg>
+            12/63
+        </div>
+    </header>
+
+    
+    <main id="ui-layer" vid="33">
+        
+        
+        <section class="card park-info" vid="34">
+            <span class="meta-label" vid="35">Selected Entry</span>
+            
+            <div class="park-header" vid="36">
+                <div vid="37">
+                    <h1 class="park-title serif" vid="38">Yosemite</h1>
+                    <div class="park-region" vid="39">
+                        <svg viewBox="0 0 24 24" vid="40"><path d="M12 2L2 22H22L12 2Z" vid="41"></path></svg>
+                        Sierra Nevada, CA
+                    </div>
+                </div>
+                <div class="badge-wrap" vid="42">
+                    
+                    <img src="https://images.unsplash.com/photo-1518623489648-a173ef7824f3?auto=format&amp;fit=crop&amp;w=100&amp;q=80" alt="Yosemite Stamp" vid="43">
+                </div>
+            </div>
+
+            <div class="park-stats" vid="44">
+                <div class="stat" vid="45">
+                    <span class="meta-label" vid="46">Est.</span>
+                    <span class="stat-val" vid="47">1890</span>
+                </div>
+                <div class="stat" vid="48">
+                    <span class="meta-label" vid="49">Acres</span>
+                    <span class="stat-val" vid="50">761K</span>
+                </div>
+                <div class="stat" vid="51">
+                    <span class="meta-label" vid="52">Flora</span>
+                    <span class="stat-val" vid="53">20%</span>
+                </div>
+            </div>
+
+            <button class="btn-primary" vid="54">
+                <svg viewBox="0 0 24 24" vid="55">
+                    <path d="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" vid="56"></path>
+                </svg>
+                Log Check-in
+            </button>
+        </section>
+
+        
+        <section class="timeline-card" vid="57">
+            <div class="scallop-header" vid="58"></div>
+            <div class="timeline-body" vid="59">
+                <h2 class="timeline-header-text" vid="60">Expedition Log</h2>
+                
+                <div class="timeline-list" vid="61">
+                    
+                    <div class="timeline-item active" vid="62">
+                        <div class="node" vid="63"></div>
+                        <div class="timeline-content" vid="64">
+                            <div class="time-date" vid="65">OCT 12, 2023 • 08:30 AM</div>
+                            <div class="time-title" vid="66">Half Dome Base</div>
+                            <div class="time-desc" vid="67">Spotted two Steller's Jays near the trailhead.</div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="timeline-item" vid="68">
+                        <div class="node" vid="69"></div>
+                        <div class="timeline-content" vid="70">
+                            <div class="time-date" vid="71">OCT 11, 2023 • 16:15 PM</div>
+                            <div class="time-title" vid="72">Glacier Point</div>
+                            <div class="time-desc" vid="73">Collected passport stamp. Golden hour lighting.</div>
+                        </div>
+                    </div>
+                    
+                    
+                    <div class="timeline-item" vid="74">
+                        <div class="node" vid="75"></div>
+                        <div class="timeline-content" vid="76">
+                            <div class="time-date" vid="77">OCT 11, 2023 • 09:00 AM</div>
+                            <div class="time-title" vid="78">Valley Arrival</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+</body></html>

@@ -1,0 +1,586 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">AETHER | Web Development Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500&amp;family=Syne:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        :root {
+            --bg: #030303;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-highlight: rgba(255, 255, 255, 0.2);
+            --text-main: #f0f0f0;
+            --text-muted: #888888;
+            --liquid-accent: #ffffff;
+            --curve-ease: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Manrope', sans-serif;
+            overflow-x: hidden;
+            width: 100vw;
+            cursor: none; 
+        }
+
+        
+        h1, h2, h3, h4 {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            line-height: 0.9;
+            letter-spacing: -0.02em;
+        }
+
+        .display-text {
+            font-size: clamp(4rem, 12vw, 12rem);
+            background: linear-gradient(180deg, #fff 0%, #aaa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            mix-blend-mode: difference;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section-header {
+            font-size: clamp(2rem, 5vw, 4rem);
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 1rem;
+            display: inline-block;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+            max-width: 60ch;
+        }
+
+        
+        .ambient-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .liquid-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .orb-1 {
+            width: 60vw;
+            height: 60vw;
+            top: -20%;
+            left: -10%;
+            background: radial-gradient(circle, #222 0%, transparent 70%);
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 50vw;
+            height: 50vw;
+            bottom: -10%;
+            right: -10%;
+            background: radial-gradient(circle, #1a1a1a 0%, transparent 70%);
+            animation-delay: -5s;
+        }
+
+        
+        .caustic-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            mix-blend-mode: screen;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        .caustic-path {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.4);
+            stroke-width: 2;
+            stroke-linecap: round;
+            filter: blur(2px);
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: drawLine 4s var(--curve-ease) forwards, floatLine 10s infinite alternate ease-in-out;
+        }
+
+        
+        .glass-panel {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-top: 1px solid var(--glass-highlight);
+            border-radius: 24px;
+            padding: 3rem;
+            transition: all 0.4s var(--curve-ease);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+            transition: 0.5s;
+        }
+
+        .glass-panel:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5);
+        }
+
+        .glass-panel:hover::before {
+            left: 100%;
+        }
+
+        
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 2rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            mix-blend-mode: difference;
+        }
+
+        .logo {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: -0.05em;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-item {
+            text-decoration: none;
+            color: white;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            position: relative;
+        }
+
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0%;
+            height: 1px;
+            background: white;
+            transition: width 0.3s var(--curve-ease);
+        }
+
+        .nav-item:hover::after {
+            width: 100%;
+        }
+
+        main {
+            position: relative;
+            z-index: 1;
+        }
+
+        section {
+            padding: 8rem 3rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero-section {
+            align-items: center;
+            text-align: center;
+            padding-top: 15vh;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 2rem;
+            width: 100%;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        
+        .cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, background-color 0.3s;
+            mix-blend-mode: difference;
+        }
+        
+        .cursor-dot {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+        }
+
+        
+        body:hover .cursor.active {
+            width: 80px;
+            height: 80px;
+            background-color: white;
+            mix-blend-mode: difference;
+            border: none;
+        }
+
+        
+        .service-card {
+            grid-column: span 4;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 400px;
+        }
+        
+        .project-row {
+            grid-column: 1 / -1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 3rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            transition: padding 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .project-row:hover {
+            padding: 4rem 0;
+        }
+        
+        .project-row:hover .project-title {
+            padding-left: 2rem;
+            color: #fff;
+        }
+
+        .project-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 4vw;
+            color: #666;
+            transition: all 0.4s var(--curve-ease);
+        }
+
+        .project-meta {
+            text-align: right;
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 0.4s var(--curve-ease);
+        }
+        
+        .project-row:hover .project-meta {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .btn-liquid {
+            margin-top: 3rem;
+            padding: 1.2rem 3rem;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: white;
+            font-family: 'Manrope', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            border-radius: 100px;
+            cursor: pointer;
+            overflow: hidden;
+            position: relative;
+            transition: border-color 0.3s;
+        }
+
+        .btn-liquid::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s var(--curve-ease);
+            z-index: -1;
+        }
+
+        .btn-liquid:hover {
+            color: black;
+            border-color: white;
+        }
+
+        .btn-liquid:hover::before {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            33% { transform: translate(30px, -50px); }
+            66% { transform: translate(-20px, 20px); }
+        }
+
+        @keyframes drawLine {
+            to { stroke-dashoffset: 0; }
+        }
+
+        @keyframes floatLine {
+            0% { transform: rotate(0deg) scale(1); }
+            100% { transform: rotate(5deg) scale(1.05); }
+        }
+
+        
+        @media (max-width: 1024px) {
+            .service-card { grid-column: span 6; }
+        }
+
+        @media (max-width: 768px) {
+            .service-card { grid-column: span 12; height: auto; min-height: 300px; }
+            .display-text { font-size: 15vw; }
+            .project-title { font-size: 8vw; }
+            nav { padding: 1.5rem; }
+        }
+
+        
+        .reveal-text {
+            overflow: hidden;
+            display: block;
+        }
+        .reveal-text span {
+            display: block;
+            transform: translateY(100%);
+            animation: textUp 1s var(--curve-ease) forwards;
+        }
+        
+        @keyframes textUp {
+            to { transform: translateY(0); }
+        }
+
+    </style>
+</head>
+<body vid="9">
+
+    
+    <div class="cursor" vid="10"></div>
+    <div class="cursor-dot" vid="11"></div>
+
+    
+    <div class="ambient-canvas" vid="12">
+        <div class="liquid-orb orb-1" vid="13"></div>
+        <div class="liquid-orb orb-2" vid="14"></div>
+    </div>
+
+    
+    <svg class="caustic-overlay" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg" vid="15">
+        <filter id="displacementFilter" vid="16">
+            <feTurbulence type="turbulence" baseFrequency="0.01" numOctaves="3" result="turbulence" vid="17"></feTurbulence>
+            <feDisplacementMap in2="turbulence" in="SourceGraphic" scale="50" xChannelSelector="R" yChannelSelector="G" vid="18"></feDisplacementMap>
+        </filter>
+        <g filter="url(#displacementFilter)" vid="19">
+            <path class="caustic-path" d="M100,500 C200,100 500,100 600,500 S900,900 900,500" style="animation-delay: 0.2s" vid="20"></path>
+            <path class="caustic-path" d="M50,300 C300,50 600,50 800,400 S950,800 50,800" style="animation-delay: 0.5s" vid="21"></path>
+            <path class="caustic-path" d="M200,800 C400,600 600,900 800,200" style="animation-delay: 0.8s" vid="22"></path>
+        </g>
+    </svg>
+
+    <nav vid="23">
+        <div class="logo" vid="24">Aether</div>
+        <div class="nav-links" vid="25">
+            <a href="#work" class="nav-item hover-target" vid="26">Work</a>
+            <a href="#studio" class="nav-item hover-target" vid="27">Studio</a>
+            <a href="#contact" class="nav-item hover-target" vid="28">Contact</a>
+        </div>
+    </nav>
+
+    <main vid="29">
+        
+        <section class="hero-section" vid="30">
+            <h1 class="display-text" vid="31">
+                <span class="reveal-text" vid="32"><span style="animation-delay: 0.1s" vid="33">Digital</span></span>
+                <span class="reveal-text" vid="34"><span style="animation-delay: 0.2s" vid="35">Refraction</span></span>
+            </h1>
+            <p style="margin-top: 2rem; opacity: 0; animation: textUp 1s 0.5s forwards;" vid="36">
+                We forge interfaces that behave like fluid matter.<br vid="37">
+                High-viscosity web development for the avant-garde.
+            </p>
+            <button class="btn-liquid hover-target" style="opacity: 0; animation: textUp 1s 0.7s forwards;" vid="38">
+                Explore The Void
+            </button>
+        </section>
+
+        
+        <section id="studio" vid="39">
+            <div class="grid-layout" vid="40">
+                <div style="grid-column: span 12; margin-bottom: 4rem;" vid="41">
+                    <h2 class="section-header" vid="42">Liquid Methodology</h2>
+                    <p vid="43">We do not build static pages. We engineer digital environments that react, breathe, and flow with user intent.</p>
+                </div>
+
+                <div class="glass-panel service-card hover-target" vid="44">
+                    <h3 style="font-size: 1.5rem; margin-bottom: 1rem;" vid="45">Viscosity UI</h3>
+                    <p style="font-size: 0.95rem;" vid="46">Interfaces with weight and momentum. We use physics-based animation libraries to create interactions that feel tactile and responsive.</p>
+                    <div style="margin-top: auto; width: 40px; height: 40px; border: 1px solid white; border-radius: 50%; display: flex; align-items: center; justify-content: center;" vid="47">→</div>
+                </div>
+
+                <div class="glass-panel service-card hover-target" vid="48">
+                    <h3 style="font-size: 1.5rem; margin-bottom: 1rem;" vid="49">Caustic Rendering</h3>
+                    <p style="font-size: 0.95rem;" vid="50">WebGL and shader development that mimics the properties of light and glass. Advanced visual fidelity for performance-critical brands.</p>
+                    <div style="margin-top: auto; width: 40px; height: 40px; border: 1px solid white; border-radius: 50%; display: flex; align-items: center; justify-content: center;" vid="51">→</div>
+                </div>
+
+                <div class="glass-panel service-card hover-target" vid="52">
+                    <h3 style="font-size: 1.5rem; margin-bottom: 1rem;" vid="53">Fluid Systems</h3>
+                    <p style="font-size: 0.95rem;" vid="54">Backend architecture that scales like water. Headless CMS implementations (Sanity, Contentful) coupled with liquid-fast Next.js frontends.</p>
+                    <div style="margin-top: auto; width: 40px; height: 40px; border: 1px solid white; border-radius: 50%; display: flex; align-items: center; justify-content: center;" vid="55">→</div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="work" style="padding: 0 3rem;" vid="56">
+            <div style="margin-bottom: 6rem;" vid="57">
+                <h2 class="section-header" vid="58">Solidified Light</h2>
+            </div>
+
+            <div class="project-row hover-target" vid="59">
+                <h3 class="project-title" vid="60">Onyx Finance</h3>
+                <div class="project-meta" vid="61">
+                    <span style="display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: #888;" vid="62">Sector</span>
+                    <span style="font-size: 1.1rem; color: #fff;" vid="63">Fintech / WebGL</span>
+                </div>
+            </div>
+
+            <div class="project-row hover-target" vid="64">
+                <h3 class="project-title" vid="65">Vesper Gallery</h3>
+                <div class="project-meta" vid="66">
+                    <span style="display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: #888;" vid="67">Sector</span>
+                    <span style="font-size: 1.1rem; color: #fff;" vid="68">Art / E-Commerce</span>
+                </div>
+            </div>
+
+            <div class="project-row hover-target" vid="69">
+                <h3 class="project-title" vid="70">Carbon Architects</h3>
+                <div class="project-meta" vid="71">
+                    <span style="display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: #888;" vid="72">Sector</span>
+                    <span style="font-size: 1.1rem; color: #fff;" vid="73">Real Estate / 3D</span>
+                </div>
+            </div>
+
+            <div class="project-row hover-target" vid="74">
+                <h3 class="project-title" vid="75">Aeon Motors</h3>
+                <div class="project-meta" vid="76">
+                    <span style="display: block; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: #888;" vid="77">Sector</span>
+                    <span style="font-size: 1.1rem; color: #fff;" vid="78">Automotive / Experience</span>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="contact" vid="79">
+            <div class="glass-panel" style="width: 100%; max-width: 800px; margin: 0 auto; text-align: center; padding: 6rem 2rem;" vid="80">
+                <h2 style="font-size: 3rem; margin-bottom: 2rem;" vid="81">Initiate Flow</h2>
+                <p style="margin: 0 auto 3rem auto;" vid="82">Ready to transmute your vision into digital reality?</p>
+                <a href="mailto:hello@aether.studio" class="display-text hover-target" style="font-size: clamp(2rem, 5vw, 4rem); text-decoration: none; border-bottom: 2px solid rgba(255,255,255,0.2);" vid="83">hello@aether.studio</a>
+            </div>
+            
+            <footer style="margin-top: auto; padding-top: 6rem; width: 100%; display: flex; justify-content: space-between; color: #444; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em;" vid="84">
+                <div vid="85">© 2024 Aether Studio</div>
+                <div vid="86">London • Tokyo • New York</div>
+            </footer>
+        </section>
+    </main>
+
+    <script vid="87">
+        
+        const cursor = document.querySelector('.cursor');
+        const cursorDot = document.querySelector('.cursor-dot');
+        const hoverTargets = document.querySelectorAll('.hover-target');
+
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX;
+            const y = e.clientY;
+            
+            
+            cursorDot.style.left = x + 'px';
+            cursorDot.style.top = y + 'px';
+            
+            
+            setTimeout(() => {
+                cursor.style.left = x + 'px';
+                cursor.style.top = y + 'px';
+            }, 50);
+        });
+
+        
+        hoverTargets.forEach(target => {
+            target.addEventListener('mouseenter', () => {
+                cursor.classList.add('active');
+            });
+            target.addEventListener('mouseleave', () => {
+                cursor.classList.remove('active');
+            });
+        });
+
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+
+</body></html>

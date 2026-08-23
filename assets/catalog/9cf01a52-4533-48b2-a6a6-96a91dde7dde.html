@@ -1,0 +1,497 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">Aura - Mental Health Companion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        :root {
+            --text-primary: #3d5a80;
+            --text-secondary: #829ab1;
+            --accent-blue: #70A4FF;
+            --glass-bg: rgba(255, 255, 255, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            
+            
+            --safe-top: env(safe-area-inset-top, 24px);
+            --safe-bottom: env(safe-area-inset-bottom, 24px);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            user-select: none;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+            background-color: #F9FBFF;
+        }
+
+        
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        
+        .ui-layer {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding-top: var(--safe-top);
+            padding-bottom: var(--safe-bottom);
+        }
+
+        
+        .header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 24px;
+            animation: fadeIn 2s ease-out;
+        }
+
+        .status-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            padding: 8px 16px;
+            border-radius: 100px;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: var(--accent-blue);
+            box-shadow: 0 0 8px var(--accent-blue);
+            animation: pulseDot 3s infinite ease-in-out;
+        }
+
+        .status-text {
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            opacity: 0.8;
+        }
+
+        
+        .center-stage {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 0 32px;
+            text-align: center;
+        }
+
+        .primary-prompt {
+            font-size: 1.75rem;
+            font-weight: 300;
+            line-height: 1.3;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+            opacity: 0;
+            transform: translateY(10px);
+            animation: textReveal 1.5s 0.5s forwards cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .secondary-context {
+            font-size: 0.95rem;
+            font-weight: 400;
+            color: var(--text-secondary);
+            opacity: 0;
+            transform: translateY(10px);
+            animation: textReveal 1.5s 0.8s forwards cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        
+        .voice-dock {
+            width: 100%;
+            padding: 0 24px 32px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .visualizer-container {
+            width: 100%;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        
+        .water-ripple {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(112,164,255,0.4) 0%, rgba(112,164,255,0) 70%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .ripple-1 { width: 40px; height: 40px; animation: rippleAnim 4s infinite linear; }
+        .ripple-2 { width: 40px; height: 40px; animation: rippleAnim 4s infinite linear 1s; }
+        .ripple-3 { width: 40px; height: 40px; animation: rippleAnim 4s infinite linear 2s; }
+        .ripple-4 { width: 40px; height: 40px; animation: rippleAnim 4s infinite linear 3s; }
+
+        @keyframes rippleAnim {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+            100% { transform: translate(-50%, -50%) scale(6); opacity: 0; }
+        }
+
+        
+        .controls-overlay {
+            position: absolute;
+            bottom: max(var(--safe-bottom), 32px);
+            left: 24px;
+            right: 24px;
+            display: flex;
+            justify-content: space-between;
+            pointer-events: none; 
+        }
+
+        .icon-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            pointer-events: auto;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .icon-btn:active {
+            transform: scale(0.92);
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .icon-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+            opacity: 0.8;
+        }
+
+        
+        @keyframes pulseDot {
+            0%, 100% { opacity: 0.4; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        @keyframes textReveal {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+    </style>
+</head>
+<body vid="9">
+
+    
+    <div id="canvas-container" vid="10">
+        <canvas id="glcanvas" vid="11"></canvas>
+    </div>
+
+    
+    <div class="ui-layer" vid="12">
+        
+        <header class="header" vid="13">
+            <div class="status-pill" vid="14">
+                <div class="status-dot" vid="15"></div>
+                <span class="status-text" vid="16">Listening</span>
+            </div>
+        </header>
+
+        <main class="center-stage" vid="17">
+            <h1 class="primary-prompt" id="dynamic-text" vid="18">I'm here.<br vid="19">Take your time.</h1>
+            <p class="secondary-context" vid="20">Speak whenever you're ready.</p>
+        </main>
+
+        <div class="voice-dock" vid="21">
+            <div class="visualizer-container" id="ripple-container" vid="22">
+                <div class="water-ripple ripple-1" vid="23"></div>
+                <div class="water-ripple ripple-2" vid="24"></div>
+                <div class="water-ripple ripple-3" vid="25"></div>
+                <div class="water-ripple ripple-4" vid="26"></div>
+            </div>
+            
+            <div class="controls-overlay" vid="27">
+                <button class="icon-btn" aria-label="End Session" vid="28">
+                    <svg viewBox="0 0 24 24" vid="29">
+                        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z" vid="30"></path>
+                    </svg>
+                </button>
+                <button class="icon-btn" aria-label="Keyboard Input" vid="31">
+                    <svg viewBox="0 0 24 24" vid="32">
+                        <path d="M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z" vid="33"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    
+    <script vid="34">
+        const canvas = document.getElementById('glcanvas');
+        const gl = canvas.getContext('webgl');
+
+        if (!gl) {
+            console.error('WebGL not supported');
+        }
+
+        
+        
+        const vertexShaderSource = `
+            attribute vec2 a_position;
+            void main() {
+                gl_Position = vec4(a_position, 0.0, 1.0);
+            }
+        `;
+
+        const fragmentShaderSource = `
+            precision highp float;
+            uniform vec2 u_resolution;
+            uniform float u_time;
+
+            // Pseudo-random generator for noise
+            float random(vec2 st) {
+                return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
+            }
+
+            // Simplex/Perlin noise helper for fluid motion
+            vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+            vec2 mod289(vec2 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+            vec3 permute(vec3 x) { return mod289(((x*34.0)+1.0)*x); }
+            float snoise(vec2 v) {
+                const vec4 C = vec4(0.211324865405187, 0.366025403784439, -0.577350269189626, 0.024390243902439);
+                vec2 i  = floor(v + dot(v, C.yy) );
+                vec2 x0 = v -   i + dot(i, C.xx);
+                vec2 i1;
+                i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+                vec4 x12 = x0.xyxy + C.xxzz;
+                x12.xy -= i1;
+                i = mod289(i);
+                vec3 p = permute( permute( i.y + vec3(0.0, i1.y, 1.0 )) + i.x + vec3(0.0, i1.x, 1.0 ) );
+                vec3 m = max(0.5 - vec3(dot(x0,x0), dot(x12.xy,x12.xy), dot(x12.zw,x12.zw)), 0.0);
+                m = m*m ;
+                m = m*m ;
+                vec3 x = 2.0 * fract(p * C.www) - 1.0;
+                vec3 h = abs(x) - 0.5;
+                vec3 ox = floor(x + 0.5);
+                vec3 a0 = x - ox;
+                m *= 1.79284291400159 - 0.85373472095314 * ( a0*a0 + h*h );
+                vec3 g;
+                g.x  = a0.x  * x0.x  + h.x  * x0.y;
+                g.yz = a0.yz * x12.xz + h.yz * x12.yw;
+                return 130.0 * dot(m, g);
+            }
+
+            void main() {
+                vec2 st = gl_FragCoord.xy / u_resolution.xy;
+                
+                // Adjust for aspect ratio
+                st.x *= u_resolution.x / u_resolution.y;
+
+                // Time scaled for slow, calming movement
+                float t = u_time * 0.15;
+
+                // Color Palette extracted from reference
+                vec3 cWhite = vec3(0.98, 0.99, 1.0);
+                vec3 cIceBlue = vec3(0.86, 0.92, 0.98);
+                vec3 cMidBlue = vec3(0.76, 0.85, 0.96);
+                vec3 cAccentBlue = vec3(0.44, 0.64, 1.0);
+
+                // Create fluid displacement using noise
+                vec2 pos = st;
+                
+                float n1 = snoise(pos * 1.5 + vec2(t * 0.5, t * 0.3));
+                float n2 = snoise(pos * 2.0 - vec2(t * 0.4, t * 0.6));
+                
+                // Base structure based on coordinates and noise
+                float gradientTopLeft = distance(st, vec2(0.2 + n1 * 0.2, 0.8 + n2 * 0.2));
+                float gradientBottom = distance(st, vec2(0.5 + n2 * 0.3, 0.1 - n1 * 0.2));
+                float streak = distance(st, vec2(0.8 + n1 * 0.4, 0.6 + n2 * 0.4));
+
+                // Blending
+                vec3 color = cWhite;
+                color = mix(color, cIceBlue, smoothstep(1.2, 0.0, gradientTopLeft));
+                color = mix(color, cMidBlue, smoothstep(1.5, 0.2, gradientBottom));
+                
+                // The distinct blue streak/swoosh
+                float swooshIntensity = smoothstep(0.8, 0.1, streak) * snoise(pos * 3.0 + t);
+                color = mix(color, cAccentBlue, swooshIntensity * 0.4);
+
+                // Add slight vertical gradient for depth
+                color -= vec3(st.y * 0.05);
+
+                // --- The crucial texture/grain ---
+                // The reference has a very pronounced, fine grain.
+                float grain = random(gl_FragCoord.xy * 0.01 + u_time * 0.001);
+                
+                // Apply grain. Subtracting creates the specific photographic noise look.
+                color -= (grain * 0.045); 
+
+                gl_FragColor = vec4(color, 1.0);
+            }
+        `;
+
+        
+        function createShader(gl, type, source) {
+            const shader = gl.createShader(type);
+            gl.shaderSource(shader, source);
+            gl.compileShader(shader);
+            if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                console.error('Shader compile error:', gl.getShaderInfoLog(shader));
+                gl.deleteShader(shader);
+                return null;
+            }
+            return shader;
+        }
+
+        const vertexShader = createShader(gl, gl.VERTEX_SHADER, vertexShaderSource);
+        const fragmentShader = createShader(gl, gl.FRAGMENT_SHADER, fragmentShaderSource);
+
+        const program = gl.createProgram();
+        gl.attachShader(program, vertexShader);
+        gl.attachShader(program, fragmentShader);
+        gl.linkProgram(program);
+
+        const positionBuffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+        const positions = [
+            -1.0, -1.0,
+             1.0, -1.0,
+            -1.0,  1.0,
+            -1.0,  1.0,
+             1.0, -1.0,
+             1.0,  1.0,
+        ];
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(positions), gl.STATIC_DRAW);
+
+        const positionAttributeLocation = gl.getAttribLocation(program, "a_position");
+        gl.enableVertexAttribArray(positionAttributeLocation);
+        gl.vertexAttribPointer(positionAttributeLocation, 2, gl.FLOAT, false, 0, 0);
+
+        const resolutionUniformLocation = gl.getUniformLocation(program, "u_resolution");
+        const timeUniformLocation = gl.getUniformLocation(program, "u_time");
+
+        function resizeCanvas() {
+            
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = window.innerWidth * dpr;
+            canvas.height = window.innerHeight * dpr;
+            gl.viewport(0, 0, canvas.width, canvas.height);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        let startTime = Date.now();
+
+        function render() {
+            gl.useProgram(program);
+            
+            const currentTime = (Date.now() - startTime) / 1000.0;
+            gl.uniform1f(timeUniformLocation, currentTime);
+            gl.uniform2f(resolutionUniformLocation, canvas.width, canvas.height);
+
+            gl.drawArrays(gl.TRIANGLES, 0, 6);
+            requestAnimationFrame(render);
+        }
+        
+        render();
+
+        
+        
+        const ripples = document.querySelectorAll('.water-ripple');
+        let isSpeaking = false;
+
+        
+        setInterval(() => {
+            isSpeaking = Math.random() > 0.4; 
+            if (isSpeaking) {
+                document.querySelector('.status-text').textContent = 'Listening';
+                document.querySelector('.status-dot').style.backgroundColor = 'var(--accent-blue)';
+                ripples.forEach(r => r.style.animationPlayState = 'running');
+            } else {
+                document.querySelector('.status-text').textContent = 'Processing';
+                document.querySelector('.status-dot').style.backgroundColor = 'var(--text-secondary)';
+                ripples.forEach(r => r.style.animationPlayState = 'paused');
+            }
+        }, 3000);
+
+        
+        const prompts = [
+            "I'm here.<br>Take your time.",
+            "How has your body felt today?",
+            "I'm listening.",
+            "Notice your breathing for a moment."
+        ];
+        let promptIndex = 0;
+        const textElement = document.getElementById('dynamic-text');
+
+        setInterval(() => {
+            if(!isSpeaking) {
+                textElement.style.opacity = 0;
+                textElement.style.transform = 'translateY(10px)';
+                
+                setTimeout(() => {
+                    promptIndex = (promptIndex + 1) % prompts.length;
+                    textElement.innerHTML = prompts[promptIndex];
+                    
+                    
+                    void textElement.offsetWidth;
+                    
+                    textElement.style.transition = 'all 1.5s cubic-bezier(0.2, 0.8, 0.2, 1)';
+                    textElement.style.opacity = 1;
+                    textElement.style.transform = 'translateY(0)';
+                }, 1500); 
+            }
+        }, 12000);
+
+    </script>
+
+</body></html>

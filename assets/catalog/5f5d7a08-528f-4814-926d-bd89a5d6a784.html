@@ -1,0 +1,153 @@
+<html vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    
+    <style vid="5">
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background-color: #0c0c0c;
+            color: #e0e0c7;
+        }
+        
+        .cosmic-circle {
+            border-radius: 50%;
+            border: 1px solid rgba(173, 190, 142, 0.6);
+        }
+        
+        .cosmic-pill {
+            border-radius: 9999px;
+            background-color: rgba(173, 190, 142, 0.8);
+        }
+        
+        .cosmic-card {
+            background-color: rgba(12, 12, 12, 0.8);
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .cosmic-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 16px;
+            border: 1px solid rgba(173, 190, 142, 0.3);
+            pointer-events: none;
+        }
+        
+        .cosmic-overlay {
+            background: linear-gradient(to bottom, rgba(12, 12, 12, 0), rgba(12, 12, 12, 0.9));
+        }
+        
+        .cosmic-text {
+            letter-spacing: 0.05em;
+        }
+        
+        .cosmic-title {
+            letter-spacing: 0.1em;
+            font-weight: 500;
+        }
+        
+        .cosmic-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+        
+        .star-icon {
+            color: #adbe8e;
+        }
+    </style>
+
+  <style type="text/css">
+/*! tailwindcss v4.1.11 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-space-x-reverse:0;--tw-border-style:solid;--tw-font-weight:initial;--tw-tracking:initial;--tw-backdrop-blur:initial;--tw-backdrop-brightness:initial;--tw-backdrop-contrast:initial;--tw-backdrop-grayscale:initial;--tw-backdrop-hue-rotate:initial;--tw-backdrop-invert:initial;--tw-backdrop-opacity:initial;--tw-backdrop-saturate:initial;--tw-backdrop-sepia:initial}}}@layer theme{:root,:host{--font-sans:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--color-black:#000;--color-white:#fff;--spacing:.25rem;--container-md:28rem;--text-sm:.875rem;--text-sm--line-height:calc(1.25/.875);--text-xl:1.25rem;--text-xl--line-height:calc(1.75/1.25);--text-2xl:1.5rem;--text-2xl--line-height:calc(2/1.5);--font-weight-semibold:600;--tracking-widest:.1em;--blur-sm:8px;--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring{outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab,currentcolor 50%,transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.absolute{position:absolute}.relative{position:relative}.-top-1{top:calc(var(--spacing)*-1)}.top-4{top:calc(var(--spacing)*4)}.-right-1{right:calc(var(--spacing)*-1)}.right-0{right:calc(var(--spacing)*0)}.right-4{right:calc(var(--spacing)*4)}.bottom-0{bottom:calc(var(--spacing)*0)}.left-0{left:calc(var(--spacing)*0)}.mx-auto{margin-inline:auto}.mb-3{margin-bottom:calc(var(--spacing)*3)}.mb-4{margin-bottom:calc(var(--spacing)*4)}.flex{display:flex}.h-1{height:calc(var(--spacing)*1)}.h-3{height:calc(var(--spacing)*3)}.h-4{height:calc(var(--spacing)*4)}.h-6{height:calc(var(--spacing)*6)}.h-8{height:calc(var(--spacing)*8)}.h-10{height:calc(var(--spacing)*10)}.h-16{height:calc(var(--spacing)*16)}.h-full{height:100%}.h-screen{height:100vh}.min-h-screen{min-height:100vh}.w-1{width:calc(var(--spacing)*1)}.w-3{width:calc(var(--spacing)*3)}.w-4{width:calc(var(--spacing)*4)}.w-6{width:calc(var(--spacing)*6)}.w-8{width:calc(var(--spacing)*8)}.w-10{width:calc(var(--spacing)*10)}.w-16{width:calc(var(--spacing)*16)}.w-full{width:100%}.max-w-md{max-width:var(--container-md)}.flex-1{flex:1}.flex-col{flex-direction:column}.items-center{align-items:center}.items-start{align-items:flex-start}.justify-between{justify-content:space-between}.justify-center{justify-content:center}:where(.space-x-2>:not(:last-child)){--tw-space-x-reverse:0;margin-inline-start:calc(calc(var(--spacing)*2)*var(--tw-space-x-reverse));margin-inline-end:calc(calc(var(--spacing)*2)*calc(1 - var(--tw-space-x-reverse)))}:where(.space-x-4>:not(:last-child)){--tw-space-x-reverse:0;margin-inline-start:calc(calc(var(--spacing)*4)*var(--tw-space-x-reverse));margin-inline-end:calc(calc(var(--spacing)*4)*calc(1 - var(--tw-space-x-reverse)))}.rounded-full{border-radius:3.40282e38px}.border{border-style:var(--tw-border-style);border-width:1px}.border-\[\#adbe8e\]{border-color:#adbe8e}.bg-\[\#adbe8e\]{background-color:#adbe8e}.bg-black{background-color:var(--color-black)}.object-cover{object-fit:cover}.p-6{padding:calc(var(--spacing)*6)}.px-6{padding-inline:calc(var(--spacing)*6)}.py-4{padding-block:calc(var(--spacing)*4)}.pt-6{padding-top:calc(var(--spacing)*6)}.pb-4{padding-bottom:calc(var(--spacing)*4)}.text-center{text-align:center}.text-2xl{font-size:var(--text-2xl);line-height:var(--tw-leading,var(--text-2xl--line-height))}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.text-xl{font-size:var(--text-xl);line-height:var(--tw-leading,var(--text-xl--line-height))}.text-\[8px\]{font-size:8px}.font-semibold{--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold)}.tracking-widest{--tw-tracking:var(--tracking-widest);letter-spacing:var(--tracking-widest)}.text-\[\#adbe8e\]{color:#adbe8e}.text-black{color:var(--color-black)}.text-white{color:var(--color-white)}.opacity-80{opacity:.8}.backdrop-blur-sm{--tw-backdrop-blur:blur(var(--blur-sm));-webkit-backdrop-filter:var(--tw-backdrop-blur,)var(--tw-backdrop-brightness,)var(--tw-backdrop-contrast,)var(--tw-backdrop-grayscale,)var(--tw-backdrop-hue-rotate,)var(--tw-backdrop-invert,)var(--tw-backdrop-opacity,)var(--tw-backdrop-saturate,)var(--tw-backdrop-sepia,);backdrop-filter:var(--tw-backdrop-blur,)var(--tw-backdrop-brightness,)var(--tw-backdrop-contrast,)var(--tw-backdrop-grayscale,)var(--tw-backdrop-hue-rotate,)var(--tw-backdrop-invert,)var(--tw-backdrop-opacity,)var(--tw-backdrop-saturate,)var(--tw-backdrop-sepia,)}}@property --tw-space-x-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}@property --tw-backdrop-blur{syntax:"*";inherits:false}@property --tw-backdrop-brightness{syntax:"*";inherits:false}@property --tw-backdrop-contrast{syntax:"*";inherits:false}@property --tw-backdrop-grayscale{syntax:"*";inherits:false}@property --tw-backdrop-hue-rotate{syntax:"*";inherits:false}@property --tw-backdrop-invert{syntax:"*";inherits:false}@property --tw-backdrop-opacity{syntax:"*";inherits:false}@property --tw-backdrop-saturate{syntax:"*";inherits:false}@property --tw-backdrop-sepia{syntax:"*";inherits:false}
+  </style></head>
+<body class="min-h-screen" vid="6">
+    <div class="max-w-md mx-auto h-screen flex flex-col" vid="7">
+        <!-- Header -->
+        <header class="px-6 pt-6 pb-4 flex items-center justify-between" vid="8">
+            <div class="cosmic-circle w-10 h-10 flex items-center justify-center" vid="9">
+                <svg class="w-6 h-6 text-[#adbe8e]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" vid="10">
+                    <path d="M12 2L14.2 8.2L20.5 8.5L15.5 13L17 19L12 16L7 19L8.5 13L3.5 8.5L9.8 8.2L12 2Z" stroke="currentColor" stroke-width="1.5" vid="11"></path>
+                </svg>
+            </div>
+            <div class="cosmic-title text-xl tracking-widest text-center text-[#adbe8e]" vid="12">COSMOMATE</div>
+            <div class="cosmic-circle w-10 h-10 flex items-center justify-center" vid="13">
+                <div class="relative" vid="14">
+                    <svg class="w-6 h-6 text-[#adbe8e]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" vid="15">
+                        <path d="M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="1.5" vid="16"></path>
+                        <path d="M14 9C14 10.1046 13.1046 11 12 11C10.8954 11 10 10.1046 10 9C10 7.89543 10.8954 7 12 7C13.1046 7 14 7.89543 14 9Z" stroke="currentColor" stroke-width="1.5" vid="17"></path>
+                        <path d="M16 15C16 16.6569 14.2091 18 12 18C9.79086 18 8 16.6569 8 15" stroke="currentColor" stroke-width="1.5" vid="18"></path>
+                    </svg>
+                    <div class="absolute -top-1 -right-1 cosmic-circle w-3 h-3 bg-[#adbe8e] flex items-center justify-center text-[8px] text-black font-semibold" vid="19">3</div>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Counter -->
+        
+        
+        <!-- Main Card -->
+        <div class="px-6 flex-1" vid="20">
+            <div class="cosmic-card h-full" vid="21">
+                <div class="relative h-full" vid="22">
+                    <img src="https://images.unsplash.com/photo-1614313913007-2b4ae8ce32d6?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=1000&amp;q=80" class="w-full h-full object-cover" alt="Alien landscape" vid="23">
+                    
+                    <div class="absolute top-4 right-4 cosmic-circle w-8 h-8 bg-black bg-opacity-30 backdrop-blur-sm flex items-center justify-center" vid="24">
+                        <svg class="w-4 h-4 text-[#adbe8e]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" vid="25">
+                            <path d="M12 2L14.2 8.2L20.5 8.5L15.5 13L17 19L12 16L7 19L8.5 13L3.5 8.5L9.8 8.2L12 2Z" fill="currentColor" vid="26"></path>
+                        </svg>
+                    </div>
+                    
+                    <div class="absolute bottom-0 left-0 right-0 cosmic-overlay p-6" vid="27">
+                        <div class="flex justify-between items-start mb-3" vid="28">
+                            <div vid="29">
+                                <h2 class="cosmic-title text-2xl text-white" vid="30">Zorgax</h2>
+                                <div class="flex items-center space-x-2 text-sm opacity-80" vid="31">
+                                    <span vid="32">Andromeda Galaxy</span>
+                                    <div class="w-1 h-1 rounded-full bg-[#adbe8e]" vid="33"></div>
+                                    <span vid="34">42 light years away</span>
+                                </div>
+                            </div>
+                            
+                        </div>
+                        
+                        <p class="text-sm opacity-80 mb-4" vid="35">Telepathic being seeking compatible life form for interstellar adventures. Enjoys nebula gazing, quantum computing, and has 3 tentacles. Can breathe in 7 different atmospheres.</p>
+                        
+                        
+                        
+                        <div class="flex space-x-4" vid="36">
+                            <button class="cosmic-circle w-16 h-16 flex items-center justify-center border border-[#adbe8e] bg-black bg-opacity-30 backdrop-blur-sm" vid="37">
+                                <svg class="w-8 h-8 text-[#adbe8e]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" vid="38">
+                                    <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vid="39"></path>
+                                </svg>
+                            </button>
+                            <button class="cosmic-circle w-16 h-16 flex-1 flex items-center justify-center bg-[#adbe8e] text-black" vid="40">
+                                <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" vid="41">
+                                    <path d="M4 12H20M20 12L14 6M20 12L14 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vid="42"></path>
+                                </svg>
+                            </button>
+                            <button class="cosmic-circle w-16 h-16 flex items-center justify-center border border-[#adbe8e] bg-black bg-opacity-30 backdrop-blur-sm" vid="43">
+                                <svg class="w-8 h-8 text-[#adbe8e]" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" vid="44">
+                                    <path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.28 2 8.5C2 5.42 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.09C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.42 22 8.5C22 12.28 18.6 15.36 13.45 20.04L12 21.35Z" fill="currentColor" vid="45"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom Navigation -->
+        <div class="px-6 py-4" vid="46">
+            
+        </div>
+    </div>
+
+</body></html>

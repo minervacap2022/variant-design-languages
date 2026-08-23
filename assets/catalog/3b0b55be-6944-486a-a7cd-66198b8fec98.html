@@ -1,0 +1,308 @@
+<html lang="ko" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">마무리 - Welcome</title>
+    
+    <style vid="5">
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500&family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap');
+
+        :root {
+            
+            --bg-base: #EBE5DF;      
+            --bg-cream: #F4EFEA;     
+            --card-cream: #FDFCF8;   
+            
+            --sage-green: #9CAD98;   
+            --sage-light: #C4CEC0;
+            --lavender: #B8B0C6;     
+            --lavender-light: #D4CDDE;
+            
+            --text-dark: #3E342F;    
+            --text-muted: #827873;   
+            
+            --shadow-soft: 0 12px 30px rgba(62, 52, 47, 0.08);
+            --shadow-crisp: 0 2px 10px rgba(62, 52, 47, 0.04);
+            
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Inter', sans-serif;
+            --font-script: 'Caveat', cursive;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-base); 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: var(--font-sans);
+            color: var(--text-dark);
+        }
+
+        #app-container {
+            width: 375px; 
+            height: 812px;
+            background-color: var(--bg-cream);
+            position: relative;
+            overflow: hidden;
+            border-radius: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        
+        .paper-texture {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.4;
+            mix-blend-mode: multiply;
+            z-index: 1;
+        }
+
+        .diary-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: linear-gradient(to bottom, rgba(130, 120, 115, 0.06) 1px, transparent 1px);
+            background-size: 100% 28px;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        
+        .content-layer {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 100px;
+        }
+
+        
+        .welcome-card {
+            background-color: var(--card-cream);
+            width: 310px;
+            border-radius: 4px;
+            padding: 50px 32px 40px;
+            position: relative;
+            box-shadow: var(--shadow-soft), 0 0 0 1px rgba(255,255,255,0.5) inset;
+            transform: rotate(-1deg);
+            display: flex;
+            flex-direction: column;
+        }
+
+        
+        .tape {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%) rotate(2deg);
+            width: 70px;
+            height: 22px;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(0,0,0,0.03);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+            z-index: 20;
+        }
+
+        
+        .botanical-art {
+            position: absolute;
+            top: -30px;
+            right: -20px;
+            width: 140px;
+            height: 180px;
+            pointer-events: none;
+            z-index: 15;
+            opacity: 0.9;
+        }
+
+        
+        .greeting-title {
+            font-family: var(--font-serif);
+            font-size: 28px;
+            font-weight: 400;
+            font-style: italic;
+            line-height: 1.4;
+            color: var(--text-dark);
+            margin-bottom: 32px;
+            position: relative;
+            z-index: 10;
+            letter-spacing: -0.02em;
+        }
+
+        .greeting-message {
+            font-family: var(--font-sans);
+            font-size: 13.5px;
+            line-height: 1.9;
+            color: var(--text-muted);
+            letter-spacing: 0.01em;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 10;
+        }
+
+        
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .postal-stamp {
+            width: 54px;
+            height: 54px;
+            transform: rotate(-12deg);
+            opacity: 0.65;
+        }
+
+        .signature {
+            font-family: var(--font-script);
+            font-size: 26px;
+            color: var(--text-dark);
+            padding-right: 10px;
+            transform: rotate(-2deg);
+        }
+
+        
+        .action-container {
+            margin-top: auto;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .start-btn {
+            background: transparent;
+            border: 1px solid var(--sage-green);
+            color: var(--text-dark);
+            padding: 16px 36px;
+            border-radius: 30px;
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background-color: rgba(253, 252, 248, 0.5);
+            backdrop-filter: blur(4px);
+        }
+
+        .start-btn:hover {
+            background-color: var(--sage-green);
+            color: white;
+        }
+
+        .start-btn:active {
+            transform: scale(0.98);
+        }
+
+    </style>
+</head>
+<body vid="6">
+
+    <div id="app-container" vid="7">
+        
+        <svg class="paper-texture" vid="8">
+            <filter id="noise" vid="9">
+                <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" vid="10"></feTurbulence>
+                <feColorMatrix type="matrix" values="1 0 0 0 0, 0 1 0 0 0, 0 0 1 0 0, 0 0 0 0.045 0" vid="11"></feColorMatrix>
+            </filter>
+            <rect width="100%" height="100%" filter="url(#noise)" vid="12"></rect>
+        </svg>
+
+        
+        <div class="diary-lines" vid="13"></div>
+
+        <div class="content-layer" vid="14">
+            
+            <div class="welcome-card" vid="15">
+                <div class="tape" vid="16"></div>
+
+                
+                <svg class="botanical-art" viewBox="0 0 140 180" vid="17">
+                    
+                    <path d="M70,180 Q60,110 110,20" fill="none" stroke="var(--sage-green)" stroke-width="0.8" stroke-linecap="round" vid="18"></path>
+                    
+                    
+                    <path d="M68,140 C50,135 45,110 55,100 C60,95 70,110 68,140" fill="var(--sage-light)" opacity="0.4" stroke="var(--sage-green)" stroke-width="0.4" vid="19"></path>
+                    <path d="M75,100 C95,90 100,65 90,55 C85,50 75,65 75,100" fill="var(--sage-light)" opacity="0.3" stroke="var(--sage-green)" stroke-width="0.4" vid="20"></path>
+                    <path d="M90,50 C75,45 65,25 75,15 C80,10 95,25 90,50" fill="var(--sage-light)" opacity="0.3" stroke="var(--sage-green)" stroke-width="0.4" vid="21"></path>
+
+                    
+                    <path d="M70,160 Q100,130 130,70" fill="none" stroke="var(--sage-green)" stroke-width="0.5" stroke-dasharray="2 3" vid="22"></path>
+                    
+                    
+                    
+                    <circle cx="110" cy="20" r="3.5" fill="var(--lavender)" opacity="0.8" vid="23"></circle>
+                    <circle cx="104" cy="14" r="2.5" fill="var(--lavender)" opacity="0.6" vid="24"></circle>
+                    <circle cx="116" cy="16" r="2" fill="var(--lavender)" opacity="0.7" vid="25"></circle>
+                    <circle cx="108" cy="28" r="3" fill="var(--lavender)" opacity="0.5" vid="26"></circle>
+                    <circle cx="118" cy="24" r="2" fill="var(--lavender)" opacity="0.6" vid="27"></circle>
+                    
+                    
+                    <circle cx="130" cy="70" r="3" fill="var(--lavender)" opacity="0.7" vid="28"></circle>
+                    <circle cx="125" cy="64" r="2" fill="var(--lavender)" opacity="0.5" vid="29"></circle>
+                    <circle cx="135" cy="75" r="2" fill="var(--lavender)" opacity="0.6" vid="30"></circle>
+                    <circle cx="122" cy="76" r="1.5" fill="var(--lavender)" opacity="0.4" vid="31"></circle>
+
+                    
+                    <path d="M95,35 Q98,32 100,36 Q97,39 95,35" fill="var(--lavender-light)" opacity="0.7" vid="32"></path>
+                    <path d="M115,45 Q112,48 110,45 Q112,42 115,45" fill="var(--lavender-light)" opacity="0.6" vid="33"></path>
+                </svg>
+
+                <h1 class="greeting-title" vid="34">
+                    안녕하세요,<br vid="35">
+                    저는 마무리에요.
+                </h1>
+
+                <p class="greeting-message" vid="36">
+                    당신의 하루와 감정을<br vid="37">이곳에 조용히 담아두세요.<br vid="38"><br vid="39">
+                    저는 이곳을 지켜보며<br vid="40">당신의 이야기에 귀 기울일게요.
+                </p>
+
+                <div class="card-footer" vid="41">
+                    
+                    <svg class="postal-stamp" viewBox="0 0 60 60" vid="42">
+                        
+                        <circle cx="30" cy="30" r="28" fill="none" stroke="var(--lavender)" stroke-width="1.2" stroke-dasharray="3 4" vid="43"></circle>
+                        
+                        <circle cx="30" cy="30" r="23" fill="none" stroke="var(--lavender)" stroke-width="0.6" vid="44"></circle>
+                        
+                        <polygon points="30,16 33.5,24.5 43,24.5 35.5,30.5 38.5,39.5 30,34 21.5,39.5 24.5,30.5 17,24.5 26.5,24.5" fill="var(--lavender)" opacity="0.7" vid="45"></polygon>
+                        
+                        <path d="M 12 30 A 18 18 0 0 1 48 30" fill="none" stroke="var(--lavender)" stroke-width="2" stroke-dasharray="1 8" opacity="0.5" vid="46"></path>
+                    </svg>
+
+                    <div class="signature" vid="47">
+                        — 마무리
+                    </div>
+                </div>
+            </div>
+
+            <div class="action-container" vid="48">
+                <button class="start-btn" vid="49">일기장 펼치기</button>
+            </div>
+
+        </div>
+    </div>
+
+
+</body></html>

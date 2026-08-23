@@ -1,0 +1,481 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">INTERFERENCE // FXHASH</title>
+    <style vid="5">
+        :root {
+            --bg: #000000;
+            --fg: #ffffff;
+            --mono: 'Courier New', Courier, monospace;
+            --sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            --border: 1px solid var(--fg);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            cursor: crosshair; 
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--fg);
+            font-family: var(--mono);
+            overflow-x: hidden;
+            font-size: 14px;
+            line-height: 1.4;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        
+        .crt-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: repeating-linear-gradient(
+                to bottom,
+                rgba(255, 255, 255, 0.03) 0px,
+                rgba(255, 255, 255, 0.03) 1px,
+                transparent 1px,
+                transparent 4px
+            );
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        
+        .layout-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            min-height: 100vh;
+        }
+
+        @media (max-width: 900px) {
+            .layout-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        
+        aside {
+            border-right: var(--border);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: var(--bg);
+            z-index: 10;
+        }
+
+        header {
+            margin-bottom: 4rem;
+        }
+
+        h1 {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: normal;
+            margin-bottom: 0.5rem;
+        }
+
+        .meta-block {
+            margin-bottom: 2rem;
+        }
+
+        .label {
+            opacity: 0.6;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            margin-bottom: 0.25rem;
+            display: block;
+        }
+
+        .value {
+            font-size: 1rem;
+        }
+
+        
+        .mint-interface {
+            border: var(--border);
+            padding: 1.5rem;
+            margin-top: auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mint-interface::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: repeating-linear-gradient(90deg, #fff, #fff 2px, #000 2px, #000 4px);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            border: var(--border);
+            margin: 1rem 0;
+            position: relative;
+        }
+
+        .progress-fill {
+            width: 64%; 
+            height: 100%;
+            background: repeating-linear-gradient(45deg, #fff, #fff 2px, #000 2px, #000 4px);
+        }
+
+        button {
+            width: 100%;
+            background: transparent;
+            color: var(--fg);
+            border: var(--border);
+            padding: 1rem;
+            font-family: var(--mono);
+            text-transform: uppercase;
+            font-size: 1rem;
+            transition: all 0.1s steps(2);
+            position: relative;
+        }
+
+        button:hover {
+            background: var(--fg);
+            color: var(--bg);
+        }
+
+        button:active {
+            transform: translate(2px, 2px);
+        }
+
+        
+        main {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        
+        #canvas-wrapper {
+            flex-grow: 1;
+            position: relative;
+            background: #000;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: var(--border);
+        }
+
+        canvas {
+            display: block;
+        }
+
+        
+        .iterations-panel {
+            height: 250px;
+            border-top: var(--border);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .panel-header {
+            padding: 0.5rem 1rem;
+            border-bottom: var(--border);
+            display: flex;
+            justify-content: space-between;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        .grid-scroller {
+            flex-grow: 1;
+            display: flex;
+            overflow-x: auto;
+            padding: 1rem;
+            gap: 1rem;
+        }
+
+        .grid-item {
+            min-width: 150px;
+            height: 150px;
+            border: var(--border);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s;
+        }
+
+        .grid-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 4px 4px 0px rgba(255,255,255,0.3);
+        }
+
+        
+        .gen-thumb {
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+        }
+
+        
+        .p1 {
+            background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, #fff 2px, #fff 3px);
+            mask-image: linear-gradient(to right, transparent, black, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black, transparent);
+        }
+        
+        
+        .p2 {
+            background-image: radial-gradient(circle, #fff 1px, transparent 1px);
+            background-size: 4px 4px;
+        }
+
+        
+        .p3 {
+            background: repeating-linear-gradient(45deg, #000, #000 5px, #fff 5px, #fff 6px);
+        }
+
+        .item-label {
+            position: absolute;
+            bottom: 4px;
+            right: 4px;
+            background: #000;
+            color: #fff;
+            padding: 2px 4px;
+            font-size: 10px;
+            border: 1px solid #fff;
+        }
+
+        
+        .glitch-text {
+            position: relative;
+        }
+        
+        .glitch-text:hover::before {
+            content: attr(data-text);
+            position: absolute;
+            left: -2px;
+            text-shadow: 1px 0 #fff; 
+            top: 0;
+            color: #fff;
+            background: #000;
+            overflow: hidden;
+            clip: rect(0, 900px, 0, 0); 
+            animation: noise-anim-2 3s infinite linear alternate-reverse;
+        }
+
+        @keyframes noise-anim-2 {
+            0% { clip: rect(12px, 9999px, 5px, 0); }
+            5% { clip: rect(28px, 9999px, 80px, 0); }
+            10% { clip: rect(20px, 9999px, 10px, 0); }
+            15% { clip: rect(60px, 9999px, 2px, 0); }
+            20% { clip: rect(10px, 9999px, 80px, 0); }
+            100% { clip: rect(55px, 9999px, 20px, 0); }
+        }
+
+        
+        .blink {
+            animation: blinker 1s linear infinite;
+        }
+        @keyframes blinker {
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body vid="6">
+
+<div class="crt-overlay" vid="7"></div>
+
+<div class="layout-container" vid="8">
+    <aside vid="9">
+        <div vid="10">
+            <header vid="11">
+                <h1 class="glitch-text" data-text="INTERFERENCE" vid="12">INTERFERENCE</h1>
+                <div class="label" vid="13">GEN_SERIES_04 // FXHASH</div>
+            </header>
+
+            <div class="meta-block" vid="14">
+                <span class="label" vid="15">Artist</span>
+                <div class="value" vid="16">KIM_MAPAN_SYS</div>
+            </div>
+
+            <div class="meta-block" vid="17">
+                <span class="label" vid="18">Algorithm</span>
+                <div class="value" vid="19">Sine-Wave Displacement / Perlin Noise Dithering</div>
+            </div>
+
+            <div class="meta-block" vid="20">
+                <span class="label" vid="21">Supply</span>
+                <div class="value" vid="22">32 / 50 MINTED</div>
+            </div>
+
+            <div class="meta-block" vid="23">
+                <p style="font-size: 0.9rem; opacity: 0.8; margin-top: 2rem;" vid="24">
+                    A rigorous exploration of digital decay. Each iteration subjects a pure sine wave to 50,000 cycles of floating-point errors, resulting in unique topographical interference patterns.
+                </p>
+            </div>
+        </div>
+
+        <div class="mint-interface" vid="25">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;" vid="26">
+                <span vid="27">CURRENT PRICE</span>
+                <span vid="28">12.0 TEZ</span>
+            </div>
+            <div class="progress-bar" vid="29">
+                <div class="progress-fill" vid="30"></div>
+            </div>
+            <button id="mint-btn" vid="31">MINT ITERATION <span class="blink" vid="32">_</span></button>
+            <div style="text-align: center; margin-top: 1rem; font-size: 0.7rem; opacity: 0.5;" vid="33">
+                HASH: 0x8F...A2C1
+            </div>
+        </div>
+    </aside>
+
+    <main vid="34">
+        <div id="canvas-wrapper" vid="35">
+            
+        </div>
+
+        <div class="iterations-panel" vid="36">
+            <div class="panel-header" vid="37">
+                <span vid="38">Recent Mints</span>
+                <span vid="39">Live Feed</span>
+            </div>
+            <div class="grid-scroller" vid="40">
+                
+                <div class="grid-item" vid="41"><div class="gen-thumb p1" vid="42"></div><span class="item-label" vid="43">#32</span></div>
+                <div class="grid-item" vid="44"><div class="gen-thumb p2" vid="45"></div><span class="item-label" vid="46">#31</span></div>
+                <div class="grid-item" vid="47"><div class="gen-thumb p3" vid="48"></div><span class="item-label" vid="49">#30</span></div>
+                <div class="grid-item" vid="50"><div class="gen-thumb p1" style="transform: scaleY(-1);" vid="51"></div><span class="item-label" vid="52">#29</span></div>
+                <div class="grid-item" vid="53"><div class="gen-thumb p2" style="filter: invert(1);" vid="54"></div><span class="item-label" vid="55">#28</span></div>
+                <div class="grid-item" vid="56"><div class="gen-thumb p3" vid="57"></div><span class="item-label" vid="58">#27</span></div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script vid="59">
+    
+    
+    class InterferenceRenderer {
+        constructor(containerId) {
+            this.container = document.getElementById(containerId);
+            this.canvas = document.createElement('canvas');
+            this.ctx = this.canvas.getContext('2d');
+            this.container.appendChild(this.canvas);
+            
+            this.width = 0;
+            this.height = 0;
+            this.time = 0;
+            
+            
+            this.mouse = { x: 0, y: 0 };
+            this.targetMouse = { x: 0, y: 0 };
+            
+            this.init();
+            
+            
+            window.addEventListener('resize', () => this.resize());
+            this.container.addEventListener('mousemove', (e) => {
+                const rect = this.canvas.getBoundingClientRect();
+                this.targetMouse.x = e.clientX - rect.left;
+                this.targetMouse.y = e.clientY - rect.top;
+            });
+        }
+
+        init() {
+            this.resize();
+            this.animate();
+        }
+
+        resize() {
+            this.width = this.container.clientWidth;
+            this.height = this.container.clientHeight;
+            this.canvas.width = this.width;
+            this.canvas.height = this.height;
+        }
+
+        draw() {
+            
+            this.ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+            this.ctx.fillRect(0, 0, this.width, this.height);
+
+            
+            const lines = 60;
+            const pointsPerLine = 100;
+            const margin = 100;
+            const amplitude = 60;
+            
+            
+            this.mouse.x += (this.targetMouse.x - this.mouse.x) * 0.1;
+            this.mouse.y += (this.targetMouse.y - this.mouse.y) * 0.1;
+
+            this.ctx.fillStyle = '#ffffff';
+            
+            
+            for (let i = 0; i < lines; i++) {
+                const yBase = margin + (i / lines) * (this.height - 2 * margin);
+                
+                
+                const distY = Math.abs(yBase - this.mouse.y);
+                const influence = Math.max(0, 1 - distY / 200); 
+
+                for (let j = 0; j < pointsPerLine; j++) {
+                    const x = margin + (j / pointsPerLine) * (this.width - 2 * margin);
+                    
+                    
+                    
+                    const wave1 = Math.sin(j * 0.1 + this.time * 0.02 + i * 0.5);
+                    
+                    const wave2 = Math.sin(j * 0.5 - this.time * 0.05);
+                    
+                    
+                    const mouseInteraction = influence * Math.sin(j * 0.2 + this.time * 0.1) * 100;
+
+                    let yOffset = (wave1 * amplitude * 0.5) + (wave2 * 5) + mouseInteraction;
+
+                    
+                    
+                    const noise = Math.sin(x * yBase); 
+                    if (noise > -0.5) {
+                        const size = 1.5 + (wave1 * 1);
+                        this.ctx.beginPath();
+                        this.ctx.rect(x, yBase + yOffset, size, size); 
+                        this.ctx.fill();
+                    }
+                }
+            }
+        }
+
+        animate() {
+            this.time += 1;
+            this.draw();
+            requestAnimationFrame(() => this.animate());
+        }
+    }
+
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        const art = new InterferenceRenderer('canvas-wrapper');
+        
+        
+        const btn = document.getElementById('mint-btn');
+        btn.addEventListener('click', () => {
+            btn.innerHTML = 'PROCESSING...';
+            setTimeout(() => {
+                btn.innerHTML = 'ERROR: INSUFFICIENT GAS';
+                setTimeout(() => {
+                    btn.innerHTML = 'MINT ITERATION <span class="blink">_</span>';
+                }, 2000);
+            }, 1500);
+        });
+    });
+</script>
+
+
+</body></html>

@@ -1,0 +1,294 @@
+<html lang="en" vid="0"><head vid="1">
+  <meta charset="UTF-8" vid="2">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+  <title vid="4">Pax — AI Duty Drawback Automation</title>
+  
+  <style vid="6">
+    
+    :root{
+      
+      --color-paper:#f4f1ec; 
+      --color-ink:#131313;   
+      --color-ink-70:#4b4b4b;
+      --color-ink-50:#6f6f6f;
+      --color-accent:#e4452e; 
+      --color-accent-soft:#ff7a66;
+
+      
+      --radius-0:0px;
+
+      
+      --shadow-none: none;
+
+      
+      --blur-soft: 12px;
+      --blur-strong: 22px;
+
+      
+      --font-sans: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol';
+
+      
+      --space-1:8px;
+      --space-2:16px;
+      --space-3:24px;
+      --space-4:32px;
+      --space-5:40px;
+      --space-6:48px;
+      --space-8:64px;
+      --space-10:80px;
+
+      
+      --col-left:34vw;
+      --gutter:6.5vw;
+
+      
+      --rule:1px;
+    }
+
+    
+    html, body { height:100%; }
+    body{
+      font-family: var(--font-sans);
+      color: var(--color-ink);
+      background: var(--color-paper);
+      
+      background-image:
+        radial-gradient(rgba(0,0,0,0.03) 0.5px, rgba(0,0,0,0) 0.5px);
+      background-size: 2px 2px;
+      letter-spacing: -0.01em; 
+    }
+
+    
+    .t-eyebrow{ font-size:12px; line-height:16px; letter-spacing:0.12em; text-transform:uppercase; color:var(--color-ink-50);}
+    .t-headline{ font-size:48px; line-height:56px; font-weight:300; }
+    .t-headline b{ font-weight:700; } 
+    .t-sub{ font-size:18px; line-height:28px; color:var(--color-ink-70); }
+    .t-stat-num{ font-size:28px; line-height:32px; font-weight:700; }
+    .t-stat-label{ font-size:12px; line-height:16px; letter-spacing:0.06em; text-transform:uppercase; color:var(--color-ink-50); }
+    .t-legal{ font-size:11px; line-height:16px; color:var(--color-ink-50); }
+
+    
+    .frame{
+      
+      padding: var(--space-8) var(--space-8) var(--space-6) var(--space-8);
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: var(--col-left) var(--gutter) 1fr;
+      column-gap: 0; 
+      align-items:start;
+    }
+
+    
+    .field{
+      position: relative;
+      min-height: 72vh;
+      
+    }
+    .axis{
+      position:absolute; left:0; right:0; top:50%;
+      height: var(--rule); background: rgba(0,0,0,0.15);
+    }
+    .labels{
+      position:absolute; left:0; right:0; top: calc(50% + var(--space-2));
+      display:flex; justify-content:space-between;
+      font-size:12px; color:var(--color-ink-50);
+    }
+
+    
+    .bar{
+      position:absolute; bottom:50%; width:7.5%;
+      transform: translateX(-50%);
+    }
+    .bar::before, .bar::after{
+      content:""; display:block; width:100%; height:24vh;
+      filter: blur(var(--blur-soft));
+    }
+    .bar::before{
+      
+      background: linear-gradient(to top, rgba(0,0,0,0.65), rgba(0,0,0,0.0) 85%);
+      opacity: 0.85;
+      transform: translateY(0);
+    }
+    .bar::after{
+      
+      background: linear-gradient(to bottom, rgba(228,69,46,0.75), rgba(255,122,102,0.15) 70%, rgba(255,122,102,0) 100%);
+      position: relative; top: calc(24vh + var(--space-2));
+      height: 22vh;
+      opacity: 0.9;
+    }
+
+    
+    .m-1::before{ height:18vh; } .m-1::after{ height:16vh; }
+    .m-2::before{ height:22vh; } .m-2::after{ height:18vh; }
+    .m-3::before{ height:28vh; } .m-3::after{ height:20vh; }
+    .m-4::before{ height:34vh; } .m-4::after{ height:22vh; }
+    .m-5::before{ height:26vh; } .m-5::after{ height:18vh; }
+    .m-6::before{ height:20vh; } .m-6::after{ height:16vh; }
+    .m-7::before{ height:24vh; } .m-7::after{ height:18vh; }
+
+    
+    .ticks{
+      position:absolute; left:0; right:0; top: calc(50% - 24vh - var(--space-2));
+      height: var(--rule); background: rgba(0,0,0,0.08);
+    }
+    .ticks::after{
+      content:""; position:absolute; left:0; right:0; bottom: calc(-24vh - var(--space-2));
+      height: var(--rule); background: rgba(0,0,0,0.08);
+    }
+
+    
+    .cta{
+      display:inline-flex; align-items:center; gap:10px;
+      color: var(--color-ink);
+      text-decoration: none; border-bottom: var(--rule) solid var(--color-ink);
+      padding-bottom: 2px;
+    }
+    .cta-dot{
+      width:8px;height:8px;border-radius:50%;
+      background: radial-gradient(circle at 40% 40%, var(--color-accent) 0%, var(--color-accent-soft) 70%, rgba(0,0,0,0) 71%);
+      filter: blur(0.3px);
+    }
+
+    
+    .stat-rail{ display:grid; grid-auto-flow:row; gap: var(--space-3); margin-top: var(--space-6); }
+    .stat-line{ display:flex; flex-direction:column; gap: 6px; }
+
+    
+    .cap-arrow{ width: 14px; height: 14px; transform: translateY(1px); }
+
+    
+    @media (max-width: 1024px){
+      .grid{ grid-template-columns: 1fr; }
+      .frame{ padding: var(--space-6); }
+      .field{ min-height: 60vh; margin-top: var(--space-4); }
+      .labels{ font-size:11px; }
+      .t-headline{ font-size:40px; line-height:48px; }
+    }
+  </style>
+
+  <style type="text/css">
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{border:0 solid #e5e7eb;box-sizing:border-box}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-tap-highlight-color:transparent}body{line-height:inherit;margin:0}hr{border-top-width:1px;color:inherit;height:0}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-size:1em;font-variation-settings:normal}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-collapse:collapse;border-color:inherit;text-indent:0}button,input,optgroup,select,textarea{color:inherit;font-family:inherit;font-feature-settings:inherit;font-size:100%;font-variation-settings:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{color:#9ca3af;opacity:1}input::placeholder,textarea::placeholder{color:#9ca3af;opacity:1}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{height:auto;max-width:100%}[hidden]:where(:not([hidden=until-found])){display:none}.absolute{position:absolute}.relative{position:relative}.bottom-0{bottom:0}.left-0{left:0}.right-0{right:0}.top-\[calc\(50\%\+30vh\)\]{top:calc(50% + 30vh)}.top-\[calc\(50\%-48vh\)\]{top:calc(50% - 48vh)}.m-1{margin:.25rem}.m-2{margin:.5rem}.m-3{margin:.75rem}.m-4{margin:1rem}.m-5{margin:1.25rem}.m-6{margin:1.5rem}.m-7{margin:1.75rem}.mb-12{margin-bottom:3rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mt-10{margin-top:2.5rem}.flex{display:flex}.grid{display:grid}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.items-center{align-items:center}.justify-between{justify-content:space-between}.border{border-width:1px}.px-2{padding-left:.5rem;padding-right:.5rem}.text-\[12px\]{font-size:12px}.text-\[var\(--color-ink-50\)\]{color:var(--color-ink-50)}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}* {
+      -ms-overflow-style: none !important;
+      scrollbar-width: none !important;
+    }
+    
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+  </style></head>
+<body vid="7">
+  <main class="frame" vid="8">
+    
+    <div class="flex items-center justify-between mb-12" vid="9">
+      <div class="t-eyebrow" vid="10">*</div>
+      <div class="t-eyebrow" vid="11">PAX — REPORT 01</div>
+      
+    </div>
+
+    <section class="grid" vid="12">
+      
+      <div vid="13">
+        
+        <h1 class="t-headline mb-4" vid="14">
+          In a world of complex trade rules, <b vid="15">Pax</b> uses AI to return
+          lost tariffs to brands that shouldn’t be leaving money on the border.
+        </h1>
+        
+
+        
+        <p class="t-sub mb-6" vid="16">
+          We automate duty drawback for retailers and manufacturers. Launched recently, we’re already engaged with teams recovering material cash without extra headcount.
+        </p>
+
+        
+        <div class="stat-rail" vid="17">
+          
+          <div class="stat-line" vid="18">
+            <div class="t-stat-num" vid="19">$200K</div>
+            <div class="t-stat-label" vid="20">Contracts Signed in First Month</div>
+          </div>
+          
+          <div class="stat-line" vid="21">
+            <div class="t-stat-num" vid="22">$15B</div>
+            <div class="t-stat-label" vid="23">Eligible Refunds Left Unclaimed Each Year</div>
+          </div>
+          
+          <div class="stat-line" vid="24">
+            <div class="t-stat-num" vid="25">+15%</div>
+            <div class="t-stat-label" vid="26">More Refund Value vs Entrenched Broker</div>
+          </div>
+          
+          <div class="stat-line" vid="27">
+            <div class="t-stat-num" vid="28">−99%</div>
+            <div class="t-stat-label" vid="29">Processing Time with Pax’s AI Workflow</div>
+          </div>
+        </div>
+
+        
+        <div class="mt-10" vid="30">
+          <a href="#" class="cta" vid="31">
+            <span class="cta-dot" aria-hidden="true" vid="32"></span>
+            <span vid="33">Request a short walkthrough</span>
+            <svg class="cap-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" vid="34">
+              <path d="M5 12h14M13 5l7 7-7 7" vid="35"></path>
+            </svg>
+          </a>
+        </div>
+
+        
+      </div>
+
+      
+      <div vid="36"></div>
+
+      
+      <div class="field" vid="37">
+        
+        <div class="ticks" vid="38"></div>
+        <div class="axis" vid="39"></div>
+
+        
+        <div class="absolute left-0 top-[calc(50%-48vh)] text-[12px] text-[var(--color-ink-50)]" vid="40">
+          What AI uncovers
+        </div>
+        <div class="absolute left-0 top-[calc(50%+30vh)] text-[12px] text-[var(--color-ink-50)]" vid="41">
+          What teams overlook
+        </div>
+
+        
+        <div class="labels px-2" vid="42">
+          <span vid="43">Imports</span>
+          <span vid="44">Exports</span>
+          <span vid="45">Matches</span>
+          <span vid="46">Proofs</span>
+          <span vid="47">Filings</span>
+          <span vid="48">Audits</span>
+          <span vid="49">Recoveries</span>
+        </div>
+
+        
+        
+        <div class="bar m-4" style="left:10%;" vid="50"></div>
+        <div class="bar m-3" style="left:24%;" vid="51"></div>
+        <div class="bar m-5" style="left:38%;" vid="52"></div>
+        <div class="bar m-2" style="left:52%;" vid="53"></div>
+        <div class="bar m-6" style="left:66%;" vid="54"></div>
+        <div class="bar m-1" style="left:80%;" vid="55"></div>
+        <div class="bar m-7" style="left:94%;" vid="56"></div>
+
+        
+        <div class="absolute right-0 bottom-0 t-legal" vid="57">
+          Figures represent typical reclaim potential across stages; visualized magnitude is illustrative.
+        </div>
+
+        
+      </div>
+    </section>
+  </main>
+
+  
+
+</body></html>

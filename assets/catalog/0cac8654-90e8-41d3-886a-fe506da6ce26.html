@@ -1,0 +1,511 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Digital Loom by Agrippa</title>
+    <style vid="5">
+        :root {
+            --bg-color: #F2F2F2;
+            --ink-color: #0A0A0A;
+            --accent-brown: #8B4513;
+            --accent-orange: #FF8C00;
+            --font-mono: 'Courier New', Courier, monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--ink-color);
+            font-family: var(--font-mono);
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            
+        }
+
+        
+        .ui-layer {
+            position: absolute;
+            z-index: 10;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; 
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .meta-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            opacity: 0.8;
+            pointer-events: auto;
+        }
+
+        .meta-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            pointer-events: auto;
+        }
+
+        .controls {
+            display: flex;
+            gap: 16px;
+        }
+
+        
+        button {
+            background: transparent;
+            border: 1px solid var(--ink-color);
+            color: var(--ink-color);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            text-transform: uppercase;
+            padding: 8px 16px;
+            cursor: pointer;
+            transition: all 0.1s step-end;
+        }
+
+        button:hover {
+            background: var(--ink-color);
+            color: var(--bg-color);
+        }
+
+        button:active {
+            transform: translate(1px, 1px);
+        }
+
+        .token-hash {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            max-width: 200px;
+            word-break: break-all;
+            line-height: 1.4;
+        }
+
+        
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='2.5' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+            background-size: 200px 200px;
+        }
+
+                .badge {
+            border: 1px solid var(--accent-brown);
+            color: var(--accent-brown);
+            padding: 2px 6px;
+            font-size: 10px;
+            margin-bottom: 8px;
+            display: inline-block;
+        }
+
+    </style>
+</head>
+<body vid="6">
+
+    <div class="noise-overlay" vid="7"></div>
+    <canvas id="canvas" vid="8"></canvas>
+
+    <script vid="9">
+        //---- do not edit the following code (you can indent as you wish)
+        let alphabet = "123456789abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ"
+        let b58dec = str=>[...str].reduce((p,c)=>p*alphabet.length+alphabet.indexOf(c)|0, 0)
+        let fxhash = "oo" + Array(49).fill(0).map(_=>alphabet[(Math.random()*alphabet.length)|0]).join('')
+        let b58ra = (anchor) => {
+          let alphabet = "123456789abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ"
+          let rngSeed = b58dec(anchor.slice(2,))
+          let sfc32 = (a, b, c, d) => {
+            return () => {
+              a |= 0; b |= 0; c |= 0; d |= 0
+              let t = (a + b | 0) + d | 0
+              d = d + 1 | 0
+              a = b ^ b >>> 9
+              b = c + (c << 3) | 0
+              c = c << 21 | c >>> 11
+              c = c + t | 0
+              return (t >>> 0) / 4294967296
+            }
+          }
+          return sfc32(rngSeed, rngSeed, rngSeed, rngSeed)
+        }
+        let fxrand = b58ra(fxhash)
+        //---- /do not edit the following code
+        
+        // fxhash integration
+        window.$fxhashFeatures = {};
+        window.$fx = {
+          rand: fxrand,
+          preview: function() {
+            console.log('fxhash preview captured');
+          },
+          features: function(features) {
+            window.$fxhashFeatures = features;
+          }
+        };
+        
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        
+        
+        let frame = 0;
+        let seed = $fx.rand() * 10000;
+        let disruptionX = 0;
+        let disruptionY = 0;
+        let targetDisruptionX = 0;
+        let targetDisruptionY = 0;
+        let nextJumpFrame = 0;
+        
+        // Color palettes for variations
+        const PALETTES = [
+            { bg: '#000000', ink: '#FFFFFF', accent1: '#FFFFFF', accent2: '#CCCCCC', name: 'Brutalist Black' },
+            { bg: '#FFFFFF', ink: '#000000', accent1: '#000000', accent2: '#333333', name: 'Brutalist White' },
+            { bg: '#1a1a1a', ink: '#FFFFFF', accent1: '#FFFFFF', accent2: '#E0E0E0', name: 'Concrete Dark' },
+            { bg: '#F5F5F5', ink: '#000000', accent1: '#000000', accent2: '#1a1a1a', name: 'Concrete Light' },
+            { bg: '#2a2a2a', ink: '#FFFFFF', accent1: '#FFFFFF', accent2: '#DDDDDD', name: 'Monolith' },
+            { bg: '#0a0a0a', ink: '#FFFFFF', accent1: '#FFFFFF', accent2: '#BBBBBB', name: 'Void' },
+            { bg: '#FAFAFA', ink: '#000000', accent1: '#000000', accent2: '#2a2a2a', name: 'Pure Form' },
+            { bg: '#161616', ink: '#FFFFFF', accent1: '#FFFFFF', accent2: '#F0F0F0', name: 'Raw Material' }
+        ];
+        
+        let currentPalette = PALETTES[Math.floor($fx.rand() * PALETTES.length)];
+        
+        // Set fxhash features
+        $fxhashFeatures.Palette = currentPalette.name;
+        let isInverted = false;
+        
+        // Generate cubist rectangular step fields on a grid
+        function generateShapes() {
+            const cols = 3;
+            const rows = 2;
+            const cellWidth = width / cols;
+            const cellHeight = height / rows;
+            
+            shapes = [];
+            
+            for (let row = 0; row < rows; row++) {
+                for (let col = 0; col < cols; col++) {
+                    const centerX = col * cellWidth + cellWidth / 2;
+                    const centerY = row * cellHeight + cellHeight / 2;
+                    
+                    const shape = {
+                        x: centerX,
+                        y: centerY,
+                        targetX: centerX,
+                        targetY: centerY,
+                        width: $fx.rand() * 180 + 150,
+                        height: $fx.rand() * 180 + 150,
+                        stepHeight: $fx.rand() * 70 + 50,
+                        stepSharpness: $fx.rand() * 15 + 5,
+                        rotation: ($fx.rand() - 0.5) * 0.6,
+                        targetRotation: ($fx.rand() - 0.5) * 0.6,
+                        shear: ($fx.rand() - 0.5) * 0.4,
+                        targetShear: ($fx.rand() - 0.5) * 0.4
+                    };
+                    
+                    shapes.push(shape);
+                }
+            }
+        }
+        
+        // Generate new random target positions for shapes
+        function generateNewTargets() {
+            for (let shape of shapes) {
+                shape.targetX = ($fx.rand() * 0.5 + 0.25) * width;
+                shape.targetY = ($fx.rand() * 0.5 + 0.25) * height;
+                shape.targetRotation = ($fx.rand() - 0.5) * 0.6;
+                shape.targetShear = ($fx.rand() - 0.5) * 0.4;
+            }
+        }
+        
+        
+        const CONFIG = {
+            lineSpacing: 2.5,
+            lineThickness: 1.5,
+            waveSpeed: 0.015,
+            smoothness: 0.5,
+            transitionDuration: 90,
+            transitionInterval: 180,
+            moireFrequency: 0.02,
+            moireAmplitude: 15
+        };
+        
+        // Smooth step field generators
+        let shapes = [];
+        let transitionProgress = 0;
+        let isTransitioning = false;
+        let framesSinceTransition = 0;
+
+        
+        function noise(x, y) {
+            let n = Math.sin(x * 12.9898 + y * 78.233 + seed) * 43758.5453;
+            return n - Math.floor(n);
+        }
+
+        
+        function smoothNoise(x, y) {
+            const i = Math.floor(x);
+            const j = Math.floor(y);
+            const f = x - i;
+            const g = y - j;
+
+            
+            const a = noise(i, j);
+            const b = noise(i + 1, j);
+            const c = noise(i, j + 1);
+            const d = noise(i + 1, j + 1);
+
+            
+            const u = f * f * (3 - 2 * f);
+            const v = g * g * (3 - 2 * g);
+
+            return a * (1 - u) * (1 - v) + 
+                   b * u * (1 - v) + 
+                   c * (1 - u) * v + 
+                   d * u * v;
+        }
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            generateShapes();
+        }
+
+        
+        function invertColors() {
+            isInverted = !isInverted;
+        }
+        
+        // Smooth step function with adjustable sharpness
+        function smoothStep(edge0, edge1, x, sharpness) {
+            const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+            return Math.pow(t, sharpness) * (1 - Math.pow(1 - t, sharpness));
+        }
+        
+        // Calculate displacement using cubist rectangular step fields
+        function getDisplacement(x, y, time) {
+            let totalDisplacement = 0;
+            
+            for (let shape of shapes) {
+                // Transform point into shape's local coordinate system
+                const dx = x - shape.x;
+                const dy = y - shape.y;
+                
+                // Apply rotation and shear (cubist transformation)
+                const cos = Math.cos(shape.rotation);
+                const sin = Math.sin(shape.rotation);
+                const localX = dx * cos - dy * sin;
+                const localY = dx * sin + dy * cos + localX * shape.shear;
+                
+                // Calculate distance from center using rectangular (Manhattan-ish) metric
+                const normX = Math.abs(localX) / (shape.width / 2);
+                const normY = Math.abs(localY) / (shape.height / 2);
+                
+                // Use Chebyshev distance for rectangular forms (max of x,y distances)
+                const normalizedDist = Math.max(normX, normY);
+                
+                if (normalizedDist < 1) {
+                    // Create angular, cubist step levels
+                    const numSteps = 6;
+                    let stepValue = 0;
+                    
+                    for (let step = 0; step < numSteps; step++) {
+                        const stepStart = step / numSteps;
+                        const stepEnd = (step + 1) / numSteps;
+                        
+                        if (normalizedDist >= stepStart && normalizedDist < stepEnd) {
+                            const localT = (normalizedDist - stepStart) / (stepEnd - stepStart);
+                            const smoothed = smoothStep(0, 1, localT, shape.stepSharpness);
+                            stepValue = (numSteps - step - smoothed) / numSteps;
+                            break;
+                        }
+                    }
+                    
+                    // Add angular faceting based on position within rectangle
+                    const facetX = Math.floor(normX * 3) / 3;
+                    const facetY = Math.floor(normY * 3) / 3;
+                    const facetMod = 1 + (facetX + facetY) * 0.1;
+                    
+                    totalDisplacement += stepValue * shape.stepHeight * facetMod * (1 + Math.sin(time * 0.3) * 0.15);
+                }
+            }
+            
+            return totalDisplacement;
+        }
+        
+        function draw() {
+            let activeBg = isInverted ? currentPalette.ink : currentPalette.bg;
+            let activeInk = isInverted ? currentPalette.bg : currentPalette.ink;
+            
+            // Handle shape transitions every 3 seconds
+            framesSinceTransition++;
+            
+            if (framesSinceTransition >= CONFIG.transitionInterval && !isTransitioning) {
+                generateNewTargets();
+                isTransitioning = true;
+                transitionProgress = 0;
+                framesSinceTransition = 0;
+            }
+            
+            if (isTransitioning) {
+                transitionProgress++;
+                const t = transitionProgress / CONFIG.transitionDuration;
+                const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+                
+                // Interpolate shapes to targets
+                for (let shape of shapes) {
+                    shape.x += (shape.targetX - shape.x) * eased * 0.15;
+                    shape.y += (shape.targetY - shape.y) * eased * 0.15;
+                    shape.rotation += (shape.targetRotation - shape.rotation) * eased * 0.15;
+                    shape.shear += (shape.targetShear - shape.shear) * eased * 0.15;
+                }
+                
+                if (transitionProgress >= CONFIG.transitionDuration) {
+                    isTransitioning = false;
+                }
+            }
+            
+            // Brutalist background
+            ctx.fillStyle = activeBg;
+            ctx.fillRect(0, 0, width, height);
+
+            const time = frame * CONFIG.waveSpeed;
+            
+            // Set line style - sharp, brutalist
+            ctx.lineCap = 'butt';
+            
+            // Draw horizontal cloth lines embossed by 3D forms
+            const numLines = Math.ceil(height / CONFIG.lineSpacing);
+            
+            for (let i = 0; i < numLines; i++) {
+                const baseY = i * CONFIG.lineSpacing;
+                
+                ctx.beginPath();
+                
+                let prevX = 0;
+                let prevY = baseY;
+                ctx.moveTo(prevX, prevY);
+                
+                // Draw line with embossing and moiré
+                for (let x = 0; x <= width; x += 2) {
+                    // Get displacement from 3D forms
+                    const displacement = getDisplacement(x, baseY, time);
+                    
+                    // Add moiré pattern that moves over the forms
+                    const moireWave1 = Math.sin((x * CONFIG.moireFrequency) + (frame * 0.05)) * CONFIG.moireAmplitude;
+                    const moireWave2 = Math.sin((baseY * CONFIG.moireFrequency * 0.8) - (frame * 0.04)) * CONFIG.moireAmplitude * 0.6;
+                    const moireDisplacement = (moireWave1 + moireWave2) * (displacement / 100);
+                    
+                    const finalY = baseY - displacement - moireDisplacement;
+                    
+                    ctx.lineTo(x, finalY);
+                    
+                    prevX = x;
+                    prevY = finalY;
+                }
+                
+                // Vary line thickness based on position for depth
+                const depthAtCenter = getDisplacement(width / 2, baseY, time);
+                ctx.lineWidth = CONFIG.lineThickness + (depthAtCenter / CONFIG.shapeDepth) * 0.5;
+                ctx.strokeStyle = activeInk;
+                ctx.stroke();
+            }
+            
+            // Add vertical lines for cross-hatching effect on embossed areas
+            ctx.globalAlpha = 0.3;
+            const verticalLines = Math.ceil(width / (CONFIG.lineSpacing * 3));
+            
+            for (let i = 0; i < verticalLines; i++) {
+                const baseX = i * CONFIG.lineSpacing * 3;
+                
+                ctx.beginPath();
+                ctx.moveTo(baseX, 0);
+                
+                for (let y = 0; y <= height; y += 2) {
+                    const displacement = getDisplacement(baseX, y, time);
+                    
+                    // Add moiré to vertical lines too
+                    const moireWave1 = Math.sin((y * CONFIG.moireFrequency * 0.9) + (frame * 0.045)) * CONFIG.moireAmplitude;
+                    const moireWave2 = Math.cos((baseX * CONFIG.moireFrequency) - (frame * 0.038)) * CONFIG.moireAmplitude * 0.5;
+                    const moireDisplacement = (moireWave1 + moireWave2) * (displacement / 100);
+                    
+                    const finalX = baseX + displacement * 0.3 + moireDisplacement * 0.5;
+                    
+                    ctx.lineTo(finalX, y);
+                }
+                
+                ctx.lineWidth = CONFIG.lineThickness * 0.8;
+                ctx.strokeStyle = activeInk;
+                ctx.stroke();
+            }
+            
+            ctx.globalAlpha = 1;
+            
+            frame++;
+            requestAnimationFrame(draw);
+        }
+
+        
+        window.addEventListener('resize', resize);
+        
+        canvas.addEventListener('click', () => {
+            invertColors();
+        });
+        
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+        
+        
+        window.addEventListener('touchmove', (e) => {
+            mouseX = e.touches[0].clientX;
+            mouseY = e.touches[0].clientY;
+        });
+
+        
+        resize();
+        
+        // Trigger fxhash preview after a few frames
+        setTimeout(() => {
+            $fx.preview();
+        }, 1000);
+        
+        requestAnimationFrame(draw);
+
+    </script>
+
+</body></html>

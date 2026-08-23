@@ -1,0 +1,271 @@
+<html lang="en" vid="0"><head vid="1">
+<meta charset="UTF-8" vid="2">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+<title vid="4">Dieter Rams Calculator</title>
+<style vid="5">
+  :root {
+    
+    --bg-chassis: #EBEAE4;       
+    --bg-display: #DFDDD5;       
+    --bg-display-bottom: #E8E7DF;
+    
+    --text-primary: #5A5853;     
+    --text-secondary: #9C9A94;   
+    --accent-red: #D34B4B;       
+    
+    
+    --btn-face-top: #F6F5F0;
+    --btn-face-bottom: #E4E2DA;
+    --btn-border: #D5D3CB;
+    
+    --btn-dark-top: #A09E98;
+    --btn-dark-bottom: #8A8882;
+    --btn-dark-border: #7A7873;
+    
+    
+    --shadow-chassis-inner: inset 0 0 20px rgba(0,0,0,0.02);
+    --shadow-display-inset: inset 0 4px 8px rgba(0,0,0,0.06), inset 0 1px 3px rgba(0,0,0,0.08), 0 1px 0 rgba(255,255,255,0.7);
+    --shadow-btn-raised: 0 4px 8px rgba(0,0,0,0.06), 0 2px 4px rgba(0,0,0,0.04), inset 0 2px 0 rgba(255,255,255,0.8);
+    --shadow-btn-pressed: inset 0 2px 5px rgba(0,0,0,0.15), inset 0 1px 2px rgba(0,0,0,0.1);
+    
+    --font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #000; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    height: 100dvh;
+    font-family: var(--font-family);
+    overflow: hidden;
+  }
+
+  
+  .calculator {
+    width: 100%;
+    height: 100%;
+    max-width: 480px; 
+    background-color: var(--bg-chassis);
+    background-image: linear-gradient(180deg, #F0EFEA 0%, var(--bg-chassis) 100%);
+    box-shadow: var(--shadow-chassis-inner);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  
+  .brand {
+    position: absolute;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+
+  
+  .display-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 60px 24px 32px 24px;
+    
+    background: linear-gradient(180deg, var(--bg-display) 0%, var(--bg-display-bottom) 100%);
+    box-shadow: var(--shadow-display-inset);
+    border-bottom: 1px solid rgba(255,255,255,0.5);
+    border-top: 1px solid rgba(0,0,0,0.05);
+    position: relative;
+  }
+
+  
+  .display-indicator {
+    position: absolute;
+    top: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 6px solid var(--accent-red);
+  }
+
+  .equation {
+    font-size: 20px;
+    color: var(--text-secondary);
+    font-weight: 300;
+    text-align: right;
+    margin-bottom: 8px;
+    min-height: 24px;
+    letter-spacing: 1px;
+  }
+
+  .current-value {
+    font-size: 72px;
+    color: var(--text-primary);
+    font-weight: 200; 
+    text-align: right;
+    line-height: 1;
+    letter-spacing: -2px;
+    
+  }
+
+  
+  .keypad {
+    padding: 32px 24px 48px 24px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-gap: 16px;
+    background-color: var(--bg-chassis);
+  }
+
+  
+  .key {
+    border: none;
+    outline: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--text-primary);
+    border-radius: 50%;
+    aspect-ratio: 1;
+    
+    
+    background: linear-gradient(180deg, var(--btn-face-top) 0%, var(--btn-face-bottom) 100%);
+    border: 1px solid var(--btn-border);
+    box-shadow: var(--shadow-btn-raised);
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.05s ease;
+  }
+
+  .key:active {
+    box-shadow: var(--shadow-btn-pressed);
+    background: linear-gradient(180deg, var(--btn-face-bottom) 0%, var(--btn-face-top) 100%);
+    transform: translateY(1px);
+  }
+
+  
+
+  
+  .key.operator {
+    background: linear-gradient(180deg, #EBE9E2 0%, #D8D6CE 100%);
+    border-color: #C8C6BE;
+    font-weight: 400;
+    font-size: 32px;
+  }
+  .key.operator:active {
+    background: linear-gradient(180deg, #D8D6CE 0%, #EBE9E2 100%);
+  }
+
+  
+  .key.function {
+    background: linear-gradient(180deg, var(--btn-dark-top) 0%, var(--btn-dark-bottom) 100%);
+    border-color: var(--btn-dark-border);
+    color: #FFFFFF;
+    font-size: 22px;
+    font-weight: 400;
+    text-shadow: 0 1px 1px rgba(0,0,0,0.2);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.2);
+  }
+  .key.function:active {
+    background: linear-gradient(180deg, var(--btn-dark-bottom) 0%, var(--btn-dark-top) 100%);
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.3);
+  }
+
+  
+  .key.equals {
+    background: linear-gradient(180deg, #DE5A5A 0%, var(--accent-red) 100%);
+    border-color: #B83A3A;
+    color: #FFFFFF;
+    font-weight: 400;
+    font-size: 32px;
+    text-shadow: 0 1px 1px rgba(0,0,0,0.2);
+    box-shadow: 0 4px 8px rgba(211,75,75,0.3), 0 2px 4px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,0.3);
+  }
+  .key.equals:active {
+    background: linear-gradient(180deg, var(--accent-red) 0%, #DE5A5A 100%);
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.3);
+  }
+
+  
+  .key.zero {
+    grid-column: span 2;
+    aspect-ratio: auto; 
+    border-radius: 999px; 
+    justify-content: flex-start;
+    padding-left: 36px;
+  }
+
+  
+  @media (max-width: 360px) {
+    .current-value { font-size: 60px; }
+    .keypad { padding: 24px 16px 32px 16px; grid-gap: 12px; }
+    .key { font-size: 24px; }
+    .key.operator { font-size: 28px; }
+    .key.function { font-size: 20px; }
+    .key.zero { padding-left: 28px; }
+  }
+</style>
+</head>
+<body vid="6">
+
+<div class="calculator" vid="7">
+  <div class="brand" vid="8">Braun</div>
+  
+  <div class="display-container" vid="9">
+    <div class="display-indicator" vid="10"></div>
+    <div class="equation" vid="11">85 × 12</div>
+    <div class="current-value" vid="12">1,020</div>
+  </div>
+
+  <div class="keypad" vid="13">
+    
+    <button class="key function" vid="14">AC</button>
+    <button class="key function" vid="15">+/-</button>
+    <button class="key function" vid="16">%</button>
+    <button class="key operator" vid="17">÷</button>
+
+    
+    <button class="key" vid="18">7</button>
+    <button class="key" vid="19">8</button>
+    <button class="key" vid="20">9</button>
+    <button class="key operator" vid="21">×</button>
+
+    
+    <button class="key" vid="22">4</button>
+    <button class="key" vid="23">5</button>
+    <button class="key" vid="24">6</button>
+    <button class="key operator" vid="25">−</button>
+
+    
+    <button class="key" vid="26">1</button>
+    <button class="key" vid="27">2</button>
+    <button class="key" vid="28">3</button>
+    <button class="key operator" vid="29">+</button>
+
+    
+    <button class="key zero" vid="30">0</button>
+    <button class="key" vid="31">.</button>
+    <button class="key equals" vid="32">=</button>
+  </div>
+</div>
+
+
+</body></html>

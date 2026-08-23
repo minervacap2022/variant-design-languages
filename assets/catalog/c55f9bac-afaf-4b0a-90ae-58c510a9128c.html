@@ -1,0 +1,540 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Ether — Synchronous Listening</title>
+    
+    
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&amp;family=JetBrains+Mono:wght@100;300;400&amp;display=swap" rel="stylesheet" vid="7">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" vid="8"></script>
+
+    <style vid="9">
+        :root {
+            --font-serif: 'Cormorant Garamond', serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            
+            --text-primary: rgba(255, 255, 255, 0.9);
+            --text-secondary: rgba(255, 255, 255, 0.5);
+            --text-tertiary: rgba(255, 255, 255, 0.3);
+            
+            --border-light: rgba(255, 255, 255, 0.15);
+            --border-active: rgba(255, 255, 255, 0.4);
+            
+            --spacing-xs: 4px;
+            --spacing-sm: 8px;
+            --spacing-md: 16px;
+            --spacing-lg: 32px;
+            --spacing-xl: 64px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #000;
+            color: var(--text-primary);
+        }
+
+        
+        #gl-canvas-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+        }
+
+        
+        .ui-layer {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: 1fr;
+            grid-template-rows: auto 1fr auto;
+            padding: var(--spacing-lg);
+            pointer-events: none; 
+        }
+
+        
+        a, button, .interactive {
+            pointer-events: auto;
+        }
+
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-secondary);
+        }
+
+        .header-left, .header-right {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xs);
+        }
+
+        .header-right {
+            text-align: right;
+        }
+
+        nav {
+            display: flex;
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-md);
+        }
+
+        nav a {
+            color: var(--text-primary);
+            text-decoration: none;
+            position: relative;
+            padding-bottom: 4px;
+            transition: color 0.3s ease;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 1px;
+            background: var(--text-primary);
+            transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        
+        main {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .session-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--spacing-lg);
+        }
+
+        .pre-title {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .pre-title::before, .pre-title::after {
+            content: '';
+            display: block;
+            width: 24px;
+            height: 1px;
+            background-color: var(--border-light);
+        }
+
+        .track-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 300;
+            letter-spacing: 0.02em;
+            line-height: 1.1;
+            
+            text-transform: lowercase; 
+            color: var(--text-primary);
+            text-shadow: 0 4px 24px rgba(0,0,0,0.1);
+        }
+
+        .track-artist {
+            font-family: var(--font-serif);
+            font-size: clamp(1.2rem, 2vw, 1.8rem);
+            font-weight: 300;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .live-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            letter-spacing: 0.1em;
+            color: var(--text-secondary);
+            margin-top: var(--spacing-sm);
+        }
+
+        .pulse-dot {
+            width: 4px;
+            height: 4px;
+            background-color: #EDA167; 
+            border-radius: 50%;
+            animation: pulse 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(1.5); }
+        }
+
+        
+        .btn-tune {
+            margin-top: var(--spacing-xl);
+            background: transparent;
+            border: 1px solid var(--border-light);
+            padding: 16px 40px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-primary);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: border-color 0.4s ease, letter-spacing 0.4s ease;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+
+        .btn-tune::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.03);
+            transform: scaleY(0);
+            transform-origin: bottom;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: -1;
+        }
+
+        .btn-tune:hover {
+            border-color: var(--border-active);
+            letter-spacing: 0.2em;
+        }
+
+        .btn-tune:hover::before {
+            transform: scaleY(1);
+        }
+
+        
+        footer {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: flex-end;
+            padding-bottom: var(--spacing-md);
+        }
+
+        .system-status {
+            font-family: var(--font-mono);
+            font-size: 9px;
+            color: var(--text-tertiary);
+            line-height: 1.6;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        
+        .logo-mark {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo-mark svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--text-secondary);
+            stroke-width: 1px;
+            fill: none;
+            transition: stroke 0.3s ease;
+        }
+
+        .logo-mark:hover svg {
+            stroke: var(--text-primary);
+        }
+
+        .frequency-list {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: var(--spacing-sm);
+        }
+
+        .freq-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            cursor: pointer;
+            padding-bottom: 4px;
+            border-bottom: 1px solid transparent;
+        }
+
+        .freq-item:hover {
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .freq-id {
+            color: var(--text-tertiary);
+        }
+
+        
+        @media (max-width: 768px) {
+            footer {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-lg);
+                text-align: center;
+            }
+            .frequency-list {
+                align-items: center;
+            }
+            .system-status, .header-right {
+                display: none;
+            }
+            .header-left {
+                width: 100%;
+                text-align: center;
+                align-items: center;
+            }
+            nav {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body vid="10">
+
+    
+    <div id="gl-canvas-container" vid="11"></div>
+
+    
+    <div class="ui-layer" vid="12">
+        
+        <header vid="13">
+            <div class="header-left" vid="14">
+                <span vid="15">Ether // Synchronous Listening</span>
+                <nav class="interactive" vid="16">
+                    <a href="#" vid="17">Rooms</a>
+                    <a href="#" vid="18">Manifesto</a>
+                    <a href="#" vid="19">Archive</a>
+                </nav>
+            </div>
+            <div class="header-right" vid="20">
+                <span vid="21">SYS.OP. NORMAL</span>
+                <span vid="22">LAT 40.7128° N, LON 74.0060° W</span>
+                <span id="clock" vid="23">00:00:00</span>
+            </div>
+        </header>
+
+        <main vid="24">
+            <div class="session-wrapper interactive" vid="25">
+                <div class="pre-title" vid="26">Currently Transmitting</div>
+                
+                
+                <h1 class="track-title" vid="27">hay un hombre en el cielo</h1>
+                <h2 class="track-artist" vid="28">emiliano &amp; the stars</h2>
+                
+                <div class="live-indicator" vid="29">
+                    <div class="pulse-dot" vid="30"></div>
+                    <span vid="31">FREQUENCY 89.4 / 1,402 LISTENING</span>
+                </div>
+
+                <button class="btn-tune" vid="32">Tune In Simultaneously</button>
+            </div>
+        </main>
+
+        <footer vid="33">
+            <div class="system-status" vid="34">
+                DATA: STREAMING<br vid="35">
+                ENCRYPTION: NONE<br vid="36">
+                AESTHETIC: ANALOG
+            </div>
+
+            <div class="logo-mark interactive" vid="37">
+                
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" vid="38">
+                    <path d="M12 2L12 22M2 12L22 12M6 6L18 18M18 6L6 18" stroke-linecap="round" stroke-linejoin="round" vid="39"></path>
+                    <circle cx="12" cy="12" r="4" vid="40"></circle>
+                </svg>
+            </div>
+
+            <div class="frequency-list interactive" vid="41">
+                <a class="freq-item" vid="42">
+                    <span class="freq-id" vid="43">01</span>
+                    <span class="freq-name" vid="44">Aphex Twin — #3</span>
+                </a>
+                <a class="freq-item" vid="45">
+                    <span class="freq-id" vid="46">02</span>
+                    <span class="freq-name" vid="47">Brian Eno — An Ending</span>
+                </a>
+                <a class="freq-item" vid="48">
+                    <span class="freq-id" vid="49">03</span>
+                    <span class="freq-name" vid="50">William Basinski — dlp 1.1</span>
+                </a>
+            </div>
+        </footer>
+
+    </div>
+
+    
+    <script vid="51">
+        
+        const container = document.getElementById('gl-canvas-container');
+        const scene = new THREE.Scene();
+        const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+        
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); 
+        container.appendChild(renderer.domElement);
+
+        
+        const vertexShader = `
+            varying vec2 vUv;
+            void main() {
+                vUv = uv;
+                gl_Position = vec4(position, 1.0);
+            }
+        `;
+
+        const fragmentShader = `
+            uniform float u_time;
+            uniform vec2 u_resolution;
+            varying vec2 vUv;
+
+            // Pseudo-random noise function for film grain
+            float random(vec2 st) {
+                return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
+            }
+
+            void main() {
+                vec2 st = gl_FragCoord.xy / u_resolution.xy;
+                
+                // Define the precise color palette from the reference
+                vec3 colorTop = vec3(50.0/255.0, 70.0/255.0, 84.0/255.0);    // #324654
+                vec3 colorMidHigh = vec3(113.0/255.0, 133.0/255.0, 147.0/255.0); // #718593
+                vec3 colorHorizon = vec3(208.0/255.0, 209.0/255.0, 206.0/255.0); // #D0D1CE
+                vec3 colorMidLow = vec3(237.0/255.0, 161.0/255.0, 103.0/255.0);  // #EDA167
+                vec3 colorBottom = vec3(212.0/255.0, 97.0/255.0, 40.0/255.0);    // #D46128
+
+                // Smoothly interpolate between colors based on vertical position (vUv.y)
+                // Inverting vUv.y so 1.0 is top, 0.0 is bottom
+                float y = vUv.y;
+                
+                vec3 gradientColor = vec3(0.0);
+                
+                if (y > 0.65) {
+                    float t = smoothstep(0.65, 1.0, y);
+                    gradientColor = mix(colorMidHigh, colorTop, t);
+                } else if (y > 0.4) {
+                    float t = smoothstep(0.4, 0.65, y);
+                    gradientColor = mix(colorHorizon, colorMidHigh, t);
+                } else if (y > 0.15) {
+                    float t = smoothstep(0.15, 0.4, y);
+                    gradientColor = mix(colorMidLow, colorHorizon, t);
+                } else {
+                    float t = smoothstep(0.0, 0.15, y);
+                    gradientColor = mix(colorBottom, colorMidLow, t);
+                }
+
+                // Add slight time-based drifting to make it feel alive
+                float drift = sin(st.x * 2.0 + u_time * 0.2) * 0.02;
+                y += drift;
+
+                // Heavy Film Grain/Noise
+                // Using resolution and time to make it dynamic and high frequency
+                float noise = random(st * u_resolution + u_time * 10.0);
+                
+                // Overlay noise: multiply and screen logic
+                // The reference has very pronounced, dark/light speckled grain
+                float noiseStrength = 0.12; 
+                vec3 finalColor = gradientColor + (noise - 0.5) * noiseStrength;
+
+                // Subtle vignette to focus the center
+                float vignette = length(vUv - 0.5);
+                finalColor -= vignette * 0.15;
+
+                gl_FragColor = vec4(finalColor, 1.0);
+            }
+        `;
+
+        
+        const geometry = new THREE.PlaneGeometry(2, 2);
+        
+        
+        const uniforms = {
+            u_time: { value: 0.0 },
+            u_resolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) }
+        };
+
+        const material = new THREE.ShaderMaterial({
+            vertexShader: vertexShader,
+            fragmentShader: fragmentShader,
+            uniforms: uniforms
+        });
+
+        const mesh = new THREE.Mesh(geometry, material);
+        scene.add(mesh);
+
+        
+        const clock = new THREE.Clock();
+        function animate() {
+            requestAnimationFrame(animate);
+            uniforms.u_time.value = clock.getElapsedTime();
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        
+        window.addEventListener('resize', () => {
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            uniforms.u_resolution.value.set(window.innerWidth, window.innerHeight);
+        });
+
+        
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', { hour12: false, hour: '2-digit', minute:'2-digit', second:'2-digit' });
+            document.getElementById('clock').textContent = timeString + ' UTC';
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+
+    </script>
+
+</body></html>

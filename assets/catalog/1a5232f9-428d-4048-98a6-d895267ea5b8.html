@@ -1,0 +1,369 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">Sunlight Index</title>
+    <style vid="5">
+        :root {
+            --bg-color: #F4F4F2;
+            --line-color: #D6D6D4;
+            --text-color: #000000;
+            --font-main: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            --spacing-unit: 1rem;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-color);
+            font-family: var(--font-main);
+            color: var(--text-color);
+            overflow: hidden; 
+            font-size: 11px;
+            letter-spacing: 0.02em;
+        }
+
+        
+        .grid-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            height: 100%;
+            width: 100%;
+            position: relative;
+        }
+
+        
+        .column {
+            border-right: 1px solid var(--line-color);
+            height: 100%;
+            position: relative;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            
+            scrollbar-width: none; 
+            -ms-overflow-style: none;
+            padding-bottom: 100px;
+        }
+        
+        .column::-webkit-scrollbar { 
+            display: none; 
+        }
+
+        .column:last-child {
+            border-right: none;
+        }
+
+        
+        .entry {
+            margin-bottom: 40px;
+            padding: 15px;
+            opacity: 0;
+            animation: fadeIn 1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .entry-image-wrapper {
+            width: 100%;
+            position: relative;
+            background-color: transparent;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            
+            min-height: 50px; 
+        }
+
+        .entry img {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: grayscale(100%) contrast(110%);
+            transition: transform 0.8s ease;
+        }
+        
+        
+        .today-placeholder {
+            width: 100%;
+            aspect-ratio: 4/3;
+            border: 1px dashed #bbb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border-radius: 12px; 
+            background: rgba(0,0,0,0.02);
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .today-placeholder:active {
+            background: rgba(0,0,0,0.05);
+            border-color: #000;
+        }
+
+        .today-placeholder span {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #666;
+        }
+
+        
+        .entry-meta {
+            font-size: 10px;
+            line-height: 1.4;
+            color: #000;
+            margin-top: 4px;
+        }
+
+        .entry-meta .date-num {
+            font-weight: 500;
+            margin-right: 4px;
+        }
+
+        
+        .legend {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 200px;
+            pointer-events: none;
+            z-index: 100;
+            mix-blend-mode: multiply;
+        }
+
+        .legend-line {
+            display: block;
+            font-size: 10px;
+            line-height: 1.5;
+            color: #000;
+            margin-bottom: 2px;
+        }
+        
+        .separator {
+            width: 40px;
+            height: 1px;
+            background: #666;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        
+        .radius-sm { border-radius: 4px; }
+        .radius-md { border-radius: 12px; }
+        .radius-lg { border-radius: 24px; }
+        .radius-mixed { border-radius: 24px 4px 24px 4px; }
+        .radius-pill { border-radius: 99px; }
+
+        
+        .loader {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            transition: opacity 0.5s ease;
+        }
+        .loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .loader-text {
+            font-size: 10px;
+            letter-spacing: 0.1em;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.4; }
+            50% { opacity: 1; }
+            100% { opacity: 0.4; }
+        }
+
+    </style>
+</head>
+<body vid="6">
+
+    <div class="loader" id="loader" vid="7">
+        <div class="loader-text" vid="8">INITIALIZING INDEX...</div>
+    </div>
+
+    
+    <div class="grid-container" vid="9">
+        <div class="column" id="col-1" vid="10"></div>
+        <div class="column" id="col-2" vid="11"></div>
+        <div class="column" id="col-3" vid="12"></div>
+    </div>
+
+    
+    <div class="legend" vid="13">
+        <div class="separator" vid="14"></div>
+        <div class="legend-line" vid="15">1,4 — Morning Light</div>
+        <div class="legend-line" vid="16">2,5,9 — Overcast</div>
+        <div class="legend-line" id="stats-line" vid="17">0 — Logged this month</div>
+    </div>
+
+    <script vid="18">
+        
+        const state = {
+            todayLogged: false,
+            history: []
+        };
+
+        
+        const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+        const today = new Date();
+        const currentMonth = months[today.getMonth()];
+        const radiusOptions = ['radius-sm', 'radius-md', 'radius-lg', 'radius-mixed', 'radius-sm']; 
+
+        
+        
+        
+        function generateHistory() {
+            for (let i = 14; i >= 1; i--) {
+                const d = new Date();
+                d.setDate(today.getDate() - i);
+                const isLogged = Math.random() > 0.6; 
+                state.history.push({
+                    date: d,
+                    dayNum: d.getDate(),
+                    logged: isLogged,
+                    imgId: Math.floor(Math.random() * 50) + 100 
+                });
+            }
+        }
+
+        
+        function render() {
+            const col1 = document.getElementById('col-1');
+            const col2 = document.getElementById('col-2');
+            const col3 = document.getElementById('col-3');
+            
+            
+            
+            
+            
+            state.history.forEach((day, index) => {
+                const colIndex = index % 3;
+                const targetCol = [col1, col2, col3][colIndex];
+                
+                const entry = document.createElement('div');
+                entry.className = 'entry';
+                entry.style.animationDelay = `${index * 50}ms`;
+
+                if (day.logged) {
+                    const radiusClass = radiusOptions[Math.floor(Math.random() * radiusOptions.length)];
+                    const aspect = Math.random() > 0.5 ? '4/3' : '3/4'; 
+                    
+                    entry.innerHTML = `
+                        <div class="entry-image-wrapper ${radiusClass}" style="aspect-ratio: ${aspect};">
+                            <img src="https://picsum.photos/id/${day.imgId}/400/500" alt="Sunlight record" onload="this.style.opacity=1">
+                        </div>
+                        <div class="entry-meta">
+                            <span class="date-num">${day.dayNum}</span>
+                        </div>
+                    `;
+                } else {
+                    
+                    entry.innerHTML = `
+                        <div class="entry-meta" style="margin-top: 40px; color: #999;">
+                            <span class="date-num">${day.dayNum}</span>
+                        </div>
+                    `;
+                }
+                targetCol.appendChild(entry);
+            });
+
+            
+            
+            
+            const todayIndex = state.history.length;
+            const todayCol = [col1, col2, col3][todayIndex % 3];
+            
+            const todayEntry = document.createElement('div');
+            todayEntry.className = 'entry';
+            todayEntry.id = 'today-entry';
+            
+            if (!state.todayLogged) {
+                todayEntry.innerHTML = `
+                    <div class="today-placeholder" onclick="logToday()">
+                        <span>TAP TO LOG</span>
+                    </div>
+                    <div class="entry-meta">
+                        <span class="date-num">${today.getDate()}</span> — Today
+                    </div>
+                `;
+            } else {
+                renderLoggedToday(todayEntry);
+            }
+            
+            todayCol.prepend(todayEntry); 
+            
+            updateStats();
+        }
+
+        function renderLoggedToday(container) {
+            const radiusClass = radiusOptions[Math.floor(Math.random() * radiusOptions.length)];
+            
+            container.innerHTML = `
+                 <div class="entry-image-wrapper ${radiusClass}" style="aspect-ratio: 1/1;">
+                    <img src="https://picsum.photos/id/10/800/800" class="fade-in-img">
+                </div>
+                <div class="entry-meta">
+                    <span class="date-num">${today.getDate()}</span> — ${currentMonth}
+                </div>
+            `;
+        }
+
+        function logToday() {
+            const entry = document.getElementById('today-entry');
+            if(!entry) return;
+
+            
+            const placeholder = entry.querySelector('.today-placeholder');
+            if(placeholder) {
+                placeholder.style.transform = "scale(0.95)";
+                placeholder.style.opacity = "0.5";
+            }
+
+            setTimeout(() => {
+                state.todayLogged = true;
+                renderLoggedToday(entry);
+                updateStats();
+            }, 300);
+        }
+
+        function updateStats() {
+            const count = state.history.filter(d => d.logged).length + (state.todayLogged ? 1 : 0);
+            const line = document.getElementById('stats-line');
+            line.innerText = `${count} — Entries this session`;
+        }
+
+        
+        window.onload = () => {
+            generateHistory();
+            render();
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 800);
+        };
+
+    </script>
+
+</body></html>

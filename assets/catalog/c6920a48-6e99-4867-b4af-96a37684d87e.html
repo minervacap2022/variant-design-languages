@@ -1,0 +1,388 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">SINE &amp; NOTATION — CREATIVE STUDIO</title>
+    
+    <style vid="5">
+        @import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=JetBrains+Mono:wght@300&display=swap');
+
+        :root {
+            --paper: #F6F3ED;
+            --ink: #121212;
+            --ink-dim: rgba(18, 18, 18, 0.4);
+            --serif: 'Bodoni Moda', serif;
+            --mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: crosshair;
+        }
+
+        body {
+            background-color: var(--paper);
+            color: var(--ink);
+            font-family: var(--serif);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        header {
+            position: relative;
+            z-index: 10;
+            padding: 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .studio-title {
+            font-size: 3rem;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            font-style: italic;
+        }
+
+        .metadata {
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            line-height: 1.8;
+            text-align: right;
+        }
+
+        main {
+            position: relative;
+            z-index: 10;
+            margin-top: 5vh;
+        }
+
+        .staff-section {
+            border-top: 0.5px solid var(--ink-dim);
+            height: 180px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 0 4rem;
+            transition: background 0.3s ease;
+        }
+
+        .staff-section:last-of-type {
+            border-bottom: 0.5px solid var(--ink-dim);
+        }
+
+        .staff-section:hover {
+            background: rgba(18, 18, 18, 0.02);
+        }
+
+        .section-label {
+            position: absolute;
+            top: 0.5rem;
+            left: 4rem;
+            font-family: var(--mono);
+            font-size: 0.55rem;
+            color: var(--ink-dim);
+        }
+
+        .content-wrap {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            width: 100%;
+            align-items: baseline;
+        }
+
+        .movement-number {
+            font-family: var(--mono);
+            font-size: 0.7rem;
+        }
+
+        .project-title {
+            font-size: 2.2rem;
+            font-weight: 400;
+            text-decoration: none;
+            color: var(--ink);
+            transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+            display: inline-block;
+        }
+
+        .staff-section:hover .project-title {
+            transform: translateX(10px);
+            font-style: italic;
+        }
+
+        .project-meta {
+            font-family: var(--mono);
+            font-size: 0.6rem;
+            opacity: 0.6;
+            text-align: right;
+        }
+
+        nav {
+            position: fixed;
+            bottom: 4rem;
+            left: 4rem;
+            z-index: 20;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--ink);
+            letter-spacing: 0.2em;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 0.5px;
+            background: var(--ink);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .scroll-indicator {
+            position: fixed;
+            bottom: 4rem;
+            right: 4rem;
+            z-index: 20;
+            font-family: var(--mono);
+            font-size: 0.6rem;
+            writing-mode: vertical-rl;
+        }
+
+        .clef-symbol {
+            position: absolute;
+            left: 1rem;
+            font-size: 2rem;
+            opacity: 0.2;
+            user-select: none;
+        }
+
+        @media (max-width: 900px) {
+            .content-wrap {
+                grid-template-columns: 40px 1fr;
+            }
+            .project-meta { display: none; }
+            header { padding: 2rem; flex-direction: column; gap: 1rem; }
+            .staff-section { padding: 0 2rem; }
+            .section-label { left: 2rem; }
+        }
+    </style>
+</head>
+<body vid="6">
+
+    <canvas id="canvas" vid="7"></canvas>
+
+    <header vid="8">
+        <div class="studio-title" vid="9">Sine &amp; Notation</div>
+        <div class="metadata" vid="10">
+            Movement No. 04 — Est. MMXXIV<br vid="11">
+            40.7128° N, 74.0060° W<br vid="12">
+            Design, Research, Sonics
+        </div>
+    </header>
+
+    <main vid="13">
+        <div class="staff-section" data-intensity="1" vid="14">
+            <span class="section-label" vid="15">INDEX / 01</span>
+            <div class="clef-symbol" vid="16">∮</div>
+            <div class="content-wrap" vid="17">
+                <span class="movement-number" vid="18">I.</span>
+                <a href="#" class="project-title" vid="19">The Calculus of Rhythm</a>
+                <span class="project-meta" vid="20">Generative Identity / 2024</span>
+            </div>
+        </div>
+
+        <div class="staff-section" data-intensity="2" vid="21">
+            <span class="section-label" vid="22">INDEX / 02</span>
+            <div class="content-wrap" vid="23">
+                <span class="movement-number" vid="24">II.</span>
+                <a href="#" class="project-title" vid="25">Vellum &amp; Vector</a>
+                <span class="project-meta" vid="26">Editorial Direction</span>
+            </div>
+        </div>
+
+        <div class="staff-section" data-intensity="4" vid="27">
+            <span class="section-label" vid="28">INDEX / 03</span>
+            <div class="clef-symbol" style="top: 60%" vid="29">𝄢</div>
+            <div class="content-wrap" vid="30">
+                <span class="movement-number" vid="31">III.</span>
+                <a href="#" class="project-title" vid="32">Aleatory Systems</a>
+                <span class="project-meta" vid="33">Interactive Installation</span>
+            </div>
+        </div>
+
+        <div class="staff-section" data-intensity="1" vid="34">
+            <span class="section-label" vid="35">INDEX / 04</span>
+            <div class="content-wrap" vid="36">
+                <span class="movement-number" vid="37">IV.</span>
+                <a href="#" class="project-title" vid="38">Echoic Chambers</a>
+                <span class="project-meta" vid="39">Spatial Audio Design</span>
+            </div>
+        </div>
+
+        <div class="staff-section" data-intensity="3" vid="40">
+            <span class="section-label" vid="41">INDEX / 05</span>
+            <div class="content-wrap" vid="42">
+                <span class="movement-number" vid="43">V.</span>
+                <a href="#" class="project-title" vid="44">Ghost in the Graph</a>
+                <span class="project-meta" vid="45">Experimental Web</span>
+            </div>
+        </div>
+    </main>
+
+    <nav vid="46">
+        <a href="#" vid="47">Studio</a>
+        <a href="#" vid="48">Works</a>
+        <a href="#" vid="49">Contact</a>
+    </nav>
+
+    <div class="scroll-indicator" vid="50">SCROLL TO MODULATE ———</div>
+
+    <script vid="51">
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let lines = [];
+        let mouse = { x: -1000, y: -1000 };
+
+        class FlowLine {
+            constructor(yBase, intensity) {
+                this.yBase = yBase;
+                this.intensity = intensity;
+                this.points = [];
+                this.seed = Math.random() * 1000;
+                this.segments = 100;
+                this.thickness = 0.3 + Math.random() * 0.8;
+                this.opacity = 0.1 + Math.random() * 0.4;
+            }
+
+            draw(time) {
+                ctx.beginPath();
+                ctx.lineWidth = this.thickness;
+                ctx.strokeStyle = `rgba(18, 18, 18, ${this.opacity})`;
+                
+                for (let i = 0; i <= this.segments; i++) {
+                    const x = (width / this.segments) * i;
+                    
+                    
+                    let noise = Math.sin(i * 0.1 + time * 0.001 + this.seed) * 15 * this.intensity;
+                    noise += Math.cos(i * 0.05 - time * 0.0005) * 10;
+
+                    
+                    const dist = Math.abs(this.yBase - mouse.y);
+                    const mouseInfluence = Math.max(0, 1 - dist / 200);
+                    const jitter = mouseInfluence * Math.sin(time * 0.02 + i) * 20;
+
+                    const y = this.yBase + noise + jitter;
+
+                    if (i === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+            }
+        }
+
+        function init() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            lines = [];
+
+            
+            const sections = document.querySelectorAll('.staff-section');
+            sections.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                const intensity = parseFloat(section.dataset.intensity);
+                const count = 5 + Math.floor(Math.random() * 10);
+                
+                for (let i = 0; i < count; i++) {
+                    
+                    const yPos = rect.top + (rect.height / 2) + (Math.random() * 40 - 20);
+                    lines.push(new FlowLine(yPos, intensity));
+                }
+            });
+
+            
+            for(let i = 0; i < 5; i++) {
+                lines.push(new FlowLine(Math.random() * height, 0.5));
+            }
+        }
+
+        function animate(time) {
+            ctx.clearRect(0, 0, width, height);
+            
+            
+            ctx.strokeStyle = 'rgba(18, 18, 18, 0.05)';
+            ctx.lineWidth = 0.5;
+            const sections = document.querySelectorAll('.staff-section');
+            sections.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                ctx.beginPath();
+                ctx.moveTo(0, rect.top);
+                ctx.lineTo(width, rect.top);
+                ctx.stroke();
+            });
+
+            lines.forEach(line => line.draw(time));
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', init);
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+        });
+
+        
+        window.addEventListener('scroll', () => {
+            lines.forEach((line, index) => {
+                const sectionIndex = Math.floor(index / 10); 
+                const sections = document.querySelectorAll('.staff-section');
+                if(sections[sectionIndex]) {
+                    const rect = sections[sectionIndex].getBoundingClientRect();
+                    line.yBase = rect.top + (rect.height / 2);
+                }
+            });
+        });
+
+        init();
+        animate(0);
+    </script>
+
+</body></html>

@@ -1,0 +1,446 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">TERRAIN — Destination-Specific Microbiome Support</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&amp;family=Inter:wght@200;300;400;500&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        
+
+        :root {
+            --bg: #F6F5F2;
+            --text: #0A0A0A;
+            --accent: #B2A28F;
+            --border: rgba(0,0,0,0.08);
+            --pill-bg: rgba(255,255,255,0.4);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.4;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .label {
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            display: inline-block;
+            backdrop-filter: blur(10px);
+            background: var(--pill-bg);
+        }
+
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 30px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .logo { font-family: 'Cormorant Garamond', serif; font-size: 24px; letter-spacing: 0.3em; }
+
+        section { padding: 100px 50px; position: relative; }
+
+        
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background-image: url('https://images.unsplash.com/photo-1619441207978-3d326c46e2c9?q=80&w=2560&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.15);
+        }
+
+        .hero-content { position: relative; z-index: 2; max-width: 900px; }
+
+        .hero h1 { font-size: 5vw; margin: 20px 0; line-height: 0.9; }
+
+        .hero p { 
+            font-family: 'Cormorant Garamond', serif; 
+            font-style: italic; 
+            font-size: 1.8vw; 
+            opacity: 0.9;
+        }
+
+        
+        .why-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            align-items: center;
+            background: #FFF;
+        }
+
+        .visual-abstract {
+            height: 600px;
+            background: url('https://images.unsplash.com/photo-1576086213369-97a306d36557?q=80&w=1480&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .data-overlay {
+            position: absolute;
+            bottom: 40px; right: -20px;
+            background: white;
+            padding: 30px;
+            border: 1px solid var(--border);
+            max-width: 300px;
+        }
+
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            padding: 8px 0;
+            border-bottom: 0.5px solid var(--border);
+        }
+
+        
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+            background: var(--border);
+            padding: 0;
+        }
+
+        .dest-card {
+            background: var(--bg);
+            padding: 60px 40px;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .dest-card:hover { transform: translateY(-10px); }
+
+        .dest-card img {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            object-fit: cover;
+            filter: grayscale(1) brightness(0.8) contrast(1.1);
+            opacity: 0.4;
+            transition: opacity 0.6s ease;
+        }
+
+        .dest-card:hover img { opacity: 0.7; }
+
+        .dest-card .content { position: relative; z-index: 2; }
+
+        .dest-card h3 { font-size: 42px; margin: 15px 0; }
+
+        .dest-meta { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.6; }
+
+        
+        .waitlist {
+            padding: 150px 50px;
+            text-align: center;
+            background: #0A0A0A;
+            color: #FFF;
+        }
+
+        .input-group {
+            margin-top: 50px;
+            display: flex;
+            justify-content: center;
+            gap: 0;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        input {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 15px 0;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            width: 100%;
+            outline: none;
+        }
+
+        .submit-btn {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            padding-left: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .arrow-circle {
+            width: 40px; height: 40px;
+            border: 1px solid white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover .arrow-circle {
+            background: white;
+            color: black;
+        }
+
+        
+        #dest-view {
+            position: fixed;
+            inset: 0;
+            background: var(--bg);
+            z-index: 1000;
+            display: none;
+            overflow-y: auto;
+            padding: 100px 50px;
+        }
+
+        .close-btn {
+            position: fixed;
+            top: 40px; right: 50px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        .split-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+        }
+
+        .profile-table {
+            margin-top: 40px;
+            border-top: 1px solid var(--text);
+        }
+
+        .profile-row {
+            padding: 20px 0;
+            border-bottom: 0.5px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .profile-row span:first-child { text-transform: uppercase; font-size: 11px; font-weight: 600; }
+        .profile-row span:last-child { font-family: 'Cormorant Garamond', serif; font-size: 18px; }
+
+        @media (max-width: 1024px) {
+            .destinations-grid { grid-template-columns: 1fr; }
+            .why-section, .split-content { grid-template-columns: 1fr; }
+            nav { padding: 20px; }
+        }
+    </style>
+</head>
+<body vid="9">
+
+    <nav vid="10">
+        <div class="label" style="border: none;" vid="11">Status: Pre-Clinical</div>
+        <div class="logo" vid="12">TERRAIN</div>
+        <div class="label" vid="13">Waitlist Open</div>
+    </nav>
+
+    <section class="hero" vid="14">
+        <div class="hero-content" vid="15">
+            <div class="label" style="color: white; border-color: rgba(255,255,255,0.4)" vid="16">Formulation 01</div>
+            <h1 vid="17">The Biogeography of the Human Gut</h1>
+            <p vid="18">Travel changes everything. Your microbiome shouldn’t have to struggle to keep up.</p>
+        </div>
+    </section>
+
+    <section class="why-section" vid="19">
+        <div class="visual-abstract" vid="20">
+            <div class="data-overlay" vid="21">
+                <div class="data-row" vid="22"><span vid="23">BIOME STABILITY</span><span vid="24">98.2%</span></div>
+                <div class="data-row" vid="25"><span vid="26">ADAPTATION RATE</span><span vid="27">&lt; 24 HRS</span></div>
+                <div class="data-row" vid="28"><span vid="29">COLONIZATION</span><span vid="30">ACTIVE</span></div>
+                <p style="font-size: 10px; margin-top: 15px; line-height: 1.6; opacity: 0.6;" vid="31">
+                    Terrain utilizes destination-specific strains to preemptively adjust your enzymatic profile to local water and food sources.
+                </p>
+            </div>
+        </div>
+        <div class="text-content" vid="32">
+            <div class="label" vid="33">The Science</div>
+            <h2 style="font-size: 48px; margin: 30px 0;" vid="34">Why Destination Matters.</h2>
+            <p style="font-size: 18px; font-family: 'Inter'; font-weight: 300; max-width: 500px;" vid="35">
+                Traditional probiotics offer a generic approach to gut health. But a gut in Mexico City faces entirely different stressors than a gut in New Delhi. 
+                <br vid="36"><br vid="37">
+                Terrain is the first destination-specific supplement. By sequencing the microbial environment of specific travel hubs, we’ve developed precision formulas that prepare your system for local pH levels, bacterial diversity, and culinary enzymes unique to your destination.
+            </p>
+        </div>
+    </section>
+
+    <section style="padding: 0;" vid="38">
+        <div class="destinations-grid" vid="39">
+            <div class="dest-card" onclick="openDest('mexico')" vid="40">
+                <img src="https://images.unsplash.com/photo-1518105779142-d975f22f1b0a?q=80&amp;w=1470&amp;auto=format&amp;fit=crop" alt="Mexico" vid="41">
+                <div class="content" vid="42">
+                    <span class="dest-meta" vid="43">Region 01 — LatAm</span>
+                    <h3 vid="44">Mexico</h3>
+                    <div class="label" vid="45">Acidity &amp; Spice Support</div>
+                </div>
+            </div>
+            <div class="dest-card" onclick="openDest('india')" vid="46">
+                <img src="https://images.unsplash.com/photo-1524492718561-e28a66cead1a?q=80&amp;w=1674&amp;auto=format&amp;fit=crop" alt="India" vid="47">
+                <div class="content" vid="48">
+                    <span class="dest-meta" vid="49">Region 02 — South Asia</span>
+                    <h3 vid="50">India</h3>
+                    <div class="label" vid="51">Microbial Diversity</div>
+                </div>
+            </div>
+            <div class="dest-card" onclick="openDest('china')" vid="52">
+                <img src="https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?q=80&amp;w=1470&amp;auto=format&amp;fit=crop" alt="China" vid="53">
+                <div class="content" vid="54">
+                    <span class="dest-meta" vid="55">Region 03 — East Asia</span>
+                    <h3 vid="56">China</h3>
+                    <div class="label" vid="57">Enzymatic Balancing</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="waitlist" vid="58">
+        <div class="label" style="color: white; border-color: rgba(255,255,255,0.2)" vid="59">Join the Waitlist</div>
+        <h2 style="font-size: 64px; margin-top: 30px;" vid="60">Travel without borders.</h2>
+        <p style="opacity: 0.6; margin-top: 20px;" vid="61">Launching Summer 2024. Secure your early access to the Terrain trial kits.</p>
+        <div class="input-group" vid="62">
+            <input type="email" placeholder="Email Address" vid="63">
+            <button class="submit-btn" vid="64">
+                <div class="arrow-circle" vid="65">
+                    <svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg" vid="66"><path d="M8.14645 3.14645C8.34171 2.95118 8.65829 2.95118 8.85355 3.14645L12.8536 7.14645C13.0488 7.34171 13.0488 7.65829 12.8536 7.85355L8.85355 11.8536C8.65829 12.0488 8.34171 12.0488 8.14645 11.8536C7.95118 11.6583 7.95118 11.3417 8.14645 11.1464L11.2929 8H2.5C2.22386 8 2 7.77614 2 7.5C2 7.22386 2.22386 7 2.5 7H11.2929L8.14645 3.85355C7.95118 3.65829 7.95118 3.34171 8.14645 3.14645Z" fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" vid="67"></path></svg>
+                </div>
+            </button>
+        </div>
+    </section>
+
+    
+    <div id="dest-view" vid="68">
+        <div class="close-btn" onclick="closeDest()" vid="69">
+            <div class="label" vid="70">Close [X]</div>
+        </div>
+        <div class="split-content" vid="71">
+            <div id="dest-image" style="height: 80vh; background-size: cover; background-position: center;" vid="72"></div>
+            <div vid="73">
+                <span class="dest-meta" id="dest-subtitle" vid="74">Region Module</span>
+                <h2 id="dest-title" style="font-size: 80px; margin: 20px 0;" vid="75">Destination</h2>
+                <div class="label" id="dest-effect" vid="76">Target Effect</div>
+                
+                <div class="profile-table" vid="77">
+                    <div class="profile-row" vid="78">
+                        <span vid="79">pH Resilience</span>
+                        <span id="stat-ph" vid="80">Neutralizing</span>
+                    </div>
+                    <div class="profile-row" vid="81">
+                        <span vid="82">Lead Strains</span>
+                        <span id="stat-strains" vid="83">B. Longum + 4 Targeted</span>
+                    </div>
+                    <div class="profile-row" vid="84">
+                        <span vid="85">Focus</span>
+                        <span id="stat-focus" vid="86">Sulphur Processing</span>
+                    </div>
+                </div>
+
+                <p style="margin-top: 40px; font-size: 18px; line-height: 1.6;" vid="87">
+                    The <span id="dest-name-inline" vid="88">...</span> biome profile is characterized by a specific microbial density that often overwhelms travelers. Terrain <span id="dest-short" vid="89">...</span> uses a proprietary blend to buffer the transition, ensuring your internal environment remains stable despite external culinary shifts.
+                </p>
+
+                <div class="input-group" style="margin-top: 60px; margin-left: 0;" vid="90">
+                    <input type="email" placeholder="Join the India Waitlist" vid="91">
+                    <button class="submit-btn" vid="92">
+                        <div class="arrow-circle" vid="93"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg" vid="94"><path d="M8.14645 3.14645C8.34171 2.95118 8.65829 2.95118 8.85355 3.14645L12.8536 7.14645C13.0488 7.34171 13.0488 7.65829 12.8536 7.85355L8.85355 11.8536C8.65829 12.0488 8.34171 12.0488 8.14645 11.8536C7.95118 11.6583 7.95118 11.3417 8.14645 11.1464L11.2929 8H2.5C2.22386 8 2 7.77614 2 7.5C2 7.22386 2.22386 7 2.5 7H11.2929L8.14645 3.85355C7.95118 3.65829 7.95118 3.34171 8.14645 3.14645Z" fill="currentColor" vid="95"></path></svg></div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script vid="96">
+        const data = {
+            mexico: {
+                title: 'MEXICO',
+                subtitle: 'REGION 01 — LATAM',
+                effect: 'Acidity & Spice Support',
+                ph: 'High Acid Buffering',
+                strains: 'L. Plantarum + P. Acidilactici',
+                focus: 'Capsaicin Processing',
+                img: 'https://images.unsplash.com/photo-1518105779142-d975f22f1b0a?q=80&w=1470&auto=format&fit=crop'
+            },
+            india: {
+                title: 'INDIA',
+                subtitle: 'REGION 02 — SOUTH ASIA',
+                effect: 'Microbial Diversity',
+                ph: 'Broad Spectrum Stability',
+                strains: 'B. Infantis + S. Boulardii',
+                focus: 'Waterborne Resilience',
+                img: 'https://images.unsplash.com/photo-1524492718561-e28a66cead1a?q=80&w=1674&auto=format&fit=crop'
+            },
+            china: {
+                title: 'CHINA',
+                subtitle: 'REGION 03 — EAST ASIA',
+                effect: 'Enzymatic Balancing',
+                ph: 'Alkaline Modulation',
+                strains: 'L. Casei + Fermented Yeasts',
+                focus: 'Complex Enzyme Support',
+                img: 'https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?q=80&w=1470&auto=format&fit=crop'
+            }
+        };
+
+        function openDest(key) {
+            const d = data[key];
+            document.getElementById('dest-title').innerText = d.title;
+            document.getElementById('dest-subtitle').innerText = d.subtitle;
+            document.getElementById('dest-effect').innerText = d.effect;
+            document.getElementById('stat-ph').innerText = d.ph;
+            document.getElementById('stat-strains').innerText = d.strains;
+            document.getElementById('stat-focus').innerText = d.focus;
+            document.getElementById('dest-image').style.backgroundImage = `url(${d.img})`;
+            document.getElementById('dest-name-inline').innerText = d.title;
+            document.getElementById('dest-short').innerText = d.title;
+            
+            const view = document.getElementById('dest-view');
+            view.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDest() {
+            document.getElementById('dest-view').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+    </script>
+
+</body></html>

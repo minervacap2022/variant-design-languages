@@ -1,0 +1,536 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Generative Resonance Matrix</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        :root {
+            --bg: #F4F4F2;
+            --fg: #111111;
+            --border: #111111;
+            --pill-inactive: #E8E8E6;
+            --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+            --spacing-xl: 8rem;
+
+            --col-label-width: 240px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--fg);
+            font-family: var(--font-main);
+            line-height: 1.4;
+            overflow-x: hidden;
+            font-size: 13px;
+        }
+
+        
+        .meta-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--fg);
+            font-weight: 500;
+        }
+
+        .hero-heading {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            max-width: 35ch;
+        }
+
+        .data-text {
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: -0.01em;
+        }
+
+        
+        .page-wrapper {
+            max-width: 1800px;
+            margin: 0 auto;
+            border-left: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+            min-height: 100vh;
+        }
+
+        .section-divider {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: var(--col-label-width) 1fr;
+        }
+
+        @media (max-width: 768px) {
+            .grid-layout {
+                grid-template-columns: 1fr;
+            }
+            :root {
+                --col-label-width: 100%;
+            }
+        }
+
+        .cell {
+            padding: var(--spacing-md);
+        }
+
+        .cell.label-col {
+            padding-top: var(--spacing-md);
+        }
+
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-md);
+        }
+
+        .brand-mark {
+            font-family: monospace;
+            font-size: 14px;
+            letter-spacing: 0.2em;
+            font-weight: 500;
+        }
+
+        .nav-pill-group {
+            display: flex;
+            background: var(--pill-inactive);
+            border-radius: 100px;
+            padding: 4px;
+            gap: 4px;
+        }
+
+        .nav-pill {
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+        .nav-pill.active {
+            background: var(--fg);
+            color: var(--bg);
+        }
+
+        .sys-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+        }
+        
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            background: #ff3333;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        
+        .canvas-container {
+            width: 100%;
+            height: 65vh;
+            min-height: 500px;
+            background: #000; 
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border);
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .canvas-overlay-ui {
+            position: absolute;
+            bottom: var(--spacing-sm);
+            right: var(--spacing-sm);
+            color: rgba(255,255,255,0.7);
+            font-family: monospace;
+            font-size: 10px;
+            text-align: right;
+            pointer-events: none;
+        }
+
+        
+        .list-row {
+            display: grid;
+            grid-template-columns: 120px 1fr auto;
+            align-items: center;
+            padding: var(--spacing-md) 0;
+            border-bottom: 1px solid var(--border);
+            text-decoration: none;
+            color: inherit;
+            transition: background 0.2s ease;
+        }
+        
+        .list-row:last-child {
+            border-bottom: none;
+        }
+
+        .list-row:hover {
+            background: rgba(0,0,0,0.03);
+        }
+
+        .list-date {
+            font-size: 24px;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+        }
+
+        .list-content p:first-child {
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+        
+        .list-content p:last-child {
+            font-size: 11px;
+            color: #666;
+        }
+
+        
+        .icon-arrow {
+            width: 16px;
+            height: 16px;
+        }
+
+        .icon-plus {
+            width: 12px;
+            height: 12px;
+        }
+
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+
+    </style>
+</head>
+<body vid="9">
+
+    <div class="page-wrapper" vid="10">
+        
+        
+        <header class="section-divider" vid="11">
+            <div class="nav-pill-group" vid="12">
+                <div class="nav-pill active" vid="13">Canvas</div>
+                <div class="nav-pill" vid="14">Telemetry</div>
+                <div class="nav-pill" vid="15">Nodes</div>
+            </div>
+            <div class="brand-mark" vid="16">Σ/X—01</div>
+            <div class="sys-status" vid="17">
+                <div class="status-dot" vid="18"></div>
+                <span class="meta-label" vid="19">LIVE SYNC</span>
+            </div>
+        </header>
+
+        
+        <section class="grid-layout section-divider" vid="20">
+            <div class="cell label-col" vid="21">
+                <span class="meta-label" vid="22">Experiment 04</span>
+            </div>
+            <div class="cell" vid="23">
+                <h1 class="hero-heading" vid="24">A collective interface for ephemeral, sound-reactive organic topologies.</h1>
+                <p class="data-text" style="margin-top: 2rem; max-width: 60ch; color: #555;" vid="25">
+                    Participants' cursor movements dictate coordinate vectors. The system aggregates these inputs into a unified fluid simulation, translating velocity and ambient audio frequency into decaying chromatic trails.
+                </p>
+            </div>
+        </section>
+
+        
+        <section class="grid-layout section-divider" style="background: rgba(0,0,0,0.02);" vid="26">
+             <div class="cell label-col" vid="27">
+                <span class="meta-label" vid="28">System State</span>
+            </div>
+            <div class="cell" style="display: flex; gap: 4rem;" vid="29">
+                <div vid="30">
+                    <div class="meta-label" style="color: #888; margin-bottom: 4px;" vid="31">Protocol</div>
+                    <div class="data-text" vid="32">WebSockets / Canvas2D</div>
+                </div>
+                <div vid="33">
+                    <div class="meta-label" style="color: #888; margin-bottom: 4px;" vid="34">Decay Rate</div>
+                    <div class="data-text" id="decay-val" vid="35">0.92 v/s</div>
+                </div>
+                <div vid="36">
+                    <div class="meta-label" style="color: #888; margin-bottom: 4px;" vid="37">Active Nodes</div>
+                    <div class="data-text" id="node-count" vid="38">4</div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section class="canvas-container" vid="39">
+            <canvas id="generative-canvas" vid="40"></canvas>
+            <div class="canvas-overlay-ui" vid="41">
+                FREQ_BAND: <span id="ui-freq" vid="42">432Hz</span><br vid="43">
+                VELOCITY_AVG: <span id="ui-vel" vid="44">0.00</span><br vid="45">
+                [INTERACT TO INFLUENCE FIELD]
+            </div>
+        </section>
+
+        
+        <section class="grid-layout" vid="46">
+            <div class="cell label-col" vid="47">
+                <span class="meta-label" vid="48">Node Activity</span>
+            </div>
+            <div class="cell" style="padding-top: 0;" vid="49">
+                
+                <a href="#" class="list-row" vid="50">
+                    <div class="list-date" vid="51">10/05</div>
+                    <div class="list-content" vid="52">
+                        <p vid="53">Node 0A4 joined the resonance field</p>
+                        <p vid="54">Location: Frankfurt, DE</p>
+                    </div>
+                    <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" vid="55"><line x1="7" y1="17" x2="17" y2="7" vid="56"></line><polyline points="7 7 17 7 17 17" vid="57"></polyline></svg>
+                </a>
+
+                <a href="#" class="list-row" vid="58">
+                    <div class="list-date" vid="59">10/05</div>
+                    <div class="list-content" vid="60">
+                        <p vid="61">Audio frequency threshold exceeded</p>
+                        <p vid="62">Triggered chromatic shift event</p>
+                    </div>
+                    <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" vid="63"><line x1="7" y1="17" x2="17" y2="7" vid="64"></line><polyline points="7 7 17 7 17 17" vid="65"></polyline></svg>
+                </a>
+
+                <a href="#" class="list-row" vid="66">
+                    <div class="list-date" vid="67">09/05</div>
+                    <div class="list-content" vid="68">
+                        <p vid="69">Topology stabilized after heavy input</p>
+                        <p vid="70">Decay rate normalized to baseline</p>
+                    </div>
+                    <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" vid="71"><line x1="7" y1="17" x2="17" y2="7" vid="72"></line><polyline points="7 7 17 7 17 17" vid="73"></polyline></svg>
+                </a>
+
+                <div style="padding-top: var(--spacing-md); display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); margin-top: var(--spacing-md);" vid="74">
+                    <span class="meta-label" vid="75">Load full history</span>
+                    <svg class="icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" vid="76"><line x1="12" y1="5" x2="12" y2="19" vid="77"></line><line x1="5" y1="12" x2="19" y2="12" vid="78"></line></svg>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script vid="79">
+        
+        const canvas = document.getElementById('generative-canvas');
+        const ctx = canvas.getContext('2d', { alpha: false });
+        
+        let width, height;
+        let particles = [];
+        let time = 0;
+        
+        
+        const uiFreq = document.getElementById('ui-freq');
+        const uiVel = document.getElementById('ui-vel');
+
+        
+        let mouse = { x: -1000, y: -1000, vx: 0, vy: 0, active: false };
+        let lastMouse = { x: -1000, y: -1000 };
+
+        
+        const config = {
+            particleCount: window.innerWidth > 768 ? 1500 : 800,
+            baseSpeed: 1.5,
+            mouseForce: 0.15,
+            trailDecay: 0.08, 
+            colors: [
+                '#FF3366', 
+                '#00FFCC', 
+                '#FFFF00', 
+                '#7000FF'  
+            ]
+        };
+
+        function resize() {
+            width = canvas.parentElement.clientWidth;
+            height = canvas.parentElement.clientHeight;
+            canvas.width = width;
+            canvas.height = height;
+            
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(0, 0, width, height);
+            initParticles();
+        }
+
+        class Particle {
+            constructor(isAgent = false) {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = 0;
+                this.vy = 0;
+                this.color = config.colors[Math.floor(Math.random() * config.colors.length)];
+                this.size = Math.random() * 1.5 + 0.5;
+                this.isAgent = isAgent; 
+                this.agentPhase = Math.random() * Math.PI * 2;
+                this.agentSpeed = Math.random() * 0.02 + 0.01;
+            }
+
+            update(audioModulator) {
+                
+                let angle = (this.x * 0.005) + (this.y * 0.005) + time * 0.001;
+                
+                
+                let chaos = Math.sin(time * 0.005) * audioModulator * 2;
+                
+                let fx = Math.cos(angle + chaos);
+                let fy = Math.sin(angle - chaos);
+
+                
+                let dx = mouse.x - this.x;
+                let dy = mouse.y - this.y;
+                let dist = Math.sqrt(dx * dx + dy * dy);
+                
+                if (dist < 200 && mouse.active) {
+                    let force = (200 - dist) / 200;
+                    fx += (mouse.vx * force * config.mouseForce);
+                    fy += (mouse.vy * force * config.mouseForce);
+                    
+                    
+                    if (Math.random() > 0.95) {
+                         this.color = config.colors[Math.floor(Math.random() * config.colors.length)];
+                    }
+                }
+
+                
+                if (this.isAgent) {
+                    this.agentPhase += this.agentSpeed;
+                    fx += Math.cos(this.agentPhase) * 2;
+                    fy += Math.sin(this.agentPhase * 0.8) * 2;
+                }
+
+                
+                this.vx += fx * 0.1;
+                this.vy += fy * 0.1;
+
+                
+                this.vx *= 0.95;
+                this.vy *= 0.95;
+
+                this.x += this.vx * config.baseSpeed;
+                this.y += this.vy * config.baseSpeed;
+
+                
+                if (this.x < -50) this.x = width + 50;
+                if (this.x > width + 50) this.x = -50;
+                if (this.y < -50) this.y = height + 50;
+                if (this.y > height + 50) this.y = -50;
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            for (let i = 0; i < config.particleCount; i++) {
+                
+                particles.push(new Particle(i < config.particleCount * 0.1));
+            }
+        }
+
+        function animate() {
+            time += 16; 
+
+            
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.fillStyle = `rgba(0, 0, 0, ${config.trailDecay})`;
+            ctx.fillRect(0, 0, width, height);
+
+            
+            ctx.globalCompositeOperation = 'screen';
+
+            
+            
+            let audioSim = Math.abs(Math.sin(time * 0.002) * Math.cos(time * 0.0005));
+            
+            
+            if (time % 100 < 20) {
+                let freq = 100 + Math.floor(audioSim * 800);
+                uiFreq.innerText = freq + 'Hz';
+                let avgVel = Math.abs(mouse.vx) + Math.abs(mouse.vy);
+                uiVel.innerText = (avgVel * 0.1).toFixed(2);
+            }
+
+            
+            particles.forEach(p => {
+                p.update(audioSim);
+                p.draw();
+            });
+
+            
+            mouse.vx *= 0.8;
+            mouse.vy *= 0.8;
+
+            requestAnimationFrame(animate);
+        }
+
+        
+        window.addEventListener('resize', resize);
+        
+        canvas.addEventListener('mousemove', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            lastMouse.x = mouse.x;
+            lastMouse.y = mouse.y;
+            mouse.x = e.clientX - rect.left;
+            mouse.y = e.clientY - rect.top;
+            mouse.vx = mouse.x - lastMouse.x;
+            mouse.vy = mouse.y - lastMouse.y;
+            mouse.active = true;
+        });
+
+        canvas.addEventListener('mouseleave', () => {
+            mouse.active = false;
+        });
+
+        canvas.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+            const rect = canvas.getBoundingClientRect();
+            lastMouse.x = mouse.x;
+            lastMouse.y = mouse.y;
+            mouse.x = e.touches[0].clientX - rect.left;
+            mouse.y = e.touches[0].clientY - rect.top;
+            mouse.vx = mouse.x - lastMouse.x;
+            mouse.vy = mouse.y - lastMouse.y;
+            mouse.active = true;
+        }, { passive: false });
+
+        
+        resize();
+        animate();
+
+    </script>
+
+</body></html>

@@ -1,0 +1,552 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Daily Planner &amp; Saver</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Playfair+Display:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet" vid="5">
+    <style vid="6">
+        :root {
+            
+            --bg-base: #FFFFFF;
+            --text-primary: #1A1A1A;
+            --text-secondary: #666666;
+            --text-tertiary: #999999;
+            --accent-black: #111111;
+            
+            
+            --gradient-warm-1: #FFF5EB;
+            --gradient-warm-2: #FFE4C4;
+            --gradient-warm-3: #FFD6A5;
+
+            
+            --gradient-cool-1: #F0EBFF;
+            --gradient-cool-2: #D0BFFF;
+            --gradient-cool-3: #B5E0FF;
+
+            
+            --radius-pill: 999px;
+            --radius-card: 24px;
+            --radius-sm: 12px;
+            
+            
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 32px;
+            --space-xl: 48px;
+
+            
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'DM Sans', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            font-family: var(--font-sans);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+
+        
+        .app-container {
+            width: 100%;
+            max-width: 414px; 
+            background: var(--bg-base);
+            position: relative;
+            height: 100%;
+            overflow-y: scroll;
+            padding-bottom: 100px; 
+            
+            scrollbar-width: none; 
+            -ms-overflow-style: none;
+        }
+        .app-container::-webkit-scrollbar { 
+            display: none; 
+        }
+
+        
+        
+        .aurora-warm {
+            position: absolute;
+            top: -100px;
+            right: -50px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--gradient-warm-2) 0%, rgba(255,255,255,0) 70%);
+            filter: blur(40px);
+            opacity: 0.6;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .aurora-cool {
+            position: absolute;
+            top: 400px;
+            left: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--gradient-cool-2) 0%, rgba(255,255,255,0) 70%);
+            filter: blur(50px);
+            opacity: 0.4;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        
+        h1, h2, h3 {
+            font-family: var(--font-serif);
+            font-weight: 400;
+        }
+
+        .text-label {
+            font-family: var(--font-sans);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+            margin-bottom: var(--space-sm);
+            display: block;
+        }
+
+        
+        header {
+            padding: var(--space-xl) var(--space-md) var(--space-md);
+            position: relative;
+            z-index: 1;
+        }
+
+        .date {
+            font-family: var(--font-sans);
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: var(--space-xs);
+        }
+
+        .title {
+            font-size: 36px;
+            line-height: 1.1;
+            color: var(--text-primary);
+        }
+
+        
+        
+        
+        .daily-progress {
+            margin: 0 var(--space-md) var(--space-lg);
+            display: flex;
+            align-items: flex-end;
+            gap: 6px;
+            height: 40px;
+        }
+        .bar {
+            flex: 1;
+            background: #F0F0F0;
+            border-radius: 4px;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        .bar-fill {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            border-radius: 4px;
+            background: var(--text-tertiary); 
+            opacity: 0.3;
+        }
+        .bar.active .bar-fill {
+            background: linear-gradient(to top, var(--gradient-cool-2), var(--gradient-cool-3));
+            opacity: 1;
+        }
+
+        
+        .section {
+            margin-bottom: var(--space-xl);
+            position: relative;
+            z-index: 1;
+        }
+        .section-header {
+            padding: 0 var(--space-md);
+        }
+
+        
+        .task-list {
+            padding: 0 var(--space-md);
+        }
+
+        .task-item {
+            display: flex;
+            align-items: flex-start;
+            padding: var(--space-sm) 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--text-tertiary);
+            border-radius: 50%;
+            margin-right: var(--space-sm);
+            margin-top: 4px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .task-item.completed .checkbox {
+            background: var(--accent-black);
+            border-color: var(--accent-black);
+        }
+        
+        .task-item.completed .checkbox::after {
+            content: '';
+            width: 8px;
+            height: 4px;
+            border-left: 1.5px solid white;
+            border-bottom: 1.5px solid white;
+            transform: rotate(-45deg) translate(1px, -1px);
+        }
+
+        .task-content {
+            flex: 1;
+        }
+
+        .task-text {
+            font-family: var(--font-serif);
+            font-size: 18px;
+            color: var(--text-primary);
+            line-height: 1.4;
+            transition: color 0.2s;
+        }
+
+        .task-item.completed .task-text {
+            color: var(--text-tertiary);
+            text-decoration: line-through;
+        }
+
+        .task-meta {
+            font-family: var(--font-sans);
+            font-size: 12px;
+            color: var(--text-tertiary);
+            margin-top: 4px;
+        }
+
+        
+        .notebook-entry {
+            margin: 0 var(--space-md);
+            padding: var(--space-md);
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0,0,0,0.05);
+            border-radius: var(--radius-card);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+        }
+        
+        .notebook-input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            font-family: var(--font-serif);
+            font-size: 16px;
+            color: var(--text-primary);
+            resize: none;
+            outline: none;
+            min-height: 80px;
+        }
+        .notebook-input::placeholder {
+            color: var(--text-tertiary);
+            font-style: italic;
+        }
+
+        
+        .media-scroller {
+            display: flex;
+            overflow-x: auto;
+            padding: 0 var(--space-md);
+            gap: var(--space-sm);
+            scrollbar-width: none;
+            padding-bottom: var(--space-sm); 
+        }
+        .media-scroller::-webkit-scrollbar { display: none; }
+
+        .media-card {
+            flex: 0 0 160px;
+            height: 200px;
+            border-radius: var(--radius-card);
+            position: relative;
+            overflow: hidden;
+            padding: var(--space-md);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease;
+        }
+        
+        .media-card:active {
+            transform: scale(0.98);
+        }
+
+        
+        .card-type-1 {
+            background: linear-gradient(180deg, var(--gradient-cool-1) 0%, #FFFFFF 100%);
+        }
+        .card-type-2 {
+            background: linear-gradient(180deg, var(--gradient-warm-1) 0%, #FFFFFF 100%);
+        }
+
+        .media-icon {
+            width: 32px;
+            height: 32px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            font-size: 14px;
+        }
+
+        .media-title {
+            font-family: var(--font-serif);
+            font-size: 16px;
+            line-height: 1.2;
+            margin-bottom: 4px;
+        }
+        
+        .media-source {
+            font-family: var(--font-sans);
+            font-size: 11px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        
+        .floating-nav {
+            position: fixed;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent-black);
+            border-radius: var(--radius-pill);
+            padding: 8px 12px;
+            display: flex;
+            gap: 8px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            z-index: 100;
+        }
+
+        .nav-item {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666; 
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-item.active {
+            background: #333;
+            color: #FFF;
+        }
+
+        .nav-item svg {
+            width: 20px;
+            height: 20px;
+            stroke-width: 2;
+        }
+
+        .add-btn {
+            background: #FFF;
+            color: #000;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 8px;
+        }
+
+        
+        .tick-mark {
+            width: 1px;
+            height: 8px;
+            background: #E0E0E0;
+            display: inline-block;
+            margin: 0 2px;
+        }
+
+        
+        .add-btn:active {
+            transform: scale(0.9);
+        }
+
+    </style>
+</head>
+<body vid="7">
+
+    <div class="app-container" vid="8">
+        
+        <div class="aurora-warm" vid="9"></div>
+        <div class="aurora-cool" vid="10"></div>
+
+        
+        <header vid="11">
+            <div class="date" vid="12">WEDNESDAY, OCT 24</div>
+            <h1 class="title" vid="13">Good morning,<br vid="14">Isabella.</h1>
+        </header>
+
+        
+        <div class="section" vid="15">
+            <div class="daily-progress" vid="16">
+                
+                <div class="bar active" vid="17"><div class="bar-fill" style="height: 40%" vid="18"></div></div>
+                <div class="bar active" vid="19"><div class="bar-fill" style="height: 70%" vid="20"></div></div>
+                <div class="bar active" vid="21"><div class="bar-fill" style="height: 100%" vid="22"></div></div>
+                <div class="bar active" vid="23"><div class="bar-fill" style="height: 60%" vid="24"></div></div>
+                <div class="bar" vid="25"><div class="bar-fill" style="height: 0%" vid="26"></div></div>
+                <div class="bar" vid="27"><div class="bar-fill" style="height: 0%" vid="28"></div></div>
+                <div class="bar" vid="29"><div class="bar-fill" style="height: 0%" vid="30"></div></div>
+            </div>
+            <div style="padding: 0 var(--space-md); display: flex; justify-content: space-between;" vid="31">
+                <span class="text-label" vid="32">Daily Focus</span>
+                <span class="text-label" vid="33">4/7 Tasks</span>
+            </div>
+        </div>
+
+        
+        <div class="section" vid="34">
+            <div class="section-header" vid="35">
+                <span class="text-label" vid="36">Priorities</span>
+            </div>
+            <div class="task-list" vid="37">
+                
+                <div class="task-item" vid="38">
+                    <div class="checkbox" vid="39"></div>
+                    <div class="task-content" vid="40">
+                        <div class="task-text" vid="41">Review Q3 Financials</div>
+                        <div class="task-meta" vid="42">10:00 AM • Work</div>
+                    </div>
+                </div>
+                
+                <div class="task-item" vid="43">
+                    <div class="checkbox" vid="44"></div>
+                    <div class="task-content" vid="45">
+                        <div class="task-text" vid="46">Call with Studio A</div>
+                        <div class="task-meta" vid="47">1:30 PM • Project</div>
+                    </div>
+                </div>
+                
+                <div class="task-item completed" vid="48">
+                    <div class="checkbox" vid="49"></div>
+                    <div class="task-content" vid="50">
+                        <div class="task-text" vid="51">Morning Meditation</div>
+                        <div class="task-meta" vid="52">Completed 8:00 AM</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="section" vid="53">
+            <div class="section-header" vid="54">
+                <span class="text-label" vid="55">Notebook</span>
+            </div>
+            <div class="notebook-entry" vid="56">
+                <textarea class="notebook-input" placeholder="What's on your mind?" vid="57"></textarea>
+                <div style="text-align: right; margin-top: 8px;" vid="58">
+                     
+                    <span class="tick-mark" vid="59"></span><span class="tick-mark" vid="60"></span><span class="tick-mark" vid="61"></span>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="section" vid="62">
+            <div class="section-header" vid="63">
+                <span class="text-label" vid="64">Saved for Later</span>
+            </div>
+            <div class="media-scroller" vid="65">
+                
+                <div class="media-card card-type-1" vid="66">
+                    <div class="media-icon" vid="67">Aa</div>
+                    <div vid="68">
+                        <div class="media-title" vid="69">The Future of Interface Design</div>
+                        <div class="media-source" vid="70">Medium • 5 min</div>
+                    </div>
+                </div>
+                
+                
+                <div class="media-card card-type-2" vid="71">
+                    <div class="media-icon" vid="72">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vid="73"><polygon points="5 3 19 12 5 21 5 3" vid="74"></polygon></svg>
+                    </div>
+                    <div vid="75">
+                        <div class="media-title" vid="76">Abstract Geometry Tutorial</div>
+                        <div class="media-source" vid="77">YouTube • 12 min</div>
+                    </div>
+                </div>
+
+                
+                <div class="media-card card-type-1" vid="78">
+                    <div class="media-icon" vid="79">#</div>
+                    <div vid="80">
+                        <div class="media-title" vid="81">Design System Reference</div>
+                        <div class="media-source" vid="82">Figma</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    
+    <nav class="floating-nav" vid="83">
+        <div class="nav-item active" vid="84">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" vid="85"><rect x="3" y="3" width="7" height="7" vid="86"></rect><rect x="14" y="3" width="7" height="7" vid="87"></rect><rect x="14" y="14" width="7" height="7" vid="88"></rect><rect x="3" y="14" width="7" height="7" vid="89"></rect></svg>
+        </div>
+        <div class="nav-item" vid="90">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" vid="91"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" vid="92"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" vid="93"></path></svg>
+        </div>
+        <div class="nav-item" vid="94">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" vid="95"><circle cx="12" cy="12" r="10" vid="96"></circle><polygon points="10 8 16 12 10 16 10 8" vid="97"></polygon></svg>
+        </div>
+        <div class="add-btn" vid="98">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="99"><line x1="12" y1="5" x2="12" y2="19" vid="100"></line><line x1="5" y1="12" x2="19" y2="12" vid="101"></line></svg>
+        </div>
+    </nav>
+
+    <script vid="102">
+        
+        document.querySelectorAll('.checkbox').forEach(box => {
+            box.addEventListener('click', function() {
+                this.parentElement.classList.toggle('completed');
+            });
+        });
+
+        
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelector('.nav-item.active').classList.remove('active');
+                this.classList.add('active');
+            });
+        });
+    </script>
+
+</body></html>

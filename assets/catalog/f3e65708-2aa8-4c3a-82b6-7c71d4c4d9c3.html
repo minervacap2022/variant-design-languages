@@ -1,0 +1,529 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Glass Music Player</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        :root {
+            
+            --bg-blur: blur(40px);
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: 1px solid rgba(255, 255, 255, 0.15);
+            --glass-inner-glow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            
+            --text-primary: #FFFFFF;
+            --text-secondary: rgba(255, 255, 255, 0.6);
+            --accent-glow: rgba(255, 255, 255, 0.2);
+            
+            
+            --radius-large: 32px;
+            --radius-medium: 16px;
+            --radius-small: 12px;
+            --radius-pill: 100px;
+            
+            
+            --spacing-unit: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            
+            background: radial-gradient(circle at 70% 30%, #5D5854 0%, #312F2D 100%);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            overflow: hidden;
+        }
+
+        
+        .player-shell {
+            width: 1100px;
+            height: 720px;
+            display: grid;
+            grid-template-columns: 240px 1fr 300px;
+            gap: 1px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: var(--bg-blur);
+            border: var(--glass-border);
+            border-radius: var(--radius-large);
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5), var(--glass-inner-glow);
+            overflow: hidden;
+            position: relative;
+        }
+
+        
+        .sidebar {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 32px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .nav-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .nav-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-secondary);
+            padding-left: 12px;
+            margin-bottom: 8px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: var(--radius-small);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+            color: var(--text-secondary);
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+        }
+
+        .nav-item svg {
+            width: 18px;
+            height: 18px;
+            opacity: 0.8;
+        }
+
+        
+        .main-content {
+            padding: 32px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .search-bar {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-pill);
+            padding: 8px 20px;
+            width: 300px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .search-bar input {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 14px;
+            width: 100%;
+            outline: none;
+        }
+
+        .user-controls {
+            display: flex;
+            gap: 12px;
+        }
+
+        
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .icon-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        
+        .album-hero {
+            display: flex;
+            gap: 24px;
+            align-items: flex-end;
+        }
+
+        .album-art-main {
+            width: 220px;
+            height: 220px;
+            border-radius: var(--radius-medium);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            object-fit: cover;
+        }
+
+        .album-info h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+
+        .album-meta {
+            font-size: 14px;
+            color: var(--text-secondary);
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        
+        .track-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .track-row {
+            display: grid;
+            grid-template-columns: 40px 1fr 200px 80px;
+            align-items: center;
+            padding: 12px;
+            border-radius: var(--radius-small);
+            cursor: pointer;
+            transition: background 0.1s;
+            font-size: 14px;
+        }
+
+        .track-row:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .track-row .number {
+            color: var(--text-secondary);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .track-row .title {
+            font-weight: 500;
+        }
+
+        .track-row .artist {
+            color: var(--text-secondary);
+        }
+
+        .track-row .duration {
+            color: var(--text-secondary);
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        
+        .now-playing-panel {
+            background: rgba(255, 255, 255, 0.04);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 32px 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .now-playing-panel .art-container {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: var(--radius-medium);
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+
+        .now-playing-panel img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .song-details {
+            text-align: center;
+            width: 100%;
+        }
+
+        .song-details h2 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .song-details p {
+            color: var(--text-secondary);
+            font-size: 15px;
+        }
+
+        
+        .controls {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .progress-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .progress-bar {
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            width: 100%;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #FFF;
+            width: 45%;
+            border-radius: 2px;
+            box-shadow: 0 0 12px rgba(255, 255, 255, 0.5);
+        }
+
+        .time-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .playback-actions {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .play-btn {
+            width: 56px;
+            height: 56px;
+            background: #FFF;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            cursor: pointer;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .secondary-actions {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            margin-top: 16px;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-medium);
+        }
+
+        
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        
+        .icon {
+            fill: currentColor;
+            width: 20px;
+            height: 20px;
+        }
+    </style>
+</head>
+<body vid="9">
+
+    <div class="player-shell" vid="10">
+        
+        <aside class="sidebar" vid="11">
+            <div class="nav-group" vid="12">
+                <div class="nav-label" vid="13">Menu</div>
+                <div class="nav-item active" vid="14">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" vid="15"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" vid="16"></path></svg>
+                    Home
+                </div>
+                <div class="nav-item" vid="17">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" vid="18"><circle cx="11" cy="11" r="8" vid="19"></circle><path d="m21 21-4.3-4.3" vid="20"></path></svg>
+                    Explore
+                </div>
+                <div class="nav-item" vid="21">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" vid="22"><rect width="7" height="7" x="3" y="3" rx="1" vid="23"></rect><rect width="7" height="7" x="14" y="3" rx="1" vid="24"></rect><rect width="7" height="7" x="14" y="14" rx="1" vid="25"></rect><rect width="7" height="7" x="3" y="14" rx="1" vid="26"></rect></svg>
+                    Library
+                </div>
+            </div>
+
+            <div class="nav-group" vid="27">
+                <div class="nav-label" vid="28">Your Playlists</div>
+                <div class="nav-item" vid="29">After Hours Mix</div>
+                <div class="nav-item" vid="30">Productivity Flows</div>
+                <div class="nav-item" vid="31">Late Night Jazz</div>
+                <div class="nav-item" vid="32">Discovery Daily</div>
+            </div>
+        </aside>
+
+        
+        <main class="main-content" vid="33">
+            <header class="header" vid="34">
+                <div class="search-bar" vid="35">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px; opacity:0.6" vid="36"><circle cx="11" cy="11" r="8" vid="37"></circle><path d="m21 21-4.3-4.3" vid="38"></path></svg>
+                    <input type="text" placeholder="Search for songs, artists..." vid="39">
+                </div>
+                <div class="user-controls" vid="40">
+                    <div class="icon-btn" vid="41"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px" vid="42"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" vid="43"></path><path d="M13.73 21a2 2 0 0 1-3.46 0" vid="44"></path></svg></div>
+                    <div class="icon-btn" vid="45"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px" vid="46"><circle cx="12" cy="12" r="3" vid="47"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1Z" vid="48"></path></svg></div>
+                    <div class="icon-btn" style="background: rgba(255,255,255,0.2);" vid="49"><div style="width: 24px; height: 24px; border-radius: 50%; background: #999;" vid="50"></div></div>
+                </div>
+            </header>
+
+            <section class="album-hero" vid="51">
+                <img src="https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?q=80&amp;w=2070&amp;auto=format&amp;fit=crop" alt="Album Cover" class="album-art-main" vid="52">
+                <div class="album-info" vid="53">
+                    <div class="album-meta" vid="54">Album • 2024</div>
+                    <h1 vid="55">Digital Ethereal</h1>
+                    <div class="album-meta" vid="56">
+                        <span vid="57">Lumina Collective</span> • <span vid="58">12 Songs, 48 min</span>
+                    </div>
+                </div>
+            </section>
+
+            <div class="track-list" vid="59">
+                <div class="track-row" style="color: #FFF; font-weight: 600;" vid="60">
+                    <div class="number" vid="61">#</div>
+                    <div class="title" vid="62">Title</div>
+                    <div class="artist" vid="63">Artist</div>
+                    <div class="duration" vid="64"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px" vid="65"><circle cx="12" cy="12" r="10" vid="66"></circle><path d="M12 6v6l4 2" vid="67"></path></svg></div>
+                </div>
+                
+                <div class="track-row" vid="68">
+                    <div class="number" vid="69">1</div>
+                    <div class="title" vid="70">Neon Horizon</div>
+                    <div class="artist" vid="71">Lumina Collective</div>
+                    <div class="duration" vid="72">3:42</div>
+                </div>
+
+                <div class="track-row active" style="background: rgba(255, 255, 255, 0.08);" vid="73">
+                    <div class="number" vid="74"><svg viewBox="0 0 24 24" fill="currentColor" style="width:12px" vid="75"><path d="m7 4 12 8-12 8V4z" vid="76"></path></svg></div>
+                    <div class="title" vid="77">Silica Waves</div>
+                    <div class="artist" vid="78">Lumina Collective</div>
+                    <div class="duration" vid="79">4:15</div>
+                </div>
+
+                <div class="track-row" vid="80">
+                    <div class="number" vid="81">3</div>
+                    <div class="title" vid="82">Fractal Dream</div>
+                    <div class="artist" vid="83">Lumina Collective</div>
+                    <div class="duration" vid="84">3:58</div>
+                </div>
+
+                <div class="track-row" vid="85">
+                    <div class="number" vid="86">4</div>
+                    <div class="title" vid="87">Velocity Zero</div>
+                    <div class="artist" vid="88">Lumina Collective</div>
+                    <div class="duration" vid="89">5:10</div>
+                </div>
+
+                <div class="track-row" vid="90">
+                    <div class="number" vid="91">5</div>
+                    <div class="title" vid="92">Prism Shift</div>
+                    <div class="artist" vid="93">Lumina Collective</div>
+                    <div class="duration" vid="94">2:45</div>
+                </div>
+
+                <div class="track-row" vid="95">
+                    <div class="number" vid="96">6</div>
+                    <div class="title" vid="97">Echo Chamber</div>
+                    <div class="artist" vid="98">Lumina Collective</div>
+                    <div class="duration" vid="99">4:32</div>
+                </div>
+            </div>
+        </main>
+
+        
+        <aside class="now-playing-panel" vid="100">
+            <div class="art-container" vid="101">
+                <img src="https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?q=80&amp;w=2070&amp;auto=format&amp;fit=crop" alt="Current Track Art" vid="102">
+            </div>
+
+            <div class="song-details" vid="103">
+                <h2 vid="104">Silica Waves</h2>
+                <p vid="105">Lumina Collective</p>
+            </div>
+
+            <div class="controls" vid="106">
+                <div class="progress-container" vid="107">
+                    <div class="progress-bar" vid="108">
+                        <div class="progress-fill" vid="109"></div>
+                    </div>
+                    <div class="time-labels" vid="110">
+                        <span vid="111">1:45</span>
+                        <span vid="112">4:15</span>
+                    </div>
+                </div>
+
+                <div class="playback-actions" vid="113">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:24px; opacity:0.6" vid="114"><path d="m19 20-4-4 4-4" vid="115"></path><path d="m5 4 4 4-4 4" vid="116"></path><path d="M21 12H9" vid="117"></path><path d="M3 12h12" vid="118"></path></svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor" style="width:28px" vid="119"><path d="m11 19-9-7 9-7v14z" vid="120"></path><path d="M22 19V5h-2v14h2z" vid="121"></path></svg>
+                    <div class="play-btn" vid="122">
+                        <svg viewBox="0 0 24 24" fill="currentColor" style="width:24px" vid="123"><path d="M8 5v14l11-7z" vid="124"></path></svg>
+                    </div>
+                    <svg viewBox="0 0 24 24" fill="currentColor" style="width:28px" vid="125"><path d="m13 19 9-7-9-7v14z" vid="126"></path><path d="M2 19V5h2v14H2z" vid="127"></path></svg>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:24px; opacity:0.6" vid="128"><path d="M17 2.1a9 9 0 0 1 0 14.2" vid="129"></path><path d="M22 2.1a17.5 17.5 0 0 1 0 19.8" vid="130"></path><path d="M2 12c0 5 4 9 9 9s9-4 9-9-4-9-9-9-9 4-9 9z" vid="131"></path></svg>
+                </div>
+            </div>
+
+            <div class="secondary-actions" vid="132">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px" vid="133"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" vid="134"></path></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px" vid="135"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" vid="136"></path><polyline points="7 10 12 15 17 10" vid="137"></polyline><line x1="12" x2="12" y1="3" y2="15" vid="138"></line></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px" vid="139"><circle cx="12" cy="12" r="1" vid="140"></circle><circle cx="12" cy="5" r="1" vid="141"></circle><circle cx="12" cy="19" r="1" vid="142"></circle></svg>
+            </div>
+        </aside>
+    </div>
+
+
+</body></html>

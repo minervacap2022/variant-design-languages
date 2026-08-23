@@ -1,0 +1,518 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">28 Dean &amp; Cole | London Counsel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@300;400;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        
+
+        :root {
+            --bg: #ffffff;
+            --fg: #111111;
+            --accent: #0047AB;
+            --meta: #666666;
+            --border: #e5e5e5;
+            --grid-unit: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: crosshair;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--fg);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        
+        .technical-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+            opacity: 0.4;
+        }
+
+        .hairline-v {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 0.5px;
+            background-color: var(--border);
+        }
+
+        
+        .meta-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--meta);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .meta-label::before {
+            content: '';
+            width: 4px;
+            height: 4px;
+            background-color: var(--accent);
+            display: inline-block;
+        }
+
+        
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 64px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 0.5px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            z-index: 1000;
+        }
+
+        .nav-logo {
+            font-family: 'Instrument Serif', serif;
+            font-size: 24px;
+            text-decoration: none;
+            color: var(--fg);
+            font-style: italic;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            text-decoration: none;
+            color: var(--fg);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .status-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 12px;
+            border: 0.5px solid var(--border);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+        }
+
+        .status-indicator {
+            width: 6px;
+            height: 6px;
+            background: #22C55E;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.4; }
+            100% { opacity: 1; }
+        }
+
+        
+        .hero {
+            padding: 160px 40px 80px 40px;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 20px;
+            border-bottom: 0.5px solid var(--border);
+        }
+
+        .hero-text {
+            grid-column: 1 / 8;
+        }
+
+        .hero-meta {
+            grid-column: 9 / 13;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding-bottom: 12px;
+        }
+
+        h1 {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(64px, 10vw, 120px);
+            line-height: 0.9;
+            font-weight: 400;
+            margin-left: -5px;
+        }
+
+        .london-meta {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            color: var(--meta);
+            border-top: 0.5px solid var(--border);
+            padding-top: 16px;
+            margin-top: 40px;
+        }
+
+        
+        .image-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            height: 600px;
+            border-bottom: 0.5px solid var(--border);
+        }
+
+        .image-cell {
+            position: relative;
+            overflow: hidden;
+            border-right: 0.5px solid var(--border);
+        }
+
+        .image-cell:last-child { border-right: none; }
+
+        .image-cell img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: saturate(1.2) contrast(1.1);
+            transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .image-cell:hover img {
+            transform: scale(1.05);
+        }
+
+        .image-overlay {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            background: rgba(255,255,255,0.9);
+            padding: 4px 8px;
+            color: var(--fg);
+        }
+
+        
+        .services {
+            padding: 80px 40px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background-color: var(--border);
+            border-bottom: 0.5px solid var(--border);
+        }
+
+        .service-card {
+            background-color: var(--bg);
+            padding: 40px;
+            transition: background 0.3s ease;
+        }
+
+        .service-card:hover {
+            background-color: #fafafa;
+        }
+
+        .service-card h3 {
+            font-family: 'Instrument Serif', serif;
+            font-size: 32px;
+            font-weight: 400;
+            margin-bottom: 24px;
+        }
+
+        .service-card p {
+            color: var(--meta);
+            font-size: 13px;
+            max-width: 240px;
+        }
+
+        
+        .feature-block {
+            padding: 120px 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 80px;
+        }
+
+        .feature-image-container {
+            position: relative;
+            aspect-ratio: 4/5;
+            background: var(--border);
+        }
+
+        .feature-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .corner-bracket {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--fg);
+        }
+
+        .tl { top: -10px; left: -10px; border-right: 0; border-bottom: 0; }
+        .tr { top: -10px; right: -10px; border-left: 0; border-bottom: 0; }
+        .bl { bottom: -10px; left: -10px; border-right: 0; border-top: 0; }
+        .br { bottom: -10px; right: -10px; border-left: 0; border-top: 0; }
+
+        .feature-content h2 {
+            font-family: 'Instrument Serif', serif;
+            font-size: 56px;
+            line-height: 1.1;
+            margin-bottom: 32px;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 32px;
+            background: var(--fg);
+            color: var(--bg);
+            text-decoration: none;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            text-transform: uppercase;
+            margin-top: 24px;
+            transition: all 0.2s ease;
+        }
+
+        .cta-button:hover {
+            background: var(--accent);
+            padding-right: 48px;
+        }
+
+        
+        footer {
+            padding: 80px 40px;
+            border-top: 0.5px solid var(--border);
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        .footer-info {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            line-height: 2;
+            color: var(--meta);
+        }
+
+        .footer-logo {
+            font-family: 'Instrument Serif', serif;
+            font-size: 32px;
+            margin-bottom: 24px;
+            font-style: italic;
+        }
+
+        
+        .coords {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9px;
+            writing-mode: vertical-rl;
+            color: var(--meta);
+            z-index: 1000;
+        }
+
+        
+        @media (max-width: 900px) {
+            .hero { grid-template-columns: 1fr; }
+            .hero-text { grid-column: 1; }
+            .hero-meta { grid-column: 1; margin-top: 40px; }
+            .image-strip { grid-template-columns: 1fr; height: auto; }
+            .services { grid-template-columns: 1fr 1fr; }
+            .feature-block { grid-template-columns: 1fr; }
+            footer { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body vid="9">
+
+    <div class="technical-grid" vid="10">
+        <div class="hairline-v" style="left: 40px;" vid="11"></div>
+        <div class="hairline-v" style="left: 50%;" vid="12"></div>
+        <div class="hairline-v" style="right: 40px;" vid="13"></div>
+    </div>
+
+    <nav vid="14">
+        <a href="#" class="nav-logo" vid="15">28 Dean &amp; Cole</a>
+        <div class="nav-links" vid="16">
+            <a href="#practice" vid="17">Practice Areas</a>
+            <a href="#partners" vid="18">Partners</a>
+            <a href="#journal" vid="19">Journal</a>
+            <a href="#contact" vid="20">Contact</a>
+        </div>
+        <div class="status-pill" vid="21">
+            <div class="status-indicator" vid="22"></div>
+            <span vid="23">OFFICE: OPEN / 08:42 GMT</span>
+        </div>
+    </nav>
+
+    <main vid="24">
+        <section class="hero" vid="25">
+            <div class="hero-text" vid="26">
+                <div class="meta-label" vid="27">Established 1928 / Central London</div>
+                <h1 vid="28">Precision in Law. <br vid="29">Foundations in <br vid="30">London.</h1>
+            </div>
+            <div class="hero-meta" vid="31">
+                <p style="font-size: 18px; line-height: 1.4; margin-bottom: 24px;" vid="32">Specialising in complex corporate litigation and strategic private equity advisory within the world’s most dynamic financial district.</p>
+                <div class="london-meta" vid="33">
+                    REF: LDN_CENTRAL_28<br vid="34">
+                    51.5074° N, 0.1278° W<br vid="35">
+                    CHANCERY LANE SECTOR
+                </div>
+            </div>
+        </section>
+
+        <section class="image-strip" vid="36">
+            <div class="image-cell" vid="37">
+                <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&amp;fit=crop&amp;q=80&amp;w=2000" alt="Tower Bridge Saturated" vid="38">
+                <div class="image-overlay" vid="39">CAM_01 / TOWER_BRIDGE</div>
+            </div>
+            <div class="image-cell" vid="40">
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&amp;fit=crop&amp;q=80&amp;w=2000" alt="The Shard Close Up" vid="41">
+                <div class="image-overlay" vid="42">CAM_02 / MODERN_FRAMEWORKS</div>
+            </div>
+            <div class="image-cell" vid="43">
+                <img src="https://images.unsplash.com/photo-1520986606214-8b456906c813?auto=format&amp;fit=crop&amp;q=80&amp;w=2000" alt="Big Ben Red Bus" vid="44">
+                <div class="image-overlay" vid="45">CAM_03 / SYSTEM_ORDER</div>
+            </div>
+        </section>
+
+        <section class="services" id="practice" vid="46">
+            <div class="service-card" vid="47">
+                <div class="meta-label" vid="48">Section 01</div>
+                <h3 vid="49">Corporate <br vid="50">Governance</h3>
+                <p vid="51">Ensuring structural integrity for international multi-nationals navigating the UK regulatory landscape.</p>
+            </div>
+            <div class="service-card" vid="52">
+                <div class="meta-label" vid="53">Section 02</div>
+                <h3 vid="54">Dispute <br vid="55">Resolution</h3>
+                <p vid="56">Tactical approach to high-stakes litigation with a 94% successful resolution track record since 2015.</p>
+            </div>
+            <div class="service-card" vid="57">
+                <div class="meta-label" vid="58">Section 03</div>
+                <h3 vid="59">Private <br vid="60">Advisory</h3>
+                <p vid="61">Bespoke legal architecture for the world’s most significant private estates and family offices.</p>
+            </div>
+            <div class="service-card" vid="62">
+                <div class="meta-label" vid="63">Section 04</div>
+                <h3 vid="64">Digital <br vid="65">Asset Law</h3>
+                <p vid="66">Technical legal frameworks for the emerging digital economy and decentralised finance protocols.</p>
+            </div>
+        </section>
+
+        <section class="feature-block" vid="67">
+            <div class="feature-image-container" vid="68">
+                <div class="corner-bracket tl" vid="69"></div>
+                <div class="corner-bracket tr" vid="70"></div>
+                <div class="corner-bracket bl" vid="71"></div>
+                <div class="corner-bracket br" vid="72"></div>
+                <img src="https://images.unsplash.com/photo-1541535650810-10d26f5c2abb?auto=format&amp;fit=crop&amp;q=80&amp;w=2000" alt="London Eye Night" vid="73">
+            </div>
+            <div class="feature-content" vid="74">
+                <div class="meta-label" vid="75">The London Vision</div>
+                <h2 vid="76">Strategically <br vid="77">Positioned for <br vid="78">Global Impact.</h2>
+                <p style="font-size: 16px; color: var(--meta); margin-bottom: 32px;" vid="79">Operating from the heart of the City, we provide a sophisticated bridge between traditional British legal excellence and modern technological advancements.</p>
+                <div style="display: flex; gap: 40px; border-top: 0.5px solid var(--border); padding-top: 32px;" vid="80">
+                    <div vid="81">
+                        <span style="font-family: 'JetBrains Mono', monospace; font-size: 24px;" vid="82">£4.2B</span><br vid="83">
+                        <span class="meta-label" style="margin-top: 8px;" vid="84">AUM Protected</span>
+                    </div>
+                    <div vid="85">
+                        <span style="font-family: 'JetBrains Mono', monospace; font-size: 24px;" vid="86">28+</span><br vid="87">
+                        <span class="meta-label" style="margin-top: 8px;" vid="88">Lead Counselors</span>
+                    </div>
+                </div>
+                <a href="#" class="cta-button" vid="89">Engage Firm →</a>
+            </div>
+        </section>
+    </main>
+
+    <footer vid="90">
+        <div class="footer-primary" vid="91">
+            <div class="footer-logo" vid="92">28 Dean &amp; Cole</div>
+            <p class="footer-info" vid="93">
+                Chancery House, 28 Dean Street<br vid="94">
+                London, WC2A 1LB<br vid="95">
+                United Kingdom
+            </p>
+        </div>
+        <div vid="96">
+            <div class="meta-label" vid="97">Communication</div>
+            <p class="footer-info" vid="98">
+                T: +44 20 7946 0128<br vid="99">
+                E: counsel@28deancole.com<br vid="100">
+                Secure Portal: dc-vault.io
+            </p>
+        </div>
+        <div vid="101">
+            <div class="meta-label" vid="102">System</div>
+            <p class="footer-info" vid="103">
+                © 2024 DC-LLP<br vid="104">
+                Regulated by the SRA<br vid="105">
+                Auth Code: 0x28LDN
+            </p>
+        </div>
+    </footer>
+
+    <div class="coords" vid="106">
+        LAT: 51.5141° N // LONG: 0.1190° W // ALT: 14M
+    </div>
+
+    <script vid="107">
+        
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth).toFixed(4);
+            const y = (e.clientY / window.innerHeight).toFixed(4);
+            document.querySelector('.coords').innerText = `LAT: ${51.5 + parseFloat(y)}° N // LONG: ${0.1 + parseFloat(x)}° W // SYST: OK`;
+        });
+
+        
+        const observerOptions = { threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.service-card, .feature-content').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.8s cubic-bezier(0.16, 1, 0.3, 1)';
+            observer.observe(el);
+        });
+    </script>
+
+</body></html>

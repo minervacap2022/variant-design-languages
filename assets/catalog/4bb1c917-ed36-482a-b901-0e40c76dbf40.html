@@ -1,0 +1,311 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Engram — AI-Powered Note Taking</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17" vid="5"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="6">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,600;1,400;1,600;1,800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+      :root{
+        --ink:#0A0A0A;
+        --hair:#E5E5E5;
+        --sticky:#F8FF8A;
+        --gelA:#3B82F6;
+        --gelB:#1D4ED8;
+        --pageW:1200px; 
+        --r-portrait:28px;
+      }
+      html,body{height:100%}
+      body{
+        background:#fff;
+        color:var(--ink);
+        font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial;
+        line-height:1.25;
+      }
+      .display{
+        font-family:"Bodoni Moda", serif;
+        font-style:italic;
+      }
+      
+      .metallic-text{
+        background:linear-gradient(180deg,#d9d9d9 0%,#8f8f8f 18%,#ffffff 28%,#7f7f7f 42%,#e6e6e6 55%,#3a3a3a 70%,#fdfdfd 85%);
+        -webkit-background-clip:text;
+        background-clip:text;
+        color:transparent;
+        text-shadow:0 0.5px 0 rgba(0,0,0,0.06);
+      }
+      
+      .hair{border-color:var(--hair)}
+      
+      .gel{
+        background:
+          radial-gradient(110% 70% at 30% 25%, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0) 55%),
+          radial-gradient(60% 40% at 68% 62%, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 60%),
+          radial-gradient(120% 100% at 50% 50%, var(--gelA) 0%, var(--gelB) 70%);
+        filter: saturate(110%);
+      }
+      
+      .sticker{
+        border:1px solid rgba(0,0,0,0.08);
+        box-shadow:0 8px 18px rgba(0,0,0,0.10);
+        transform: rotate(-6deg);
+      }
+      
+      .mailto-faint{
+        color:#D9D9D9;
+        font-size:48px;
+        font-family:"Bodoni Moda",serif;
+        font-style:italic;
+        letter-spacing:0.01em;
+      }
+      
+      @media (min-width: 1280px){
+        .hero-word{font-size: 220px; letter-spacing:-0.02em}
+      }
+      @media (min-width: 1536px){
+        .hero-word{font-size: 260px}
+      }
+      @media (max-width: 1279px){
+        .hero-word{font-size: 160px}
+      }
+    </style>
+  
+  <style type="text/css">
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{border:0 solid #e5e7eb;box-sizing:border-box}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-tap-highlight-color:transparent}body{line-height:inherit;margin:0}hr{border-top-width:1px;color:inherit;height:0}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-size:1em;font-variation-settings:normal}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-collapse:collapse;border-color:inherit;text-indent:0}button,input,optgroup,select,textarea{color:inherit;font-family:inherit;font-feature-settings:inherit;font-size:100%;font-variation-settings:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{color:#9ca3af;opacity:1}input::placeholder,textarea::placeholder{color:#9ca3af;opacity:1}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{height:auto;max-width:100%}[hidden]:where(:not([hidden=until-found])){display:none}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0}.bottom-6{bottom:1.5rem}.left-6{left:1.5rem}.left-\[18\%\]{left:18%}.left-\[42\%\]{left:42%}.right-\[26\%\]{right:26%}.top-\[12\%\]{top:12%}.top-\[34\%\]{top:34%}.top-\[8\%\]{top:8%}.col-span-12{grid-column:span 12/span 12}.mx-2{margin-left:.5rem;margin-right:.5rem}.mx-auto{margin-left:auto;margin-right:auto}.mb-2{margin-bottom:.5rem}.mb-6{margin-bottom:1.5rem}.mt-1{margin-top:.25rem}.mt-10{margin-top:2.5rem}.mt-12{margin-top:3rem}.mt-14{margin-top:3.5rem}.mt-16{margin-top:4rem}.mt-2{margin-top:.5rem}.mt-4{margin-top:1rem}.mt-8{margin-top:2rem}.mt-\[-18px\]{margin-top:-18px}.flex{display:flex}.grid{display:grid}.hidden{display:none}.aspect-\[4\/3\]{aspect-ratio:4/3}.h-10{height:2.5rem}.h-12{height:3rem}.h-16{height:4rem}.h-6{height:1.5rem}.h-\[16px\]{height:16px}.h-\[2px\]{height:2px}.h-\[320px\]{height:320px}.h-\[90px\]{height:90px}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-12{width:3rem}.w-16{width:4rem}.w-6{width:1.5rem}.w-\[14px\]{width:14px}.w-\[26px\]{width:26px}.w-\[70px\]{width:70px}.w-full{width:100%}.max-w-\[var\(--pageW\)\]{max-width:var(--pageW)}.rotate-\[-14deg\]{--tw-rotate:-14deg}.rotate-\[-14deg\],.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.flex-col{flex-direction:column}.place-items-center{place-items:center}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:.5rem}.gap-3{gap:.75rem}.gap-6{gap:1.5rem}.gap-7{gap:1.75rem}.gap-x-6{-moz-column-gap:1.5rem;column-gap:1.5rem}.rounded-\[12px\]{border-radius:12px}.rounded-\[6px\]{border-radius:6px}.rounded-\[var\(--r-portrait\)\]{border-radius:var(--r-portrait)}.rounded-full{border-radius:9999px}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-\[var\(--hair\)\]{border-color:var(--hair)}.border-black\/10{border-color:rgba(0,0,0,.1)}.border-black\/60{border-color:rgba(0,0,0,.6)}.border-black\/70{border-color:rgba(0,0,0,.7)}.bg-\[var\(--sticky\)\]{background-color:var(--sticky)}.bg-black\/70{background-color:rgba(0,0,0,.7)}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254/var(--tw-bg-opacity,1))}.bg-gray-100{--tw-bg-opacity:1;background-color:rgb(243 244 246/var(--tw-bg-opacity,1))}.bg-gray-50{--tw-bg-opacity:1;background-color:rgb(249 250 251/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.p-1{padding:.25rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1{padding-bottom:.25rem;padding-top:.25rem}.py-2{padding-bottom:.5rem;padding-top:.5rem}.pb-10{padding-bottom:2.5rem}.pb-3{padding-bottom:.75rem}.pt-5{padding-top:1.25rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[12px\]{font-size:12px}.text-\[13px\]{font-size:13px}.text-\[140px\]{font-size:140px}.text-\[32px\]{font-size:32px}.text-\[38px\]{font-size:38px}.text-\[48px\]{font-size:48px}.text-\[58px\]{font-size:58px}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.not-italic{font-style:normal}.leading-\[0\.9\]{line-height:.9}.leading-\[1\.05\]{line-height:1.05}.leading-\[16px\]{line-height:16px}.leading-\[18px\]{line-height:18px}.leading-none{line-height:1}.tracking-\[-0\.01em\]{letter-spacing:-.01em}.tracking-\[0\.02em\]{letter-spacing:.02em}.tracking-\[0\.05em\]{letter-spacing:.05em}.tracking-\[0\.06em\]{letter-spacing:.06em}.tracking-\[0\.08em\]{letter-spacing:.08em}.tracking-\[0\.2em\]{letter-spacing:.2em}.text-\[\#EDEDED\]{--tw-text-opacity:1;color:rgb(237 237 237/var(--tw-text-opacity,1))}.text-black\/90{color:rgba(0,0,0,.9)}.text-blue-500{--tw-text-opacity:1;color:rgb(59 130 246/var(--tw-text-opacity,1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.underline{text-decoration-line:underline}.decoration-\[length\:1px\]{text-decoration-thickness:1px}.opacity-70{opacity:.7}.opacity-80{opacity:.8}.shadow-\[0_2px_0_rgba\(0\2c 0\2c 0\2c 0\.08\)\]{--tw-shadow:0 2px 0 rgba(0,0,0,.08);--tw-shadow-colored:0 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.hover\:underline:hover{text-decoration-line:underline}@media (min-width:640px){.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (min-width:768px){.md\:col-span-3{grid-column:span 3/span 3}.md\:flex{display:flex}.md\:text-\[44px\]{font-size:44px}.md\:text-\[56px\]{font-size:56px}.md\:text-\[72px\]{font-size:72px}}@media (min-width:1024px){.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}* {
+      -ms-overflow-style: none !important;
+      scrollbar-width: none !important;
+    }
+    
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+  </style></head>
+  
+  <body class="w-full min-h-screen" vid="9">
+    
+    <header class="w-full" vid="10">
+      
+      <div class="max-w-[var(--pageW)] mx-auto px-6 pt-5 pb-3 border-b hair" vid="11">
+        <div class="flex items-center justify-between" vid="12">
+          
+          <div class="flex items-center gap-3" vid="13">
+            <div class="h-[16px] w-[26px] rounded-full border border-black/70 grid place-items-center" vid="14">
+              <div class="h-[2px] w-[14px] bg-black/70" vid="15"></div>
+            </div>
+            <span class="text-[11px] tracking-[0.08em] uppercase" vid="16">Engram</span>
+          </div>
+          
+          <nav class="hidden md:flex items-center gap-7" vid="17">
+            <a class="text-[12px] tracking-[0.08em] uppercase hover:underline" href="#" vid="18">Features</a>
+            <a class="text-[12px] tracking-[0.08em] uppercase hover:underline" href="#" vid="19">Pricing</a>
+            <a class="text-[12px] tracking-[0.08em] uppercase hover:underline" href="#" vid="20">Blog</a>
+          </nav>
+          
+          <div class="text-[11px] tracking-[0.05em] uppercase" vid="21">
+            <a href="#" class="hover:underline" vid="22">Login</a>
+            <span class="mx-2" vid="23">/</span>
+            <a href="#" class="hover:underline" vid="24">Signup</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    
+    <section class="w-full" vid="25">
+      <div class="max-w-[var(--pageW)] mx-auto px-6" vid="26">
+        
+        <h1 class="display metallic-text hero-word leading-[0.9] mt-16" vid="27">
+          Engram
+        </h1>
+
+        
+        <div class="grid grid-cols-12 gap-x-6 mt-2" vid="28">
+          <p class="col-span-12 md:col-span-3 text-[13px] leading-[18px]" vid="29">
+            We believe notes should evolve with your thinking. Our AI connects ideas across your knowledge base.
+          </p>
+          <p class="col-span-12 md:col-span-3 text-[13px] leading-[18px]" vid="30">
+            Every note begins with a thought, then Engram helps you develop a system of connected insights.
+          </p>
+          <p class="col-span-12 md:col-span-3 text-[13px] leading-[18px]" vid="31">
+            The result feels natural—like an extension of your own mind, amplifying your creative potential.
+          </p>
+          <p class="col-span-12 md:col-span-3 text-[13px] leading-[18px]" vid="32">
+            No clutter. No complexity. Just your thoughts, enhanced by powerful AI that works for you.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="w-full mt-10" vid="33">
+      <div class="max-w-[var(--pageW)] mx-auto px-6" vid="34">
+        
+        <div class="relative" vid="35">
+          <p class="display text-[58px] md:text-[72px] leading-[1.05] tracking-[-0.01em]" vid="36">
+            AI-Powered <em class="not-italic underline decoration-[length:1px]" vid="37">Idea Connection</em>,<br vid="38">
+            <span class="italic" vid="39">Semantic</span> Search and <span class="italic" vid="40">Discovery</span>,<br vid="41">
+            Visual Knowledge Maps, Contextual<br vid="42">
+            Recall, Thought Expansion, Smart Tags,<br vid="43">
+            Voice-to-Text, Multi-Device Sync, Markdown
+          </p>
+
+          
+          <div class="sticker absolute left-[18%] top-[8%] w-12 h-12 rounded-full bg-blue-100 grid place-items-center" vid="44">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="45">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" vid="46"></path>
+            </svg>
+          </div>
+
+          
+          <div class="sticker absolute right-[26%] top-[34%] bg-white p-1" vid="47">
+            <div class="w-[70px] h-[90px] bg-gray-100 rounded-[6px] grid place-items-center" vid="48">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="49">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" vid="50"></path>
+              </svg>
+            </div>
+          </div>
+
+          
+          <div class="absolute left-[42%] top-[12%] bg-[var(--sticky)] text-[12px] leading-[16px] px-3 py-2 shadow-[0_2px_0_rgba(0,0,0,0.08)] border border-black/10" vid="51">
+            When your notes connect automatically, insights emerge organically.
+          </div>
+        </div>
+
+        
+        <div class="border-b hair mt-8" vid="52"></div>
+      </div>
+    </section>
+
+    
+    <section class="w-full" vid="53">
+      <div class="max-w-[var(--pageW)] mx-auto px-6" vid="54">
+        <div class="mt-4 mb-2 text-[12px] tracking-[0.08em] uppercase" vid="55">Key Features</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" vid="56">
+          
+          <figure vid="57">
+            <div class="w-full aspect-[4/3] rounded-[var(--r-portrait)] border border-[var(--hair)] bg-gray-50 grid place-items-center" vid="58">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="59">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z" vid="60"></path>
+              </svg>
+            </div>
+            <figcaption class="mt-2" vid="61">
+              <div class="flex items-center gap-2" vid="62">
+                <span class="text-[12px] tracking-[0.08em] uppercase" vid="63">AI Connections</span>
+              </div>
+              <p class="text-[12px] leading-[16px] mt-1 opacity-80" vid="64">
+                Automatically links related notes, creating a living network of your ideas.
+              </p>
+            </figcaption>
+          </figure>
+          
+          <figure vid="65">
+            <div class="w-full aspect-[4/3] rounded-[var(--r-portrait)] border border-[var(--hair)] bg-gray-50 grid place-items-center" vid="66">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="67">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" vid="68"></path>
+              </svg>
+            </div>
+            <figcaption class="mt-2" vid="69">
+              <div class="flex items-center gap-2" vid="70">
+                <span class="text-[12px] tracking-[0.08em] uppercase" vid="71">Semantic Search</span>
+              </div>
+              <p class="text-[12px] leading-[16px] mt-1 opacity-80" vid="72">
+                Find what you're looking for by meaning, not just keywords or tags.
+              </p>
+            </figcaption>
+          </figure>
+          
+          <figure vid="73">
+            <div class="w-full aspect-[4/3] rounded-[var(--r-portrait)] border border-[var(--hair)] bg-gray-50 grid place-items-center" vid="74">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="75">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" vid="76"></path>
+              </svg>
+            </div>
+            <figcaption class="mt-2" vid="77">
+              <div class="flex items-center gap-2" vid="78">
+                <span class="text-[12px] tracking-[0.08em] uppercase" vid="79">Thought Expansion</span>
+              </div>
+              <p class="text-[12px] leading-[16px] mt-1 opacity-80" vid="80">
+                AI suggests related concepts and helps develop your ideas further.
+              </p>
+            </figcaption>
+          </figure>
+          
+          <figure vid="81">
+            <div class="w-full aspect-[4/3] rounded-[var(--r-portrait)] border border-[var(--hair)] bg-gray-50 grid place-items-center" vid="82">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="83">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" vid="84"></path>
+              </svg>
+            </div>
+            <figcaption class="mt-2" vid="85">
+              <div class="flex items-center gap-2" vid="86">
+                <span class="text-[12px] tracking-[0.08em] uppercase" vid="87">Visual Maps</span>
+              </div>
+              <p class="text-[12px] leading-[16px] mt-1 opacity-80" vid="88">
+                See your knowledge base as an interactive network of connected ideas.
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="w-full mt-14" vid="89">
+      <div class="max-w-[var(--pageW)] mx-auto px-6" vid="90">
+        <div class="relative mx-auto gel rounded-[12px] h-[320px]" vid="91">
+          
+          <div class="absolute inset-0 flex flex-col items-center justify-center" vid="92">
+            <div class="text-[10px] tracking-[0.2em] uppercase text-white opacity-70" vid="93">Your Second Brain, Enhanced</div>
+            <h3 class="display text-[38px] md:text-[44px] leading-[1.05] text-white mt-2" vid="94">
+              Always <span class="not-italic" vid="95">know</span>
+            </h3>
+            <div class="mt-2 text-[12px] tracking-[0.08em] uppercase text-white opacity-80" vid="96">
+              Let AI organize your thoughts while you focus on creating.
+            </div>
+          </div>
+          
+          <a href="#" class="absolute left-6 bottom-6 rotate-[-14deg] bg-white px-3 py-1 rounded-full border border-black/60 text-[11px] tracking-[0.06em]" vid="97">
+            Start Free Trial
+          </a>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="w-full mt-12" vid="98">
+      <div class="max-w-[var(--pageW)] mx-auto px-6" vid="99">
+        <p class="mailto-faint" vid="100">Pricing.</p>
+        <div class="mt-[-18px]" vid="101">
+          <div class="display not-italic font-semibold text-[48px] md:text-[56px] tracking-[0.02em]" vid="102">
+            FREE TO START, $8/MONTH PRO
+          </div>
+        </div>
+        <div class="text-[#EDEDED] display text-[32px] mt-1" vid="103">
+          Unlimited notes on the free plan, advanced AI on Pro
+        </div>
+      </div>
+    </section>
+
+    
+    <footer class="w-full mt-8 pb-10" vid="104">
+      <div class="max-w-[var(--pageW)] mx-auto px-6" vid="105">
+        <div class="border-b hair mb-6" vid="106"></div>
+        <div class="display italic text-[140px] leading-none select-none text-black/90" vid="107">
+          Think
+        </div>
+        <div class="mt-2 flex items-center justify-between" vid="108">
+          <div class="text-[12px] opacity-70" vid="109">© Engram 2023 — Your Second Brain</div>
+          <div class="flex gap-6 text-[12px] tracking-[0.08em] uppercase" vid="110">
+            <a href="#" class="hover:underline" vid="111">Privacy</a>
+            <a href="#" class="hover:underline" vid="112">Terms</a>
+            <a href="#" class="hover:underline" vid="113">Support</a>
+            <a href="#" class="hover:underline" vid="114">Twitter</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+</body></html>

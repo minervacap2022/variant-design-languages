@@ -1,0 +1,457 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Ada Lovelace II - Creative Technologist</title>
+    <style vid="5">
+        :root {
+            --bg-color: #EFECD6; 
+            --text-color: #0A0A0A;
+            --accent-blue: #0038A8; 
+            --accent-black: #050505;
+            --accent-red: #D12E2E; 
+            --accent-cyan: #00A3CC; 
+            --grid-gap: 0px; 
+            --font-main: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            --font-mono: 'Courier New', Courier, monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-main);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        
+        h1 {
+            font-size: 4rem;
+            font-weight: 500;
+            letter-spacing: -0.04em;
+            line-height: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            font-size: 1rem;
+            line-height: 1.4;
+            max-width: 30ch;
+            margin-bottom: 1.5rem;
+        }
+
+        .meta-data {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            gap: 0.5rem;
+            margin-top: 2rem;
+            opacity: 0.8;
+        }
+
+        .meta-data span:first-child {
+            opacity: 0.6;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            border-bottom: 1px solid currentColor;
+            padding-bottom: 2px;
+            transition: all 0.3s ease;
+        }
+
+        a:hover {
+            background: var(--text-color);
+            color: var(--bg-color);
+            border-color: transparent;
+        }
+
+        
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-auto-rows: minmax(300px, auto);
+            width: 100%;
+            max-width: 100vw;
+        }
+
+        
+        .tile {
+            position: relative;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+        }
+
+        .tile-text {
+            grid-column: span 4;
+            background: var(--bg-color);
+            z-index: 10;
+        }
+
+        .tile-art {
+            grid-column: span 4;
+            background: #000;
+            padding: 0;
+            min-height: 400px;
+        }
+
+        .tile-double {
+            grid-column: span 8;
+        }
+
+        .tile-full {
+            grid-column: span 12;
+            min-height: 60vh;
+        }
+
+        
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        
+        .header-section {
+            grid-column: span 6;
+            border-right: 1px solid rgba(0,0,0,0.05); 
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .nav-section {
+            grid-column: span 6;
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-end;
+            text-align: right;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .nav-list {
+            list-style: none;
+        }
+        .nav-list li {
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+            letter-spacing: -0.02em;
+        }
+
+        
+        .talk-item {
+            border-top: 1px solid rgba(0,0,0,0.1);
+            padding-top: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .talk-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.5rem;
+        }
+
+        .tags {
+            display: flex;
+            gap: 0.5rem;
+            font-size: 0.75rem;
+            font-family: var(--font-mono);
+            text-transform: uppercase;
+            margin-top: 0.5rem;
+        }
+
+        .tag {
+            border: 1px solid currentColor;
+            padding: 2px 6px;
+            border-radius: 0; 
+        }
+
+        
+        @media (max-width: 1024px) {
+            .grid-container {
+                grid-template-columns: repeat(6, 1fr);
+            }
+            .tile-text, .tile-art {
+                grid-column: span 3;
+            }
+            .tile-double {
+                grid-column: span 6;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+            .tile {
+                grid-column: span 1 !important;
+                padding: 1.5rem;
+                min-height: auto;
+            }
+            .tile-art {
+                min-height: 300px;
+            }
+            h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        
+        .sticky-wrapper {
+            position: sticky;
+            top: 2rem;
+        }
+    </style>
+</head>
+<body vid="6">
+
+    <div class="grid-container" vid="7">
+        
+        <div class="tile header-section" vid="8">
+            <div class="sticky-wrapper" vid="9">
+                <h3 vid="10">Portfolio</h3>
+                <h1 vid="11">Alex J.<br vid="12">Mercer</h1>
+                <p vid="13">Creative Technologist &amp; Speaker.<br vid="14">Exploring the intersection of generative systems, FLINTA advocacy, and open source infrastructure.</p>
+            </div>
+        </div>
+
+        
+        <div class="tile nav-section" vid="15">
+            <ul class="nav-list" vid="16">
+                <li vid="17"><a href="#talks" vid="18">Speaking</a></li>
+                <li vid="19"><a href="#code" vid="20">Code Art</a></li>
+                <li vid="21"><a href="#about" vid="22">About</a></li>
+                <li vid="23"><a href="mailto:hello@alex.dev" vid="24">Contact</a></li>
+            </ul>
+        </div>
+
+        
+        <div class="tile tile-art tile-double" id="art-1" vid="25">
+            <canvas id="canvas1" vid="26"></canvas>
+        </div>
+
+        
+        <div class="tile tile-text" vid="27">
+            <h2 vid="28">Methodology</h2>
+            <p vid="29">Code is not neutral. My work interrogates the biases embedded in algorithmic systems through visual noise and glitched narratives.</p>
+            <div class="meta-data" vid="30">
+                <span vid="31">FOCUS</span> <span vid="32">Generative Identity</span>
+                <span vid="33">STACK</span> <span vid="34">WebGL, GLSL, Rust</span>
+                <span vid="35">STATUS</span> <span vid="36">Open for Panels</span>
+            </div>
+        </div>
+
+        
+        <div class="tile tile-text tile-double" id="talks" vid="37">
+            <h3 vid="38">Selected Speaking</h3>
+            
+            <div class="talk-item" vid="39">
+                <div class="talk-header" vid="40">
+                    <h2 vid="41">Deconstructing the Black Box</h2>
+                    <span vid="42">2024</span>
+                </div>
+                <p vid="43">Keynote at NodeConf EU. Discussing transparency in AI models.</p>
+                <div class="tags" vid="44">
+                    <span class="tag" vid="45">Ethics</span>
+                    <span class="tag" vid="46">Keynote</span>
+                </div>
+            </div>
+
+            <div class="talk-item" vid="47">
+                <div class="talk-header" vid="48">
+                    <h2 vid="49">Glitch as Protest</h2>
+                    <span vid="50">2023</span>
+                </div>
+                <p vid="51">jsDay Italy. Using graphical errors to reveal system fragility.</p>
+                <div class="tags" vid="52">
+                    <span class="tag" vid="53">Creative Coding</span>
+                    <span class="tag" vid="54">Visuals</span>
+                </div>
+            </div>
+
+            <div class="talk-item" vid="55">
+                <div class="talk-header" vid="56">
+                    <h2 vid="57">FLINTA in FOSS</h2>
+                    <span vid="58">2023</span>
+                </div>
+                <p vid="59">FOSDEM. Strategies for inclusive maintainership in large scale projects.</p>
+                <div class="tags" vid="60">
+                    <span class="tag" vid="61">Community</span>
+                    <span class="tag" vid="62">Policy</span>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="tile tile-art" id="art-2" vid="63">
+            <canvas id="canvas2" vid="64"></canvas>
+        </div>
+
+        
+        <div class="tile tile-art" id="art-3" vid="65">
+            <canvas id="canvas3" vid="66"></canvas>
+        </div>
+
+         
+         <div class="tile tile-text tile-double" vid="67">
+            <h3 vid="68">Upcoming</h3>
+            <div class="meta-data" style="margin-top: 1rem; font-size: 1rem;" vid="69">
+                <span vid="70">OCT 12</span> <span vid="71">React Advanced (London)</span>
+                <span vid="72">NOV 04</span> <span vid="73">Generative Art Summit (Berlin)</span>
+                <span vid="74">DEC 10</span> <span vid="75">Women in Tech (Remote)</span>
+            </div>
+        </div>
+
+        
+        <div class="tile tile-full" style="background: var(--accent-black); color: #fff; display: flex; align-items: center; justify-content: center; text-align: center;" vid="76">
+            <div style="max-width: 600px;" vid="77">
+                <h1 style="font-size: 3rem; margin-bottom: 1rem;" vid="78">Let's break the grid.</h1>
+                <p style="margin: 0 auto 2rem auto; color: #888;" vid="79">Available for speaking engagements and technical workshops globally.</p>
+                <a href="mailto:hello@alex.dev" style="font-size: 1.5rem; border-bottom: 1px solid #fff;" vid="80">Initiate Handshake</a>
+            </div>
+        </div>
+    </div>
+
+    <script vid="81">
+        
+        
+
+        const setupCanvas = (id, drawFn) => {
+            const canvas = document.getElementById(id);
+            const ctx = canvas.getContext('2d');
+            
+            const resize = () => {
+                const parent = canvas.parentElement;
+                canvas.width = parent.offsetWidth;
+                canvas.height = parent.offsetHeight;
+            };
+            
+            window.addEventListener('resize', resize);
+            resize();
+            
+            let frame = 0;
+            const loop = () => {
+                frame++;
+                drawFn(ctx, canvas.width, canvas.height, frame);
+                requestAnimationFrame(loop);
+            };
+            loop();
+        };
+
+        
+        const palette = ['#0038A8', '#D12E2E', '#F2ECD9', '#050505', '#00A3CC', '#FFB800'];
+
+        
+        setupCanvas('canvas1', (ctx, w, h, f) => {
+            
+            ctx.fillStyle = 'rgba(239, 236, 214, 0.1)'; 
+            ctx.fillRect(0, 0, w, h);
+
+            const speed = f * 0.5;
+            const barHeight = 40;
+            const numBars = Math.ceil(h / barHeight);
+
+            for (let i = 0; i < numBars; i++) {
+                const y = i * barHeight;
+                
+                const offset = Math.sin((speed + i * 10) * 0.02) * (w * 0.4);
+                
+                
+                ctx.fillStyle = palette[i % palette.length];
+                
+                
+                const width = w * 0.6;
+                const x = (w - width) / 2 + offset;
+                
+                ctx.fillRect(x, y, width, barHeight - 2);
+                
+                
+                if (Math.random() > 0.95) {
+                    ctx.fillStyle = palette[(i+2) % palette.length];
+                    ctx.fillRect(x + Math.random() * 100 - 50, y, 20, barHeight);
+                }
+            }
+        });
+
+        
+        setupCanvas('canvas2', (ctx, w, h, f) => {
+            if (f === 1) {
+                ctx.fillStyle = '#0038A8'; 
+                ctx.fillRect(0, 0, w, h);
+            }
+            
+            
+            if (f % 5 !== 0) return;
+
+            const x = Math.floor(Math.random() * w);
+            const width = Math.random() * 20 + 2;
+            
+            
+            ctx.fillStyle = palette[Math.floor(Math.random() * palette.length)];
+            
+            
+            const height = Math.random() * h;
+            const y = Math.random() * (h - height);
+            
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.fillRect(x, y, width, height);
+
+            
+            ctx.fillStyle = 'rgba(255,255,255,0.1)';
+            ctx.fillRect(0, (f % h), w, 2);
+        });
+
+        
+        setupCanvas('canvas3', (ctx, w, h, f) => {
+             
+             ctx.fillStyle = 'rgba(5, 5, 5, 0.05)'; 
+             ctx.fillRect(0, 0, w, h);
+
+             const cols = 8;
+             const rows = 8;
+             const cellW = w / cols;
+             const cellH = h / rows;
+
+             for(let r=0; r<rows; r++) {
+                 for(let c=0; c<cols; c++) {
+                     
+                     const noise = Math.sin(c * 0.5 + f * 0.02) * Math.cos(r * 0.5 + f * 0.03);
+                     
+                     if (noise > 0.5) {
+                         const colorIdx = Math.floor((Math.abs(noise) * 10)) % palette.length;
+                         ctx.fillStyle = palette[colorIdx];
+                         ctx.fillRect(c * cellW, r * cellH, cellW - 1, cellH - 1);
+                     }
+                 }
+             }
+        });
+
+    </script>
+
+</body></html>

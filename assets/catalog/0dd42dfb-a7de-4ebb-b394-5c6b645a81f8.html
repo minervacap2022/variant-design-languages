@@ -1,0 +1,483 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">Retro Terminal Interface</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=VT323&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        :root {
+            
+            --chassis-main: #8C8C70;
+            --chassis-light: #A8A88A;
+            --chassis-dark: #6B6B54;
+            --chassis-deep: #4A4A38;
+            
+            --screen-bg: #060F28;
+            --screen-glow: rgba(100, 255, 100, 0.1);
+            --text-primary: #E0E0E0;
+            --text-dim: #8899A6;
+            --accent-led: #FF3333; 
+            
+            --key-face: #96967A;
+            --key-side: #5A5C45;
+            --key-text: #1a1a15;
+            
+            --shadow-hard: 0px 4px 0px var(--chassis-deep);
+            --bevel-width: 4px;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            background-color: #111;
+            font-family: 'VT323', monospace;
+        }
+
+        
+        .device-casing {
+            width: 100%;
+            height: 100%;
+            background-color: var(--chassis-main);
+            display: flex;
+            flex-direction: column;
+            padding: 16px;
+            
+            box-shadow: inset 0 0 40px rgba(0,0,0,0.5);
+        }
+
+        
+        .bezel-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--chassis-dark);
+            margin-bottom: 12px;
+        }
+
+        .brand-badge {
+            font-size: 1.2rem;
+            color: var(--chassis-deep);
+            font-weight: bold;
+            text-shadow: 0 1px 0 rgba(255,255,255,0.2);
+            border: 2px solid var(--chassis-deep);
+            padding: 2px 8px;
+            background: rgba(0,0,0,0.05);
+            box-shadow: inset 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .power-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: var(--chassis-deep);
+            font-weight: bold;
+        }
+
+        .led {
+            width: 12px;
+            height: 12px;
+            background-color: #330000;
+            border-radius: 2px;
+            border: 1px solid rgba(0,0,0,0.5);
+            box-shadow: inset 1px 1px 2px rgba(0,0,0,0.8);
+            transition: background-color 0.2s;
+        }
+        
+        .led.active {
+            background-color: #ff2222;
+            box-shadow: 0 0 5px #ff4444, inset 1px 1px 1px rgba(255,255,255,0.5);
+        }
+
+        
+        .crt-container {
+            flex: 1;
+            background-color: var(--screen-bg);
+            border-radius: 12px; 
+            position: relative;
+            overflow: hidden;
+            border: 6px solid;
+            
+            border-color: var(--chassis-dark) var(--chassis-light) var(--chassis-light) var(--chassis-dark);
+            box-shadow: inset 0 0 20px #000;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        
+        .scanlines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0,0,0,0.2) 50%,
+                rgba(0,0,0,0.2)
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 10;
+            opacity: 0.6;
+        }
+        
+        
+        .crt-glow {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle, rgba(100,200,255,0.02) 0%, rgba(0,0,0,0.4) 90%);
+            pointer-events: none;
+            z-index: 11;
+        }
+
+        
+        .terminal-content {
+            font-size: 1.2rem;
+            line-height: 1.2;
+            color: var(--text-primary);
+            text-shadow: 0 0 4px rgba(200,200,255,0.3);
+            overflow-y: auto;
+            height: 100%;
+            scrollbar-width: none;
+        }
+        
+        .terminal-content::-webkit-scrollbar { display: none; }
+
+        .line { margin-bottom: 8px; display: flex; }
+        .prompt { color: #4488ff; margin-right: 8px; }
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 1.1em;
+            background-color: var(--text-primary);
+            animation: blink 1s step-end infinite;
+            vertical-align: text-bottom;
+        }
+
+        .status-row {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed var(--text-dim);
+            padding-bottom: 4px;
+            margin-bottom: 12px;
+            color: var(--text-dim);
+        }
+
+        .file-list {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .file-item {
+            cursor: pointer;
+            padding: 2px 4px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .file-item:hover, .file-item.active {
+            background-color: var(--text-primary);
+            color: var(--screen-bg);
+            text-shadow: none;
+        }
+
+        
+        .control-deck {
+            margin-top: 16px;
+            background-color: rgba(0,0,0,0.1);
+            border-radius: 8px;
+            padding: 12px;
+            border: 2px solid rgba(255,255,255,0.1);
+            border-bottom-color: rgba(0,0,0,0.2);
+            border-right-color: rgba(0,0,0,0.2);
+        }
+
+        
+        .key-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        
+        .key {
+            position: relative;
+            background-color: var(--key-face);
+            height: 56px;
+            border-radius: 6px;
+            
+            border-top: 2px solid rgba(255,255,255,0.4);
+            border-left: 2px solid rgba(255,255,255,0.2);
+            border-right: 3px solid rgba(0,0,0,0.3);
+            border-bottom: 6px solid rgba(0,0,0,0.4); 
+            
+            color: var(--key-text);
+            font-size: 1.1rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.05s ease-out;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        
+        .key::after {
+            content: '';
+            position: absolute;
+            top: 4px; left: 4px; right: 4px; bottom: 4px;
+            background: linear-gradient(135deg, rgba(0,0,0,0.05), rgba(255,255,255,0.1));
+            border-radius: 3px;
+            pointer-events: none;
+        }
+
+        
+        .key:active {
+            transform: translateY(4px);
+            border-bottom-width: 2px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+            background-color: #8A8A6E; 
+        }
+
+        
+        .key.action {
+            background-color: #A3A489; 
+            font-size: 0.9rem;
+        }
+        
+        .key.enter {
+            grid-column: span 2;
+            background-color: #7A7C65; 
+            color: #E0E0C0;
+            border-bottom-color: rgba(0,0,0,0.6);
+        }
+
+        .key.nav {
+            background-color: #333333;
+            color: #ccc;
+            border-top-color: #555;
+            border-left-color: #444;
+            border-right-color: #111;
+            border-bottom-color: #000;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        
+        .device-casing::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+            pointer-events: none;
+            opacity: 0.4;
+            mix-blend-mode: multiply;
+        }
+
+    </style>
+</head>
+<body vid="9">
+
+<div class="device-casing" vid="10">
+    
+    <div class="bezel-top" vid="11">
+        <div class="brand-badge" vid="12">OMNI-86</div>
+        <div class="power-indicator" vid="13">
+            <span vid="14">POWER</span>
+            <div class="led active" vid="15"></div>
+        </div>
+    </div>
+
+    
+    <div class="crt-container" vid="16">
+        <div class="scanlines" vid="17"></div>
+        <div class="crt-glow" vid="18"></div>
+        
+        <div class="terminal-content" id="terminal" vid="19">
+            <div class="status-row" vid="20">
+                <span vid="21">MEM: 64KB OK</span>
+                <span vid="22">VOL: C:</span>
+            </div>
+            
+            <div class="line" vid="23">INITIALIZING SYSTEM... OK</div>
+            <div class="line" vid="24">MOUNTING DRIVES... OK</div>
+            <br vid="25">
+            <div class="file-list" id="fileList" vid="26">
+                <div class="file-item active" onclick="selectFile(this)" vid="27">[DIR]  SYSTEM_LOGS</div>
+                <div class="file-item" onclick="selectFile(this)" vid="28">[DIR]  COMM_UPLINK</div>
+                <div class="file-item" onclick="selectFile(this)" vid="29">[EXE]  DIAGNOSTIC.BAT</div>
+                <div class="file-item" onclick="selectFile(this)" vid="30">[TXT]  README.DOC</div>
+            </div>
+            <br vid="31">
+            <div class="line" vid="32">
+                <span class="prompt" vid="33">USER@OMNI:~$</span>
+                <span id="typewriter" vid="34"></span><span class="cursor" vid="35"></span>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="control-deck" vid="36">
+        <div class="key-grid" vid="37">
+            <button class="key action" onclick="typeCommand('DIR')" vid="38">DIR</button>
+            <button class="key action" onclick="typeCommand('RUN')" vid="39">RUN</button>
+            <button class="key action" onclick="typeCommand('CLS')" vid="40">CLS</button>
+            <button class="key action" style="color:#d44" onclick="systemReset()" vid="41">RST</button>
+
+            <button class="key" onclick="typeChar('A')" vid="42">A</button>
+            <button class="key" onclick="typeChar('B')" vid="43">B</button>
+            <button class="key nav" onclick="navigate('UP')" vid="44">▲</button>
+            <button class="key" onclick="typeChar('C')" vid="45">C</button>
+
+            <button class="key" onclick="typeChar('1')" vid="46">1</button>
+            <button class="key" onclick="typeChar('2')" vid="47">2</button>
+            <button class="key nav" onclick="navigate('DOWN')" vid="48">▼</button>
+            <button class="key" onclick="typeChar('3')" vid="49">3</button>
+
+            <button class="key" onclick="typeChar('.')" vid="50">.</button>
+            <button class="key" onclick="backspace()" vid="51">DEL</button>
+            <button class="key enter" onclick="executeCommand()" vid="52">ENTER ↵</button>
+        </div>
+    </div>
+</div>
+
+<script vid="53">
+    const typewriterElement = document.getElementById('typewriter');
+    const terminalElement = document.getElementById('terminal');
+    const fileListItems = document.querySelectorAll('.file-item');
+    let currentInput = "";
+    let selectedIndex = 0;
+
+    
+    const playClick = () => {
+        
+    };
+
+    function typeChar(char) {
+        if (currentInput.length < 15) {
+            currentInput += char;
+            updateDisplay();
+        }
+    }
+
+    function typeCommand(cmd) {
+        currentInput = cmd;
+        updateDisplay();
+    }
+
+    function backspace() {
+        currentInput = currentInput.slice(0, -1);
+        updateDisplay();
+    }
+
+    function updateDisplay() {
+        typewriterElement.textContent = currentInput;
+    }
+
+    function navigate(direction) {
+        fileListItems[selectedIndex].classList.remove('active');
+        
+        if (direction === 'UP') {
+            selectedIndex = selectedIndex > 0 ? selectedIndex - 1 : fileListItems.length - 1;
+        } else {
+            selectedIndex = selectedIndex < fileListItems.length - 1 ? selectedIndex + 1 : 0;
+        }
+        
+        fileListItems[selectedIndex].classList.add('active');
+        
+        
+        const text = fileListItems[selectedIndex].innerText.split('  ')[1];
+        if(text) currentInput = "OPEN " + text;
+        updateDisplay();
+    }
+
+    function executeCommand() {
+        if (!currentInput) return;
+
+        const newLine = document.createElement('div');
+        newLine.className = 'line';
+        newLine.innerHTML = `<span class="prompt">USER@OMNI:~$</span> ${currentInput}`;
+        
+        
+        const inputLine = typewriterElement.parentElement;
+        terminalElement.insertBefore(newLine, inputLine);
+
+        
+        const responseLine = document.createElement('div');
+        responseLine.className = 'line';
+        responseLine.style.color = '#8899A6';
+        
+        if (currentInput === "CLS") {
+            
+            while (terminalElement.firstChild && terminalElement.firstChild !== inputLine) {
+                terminalElement.removeChild(terminalElement.firstChild);
+            }
+            
+             const status = document.createElement('div');
+             status.className = 'status-row';
+             status.innerHTML = '<span>MEM: 64KB OK</span><span>VOL: C:</span>';
+             terminalElement.insertBefore(status, inputLine);
+        } else if (currentInput === "RST") {
+            location.reload();
+        } else {
+            responseLine.textContent = `> EXECUTING ${currentInput}... DONE.`;
+            terminalElement.insertBefore(responseLine, inputLine);
+        }
+
+        currentInput = "";
+        updateDisplay();
+        
+        
+        terminalElement.scrollTop = terminalElement.scrollHeight;
+    }
+
+    function selectFile(el) {
+        
+        fileListItems.forEach(item => item.classList.remove('active'));
+        el.classList.add('active');
+        
+        
+        selectedIndex = Array.from(fileListItems).indexOf(el);
+        
+        const text = el.innerText.split('  ')[1];
+        currentInput = "OPEN " + text;
+        updateDisplay();
+    }
+
+    function systemReset() {
+        const lines = document.querySelectorAll('.line, .file-list');
+        lines.forEach(l => l.style.display = 'none');
+        
+        setTimeout(() => {
+            location.reload();
+        }, 500);
+    }
+
+    
+    fileListItems[0].classList.add('active');
+
+</script>
+
+
+</body></html>

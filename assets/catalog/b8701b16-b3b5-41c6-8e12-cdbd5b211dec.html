@@ -1,0 +1,437 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Deduction - AI Tax Preparation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;700&amp;display=swap" rel="stylesheet" vid="7">
+    <script src="https://cdn.tailwindcss.com/3.4.17" vid="8"></script>
+    <style vid="9">
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #000000;
+            --accent-color: #000000;
+            --font-main: 'DM Sans', sans-serif;
+            --spacing-unit: 1.5rem;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-main);
+            line-height: 1.3;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        
+        .clip-tr { clip-path: polygon(0 0, 100% 10%, 100% 100%, 0 100%); }
+        .clip-tl { clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 100%); }
+        .clip-poly-1 { clip-path: polygon(5% 0, 100% 0, 100% 90%, 0% 100%); }
+        .clip-poly-2 { clip-path: polygon(0 0, 100% 15%, 95% 100%, 0 100%); }
+        .clip-poly-3 { clip-path: polygon(0 10%, 100% 0, 100% 100%, 10% 95%); }
+        
+        
+        .faceted-media {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: #f0f0f0;
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-unit);
+        }
+        header {
+            padding: 2rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: -0.03em;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+            padding: 6rem 0;
+            align-items: center;
+            min-height: 80vh;
+        }
+        .hero-content h1 {
+            font-size: 4.5rem;
+            line-height: 0.95;
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            margin-bottom: 2rem;
+        }
+        .hero-content p {
+            font-size: 1.1rem;
+            max-width: 400px;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+        
+        .btn-primary {
+            display: inline-block;
+            background: black;
+            color: white;
+            padding: 1rem 2.5rem;
+            font-weight: 500;
+            clip-path: polygon(0 0, 100% 0, 95% 100%, 0% 100%);
+            transition: clip-path 0.2s ease;
+        }
+        .btn-primary:hover {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+        }
+        .hero-visual {
+            position: relative;
+            height: 600px;
+            width: 100%;
+        }
+        .hero-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            clip-path: polygon(15% 0, 100% 0, 100% 85%, 0% 100%);
+        }
+        
+        .stamp-badge {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border: 1px solid black;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            background: white;
+            z-index: 10;
+            transform: rotate(-15deg);
+        }
+        .hero-badge {
+            bottom: 10%;
+            left: -50px;
+        }
+        
+        .poster-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            padding: 4rem 0;
+        }
+        .poster-card {
+            display: flex;
+            flex-direction: column;
+            
+        }
+        .poster-visual {
+            height: 400px;
+            width: 100%;
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .poster-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .poster-meta {
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        .poster-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            letter-spacing: -0.02em;
+        }
+        .poster-footer {
+            margin-top: auto;
+            font-size: 0.8rem;
+            color: #555;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #eee;
+            padding-top: 1rem;
+        }
+        
+        .section-header {
+            font-size: 3rem;
+            letter-spacing: -0.03em;
+            margin: 6rem 0 3rem 0;
+            max-width: 600px;
+        }
+        .expert-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 6rem;
+        }
+        .expert-card {
+            position: relative;
+        }
+        .expert-img-wrap {
+            height: 500px;
+            width: 100%;
+            margin-bottom: 2rem;
+        }
+        
+        .clip-var-1 { clip-path: polygon(0 0, 100% 10%, 100% 100%, 0 90%); }
+        .clip-var-2 { clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%); }
+        .clip-var-3 { clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%); }
+        .clip-var-4 { clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 100%); }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 6rem;
+        }
+        .pricing-card {
+            border: none; 
+            padding: 0;
+        }
+        .pricing-visual {
+            background: #000;
+            height: 250px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+        
+        .price-amount {
+            font-size: 3.5rem;
+            font-weight: 700;
+        }
+        .pricing-badge {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: white;
+            color: black;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+        
+        @media (max-width: 900px) {
+            .hero { grid-template-columns: 1fr; padding: 3rem 0; text-align: center; }
+            .hero-content h1 { font-size: 3rem; }
+            .hero-content p { margin: 0 auto 2rem auto; }
+            .poster-grid { grid-template-columns: 1fr; }
+            .expert-row { grid-template-columns: 1fr; }
+            .pricing-grid { grid-template-columns: 1fr; }
+            .hero-visual { height: 400px; }
+        }
+    </style>
+
+  <style type="text/css">
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{border:0 solid #e5e7eb;box-sizing:border-box}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-tap-highlight-color:transparent}body{line-height:inherit;margin:0}hr{border-top-width:1px;color:inherit;height:0}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-size:1em;font-variation-settings:normal}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-collapse:collapse;border-color:inherit;text-indent:0}button,input,optgroup,select,textarea{color:inherit;font-family:inherit;font-feature-settings:inherit;font-size:100%;font-variation-settings:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{color:#9ca3af;opacity:1}input::placeholder,textarea::placeholder{color:#9ca3af;opacity:1}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{height:auto;max-width:100%}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.absolute{position:absolute}.relative{position:relative}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.border{border-width:1px}.uppercase{text-transform:uppercase}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.transition{transition-duration:.15s;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1)}* {
+      -ms-overflow-style: none !important;
+      scrollbar-width: none !important;
+    }
+    
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+  </style></head>
+<body vid="10">
+    <div class="container" vid="11">
+        <header vid="12">
+            <div class="logo" vid="13">Deduction.</div>
+            <nav class="nav-links" vid="14">
+                <a href="#" vid="15">Product</a>
+                <a href="#" vid="16">Pricing</a>
+                <a href="#" vid="17">Resources</a>
+                <a href="#" vid="18">Login</a>
+            </nav>
+        </header>
+        <section class="hero" vid="19">
+            <div class="hero-content" vid="20">
+                <h1 vid="21">Tax season.<br vid="22">Solved by machine.</h1>
+                <p vid="23">The first autonomous tax preparation engine. Upload your life, we calculate the rest with 99.9% accuracy.</p>
+                <a href="#" class="btn-primary" vid="24">Start Filing</a>
+            </div>
+            <div class="hero-visual" vid="25">
+                
+                <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&amp;w=1632&amp;auto=format&amp;fit=crop" alt="Modern Workspace" class="hero-img" vid="26">
+                
+                <div class="stamp-badge hero-badge" vid="27">
+                    AI<br vid="28">Native
+                </div>
+            </div>
+        </section>
+        
+        <section vid="29">
+            <div class="poster-grid" vid="30">
+                
+                <div class="poster-card" vid="31">
+                    <div class="poster-visual clip-var-1" vid="32">
+                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&amp;w=1470&amp;auto=format&amp;fit=crop" alt="Audit analysis" vid="33">
+                    </div>
+                    <span class="poster-meta" vid="34">Feature 01</span>
+                    <h3 class="poster-title" vid="35">Autonomous<br vid="36">Audit Defense</h3>
+                    <div class="poster-footer" vid="37">
+                        <span vid="38">Coverage</span>
+                        <span vid="39">100%</span>
+                    </div>
+                </div>
+                
+                <div class="poster-card" vid="40">
+                    <div class="poster-visual clip-var-2" vid="41">
+                        <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&amp;w=1470&amp;auto=format&amp;fit=crop" alt="Financial Growth" vid="42">
+                    </div>
+                    <span class="poster-meta" vid="43">Feature 02</span>
+                    <h3 class="poster-title" vid="44">Predictive<br vid="45">Write-offs</h3>
+                    <div class="poster-footer" vid="46">
+                        <span vid="47">Savings</span>
+                        <span vid="48">Avg $3k+</span>
+                    </div>
+                </div>
+                
+                <div class="poster-card" vid="49">
+                    <div class="poster-visual clip-var-3" vid="50">
+                        <img src="https://images.unsplash.com/photo-1664575602276-acd073f104c1?q=80&amp;w=1470&amp;auto=format&amp;fit=crop" alt="Data Connection" vid="51">
+                    </div>
+                    <span class="poster-meta" vid="52">Feature 03</span>
+                    <h3 class="poster-title" vid="53">Universal<br vid="54">Sync</h3>
+                    <div class="poster-footer" vid="55">
+                        <span vid="56">Connects</span>
+                        <span vid="57">200+ Apps</span>
+                    </div>
+                </div>
+                
+                <div class="poster-card" vid="58">
+                    <div class="poster-visual clip-var-4" vid="59">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&amp;w=1470&amp;auto=format&amp;fit=crop" alt="Security" vid="60">
+                    </div>
+                    <span class="poster-meta" vid="61">Feature 04</span>
+                    <h3 class="poster-title" vid="62">Vault-Grade<br vid="63">Encryption</h3>
+                    <div class="poster-footer" vid="64">
+                        <span vid="65">Security</span>
+                        <span vid="66">AES-256</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section vid="67">
+            <h2 class="section-header" vid="68">Verified by humans.</h2>
+            <div class="expert-row" vid="69">
+                <div class="expert-card" vid="70">
+                    <div class="expert-img-wrap clip-poly-2" vid="71">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&amp;w=1374&amp;auto=format&amp;fit=crop" class="faceted-media" alt="CPA Profile" vid="72">
+                    </div>
+                    <span class="poster-meta" vid="73">Review</span>
+                    <h3 class="poster-title" vid="74">"Deduction found generic write-offs I missed for three years straight."</h3>
+                    <div class="stamp-badge" style="bottom: 0; right: 0; position: relative; float: right; transform: rotate(10deg);" vid="75">
+                        CPA<br vid="76">APPR
+                    </div>
+                </div>
+                <div class="expert-card" vid="77">
+                    <div class="expert-img-wrap clip-poly-3" vid="78">
+                        <img src="https://images.unsplash.com/photo-1573496359-136d9dad0fca?q=80&amp;w=1469&amp;auto=format&amp;fit=crop" class="faceted-media" alt="User Profile" vid="79">
+                    </div>
+                    <span class="poster-meta" vid="80">Review</span>
+                    <h3 class="poster-title" vid="81">"It felt like cheating, but it's just really good math."</h3>
+                </div>
+            </div>
+        </section>
+        
+        <section vid="82">
+            <h2 class="section-header" vid="83">Plans.</h2>
+            <div class="pricing-grid" vid="84">
+                
+                <div class="poster-card" vid="85">
+                    <div class="pricing-visual clip-tr" style="background: #eee; color: #000;" vid="86">
+                        <span class="price-amount" vid="87">Free</span>
+                    </div>
+                    <span class="poster-meta" vid="88">Basic</span>
+                    <h3 class="poster-title" vid="89">W-2 Only</h3>
+                    <ul style="margin-top: 1rem; font-size: 0.9rem; color: #555;" vid="90">
+                        <li vid="91">Federal &amp; State</li>
+                        <li vid="92">Standard Deduction</li>
+                    </ul>
+                </div>
+                
+                <div class="poster-card" vid="93">
+                    <div class="pricing-visual clip-poly-2" style="background: #000; color: #fff; position: relative;" vid="94">
+                        <span class="price-amount" vid="95">$99</span>
+                        <div class="pricing-badge" vid="96">POP</div>
+                    </div>
+                    <span class="poster-meta" vid="97">Pro</span>
+                    <h3 class="poster-title" vid="98">Freelancer</h3>
+                    <ul style="margin-top: 1rem; font-size: 0.9rem; color: #555;" vid="99">
+                        <li vid="100">1099 Income</li>
+                        <li vid="101">Expense Scanning</li>
+                        <li vid="102">Audit Risk Meter</li>
+                    </ul>
+                </div>
+                
+                <div class="poster-card" vid="103">
+                    <div class="pricing-visual clip-tl" style="background: #333;" vid="104">
+                        <span class="price-amount" vid="105">$199</span>
+                    </div>
+                    <span class="poster-meta" vid="106">Business</span>
+                    <h3 class="poster-title" vid="107">Corp &amp; LLC</h3>
+                    <ul style="margin-top: 1rem; font-size: 0.9rem; color: #555;" vid="108">
+                        <li vid="109">Payroll Sync</li>
+                        <li vid="110">Asset Depreciation</li>
+                        <li vid="111">Priority Support</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        <footer style="padding: 4rem 0; border-top: 1px solid #eee; font-size: 0.85rem; color: #777;" vid="112">
+            <div style="display: flex; justify-content: space-between;" vid="113">
+                <div vid="114">© 2023 Deduction Inc.</div>
+                <div style="display: flex; gap: 2rem;" vid="115">
+                    <span vid="116">Privacy</span>
+                    <span vid="117">Terms</span>
+                    <span vid="118">Sitemap</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+</body></html>

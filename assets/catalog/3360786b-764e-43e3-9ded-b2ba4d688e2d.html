@@ -1,0 +1,495 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Elena &amp; Julian — A Botanical Soirée</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&amp;family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet" vid="7">
+    
+    
+
+    <style vid="8">
+        :root {
+            
+            --bg: #070908;
+            --text-main: #f8fcf8;
+            --text-muted: #8a968f;
+            --green-light: #7eb87b;
+            --green-mid: #4a784d;
+            --green-dark: #25452b;
+            --accent-gold: #d9ce8a;
+            
+            
+            --font-display: 'Cormorant Garamond', serif;
+            --font-sans: 'Inter', sans-serif;
+            
+            
+            --grid-gap: 2rem;
+            --section-pad: 8vw;
+            --hairline: 1px solid rgba(248, 252, 248, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        ::selection {
+            background: var(--green-mid);
+            color: var(--text-main);
+        }
+
+        
+        h1, h2, h3, .display-text {
+            font-family: var(--font-display);
+            font-weight: 400;
+            line-height: 0.9;
+        }
+
+        .label {
+            font-family: var(--font-sans);
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .text-body {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            line-height: 1.4;
+            max-width: 600px;
+            color: var(--text-main);
+        }
+
+        .text-gold {
+            color: var(--accent-gold);
+            font-style: italic;
+        }
+
+        
+        .svg-defs {
+            position: absolute;
+            width: 0;
+            height: 0;
+        }
+
+        
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 800px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            mix-blend-mode: normal;
+        }
+
+        .hero-names {
+            font-size: clamp(6rem, 15vw, 18rem);
+            letter-spacing: -0.04em;
+            white-space: nowrap;
+            position: relative;
+            z-index: 15; 
+            text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        .hero-names .amp {
+            font-style: italic;
+            font-weight: 300;
+            color: var(--accent-gold);
+            margin: 0 -0.1em;
+        }
+
+        .hero-date {
+            margin-top: 2rem;
+            position: relative;
+            z-index: 20;
+        }
+
+        
+        .leaf {
+            position: absolute;
+            will-change: transform;
+        }
+
+        
+        .l-1 { top: -10%; left: -5%; width: 40vw; z-index: 5; transform: rotate(15deg); opacity: 0.9; }
+        .l-2 { top: 20%; right: -10%; width: 35vw; z-index: 20; transform: rotate(-25deg); }
+        .l-3 { bottom: -15%; left: 10%; width: 45vw; z-index: 20; transform: rotate(45deg); }
+        .l-4 { top: 40%; left: 20%; width: 15vw; z-index: 5; transform: rotate(-10deg); filter: blur(2px); opacity: 0.6; }
+        .l-5 { bottom: 20%; right: 20%; width: 25vw; z-index: 5; transform: rotate(70deg); }
+        
+        
+        .f-1 { top: 35%; left: 35%; width: 15vw; z-index: 18; transform: rotate(12deg); }
+        .f-2 { bottom: 15%; right: 10%; width: 12vw; z-index: 22; transform: rotate(-40deg); }
+
+
+        
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: var(--grid-gap);
+            padding: 0 var(--section-pad);
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+
+        .meta-header {
+            position: absolute;
+            top: 2rem;
+            left: var(--section-pad);
+            right: var(--section-pad);
+            display: flex;
+            justify-content: space-between;
+            z-index: 50;
+            border-bottom: var(--hairline);
+            padding-bottom: 1rem;
+        }
+
+        
+        .section-intro {
+            padding: 15vh 0;
+            position: relative;
+        }
+
+        .intro-grid {
+            border-top: var(--hairline);
+            padding-top: 4rem;
+        }
+
+        .intro-col-left {
+            grid-column: 1 / 5;
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+        }
+
+        .intro-col-right {
+            grid-column: 6 / 13;
+        }
+
+        .intro-col-right .text-body {
+            font-size: clamp(2rem, 3.5vw, 4rem);
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            max-width: 100%;
+        }
+
+        .data-block {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .data-value {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+        }
+
+        
+        .section-itinerary {
+            padding: 10vh 0;
+            background: rgba(11, 14, 12, 0.5); 
+            border-top: var(--hairline);
+        }
+
+        .itinerary-header {
+            grid-column: 1 / 4;
+        }
+
+        .itinerary-list {
+            grid-column: 5 / 11;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .itinerary-item {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            gap: 2rem;
+            padding: 3rem 0;
+            border-bottom: var(--hairline);
+            position: relative;
+        }
+
+        .itinerary-item:first-child {
+            padding-top: 0;
+        }
+
+        .itinerary-time {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            font-style: italic;
+        }
+
+        .itinerary-details h4 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .itinerary-details p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            max-width: 80%;
+        }
+
+        
+        .section-rsvp {
+            padding: 20vh 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .rsvp-content {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .rsvp-title {
+            font-size: clamp(4rem, 8vw, 8rem);
+        }
+
+        .btn {
+            display: inline-block;
+            border: 1px solid var(--text-main);
+            padding: 1rem 3rem;
+            background: transparent;
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--text-main);
+            color: var(--bg);
+        }
+
+        
+        .bg-leaf-1 {
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 50vw;
+            opacity: 0.15;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        .bg-leaf-2 {
+            position: absolute;
+            bottom: -10%;
+            left: -15%;
+            width: 40vw;
+            opacity: 0.2;
+            z-index: 0;
+            pointer-events: none;
+            transform: rotate(180deg);
+        }
+
+        
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        .hero .leaf {
+            animation: float 20s ease-in-out infinite;
+        }
+        .hero .l-2 { animation-delay: -5s; animation-duration: 25s; }
+        .hero .l-3 { animation-delay: -10s; animation-duration: 22s; }
+
+        @media (max-width: 900px) {
+            .grid-container {
+                display: flex;
+                flex-direction: column;
+                gap: 4rem;
+            }
+            .hero-names { font-size: 5rem; white-space: normal; line-height: 1; }
+            .itinerary-item { grid-template-columns: 1fr; gap: 1rem; }
+            .itinerary-time { font-size: 2rem; }
+            .meta-header { display: none; } 
+        }
+    </style>
+</head>
+<body vid="9">
+
+    
+    <svg class="svg-defs" vid="10">
+        <defs vid="11">
+            
+            <g id="nasturtium-leaf" vid="12">
+                
+                <path d="M50 0 C 80 0, 100 25, 100 55 C 100 85, 75 100, 45 100 C 15 100, 0 80, 0 45 C 0 15, 20 0, 50 0 Z" vid="13"></path>
+                
+                <g stroke="rgba(255,255,255,0.4)" stroke-width="0.5" fill="none" stroke-linecap="round" vid="14">
+                    <line x1="45" y1="45" x2="50" y2="0" vid="15"></line>
+                    <line x1="45" y1="45" x2="90" y2="15" vid="16"></line>
+                    <line x1="45" y1="45" x2="100" y2="55" vid="17"></line>
+                    <line x1="45" y1="45" x2="80" y2="90" vid="18"></line>
+                    <line x1="45" y1="45" x2="45" y2="100" vid="19"></line>
+                    <line x1="45" y1="45" x2="10" y2="85" vid="20"></line>
+                    <line x1="45" y1="45" x2="0" y2="45" vid="21"></line>
+                    <line x1="45" y1="45" x2="15" y2="10" vid="22"></line>
+                </g>
+            </g>
+
+            
+            <g id="flower" vid="23">
+                
+                <path d="M50 20 C 60 -10, 90 10, 70 40 C 100 30, 110 70, 80 70 C 90 100, 50 110, 40 80 C 10 100, -10 60, 20 50 C -10 20, 30 -10, 50 20 Z" fill="#eef3ed" vid="24"></path>
+                
+                <circle cx="48" cy="48" r="6" fill="#d9ce8a" filter="blur(1px)" vid="25"></circle>
+                <path d="M45 45 L50 40 M48 48 L55 45 M45 50 L40 55" stroke="#b5a865" stroke-width="1.5" stroke-linecap="round" vid="26"></path>
+            </g>
+        </defs>
+    </svg>
+
+    
+    <header class="meta-header" vid="27">
+        <div class="label" vid="28">Tropaeolum Majus</div>
+        <div class="label" vid="29">Vol. 01 — Nocturne</div>
+        <div class="label" vid="30">19.2044° N, 98.9815° W</div>
+    </header>
+
+    
+    <section class="hero" vid="31">
+        
+        <svg class="leaf l-1" viewBox="0 0 100 100" fill="var(--green-mid)" vid="32"><use href="#nasturtium-leaf" vid="33"></use></svg>
+        <svg class="leaf l-4" viewBox="0 0 100 100" fill="var(--green-dark)" vid="34"><use href="#nasturtium-leaf" vid="35"></use></svg>
+        <svg class="leaf f-1" viewBox="0 0 100 100" vid="36"><use href="#flower" vid="37"></use></svg>
+
+        <div class="hero-content" vid="38">
+            <h1 class="hero-names" vid="39">Elena <span class="amp" vid="40">&amp;</span> Julian</h1>
+            <div class="hero-date label" vid="41">October Twenty-Fourth, Twenty-Five</div>
+        </div>
+
+        
+        <svg class="leaf l-2" viewBox="0 0 100 100" fill="var(--green-light)" vid="42"><use href="#nasturtium-leaf" vid="43"></use></svg>
+        <svg class="leaf l-3" viewBox="0 0 100 100" fill="var(--green-mid)" vid="44"><use href="#nasturtium-leaf" vid="45"></use></svg>
+        <svg class="leaf l-5" viewBox="0 0 100 100" fill="var(--green-dark)" vid="46"><use href="#nasturtium-leaf" vid="47"></use></svg>
+        <svg class="leaf f-2" viewBox="0 0 100 100" vid="48"><use href="#flower" vid="49"></use></svg>
+    </section>
+
+    
+    <section class="section-intro" vid="50">
+        <div class="grid-container intro-grid" vid="51">
+            <div class="intro-col-left" vid="52">
+                <div class="data-block" vid="53">
+                    <span class="label" vid="54">Location</span>
+                    <span class="data-value" vid="55">Jardín Botánico<br vid="56">Oaxaca, Mexico</span>
+                </div>
+                <div class="data-block" vid="57">
+                    <span class="label" vid="58">Dress Code</span>
+                    <span class="data-value" vid="59">Botanical Formal.<br vid="60">Dark hues preferred.</span>
+                </div>
+                <div class="data-block" vid="61">
+                    <span class="label" vid="62">Note</span>
+                    <span class="data-value" style="font-size: 1rem; color: var(--text-muted);" vid="63">The venue features uneven stone pathways and dense foliage. Please select footwear accordingly.</span>
+                </div>
+            </div>
+            
+            <div class="intro-col-right" vid="64">
+                <p class="text-body" vid="65">
+                    We invite you to step into the shadows of the garden. A celebration of union set amidst the ancient flora, <span class="text-gold" vid="66">where the air is thick with earth and night.</span> Expect an evening of refined indulgence, natural beauty, and intimate revelry.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="section-itinerary" vid="67">
+        <div class="grid-container" vid="68">
+            <div class="itinerary-header" vid="69">
+                <h2 class="display-text" style="font-size: 3rem;" vid="70">The<br vid="71">Flow of<br vid="72">Evening</h2>
+                <div class="label" style="margin-top: 2rem;" vid="73">Friday, Oct 24</div>
+            </div>
+            
+            <div class="itinerary-list" vid="74">
+                <div class="itinerary-item" vid="75">
+                    <div class="itinerary-time" vid="76">17:30</div>
+                    <div class="itinerary-details" vid="77">
+                        <h4 vid="78">Gathering</h4>
+                        <p vid="79">Arrival at the wrought-iron gates. Mezcal and botanical infusions served in the courtyard as the sun begins to set.</p>
+                    </div>
+                </div>
+                
+                <div class="itinerary-item" vid="80">
+                    <div class="itinerary-time" vid="81">18:15</div>
+                    <div class="itinerary-details" vid="82">
+                        <h4 vid="83">Ceremony</h4>
+                        <p vid="84">A brief exchange of vows beneath the canopy of the ancient Sabino tree. Standing room among the ferns.</p>
+                    </div>
+                </div>
+
+                <div class="itinerary-item" vid="85">
+                    <div class="itinerary-time" vid="86">19:30</div>
+                    <div class="itinerary-details" vid="87">
+                        <h4 vid="88">Feast</h4>
+                        <p vid="89">Dinner served al fresco under candlelight. A menu drawing entirely from the surrounding terrain and local harvest.</p>
+                    </div>
+                </div>
+
+                <div class="itinerary-item" vid="90">
+                    <div class="itinerary-time" vid="91">22:00</div>
+                    <div class="itinerary-details" vid="92">
+                        <h4 vid="93">Revelry</h4>
+                        <p vid="94">Music and movement in the glasshouse until the early hours.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section class="section-rsvp" vid="95">
+        
+        <svg class="bg-leaf-1" viewBox="0 0 100 100" fill="var(--green-dark)" vid="96"><use href="#nasturtium-leaf" vid="97"></use></svg>
+        <svg class="bg-leaf-2" viewBox="0 0 100 100" fill="var(--green-mid)" vid="98"><use href="#nasturtium-leaf" vid="99"></use></svg>
+
+        <div class="rsvp-content" vid="100">
+            <div class="label" vid="101">Kindly Respond By</div>
+            <h2 class="rsvp-title" vid="102">September First</h2>
+            <p class="text-body" style="font-size: 1.25rem; max-width: 400px; margin-bottom: 2rem;" vid="103">
+                As our venue is deeply intimate, we can only accommodate those named on the formal invitation.
+            </p>
+            <a href="#" class="btn" vid="104">Submit Reply</a>
+        </div>
+    </section>
+
+
+</body></html>

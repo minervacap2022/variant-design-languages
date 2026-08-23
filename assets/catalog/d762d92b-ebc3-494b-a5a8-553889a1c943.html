@@ -1,0 +1,930 @@
+<html lang="en" vid="0"><head vid="1">
+<meta charset="UTF-8" vid="2">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+<title vid="4">System Topography Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet" vid="7">
+<style vid="8">
+  :root {
+    
+    --bg-base: #030303;
+    --bg-card: #0A0A0B;
+    --bg-card-elevated: #121214;
+    
+    --border-subtle: rgba(255, 255, 255, 0.06);
+    --border-highlight: rgba(255, 255, 255, 0.12);
+    
+    --text-primary: #FFFFFF;
+    --text-secondary: #8E8E93;
+    --text-tertiary: #48484A;
+    
+    
+    --c-green: #34C759;
+    --c-green-dim: rgba(52, 199, 89, 0.2);
+    --c-red: #FF3B30;
+    --c-orange: #FF9F0A;
+    --c-yellow: #FFD60A;
+    --c-blue: #0A84FF;
+    --c-cyan: #64D2FF;
+    --c-magenta: #FF375F;
+    --c-purple: #BF5AF2;
+    --c-purple-dim: rgba(191, 90, 242, 0.2);
+
+    
+    --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: var(--font-ui);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 40px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .logo {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .logo::after {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 4px;
+    background: var(--c-cyan);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+  }
+
+  .nav-links a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nav-links a:hover, .nav-links a.active {
+    color: var(--text-primary);
+  }
+
+  .nav-links a.active::before {
+    content: '';
+    display: block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--c-green);
+  }
+
+  .system-status {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-secondary);
+    background: var(--bg-card);
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--border-subtle);
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--c-green);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--c-green);
+  }
+
+  
+  .dashboard {
+    flex: 1;
+    padding: 32px 40px;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-rows: minmax(min-content, max-content);
+    gap: 24px;
+    max-width: 1600px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-header {
+    margin-bottom: 20px;
+  }
+
+  .card-title {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-subtitle {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .card-title .icon-diamond {
+    color: var(--c-cyan);
+    font-size: 10px;
+  }
+
+  
+  .card-hero {
+    grid-column: span 7;
+  }
+
+  .hero-visual {
+    flex: 1;
+    min-height: 280px;
+    position: relative;
+    margin-bottom: 24px;
+    border: 1px solid rgba(255,255,255,0.03);
+    border-radius: 8px;
+    background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.02) 0%, transparent 70%);
+  }
+
+  .hero-visual svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .hero-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 20px;
+  }
+
+  .metric-block {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .m-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .m-value {
+    font-family: var(--font-mono);
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--text-primary);
+    letter-spacing: -1px;
+  }
+
+  .m-delta {
+    font-size: 11px;
+    display: flex;
+    gap: 8px;
+    font-family: var(--font-mono);
+  }
+
+  .m-delta .pos { color: var(--c-green); }
+  .m-delta .neg { color: var(--c-red); }
+  .m-delta .sub { color: var(--text-tertiary); }
+
+  .hero-list {
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 16px;
+  }
+
+  .list-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .list-row span:last-child {
+    font-family: var(--font-mono);
+    color: var(--text-primary);
+  }
+
+  
+  .card-stream {
+    grid-column: span 5;
+  }
+
+  .stream-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1;
+  }
+
+  .stream-block {
+    background: var(--bg-card-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 16px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stream-block.theme-green { border-color: var(--c-green-dim); }
+  .stream-block.theme-purple { border-color: var(--c-purple-dim); }
+
+  .sb-header {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .theme-green .sb-header { color: var(--c-green); }
+  .theme-purple .sb-header { color: var(--c-purple); }
+
+  .sb-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .line-track {
+    display: flex;
+    gap: 4px;
+    height: 4px;
+  }
+
+  .line-seg {
+    height: 100%;
+    border-radius: 2px;
+    opacity: 0.85;
+  }
+
+  .theme-green .line-seg { background: var(--c-green); }
+  .theme-purple .line-seg { background: var(--c-purple); }
+  
+  .line-seg.dim { opacity: 0.2; }
+  .line-seg.off { background: transparent; }
+
+  
+  .card-matrix {
+    grid-column: span 8;
+  }
+
+  .matrix-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 8px;
+    padding-right: 16px;
+  }
+
+  .matrix-row {
+    display: grid;
+    grid-template-columns: 32px repeat(24, 1fr);
+    align-items: center;
+  }
+
+  .mx-label {
+    font-size: 10px;
+    color: var(--text-tertiary);
+    font-weight: 500;
+  }
+
+  .mx-dot-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 16px;
+  }
+
+  .mx-dot {
+    width: 3px;
+    height: 3px;
+    background: var(--text-tertiary);
+    border-radius: 50%;
+    transition: all 0.3s;
+  }
+
+  .mx-dot.lvl-1 { width: 5px; height: 5px; background: var(--c-orange); opacity: 0.6; }
+  .mx-dot.lvl-2 { width: 8px; height: 8px; background: var(--c-orange); box-shadow: 0 0 6px rgba(255, 159, 10, 0.4); }
+  .mx-dot.lvl-3 { width: 12px; height: 12px; background: var(--c-green); box-shadow: 0 0 10px rgba(52, 199, 89, 0.6); z-index: 2; position: relative; }
+  .mx-dot.lvl-4 { width: 16px; height: 16px; background: var(--c-green); box-shadow: 0 0 16px rgba(52, 199, 89, 0.8); z-index: 2; position: relative; border: 2px solid rgba(255,255,255,0.8); }
+  .mx-dot.lvl-5 { width: 6px; height: 6px; background: var(--c-red); box-shadow: 0 0 8px rgba(255, 59, 48, 0.6); }
+
+  .matrix-axis {
+    display: grid;
+    grid-template-columns: 32px repeat(24, 1fr);
+    margin-top: 4px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255,255,255,0.03);
+  }
+
+  .axis-label {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--text-tertiary);
+    text-align: center;
+  }
+
+  
+  .card-mini {
+    grid-column: span 4;
+  }
+
+  .telemetry-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 16px;
+    height: 100%;
+  }
+
+  .widget {
+    background: var(--bg-card-elevated);
+    border: 1px solid rgba(255,255,255,0.04);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .w-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .w-data-col {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .w-val {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--text-primary);
+  }
+
+  .w-lbl {
+    font-size: 9px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .w-pill {
+    font-size: 9px;
+    font-family: var(--font-mono);
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(255, 159, 10, 0.15);
+    color: var(--c-orange);
+    border: 1px solid rgba(255, 159, 10, 0.3);
+  }
+
+  .w-pill.red {
+    background: rgba(255, 55, 95, 0.15);
+    color: var(--c-magenta);
+    border-color: rgba(255, 55, 95, 0.3);
+  }
+
+  .w-visual {
+    height: 40px;
+    width: 100%;
+    margin-top: 12px;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  
+  .w-compass {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    align-self: flex-end;
+  }
+  
+  .w-compass::before, .w-compass::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 1px dashed var(--text-tertiary);
+  }
+  .w-compass::before { width: 36px; height: 36px; }
+  .w-compass::after { width: 20px; height: 20px; border-style: solid; border-color: var(--c-cyan); }
+  .w-compass .dot {
+    position: absolute; width: 4px; height: 4px; background: #fff; border-radius: 50%;
+    top: 4px; right: 8px; box-shadow: 0 0 4px #fff;
+  }
+
+  .w-chart-line {
+    width: 100%;
+    height: 100%;
+  }
+
+  .w-bar-split {
+    width: 100%;
+    height: 12px;
+    display: flex;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 4px;
+  }
+  .w-bar-split .left { background: var(--c-blue); width: 65%; }
+  .w-bar-split .right { background: var(--c-orange); width: 35%; }
+
+  .w-hist {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    width: 100%;
+    height: 100%;
+  }
+  .w-hist .bar {
+    flex: 1;
+    background: var(--text-tertiary);
+    border-radius: 1px 1px 0 0;
+  }
+  .w-hist .bar.active { background: var(--c-purple); }
+
+</style>
+</head>
+<body vid="9">
+
+  <header class="top-bar" vid="10">
+    <div class="logo" vid="11">SYS.CORE</div>
+    <nav class="nav-links" vid="12">
+      <a href="#" class="active" vid="13">Overview</a>
+      <a href="#" vid="14">Topography</a>
+      <a href="#" vid="15">Diagnostics</a>
+      <a href="#" vid="16">Audit Log</a>
+    </nav>
+    <div class="system-status" vid="17">
+      <span class="status-dot" vid="18"></span>
+      <span vid="19">ALL SYSTEMS NOMINAL</span>
+    </div>
+  </header>
+
+  <main class="dashboard" vid="20">
+    
+    
+    <article class="card card-hero" vid="21">
+      <div class="card-header" vid="22">
+        <h2 class="card-title" vid="23"><span class="icon-diamond" vid="24">◆</span> Cluster Visualization</h2>
+        <div class="card-subtitle" vid="25">Live Node Topology &amp; Throughput</div>
+      </div>
+      
+      <div class="hero-visual" vid="26">
+        <svg viewBox="0 0 500 300" preserveAspectRatio="xMidYMid meet" vid="27">
+          <defs vid="28">
+            <radialGradient id="grad-mag" cx="30%" cy="30%" r="70%" vid="29">
+              <stop offset="0%" stop-color="#FF8AAB" vid="30"></stop>
+              <stop offset="40%" stop-color="#FF375F" vid="31"></stop>
+              <stop offset="100%" stop-color="#660029" vid="32"></stop>
+            </radialGradient>
+            <radialGradient id="grad-cyan" cx="30%" cy="30%" r="70%" vid="33">
+              <stop offset="0%" stop-color="#A8E6FF" vid="34"></stop>
+              <stop offset="40%" stop-color="#64D2FF" vid="35"></stop>
+              <stop offset="100%" stop-color="#004A66" vid="36"></stop>
+            </radialGradient>
+            <radialGradient id="grad-org" cx="30%" cy="30%" r="70%" vid="37">
+              <stop offset="0%" stop-color="#FFD18A" vid="38"></stop>
+              <stop offset="40%" stop-color="#FF9F0A" vid="39"></stop>
+              <stop offset="100%" stop-color="#663C00" vid="40"></stop>
+            </radialGradient>
+            <radialGradient id="grad-blu" cx="30%" cy="30%" r="70%" vid="41">
+              <stop offset="0%" stop-color="#8AC1FF" vid="42"></stop>
+              <stop offset="40%" stop-color="#0A84FF" vid="43"></stop>
+              <stop offset="100%" stop-color="#003066" vid="44"></stop>
+            </radialGradient>
+            <radialGradient id="grad-grn" cx="30%" cy="30%" r="70%" vid="45">
+              <stop offset="0%" stop-color="#8AFFB0" vid="46"></stop>
+              <stop offset="40%" stop-color="#34C759" vid="47"></stop>
+              <stop offset="100%" stop-color="#0A4A1C" vid="48"></stop>
+            </radialGradient>
+          </defs>
+
+          
+          <g stroke="rgba(255,255,255,0.06)" stroke-width="1" fill="none" vid="49">
+            
+            <path d="M 250,270 L 60,175 L 250,80 L 440,175 Z" stroke="rgba(255,255,255,0.15)" vid="50"></path>
+            
+            
+            <path d="M 98,194 L 288,99" vid="51"></path>
+            <path d="M 136,213 L 326,118" vid="52"></path>
+            <path d="M 174,232 L 364,137" vid="53"></path>
+            <path d="M 212,251 L 402,156" vid="54"></path>
+
+            
+            <path d="M 212,99 L 402,194" vid="55"></path>
+            <path d="M 174,118 L 364,213" vid="56"></path>
+            <path d="M 136,137 L 326,232" vid="57"></path>
+            <path d="M 98,156 L 288,251" vid="58"></path>
+          </g>
+
+          
+          <g stroke="rgba(255,255,255,0.3)" stroke-width="1.5" stroke-dasharray="2,2" vid="59">
+            
+            <line x1="250" y1="175" x2="250" y2="40" vid="60"></line>
+            <circle cx="250" cy="40" r="22" fill="url(#grad-mag)" stroke="none" vid="61"></circle>
+            
+            
+            <line x1="174" y1="232" x2="174" y2="120" vid="62"></line>
+            <circle cx="174" cy="120" r="16" fill="url(#grad-cyan)" stroke="none" vid="63"></circle>
+
+            
+            <line x1="326" y1="118" x2="326" y2="70" vid="64"></line>
+            <circle cx="326" cy="70" r="12" fill="url(#grad-org)" stroke="none" vid="65"></circle>
+
+            
+            <line x1="364" y1="213" x2="364" y2="140" vid="66"></line>
+            <circle cx="364" cy="140" r="18" fill="url(#grad-blu)" stroke="none" vid="67"></circle>
+
+            
+            <line x1="136" y1="137" x2="136" y2="90" vid="68"></line>
+            <circle cx="136" cy="90" r="10" fill="url(#grad-grn)" stroke="none" vid="69"></circle>
+            
+            
+            <line x1="212" y1="251" x2="212" y2="190" vid="70"></line>
+            <circle cx="212" cy="190" r="8" fill="url(#grad-mag)" stroke="none" vid="71"></circle>
+          </g>
+          
+          
+          <circle cx="250" cy="175" r="3" fill="#fff" opacity="0.5" vid="72"></circle>
+          <circle cx="174" cy="232" r="3" fill="#fff" opacity="0.5" vid="73"></circle>
+          <circle cx="326" cy="118" r="3" fill="#fff" opacity="0.5" vid="74"></circle>
+          <circle cx="364" cy="213" r="3" fill="#fff" opacity="0.5" vid="75"></circle>
+          <circle cx="136" cy="137" r="3" fill="#fff" opacity="0.5" vid="76"></circle>
+        </svg>
+      </div>
+
+      <div class="hero-metrics" vid="77">
+        <div class="metric-block" vid="78">
+          <div class="m-label" vid="79"><span style="color: var(--c-cyan)" vid="80">●</span> Inbound Volume</div>
+          <div class="m-value" vid="81">45,447<span style="font-size: 14px; color: var(--text-tertiary)" vid="82">/s</span></div>
+          <div class="m-delta" vid="83"><span class="pos" vid="84">↑19.6%</span> <span class="sub" vid="85">12.4 TB TOTAL</span></div>
+        </div>
+        <div class="metric-block" vid="86">
+          <div class="m-label" vid="87"><span style="color: var(--c-orange)" vid="88">●</span> Outbound Volume</div>
+          <div class="m-value" vid="89">12,005<span style="font-size: 14px; color: var(--text-tertiary)" vid="90">/s</span></div>
+          <div class="m-delta" vid="91"><span class="neg" vid="92">↓2.5%</span> <span class="sub" vid="93">3.1 TB TOTAL</span></div>
+        </div>
+      </div>
+
+      <div class="hero-list" vid="94">
+        <div class="list-row" vid="95"><span vid="96">US-East-1 (Primary)</span><span vid="97">201,192</span></div>
+        <div class="list-row" vid="98"><span vid="99">EU-Central (Replica)</span><span vid="100">192,054</span></div>
+        <div class="list-row" vid="101"><span vid="102">AP-South (Edge)</span><span vid="103">166,401</span></div>
+      </div>
+    </article>
+
+    
+    <article class="card card-stream" vid="104">
+      <div class="card-header" vid="105">
+        <h2 class="card-title" vid="106">Process Threads</h2>
+        <div class="card-subtitle" vid="107">Active Memory Allocation</div>
+      </div>
+      
+      <div class="stream-container" vid="108">
+        
+        <div class="stream-block theme-green" vid="109">
+          <div class="sb-header" vid="110">
+            <span vid="111">MEM_BLOCK_0x4A</span>
+            <span vid="112">OK</span>
+          </div>
+          <div class="sb-lines" vid="113">
+            <div class="line-track" vid="114">
+              <div class="line-seg" style="width: 30%" vid="115"></div>
+              <div class="line-seg off" style="width: 5%" vid="116"></div>
+              <div class="line-seg dim" style="width: 45%" vid="117"></div>
+              <div class="line-seg" style="width: 20%" vid="118"></div>
+            </div>
+            <div class="line-track" vid="119">
+              <div class="line-seg dim" style="width: 15%" vid="120"></div>
+              <div class="line-seg" style="width: 65%" vid="121"></div>
+            </div>
+            <div class="line-track" vid="122">
+              <div class="line-seg" style="width: 100%" vid="123"></div>
+            </div>
+            <div class="line-track" vid="124">
+              <div class="line-seg" style="width: 40%" vid="125"></div>
+              <div class="line-seg off" style="width: 10%" vid="126"></div>
+              <div class="line-seg" style="width: 25%" vid="127"></div>
+            </div>
+            <div class="line-track" vid="128">
+              <div class="line-seg dim" style="width: 80%" vid="129"></div>
+              <div class="line-seg" style="width: 20%" vid="130"></div>
+            </div>
+            <div class="line-track" vid="131">
+              <div class="line-seg" style="width: 50%" vid="132"></div>
+              <div class="line-seg dim" style="width: 50%" vid="133"></div>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="stream-block theme-purple" vid="134">
+          <div class="sb-header" vid="135">
+            <span vid="136">QUERY_EXEC_0x1B</span>
+            <span vid="137">WAIT</span>
+          </div>
+          <div class="sb-lines" vid="138">
+            <div class="line-track" vid="139">
+              <div class="line-seg" style="width: 60%" vid="140"></div>
+              <div class="line-seg dim" style="width: 40%" vid="141"></div>
+            </div>
+            <div class="line-track" vid="142">
+              <div class="line-seg off" style="width: 20%" vid="143"></div>
+              <div class="line-seg" style="width: 35%" vid="144"></div>
+              <div class="line-seg dim" style="width: 45%" vid="145"></div>
+            </div>
+            <div class="line-track" vid="146">
+              <div class="line-seg dim" style="width: 100%" vid="147"></div>
+            </div>
+            <div class="line-track" vid="148">
+              <div class="line-seg" style="width: 15%" vid="149"></div>
+              <div class="line-seg off" style="width: 5%" vid="150"></div>
+              <div class="line-seg" style="width: 80%" vid="151"></div>
+            </div>
+            <div class="line-track" vid="152">
+              <div class="line-seg" style="width: 90%" vid="153"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    
+    <article class="card card-matrix" vid="154">
+      <div class="card-header" vid="155">
+        <h2 class="card-title" vid="156">Event Frequency Map</h2>
+        <div class="card-subtitle" vid="157">System interactions over 7-day rolling window</div>
+      </div>
+      
+      <div class="matrix-wrapper" vid="158">
+        
+        <div class="matrix-row" vid="159">
+          <div class="mx-label" vid="160">MON</div>
+          <div class="mx-dot-wrap" vid="161"><div class="mx-dot" vid="162"></div></div>
+          <div class="mx-dot-wrap" vid="163"><div class="mx-dot" vid="164"></div></div>
+          <div class="mx-dot-wrap" vid="165"><div class="mx-dot" vid="166"></div></div>
+          <div class="mx-dot-wrap" vid="167"><div class="mx-dot" vid="168"></div></div>
+          <div class="mx-dot-wrap" vid="169"><div class="mx-dot" vid="170"></div></div>
+          <div class="mx-dot-wrap" vid="171"><div class="mx-dot" vid="172"></div></div>
+          <div class="mx-dot-wrap" vid="173"><div class="mx-dot lvl-1" vid="174"></div></div>
+          <div class="mx-dot-wrap" vid="175"><div class="mx-dot lvl-3" vid="176"></div></div>
+          <div class="mx-dot-wrap" vid="177"><div class="mx-dot lvl-4" vid="178"></div></div>
+          <div class="mx-dot-wrap" vid="179"><div class="mx-dot lvl-2" vid="180"></div></div>
+          <div class="mx-dot-wrap" vid="181"><div class="mx-dot lvl-4" vid="182"></div></div>
+          <div class="mx-dot-wrap" vid="183"><div class="mx-dot lvl-1" vid="184"></div></div>
+          <div class="mx-dot-wrap" vid="185"><div class="mx-dot lvl-1" vid="186"></div></div>
+          <div class="mx-dot-wrap" vid="187"><div class="mx-dot lvl-2" vid="188"></div></div>
+          <div class="mx-dot-wrap" vid="189"><div class="mx-dot lvl-5" vid="190"></div></div>
+          <div class="mx-dot-wrap" vid="191"><div class="mx-dot lvl-1" vid="192"></div></div>
+          <div class="mx-dot-wrap" vid="193"><div class="mx-dot lvl-2" vid="194"></div></div>
+          <div class="mx-dot-wrap" vid="195"><div class="mx-dot lvl-3" vid="196"></div></div>
+          <div class="mx-dot-wrap" vid="197"><div class="mx-dot lvl-4" vid="198"></div></div>
+          <div class="mx-dot-wrap" vid="199"><div class="mx-dot lvl-2" vid="200"></div></div>
+          <div class="mx-dot-wrap" vid="201"><div class="mx-dot lvl-5" vid="202"></div></div>
+          <div class="mx-dot-wrap" vid="203"><div class="mx-dot" vid="204"></div></div>
+          <div class="mx-dot-wrap" vid="205"><div class="mx-dot" vid="206"></div></div>
+          <div class="mx-dot-wrap" vid="207"><div class="mx-dot" vid="208"></div></div>
+        </div>
+        
+        <div class="matrix-row" vid="209">
+          <div class="mx-label" vid="210">TUE</div>
+          <div class="mx-dot-wrap" vid="211"><div class="mx-dot" vid="212"></div></div>
+          <div class="mx-dot-wrap" vid="213"><div class="mx-dot" vid="214"></div></div>
+          <div class="mx-dot-wrap" vid="215"><div class="mx-dot" vid="216"></div></div>
+          <div class="mx-dot-wrap" vid="217"><div class="mx-dot" vid="218"></div></div>
+          <div class="mx-dot-wrap" vid="219"><div class="mx-dot" vid="220"></div></div>
+          <div class="mx-dot-wrap" vid="221"><div class="mx-dot lvl-5" vid="222"></div></div>
+          <div class="mx-dot-wrap" vid="223"><div class="mx-dot lvl-2" vid="224"></div></div>
+          <div class="mx-dot-wrap" vid="225"><div class="mx-dot lvl-1" vid="226"></div></div>
+          <div class="mx-dot-wrap" vid="227"><div class="mx-dot" vid="228"></div></div>
+          <div class="mx-dot-wrap" vid="229"><div class="mx-dot" vid="230"></div></div>
+          <div class="mx-dot-wrap" vid="231"><div class="mx-dot" vid="232"></div></div>
+          <div class="mx-dot-wrap" vid="233"><div class="mx-dot" vid="234"></div></div>
+          <div class="mx-dot-wrap" vid="235"><div class="mx-dot" vid="236"></div></div>
+          <div class="mx-dot-wrap" vid="237"><div class="mx-dot" vid="238"></div></div>
+          <div class="mx-dot-wrap" vid="239"><div class="mx-dot" vid="240"></div></div>
+          <div class="mx-dot-wrap" vid="241"><div class="mx-dot" vid="242"></div></div>
+          <div class="mx-dot-wrap" vid="243"><div class="mx-dot" vid="244"></div></div>
+          <div class="mx-dot-wrap" vid="245"><div class="mx-dot" vid="246"></div></div>
+          <div class="mx-dot-wrap" vid="247"><div class="mx-dot" vid="248"></div></div>
+          <div class="mx-dot-wrap" vid="249"><div class="mx-dot" vid="250"></div></div>
+          <div class="mx-dot-wrap" vid="251"><div class="mx-dot" vid="252"></div></div>
+          <div class="mx-dot-wrap" vid="253"><div class="mx-dot" vid="254"></div></div>
+          <div class="mx-dot-wrap" vid="255"><div class="mx-dot" vid="256"></div></div>
+          <div class="mx-dot-wrap" vid="257"><div class="mx-dot" vid="258"></div></div>
+        </div>
+        
+        <div class="matrix-row" vid="259">
+          <div class="mx-label" vid="260">WED</div>
+          <div class="mx-dot-wrap" vid="261"><div class="mx-dot" vid="262"></div></div><div class="mx-dot-wrap" vid="263"><div class="mx-dot" vid="264"></div></div><div class="mx-dot-wrap" vid="265"><div class="mx-dot" vid="266"></div></div><div class="mx-dot-wrap" vid="267"><div class="mx-dot" vid="268"></div></div><div class="mx-dot-wrap" vid="269"><div class="mx-dot" vid="270"></div></div><div class="mx-dot-wrap" vid="271"><div class="mx-dot" vid="272"></div></div><div class="mx-dot-wrap" vid="273"><div class="mx-dot" vid="274"></div></div><div class="mx-dot-wrap" vid="275"><div class="mx-dot lvl-2" vid="276"></div></div><div class="mx-dot-wrap" vid="277"><div class="mx-dot lvl-4" vid="278"></div></div><div class="mx-dot-wrap" vid="279"><div class="mx-dot lvl-2" vid="280"></div></div><div class="mx-dot-wrap" vid="281"><div class="mx-dot lvl-1" vid="282"></div></div><div class="mx-dot-wrap" vid="283"><div class="mx-dot" vid="284"></div></div><div class="mx-dot-wrap" vid="285"><div class="mx-dot" vid="286"></div></div><div class="mx-dot-wrap" vid="287"><div class="mx-dot" vid="288"></div></div><div class="mx-dot-wrap" vid="289"><div class="mx-dot" vid="290"></div></div><div class="mx-dot-wrap" vid="291"><div class="mx-dot" vid="292"></div></div><div class="mx-dot-wrap" vid="293"><div class="mx-dot" vid="294"></div></div><div class="mx-dot-wrap" vid="295"><div class="mx-dot" vid="296"></div></div><div class="mx-dot-wrap" vid="297"><div class="mx-dot" vid="298"></div></div><div class="mx-dot-wrap" vid="299"><div class="mx-dot" vid="300"></div></div><div class="mx-dot-wrap" vid="301"><div class="mx-dot" vid="302"></div></div><div class="mx-dot-wrap" vid="303"><div class="mx-dot" vid="304"></div></div><div class="mx-dot-wrap" vid="305"><div class="mx-dot" vid="306"></div></div><div class="mx-dot-wrap" vid="307"><div class="mx-dot" vid="308"></div></div>
+        </div>
+        <div class="matrix-row" vid="309">
+          <div class="mx-label" vid="310">THU</div>
+          <div class="mx-dot-wrap" vid="311"><div class="mx-dot" vid="312"></div></div><div class="mx-dot-wrap" vid="313"><div class="mx-dot" vid="314"></div></div><div class="mx-dot-wrap" vid="315"><div class="mx-dot" vid="316"></div></div><div class="mx-dot-wrap" vid="317"><div class="mx-dot" vid="318"></div></div><div class="mx-dot-wrap" vid="319"><div class="mx-dot" vid="320"></div></div><div class="mx-dot-wrap" vid="321"><div class="mx-dot" vid="322"></div></div><div class="mx-dot-wrap" vid="323"><div class="mx-dot" vid="324"></div></div><div class="mx-dot-wrap" vid="325"><div class="mx-dot" vid="326"></div></div><div class="mx-dot-wrap" vid="327"><div class="mx-dot" vid="328"></div></div><div class="mx-dot-wrap" vid="329"><div class="mx-dot lvl-1" vid="330"></div></div><div class="mx-dot-wrap" vid="331"><div class="mx-dot lvl-5" vid="332"></div></div><div class="mx-dot-wrap" vid="333"><div class="mx-dot lvl-2" vid="334"></div></div><div class="mx-dot-wrap" vid="335"><div class="mx-dot lvl-1" vid="336"></div></div><div class="mx-dot-wrap" vid="337"><div class="mx-dot" vid="338"></div></div><div class="mx-dot-wrap" vid="339"><div class="mx-dot" vid="340"></div></div><div class="mx-dot-wrap" vid="341"><div class="mx-dot" vid="342"></div></div><div class="mx-dot-wrap" vid="343"><div class="mx-dot" vid="344"></div></div><div class="mx-dot-wrap" vid="345"><div class="mx-dot" vid="346"></div></div><div class="mx-dot-wrap" vid="347"><div class="mx-dot" vid="348"></div></div><div class="mx-dot-wrap" vid="349"><div class="mx-dot" vid="350"></div></div><div class="mx-dot-wrap" vid="351"><div class="mx-dot" vid="352"></div></div><div class="mx-dot-wrap" vid="353"><div class="mx-dot" vid="354"></div></div><div class="mx-dot-wrap" vid="355"><div class="mx-dot" vid="356"></div></div><div class="mx-dot-wrap" vid="357"><div class="mx-dot" vid="358"></div></div>
+        </div>
+         <div class="matrix-row" vid="359">
+          <div class="mx-label" vid="360">FRI</div>
+          <div class="mx-dot-wrap" vid="361"><div class="mx-dot" vid="362"></div></div><div class="mx-dot-wrap" vid="363"><div class="mx-dot" vid="364"></div></div><div class="mx-dot-wrap" vid="365"><div class="mx-dot" vid="366"></div></div><div class="mx-dot-wrap" vid="367"><div class="mx-dot" vid="368"></div></div><div class="mx-dot-wrap" vid="369"><div class="mx-dot" vid="370"></div></div><div class="mx-dot-wrap" vid="371"><div class="mx-dot" vid="372"></div></div><div class="mx-dot-wrap" vid="373"><div class="mx-dot" vid="374"></div></div><div class="mx-dot-wrap" vid="375"><div class="mx-dot" vid="376"></div></div><div class="mx-dot-wrap" vid="377"><div class="mx-dot" vid="378"></div></div><div class="mx-dot-wrap" vid="379"><div class="mx-dot" vid="380"></div></div><div class="mx-dot-wrap" vid="381"><div class="mx-dot" vid="382"></div></div><div class="mx-dot-wrap" vid="383"><div class="mx-dot" vid="384"></div></div><div class="mx-dot-wrap" vid="385"><div class="mx-dot" vid="386"></div></div><div class="mx-dot-wrap" vid="387"><div class="mx-dot lvl-1" vid="388"></div></div><div class="mx-dot-wrap" vid="389"><div class="mx-dot lvl-3" vid="390"></div></div><div class="mx-dot-wrap" vid="391"><div class="mx-dot lvl-4" vid="392"></div></div><div class="mx-dot-wrap" vid="393"><div class="mx-dot lvl-2" vid="394"></div></div><div class="mx-dot-wrap" vid="395"><div class="mx-dot lvl-1" vid="396"></div></div><div class="mx-dot-wrap" vid="397"><div class="mx-dot" vid="398"></div></div><div class="mx-dot-wrap" vid="399"><div class="mx-dot" vid="400"></div></div><div class="mx-dot-wrap" vid="401"><div class="mx-dot" vid="402"></div></div><div class="mx-dot-wrap" vid="403"><div class="mx-dot" vid="404"></div></div><div class="mx-dot-wrap" vid="405"><div class="mx-dot" vid="406"></div></div><div class="mx-dot-wrap" vid="407"><div class="mx-dot" vid="408"></div></div>
+        </div>
+
+        
+        <div class="matrix-axis" vid="409">
+          <div vid="410"></div> 
+          <div class="axis-label" vid="411">0</div>
+          <div class="axis-label" vid="412">1</div>
+          <div class="axis-label" vid="413">2</div>
+          <div class="axis-label" vid="414">3</div>
+          <div class="axis-label" vid="415">4</div>
+          <div class="axis-label" vid="416">5</div>
+          <div class="axis-label" vid="417">6</div>
+          <div class="axis-label" vid="418">7</div>
+          <div class="axis-label" vid="419">8</div>
+          <div class="axis-label" vid="420">9</div>
+          <div class="axis-label" vid="421">10</div>
+          <div class="axis-label" vid="422">11</div>
+          <div class="axis-label" vid="423">12</div>
+          <div class="axis-label" vid="424">13</div>
+          <div class="axis-label" vid="425">14</div>
+          <div class="axis-label" vid="426">15</div>
+          <div class="axis-label" vid="427">16</div>
+          <div class="axis-label" vid="428">17</div>
+          <div class="axis-label" vid="429">18</div>
+          <div class="axis-label" vid="430">19</div>
+          <div class="axis-label" vid="431">20</div>
+          <div class="axis-label" vid="432">21</div>
+          <div class="axis-label" vid="433">22</div>
+          <div class="axis-label" vid="434">23</div>
+        </div>
+      </div>
+    </article>
+
+    
+    <article class="card card-mini" vid="435">
+      <div class="telemetry-grid" vid="436">
+        
+        
+        <div class="widget" vid="437">
+          <div class="w-top" vid="438">
+            <div class="w-data-col" vid="439">
+              <span class="w-val" vid="440">36°34'42"N</span>
+              <span class="w-lbl" vid="441">LATITUDE</span>
+            </div>
+            <div class="w-data-col" style="text-align: right;" vid="442">
+              <span class="w-val" vid="443">118°17'32"W</span>
+              <span class="w-lbl" vid="444">LONGITUDE</span>
+            </div>
+          </div>
+          <div class="w-visual" vid="445">
+            <div class="w-compass" vid="446"><div class="dot" vid="447"></div></div>
+          </div>
+        </div>
+
+        
+        <div class="widget" vid="448">
+          <div class="w-top" vid="449">
+            <div class="w-data-col" vid="450">
+              <span class="w-val" vid="451">118 <span style="font-size: 10px; color: var(--text-secondary)" vid="452">BPM</span></span>
+              <span class="w-lbl" vid="453">SIGNAL RATE</span>
+            </div>
+            <span class="w-pill red" vid="454">HIGH</span>
+          </div>
+          <div class="w-visual" vid="455">
+            <svg class="w-chart-line" viewBox="0 0 100 40" preserveAspectRatio="none" vid="456">
+              <defs vid="457">
+                <linearGradient id="red-fade" x1="0" y1="0" x2="0" y2="1" vid="458">
+                  <stop offset="0%" stop-color="rgba(255, 55, 95, 0.4)" vid="459"></stop>
+                  <stop offset="100%" stop-color="rgba(255, 55, 95, 0)" vid="460"></stop>
+                </linearGradient>
+              </defs>
+              <path d="M0,35 L10,32 L20,38 L25,15 L35,36 L45,30 L50,10 L60,32 L70,25 L80,35 L90,15 L100,25 L100,40 L0,40 Z" fill="url(#red-fade)" vid="461"></path>
+              <path d="M0,35 L10,32 L20,38 L25,15 L35,36 L45,30 L50,10 L60,32 L70,25 L80,35 L90,15 L100,25" fill="none" stroke="var(--c-magenta)" stroke-width="1.5" stroke-linejoin="round" vid="462"></path>
+            </svg>
+          </div>
+        </div>
+
+        
+        <div class="widget" vid="463">
+          <div class="w-top" vid="464">
+            <div class="w-data-col" vid="465">
+              <span class="w-val" vid="466">07:52 PM</span>
+              <span class="w-lbl" vid="467">LOCAL TIME</span>
+            </div>
+            <span class="w-pill" vid="468">PEAK HRS</span>
+          </div>
+          <div class="w-visual" style="flex-direction: column; justify-content: flex-end;" vid="469">
+            <div class="w-bar-split" vid="470">
+              <div class="left" vid="471"></div>
+              <div class="right" vid="472"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; width: 100%; font-size: 9px; font-family: var(--font-mono); color: var(--text-tertiary);" vid="473">
+              <span vid="474">05:33 AM</span>
+              <span vid="475">08:40 PM</span>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="widget" vid="476">
+          <div class="w-top" vid="477">
+            <div class="w-data-col" vid="478">
+              <span class="w-val" vid="479">0.4 <span style="font-size: 10px; color: var(--text-secondary)" vid="480">MBPS</span></span>
+              <span class="w-lbl" vid="481">IN <span style="color: var(--c-purple)" vid="482">↑</span></span>
+            </div>
+             <div class="w-data-col" style="text-align: right;" vid="483">
+              <span class="w-val" vid="484">0.2 <span style="font-size: 10px; color: var(--text-secondary)" vid="485">MBPS</span></span>
+              <span class="w-lbl" vid="486">OUT <span style="color: var(--text-tertiary)" vid="487">↓</span></span>
+            </div>
+          </div>
+          <div class="w-visual" vid="488">
+            <div class="w-hist" vid="489">
+              <div class="bar" style="height: 20%" vid="490"></div>
+              <div class="bar active" style="height: 40%" vid="491"></div>
+              <div class="bar" style="height: 30%" vid="492"></div>
+              <div class="bar" style="height: 10%" vid="493"></div>
+              <div class="bar active" style="height: 60%" vid="494"></div>
+              <div class="bar" style="height: 80%" vid="495"></div>
+              <div class="bar active" style="height: 50%" vid="496"></div>
+              <div class="bar" style="height: 40%" vid="497"></div>
+              <div class="bar" style="height: 20%" vid="498"></div>
+              <div class="bar active" style="height: 70%" vid="499"></div>
+              <div class="bar" style="height: 90%" vid="500"></div>
+              <div class="bar" style="height: 30%" vid="501"></div>
+              <div class="bar active" style="height: 50%" vid="502"></div>
+              <div class="bar" style="height: 20%" vid="503"></div>
+              <div class="bar" style="height: 10%" vid="504"></div>
+              <div class="bar active" style="height: 40%" vid="505"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </article>
+
+  </main>
+
+</body></html>

@@ -1,0 +1,449 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">Psychology Test - Live Global View</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&amp;display=swap" rel="stylesheet" vid="7">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" vid="8"></script>
+    <style vid="9">
+        :root {
+            --c-red: #FF3B30; 
+            --c-red-dim: rgba(255, 59, 48, 0.4);
+            --c-bg: #FFFFFF;
+            --c-text-main: #111111;
+            --c-text-muted: #8E8E93;
+            --c-ui-bg: rgba(255, 255, 255, 0.9);
+            --font-main: 'Noto Sans JP', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            background-color: var(--c-bg);
+            font-family: var(--font-main);
+            color: var(--c-text-main);
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        
+        #webgl-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            
+            mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+        }
+
+        
+        #ui-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none; 
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        
+        header {
+            padding: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            pointer-events: auto;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--c-red);
+            border-radius: 50%;
+        }
+
+        .menu-btn {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            width: 24px;
+            cursor: pointer;
+        }
+        .menu-line {
+            width: 100%;
+            height: 1px;
+            background-color: var(--c-text-main);
+        }
+
+        
+        .vertical-status {
+            position: absolute;
+            right: 24px;
+            top: 120px;
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+            font-size: 11px;
+            color: var(--c-text-muted);
+            letter-spacing: 0.2em;
+            line-height: 1.8;
+            height: 200px; 
+            pointer-events: none;
+        }
+
+        
+        .bottom-panel {
+            padding: 32px 24px 48px 24px;
+            pointer-events: auto;
+            background: linear-gradient(to top, #ffffff 80%, rgba(255,255,255,0));
+        }
+
+        .live-counter {
+            font-family: 'Courier New', monospace; 
+            font-size: 12px;
+            color: var(--c-red);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pulse-indicator {
+            width: 6px;
+            height: 6px;
+            background-color: var(--c-red);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.8); opacity: 1; }
+            50% { transform: scale(1.5); opacity: 0.5; }
+            100% { transform: scale(0.8); opacity: 1; }
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 300; 
+            line-height: 1.1;
+            margin-bottom: 12px;
+            letter-spacing: -0.02em;
+        }
+
+        .subhead {
+            font-size: 14px;
+            color: var(--c-text-muted);
+            margin-bottom: 32px;
+            line-height: 1.6;
+            max-width: 80%;
+        }
+
+        .cta-btn {
+            background-color: transparent;
+            color: var(--c-red);
+            border: 1px solid var(--c-red);
+            padding: 16px 32px;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-btn:hover {
+            background-color: var(--c-red);
+            color: white;
+        }
+
+        .cta-btn::after {
+            content: "→";
+            font-size: 16px;
+            transition: transform 0.3s ease;
+        }
+        
+        .cta-btn:hover::after {
+            transform: translateX(4px);
+        }
+
+        
+        
+
+    </style>
+</head>
+<body vid="10">
+
+    <div id="webgl-container" vid="11"></div>
+
+    <div id="ui-layer" vid="12">
+        <header vid="13">
+            <div class="logo" vid="14">
+                <div class="logo-dot" vid="15"></div>
+                PSYCHE.AI
+            </div>
+            <div class="menu-btn" vid="16">
+                <div class="menu-line" vid="17"></div>
+                <div class="menu-line" style="width: 18px; margin-left: auto;" vid="18"></div>
+            </div>
+        </header>
+
+        
+        <div class="vertical-status" vid="19">
+            現在の活動
+            <br vid="20">
+            <span style="opacity: 0.5" vid="21">——————</span>
+            <br vid="22">
+            リアルタイム
+        </div>
+
+        <div class="bottom-panel" vid="23">
+            <div class="live-counter" vid="24">
+                <div class="pulse-indicator" vid="25"></div>
+                <span id="counter" vid="26">8,402</span> PARTICIPANTS ACTIVE
+            </div>
+            <h1 vid="27">心理測驗</h1>
+            <div class="subhead" vid="28">
+                Discover the hidden architecture of your personality through our global real-time assessment network.
+            </div>
+            <button class="cta-btn" vid="29">
+                BEGIN ASSESSMENT
+            </button>
+        </div>
+    </div>
+
+    <script vid="30">
+        
+        const container = document.getElementById('webgl-container');
+        
+        
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0xffffff, 0.08); 
+
+        
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.z = 5.5;
+        camera.position.y = 0.5;
+
+        
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
+
+        
+        const globeGroup = new THREE.Group();
+        scene.add(globeGroup);
+
+        
+        const GLOBE_RADIUS = 1.8;
+        const RED_COLOR = 0xFF3B30;
+
+        
+        function createDashedCircle(radius, segments, isVertical = false) {
+            const geometry = new THREE.BufferGeometry();
+            const vertices = [];
+            
+            for (let i = 0; i <= segments; i++) {
+                const theta = (i / segments) * Math.PI * 2;
+                const x = radius * Math.cos(theta);
+                const z = radius * Math.sin(theta);
+                vertices.push(x, 0, z); 
+            }
+            
+            geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+            
+            const material = new THREE.LineDashedMaterial({
+                color: RED_COLOR,
+                dashSize: 0.05,
+                gapSize: 0.05,
+                linewidth: 1, 
+                opacity: 0.6,
+                transparent: true
+            });
+
+            const line = new THREE.Line(geometry, material);
+            line.computeLineDistances(); 
+            
+            if (isVertical) {
+                line.rotation.x = Math.PI / 2;
+                line.rotation.z = Math.PI / 2;
+            }
+            
+            return line;
+        }
+
+        
+        const latCount = 8;
+        for (let i = 1; i < latCount; i++) {
+            
+            
+            
+            const phi = (i / latCount) * Math.PI; 
+            const y = GLOBE_RADIUS * Math.cos(phi);
+            const r_slice = GLOBE_RADIUS * Math.sin(phi);
+            
+            const circle = createDashedCircle(r_slice, 64);
+            circle.position.y = y;
+            globeGroup.add(circle);
+        }
+
+        
+        const equator = createDashedCircle(GLOBE_RADIUS, 64);
+        globeGroup.add(equator);
+
+        
+        const longCount = 8;
+        for (let i = 0; i < longCount; i++) {
+            const circle = createDashedCircle(GLOBE_RADIUS, 64, true);
+            circle.rotation.y = (i / longCount) * Math.PI;
+            globeGroup.add(circle);
+        }
+
+
+        
+        
+        const pulsesGroup = new THREE.Group();
+        globeGroup.add(pulsesGroup);
+
+        const pulseCount = 40;
+        const pulses = [];
+
+        
+        const lineGeo = new THREE.BufferGeometry().setFromPoints([
+            new THREE.Vector3(0, 0, 0),
+            new THREE.Vector3(0, 1, 0)
+        ]);
+        const lineMat = new THREE.LineBasicMaterial({ 
+            color: RED_COLOR, 
+            transparent: true, 
+            opacity: 0.8 
+        });
+
+        
+        const dotGeo = new THREE.CircleGeometry(0.02, 8);
+        const dotMat = new THREE.MeshBasicMaterial({ color: RED_COLOR });
+
+        for (let i = 0; i < pulseCount; i++) {
+            
+            const phi = Math.acos( -1 + ( 2 * i ) / pulseCount );
+            const theta = Math.sqrt( pulseCount * Math.PI ) * phi;
+            
+            const x = GLOBE_RADIUS * Math.cos(theta) * Math.sin(phi);
+            const y = GLOBE_RADIUS * Math.sin(theta) * Math.sin(phi);
+            const z = GLOBE_RADIUS * Math.cos(phi);
+
+            const position = new THREE.Vector3(x, y, z);
+            
+            
+            const markerGroup = new THREE.Group();
+            markerGroup.position.copy(position);
+            markerGroup.lookAt(new THREE.Vector3(0,0,0)); 
+            
+            
+            const dot = new THREE.Mesh(dotGeo, dotMat);
+            
+            dot.rotation.x = Math.PI / 2;
+            markerGroup.add(dot);
+
+            
+            
+            
+            
+            
+            const line = new THREE.Line(lineGeo, lineMat);
+            line.rotation.x = Math.PI / 2; 
+            
+            line.scale.set(1, 0, 1); 
+            markerGroup.add(line);
+
+            pulsesGroup.add(markerGroup);
+
+            pulses.push({
+                line: line,
+                maxHeight: 0.2 + Math.random() * 0.8, 
+                speed: 0.02 + Math.random() * 0.03,
+                phase: Math.random() * Math.PI * 2,
+                baseOpacity: 0.3 + Math.random() * 0.7
+            });
+        }
+
+
+        
+        
+        let time = 0;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            time += 0.01;
+
+            
+            globeGroup.rotation.y += 0.0015;
+            globeGroup.rotation.x = Math.sin(time * 0.2) * 0.1; 
+
+            
+            pulses.forEach(p => {
+                
+                const val = Math.sin(time * 3 + p.phase);
+                
+                const norm = (val + 1) / 2;
+                
+                
+                
+                const currentHeight = p.maxHeight * norm;
+                p.line.scale.set(1, Math.max(0.01, currentHeight), 1);
+                
+                
+                
+            });
+
+            
+            if (Math.random() > 0.95) {
+                const counter = document.getElementById('counter');
+                let val = parseInt(counter.innerText.replace(',', ''));
+                val += Math.floor(Math.random() * 3) - 1; 
+                counter.innerText = val.toLocaleString();
+            }
+
+            renderer.render(scene, camera);
+        }
+
+        animate();
+
+        
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+    </script>
+
+</body></html>

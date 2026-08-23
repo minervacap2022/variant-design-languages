@@ -1,0 +1,125 @@
+<html vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #3c3330;
+            color: #f5f3e8;
+        }
+        .card {
+            background-color: #f5f3e8;
+            color: #3c3330;
+        }
+        .pill-button {
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 9999px;
+            transition: all 0.2s;
+        }
+        .pill-button:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+    </style>
+
+  <style type="text/css">
+/*! tailwindcss v4.1.11 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-border-style:solid;--tw-leading:initial;--tw-font-weight:initial;--tw-tracking:initial}}}@layer theme{:root,:host{--font-sans:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--spacing:.25rem;--container-md:28rem;--text-xs:.75rem;--text-xs--line-height:calc(1/.75);--text-sm:.875rem;--text-sm--line-height:calc(1.25/.875);--text-2xl:1.5rem;--text-2xl--line-height:calc(2/1.5);--font-weight-light:300;--font-weight-medium:500;--tracking-wide:.025em;--leading-snug:1.375;--leading-relaxed:1.625;--default-transition-duration:.15s;--default-transition-timing-function:cubic-bezier(.4,0,.2,1);--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring{outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab,currentcolor 50%,transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.mx-auto{margin-inline:auto}.mt-4{margin-top:calc(var(--spacing)*4)}.mt-auto{margin-top:auto}.mb-3{margin-bottom:calc(var(--spacing)*3)}.mb-6{margin-bottom:calc(var(--spacing)*6)}.mb-8{margin-bottom:calc(var(--spacing)*8)}.mb-auto{margin-bottom:auto}.flex{display:flex}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-1\/2{width:50%}.w-full{width:100%}.max-w-md{max-width:var(--container-md)}.flex-1{flex:1}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-between{justify-content:space-between}.justify-end{justify-content:flex-end}.gap-2{gap:calc(var(--spacing)*2)}.gap-4{gap:calc(var(--spacing)*4)}.rounded-none{border-radius:0}.border{border-style:var(--tw-border-style);border-width:1px}.bg-\[\#3c3330\]{background-color:#3c3330}.object-cover{object-fit:cover}.p-4{padding:calc(var(--spacing)*4)}.p-6{padding:calc(var(--spacing)*6)}.px-5{padding-inline:calc(var(--spacing)*5)}.py-2{padding-block:calc(var(--spacing)*2)}.text-2xl{font-size:var(--text-2xl);line-height:var(--tw-leading,var(--text-2xl--line-height))}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.text-xs{font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height))}.leading-relaxed{--tw-leading:var(--leading-relaxed);line-height:var(--leading-relaxed)}.leading-snug{--tw-leading:var(--leading-snug);line-height:var(--leading-snug)}.font-light{--tw-font-weight:var(--font-weight-light);font-weight:var(--font-weight-light)}.font-medium{--tw-font-weight:var(--font-weight-medium);font-weight:var(--font-weight-medium)}.tracking-wide{--tw-tracking:var(--tracking-wide);letter-spacing:var(--tracking-wide)}.uppercase{text-transform:uppercase}.opacity-70{opacity:.7}.opacity-80{opacity:.8}.opacity-90{opacity:.9}.transition{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,opacity,box-shadow,transform,translate,scale,rotate,filter,-webkit-backdrop-filter,backdrop-filter,display,visibility,content-visibility,overlay,pointer-events;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}@media (min-width:48rem){.md\:w-1\/2{width:50%}.md\:flex-row{flex-direction:row}}}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}
+  </style></head>
+<body class="min-h-screen" vid="9">
+    <div class="max-w-md mx-auto bg-[#3c3330] min-h-screen flex flex-col" vid="10">
+        <!-- Header -->
+        <header class="p-6 flex justify-between items-center" vid="11">
+            <div class="text-sm font-medium tracking-wide uppercase" vid="12">Wanderlust</div>
+            <div class="flex items-center gap-4" vid="13">
+                <button class="text-sm uppercase" vid="14">Menu</button>
+                <button class="text-sm uppercase" vid="15">EN</button>
+            </div>
+        </header>
+
+        <!-- Main Content Split -->
+        <div class="flex flex-col md:flex-row flex-1" vid="16">
+            <!-- Left Column -->
+            <div class="p-6 md:w-1/2" vid="17">
+                <div class="uppercase text-xs tracking-wide opacity-80 mb-3" vid="18">(Destinations)</div>
+                
+                <h1 class="text-2xl font-light leading-snug mb-6" vid="19">
+                    Discover breathtaking locations across the globe with our curated travel experiences. We help you explore more than 50 countries every year.
+                </h1>
+                
+                <p class="text-sm leading-relaxed opacity-90 mb-8" vid="20">
+                    We specialize in creating personalized travel itineraries, accommodation bookings, local experiences, transportation arrangements, dining recommendations and assistance in finding local guides.
+                </p>
+
+                <div class="mt-auto" vid="21">
+                    <p class="text-sm leading-relaxed opacity-90 mb-6" vid="22">
+                        Our travel experts craft journeys that blend adventure, culture, relaxation, and authentic local experiences tailored to your preferences and travel style.
+                    </p>
+
+                    <div class="flex flex-wrap gap-2 mt-4" vid="23">
+                        <button class="pill-button px-5 py-2 text-sm" vid="24">Beach</button>
+                        <button class="pill-button px-5 py-2 text-sm" vid="25">Mountain</button>
+                        <button class="pill-button px-5 py-2 text-sm" vid="26">City</button>
+                        <button class="pill-button px-5 py-2 text-sm" vid="27">Adventure</button>
+                        <button class="pill-button px-5 py-2 text-sm" vid="28">Cultural</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="md:w-1/2 flex flex-col gap-4 p-4" vid="29">
+                <!-- Destination Card 1 -->
+                <div class="card rounded-none flex" vid="30">
+                    <div class="w-1/2" vid="31">
+                        <img src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Kyoto" class="h-full w-full object-cover" vid="32">
+                    </div>
+                    <div class="w-1/2 p-4 flex flex-col" vid="33">
+                        <h3 class="font-medium" vid="34">Kyoto in Spring</h3>
+                        <div class="text-xs uppercase opacity-70 mb-auto" vid="35">(CULTURAL AND HISTORICAL TOUR)</div>
+                        <div class="flex justify-end mt-4" vid="36">
+                            <a href="#" class="text-xs uppercase flex items-center" vid="37">
+                                Full Itinerary →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Destination Card 2 -->
+                <div class="card rounded-none flex" vid="38">
+                    <div class="w-1/2" vid="39">
+                        <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Amalfi Coast" class="h-full w-full object-cover" vid="40">
+                    </div>
+                    <div class="w-1/2 p-4 flex flex-col" vid="41">
+                        <h3 class="font-medium" vid="42">Amalfi Coast</h3>
+                        <div class="text-xs uppercase opacity-70 mb-auto" vid="43">(COASTAL AND CULINARY EXPERIENCE)</div>
+                        <div class="flex justify-end mt-4" vid="44">
+                            <a href="#" class="text-xs uppercase flex items-center" vid="45">
+                                Full Itinerary →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Destination Card 3 -->
+                <div class="card rounded-none flex" vid="46">
+                    <div class="w-1/2" vid="47">
+                        <img src="https://images.unsplash.com/photo-1531572753322-ad063cecc140?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Swiss Alps" class="h-full w-full object-cover" vid="48">
+                    </div>
+                    <div class="w-1/2 p-4 flex flex-col" vid="49">
+                        <h3 class="font-medium" vid="50">Swiss Alps</h3>
+                        <div class="text-xs uppercase opacity-70 mb-auto" vid="51">(MOUNTAIN ADVENTURE)</div>
+                        <div class="flex justify-end mt-4" vid="52">
+                            <a href="#" class="text-xs uppercase flex items-center" vid="53">
+                                Full Itinerary →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body></html>

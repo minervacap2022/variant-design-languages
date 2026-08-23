@@ -1,0 +1,360 @@
+<html lang="en" vid="0"><head vid="1">
+  <meta charset="utf-8" vid="2">
+  <meta name="viewport" content="width=device-width, initial-scale=1" vid="3">
+  <title vid="4">Poster-driven SaaS Landing</title>
+  
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" vid="6">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="7">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet" vid="8">
+  <style vid="9">
+    
+    :root{
+      
+      --color-bg:#141416; 
+      --color-ink:#EAEAF0;
+      --color-accent:#B58AF6; 
+      --color-muted:#5A5A64;
+      --color-rule:#2A2A30;
+      --color-wash:#1B1B1F;
+
+      
+      --radius-clip:2px;
+
+      
+      --shadow-bloom:0 0 60px 0 rgba(181,138,246,0.18);
+
+      
+      --blur-soft:2px;
+      --grain-alpha:0.08;
+
+      
+      --font-display:'Bebas Neue', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, sans-serif; 
+      --font-sans:'Inter', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+      
+      --size-h1: clamp(64px, 9vw, 120px); 
+      --lh-h1: 0.9;
+      --track-h1:-0.01em; 
+
+      --size-h2: 28px; --lh-h2:1.1; --track-h2:0.02em;
+      --size-body:15px; --lh-body:1.5; --track-body:0.01em;
+      --size-micro:11px; --lh-micro:1.2; --track-micro:0.18em;
+
+      
+      --u:12px; 
+      --gut:6vw; 
+    }
+
+    
+    .bg-noise::before{
+      
+      content:"";
+      position:absolute; inset:0;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="0 0 140 140"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(%23n)" opacity="0.08"/></svg>');
+      mix-blend-mode:soft-light;
+      opacity:var(--grain-alpha);
+      pointer-events:none;
+    }
+    .rule-top{ box-shadow: inset 0 1px 0 0 var(--color-rule); }
+    .rule-bot{ box-shadow: inset 0 -1px 0 0 var(--color-rule); }
+
+    .reg-marks::after, .reg-marks::before{
+      
+      content:"";
+      position:absolute; width:22px; height:22px; border:1px solid var(--color-rule); border-radius:999px; opacity:0.6;
+      top: calc(var(--u) * 1); left: calc(var(--u) * 1);
+      pointer-events:none;
+    }
+    .reg-marks::after{ right: calc(var(--u) * 1); left:auto; }
+
+    .cta-outline{
+      border:1px solid var(--color-accent);
+      border-radius: var(--radius-clip);
+      color: var(--color-ink);
+      letter-spacing: var(--track-micro);
+      text-transform: uppercase;
+      font-size: 12px;
+      padding: 10px 14px;
+      transition: background-color .2s ease, color .2s ease;
+    }
+    .cta-outline:hover{ background: var(--color-accent); color:#120F18; }
+
+    .wave-mask{
+      
+      mask: radial-gradient(120% 120% at 70% 40%, rgba(0,0,0,1) 45%, rgba(0,0,0,0) 88%);
+    }
+    .glow{
+      box-shadow: var(--shadow-bloom);
+    }
+
+    
+    .display{
+      font-family: var(--font-display);
+      font-size: var(--size-h1);
+      line-height: var(--lh-h1);
+      letter-spacing: var(--track-h1);
+      text-transform: uppercase;
+    }
+    .micro{
+      font-family: var(--font-sans);
+      font-size: var(--size-micro);
+      line-height: var(--lh-micro);
+      letter-spacing: var(--track-micro);
+      text-transform: uppercase;
+      color: var(--color-muted);
+    }
+    .body{
+      font-family: var(--font-sans);
+      font-size: var(--size-body);
+      line-height: var(--lh-body);
+      letter-spacing: var(--track-body);
+      color: var(--color-ink);
+    }
+
+    
+    @media (max-width: 960px){
+      :root{ --size-h1: clamp(48px, 12vw, 84px); --gut:5vw; }
+    }
+  </style>
+
+  <style type="text/css">
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{border:0 solid #e5e7eb;box-sizing:border-box}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-tap-highlight-color:transparent}body{line-height:inherit;margin:0}hr{border-top-width:1px;color:inherit;height:0}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-size:1em;font-variation-settings:normal}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-collapse:collapse;border-color:inherit;text-indent:0}button,input,optgroup,select,textarea{color:inherit;font-family:inherit;font-feature-settings:inherit;font-size:100%;font-variation-settings:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{color:#9ca3af;opacity:1}input::placeholder,textarea::placeholder{color:#9ca3af;opacity:1}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{height:auto;max-width:100%}[hidden]:where(:not([hidden=until-found])){display:none}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.inset-\[10px\]{inset:10px}.bottom-\[10\%\]{bottom:10%}.left-0{left:0}.left-1\/2{left:50%}.right-\[6\%\]{right:6%}.top-0{top:0}.top-1\/2{top:50%}.col-span-4{grid-column:span 4/span 4}.col-span-5{grid-column:span 5/span 5}.col-span-6{grid-column:span 6/span 6}.col-span-7{grid-column:span 7/span 7}.col-span-8{grid-column:span 8/span 8}.mx-\[var\(--gut\)\]{margin-left:var(--gut);margin-right:var(--gut)}.mb-\[calc\(var\(--u\)\*1\)\]{margin-bottom:calc(var(--u)*1)}.mb-\[calc\(var\(--u\)\*1\.5\)\]{margin-bottom:calc(var(--u)*1.5)}.mt-\[calc\(var\(--u\)\*1\.5\)\]{margin-top:calc(var(--u)*1.5)}.mt-\[calc\(var\(--u\)\*2\)\]{margin-top:calc(var(--u)*2)}.mt-\[calc\(var\(--u\)\*3\)\]{margin-top:calc(var(--u)*3)}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.aspect-\[4\/3\]{aspect-ratio:4/3}.h-\[48vh\]{height:48vh}.h-auto{height:auto}.h-full{height:100%}.h-px{height:1px}.min-h-\[380px\]{min-height:380px}.w-\[46\%\]{width:46%}.w-full{width:100%}.w-px{width:1px}.max-w-\[40ch\]{max-width:40ch}.max-w-\[46ch\]{max-width:46ch}.max-w-\[58ch\]{max-width:58ch}.max-w-\[60ch\]{max-width:60ch}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-between{justify-content:space-between}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-\[calc\(var\(--u\)\*1\.5\)\]{gap:calc(var(--u)*1.5)}.gap-\[calc\(var\(--u\)\*2\)\]{gap:calc(var(--u)*2)}.overflow-hidden{overflow:hidden}.overflow-x-hidden{overflow-x:hidden}.whitespace-nowrap{white-space:nowrap}.rounded-\[var\(--radius-clip\)\]{border-radius:var(--radius-clip)}.border{border-width:1px}.border-\[var\(--color-rule\)\]{border-color:var(--color-rule)}.bg-\[var\(--color-bg\)\]{background-color:var(--color-bg)}.bg-\[var\(--color-rule\)\]{background-color:var(--color-rule)}.object-cover{-o-object-fit:cover;object-fit:cover}.px-\[var\(--gut\)\]{padding-left:var(--gut);padding-right:var(--gut)}.py-\[calc\(var\(--u\)\*2\)\]{padding-bottom:calc(var(--u)*2);padding-top:calc(var(--u)*2)}.py-\[calc\(var\(--u\)\*3\)\]{padding-bottom:calc(var(--u)*3);padding-top:calc(var(--u)*3)}.py-\[calc\(var\(--u\)\*6\)\]{padding-bottom:calc(var(--u)*6);padding-top:calc(var(--u)*6)}.py-\[calc\(var\(--u\)\*7\)\]{padding-bottom:calc(var(--u)*7);padding-top:calc(var(--u)*7)}.py-\[calc\(var\(--u\)\*8\)\]{padding-bottom:calc(var(--u)*8);padding-top:calc(var(--u)*8)}.pr-\[var\(--gut\)\]{padding-right:var(--gut)}.text-\[clamp\(40px\2c 5vw\2c 68px\)\]{font-size:clamp(40px,5vw,68px)}.text-\[min\(10vw\2c 96px\)\]{font-size:min(10vw,96px)}.font-\[var\(--font-sans\)\]{font-weight:var(--font-sans)}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-\[0\.95\]{line-height:.95}.leading-\[var\(--lh-h1\)\]{line-height:var(--lh-h1)}.leading-none{line-height:1}.tracking-\[var\(--track-h2\)\]{letter-spacing:var(--track-h2)}.tracking-\[var\(--track-micro\)\]{letter-spacing:var(--track-micro)}.text-\[var\(--color-accent\)\]{color:var(--color-accent)}.text-\[var\(--color-ink\)\]{color:var(--color-ink)}.text-\[var\(--color-muted\)\]{color:var(--color-muted)}.text-\[var\(--size-h2\)\]{color:var(--size-h2)}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-70{opacity:.7}.grayscale{--tw-grayscale:grayscale(100%)}.filter,.grayscale{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-duration:.15s;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1)}.hover\:text-\[var\(--color-accent\)\]:hover{color:var(--color-accent)}.hover\:text-\[var\(--color-ink\)\]:hover{color:var(--color-ink)}* {
+      -ms-overflow-style: none !important;
+      scrollbar-width: none !important;
+    }
+    
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+  </style></head>
+<body class="bg-[var(--color-bg)] text-[var(--color-ink)] antialiased overflow-x-hidden" vid="10">
+  
+  <header class="relative rule-bot reg-marks" vid="11">
+    
+    <div class="mx-[var(--gut)] flex items-center justify-between py-[calc(var(--u)*2)]" vid="12">
+      <div class="micro tracking-[var(--track-micro)]" vid="13">LABEL · PRODUCT</div> 
+      <nav class="flex items-center gap-6" vid="14">
+        <a class="micro hover:text-[var(--color-ink)]" href="#" vid="15">Overview</a>
+        <a class="micro hover:text-[var(--color-ink)]" href="#" vid="16">Specs</a>
+        <a class="micro hover:text-[var(--color-ink)]" href="#" vid="17">Docs</a>
+        <a class="cta-outline" href="#" vid="18">Start Free</a> 
+      </nav>
+    </div>
+  </header>
+
+  
+  <section class="relative rule-top rule-bot overflow-hidden bg-noise" vid="19">
+    
+    <div class="mx-[var(--gut)] grid grid-cols-12 gap-[calc(var(--u)*2)] items-center py-[calc(var(--u)*8)]" vid="20">
+      <div class="col-span-6" vid="21">
+        
+        <h1 class="display text-[var(--color-accent)] leading-[var(--lh-h1)]" vid="22">
+          ISOLATE THE SIGNAL
+        </h1>
+        
+        <p class="body mt-[calc(var(--u)*2)] max-w-[46ch] text-[var(--color-ink)]" vid="23">
+          A focused analytics platform that filters noise out of product telemetry, so teams can ship with certainty, not guesswork.
+        </p>
+        
+        <div class="micro mt-[calc(var(--u)*2)]" vid="24">Release · vNext · desktop web</div>
+        
+        <div class="mt-[calc(var(--u)*3)] flex items-center gap-[calc(var(--u)*1.5)]" vid="25">
+          <a class="cta-outline" href="#" vid="26">Try it now</a>
+          <a class="micro hover:text-[var(--color-accent)]" href="#" vid="27">See the graph</a>
+        </div>
+      </div>
+
+      <div class="col-span-6 relative" vid="28">
+        
+        <div class="relative h-[48vh] min-h-[380px] glow" vid="29">
+          <svg class="absolute inset-0 w-full h-full wave-mask" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" vid="30">
+            
+            <defs vid="31">
+              <linearGradient id="lav" x1="0" y1="0" x2="1" y2="0" vid="32">
+                <stop offset="0%" stop-color="#B58AF6" vid="33"></stop>
+                <stop offset="100%" stop-color="#7D5ECF" vid="34"></stop>
+              </linearGradient>
+              <filter id="soft" vid="35">
+                <feGaussianBlur stdDeviation="1.2" vid="36"></feGaussianBlur>
+              </filter>
+            </defs>
+            <rect width="100%" height="100%" fill="#0F0F12" vid="37"></rect>
+            <g stroke="url(#lav)" stroke-width="1" fill="none" opacity="0.85" vid="38">
+              
+              <g transform="translate(-80,0)" vid="39">
+                
+                <script type="text/plain" vid="40">rings</script>
+                
+                
+                <path d="M0,300 Q200,120 400,300 T800,300" vid="41"></path>
+                <path d="M-20,300 Q180,110 380,300 T780,300" vid="42"></path>
+                <path d="M-40,300 Q160,100 360,300 T760,300" vid="43"></path>
+                <path d="M-60,300 Q140,90 340,300 T740,300" vid="44"></path>
+                <path d="M-80,300 Q120,80 320,300 T720,300" vid="45"></path>
+                <path d="M-100,300 Q100,70 300,300 T700,300" vid="46"></path>
+                <path d="M-120,300 Q80,60 280,300 T680,300" vid="47"></path>
+                <path d="M-140,300 Q60,50 260,300 T660,300" vid="48"></path>
+                <path d="M-160,300 Q40,40 240,300 T640,300" vid="49"></path>
+                <path d="M-180,300 Q20,30 220,300 T620,300" vid="50"></path>
+                <path d="M-200,300 Q0,20 200,300 T600,300" vid="51"></path>
+                <path d="M-220,300 Q-20,10 180,300 T580,300" vid="52"></path>
+                <path d="M-240,300 Q-40,0 160,300 T560,300" vid="53"></path>
+                <path d="M-260,300 Q-60,-10 140,300 T540,300" vid="54"></path>
+                <path d="M-280,300 Q-80,-20 120,300 T520,300" vid="55"></path>
+                <path d="M-300,300 Q-100,-30 100,300 T500,300" vid="56"></path>
+                <path d="M-320,300 Q-120,-40 80,300 T480,300" vid="57"></path>
+                <path d="M-340,300 Q-140,-50 60,300 T460,300" vid="58"></path>
+                <path d="M-360,300 Q-160,-60 40,300 T440,300" vid="59"></path>
+                <path d="M-380,300 Q-180,-70 20,300 T420,300" vid="60"></path>
+              </g>
+            </g>
+
+            
+            <g filter="url(#soft)" opacity="0.55" vid="61">
+              <rect x="440" y="320" width="320" height="120" fill="#B58AF6" vid="62"></rect>
+              <rect x="440" y="320" width="320" height="120" fill="#141416" style="mix-blend-mode:screen;" opacity="0.35" vid="63"></rect>
+            </g>
+
+            
+            <line x1="0" y1="40" x2="800" y2="40" stroke="#2A2A30" stroke-width="1" vid="64"></line>
+            <line x1="0" y1="560" x2="800" y2="560" stroke="#2A2A30" stroke-width="1" vid="65"></line>
+          </svg>
+
+          
+          <img class="absolute right-[6%] bottom-[10%] w-[46%] h-auto object-cover rounded-[var(--radius-clip)]" style="filter: grayscale(100%) contrast(115%); mix-blend-mode: screen; opacity:0.9" src="https://images.unsplash.com/photo-1529101091764-c3526daf38fe?q=80&amp;w=800&amp;auto=format&amp;fit=crop" alt="" vid="66">
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="relative rule-bot rule-top overflow-hidden" vid="67">
+    
+    <div id="marquee" class="whitespace-nowrap py-[calc(var(--u)*2)]" vid="68">
+      <div class="inline-block micro px-[var(--gut)] text-[var(--color-muted)]" vid="69">
+        REALTIME FILTERING
+      </div>
+      <div class="inline-block micro pr-[var(--gut)] text-[var(--color-muted)]" vid="70">ANOMALY SCAN</div>
+      <div class="inline-block micro pr-[var(--gut)] text-[var(--color-muted)]" vid="71">SCHEMA AWARE</div>
+      <div class="inline-block micro pr-[var(--gut)] text-[var(--color-muted)]" vid="72">EXPORT PIPE</div>
+      <div class="inline-block micro pr-[var(--gut)] text-[var(--color-muted)]" vid="73">AUDIT TRAIL</div>
+      <div class="inline-block micro pr-[var(--gut)] text-[var(--color-muted)]" vid="74">TEAM PERMISSIONS</div>
+      <div class="inline-block micro pr-[var(--gut)] text-[var(--color-muted)]" vid="75">EDGE COLLECTOR</div>
+      <div class="inline-block micro pr-[var(--gut)] text-[var(--color-muted)]" vid="76">NOISE SUPPRESS</div>
+      
+    </div>
+  </section>
+
+  
+  <section class="relative rule-bot reg-marks" vid="77">
+    <div class="mx-[var(--gut)] grid grid-cols-12 gap-[calc(var(--u)*2)] py-[calc(var(--u)*8)] items-start" vid="78">
+      <div class="col-span-7" vid="79">
+        <div class="micro mb-[calc(var(--u)*1)]" vid="80">Case · signal map</div>
+        <h2 class="font-[var(--font-sans)] text-[var(--size-h2)] tracking-[var(--track-h2)] font-semibold" vid="81">
+          Surface what matters and mute the rest
+        </h2>
+        <p class="body mt-[calc(var(--u)*2)] max-w-[58ch]" vid="82">
+          Define event intents once. Our engine aligns schemas, labels flows, and collapses redundant noise across environments. What remains is a crisp storyline your team can act on.
+        </p>
+        <div class="mt-[calc(var(--u)*3)] flex items-center gap-4" vid="83">
+          <a class="cta-outline" href="#" vid="84">Launch demo</a>
+          <span class="micro" vid="85">No credit card</span>
+        </div>
+      </div>
+      <div class="col-span-5 relative" vid="86">
+        
+        <div class="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-clip)]" vid="87">
+          <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(181,138,246,0.95) 0%, rgba(125,94,207,0.95) 100%);" vid="88"></div>
+          
+          <div class="absolute inset-[10px] border border-[var(--color-rule)]" vid="89"></div>
+          
+          <img class="absolute inset-0 w-full h-full object-cover" style="filter: grayscale(100%) brightness(0.8) contrast(1.2); mix-blend-mode:multiply; opacity:0.75" src="https://images.unsplash.com/photo-1551281044-8e8a1e76b676?q=80&amp;w=1200&amp;auto=format&amp;fit=crop" alt="" vid="90">
+          
+          <div class="absolute left-0 top-1/2 -translate-y-1/2 w-full h-px bg-[var(--color-rule)]" vid="91"></div>
+          <div class="absolute left-1/2 top-0 -translate-x-1/2 h-full w-px bg-[var(--color-rule)]" vid="92"></div>
+          
+          <svg class="absolute inset-0 opacity-70" viewBox="0 0 600 450" xmlns="http://www.w3.org/2000/svg" vid="93">
+            <g stroke="#F1E9FF" stroke-width="0.8" fill="none" opacity="0.7" vid="94">
+              <path d="M-60,225 Q60,90 180,225 T600,225" vid="95"></path>
+              <path d="M-80,225 Q40,75 160,225 T580,225" vid="96"></path>
+              <path d="M-100,225 Q20,60 140,225 T560,225" vid="97"></path>
+              <path d="M-120,225 Q0,45 120,225 T540,225" vid="98"></path>
+              <path d="M-140,225 Q-20,30 100,225 T520,225" vid="99"></path>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="relative rule-top rule-bot" vid="100">
+    
+    <div class="mx-[var(--gut)] grid grid-cols-12 gap-[calc(var(--u)*2)] py-[calc(var(--u)*6)]" vid="101">
+      <div class="col-span-4" vid="102">
+        <div class="micro mb-[calc(var(--u)*1)]" vid="103">STAT</div>
+        <div class="display text-[min(10vw,96px)] text-[var(--color-accent)] leading-none" vid="104">93%</div>
+        <p class="body mt-[calc(var(--u)*1.5)] max-w-[40ch]" vid="105">Reduction in noisy events after first pass configuration.</p>
+      </div>
+      <div class="col-span-4" vid="106">
+        <div class="micro mb-[calc(var(--u)*1)]" vid="107">STAT</div>
+        <div class="display text-[min(10vw,96px)] text-[var(--color-accent)] leading-none" vid="108">5×</div>
+        <p class="body mt-[calc(var(--u)*1.5)] max-w-[40ch]" vid="109">Faster root-cause traces across distributed services.</p>
+      </div>
+      <div class="col-span-4" vid="110">
+        <div class="micro mb-[calc(var(--u)*1)]" vid="111">STAT</div>
+        <div class="display text-[min(10vw,96px)] text-[var(--color-accent)] leading-none" vid="112">0 drift</div>
+        <p class="body mt-[calc(var(--u)*1.5)] max-w-[40ch]" vid="113">Schema alignment keeps event meaning stable over time.</p>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="relative rule-top" vid="114">
+    <div class="mx-[var(--gut)] py-[calc(var(--u)*7)] grid grid-cols-12 gap-[calc(var(--u)*2)] items-center" vid="115">
+      <div class="col-span-8" vid="116">
+        <div class="micro mb-[calc(var(--u)*1.5)]" vid="117">call to action</div>
+        <h3 class="display text-[clamp(40px,5vw,68px)] text-[var(--color-accent)] leading-[0.95]" vid="118">Switch the noise off</h3>
+        <p class="body mt-[calc(var(--u)*2)] max-w-[60ch]" vid="119">Spin up in minutes. Pipe events, set intent, watch the noise floor drop.</p>
+      </div>
+      <div class="col-span-4 flex justify-end items-center gap-4" vid="120">
+        <a class="cta-outline" href="#" vid="121">Create workspace</a>
+        <a class="micro hover:text-[var(--color-ink)]" href="#" vid="122">Read docs</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="relative rule-top" vid="123">
+    <div class="mx-[var(--gut)] py-[calc(var(--u)*3)] flex items-center justify-between" vid="124">
+      <div class="micro" vid="125">© Studio · All rights reserved</div> 
+      <div class="micro flex gap-6" vid="126">
+        <a class="hover:text-[var(--color-accent)]" href="#" vid="127">Terms</a>
+        <a class="hover:text-[var(--color-accent)]" href="#" vid="128">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script vid="129">
+    
+    
+    const mq = document.getElementById('marquee');
+    
+    mq.innerHTML += mq.innerHTML;
+    let x = 0;
+    function tick(){
+      x -= 0.6; 
+      mq.style.transform = `translateX(${x}px)`;
+      
+      if(Math.abs(x) > mq.scrollWidth/2){ x = 0; }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  </script>
+
+  
+
+</body></html>

@@ -1,0 +1,473 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">S P A T I A L / W A V E</title>
+    <style vid="5">
+        :root {
+            --c-bg: #050505;
+            --c-fg: #EAEAEA;
+            --c-dim: #555555;
+            --c-grid: rgba(255, 255, 255, 0.08);
+            --font-mono: "SF Mono", "Space Mono", "Roboto Mono", monospace;
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            cursor: none; 
+        }
+
+        body {
+            background-color: var(--c-bg);
+            color: var(--c-fg);
+            font-family: var(--font-mono);
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .ui-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+            display: grid;
+            grid-template-rows: 60px 1fr 60px;
+            grid-template-columns: 60px 1fr 60px;
+        }
+
+        .grid-line {
+            position: absolute;
+            background: var(--c-grid);
+        }
+        .gl-h { width: 100%; height: 1px; left: 0; }
+        .gl-v { height: 100%; width: 1px; top: 0; }
+        .gl-top { top: 60px; }
+        .gl-bottom { bottom: 60px; }
+        .gl-left { left: 60px; }
+        .gl-right { right: 60px; }
+        
+        .crosshair {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+        }
+        .crosshair::before, .crosshair::after {
+            content: '';
+            position: absolute;
+            background: var(--c-fg);
+        }
+        .crosshair::before { width: 100%; height: 1px; top: 50%; left: 0; }
+        .crosshair::after { width: 1px; height: 100%; left: 50%; top: 0; }
+        .ch-tl { top: 55px; left: 55px; }
+        .ch-tr { top: 55px; right: 55px; }
+        .ch-bl { bottom: 55px; left: 55px; }
+        .ch-br { bottom: 55px; right: 55px; }
+
+        .meta {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--c-fg);
+            display: flex;
+            align-items: center;
+        }
+        
+        .header {
+            grid-column: 2;
+            grid-row: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .footer {
+            grid-column: 2;
+            grid-row: 3;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .side-l {
+            grid-column: 1;
+            grid-row: 2;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .side-r {
+            grid-column: 3;
+            grid-row: 2;
+            writing-mode: vertical-rl;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            background-color: #00FF41; 
+            border-radius: 50%;
+            margin-right: 12px;
+            box-shadow: 0 0 12px #00FF41;
+        }
+
+        .coords { font-variant-numeric: tabular-nums; color: var(--c-dim); }
+
+        .progress-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--c-grid);
+        }
+        .progress-bar {
+            height: 100%;
+            background: var(--c-fg);
+            width: 0%;
+            transition: width 0.1s ease-out;
+        }
+
+        #gl-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .cursor-ring {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255,255,255,0.4);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9999;
+            transition: width 0.3s, height 0.3s;
+            mix-blend-mode: difference;
+        }
+        
+        .cursor-dot {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 4px;
+            background-color: white;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--c-bg);
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 11px;
+            letter-spacing: 0.3em;
+            transition: opacity 1s ease;
+        }
+    </style>
+</head>
+<body vid="6">
+
+    <div class="loading-overlay" id="loader" vid="7">
+        WAVEFORM_SEQUENCING...
+    </div>
+
+    <div class="cursor-ring" id="cursor-ring" vid="8"></div>
+    <div class="cursor-dot" id="cursor-dot" vid="9"></div>
+
+    <div class="ui-layer" vid="10">
+        <div class="grid-line gl-h gl-top" vid="11"></div>
+        <div class="grid-line gl-h gl-bottom" vid="12"></div>
+        <div class="grid-line gl-v gl-left" vid="13"></div>
+        <div class="grid-line gl-v gl-right" vid="14"></div>
+        
+        <div class="crosshair ch-tl" vid="15"></div>
+        <div class="crosshair ch-tr" vid="16"></div>
+        <div class="crosshair ch-bl" vid="17"></div>
+        <div class="crosshair ch-br" vid="18"></div>
+
+        <header class="header meta" vid="19">
+            <div style="display:flex; align-items:center;" vid="20">
+                <span style="font-weight:700; margin-right:15px;" vid="21">OFF_GRID</span>
+                <span class="coords" vid="22">WAVE.32.9</span>
+            </div>
+            <div vid="23">OSCILLATION / FLUID / DEPTH</div>
+            <div id="time-display" class="coords" vid="24">00:00:00 [GMT]</div>
+        </header>
+
+        <div class="side-l meta" vid="25">
+            <span class="coords" vid="26">RIFLES - X [VAR]</span>
+        </div>
+
+        <div class="side-r meta" vid="27">
+            <span vid="28">FLOW_DENSITY</span>
+        </div>
+
+        <footer class="footer meta" vid="29">
+            <div style="display:flex; align-items:center;" vid="30">
+                <div class="status-dot" vid="31"></div>
+                <span vid="32">UNDULATION ACTIVE</span>
+            </div>
+            <div class="coords" id="slide-counter" vid="33">01 / 05</div>
+            <div style="width: 100px;" vid="34"></div>
+        </footer>
+        
+        <div class="progress-container" vid="35">
+            <div class="progress-bar" id="progress-bar" vid="36"></div>
+        </div>
+    </div>
+
+    <div id="gl-container" vid="37"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" vid="38"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js" vid="39"></script>
+
+    <script vid="40">
+        const config = {
+            scrollSpeed: 1.8,
+            damping: 0.08,
+            cardWidth: 3.8,
+            cardHeight: 2.2,
+            gap: 4.8,
+            waveIntensity: 0.45,
+            waveFrequency: 0.8
+        };
+
+        const content = [
+            { img: 'https://images.unsplash.com/photo-1486718448742-163732cd1544?q=80&w=2576&auto=format&fit=crop', title: 'SECTOR_01' },
+            { img: 'https://images.unsplash.com/photo-1481026469463-66327c86e544?q=80&w=2608&auto=format&fit=crop', title: 'VOID_WALKER' },
+            { img: 'https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?q=80&w=2574&auto=format&fit=crop', title: 'NEON_GENESIS' },
+            { img: 'https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?q=80&w=2668&auto=format&fit=crop', title: 'MONOLITH' },
+            { img: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=2670&auto=format&fit=crop', title: 'ECHO_CHAMBER' }
+        ];
+
+        const container = document.getElementById('gl-container');
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x050505, 0.12); 
+
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.z = 6;
+
+        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
+
+        const vertexShader = `
+            varying vec2 vUv;
+            uniform float uTime;
+            uniform float uSpeed;
+            uniform float uOffset;
+            
+            void main() {
+                vUv = uv;
+                vec3 pos = position;
+                
+                // Card Ripple Logic
+                // Undulate position based on time and global offset
+                float wave = sin(pos.x * 1.5 + uTime * 2.0 + uOffset * 2.0) * cos(pos.y * 1.5 + uTime * 1.5);
+                pos.z += wave * 0.25;
+                
+                // Speed-based bending
+                pos.z += sin(pos.x * 2.0) * uSpeed * 0.3;
+                
+                vec4 modelViewPosition = modelViewMatrix * vec4(pos, 1.0);
+                gl_Position = projectionMatrix * modelViewPosition;
+            }
+        `;
+
+        const fragmentShader = `
+            uniform sampler2D uTexture;
+            uniform float uTime;
+            uniform float uHover;
+            varying vec2 vUv;
+
+            float random(vec2 st) {
+                return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
+            }
+
+            void main() {
+                vec2 uv = vUv;
+                
+                // Animated ripple distortion on texture based on hover
+                float ripple = sin(uv.x * 10.0 + uTime * 2.0) * 0.005 * uHover;
+                vec4 tex = texture2D(uTexture, uv + ripple);
+                
+                float gray = dot(tex.rgb, vec3(0.299, 0.587, 0.114));
+                vec3 finalColor = mix(vec3(gray), tex.rgb, 0.3 + (uHover * 0.7));
+                
+                float noise = random(uv * uTime) * 0.12;
+                finalColor += noise;
+                
+                float dist = distance(uv, vec2(0.5));
+                finalColor *= smoothstep(0.9, 0.2, dist);
+
+                float scanline = sin(uv.y * 600.0 + uTime * 10.0) * 0.02;
+                finalColor -= scanline;
+
+                gl_FragColor = vec4(finalColor, 1.0);
+            }
+        `;
+
+        const geometry = new THREE.PlaneGeometry(config.cardWidth, config.cardHeight, 64, 64);
+        const textureLoader = new THREE.TextureLoader();
+        const meshes = [];
+        const group = new THREE.Group();
+        scene.add(group);
+
+        content.forEach((item, i) => {
+            const texture = textureLoader.load(item.img);
+            const material = new THREE.ShaderMaterial({
+                uniforms: {
+                    uTexture: { value: texture },
+                    uTime: { value: 0 },
+                    uSpeed: { value: 0 },
+                    uOffset: { value: i * config.gap },
+                    uHover: { value: 0 }
+                },
+                vertexShader: vertexShader,
+                fragmentShader: fragmentShader,
+                transparent: true,
+                side: THREE.DoubleSide
+            });
+
+            const mesh = new THREE.Mesh(geometry, material);
+            mesh.position.x = i * config.gap;
+            mesh.userData = { index: i, originalX: i * config.gap };
+            group.add(mesh);
+            meshes.push(mesh);
+        });
+
+        let scroll = 0;
+        let scrollTarget = 0;
+        let currentSpeed = 0;
+        const mouse = new THREE.Vector2();
+        const raycaster = new THREE.Raycaster();
+
+        window.addEventListener('wheel', (e) => {
+            scrollTarget += e.deltaY * 0.002 * config.scrollSpeed;
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+            mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+            gsap.to('#cursor-ring', { x: e.clientX, y: e.clientY, duration: 0.15 });
+            gsap.to('#cursor-dot', { x: e.clientX, y: e.clientY, duration: 0.05 });
+        });
+
+        const clock = new THREE.Clock();
+        const elSlideCounter = document.getElementById('slide-counter');
+        const elProgressBar = document.getElementById('progress-bar');
+        const elTime = document.getElementById('time-display');
+
+        setInterval(() => {
+            const now = new Date();
+            elTime.innerText = now.toISOString().split('T')[1].split('.')[0] + " [GMT]";
+        }, 1000);
+
+        function animate() {
+            const time = clock.getElapsedTime();
+            scroll += (scrollTarget - scroll) * config.damping;
+            currentSpeed = scrollTarget - scroll;
+
+            const totalWidth = content.length * config.gap;
+            let activeIndex = 0;
+            let minCenterDist = Infinity;
+
+            meshes.forEach((mesh) => {
+                let x = mesh.userData.originalX - scroll;
+                
+                
+                while (x < -totalWidth / 2) x += totalWidth;
+                while (x > totalWidth / 2) x -= totalWidth;
+                
+                mesh.position.x = x;
+
+                
+                const distFromCenter = Math.abs(x);
+                const waveY = Math.sin(x * config.waveFrequency + time) * config.waveIntensity;
+                const waveZ = Math.cos(x * config.waveFrequency + time) * config.waveIntensity;
+                
+                mesh.position.y = waveY;
+                mesh.position.z = waveZ - Math.pow(distFromCenter * 0.35, 2); 
+                
+                
+                mesh.rotation.y = -x * 0.08;
+                mesh.rotation.z = waveY * 0.1;
+
+                mesh.material.uniforms.uTime.value = time;
+                mesh.material.uniforms.uSpeed.value = currentSpeed;
+                mesh.material.uniforms.uOffset.value = x;
+
+                if (distFromCenter < minCenterDist) {
+                    minCenterDist = distFromCenter;
+                    activeIndex = mesh.userData.index;
+                }
+            });
+
+            
+            raycaster.setFromCamera(mouse, camera);
+            const intersects = raycaster.intersectObjects(meshes);
+            
+            meshes.forEach(m => gsap.to(m.material.uniforms.uHover, { value: 0, duration: 0.6 }));
+            if (intersects.length > 0) {
+                gsap.to(intersects[0].object.material.uniforms.uHover, { value: 1, duration: 0.4 });
+                gsap.to('#cursor-ring', { width: 64, height: 64, duration: 0.3 });
+            } else {
+                gsap.to('#cursor-ring', { width: 40, height: 40, duration: 0.3 });
+            }
+
+            
+            elSlideCounter.innerText = `0${activeIndex + 1} / 0${content.length}`;
+            const progress = (activeIndex / (content.length - 1)) * 100;
+            elProgressBar.style.width = `${progress}%`;
+
+            renderer.render(scene, camera);
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        animate();
+        
+        setTimeout(() => {
+            document.getElementById('loader').style.opacity = 0;
+            setTimeout(() => document.getElementById('loader').style.display = 'none', 1000);
+        }, 1500);
+    </script>
+
+</body></html>

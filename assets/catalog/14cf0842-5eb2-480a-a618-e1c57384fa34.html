@@ -1,0 +1,512 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">The Civic History Trust</title>
+    
+    
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Playfair+Display:wght@400;500;600&amp;display=swap" rel="stylesheet" vid="7">
+
+    <style vid="8">
+        :root {
+            --lime: #D3F659;
+            --blue: #C1D1E0;
+            --white: #F4F5F0;
+            --black: #111111;
+            --gray: #888888;
+            --border-light: rgba(17, 17, 17, 0.15);
+            
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Inter', sans-serif;
+            
+            --ease: cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            color: var(--black);
+            background-color: var(--white);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        
+        .global-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 3rem;
+            border-bottom: 1px solid var(--black);
+            background: var(--white);
+            position: relative;
+            z-index: 100;
+        }
+
+        .nav-logo {
+            font-family: var(--font-serif);
+            font-size: 1.25rem;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+        }
+
+        .nav-links a {
+            color: var(--black);
+            text-decoration: none;
+            transition: opacity 0.3s var(--ease);
+        }
+
+        .nav-links a:hover {
+            opacity: 0.5;
+        }
+
+        
+        .triptych-section {
+            width: 100vw;
+            min-height: 90vh;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-bottom: 1px solid var(--black);
+        }
+
+        .panel {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            border-right: 1px solid var(--border-light);
+        }
+        .panel:last-child {
+            border-right: none;
+        }
+
+        
+        .panel:nth-child(1) .panel-top { background-color: var(--white); }
+        .panel:nth-child(2) .panel-top { background-color: var(--lime); }
+        .panel:nth-child(3) .panel-top { background-color: var(--blue); }
+
+        .panel-top {
+            flex: 1;
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            border-top: 1px solid var(--black); 
+        }
+
+        
+        .panel-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4rem;
+        }
+
+        .meta-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .meta-icon {
+            width: 20px;
+            height: 20px;
+            fill: var(--black);
+        }
+
+        .meta-text {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--black);
+        }
+        
+        .meta-sub {
+            color: var(--gray);
+            font-weight: 400;
+        }
+
+        .meta-action {
+            width: 16px;
+            height: 16px;
+            fill: none;
+            stroke: var(--black);
+            stroke-width: 1.5;
+            cursor: pointer;
+            transition: transform 0.3s var(--ease);
+        }
+        .panel:hover .meta-action {
+            transform: translateX(4px);
+        }
+
+        
+        .panel-title {
+            font-family: var(--font-serif);
+            font-size: 4.5vw;
+            line-height: 1.05;
+            font-weight: 400;
+            letter-spacing: -0.03em;
+            max-width: 90%;
+            margin-bottom: 2rem;
+        }
+
+        
+        .panel-bottom {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+            background-color: #000;
+        }
+
+        .panel-bottom img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.7; 
+            filter: grayscale(100%) contrast(1.2);
+            transition: transform 1s var(--ease);
+        }
+
+        .panel:hover .panel-bottom img {
+            transform: scale(1.05);
+        }
+
+        
+        .panel-cutout {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 220px;
+            height: 340px;
+            border-radius: 50% 50% / 40% 40%; 
+            overflow: hidden;
+            z-index: 10;
+            
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .panel-cutout img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s var(--ease);
+        }
+        
+        .panel:hover .panel-cutout img {
+            transform: scale(1.08);
+        }
+
+
+        
+        .archive-section {
+            padding: 6rem 3rem;
+            background: var(--white);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 3rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--black);
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+        }
+
+        .section-controls {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 500;
+        }
+
+        
+        .archive-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            border-top: 1px solid var(--black);
+        }
+
+        .archive-row-header {
+            display: grid;
+            grid-template-columns: 1fr 3fr 2fr 1fr 1fr;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border-light);
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        .archive-row {
+            display: grid;
+            grid-template-columns: 1fr 3fr 2fr 1fr 1fr;
+            padding: 1.25rem 0;
+            border-bottom: 1px solid var(--border-light);
+            align-items: center;
+            text-decoration: none;
+            color: var(--black);
+            transition: background-color 0.2s;
+        }
+
+        .archive-row:hover {
+            background-color: rgba(0,0,0,0.02);
+            cursor: pointer;
+        }
+
+        .col-id { font-variant-numeric: tabular-nums; font-size: 0.85rem; }
+        .col-title { font-family: var(--font-serif); font-size: 1.1rem; }
+        .col-collection { font-size: 0.85rem; color: var(--gray); }
+        .col-year { font-variant-numeric: tabular-nums; font-size: 0.85rem; }
+        .col-status { text-align: right; }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.6rem;
+            border-radius: 100px;
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+        }
+        
+        .status-badge.digitized { background: var(--lime); color: var(--black); }
+        .status-badge.vault { background: var(--border-light); color: var(--black); }
+
+
+        
+        .site-footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 4rem 3rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .footer-brand {
+            font-family: var(--font-serif);
+            font-size: 3rem;
+            line-height: 1;
+            letter-spacing: -0.02em;
+        }
+
+        .footer-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.5);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        
+        .svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+        @media (max-width: 1024px) {
+            .triptych-section {
+                grid-template-columns: 1fr;
+                height: auto;
+            }
+            .panel {
+                min-height: 80vh;
+                border-right: none;
+                border-bottom: 1px solid var(--black);
+            }
+            .panel-title { font-size: 8vw; }
+            .archive-row, .archive-row-header {
+                grid-template-columns: 1fr 3fr 1fr;
+            }
+            .col-collection, .col-status { display: none; }
+        }
+    </style>
+</head>
+<body vid="9">
+
+    
+    <svg class="svg-defs" vid="10">
+        
+        <g id="icon-emblem" vid="11">
+            <path d="M10,2 A8,8 0 1,0 18,10" fill="none" stroke="currentColor" stroke-width="1.5" vid="12"></path>
+            <path d="M10,5 A5,5 0 1,0 15,10" fill="none" stroke="currentColor" stroke-width="1.5" vid="13"></path>
+            <circle cx="10" cy="10" r="2" fill="currentColor" vid="14"></circle>
+        </g>
+        
+        <g id="icon-arrow" vid="15">
+            <path d="M2 8H14M14 8L9 3M14 8L9 13" stroke="currentColor" stroke-linecap="square" stroke-linejoin="miter" vid="16"></path>
+        </g>
+    </svg>
+
+    <header class="global-nav" vid="17">
+        <div class="nav-logo" vid="18">The Civic History Trust</div>
+        <nav class="nav-links" vid="19">
+            <a href="#" vid="20">Exhibitions</a>
+            <a href="#" vid="21">The Archive</a>
+            <a href="#" vid="22">Research</a>
+            <a href="#" vid="23">Support</a>
+        </nav>
+    </header>
+
+    <main vid="24">
+        
+        <section class="triptych-section" vid="25">
+            
+            
+            <article class="panel" vid="26">
+                <div class="panel-top" vid="27">
+                    <div class="panel-meta" vid="28">
+                        <div class="meta-left" vid="29">
+                            <svg class="meta-icon" viewBox="0 0 20 20" vid="30"><use href="#icon-emblem" vid="31"></use></svg>
+                            <span class="meta-text" vid="32">cht.org <span class="meta-sub" vid="33">est 1892</span></span>
+                        </div>
+                        <svg class="meta-action" viewBox="0 0 16 16" vid="34"><use href="#icon-arrow" vid="35"></use></svg>
+                    </div>
+                    <h2 class="panel-title" vid="36">Uncover the<br vid="37">foundations of<br vid="38">our city.</h2>
+                </div>
+                
+                <div class="panel-cutout" vid="39">
+                    <img src="https://images.pexels.com/photos/10363914/pexels-photo-10363914.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800&amp;q=80" alt="Vintage portrait of a city planner" vid="40">
+                </div>
+                <div class="panel-bottom" vid="41">
+                    <img src="https://images.pexels.com/photos/3773663/pexels-photo-3773663.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;q=80" alt="Historical architectural plans" vid="42">
+                </div>
+            </article>
+
+            
+            <article class="panel" vid="43">
+                <div class="panel-top" vid="44">
+                    <div class="panel-meta" vid="45">
+                        <div class="meta-left" vid="46">
+                            <svg class="meta-icon" viewBox="0 0 20 20" vid="47"><use href="#icon-emblem" vid="48"></use></svg>
+                            <span class="meta-text" vid="49">collection <span class="meta-sub" vid="50">04</span></span>
+                        </div>
+                        <svg class="meta-action" viewBox="0 0 16 16" vid="51"><use href="#icon-arrow" vid="52"></use></svg>
+                    </div>
+                    <h2 class="panel-title" vid="53">The voices<br vid="54">that shaped<br vid="55">our culture.</h2>
+                </div>
+                <div class="panel-cutout" vid="56">
+                    <img src="https://images.pexels.com/photos/16182512/pexels-photo-16182512.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800&amp;q=80" alt="Striking vintage portrait" vid="57">
+                </div>
+                <div class="panel-bottom" vid="58">
+                    <img src="https://images.pexels.com/photos/13511859/pexels-photo-13511859.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;q=80" alt="Historical street scene crowd" vid="59">
+                </div>
+            </article>
+
+            
+            <article class="panel" vid="60">
+                <div class="panel-top" vid="61">
+                    <div class="panel-meta" vid="62">
+                        <div class="meta-left" vid="63">
+                            <svg class="meta-icon" viewBox="0 0 20 20" vid="64"><use href="#icon-emblem" vid="65"></use></svg>
+                            <span class="meta-text" vid="66">exhibition <span class="meta-sub" vid="67">current</span></span>
+                        </div>
+                        <svg class="meta-action" viewBox="0 0 16 16" vid="68"><use href="#icon-arrow" vid="69"></use></svg>
+                    </div>
+                    <h2 class="panel-title" vid="70">Built on steel<br vid="71">and boundless<br vid="72">ambition.</h2>
+                </div>
+                <div class="panel-cutout" vid="73">
+                    <img src="https://images.pexels.com/photos/17235213/pexels-photo-17235213.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800&amp;q=80" alt="Industrial worker portrait" vid="74">
+                </div>
+                <div class="panel-bottom" vid="75">
+                    <img src="https://images.pexels.com/photos/10318041/pexels-photo-10318041.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200&amp;q=80" alt="Vintage factory landscape" vid="76">
+                </div>
+            </article>
+        </section>
+
+        
+        <section class="archive-section" vid="77">
+            <div class="section-header" vid="78">
+                <h3 class="section-title" vid="79">Recent Digitizations</h3>
+                <div class="section-controls" vid="80">
+                    <span vid="81">View Full Index</span>
+                    <span vid="82">Filter: All Records</span>
+                </div>
+            </div>
+
+            <div class="archive-grid" vid="83">
+                <div class="archive-row-header" vid="84">
+                    <div vid="85">Reference ID</div>
+                    <div vid="86">Artifact Title</div>
+                    <div vid="87">Collection / Box</div>
+                    <div vid="88">Era</div>
+                    <div style="text-align: right;" vid="89">Status</div>
+                </div>
+
+                <a href="#" class="archive-row" vid="90">
+                    <div class="col-id" vid="91">CHT.1924.084</div>
+                    <div class="col-title" vid="92">Municipal Tramway Expansion Blueprints</div>
+                    <div class="col-collection" vid="93">Infrastructure Dept. / Box 42</div>
+                    <div class="col-year" vid="94">1924</div>
+                    <div class="col-status" vid="95"><span class="status-badge digitized" vid="96">Digitized</span></div>
+                </a>
+
+                <a href="#" class="archive-row" vid="97">
+                    <div class="col-id" vid="98">CHT.1931.211</div>
+                    <div class="col-title" vid="99">Mayor's Correspondence: Harbor Strike</div>
+                    <div class="col-collection" vid="100">Civic Leadership / Box 09</div>
+                    <div class="col-year" vid="101">1931</div>
+                    <div class="col-status" vid="102"><span class="status-badge digitized" vid="103">Digitized</span></div>
+                </a>
+
+                <a href="#" class="archive-row" vid="104">
+                    <div class="col-id" vid="105">CHT.1899.003</div>
+                    <div class="col-title" vid="106">Founding Charter of the Merchant Guild</div>
+                    <div class="col-collection" vid="107">Rare Documents Vault</div>
+                    <div class="col-year" vid="108">1899</div>
+                    <div class="col-status" vid="109"><span class="status-badge vault" vid="110">Vault Only</span></div>
+                </a>
+                
+                <a href="#" class="archive-row" vid="111">
+                    <div class="col-id" vid="112">CHT.1955.402</div>
+                    <div class="col-title" vid="113">Photographic Survey: East Side Demolition</div>
+                    <div class="col-collection" vid="114">Urban Planning / Film Negatives</div>
+                    <div class="col-year" vid="115">1955</div>
+                    <div class="col-status" vid="116"><span class="status-badge digitized" vid="117">Digitized</span></div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer" vid="118">
+        <div class="footer-brand" vid="119">
+            Preserving<br vid="120">Tomorrow's<br vid="121">History.
+        </div>
+        <div class="footer-meta" vid="122">
+            <div vid="123">
+                1400 Historic Way<br vid="124">
+                Civic Center District<br vid="125">
+                info@civichistory.org
+            </div>
+            <div vid="126">
+                © 2024 The Civic History Trust.<br vid="127">
+                A registered 501(c)(3) Non-Profit.
+            </div>
+        </div>
+    </footer>
+
+
+</body></html>

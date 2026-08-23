@@ -1,0 +1,161 @@
+<html vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    
+    <style vid="5">
+        @import url('https://fonts.googleapis.com/css2?family=MedievalSharp&display=swap');
+        
+        body {
+            font-family: 'MedievalSharp', cursive;
+            background-color: #e6e6e6;
+            color: #2d4694;
+        }
+        
+        .gothic-text {
+            font-family: 'MedievalSharp', cursive;
+        }
+        
+        .noise-texture {
+            position: relative;
+        }
+        
+        .noise-texture::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            pointer-events: none;
+        }
+        
+        .red-dots::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(#ff0000 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+        
+        .weather-icon {
+            filter: contrast(1.2) brightness(1.1);
+        }
+    </style>
+
+  <style type="text/css">
+/*! tailwindcss v4.1.11 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-rotate-x:initial;--tw-rotate-y:initial;--tw-rotate-z:initial;--tw-skew-x:initial;--tw-skew-y:initial;--tw-leading:initial;--tw-font-weight:initial;--tw-tracking:initial;--tw-blur:initial;--tw-brightness:initial;--tw-contrast:initial;--tw-grayscale:initial;--tw-hue-rotate:initial;--tw-invert:initial;--tw-opacity:initial;--tw-saturate:initial;--tw-sepia:initial;--tw-drop-shadow:initial;--tw-drop-shadow-color:initial;--tw-drop-shadow-alpha:100%;--tw-drop-shadow-size:initial;--tw-duration:initial;--tw-scale-x:1;--tw-scale-y:1;--tw-scale-z:1}}}@layer theme{:root,:host{--font-sans:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--color-white:#fff;--spacing:.25rem;--container-md:28rem;--text-xs:.75rem;--text-xs--line-height:calc(1/.75);--text-lg:1.125rem;--text-lg--line-height:calc(1.75/1.125);--text-xl:1.25rem;--text-xl--line-height:calc(1.75/1.25);--text-2xl:1.5rem;--text-2xl--line-height:calc(2/1.5);--text-3xl:1.875rem;--text-3xl--line-height:calc(2.25/1.875);--text-6xl:3.75rem;--text-6xl--line-height:1;--font-weight-bold:700;--tracking-wider:.05em;--blur-sm:8px;--default-transition-duration:.15s;--default-transition-timing-function:cubic-bezier(.4,0,.2,1);--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring{outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab,currentcolor 50%,transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.absolute{position:absolute}.relative{position:relative}.inset-0{inset:calc(var(--spacing)*0)}.z-10{z-index:10}.col-span-1{grid-column:span 1/span 1}.col-span-2{grid-column:span 2/span 2}.mx-auto{margin-inline:auto}.mt-1{margin-top:calc(var(--spacing)*1)}.mb-1{margin-bottom:calc(var(--spacing)*1)}.mb-6{margin-bottom:calc(var(--spacing)*6)}.mb-8{margin-bottom:calc(var(--spacing)*8)}.mb-10{margin-bottom:calc(var(--spacing)*10)}.ml-1{margin-left:calc(var(--spacing)*1)}.flex{display:flex}.grid{display:grid}.inline-block{display:inline-block}.h-12{height:calc(var(--spacing)*12)}.h-32{height:calc(var(--spacing)*32)}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-12{width:calc(var(--spacing)*12)}.w-32{width:calc(var(--spacing)*32)}.w-full{width:100%}.max-w-md{max-width:var(--container-md)}.transform{transform:var(--tw-rotate-x,)var(--tw-rotate-y,)var(--tw-rotate-z,)var(--tw-skew-x,)var(--tw-skew-y,)}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.gap-4{gap:calc(var(--spacing)*4)}.overflow-hidden{overflow:hidden}.rounded-full{border-radius:3.40282e38px}.bg-\[\#2d4694\]{background-color:#2d4694}.bg-white{background-color:var(--color-white)}.fill-current{fill:currentColor}.fill-none{fill:none}.stroke-current{stroke:currentColor}.p-3{padding:calc(var(--spacing)*3)}.px-4{padding-inline:calc(var(--spacing)*4)}.py-6{padding-block:calc(var(--spacing)*6)}.text-center{text-align:center}.text-2xl{font-size:var(--text-2xl);line-height:var(--tw-leading,var(--text-2xl--line-height))}.text-3xl{font-size:var(--text-3xl);line-height:var(--tw-leading,var(--text-3xl--line-height))}.text-6xl{font-size:var(--text-6xl);line-height:var(--tw-leading,var(--text-6xl--line-height))}.text-lg{font-size:var(--text-lg);line-height:var(--tw-leading,var(--text-lg--line-height))}.text-xl{font-size:var(--text-xl);line-height:var(--tw-leading,var(--text-xl--line-height))}.text-xs{font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height))}.leading-none{--tw-leading:1;line-height:1}.font-bold{--tw-font-weight:var(--font-weight-bold);font-weight:var(--font-weight-bold)}.tracking-wider{--tw-tracking:var(--tracking-wider);letter-spacing:var(--tracking-wider)}.text-white{color:var(--color-white)}.opacity-10{opacity:.1}.opacity-90{opacity:.9}.blur-sm{--tw-blur:blur(var(--blur-sm));filter:var(--tw-blur,)var(--tw-brightness,)var(--tw-contrast,)var(--tw-grayscale,)var(--tw-hue-rotate,)var(--tw-invert,)var(--tw-saturate,)var(--tw-sepia,)var(--tw-drop-shadow,)}.filter{filter:var(--tw-blur,)var(--tw-brightness,)var(--tw-contrast,)var(--tw-grayscale,)var(--tw-hue-rotate,)var(--tw-invert,)var(--tw-saturate,)var(--tw-sepia,)var(--tw-drop-shadow,)}.transition-transform{transition-property:transform,translate,scale,rotate;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.duration-300{--tw-duration:.3s;transition-duration:.3s}@media (hover:hover){.hover\:scale-105:hover{--tw-scale-x:105%;--tw-scale-y:105%;--tw-scale-z:105%;scale:var(--tw-scale-x)var(--tw-scale-y)}}}@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}@property --tw-blur{syntax:"*";inherits:false}@property --tw-brightness{syntax:"*";inherits:false}@property --tw-contrast{syntax:"*";inherits:false}@property --tw-grayscale{syntax:"*";inherits:false}@property --tw-hue-rotate{syntax:"*";inherits:false}@property --tw-invert{syntax:"*";inherits:false}@property --tw-opacity{syntax:"*";inherits:false}@property --tw-saturate{syntax:"*";inherits:false}@property --tw-sepia{syntax:"*";inherits:false}@property --tw-drop-shadow{syntax:"*";inherits:false}@property --tw-drop-shadow-color{syntax:"*";inherits:false}@property --tw-drop-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-drop-shadow-size{syntax:"*";inherits:false}@property --tw-duration{syntax:"*";inherits:false}@property --tw-scale-x{syntax:"*";inherits:false;initial-value:1}@property --tw-scale-y{syntax:"*";inherits:false;initial-value:1}@property --tw-scale-z{syntax:"*";inherits:false;initial-value:1}
+  </style></head>
+<body class="min-h-screen relative red-dots noise-texture" vid="6">
+    <div class="max-w-md mx-auto px-4 py-6" vid="7">
+        <!-- Header with three elements like in reference -->
+        <header class="flex justify-between items-center mb-8" vid="8">
+            <div class="gothic-text text-lg tracking-wider" vid="9">SKYSEER</div>
+            <div class="gothic-text text-xl tracking-wider" vid="10">Beacon of</div>
+            <div class="gothic-text text-lg tracking-wider" vid="11">WTHR32</div>
+        </header>
+        
+        <!-- Main title with stylized gothic lettering -->
+        <div class="mb-10" vid="12">
+            <h1 class="gothic-text text-6xl text-center tracking-wider leading-none" style="letter-spacing: -0.5px;" vid="13">
+                <span class="inline-block transform hover:scale-105 transition-transform duration-300" vid="14">S</span>
+                <span class="inline-block transform hover:scale-105 transition-transform duration-300" vid="15">T</span>
+                <span class="inline-block transform hover:scale-105 transition-transform duration-300" vid="16">O</span>
+                <span class="inline-block transform hover:scale-105 transition-transform duration-300" vid="17">R</span>
+                <span class="inline-block transform hover:scale-105 transition-transform duration-300" vid="18">M</span>
+                <span class="inline-block transform hover:scale-105 transition-transform duration-300" vid="19">S</span>
+            </h1>
+        </div>
+        
+        <!-- Weather information in grid layout similar to reference -->
+        <div class="grid grid-cols-3 gap-4 mb-6" vid="20">
+            <!-- Current weather with high contrast image -->
+            <div class="col-span-1 bg-[#2d4694] p-3 relative overflow-hidden" vid="21">
+                <div class="absolute inset-0 bg-[#2d4694] opacity-90" vid="22"></div>
+                <div class="relative z-10 flex flex-col items-center justify-center h-full" vid="23">
+                    <div class="text-white text-xs mb-1" vid="24">NOW</div>
+                    <div class="text-white text-3xl font-bold" vid="25">24°</div>
+                    <div class="text-white text-xs mt-1" vid="26">CLOUDY</div>
+                </div>
+            </div>
+            
+            <!-- Main weather visualization with explosion-like pattern -->
+            <div class="col-span-2 bg-[#2d4694] p-3 relative overflow-hidden" vid="27">
+                <div class="absolute inset-0 flex items-center justify-center" vid="28">
+                    <div class="w-32 h-32 bg-white rounded-full blur-sm" vid="29"></div>
+                    <div class="absolute inset-0 weather-icon" vid="30">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="w-full h-full" vid="31">
+                            <g fill="white" vid="32">
+                                <path d="M50,20 L53,35 L65,25 L55,45 L70,40 L55,50 L70,60 L55,55 L65,75 L53,65 L50,80 L47,65 L35,75 L45,55 L30,60 L45,50 L30,40 L45,45 L35,25 L47,35 Z" vid="33"></path>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom grid with two elements -->
+        <div class="grid grid-cols-2 gap-4" vid="34">
+            <!-- Left grid with human figure and letter -->
+            <div class="bg-[#2d4694] p-3 relative overflow-hidden" vid="35">
+                <div class="absolute inset-0 bg-white opacity-10" vid="36"></div>
+                <div class="grid grid-cols-2 h-full" vid="37">
+                    <div class="flex items-center justify-center" vid="38">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-12 h-12 text-white fill-current" vid="39">
+                            <path d="M12,2A2,2 0 0,1 14,4A2,2 0 0,1 12,6A2,2 0 0,1 10,4A2,2 0 0,1 12,2M10.5,7H13.5A1.5,1.5 0 0,1 15,8.5V14H14V22H10V14H9V8.5A1.5,1.5 0 0,1 10.5,7Z" vid="40"></path>
+                        </svg>
+                        <div class="text-white text-2xl ml-1" vid="41">F</div>
+                    </div>
+                    <div class="flex items-center justify-center" vid="42">
+                        <svg viewBox="0 0 100 100" class="w-full h-full text-white stroke-current fill-none" vid="43">
+                            <path d="M10,10 L90,10 L90,90 L10,90 Z" stroke-width="0.5" vid="44"></path>
+                            <path d="M10,10 L90,90" stroke-width="0.5" vid="45"></path>
+                            <path d="M10,90 L90,10" stroke-width="0.5" vid="46"></path>
+                            <path d="M10,50 L90,50" stroke-width="0.5" vid="47"></path>
+                            <path d="M50,10 L50,90" stroke-width="0.5" vid="48"></path>
+                            <path d="M10,30 L90,30" stroke-width="0.5" vid="49"></path>
+                            <path d="M10,70 L90,70" stroke-width="0.5" vid="50"></path>
+                            <path d="M30,10 L30,90" stroke-width="0.5" vid="51"></path>
+                            <path d="M70,10 L70,90" stroke-width="0.5" vid="52"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right grid with forecast data -->
+            <div class="bg-[#2d4694] p-3 relative overflow-hidden" vid="53">
+                <div class="absolute inset-0 bg-white opacity-10" vid="54"></div>
+                <div class="relative z-10 h-full flex flex-col justify-between text-white" vid="55">
+                    <div class="flex justify-between text-xs" vid="56">
+                        <span vid="57">MON</span>
+                        <span vid="58">23° / 14°</span>
+                    </div>
+                    <div class="flex justify-between text-xs" vid="59">
+                        <span vid="60">TUE</span>
+                        <span vid="61">25° / 15°</span>
+                    </div>
+                    <div class="flex justify-between text-xs" vid="62">
+                        <span vid="63">WED</span>
+                        <span vid="64">22° / 13°</span>
+                    </div>
+                    <div class="flex justify-between text-xs" vid="65">
+                        <span vid="66">THU</span>
+                        <span vid="67">21° / 12°</span>
+                    </div>
+                    <div class="flex justify-between text-xs" vid="68">
+                        <span vid="69">FRI</span>
+                        <span vid="70">24° / 14°</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body></html>

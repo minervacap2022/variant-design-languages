@@ -1,0 +1,296 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Serkan Tiger Logo Component</title>
+    <style vid="5">
+        :root {
+            --bg-teal: #0E6B58;
+            --fur-pink: #FFB7B2;
+            --fur-shadow: #E58E8A;
+            --stripe-black: #0F0A0D;
+            --eye-yellow: #FFB300;
+            --eye-pupil: #000000;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-teal);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        
+        .logo-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            
+            filter: url('#rough-paper');
+        }
+
+        
+        svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        
+        .letter-group {
+            transform-box: fill-box;
+            transform-origin: center;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        .letter-base {
+            fill: var(--fur-pink);
+            stroke: var(--stripe-black);
+            stroke-width: 3px;
+            stroke-linecap: square;
+            stroke-linejoin: miter;
+        }
+
+        .letter-shadow {
+            fill: var(--fur-shadow);
+            mix-blend-mode: multiply;
+        }
+
+        .stripe {
+            fill: var(--stripe-black);
+        }
+
+        
+        .tiger-eye {
+            transform-origin: center;
+        }
+        
+        .eye-sclera {
+            fill: var(--eye-yellow);
+            stroke: var(--stripe-black);
+            stroke-width: 4px;
+        }
+
+        .eye-pupil {
+            fill: var(--eye-pupil);
+            transition: transform 0.1s ease-out;
+        }
+
+        
+        .scratch-line {
+            stroke: var(--stripe-black);
+            stroke-width: 2px;
+            fill: none;
+            opacity: 0.6;
+            stroke-dasharray: 100;
+            stroke-dashoffset: 100;
+            animation: scratchDraw 4s infinite ease-in-out;
+        }
+
+        
+        @keyframes scratchDraw {
+            0% { stroke-dashoffset: 100; opacity: 0; }
+            20% { opacity: 0.6; }
+            50% { stroke-dashoffset: 0; }
+            100% { stroke-dashoffset: -100; opacity: 0; }
+        }
+
+        
+        .letter-group:hover {
+            transform: scale(1.1) rotate(-2deg);
+        }
+        .letter-group:hover .letter-base {
+            fill: #FFC4C0; 
+        }
+
+        
+        @keyframes texture-boil {
+            0% { transform: translate(0,0); }
+            25% { transform: translate(-1px, 1px); }
+            50% { transform: translate(1px, -1px); }
+            75% { transform: translate(-1px, -1px); }
+            100% { transform: translate(0,0); }
+        }
+
+        .art-layer {
+            animation: texture-boil 0.2s steps(2) infinite;
+        }
+
+    </style>
+</head>
+<body vid="6">
+
+    <div class="logo-container" vid="7">
+        <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" vid="8">
+            
+            
+            <defs vid="9">
+                <filter id="rough-paper" vid="10">
+                    
+                    <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise" vid="11"></feTurbulence>
+                    
+                    <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G" vid="12"></feDisplacementMap>
+                    
+                    
+                </filter>
+                
+                <clipPath id="text-clip" vid="13">
+                    
+                    
+                    <path d="M100,250 C80,250 60,240 60,200 C60,160 140,160 140,120 C140,100 120,90 100,90 C80,90 70,100 65,110 L40,90 C50,70 70,50 100,50 C140,50 180,80 180,120 C180,170 100,170 100,200 C100,220 120,220 130,220 C150,220 160,210 170,200 L190,230 C170,250 140,260 110,260 L100,250 Z" vid="14"></path>
+                    
+                    <path d="M210,50 L310,50 L300,90 L250,90 L250,130 L290,130 L285,170 L250,170 L250,220 L310,220 L300,260 L210,260 Z" vid="15"></path>
+                    
+                    <path d="M340,50 L420,50 C460,50 470,80 470,110 C470,140 450,160 420,160 L440,260 L390,260 L375,170 L380,170 L380,90 L410,90 C420,90 425,100 425,110 C425,120 420,130 410,130 L380,130 L380,260 L340,260 Z" vid="16"></path>
+                    
+                    <path d="M500,50 L540,50 L540,140 L590,50 L640,50 L580,150 L650,260 L590,260 L540,170 L540,260 L500,260 Z" vid="17"></path>
+                    
+                    <path d="M700,50 L750,260 L705,260 L695,210 L655,210 L645,260 L600,260 L650,50 Z M675,90 L665,170 L685,170 Z" vid="18"></path>
+                    
+                    <path d="M780,50 L830,160 L830,50 L870,50 L870,260 L820,150 L820,260 L780,260 Z" vid="19"></path>
+                </clipPath>
+            </defs>
+
+            
+            <g class="art-layer" vid="20">
+                <path class="scratch-line" d="M50,300 L150,350" style="animation-delay: 0s" vid="21"></path>
+                <path class="scratch-line" d="M750,100 L650,50" style="animation-delay: 1.5s" vid="22"></path>
+                <path class="scratch-line" d="M100,50 L200,20" style="animation-delay: 2.5s" vid="23"></path>
+                <path class="scratch-line" d="M800,350 L700,380" style="animation-delay: 0.5s" vid="24"></path>
+            </g>
+
+            
+            <g transform="translate(-40, 50)" vid="25"> 
+                
+                
+                <g class="letter-group" id="L-S" vid="26">
+                    <path class="letter-base" d="M100,250 C80,250 60,240 60,200 C60,160 140,160 140,120 C140,100 120,90 100,90 C80,90 70,100 65,110 L40,90 C50,70 70,50 100,50 C140,50 180,80 180,120 C180,170 100,170 100,200 C100,220 120,220 130,220 C150,220 160,210 170,200 L190,230 C170,250 140,260 110,260 L100,250 Z" vid="27"></path>
+                    
+                    <path class="stripe" d="M50,100 L100,110 L60,130 Z" opacity="0.9" vid="28"></path>
+                    <path class="stripe" d="M180,200 L130,190 L170,170 Z" opacity="0.9" vid="29"></path>
+                </g>
+
+                
+                <g class="letter-group" id="L-E" vid="30">
+                    <path class="letter-base" d="M210,50 L310,50 L300,90 L250,90 L250,130 L290,130 L285,170 L250,170 L250,220 L310,220 L300,260 L210,260 Z" vid="31"></path>
+                    <path class="stripe" d="M210,60 L260,70 L210,100 Z" vid="32"></path>
+                    <path class="stripe" d="M210,200 L270,210 L210,240 Z" vid="33"></path>
+                </g>
+
+                
+                <g class="letter-group" id="L-R" vid="34">
+                    <path class="letter-base" d="M340,50 L420,50 C460,50 470,80 470,110 C470,140 450,160 420,160 L440,260 L390,260 L375,170 L380,170 L380,90 L410,90 C420,90 425,100 425,110 C425,120 420,130 410,130 L380,130 L380,260 L340,260 Z" vid="35"></path>
+                    <path class="stripe" d="M470,100 L430,100 L460,130 Z" vid="36"></path>
+                    <path class="stripe" d="M340,200 L370,220 L340,240 Z" vid="37"></path>
+                </g>
+
+                
+                <g class="letter-group" id="L-K" vid="38">
+                    <path class="letter-base" d="M500,50 L540,50 L540,140 L590,50 L640,50 L580,150 L650,260 L590,260 L540,170 L540,260 L500,260 Z" vid="39"></path>
+                    <path class="stripe" d="M640,60 L590,90 L630,110 Z" vid="40"></path>
+                    <path class="stripe" d="M650,250 L600,230 L630,200 Z" vid="41"></path>
+                </g>
+
+                
+                <g class="letter-group" id="L-A" vid="42">
+                    <path class="letter-base" d="M700,50 L750,260 L705,260 L695,210 L655,210 L645,260 L600,260 L650,50 Z M675,90 L665,170 L685,170 Z" vid="43"></path>
+                    <path class="stripe" d="M630,260 L660,230 L630,200 Z" vid="44"></path>
+                    <path class="stripe" d="M720,260 L690,230 L720,200 Z" vid="45"></path>
+                    <path class="stripe" d="M650,50 L675,120 L625,120 Z" opacity="0.3" vid="46"></path> 
+                </g>
+
+                
+                <g class="letter-group" id="L-N" vid="47">
+                    <path class="letter-base" d="M780,50 L830,160 L830,50 L870,50 L870,260 L820,150 L820,260 L780,260 Z" vid="48"></path>
+                    <path class="stripe" d="M870,60 L840,100 L870,140 Z" vid="49"></path>
+                    <path class="stripe" d="M780,200 L810,230 L780,250 Z" vid="50"></path>
+                </g>
+            </g>
+
+            
+            
+            <g transform="translate(430, 20)" vid="51">
+                
+                <g class="tiger-eye" vid="52">
+                    <path class="eye-sclera" d="M-60,10 Q-40,0 -20,10 Q-40,30 -60,10 Z" vid="53"></path>
+                    <circle class="eye-pupil" cx="-40" cy="12" r="4" vid="54"></circle>
+                </g>
+                
+                <g class="tiger-eye" vid="55">
+                    <path class="eye-sclera" d="M20,10 Q40,0 60,10 Q40,30 20,10 Z" vid="56"></path>
+                    <circle class="eye-pupil" cx="40" cy="12" r="4" vid="57"></circle>
+                </g>
+                
+                
+                <path d="M-10,30 L0,50 L10,30" fill="none" stroke="#000" stroke-width="2" stroke-opacity="0.5" vid="58"></path>
+            </g>
+
+        </svg>
+    </div>
+
+    <script vid="59">
+        
+        const container = document.querySelector('.logo-container');
+        const pupils = document.querySelectorAll('.eye-pupil');
+        const letterGroups = document.querySelectorAll('.letter-group');
+
+        document.addEventListener('mousemove', (e) => {
+            const rect = container.getBoundingClientRect();
+            
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            
+            const x = e.clientX - centerX;
+            const y = e.clientY - centerY;
+
+            
+            const moveX = (x / rect.width) * 15;
+            const moveY = (y / rect.height) * 10;
+
+            pupils.forEach(pupil => {
+                pupil.style.transform = `translate(${moveX}px, ${moveY}px)`;
+            });
+
+            
+            letterGroups.forEach((group, index) => {
+                const depth = (index + 1) * 2;
+                const pX = (x / rect.width) * depth;
+                const pY = (y / rect.height) * depth;
+                
+                
+                
+                
+            });
+        });
+
+        
+        function blink() {
+            const eyes = document.querySelectorAll('.eye-sclera');
+            eyes.forEach(eye => {
+                eye.style.transform = 'scaleY(0.1)';
+                setTimeout(() => {
+                    eye.style.transform = 'scaleY(1)';
+                }, 150);
+            });
+            setTimeout(blink, Math.random() * 4000 + 2000);
+        }
+        
+        
+        const styleSheet = document.createElement("style");
+        styleSheet.innerText = ".eye-sclera { transition: transform 0.1s; transform-origin: center; }";
+        document.head.appendChild(styleSheet);
+
+        blink();
+    </script>
+
+</body></html>

@@ -1,0 +1,432 @@
+<html lang="en" vid="0"><head vid="1">
+<meta charset="UTF-8" vid="2">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+<title vid="4">Editorial Carousel Template</title>
+
+
+<style vid="5">
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Pinyon+Script&display=swap');
+
+    :root {
+        --bg-color: #F2EFEB;
+        --bg-alt: #EBE7DD;
+        --ink: #131211;
+        --serif: 'Playfair Display', serif;
+        --script: 'Pinyon Script', cursive;
+        --mono: 'Space Mono', monospace;
+        
+        --slide-w: 480px;
+        --slide-h: 600px;
+        --padding: 2.5rem;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        background-color: #d1cdc5; 
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        min-height: 100vh;
+        padding: 4rem;
+        font-family: var(--mono);
+        color: var(--ink);
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+    }
+
+    .carousel-track {
+        display: flex;
+        gap: 3rem;
+        padding: 2rem 4vw;
+        scroll-snap-type: x mandatory;
+    }
+
+    
+    .slide {
+        width: var(--slide-w);
+        height: var(--slide-h);
+        background-color: var(--bg-color);
+        flex-shrink: 0;
+        scroll-snap-align: center;
+        position: relative;
+        overflow: hidden;
+        padding: var(--padding);
+        box-shadow: 
+            10px 20px 40px rgba(0,0,0,0.08),
+            1px 1px 0px rgba(255,255,255,0.5) inset;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    
+    .top-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        text-transform: uppercase;
+        font-size: 0.65rem;
+        letter-spacing: 0.05em;
+        z-index: 10;
+        position: relative;
+    }
+
+    .pill-badge {
+        border: 1px solid var(--ink);
+        border-radius: 50% / 100%; 
+        padding: 0.4rem 1.2rem;
+        text-align: center;
+        font-size: 0.6rem;
+    }
+
+    .bottom-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        font-size: 0.65rem;
+        z-index: 10;
+        position: relative;
+    }
+
+    .starburst {
+        width: 32px;
+        height: 32px;
+        fill: var(--ink);
+        display: inline-block;
+    }
+
+    
+    .mix-title-container {
+        position: relative;
+        text-align: center;
+        z-index: 10;
+        margin: auto 0;
+    }
+
+    .t-serif {
+        font-family: var(--serif);
+        text-transform: uppercase;
+        font-weight: 400;
+        line-height: 0.9;
+        letter-spacing: -0.03em;
+        display: inline-block;
+    }
+
+    .t-script {
+        font-family: var(--script);
+        font-weight: 400;
+        line-height: 0.5;
+        display: inline-block;
+        transform: translateY(10%);
+    }
+
+    
+    .manifesto-block {
+        font-family: var(--mono);
+        font-size: 0.6rem;
+        line-height: 1.4;
+        text-align: justify;
+        text-justify: inter-word;
+        column-count: 2;
+        column-gap: 1.5rem;
+        z-index: 10;
+        position: relative;
+        text-transform: lowercase; 
+    }
+    
+    .manifesto-block::first-letter {
+        text-transform: uppercase;
+    }
+
+    
+    .bg-image {
+        position: absolute;
+        z-index: 1;
+        object-fit: cover;
+        filter: grayscale(100%) contrast(1.2) brightness(0.9);
+        opacity: 0.8;
+    }
+
+    
+    #slide-1 .t-serif.size-l { font-size: 3.8rem; }
+    #slide-1 .t-script.size-xl { font-size: 5.5rem; margin: 0 -12px; position: relative; z-index: 2; }
+    
+    #slide-1 .img-1 {
+        top: 15%; right: 5%; width: 45%; height: 20%;
+    }
+    #slide-1 .img-2 {
+        top: 40%; left: 10%; width: 60%; height: 25%;
+        transform: rotate(-2deg);
+    }
+
+    
+    #slide-2 .quote-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        margin-top: 2rem;
+        z-index: 10;
+        position: relative;
+    }
+    #slide-2 .large-serif {
+        font-family: var(--serif);
+        font-size: 2.4rem;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        font-style: italic;
+    }
+    #slide-2 .img-full {
+        bottom: 0; left: 0; width: 100%; height: 40%;
+        mask-image: linear-gradient(to top, black 50%, transparent 100%);
+        -webkit-mask-image: linear-gradient(to top, black 50%, transparent 100%);
+    }
+
+    
+    #slide-3 .step-number {
+        font-family: var(--serif);
+        font-size: 8rem;
+        line-height: 0.8;
+        letter-spacing: -0.05em;
+        color: var(--bg-alt); 
+        text-shadow: -1px -1px 0 var(--ink), 1px -1px 0 var(--ink), -1px 1px 0 var(--ink), 1px 1px 0 var(--ink);
+        position: absolute;
+        top: 20%;
+        left: -5%;
+        z-index: 0;
+    }
+    #slide-3 .content-wrapper {
+        margin-top: auto;
+        margin-bottom: 2rem;
+        z-index: 10;
+        position: relative;
+    }
+    #slide-3 .step-title {
+        font-family: var(--serif);
+        font-size: 2rem;
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+    }
+    
+    
+    #slide-4 {
+        background-color: var(--ink);
+        color: var(--bg-color);
+    }
+    #slide-4 .pill-badge { border-color: var(--bg-color); }
+    #slide-4 .starburst { fill: var(--bg-color); }
+    
+    #slide-4 .massive-mix {
+        font-size: 4rem;
+        line-height: 0.85;
+        text-align: left;
+        margin-top: 3rem;
+        position: relative;
+        z-index: 10;
+    }
+    #slide-4 .massive-mix .t-script {
+        font-size: 6rem;
+        color: var(--bg-color);
+        display: block;
+        transform: none;
+        margin: -10px 0;
+    }
+    #slide-4 .img-center {
+        top: 30%; right: 0; width: 60%; height: 40%;
+        filter: grayscale(100%) invert(1) contrast(1.5) opacity(0.4);
+    }
+
+    
+    #slide-5 {
+        text-align: center;
+        align-items: center;
+    }
+    #slide-5 .profile-circle {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        border: 1px solid var(--ink);
+        padding: 5px;
+        margin: auto;
+        position: relative;
+        z-index: 10;
+    }
+    #slide-5 .profile-circle img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        filter: grayscale(100%) contrast(1.2);
+    }
+    #slide-5 .cta-text {
+        font-family: var(--serif);
+        font-size: 2.5rem;
+        text-transform: uppercase;
+        margin: 2rem 0;
+        z-index: 10;
+        position: relative;
+    }
+    #slide-5 .cta-btn {
+        font-family: var(--mono);
+        text-transform: uppercase;
+        font-size: 0.7rem;
+        background: var(--ink);
+        color: var(--bg-color);
+        padding: 1rem 2.5rem;
+        border-radius: 50px; 
+        text-decoration: none;
+        letter-spacing: 0.05em;
+        z-index: 10;
+        position: relative;
+    }
+
+    
+    .svg-defs { display: none; }
+
+</style>
+</head>
+<body vid="6">
+
+<svg class="svg-defs" vid="7">
+    
+    <g id="icon-starburst" vid="8">
+        <path d="M16 0 L19 13 L32 16 L19 19 L16 32 L13 19 L0 16 L13 13 Z" vid="9"></path>
+        <path d="M16 0 L19 13 L32 16 L19 19 L16 32 L13 19 L0 16 L13 13 Z" transform="rotate(45 16 16)" vid="10"></path>
+    </g>
+</svg>
+
+<div class="carousel-track" vid="11">
+
+    
+    <div class="slide" id="slide-1" vid="12">
+        <img src="https://images.pexels.com/photos/10041258/pexels-photo-10041258.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" class="bg-image img-1" alt="Architecture detail" vid="13">
+        <img src="https://images.pexels.com/photos/19183407/pexels-photo-19183407.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" class="bg-image img-2" alt="Statue profile" vid="14">
+
+        <div class="top-meta" vid="15">
+            <span vid="16">STRATEGY IS DESIGN</span>
+            <div class="pill-badge" vid="17">VOLUME 01</div>
+        </div>
+
+        <div class="mix-title-container" vid="18">
+            <span class="t-serif size-l" vid="19">THE</span> <span class="t-script size-xl" vid="20">Art</span><br vid="21">
+            <span class="t-serif size-l" vid="22">OF</span> <span class="t-script size-xl" vid="23">Brand</span><br vid="24">
+            <span class="t-serif size-l" style="font-size: 3.2rem;" vid="25">POSITIONING</span>
+        </div>
+
+        <div class="manifesto-block" vid="26">
+            Stop letting market trends dictate or determine your positioning or the overall feeling of value in your business. Positioning really is an architectural decision. No one can dictate to you what your distinct market space looks like and if they do, remember that they take up space in your category and if they do you have the power to change that. All I'm saying is that you shouldn't let what competitors say or do influence your trajectory because your distinct advantage is innately yours and only yours.
+        </div>
+        
+        <div class="bottom-nav" style="margin-top: 1rem;" vid="27">
+            <span vid="28">SWIPE TO READ</span>
+            <span vid="29">01 / 05</span>
+        </div>
+    </div>
+
+    
+    <div class="slide" id="slide-2" vid="30">
+        <div class="top-meta" vid="31">
+            <span vid="32">THE PROBLEM</span>
+            <svg class="starburst" viewBox="0 0 32 32" vid="33"><use href="#icon-starburst" vid="34"></use></svg>
+        </div>
+
+        <div class="quote-layout" vid="35">
+            <div class="large-serif" vid="36">
+                "Most brands are simply existing in the noise. They participate in the category rather than defining it."
+            </div>
+            
+            <div class="manifesto-block" style="column-count: 1; padding-right: 2rem;" vid="37">
+                when you blend in, you compete on price. when you define a distinct aesthetic and philosophical viewpoint, you compete on value. the architecture of your brand must be built on undeniable truths about your worldview, not arbitrary marketing tactics.
+            </div>
+        </div>
+
+        <img src="https://images.pexels.com/photos/4096056/pexels-photo-4096056.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" class="bg-image img-full" alt="Abstract shadows" vid="38">
+
+        <div class="bottom-nav" vid="39">
+            <span vid="40"></span>
+            <span vid="41">02 / 05</span>
+        </div>
+    </div>
+
+    
+    <div class="slide" id="slide-3" vid="42">
+        <div class="top-meta" vid="43">
+            <span vid="44">CORE PRINCIPLES</span>
+            <div class="pill-badge" vid="45">METHOD</div>
+        </div>
+
+        <div class="step-number" vid="46">01</div>
+
+        <div class="content-wrapper" vid="47">
+            <h2 class="step-title" vid="48">Embrace <br vid="49"><span class="t-script" style="font-size: 3.5rem; text-transform:none;" vid="50">Constraint</span></h2>
+            
+            <div class="manifesto-block" style="column-count: 1;" vid="51">
+                true positioning requires sacrifice. you cannot be everything to everyone. by actively choosing who you are not for, you deeply magnetize those you are meant to serve. outline your anti-personas. define the stylistic bounds you refuse to cross. constraint breeds undeniable clarity.
+            </div>
+        </div>
+
+        <div class="bottom-nav" vid="52">
+            <span vid="53"></span>
+            <span vid="54">03 / 05</span>
+        </div>
+    </div>
+
+    
+    <div class="slide" id="slide-4" vid="55">
+        <div class="top-meta" vid="56">
+            <span vid="57">THE SHIFT</span>
+            <svg class="starburst" viewBox="0 0 32 32" vid="58"><use href="#icon-starburst" vid="59"></use></svg>
+        </div>
+
+        <img src="https://images.pexels.com/photos/5920701/pexels-photo-5920701.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" class="bg-image img-center" alt="Textural paper" vid="60">
+
+        <div class="massive-mix" vid="61">
+            <span class="t-serif" vid="62">BECOME</span>
+            <span class="t-script" vid="63">the Standard</span>
+            <span class="t-serif" vid="64">THEY COMPARE</span>
+            <span class="t-serif" vid="65">AGAINST</span>
+        </div>
+
+        <div class="bottom-nav" style="margin-top: auto;" vid="66">
+            <span vid="67"></span>
+            <span vid="68">04 / 05</span>
+        </div>
+    </div>
+
+    
+    <div class="slide" id="slide-5" vid="69">
+        <div class="top-meta" style="width: 100%;" vid="70">
+            <span vid="71">END OF VOLUME</span>
+            <div class="pill-badge" vid="72">FIN</div>
+        </div>
+
+        <div style="margin: auto 0; display: flex; flex-direction: column; align-items: center;" vid="73">
+            <div class="profile-circle" vid="74">
+                
+                <img src="https://images.pexels.com/photos/3807758/pexels-photo-3807758.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" alt="Author Portrait" vid="75">
+            </div>
+            
+            <div class="cta-text" vid="76">
+                DESIGN <br vid="77">
+                <span class="t-script" style="font-size: 4rem; text-transform:none; margin: -15px 0; display:block;" vid="78">Your Legacy</span>
+            </div>
+
+            <a href="#" class="cta-btn" vid="79">Save this strategy</a>
+        </div>
+
+        <div class="bottom-nav" style="width: 100%;" vid="80">
+            <span vid="81">FOLLOW FOR MORE</span>
+            <span vid="82">05 / 05</span>
+        </div>
+    </div>
+
+</div>
+
+
+</body></html>

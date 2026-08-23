@@ -1,0 +1,469 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Theradime | Intelligent Tax Architecture</title>
+    <script src="https://cdn.tailwindcss.com/3.4.17" vid="5"></script>
+    <style vid="6">
+        :root {
+            --bg-color: #E8E9EB;
+            --text-color: #111111;
+            --accent-yellow: #D6C66B;
+            --accent-blue: #8DA3AD;
+            --accent-red: #A63A2E;
+            --accent-white: #FFFFFF;
+            --line-color: #BFBFBF;
+            
+            
+            --font-main: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            --font-mono: "Courier New", Courier, monospace;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: var(--font-main);
+            font-size: 14px;
+            line-height: 1.4;
+            overflow-x: hidden;
+        }
+        
+        .u-uppercase { text-transform: uppercase; }
+        .u-flex { display: flex; }
+        .u-grid { display: grid; }
+        .u-outline-text {
+            color: transparent;
+            -webkit-text-stroke: 1px var(--text-color);
+            font-weight: 700;
+        }
+        .u-b-bottom { border-bottom: 1px solid var(--line-color); }
+        .u-arrow { display: inline-block; transform: rotate(-45deg); font-weight: bold; }
+        
+        
+        .wrapper {
+            max-width: 1440px;
+            margin: 0 auto;
+            border-left: 1px solid var(--line-color);
+            border-right: 1px solid var(--line-color);
+            min-height: 100vh;
+            background: var(--bg-color);
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 24px 32px;
+            border-bottom: 1px solid var(--line-color);
+        }
+        .brand {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+        }
+        .date-display {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: #666;
+            text-align: right;
+        }
+        .date-display span {
+            display: block;
+            font-weight: 700;
+            color: var(--text-color);
+            font-size: 14px;
+            font-family: var(--font-main);
+            margin-top: 4px;
+        }
+        
+        .nav-strip {
+            display: flex;
+            gap: 40px;
+            padding: 16px 32px;
+            border-bottom: 1px solid var(--line-color);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+        }
+        .nav-item { opacity: 0.5; cursor: pointer; transition: opacity 0.2s; }
+        .nav-item:hover, .nav-item.active { opacity: 1; }
+        
+        .hero {
+            padding: 60px 32px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            margin-bottom: 40px;
+            font-size: 11px;
+            color: #555;
+            letter-spacing: 0.05em;
+        }
+        .hero-title {
+            font-size: 7vw;
+            line-height: 0.85;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+            max-width: 80%;
+        }
+        .hero-stat {
+            font-size: 18vw;
+            line-height: 0.8;
+            letter-spacing: -0.03em;
+            margin-left: -0.5vw;
+            position: relative;
+            z-index: 2;
+        }
+        .hero-img-overlay {
+            position: absolute;
+            right: 5%;
+            top: 20%;
+            width: 300px;
+            height: 400px;
+            background: #000;
+            opacity: 0.1; 
+            mix-blend-mode: multiply;
+            filter: grayscale(100%);
+            z-index: 1;
+            display: none; 
+        }
+        
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            border-bottom: 1px solid var(--line-color);
+        }
+        .module-card {
+            padding: 40px 32px;
+            min-height: 280px;
+            border-right: 1px solid var(--line-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .module-card:last-child { border-right: none; }
+        .module-card.yellow { background-color: var(--accent-yellow); }
+        .module-card.blue { background-color: var(--accent-blue); color: white; }
+        .module-card.red { background-color: var(--accent-red); color: white; }
+        .module-num {
+            font-size: 64px;
+            font-weight: 400;
+            opacity: 0.8;
+            letter-spacing: -0.02em;
+        }
+        .module-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 8px;
+            opacity: 0.7;
+        }
+        .module-desc {
+            font-size: 24px;
+            font-weight: 500;
+            line-height: 1.1;
+            max-width: 80%;
+        }
+        .vertical-text {
+            position: absolute;
+            right: 24px;
+            top: 40px;
+            writing-mode: vertical-rl;
+            font-size: 10px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            opacity: 0.5;
+        }
+        
+        .manifest-section {
+            padding: 60px 0;
+        }
+        .section-header {
+            padding: 0 32px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+        .section-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #666;
+        }
+        .big-label {
+            font-size: 42px;
+            font-weight: 400;
+            letter-spacing: -0.01em;
+        }
+        .data-list {
+            width: 100%;
+        }
+        .data-row {
+            display: grid;
+            grid-template-columns: 0.5fr 2fr 1.5fr 1fr 0.5fr;
+            padding: 14px 32px;
+            border-top: 1px solid var(--line-color);
+            align-items: center;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background-color 0.1s;
+        }
+        .data-row:hover {
+            background-color: rgba(0,0,0,0.03);
+        }
+        .data-row:last-child {
+            border-bottom: 1px solid var(--line-color);
+        }
+        .data-head {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #888;
+            padding-bottom: 8px;
+            border-top: none;
+            cursor: default;
+        }
+        .data-head:hover { background: none; }
+        .cell-dim { color: #888; }
+        .cell-mono { font-family: var(--font-mono); font-size: 11px; letter-spacing: -0.5px; }
+        
+        .cta-section {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            border-bottom: 1px solid var(--line-color);
+        }
+        .cta-content {
+            padding: 60px 32px;
+            background: #fff;
+        }
+        .cta-sidebar {
+            padding: 60px 32px;
+            background: var(--text-color);
+            color: var(--bg-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .input-group {
+            position: relative;
+            margin-top: 40px;
+            max-width: 400px;
+        }
+        .minimal-input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #000;
+            padding: 12px 0;
+            font-size: 24px;
+            font-family: var(--font-main);
+            color: #000;
+            outline: none;
+        }
+        
+        .minimal-input::placeholder {
+            color: #999;
+        }
+        .submit-btn {
+            position: absolute;
+            right: 0;
+            top: 10px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            transform: rotate(0deg); 
+        }
+        
+        @media (max-width: 768px) {
+            .modules-grid { grid-template-columns: 1fr; }
+            .module-card { border-right: none; border-bottom: 1px solid var(--line-color); min-height: 200px;}
+            .data-row { grid-template-columns: 1fr 1fr; gap: 8px; }
+            .data-row .cell-hide-mobile { display: none; }
+            .hero-stat { font-size: 22vw; }
+            .cta-section { grid-template-columns: 1fr; }
+        }
+    </style>
+
+  <style type="text/css">
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{border:0 solid #e5e7eb;box-sizing:border-box}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-tap-highlight-color:transparent}body{line-height:inherit;margin:0}hr{border-top-width:1px;color:inherit;height:0}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-size:1em;font-variation-settings:normal}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-collapse:collapse;border-color:inherit;text-indent:0}button,input,optgroup,select,textarea{color:inherit;font-family:inherit;font-feature-settings:inherit;font-size:100%;font-variation-settings:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{color:#9ca3af;opacity:1}input::placeholder,textarea::placeholder{color:#9ca3af;opacity:1}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{height:auto;max-width:100%}[hidden]:where(:not([hidden=until-found])){display:none}.absolute{position:absolute}.relative{position:relative}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.border{border-width:1px}.uppercase{text-transform:uppercase}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.outline{outline-style:solid}.grayscale{--tw-grayscale:grayscale(100%)}.filter,.grayscale{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition{transition-duration:.15s;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1)}* {
+      -ms-overflow-style: none !important;
+      scrollbar-width: none !important;
+    }
+    
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+  </style></head>
+<body vid="7">
+<div class="wrapper" vid="8">
+    
+    
+    <header vid="9">
+        <div class="brand u-uppercase" vid="10">Theradime ®</div>
+        <div class="date-display" vid="11">
+            TAX SEASON 2024
+            <span vid="12">15 APRIL</span>
+        </div>
+    </header>
+    <nav class="nav-strip u-uppercase" vid="13">
+        <div class="nav-item active" vid="14">Start Filing</div>
+        <div class="nav-item" vid="15">Resources</div>
+        <div class="nav-item" vid="16">Audit Shield</div>
+        <div class="nav-item" vid="17">Enterprise</div>
+        <div style="margin-left: auto;" class="nav-item" vid="18">Login <span class="u-arrow" vid="19">→</span></div>
+    </nav>
+    
+    <section class="hero" vid="20">
+        <div class="hero-meta u-uppercase" vid="21">
+            <div vid="22">Based on 14M+ Returns</div>
+            <div style="text-align: right;" vid="23">Avg. Recovery Rate</div>
+        </div>
+        
+        <h1 class="hero-title" vid="24">
+            THE ARCHITECTURE<br vid="25">
+            OF YOUR WEALTH.
+        </h1>
+        
+        <div class="hero-stat u-outline-text" vid="26">
+            $9,402<span style="font-size: 0.3em; -webkit-text-stroke: 0px; color: var(--text-color); margin-left: 20px;" vid="27">.52</span>
+        </div>
+        
+        <div style="margin-top: 20px; max-width: 400px; font-size: 16px; color: #444;" vid="28">
+            Theradime restructures your tax liability through algorithmic deduction mapping.
+            <br vid="29"><br vid="30">
+            <a href="#" style="color: black; text-decoration: none; font-weight: bold; border-bottom: 1px solid black; padding-bottom: 2px;" vid="31">BEGIN ANALYSIS <span class="u-arrow" vid="32">→</span></a>
+        </div>
+    </section>
+    
+    <section class="modules-grid" vid="33">
+        
+        <div class="module-card yellow" vid="34">
+            <div class="vertical-text" vid="35">Step 01</div>
+            <div vid="36">
+                <div class="module-label" vid="37">Connect</div>
+                <div class="module-desc" vid="38">Ingest financial data streams instantly.</div>
+            </div>
+            <div class="module-num" vid="39">01</div>
+        </div>
+        
+        <div class="module-card blue" vid="40">
+            <div class="vertical-text" vid="41">Step 02</div>
+            <div vid="42">
+                <div class="module-label" vid="43">Optimize</div>
+                <div class="module-desc" vid="44">AI-driven liability reduction engine.</div>
+            </div>
+            <div class="module-num" vid="45">02</div>
+        </div>
+        
+        <div class="module-card red" vid="46">
+            <div class="vertical-text" vid="47">Step 03</div>
+            <div vid="48">
+                <div class="module-label" vid="49">File</div>
+                <div class="module-desc" vid="50">Audit-proof submission protocols.</div>
+            </div>
+            <div class="module-num" vid="51">03</div>
+        </div>
+    </section>
+    
+    <section class="manifest-section" vid="52">
+        <div class="section-header" vid="53">
+            <div class="big-label" vid="54">SYSTEM LOGS</div>
+            <div class="section-title" vid="55">Live Processing Queue</div>
+        </div>
+        <div class="data-list" vid="56">
+            
+            <div class="data-row data-head" vid="57">
+                <div vid="58">ID</div>
+                <div vid="59">Operation</div>
+                <div class="cell-hide-mobile" vid="60">Category</div>
+                <div class="cell-hide-mobile" vid="61">Timestamp</div>
+                <div style="text-align: right;" vid="62">Status</div>
+            </div>
+            
+            <div class="data-row" vid="63">
+                <div class="cell-mono" vid="64">#8921</div>
+                <div style="font-weight: 600;" vid="65">W-2 Parsing Complete</div>
+                <div class="cell-dim cell-hide-mobile" vid="66">Income Verification</div>
+                <div class="cell-mono cell-hide-mobile" vid="67">09:41:22</div>
+                <div style="text-align: right;" vid="68">
+                    <span class="u-arrow" vid="69">→</span>
+                </div>
+            </div>
+            <div class="data-row" vid="70">
+                <div class="cell-mono" vid="71">#8922</div>
+                <div style="font-weight: 600;" vid="72">Crypto Asset Reconciliation</div>
+                <div class="cell-dim cell-hide-mobile" vid="73">Capital Gains</div>
+                <div class="cell-mono cell-hide-mobile" vid="74">09:41:45</div>
+                <div style="text-align: right;" vid="75">
+                    <span class="u-arrow" vid="76">→</span>
+                </div>
+            </div>
+            <div class="data-row" vid="77">
+                <div class="cell-mono" vid="78">#8923</div>
+                <div style="font-weight: 600;" vid="79">Deduction Match Found</div>
+                <div class="cell-dim cell-hide-mobile" vid="80">Home Office</div>
+                <div class="cell-mono cell-hide-mobile" vid="81">09:42:10</div>
+                <div style="text-align: right;" vid="82">
+                    <span class="u-arrow" vid="83">→</span>
+                </div>
+            </div>
+            <div class="data-row" vid="84">
+                <div class="cell-mono" vid="85">#8924</div>
+                <div style="font-weight: 600;" vid="86">State Nexus Check</div>
+                <div class="cell-dim cell-hide-mobile" vid="87">Multi-State Filing</div>
+                <div class="cell-mono cell-hide-mobile" vid="88">09:42:15</div>
+                <div style="text-align: right;" vid="89">
+                    <span class="u-arrow" vid="90">→</span>
+                </div>
+            </div>
+            
+            <div class="data-row" vid="91">
+                <div class="cell-mono" vid="92">#8925</div>
+                <div style="font-weight: 600;" vid="93">Final Review Generated</div>
+                <div class="cell-dim cell-hide-mobile" vid="94">Compliance</div>
+                <div class="cell-mono cell-hide-mobile" vid="95">09:43:00</div>
+                <div style="text-align: right;" vid="96">
+                    <span class="u-arrow" vid="97">→</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="cta-section" vid="98">
+        <div class="cta-content" vid="99">
+            <div class="section-title" style="margin-bottom: 20px;" vid="100">Early Access</div>
+            <h2 style="font-size: 48px; line-height: 0.95; letter-spacing: -0.02em;" vid="101">
+                SECURE YOUR<br vid="102">REFUND NOW.
+            </h2>
+            
+            <div class="input-group" vid="103">
+                <input type="email" class="minimal-input" placeholder="Email Address" vid="104">
+                <button class="submit-btn" vid="105"><span class="u-arrow" vid="106">→</span></button>
+            </div>
+        </div>
+        
+        <div class="cta-sidebar" vid="107">
+            <div class="u-uppercase" style="font-size: 12px; opacity: 0.6;" vid="108">Theradime Inc.</div>
+            <div style="font-size: 14px; line-height: 1.6; opacity: 0.8;" vid="109">
+                San Francisco, CA<br vid="110">
+                London, UK<br vid="111">
+                Berlin, DE
+                <br vid="112"><br vid="113">
+                © 2024
+            </div>
+        </div>
+    </section>
+</div>
+
+</body></html>

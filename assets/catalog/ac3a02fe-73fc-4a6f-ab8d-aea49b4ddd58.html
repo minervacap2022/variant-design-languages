@@ -1,0 +1,450 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">AI Wallet Assistant</title>
+    <style vid="5">
+        :root {
+            --bg-top: #344E66;
+            --bg-mid: #8CCAC0;
+            --bg-bot: #F4FBF9;
+            --white: #FFFFFF;
+            --text-dark: #1F1F1F;
+            --text-med: #5A6B7C;
+            --text-light: #94A3B1;
+            --glass-bg: rgba(255, 255, 255, 0.2);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --card-shadow: 0 8px 32px rgba(52, 78, 102, 0.08);
+            --font-sans: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            
+            --space-xs: 4px;
+            --space-s: 12px;
+            --space-m: 20px;
+            --space-l: 32px;
+            
+            --radius-l: 24px;
+            --radius-pill: 100px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 45%, var(--white) 85%);
+            color: var(--text-dark);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        
+        .header {
+            padding: var(--space-l) var(--space-m) 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100px;
+            z-index: 10;
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 50%;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.8;
+        }
+
+        .context-badge {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            padding: 6px 16px;
+            border-radius: var(--radius-pill);
+            color: rgba(255,255,255,0.9);
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 8px rgba(255,255,255,0.6);
+        }
+
+        
+        .viewport {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0 var(--space-m) 100px; 
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-l);
+            mask-image: linear-gradient(to bottom, transparent 0%, black 5%, black 95%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 5%, black 95%, transparent 100%);
+        }
+
+        
+        .message-group {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-s);
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        .message-label {
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.6);
+            margin-left: 4px;
+        }
+
+        .user-query {
+            align-self: flex-end;
+            text-align: right;
+            max-width: 80%;
+        }
+
+        .user-text {
+            color: var(--white);
+            font-size: 20px;
+            font-weight: 500;
+            line-height: 1.4;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .ai-response {
+            align-self: flex-start;
+            max-width: 100%;
+            width: 100%;
+        }
+
+        .ai-text {
+            color: rgba(255,255,255,0.9);
+            font-size: 15px;
+            line-height: 1.5;
+            margin-bottom: var(--space-m);
+        }
+
+        
+        .app-card {
+            background: var(--white);
+            border-radius: var(--radius-l);
+            padding: 24px;
+            box-shadow: var(--card-shadow);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #F0F2F5;
+        }
+
+        .app-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #344E66, #5B7A94);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .app-meta h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .app-meta span {
+            font-size: 11px;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        
+        .data-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .data-point {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .data-point.full-width {
+            grid-column: span 2;
+        }
+
+        .label {
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .value {
+            font-size: 16px;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .value.large {
+            font-size: 28px;
+            font-weight: 400; 
+            letter-spacing: -0.5px;
+        }
+        
+        .value.highlight {
+            color: #344E66;
+        }
+
+        
+        .multisig-status {
+            background: #F7F9FB;
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            color: var(--text-med);
+        }
+        
+        .status-icon {
+            width: 8px;
+            height: 8px;
+            background: #FFB020;
+            border-radius: 50%;
+        }
+
+        
+        .btn-main {
+            width: 100%;
+            height: 52px;
+            background: #344E66;
+            color: white;
+            border-radius: var(--radius-pill);
+            border: none;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-top: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(52, 78, 102, 0.2);
+            transition: transform 0.1s;
+        }
+
+        .btn-main:active {
+            transform: scale(0.98);
+        }
+
+        
+        .input-area {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 0 var(--space-m) 30px;
+            background: linear-gradient(to top, #FFFFFF 60%, rgba(255,255,255,0) 100%);
+            z-index: 20;
+        }
+
+        .input-pill {
+            background: var(--white);
+            height: 56px;
+            border-radius: var(--radius-pill);
+            display: flex;
+            align-items: center;
+            padding: 0 6px 0 24px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.05);
+            border: 1px solid #F0F2F5;
+        }
+
+        .input-placeholder {
+            flex: 1;
+            color: var(--text-light);
+            font-size: 15px;
+        }
+
+        .mic-btn {
+            width: 44px;
+            height: 44px;
+            background: #F4F6F8;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dark);
+        }
+
+        
+        .nav-bar {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 20px; 
+            display: flex;
+            justify-content: center;
+            padding-bottom: 8px;
+        }
+        
+        .home-indicator {
+            width: 130px;
+            height: 5px;
+            background: #1F1F1F;
+            border-radius: 10px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        
+        svg {
+            stroke-width: 2px;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+    </style>
+</head>
+<body vid="6">
+
+    
+    <header class="header" vid="7">
+        <div class="avatar" vid="8">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="#344E66" vid="9">
+                <rect width="36" height="36" vid="10"></rect>
+                <path d="M18 18C20.2091 18 22 16.2091 22 14C22 11.7909 20.2091 10 18 10C15.7909 10 14 11.7909 14 14C14 16.2091 15.7909 18 18 18Z" fill="rgba(255,255,255,0.5)" vid="11"></path>
+                <path d="M18 20C14.6863 20 12 22.6863 12 26H24C24 22.6863 21.3137 20 18 20Z" fill="rgba(255,255,255,0.5)" vid="12"></path>
+            </svg>
+        </div>
+        <div class="context-badge" vid="13">
+            <div class="dot" vid="14"></div>
+            Assistant
+        </div>
+    </header>
+
+    
+    <main class="viewport" vid="15">
+        
+        
+        <div class="message-group user-query" vid="16">
+            <div class="message-label" vid="17">You</div>
+            <div class="user-text" vid="18">
+                Set up a monthly payment of 500 USDC to Person X.
+            </div>
+        </div>
+
+        
+        <div class="message-group ai-response" vid="19">
+            <div class="message-label" vid="20">AI Assistant</div>
+            <p class="ai-text" vid="21">I've identified the <strong vid="22">Recurring Pay</strong> app for this task. I've configured the schedule and permissions for your review.</p>
+            
+            
+            
+            <div class="app-card" vid="23">
+                <div class="card-header" vid="24">
+                    <div class="app-icon" vid="25">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" vid="26">
+                            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" vid="27"></path>
+                        </svg>
+                    </div>
+                    <div class="app-meta" vid="28">
+                        <h3 vid="29">Recurring Pay</h3>
+                        <span vid="30">v2.4.0 • Verified</span>
+                    </div>
+                </div>
+
+                <div class="data-grid" vid="31">
+                    <div class="data-point full-width" vid="32">
+                        <div class="label" vid="33">Amount</div>
+                        <div class="value large" vid="34">500.00 USDC</div>
+                    </div>
+                    
+                    <div class="data-point" vid="35">
+                        <div class="label" vid="36">Recipient</div>
+                        <div class="value highlight" vid="37">Person X</div>
+                        <div style="font-size: 11px; color: var(--text-light); margin-top: 2px;" vid="38">0x71C...39A</div>
+                    </div>
+
+                    <div class="data-point" vid="39">
+                        <div class="label" vid="40">Frequency</div>
+                        <div class="value" vid="41">Monthly</div>
+                        <div style="font-size: 11px; color: var(--text-light); margin-top: 2px;" vid="42">1st of month</div>
+                    </div>
+                </div>
+
+                
+                <div class="multisig-status" vid="43">
+                    <div class="status-icon" vid="44"></div>
+                    <span vid="45">Requires 2 of 3 device signatures to activate</span>
+                </div>
+
+                
+                <button class="btn-main" vid="46">Install &amp; Configure</button>
+            </div>
+        </div>
+
+        
+        <div style="height: 40px;" vid="47"></div>
+    </main>
+
+    
+    <div class="input-area" vid="48">
+        <div class="input-pill" vid="49">
+            <div class="input-placeholder" vid="50">Reply to assistant...</div>
+            <div class="mic-btn" vid="51">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" vid="52">
+                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" vid="53"></path>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2" vid="54"></path>
+                    <line x1="12" y1="19" x2="12" y2="23" vid="55"></line>
+                    <line x1="8" y1="23" x2="16" y2="23" vid="56"></line>
+                </svg>
+            </div>
+        </div>
+        <div class="nav-bar" vid="57">
+            <div class="home-indicator" vid="58"></div>
+        </div>
+    </div>
+
+
+</body></html>

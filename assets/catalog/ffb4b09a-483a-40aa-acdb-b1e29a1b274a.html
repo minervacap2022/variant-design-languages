@@ -1,0 +1,325 @@
+<html vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="4">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="5">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&amp;family=Inter:wght@400;500;600;700&amp;family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&amp;family=VT323&amp;display=swap" rel="stylesheet" vid="6">
+    <style vid="7">
+        :root {
+            --bg-cream: #F6F5F0;
+            --text-main: #1C1B1A;
+            --text-muted: #7E7D7A;
+            --accent-pink: #F4AEC0;
+            --accent-yellow-light: #F9F7E8;
+            --accent-yellow-dark: #C6B357;
+            --hardware-body: #E6E3DA;
+            --hardware-border: #C4C1B7;
+            --screen-lcd: #9EB08D;
+            --screen-ink: #1E2616;
+            
+            --font-serif: 'Playfair Display', serif;
+            --font-ui: 'Inter', sans-serif;
+            --font-pixel: 'VT323', monospace;
+            --font-script: 'Caveat', cursive;
+            
+            --shadow-soft: 0px 8px 24px rgba(0, 0, 0, 0.05);
+            --shadow-device: 8px 12px 24px rgba(0,0,0,0.1);
+        }
+
+        * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #E5E5E5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: var(--font-ui);
+        }
+
+        .device-container {
+            width: 390px;
+            height: 844px;
+            background-color: var(--bg-cream);
+            border-radius: 40px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 24px 48px rgba(0,0,0,0.2);
+        }
+
+        
+        .header {
+            padding: 60px 24px 20px;
+            z-index: 10;
+            position: relative;
+        }
+
+        .header h1 {
+            font-family: var(--font-serif);
+            font-size: 44px;
+            line-height: 0.95;
+            margin: 0;
+            font-weight: 400;
+            color: var(--text-main);
+        }
+
+        .header .script-sub {
+            font-family: var(--font-script);
+            font-size: 28px;
+            color: var(--text-muted);
+            display: block;
+            margin-top: 8px;
+            transform: rotate(-2deg);
+        }
+
+        
+        .device-hero {
+            position: relative;
+            height: 340px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hardware-device {
+            width: 160px;
+            height: 180px;
+            background: var(--hardware-body);
+            border-radius: 45px 45px 30px 30px;
+            border: 1px solid var(--hardware-border);
+            box-shadow: inset -4px -4px 10px rgba(255,255,255,0.8), var(--shadow-device);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 28px;
+            position: relative;
+            z-index: 5;
+            transform: rotate(-3deg);
+        }
+
+        .lcd-screen {
+            width: 105px;
+            height: 85px;
+            background: var(--screen-lcd);
+            border-radius: 14px;
+            border: 2px solid #2b2b29;
+            box-shadow: inset 2px 3px 6px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-pixel);
+            font-size: 48px;
+            color: var(--screen-ink);
+        }
+
+        .lcd-screen::after { content: "^ _ ^"; }
+
+        .device-buttons {
+            display: flex;
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .btn-pill {
+            width: 16px; height: 7px;
+            background: #CCC8BC;
+            border-radius: 10px;
+            box-shadow: inset 1px 1px 2px rgba(255,255,255,0.9);
+        }
+
+        
+        .mood-lockup {
+            position: absolute;
+            bottom: 60px;
+            right: 40px;
+            z-index: 10;
+            text-align: right;
+        }
+
+        .mood-label {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 24px;
+            color: var(--text-main);
+            display: block;
+            margin-bottom: -15px;
+            margin-right: 5px;
+        }
+
+        .mood-state {
+            font-family: var(--font-pixel);
+            font-size: 60px;
+            color: var(--text-main);
+            letter-spacing: 2px;
+        }
+
+        
+        .cutout {
+            position: absolute;
+            font-size: 48px;
+            filter: drop-shadow(4px 10px 10px rgba(0,0,0,0.1));
+            z-index: 4;
+        }
+        .obj-1 { top: 180px; left: 50px; transform: rotate(-15deg); }
+        .obj-2 { top: 150px; right: 60px; transform: rotate(10deg); font-size: 56px; }
+        .obj-3 { bottom: 80px; left: 70px; transform: rotate(20deg); }
+
+        .star-pink {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            z-index: 2;
+            fill: var(--accent-pink);
+        }
+        .star-1 { top: 120px; right: 100px; transform: rotate(15deg); }
+        .star-2 { top: 450px; left: 40px; transform: rotate(-10deg); width: 40px; }
+
+        
+        .task-card {
+            margin: 0 24px;
+            background: #FFFFFF;
+            border-radius: 12px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(0,0,0,0.04);
+            overflow: hidden;
+        }
+
+        .task-header {
+            background: var(--accent-yellow-light);
+            padding: 12px 16px;
+            border-bottom: 1px solid #EBE9DC;
+        }
+
+        .task-header h3 {
+            margin: 0;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent-yellow-dark);
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            border-bottom: 1px solid #F5F4EF;
+            gap: 12px;
+        }
+
+        .task-item:last-child { border-bottom: none; }
+
+        .checkbox {
+            width: 18px; height: 18px;
+            border: 1.5px solid #D6D5D0;
+            border-radius: 4px;
+            flex-shrink: 0;
+        }
+
+        .checkbox.checked {
+            background: #EDF3FB;
+            border-color: #4A90E2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4A90E2;
+            font-size: 11px;
+        }
+
+        .task-text {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-main);
+            font-family: var(--font-ui);
+        }
+
+        
+        .bottom-nav {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 50px;
+            background: white;
+            padding: 12px 30px;
+            border-radius: 100px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .nav-dot { width: 8px; height: 8px; background: #D1D0CB; border-radius: 50%; }
+        .nav-dot.active { background: var(--text-main); }
+
+        .home-indicator {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 130px;
+            height: 5px;
+            background: var(--text-main);
+            border-radius: 100px;
+        }
+    </style>
+</head>
+<body vid="8">
+    <div class="device-container" vid="9">
+        
+        <svg class="star-pink star-1" viewBox="0 0 100 100" vid="10"><path d="M50 0 C50 40, 60 50, 100 50 C60 50, 50 60, 50 100 C50 60, 40 50, 0 50 C40 50, 50 40, 50 0" vid="11"></path></svg>
+        <svg class="star-pink star-2" viewBox="0 0 100 100" vid="12"><path d="M50 0 C50 40, 60 50, 100 50 C60 50, 50 60, 50 100 C50 60, 40 50, 0 50 C40 50, 50 40, 50 0" vid="13"></path></svg>
+
+        <header class="header" vid="14">
+            <h1 vid="15">Checking in<br vid="16">on the agent</h1>
+            <span class="script-sub" vid="17">currently thinking about sidequests</span>
+        </header>
+
+        <section class="device-hero" vid="18">
+            <div class="cutout obj-1" vid="19">🍓</div>
+            <div class="cutout obj-2" vid="20">🪴</div>
+            
+            <div class="hardware-device" vid="21">
+                <div class="lcd-screen" vid="22"></div>
+                <div class="device-buttons" vid="23">
+                    <div class="btn-pill" vid="24"></div>
+                    <div class="btn-pill" vid="25"></div>
+                </div>
+            </div>
+
+            <div class="cutout obj-3" vid="26">☕️</div>
+
+            <div class="mood-lockup" vid="27">
+                <span class="mood-label" vid="28">currently</span>
+                <span class="mood-state" vid="29">THINKING</span>
+            </div>
+        </section>
+
+        <div class="task-card" vid="30">
+            <div class="task-header" vid="31">
+                <h3 vid="32">Today's Top Priorities</h3>
+            </div>
+            <div class="task-item" vid="33">
+                <div class="checkbox checked" vid="34">✓</div>
+                <span class="task-text" vid="35">Categorized raw notes</span>
+            </div>
+            <div class="task-item" vid="36">
+                <div class="checkbox" vid="37"></div>
+                <span class="task-text" vid="38">Find aesthetic links</span>
+            </div>
+            <div class="task-item" vid="39">
+                <div class="checkbox" vid="40"></div>
+                <span class="task-text" vid="41">Clear internet caches</span>
+            </div>
+        </div>
+
+        <nav class="bottom-nav" vid="42">
+            <div class="nav-dot active" vid="43"></div>
+            <div class="nav-dot" vid="44"></div>
+            <div class="nav-dot" vid="45"></div>
+        </nav>
+
+        <div class="home-indicator" vid="46"></div>
+    </div>
+
+</body></html>

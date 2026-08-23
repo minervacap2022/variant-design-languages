@@ -1,0 +1,474 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Kiln Chat Interface</title>
+    <style vid="5">
+        :root {
+            
+            --bg-linen: #F9F8F6;
+            --bg-white: #FFFFFF;
+            --text-carbon: #2A2A2A;
+            --text-ash: #666666;
+            
+            
+            --mat-wood: #E3DBCB;
+            --mat-terracotta: #EFA48B;
+            --mat-grey: #D6D2D4;
+            --mat-copper-dark: #8B4513;
+            --mat-copper-light: #F4B886;
+            --mat-iridescent-1: #B89F65;
+            --mat-iridescent-2: #A8C6FA;
+            
+            
+            --space-xs: 4px;
+            --space-s: 8px;
+            --space-m: 16px;
+            --space-l: 24px;
+            --space-xl: 32px;
+
+            
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-serif: "Georgia", "Times New Roman", Times, serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-linen);
+            color: var(--text-carbon);
+            font-family: var(--font-sans);
+            line-height: 1.5;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        
+        header {
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 var(--space-m);
+            background-color: rgba(249, 248, 246, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.03);
+            flex-shrink: 0;
+            z-index: 10;
+        }
+
+        .menu-btn, .new-chat-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+
+        .menu-btn:active, .new-chat-btn:active {
+            background-color: rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: -0.02em;
+            color: var(--text-carbon);
+        }
+
+        
+        main {
+            flex: 1;
+            overflow-y: auto;
+            padding: var(--space-l) var(--space-m);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xl);
+            scroll-behavior: smooth;
+        }
+
+        .message {
+            max-width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-s);
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .message.user {
+            align-items: flex-end;
+        }
+
+        .message.ai {
+            align-items: flex-start;
+        }
+
+        .bubble {
+            padding: 10px 14px;
+            border-radius: 18px;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            max-width: 85%;
+            position: relative;
+        }
+
+        .message.user .bubble {
+            background-color: var(--mat-grey);
+            color: var(--text-carbon);
+            border-bottom-right-radius: 4px;
+            
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' opacity='0.5'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+        }
+
+        .message.ai .bubble {
+            background-color: transparent;
+            padding-left: 0;
+            color: var(--text-carbon);
+            max-width: 100%;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        
+        
+        .artifact-container {
+            width: 100%;
+            margin-top: var(--space-m);
+            margin-bottom: var(--space-s);
+            position: relative;
+            
+        }
+
+        .artifact {
+            position: relative;
+            background-color: var(--mat-wood);
+            padding: var(--space-l) var(--space-m) var(--space-l) var(--space-l);
+            box-shadow: 
+                0 4px 6px -1px rgba(0,0,0,0.1),
+                0 2px 4px -1px rgba(0,0,0,0.06);
+            
+            background-image: repeating-linear-gradient(90deg, transparent 0, transparent 2px, rgba(0,0,0,0.02) 2px, rgba(0,0,0,0.02) 4px);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-m);
+            border-radius: 2px; 
+            transform: rotate(-0.5deg); 
+        }
+
+        
+        .artifact::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 60%;
+            height: 80%;
+            background-color: var(--mat-terracotta);
+            z-index: -1;
+            transform: rotate(2deg);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-radius: 1px;
+        }
+
+        
+        .artifact-accent {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+            background: linear-gradient(135deg, var(--mat-copper-dark), var(--mat-copper-light));
+            position: relative;
+            box-shadow: inset 2px 2px 4px rgba(255,255,255,0.3), inset -2px -2px 4px rgba(0,0,0,0.3);
+            border: 1px solid rgba(0,0,0,0.1);
+            overflow: hidden;
+            border-radius: 2px;
+        }
+        
+        
+        .artifact-accent::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 30%, transparent 40%, rgba(0,0,0,0.2) 100%),
+                        repeating-linear-gradient(45deg, rgba(0,0,0,0.1) 0px, transparent 10px, rgba(0,0,0,0.1) 20px);
+            filter: contrast(150%);
+            mix-blend-mode: overlay;
+        }
+
+        .artifact-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-m);
+        }
+
+        .artifact-meta {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .artifact-label {
+            font-family: var(--font-sans);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: rgba(0,0,0,0.5);
+            margin-bottom: 2px;
+        }
+
+        .artifact-title {
+            font-family: var(--font-serif);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #3E2F28; 
+            line-height: 1.1;
+        }
+
+        .artifact-body {
+            font-family: var(--font-serif);
+            font-size: 0.95rem;
+            color: #4A3E36;
+            line-height: 1.5;
+            padding-right: var(--space-s);
+            position: relative;
+            z-index: 2;
+        }
+
+        
+        .stamp {
+            position: absolute;
+            bottom: var(--space-m);
+            right: var(--space-m);
+            width: 40px;
+            height: 40px;
+            border: 2px solid rgba(62, 47, 40, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: rotate(-15deg);
+            opacity: 0.6;
+        }
+        .stamp span {
+            font-family: var(--font-sans);
+            font-weight: 800;
+            font-size: 0.6rem;
+            color: rgba(62, 47, 40, 0.6);
+            letter-spacing: 0.05em;
+        }
+
+        
+        .artifact.variant-plate {
+            background-color: #ECECEC;
+        }
+        .artifact.variant-plate::before {
+            background: linear-gradient(135deg, #D6D2D4, #C0BAC5);
+            transform: rotate(-1deg);
+            top: 5px;
+            left: -5px;
+            right: auto;
+            left: -8px;
+            z-index: -1;
+        }
+        .artifact.variant-plate .artifact-accent {
+            background: linear-gradient(120deg, #B89F65, #A8C6FA, #DFA884);
+            filter: brightness(1.1) saturate(0.8);
+        }
+
+
+        
+        footer {
+            padding: var(--space-m);
+            background: var(--bg-linen);
+            
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .input-container {
+            position: relative;
+            background: var(--bg-white);
+            border-radius: 24px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+            border: 1px solid rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            padding: 8px 16px;
+            transition: all 0.2s;
+        }
+
+        .input-container:focus-within {
+            border-color: var(--mat-terracotta);
+            box-shadow: 0 4px 12px rgba(239, 164, 139, 0.15);
+        }
+
+        input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 8px 0;
+            font-size: 1rem;
+            font-family: var(--font-sans);
+            color: var(--text-carbon);
+            outline: none;
+        }
+
+        input::placeholder {
+            color: #999;
+        }
+
+        .send-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--mat-terracotta);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-left: 8px;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+        
+        .send-btn:active {
+            transform: scale(0.95);
+        }
+
+        
+        .icon {
+            width: 20px;
+            height: 20px;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+        }
+
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+<body vid="6">
+
+    <header vid="7">
+        <div class="menu-btn" vid="8">
+            <svg class="icon" viewBox="0 0 24 24" style="color: #666;" vid="9">
+                <line x1="3" y1="12" x2="21" y2="12" vid="10"></line>
+                <line x1="3" y1="6" x2="21" y2="6" vid="11"></line>
+                <line x1="3" y1="18" x2="21" y2="18" vid="12"></line>
+            </svg>
+        </div>
+        <div class="logo" vid="13">Claude</div>
+        <div class="new-chat-btn" vid="14">
+            <svg class="icon" viewBox="0 0 24 24" style="color: #666;" vid="15">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2" vid="16"></rect>
+                <line x1="12" y1="8" x2="12" y2="16" vid="17"></line>
+                <line x1="8" y1="12" x2="16" y2="12" vid="18"></line>
+            </svg>
+        </div>
+    </header>
+
+    <main vid="19">
+        
+        <div class="message user" vid="20">
+            <div class="bubble" vid="21">
+                I'm trying to understand the core principle of wabi-sabi in the context of digital design. Can you help me visualize it?
+            </div>
+        </div>
+
+        
+        <div class="message ai" vid="22">
+            <div class="bubble" vid="23">
+                Wabi-sabi is often misunderstood as simply "shabby chic," but in design, it represents a deeper acceptance of transience and imperfection. In a digital context, this means moving away from pixel-perfect sterility towards interfaces that feel "lived in" or handcrafted.
+            </div>
+            <div class="bubble" vid="24">
+                It values the asymmetrical, the rough, and the simple. I've crystallized this concept for you.
+            </div>
+
+            
+            <div class="artifact-container" vid="25">
+                <div class="artifact" vid="26">
+                    <div class="artifact-header" vid="27">
+                        <div class="artifact-accent" vid="28"></div> 
+                        <div class="artifact-meta" vid="29">
+                            <span class="artifact-label" vid="30">Concept 01</span>
+                            <span class="artifact-title" vid="31">Digital Patina</span>
+                        </div>
+                    </div>
+                    <div class="artifact-body" vid="32">
+                        The beauty of things imperfect, impermanent, and incomplete. A shift from the generated to the made.
+                    </div>
+                    <div class="stamp" vid="33"><span vid="34">KILN</span></div>
+                </div>
+            </div>
+
+            <div class="bubble" vid="35">
+                Notice how the card above feels distinct from the interface? It breaks the clean digital rhythm with warmth and texture, grounding the abstract concept in something that feels physical.
+            </div>
+        </div>
+
+        
+        <div class="message user" vid="36">
+            <div class="bubble" vid="37">
+                That's beautiful. What about the colors? How do earth tones fit into a screen?
+            </div>
+        </div>
+
+        
+        <div class="message ai" vid="38">
+            <div class="bubble" vid="39">
+                Earth tones ground the user. We use "fired" colors—ochres, ambers, and oxides—to create focal points of warmth against the cool, linen-like background.
+            </div>
+
+             
+             <div class="artifact-container" vid="40">
+                <div class="artifact variant-plate" vid="41">
+                    <div class="artifact-header" vid="42">
+                        <div class="artifact-accent" vid="43"></div> 
+                        <div class="artifact-meta" vid="44">
+                            <span class="artifact-label" vid="45">Palette 04</span>
+                            <span class="artifact-title" vid="46">Oxidized Glaze</span>
+                        </div>
+                    </div>
+                    <div class="artifact-body" vid="47">
+                        Colors born from heat and reaction. Copper green, burnt sienna, and ash grey create an emotional resonance.
+                    </div>
+                    <div class="stamp" style="border-color: rgba(100,100,120,0.3); transform: rotate(10deg);" vid="48"><span vid="49">EST</span></div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer vid="50">
+        <div class="input-container" vid="51">
+            <input type="text" placeholder="Reply to Claude..." vid="52">
+            <button class="send-btn" vid="53">
+                <svg class="icon" viewBox="0 0 24 24" style="stroke: white; width: 16px; height: 16px;" vid="54">
+                    <line x1="22" y1="2" x2="11" y2="13" vid="55"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2" vid="56"></polygon>
+                </svg>
+            </button>
+        </div>
+    </footer>
+
+
+</body></html>

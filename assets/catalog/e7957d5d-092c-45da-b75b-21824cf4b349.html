@@ -1,0 +1,623 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">root@nawfal:~$</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=VT323&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        :root {
+            --bsod-blue: #0000AA; 
+            --pure-blue: #0000FF;
+            --phosphor-white: #E0E0E0;
+            --phosphor-green: #39ff14;
+            --scanline-color: rgba(18, 16, 16, 0.5);
+            --window-bg: #000088;
+            --border-light: #aaaaff;
+            --border-dark: #000055;
+            --glitch-offset: 2px;
+        }
+
+        * {
+            box-sizing: border-box;
+            cursor: url('data:image/svg+xml;utf8,<svg width="12" height="20" viewBox="0 0 12 20" xmlns="http://www.w3.org/2000/svg"><rect width="12" height="20" fill="white"/></svg>'), auto;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--pure-blue);
+            font-family: 'VT323', monospace;
+            color: var(--phosphor-white);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            
+            user-select: none;
+        }
+
+        
+        .crt-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            background: 
+                linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 2px, 3px 100%;
+            animation: flicker 0.15s infinite;
+        }
+
+        .crt-scanline {
+            width: 100%;
+            height: 100px;
+            z-index: 9998;
+            background: linear-gradient(0deg, rgba(0,0,0,0) 0%, rgba(255, 255, 255, 0.1) 50%, rgba(0,0,0,0) 100%);
+            opacity: 0.1;
+            position: fixed;
+            bottom: 100%;
+            pointer-events: none;
+            animation: scanline 10s linear infinite;
+        }
+
+        @keyframes scanline {
+            0% { bottom: 100%; }
+            100% { bottom: -100px; }
+        }
+
+        @keyframes flicker {
+            0% { opacity: 0.97; }
+            5% { opacity: 0.95; }
+            10% { opacity: 0.9; }
+            15% { opacity: 0.95; }
+            20% { opacity: 0.99; }
+            50% { opacity: 0.95; }
+            100% { opacity: 0.98; }
+        }
+
+        
+        #desktop {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            background-color: var(--bsod-blue);
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        
+        .window {
+            position: absolute;
+            background: var(--window-bg);
+            border: 2px solid var(--phosphor-white);
+            box-shadow: 10px 10px 0px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+            min-width: 300px;
+            max-width: 800px;
+            animation: bootUp 0.3s ease-out forwards;
+        }
+
+        @keyframes bootUp {
+            0% { transform: scale(0.1) skewX(20deg); opacity: 0; }
+            80% { transform: scale(1.02) skewX(-2deg); opacity: 1; }
+            100% { transform: scale(1) skewX(0); opacity: 1; }
+        }
+
+        .title-bar {
+            background: var(--phosphor-white);
+            color: var(--bsod-blue);
+            padding: 4px 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            cursor: grab;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid var(--phosphor-white);
+        }
+
+        .title-bar:active {
+            cursor: grabbing;
+        }
+
+        .window-controls span {
+            border: 1px solid var(--bsod-blue);
+            width: 16px;
+            height: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 4px;
+            font-size: 14px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .window-controls span:hover {
+            background: var(--bsod-blue);
+            color: var(--phosphor-white);
+        }
+
+        .window-content {
+            padding: 16px;
+            overflow-y: auto;
+            max-height: 70vh;
+        }
+
+        
+        h1, h2, h3 {
+            margin: 0 0 16px 0;
+            font-weight: normal;
+            text-transform: uppercase;
+        }
+
+        p {
+            margin-bottom: 16px;
+            line-height: 1.4;
+        }
+
+        .prompt {
+            color: var(--phosphor-green);
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 1.2em;
+            background: var(--phosphor-green);
+            animation: blink 1s step-end infinite;
+            vertical-align: text-bottom;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        
+        .file-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 16px;
+        }
+
+        .file-item {
+            text-align: center;
+            cursor: pointer;
+            padding: 8px;
+            border: 1px dashed transparent;
+        }
+
+        .file-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px dashed var(--phosphor-white);
+        }
+
+        .file-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .ascii-art {
+            white-space: pre;
+            font-size: 10px;
+            line-height: 10px;
+            color: var(--phosphor-white);
+            margin-bottom: 20px;
+            text-shadow: 0 0 5px var(--phosphor-white);
+        }
+
+        
+        .glitch {
+            position: relative;
+        }
+        
+        .glitch::before, .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bsod-blue);
+        }
+        
+        .glitch::before {
+            left: 2px;
+            text-shadow: -1px 0 red;
+            clip: rect(24px, 550px, 90px, 0);
+            animation: glitch-anim-2 3s infinite linear alternate-reverse;
+        }
+        
+        .glitch::after {
+            left: -2px;
+            text-shadow: -1px 0 blue;
+            clip: rect(85px, 550px, 140px, 0);
+            animation: glitch-anim 2.5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(11px, 9999px, 81px, 0); }
+            20% { clip: rect(96px, 9999px, 5px, 0); }
+            40% { clip: rect(23px, 9999px, 63px, 0); }
+            60% { clip: rect(55px, 9999px, 14px, 0); }
+            80% { clip: rect(8px, 9999px, 29px, 0); }
+            100% { clip: rect(72px, 9999px, 48px, 0); }
+        }
+
+        @keyframes glitch-anim-2 {
+            0% { clip: rect(65px, 9999px, 100px, 0); }
+            20% { clip: rect(12px, 9999px, 5px, 0); }
+            40% { clip: rect(87px, 9999px, 19px, 0); }
+            60% { clip: rect(10px, 9999px, 68px, 0); }
+            80% { clip: rect(5px, 9999px, 24px, 0); }
+            100% { clip: rect(44px, 9999px, 93px, 0); }
+        }
+
+        
+        .log-entry {
+            border-left: 2px solid var(--phosphor-white);
+            padding-left: 12px;
+            margin-bottom: 20px;
+        }
+        .log-date {
+            color: #FFFF00;
+            font-weight: bold;
+        }
+
+        
+        #taskbar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--phosphor-white);
+            padding: 4px;
+            display: flex;
+            gap: 8px;
+            z-index: 1000;
+        }
+
+        .task-btn {
+            background: var(--bsod-blue);
+            color: var(--phosphor-white);
+            border: none;
+            padding: 4px 12px;
+            font-family: inherit;
+            font-size: 18px;
+            cursor: pointer;
+            box-shadow: inset 2px 2px 0px rgba(255,255,255,0.2), inset -2px -2px 0px rgba(0,0,0,0.5);
+        }
+
+        .task-btn:active {
+            box-shadow: inset 2px 2px 0px rgba(0,0,0,0.5);
+            transform: translateY(1px);
+        }
+
+        
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bsod-blue);
+            border-left: 1px solid var(--phosphor-white);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--phosphor-white);
+            border: 1px solid var(--bsod-blue);
+        }
+
+        .cmd-line {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 5px;
+        }
+        
+        .matrix-rain {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.1;
+        }
+    </style>
+</head>
+<body vid="9">
+
+<div class="crt-overlay" vid="10"></div>
+<div class="crt-scanline" vid="11"></div>
+
+<canvas id="matrixCanvas" class="matrix-rain" vid="12"></canvas>
+
+<div id="desktop" vid="13">
+    
+    
+    <div class="window" id="win-terminal" style="top: 50px; left: 50px; width: 600px; z-index: 10;" vid="14">
+        <div class="title-bar" data-target="win-terminal" vid="15">
+            <span vid="16">TERMINAL_V1.0.exe</span>
+            <div class="window-controls" vid="17">
+                <span class="min" vid="18">_</span>
+                <span class="close" vid="19">X</span>
+            </div>
+        </div>
+        <div class="window-content" vid="20">
+            <div class="ascii-art" vid="21">
+  _   _    _    __        _______    _    _     
+ | \ | |  / \   \ \      / /  ___|  / \  | |    
+ |  \| | / _ \   \ \ /\ / /| |_    / _ \ | |    
+ | |\  |/ ___ \   \ V  V / |  _|  / ___ \| |___ 
+ |_| \_/_/   \_\   \_/\_/  |_|   /_/   \_\_____|
+            </div>
+            
+            <div class="cmd-line" vid="22">
+                <span class="prompt" vid="23">root@nawfal:~$</span>
+                <span vid="24">cat welcome_message.txt</span>
+            </div>
+            <p vid="25">Welcome to NJ-OS [Version 10.0.1985]<br vid="26">
+            (c) Nawfal Jaffri Corporation. All rights reserved.</p>
+            <p vid="27">System Status: <span style="color:#0f0" vid="28">ONLINE</span><br vid="29">
+            Memory: 640KB OK<br vid="30">
+            Subject: Computer Science &amp; AI Major @ UoB Dubai</p>
+            
+            <div class="cmd-line" vid="31">
+                <span class="prompt" vid="32">root@nawfal:~$</span>
+                <span id="typewriter" vid="33"></span><span class="cursor" vid="34"></span>
+            </div>
+
+            <br vid="35">
+            <p style="color: #aaaaff" vid="36">Type 'help' for commands or use the GUI windows.</p>
+        </div>
+    </div>
+
+    
+    <div class="window" id="win-projects" style="top: 150px; left: 400px; width: 500px; z-index: 5; display: none;" vid="37">
+        <div class="title-bar" data-target="win-projects" vid="38">
+            <span vid="39">./PROJECTS/DIRECTORY</span>
+            <div class="window-controls" vid="40">
+                <span class="min" onclick="minimize('win-projects')" vid="41">_</span>
+                <span class="close" onclick="closeWin('win-projects')" vid="42">X</span>
+            </div>
+        </div>
+        <div class="window-content" vid="43">
+            <p vid="44">Listing directory contents...</p>
+            <div class="file-grid" vid="45">
+                <div class="file-item" vid="46">
+                    <span class="file-icon" vid="47">[DIR]</span>
+                    <span vid="48">AI_Models</span>
+                </div>
+                <div class="file-item" vid="49">
+                    <span class="file-icon" vid="50">[EXE]</span>
+                    <span vid="51">Neuro_Net.py</span>
+                </div>
+                <div class="file-item" vid="52">
+                    <span class="file-icon" vid="53">[HTML]</span>
+                    <span vid="54">UX_Portfolio</span>
+                </div>
+                <div class="file-item" vid="55">
+                    <span class="file-icon" vid="56">[IMG]</span>
+                    <span vid="57">Graphic_Design</span>
+                </div>
+                <div class="file-item" vid="58">
+                    <span class="file-icon" vid="59">[BIN]</span>
+                    <span vid="60">Kernel_Mods</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="window" id="win-exp" style="top: 100px; left: 100px; width: 450px; z-index: 6; display: none;" vid="61">
+        <div class="title-bar" data-target="win-exp" vid="62">
+            <span vid="63">SYSTEM_LOGS.txt</span>
+            <div class="window-controls" vid="64">
+                <span class="min" onclick="minimize('win-exp')" vid="65">_</span>
+                <span class="close" onclick="closeWin('win-exp')" vid="66">X</span>
+            </div>
+        </div>
+        <div class="window-content" vid="67">
+            <h3 class="glitch" data-text="EXPERIENCE_LOG" vid="68">EXPERIENCE_LOG</h3>
+            
+            <div class="log-entry" vid="69">
+                <div class="log-date" vid="70">[2023 - PRESENT]</div>
+                <strong vid="71">University of Birmingham Dubai</strong><br vid="72">
+                &gt; Initializing CS &amp; AI Major modules...<br vid="73">
+                &gt; Loading Data Structures, Algo, &amp; Machine Learning...
+            </div>
+
+            <div class="log-entry" vid="74">
+                <div class="log-date" vid="75">[SUMMER 2022]</div>
+                <strong vid="76">Freelance Developer</strong><br vid="77">
+                &gt; Executed full-stack web solutions.<br vid="78">
+                &gt; Optimized UX render times by 40%.
+            </div>
+
+             <div class="log-entry" vid="79">
+                <div class="log-date" vid="80">[RUNTIME ERROR]</div>
+                <strong vid="81">Previous Life</strong><br vid="82">
+                &gt; Data corrupted. attempting recovery...
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="window" id="win-about" style="top: 200px; left: 300px; width: 400px; z-index: 7; display: none;" vid="83">
+        <div class="title-bar" data-target="win-about" vid="84">
+            <span vid="85">ABOUT_ME.info</span>
+            <div class="window-controls" vid="86">
+                <span class="min" onclick="minimize('win-about')" vid="87">_</span>
+                <span class="close" onclick="closeWin('win-about')" vid="88">X</span>
+            </div>
+        </div>
+        <div class="window-content" vid="89">
+            <div style="float: left; width: 100px; height: 100px; background: #fff; margin-right: 15px; border: 1px solid blue; display: flex; align-items: center; justify-content: center; color: blue;" vid="90">
+                IMG_01
+            </div>
+            <p vid="91"><strong vid="92">NAWFAL JAFFRI</strong></p>
+            <p vid="93">An explorer of digital frontiers and neural networks. Obsessed with the intersection of retro aesthetics and future tech.</p>
+            <p vid="94">Specialties: Python, JavaScript, Neural Networks, UI Forensics.</p>
+            <p style="clear: both; margin-top: 20px;" vid="95">&gt; Contact: root@nawfal.dev<br vid="96">&gt; Node: Dubai, UAE</p>
+        </div>
+    </div>
+
+</div>
+
+
+<div id="taskbar" vid="97">
+    <button class="task-btn" onclick="openWin('win-terminal')" vid="98">TERM</button>
+    <button class="task-btn" onclick="openWin('win-projects')" vid="99">PROJ</button>
+    <button class="task-btn" onclick="openWin('win-exp')" vid="100">LOGS</button>
+    <button class="task-btn" onclick="openWin('win-about')" vid="101">INFO</button>
+    <div style="flex-grow: 1;" vid="102"></div>
+    <div style="padding: 4px 12px; color: blue; font-weight: bold; align-self: center;" id="clock" vid="103">00:00:00</div>
+</div>
+
+<script vid="104">
+    
+    const textToType = "sh ./init_portfolio.sh";
+    const typeWriterElement = document.getElementById('typewriter');
+    let i = 0;
+
+    function typeWriter() {
+        if (i < textToType.length) {
+            typeWriterElement.innerHTML += textToType.charAt(i);
+            i++;
+            setTimeout(typeWriter, 100);
+        } else {
+            setTimeout(() => {
+                openWin('win-projects');
+            }, 500);
+        }
+    }
+    setTimeout(typeWriter, 1000);
+
+    
+    let zIndexCounter = 100;
+    
+    function makeDraggable(el) {
+        let pos1 = 0, pos2 = 0, pos3 = 0, pos4 = 0;
+        const titleBar = el.querySelector('.title-bar');
+        
+        if (titleBar) {
+            titleBar.onmousedown = dragMouseDown;
+        }
+
+        el.onmousedown = function() {
+            zIndexCounter++;
+            el.style.zIndex = zIndexCounter;
+        }
+
+        function dragMouseDown(e) {
+            e = e || window.event;
+            e.preventDefault();
+            pos3 = e.clientX;
+            pos4 = e.clientY;
+            document.onmouseup = closeDragElement;
+            document.onmousemove = elementDrag;
+        }
+
+        function elementDrag(e) {
+            e = e || window.event;
+            e.preventDefault();
+            pos1 = pos3 - e.clientX;
+            pos2 = pos4 - e.clientY;
+            pos3 = e.clientX;
+            pos4 = e.clientY;
+            el.style.top = (el.offsetTop - pos2) + "px";
+            el.style.left = (el.offsetLeft - pos1) + "px";
+        }
+
+        function closeDragElement() {
+            document.onmouseup = null;
+            document.onmousemove = null;
+        }
+    }
+
+    document.querySelectorAll('.window').forEach(win => {
+        makeDraggable(win);
+    });
+
+    
+    function openWin(id) {
+        const win = document.getElementById(id);
+        win.style.display = 'flex';
+        zIndexCounter++;
+        win.style.zIndex = zIndexCounter;
+        
+        
+        win.style.animation = 'none';
+        win.offsetHeight; 
+        win.style.animation = 'bootUp 0.3s ease-out forwards';
+    }
+
+    function closeWin(id) {
+        document.getElementById(id).style.display = 'none';
+    }
+    
+    function minimize(id) {
+        
+        closeWin(id);
+    }
+
+    
+    function updateClock() {
+        const now = new Date();
+        document.getElementById('clock').innerText = now.toLocaleTimeString();
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    
+    const canvas = document.getElementById('matrixCanvas');
+    const ctx = canvas.getContext('2d');
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const katakana = 'アァカサタナハマヤャラワガザダバパイィキシチニヒミリヂギジヂビピウゥクスツヌフムユュルグズブヅプエェケセテネヘメレゲゼデベペオォコソトノホモヨョロヲゴゾドボポ1234567890ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    const characters = katakana.split('');
+    const fontSize = 16;
+    const columns = canvas.width/fontSize;
+    const drops = [];
+
+    for(let x = 0; x < columns; x++) drops[x] = 1;
+
+    function drawMatrix() {
+        ctx.fillStyle = 'rgba(0, 0, 255, 0.05)'; 
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = '#0F0'; 
+        ctx.font = fontSize + 'px monospace';
+
+        for(let i = 0; i < drops.length; i++) {
+            const text = characters[Math.floor(Math.random()*characters.length)];
+            ctx.fillText(text, i*fontSize, drops[i]*fontSize);
+
+            if(drops[i]*fontSize > canvas.height && Math.random() > 0.975)
+                drops[i] = 0;
+            drops[i]++;
+        }
+    }
+    setInterval(drawMatrix, 50);
+
+    
+    window.addEventListener('resize', () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    });
+
+</script>
+
+</body></html>

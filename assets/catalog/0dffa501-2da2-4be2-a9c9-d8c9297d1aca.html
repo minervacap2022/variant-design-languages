@@ -1,0 +1,388 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Shader Library - Pure WebGL Dashboard</title>
+    <style vid="5">
+        :root {
+            --bg-color: #060608;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background-color: var(--bg-color);
+            
+            cursor: crosshair; 
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body vid="6">
+    <canvas id="glcanvas" vid="7"></canvas>
+
+    <script vid="8">
+        const canvas = document.getElementById('glcanvas');
+        
+        const gl = canvas.getContext('webgl2', { antialias: false, preserveDrawingBuffer: true });
+
+        if (!gl) {
+            console.error("WebGL2 is not supported by your browser.");
+            document.body.innerHTML = '<div style="color:white; padding:2rem; font-family:monospace;">WebGL2 is required for this shader library.</div>';
+        }
+
+        
+
+        
+        const vertexShaderSource = `#version 300 es
+            out vec2 vUv;
+            void main() {
+                float x = -1.0 + float((gl_VertexID & 1) << 2);
+                float y = -1.0 + float((gl_VertexID & 2) << 1);
+                vUv = vec2(x, y) * 0.5 + 0.5;
+                gl_Position = vec4(x, y, 0.0, 1.0);
+            }
+        `;
+
+        
+        const fragmentShaderSource = `#version 300 es
+            precision highp float;
+            
+            in vec2 vUv;
+            out vec4 fragColor;
+            
+            uniform vec2 u_resolution;
+            uniform float u_time;
+            uniform vec2 u_mouse;
+
+            // --- CONSTANTS & GRID SETUP ---
+            #define BG_COLOR vec3(0.024, 0.024, 0.031)
+            #define LINE_COLOR vec3(1.0)
+            
+            // Asymmetric layout coordinates
+            const float SPLIT_X = 0.58;
+            const float SPLIT_Y_LEFT = 0.65;
+            const float SPLIT_Y_RIGHT = 0.35;
+
+            // --- UTILITIES ---
+            // Static hash for museum-quality grain (Time independent)
+            float hash(vec2 p) {
+                return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+            }
+
+            mat2 rot(float a) {
+                float s = sin(a), c = cos(a);
+                return mat2(c, -s, s, c);
+            }
+
+            // --- CELL 1: 3D RAYMARCHED GYROID (Top Left) ---
+            float sdGyroid(vec3 p) {
+                return dot(sin(p), cos(p.zxy));
+            }
+            
+            float map1(vec3 p) {
+                p.xy *= rot(u_time * 0.1);
+                p.yz *= rot(u_time * 0.15);
+                float scale = 3.0;
+                float g = abs(sdGyroid(p * scale)) / scale - 0.02;
+                float bounds = length(p) - 1.2;
+                return max(bounds, g);
+            }
+
+            vec3 getNormal1(vec3 p) {
+                vec2 e = vec2(0.002, 0.0);
+                return normalize(vec3(
+                    map1(p+e.xyy) - map1(p-e.xyy),
+                    map1(p+e.yxy) - map1(p-e.yxy),
+                    map1(p+e.yyx) - map1(p-e.yyx)
+                ));
+            }
+
+            vec3 renderCell1(vec2 uv, float aspect) {
+                vec2 p = uv * 2.0 - 1.0;
+                p.x *= aspect;
+                
+                vec3 ro = vec3(0.0, 0.0, 2.5);
+                vec3 rd = normalize(vec3(p, -1.0));
+                
+                float t = 0.0;
+                for(int i = 0; i < 80; i++) {
+                    vec3 pos = ro + rd * t;
+                    float h = map1(pos);
+                    if(h < 0.001 || t > 5.0) break;
+                    t += h;
+                }
+                
+                vec3 col = BG_COLOR;
+                if(t < 5.0) {
+                    vec3 pos = ro + rd * t;
+                    vec3 n = getNormal1(pos);
+                    vec3 light = normalize(vec3(1.0, 2.0, 1.0));
+                    float diff = max(dot(n, light), 0.0);
+                    float amb = 0.5 + 0.5 * n.y;
+                    float fresnel = pow(1.0 - max(dot(n, -rd), 0.0), 3.0);
+                    
+                    // High-end monochrome material
+                    col = vec3(0.1) + vec3(0.8) * diff * amb;
+                    col += vec3(fresnel * 0.5);
+                    col = mix(col, BG_COLOR, smoothstep(1.0, 5.0, t)); // Fog
+                }
+                return col;
+            }
+
+            // --- CELL 2: DATA CONTOURS (Bottom Left) ---
+            vec3 renderCell2(vec2 uv, float aspect) {
+                vec2 p = uv * 2.0 - 1.0;
+                p.x *= aspect;
+                p *= 3.0;
+                
+                float val = sin(p.x + u_time * 0.5) * cos(p.y + u_time * 0.3) + 
+                            sin(p.x * 0.5 - u_time * 0.2) * cos(p.y * 0.5 + u_time * 0.4);
+                            
+                // Sharp anti-aliased contour lines using fwidth
+                float v = val * 4.0;
+                float lines = abs(fract(v) - 0.5) / fwidth(v);
+                float mask = smoothstep(1.5, 0.0, lines);
+                
+                // Subtle background gradient based on value
+                vec3 base = mix(BG_COLOR, vec3(0.15), (val + 1.0) * 0.25);
+                return mix(base, vec3(0.8), mask);
+            }
+
+            // --- CELL 3: DASHBOARD RADIAL HUD (Top Right) ---
+            vec3 renderCell3(vec2 uv, float aspect) {
+                vec2 p = uv * 2.0 - 1.0;
+                p.x *= aspect;
+                
+                float r = length(p);
+                float a = atan(p.y, p.x);
+                
+                vec3 col = BG_COLOR;
+                
+                // Outer ring dashed
+                float d1 = abs(r - 0.7) - 0.01;
+                float dash1 = smoothstep(0.5, 0.6, sin(a * 30.0 + u_time * 2.0));
+                if(d1 < 0.0 && dash1 > 0.5) col = vec3(0.6);
+                
+                // Inner solid ring
+                float d2 = abs(r - 0.5) - 0.003;
+                if(d2 < 0.0) col = vec3(0.4);
+                
+                // Scanning radar line
+                float line = smoothstep(0.05, 0.0, abs(fract(a / 6.2831 - u_time * 0.2) - 0.5));
+                if(r < 0.7 && r > 0.2) {
+                    col = mix(col, vec3(0.9), line * 0.5);
+                }
+                
+                // Center data point
+                if(r < 0.05) col = vec3(1.0);
+                
+                // Concentric background grid
+                float grid = abs(fract(r * 10.0) - 0.5) / fwidth(r * 10.0);
+                col = mix(col, vec3(0.15), smoothstep(1.0, 0.0, grid) * 0.3);
+                
+                return col;
+            }
+
+            // --- CELL 4: VORONOI CELLULAR (Bottom Right) ---
+            vec2 hash2(vec2 p) {
+                p = vec2(dot(p,vec2(127.1,311.7)), dot(p,vec2(269.5,183.3)));
+                return fract(sin(p)*43758.5453);
+            }
+
+            vec3 renderCell4(vec2 uv, float aspect) {
+                vec2 p = uv * 2.0 - 1.0;
+                p.x *= aspect;
+                p *= 4.0;
+                
+                vec2 n = floor(p);
+                vec2 f = fract(p);
+                
+                float md = 8.0;
+                vec2 mo;
+                
+                // Find closest point
+                for(int j=-1; j<=1; j++) {
+                    for(int i=-1; i<=1; i++) {
+                        vec2 g = vec2(float(i),float(j));
+                        vec2 o = hash2(n + g);
+                        // Animate point
+                        o = 0.5 + 0.5*sin(u_time + 6.2831*o);
+                        vec2 r = g + o - f;
+                        float d = dot(r,r);
+                        if(d < md) {
+                            md = d;
+                            mo = r;
+                        }
+                    }
+                }
+                
+                // Calculate borders
+                float md2 = 8.0;
+                for(int j=-2; j<=2; j++) {
+                    for(int i=-2; i<=2; i++) {
+                        vec2 g = vec2(float(i),float(j));
+                        vec2 o = hash2(n + g);
+                        o = 0.5 + 0.5*sin(u_time + 6.2831*o);
+                        vec2 r = g + o - f;
+                        if(dot(r-mo, r-mo) > 0.00001) {
+                            md2 = min(md2, dot(0.5*(mo+r), normalize(r-mo)));
+                        }
+                    }
+                }
+                
+                vec3 col = BG_COLOR;
+                // Draw borders
+                float border = smoothstep(0.04, 0.0, md2);
+                col = mix(col, vec3(0.7), border);
+                
+                // Highlight center point
+                float center = smoothstep(0.05, 0.0, length(mo));
+                col = mix(col, vec3(1.0), center);
+                
+                return col;
+            }
+
+            void main() {
+                // Exact 1 pixel size in UV space
+                vec2 px = 1.0 / u_resolution.xy;
+                
+                vec3 color = BG_COLOR;
+                
+                // Determine layout region and remap UVs to [0, 1] for that cell
+                if(vUv.x < SPLIT_X) {
+                    if(vUv.y > (1.0 - SPLIT_Y_LEFT)) {
+                        // Top Left
+                        vec2 localUV = vec2(vUv.x / SPLIT_X, (vUv.y - (1.0 - SPLIT_Y_LEFT)) / SPLIT_Y_LEFT);
+                        float aspect = (u_resolution.x * SPLIT_X) / (u_resolution.y * SPLIT_Y_LEFT);
+                        color = renderCell1(localUV, aspect);
+                    } else {
+                        // Bottom Left
+                        vec2 localUV = vec2(vUv.x / SPLIT_X, vUv.y / (1.0 - SPLIT_Y_LEFT));
+                        float aspect = (u_resolution.x * SPLIT_X) / (u_resolution.y * (1.0 - SPLIT_Y_LEFT));
+                        color = renderCell2(localUV, aspect);
+                    }
+                } else {
+                    if(vUv.y > (1.0 - SPLIT_Y_RIGHT)) {
+                        // Top Right
+                        vec2 localUV = vec2((vUv.x - SPLIT_X) / (1.0 - SPLIT_X), (vUv.y - (1.0 - SPLIT_Y_RIGHT)) / SPLIT_Y_RIGHT);
+                        float aspect = (u_resolution.x * (1.0 - SPLIT_X)) / (u_resolution.y * SPLIT_Y_RIGHT);
+                        color = renderCell3(localUV, aspect);
+                    } else {
+                        // Bottom Right
+                        vec2 localUV = vec2((vUv.x - SPLIT_X) / (1.0 - SPLIT_X), vUv.y / (1.0 - SPLIT_Y_RIGHT));
+                        float aspect = (u_resolution.x * (1.0 - SPLIT_X)) / (u_resolution.y * (1.0 - SPLIT_Y_RIGHT));
+                        color = renderCell4(localUV, aspect);
+                    }
+                }
+
+                // --- 1 PIXEL GRID LINES OVERLAY ---
+                // Convert coordinates to physical pixels for precise 1px drawing
+                vec2 fragCoord = vUv * u_resolution;
+                float splitX_px = u_resolution.x * SPLIT_X;
+                float splitYLeft_px = u_resolution.y * (1.0 - SPLIT_Y_LEFT);
+                float splitYRight_px = u_resolution.y * (1.0 - SPLIT_Y_RIGHT);
+
+                // Vertical Divider
+                if(abs(fragCoord.x - splitX_px) < 0.5) color = LINE_COLOR;
+                
+                // Horizontal Divider (Left)
+                if(fragCoord.x < splitX_px && abs(fragCoord.y - splitYLeft_px) < 0.5) color = LINE_COLOR;
+                
+                // Horizontal Divider (Right)
+                if(fragCoord.x > splitX_px && abs(fragCoord.y - splitYRight_px) < 0.5) color = LINE_COLOR;
+
+                // Frame Borders (1px inset)
+                if(fragCoord.x < 1.0 || fragCoord.x > u_resolution.x - 1.0 || 
+                   fragCoord.y < 1.0 || fragCoord.y > u_resolution.y - 1.0) {
+                    color = LINE_COLOR;
+                }
+
+                // --- GLOBAL STATIC NOISE ---
+                // Purely static hash applied as a filmic dither layer, no time variable
+                float noise = hash(vUv * u_resolution);
+                color = mix(color, vec3(noise), 0.03);
+
+                fragColor = vec4(color, 1.0);
+            }
+        `;
+
+        
+        function compileShader(type, source) {
+            const shader = gl.createShader(type);
+            gl.shaderSource(shader, source);
+            gl.compileShader(shader);
+            if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                console.error('Shader compile error:', gl.getShaderInfoLog(shader));
+                gl.deleteShader(shader);
+                return null;
+            }
+            return shader;
+        }
+
+        const vs = compileShader(gl.VERTEX_SHADER, vertexShaderSource);
+        const fs = compileShader(gl.FRAGMENT_SHADER, fragmentShaderSource);
+
+        const program = gl.createProgram();
+        gl.attachShader(program, vs);
+        gl.attachShader(program, fs);
+        gl.linkProgram(program);
+
+        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+            console.error('Program link error:', gl.getProgramInfoLog(program));
+        }
+
+        gl.useProgram(program);
+
+        
+        const uResLocation = gl.getUniformLocation(program, "u_resolution");
+        const uTimeLocation = gl.getUniformLocation(program, "u_time");
+        const uMouseLocation = gl.getUniformLocation(program, "u_mouse");
+
+        
+        let mouseX = 0, mouseY = 0;
+        window.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        
+        function resizeCanvas() {
+            const pixelRatio = window.devicePixelRatio || 1;
+            canvas.width = window.innerWidth * pixelRatio;
+            canvas.height = window.innerHeight * pixelRatio;
+            gl.viewport(0, 0, canvas.width, canvas.height);
+            gl.uniform2f(uResLocation, canvas.width, canvas.height);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        
+        const startTime = performance.now();
+
+        function render() {
+            const currentTime = (performance.now() - startTime) / 1000.0;
+            
+            gl.uniform1f(uTimeLocation, currentTime);
+            
+            gl.uniform2f(uMouseLocation, mouseX / window.innerWidth, 1.0 - (mouseY / window.innerHeight));
+
+            
+            gl.drawArrays(gl.TRIANGLES, 0, 3);
+            
+            requestAnimationFrame(render);
+        }
+
+        requestAnimationFrame(render);
+    </script>
+
+</body></html>

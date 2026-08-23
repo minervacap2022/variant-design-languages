@@ -1,0 +1,2571 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Shelf Life - 3D Library</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" vid="6">
+    
+    <style vid="8">
+        :root {
+            
+            --wall-bg: #1e1b1a;
+            --wall-light: radial-gradient(circle at 50% 0%, rgba(255, 214, 153, 0.15) 0%, transparent 70%);
+            --wood-front: #4a2c11;
+            --wood-top: #633f1f;
+            --wood-side: #3d230d;
+        }
+
+        .theme-light {
+            --wall-bg: #f3f0ea;
+            --wall-light: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.8) 0%, transparent 70%);
+            --wood-front: #d4a373;
+            --wood-top: #e6ccb2;
+            --wood-side: #b5835a;
+        }
+
+        .theme-painted {
+            --wall-bg: #2a3b4c;
+            --wall-light: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            --wood-front: #f8f9fa;
+            --wood-top: #e9ecef;
+            --wood-side: #dee2e6;
+        }
+
+        body {
+            background-color: var(--wall-bg);
+            background-image: var(--wall-light);
+            transition: background-color 0.5s ease;
+            overflow: hidden; 
+        }
+
+        
+        .perspective-view {
+            perspective: 1400px;
+            perspective-origin: 50% 40%;
+        }
+
+        .preserve-3d {
+            transform-style: preserve-3d;
+        }
+
+        
+        .vertical-text {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            transform: rotate(180deg); 
+        }
+
+        .book-hover {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .book-hover:hover {
+            transform: translateZ(15px) translateY(-5px);
+            cursor: pointer;
+        }
+
+        .book-pages-texture {
+            background-image: repeating-linear-gradient(
+                to right,
+                transparent,
+                transparent 1px,
+                rgba(0, 0, 0, 0.05) 1px,
+                rgba(0, 0, 0, 0.05) 2px
+            );
+        }
+
+        .gold-foil {
+            color: #d4af37;
+            text-shadow: 0 1px 1px rgba(0,0,0,0.5);
+        }
+
+        
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+
+        
+        @keyframes scan-line {
+            0% { top: 0%; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+        .animate-scan {
+            animation: scan-line 2s linear infinite;
+        }
+    </style>
+
+  <style type="text/css">
+*, ::before, ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}
+
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}/*
+! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com
+*//*
+1. Prevent padding and border from affecting element width. (https://github.com/mozdevs/cssremedy/issues/4)
+2. Allow adding a border to an element by just adding a border-width. (https://github.com/tailwindcss/tailwindcss/pull/116)
+*/
+
+*,
+::before,
+::after {
+  box-sizing: border-box; /* 1 */
+  border-width: 0; /* 2 */
+  border-style: solid; /* 2 */
+  border-color: #e5e7eb; /* 2 */
+}
+
+::before,
+::after {
+  --tw-content: '';
+}
+
+/*
+1. Use a consistent sensible line-height in all browsers.
+2. Prevent adjustments of font size after orientation changes in iOS.
+3. Use a more readable tab size.
+4. Use the user's configured `sans` font-family by default.
+5. Use the user's configured `sans` font-feature-settings by default.
+6. Use the user's configured `sans` font-variation-settings by default.
+7. Disable tap highlights on iOS
+*/
+
+html,
+:host {
+  line-height: 1.5; /* 1 */
+  -webkit-text-size-adjust: 100%; /* 2 */
+  -moz-tab-size: 4; /* 3 */
+  tab-size: 4; /* 3 */
+  font-family: Inter, sans-serif; /* 4 */
+  font-feature-settings: normal; /* 5 */
+  font-variation-settings: normal; /* 6 */
+  -webkit-tap-highlight-color: transparent; /* 7 */
+}
+
+/*
+1. Remove the margin in all browsers.
+2. Inherit line-height from `html` so users can set them as a class directly on the `html` element.
+*/
+
+body {
+  margin: 0; /* 1 */
+  line-height: inherit; /* 2 */
+}
+
+/*
+1. Add the correct height in Firefox.
+2. Correct the inheritance of border color in Firefox. (https://bugzilla.mozilla.org/show_bug.cgi?id=190655)
+3. Ensure horizontal rules are visible by default.
+*/
+
+hr {
+  height: 0; /* 1 */
+  color: inherit; /* 2 */
+  border-top-width: 1px; /* 3 */
+}
+
+/*
+Add the correct text decoration in Chrome, Edge, and Safari.
+*/
+
+abbr:where([title]) {
+  text-decoration: underline dotted;
+}
+
+/*
+Remove the default font size and weight for headings.
+*/
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/*
+Reset links to optimize for opt-in styling instead of opt-out.
+*/
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+/*
+Add the correct font weight in Edge and Safari.
+*/
+
+b,
+strong {
+  font-weight: bolder;
+}
+
+/*
+1. Use the user's configured `mono` font-family by default.
+2. Use the user's configured `mono` font-feature-settings by default.
+3. Use the user's configured `mono` font-variation-settings by default.
+4. Correct the odd `em` font sizing in all browsers.
+*/
+
+code,
+kbd,
+samp,
+pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; /* 1 */
+  font-feature-settings: normal; /* 2 */
+  font-variation-settings: normal; /* 3 */
+  font-size: 1em; /* 4 */
+}
+
+/*
+Add the correct font size in all browsers.
+*/
+
+small {
+  font-size: 80%;
+}
+
+/*
+Prevent `sub` and `sup` elements from affecting the line height in all browsers.
+*/
+
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+sup {
+  top: -0.5em;
+}
+
+/*
+1. Remove text indentation from table contents in Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=999088, https://bugs.webkit.org/show_bug.cgi?id=201297)
+2. Correct table border color inheritance in all Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=935729, https://bugs.webkit.org/show_bug.cgi?id=195016)
+3. Remove gaps between table borders by default.
+*/
+
+table {
+  text-indent: 0; /* 1 */
+  border-color: inherit; /* 2 */
+  border-collapse: collapse; /* 3 */
+}
+
+/*
+1. Change the font styles in all browsers.
+2. Remove the margin in Firefox and Safari.
+3. Remove default padding in all browsers.
+*/
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: inherit; /* 1 */
+  font-feature-settings: inherit; /* 1 */
+  font-variation-settings: inherit; /* 1 */
+  font-size: 100%; /* 1 */
+  font-weight: inherit; /* 1 */
+  line-height: inherit; /* 1 */
+  letter-spacing: inherit; /* 1 */
+  color: inherit; /* 1 */
+  margin: 0; /* 2 */
+  padding: 0; /* 3 */
+}
+
+/*
+Remove the inheritance of text transform in Edge and Firefox.
+*/
+
+button,
+select {
+  text-transform: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Remove default button styles.
+*/
+
+button,
+input:where([type='button']),
+input:where([type='reset']),
+input:where([type='submit']) {
+  -webkit-appearance: button; /* 1 */
+  background-color: transparent; /* 2 */
+  background-image: none; /* 2 */
+}
+
+/*
+Use the modern Firefox focus style for all focusable elements.
+*/
+
+:-moz-focusring {
+  outline: auto;
+}
+
+/*
+Remove the additional `:invalid` styles in Firefox. (https://github.com/mozilla/gecko-dev/blob/2f9eacd9d3d995c937b4251a5557d95d494c9be1/layout/style/res/forms.css#L728-L737)
+*/
+
+:-moz-ui-invalid {
+  box-shadow: none;
+}
+
+/*
+Add the correct vertical alignment in Chrome and Firefox.
+*/
+
+progress {
+  vertical-align: baseline;
+}
+
+/*
+Correct the cursor style of increment and decrement buttons in Safari.
+*/
+
+::-webkit-inner-spin-button,
+::-webkit-outer-spin-button {
+  height: auto;
+}
+
+/*
+1. Correct the odd appearance in Chrome and Safari.
+2. Correct the outline style in Safari.
+*/
+
+[type='search'] {
+  -webkit-appearance: textfield; /* 1 */
+  outline-offset: -2px; /* 2 */
+}
+
+/*
+Remove the inner padding in Chrome and Safari on macOS.
+*/
+
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Change font properties to `inherit` in Safari.
+*/
+
+::-webkit-file-upload-button {
+  -webkit-appearance: button; /* 1 */
+  font: inherit; /* 2 */
+}
+
+/*
+Add the correct display in Chrome and Safari.
+*/
+
+summary {
+  display: list-item;
+}
+
+/*
+Removes the default spacing and border for appropriate elements.
+*/
+
+blockquote,
+dl,
+dd,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+hr,
+figure,
+p,
+pre {
+  margin: 0;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+ol,
+ul,
+menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+Reset default styling for dialogs.
+*/
+dialog {
+  padding: 0;
+}
+
+/*
+Prevent resizing textareas horizontally by default.
+*/
+
+textarea {
+  resize: vertical;
+}
+
+/*
+1. Reset the default placeholder opacity in Firefox. (https://github.com/tailwindlabs/tailwindcss/issues/3300)
+2. Set the default placeholder color to the user's configured gray 400 color.
+*/
+
+input::placeholder,
+textarea::placeholder {
+  opacity: 1; /* 1 */
+  color: #9ca3af; /* 2 */
+}
+
+/*
+Set the default cursor for buttons.
+*/
+
+button,
+[role="button"] {
+  cursor: pointer;
+}
+
+/*
+Make sure disabled buttons don't get the pointer cursor.
+*/
+:disabled {
+  cursor: default;
+}
+
+/*
+1. Make replaced elements `display: block` by default. (https://github.com/mozdevs/cssremedy/issues/14)
+2. Add `vertical-align: middle` to align replaced elements more sensibly by default. (https://github.com/jensimmons/cssremedy/issues/14#issuecomment-634934210)
+   This can trigger a poorly considered lint error in some tools but is included by design.
+*/
+
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block; /* 1 */
+  vertical-align: middle; /* 2 */
+}
+
+/*
+Constrain images and videos to the parent width and preserve their intrinsic aspect ratio. (https://github.com/mozdevs/cssremedy/issues/14)
+*/
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Make elements with the HTML hidden attribute stay hidden by default */
+[hidden]:where(:not([hidden="until-found"])) {
+  display: none;
+}
+.container {
+  width: 100%;
+}
+@media (min-width: 640px) {
+
+  .container {
+    max-width: 640px;
+  }
+}
+@media (min-width: 768px) {
+
+  .container {
+    max-width: 768px;
+  }
+}
+@media (min-width: 1024px) {
+
+  .container {
+    max-width: 1024px;
+  }
+}
+@media (min-width: 1280px) {
+
+  .container {
+    max-width: 1280px;
+  }
+}
+@media (min-width: 1536px) {
+
+  .container {
+    max-width: 1536px;
+  }
+}
+.pointer-events-none {
+  pointer-events: none;
+}
+.pointer-events-auto {
+  pointer-events: auto;
+}
+.absolute {
+  position: absolute;
+}
+.relative {
+  position: relative;
+}
+.inset-0 {
+  inset: 0px;
+}
+.-bottom-1 {
+  bottom: -0.25rem;
+}
+.-left-1 {
+  left: -0.25rem;
+}
+.-right-1 {
+  right: -0.25rem;
+}
+.-top-1 {
+  top: -0.25rem;
+}
+.-top-10 {
+  top: -2.5rem;
+}
+.bottom-0 {
+  bottom: 0px;
+}
+.bottom-8 {
+  bottom: 2rem;
+}
+.bottom-\[20px\] {
+  bottom: 20px;
+}
+.left-0 {
+  left: 0px;
+}
+.left-\[-10\%\] {
+  left: -10%;
+}
+.left-\[-5\%\] {
+  left: -5%;
+}
+.left-\[10\%\] {
+  left: 10%;
+}
+.left-\[1px\] {
+  left: 1px;
+}
+.left-\[2\%\] {
+  left: 2%;
+}
+.left-\[2px\] {
+  left: 2px;
+}
+.left-\[3px\] {
+  left: 3px;
+}
+.left-\[5\%\] {
+  left: 5%;
+}
+.left-\[8\%\] {
+  left: 8%;
+}
+.right-0 {
+  right: 0px;
+}
+.right-\[-5\%\] {
+  right: -5%;
+}
+.top-0 {
+  top: 0px;
+}
+.top-1\/2 {
+  top: 50%;
+}
+.top-\[20px\] {
+  top: 20px;
+}
+.z-0 {
+  z-index: 0;
+}
+.z-10 {
+  z-index: 10;
+}
+.z-20 {
+  z-index: 20;
+}
+.z-30 {
+  z-index: 30;
+}
+.z-40 {
+  z-index: 40;
+}
+.z-50 {
+  z-index: 50;
+}
+.z-\[60\] {
+  z-index: 60;
+}
+.mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}
+.mb-1 {
+  margin-bottom: 0.25rem;
+}
+.mb-2 {
+  margin-bottom: 0.5rem;
+}
+.mb-3 {
+  margin-bottom: 0.75rem;
+}
+.mb-6 {
+  margin-bottom: 1.5rem;
+}
+.mb-\[180px\] {
+  margin-bottom: 180px;
+}
+.mb-\[80px\] {
+  margin-bottom: 80px;
+}
+.ml-2 {
+  margin-left: 0.5rem;
+}
+.ml-\[-10px\] {
+  margin-left: -10px;
+}
+.mt-1 {
+  margin-top: 0.25rem;
+}
+.mt-2 {
+  margin-top: 0.5rem;
+}
+.mt-3 {
+  margin-top: 0.75rem;
+}
+.mt-6 {
+  margin-top: 1.5rem;
+}
+.block {
+  display: block;
+}
+.flex {
+  display: flex;
+}
+.hidden {
+  display: none;
+}
+.h-1 {
+  height: 0.25rem;
+}
+.h-10 {
+  height: 2.5rem;
+}
+.h-16 {
+  height: 4rem;
+}
+.h-2 {
+  height: 0.5rem;
+}
+.h-20 {
+  height: 5rem;
+}
+.h-4 {
+  height: 1rem;
+}
+.h-40 {
+  height: 10rem;
+}
+.h-8 {
+  height: 2rem;
+}
+.h-\[100px\] {
+  height: 100px;
+}
+.h-\[120px\] {
+  height: 120px;
+}
+.h-\[1px\] {
+  height: 1px;
+}
+.h-\[20px\] {
+  height: 20px;
+}
+.h-\[2px\] {
+  height: 2px;
+}
+.h-\[300px\] {
+  height: 300px;
+}
+.h-\[30px\] {
+  height: 30px;
+}
+.h-\[60px\] {
+  height: 60px;
+}
+.h-\[6px\] {
+  height: 6px;
+}
+.h-\[85px\] {
+  height: 85px;
+}
+.h-full {
+  height: 100%;
+}
+.max-h-\[852px\] {
+  max-height: 852px;
+}
+.min-h-screen {
+  min-height: 100vh;
+}
+.w-1 {
+  width: 0.25rem;
+}
+.w-1\/2 {
+  width: 50%;
+}
+.w-10 {
+  width: 2.5rem;
+}
+.w-12 {
+  width: 3rem;
+}
+.w-16 {
+  width: 4rem;
+}
+.w-2 {
+  width: 0.5rem;
+}
+.w-20 {
+  width: 5rem;
+}
+.w-3\/4 {
+  width: 75%;
+}
+.w-4 {
+  width: 1rem;
+}
+.w-8 {
+  width: 2rem;
+}
+.w-\[100px\] {
+  width: 100px;
+}
+.w-\[110\%\] {
+  width: 110%;
+}
+.w-\[120\%\] {
+  width: 120%;
+}
+.w-\[50\%\] {
+  width: 50%;
+}
+.w-\[80\%\] {
+  width: 80%;
+}
+.w-\[80px\] {
+  width: 80px;
+}
+.w-\[84\%\] {
+  width: 84%;
+}
+.w-\[85px\] {
+  width: 85px;
+}
+.w-\[90\%\] {
+  width: 90%;
+}
+.w-\[96\%\] {
+  width: 96%;
+}
+.w-\[calc\(100\%-1px\)\] {
+  width: calc(100% - 1px);
+}
+.w-\[calc\(100\%-2px\)\] {
+  width: calc(100% - 2px);
+}
+.w-\[calc\(100\%-3px\)\] {
+  width: calc(100% - 3px);
+}
+.w-full {
+  width: 100%;
+}
+.max-w-\[393px\] {
+  max-width: 393px;
+}
+.flex-1 {
+  flex: 1 1 0%;
+}
+.origin-bottom {
+  transform-origin: bottom;
+}
+.origin-right {
+  transform-origin: right;
+}
+.origin-top {
+  transform-origin: top;
+}
+.-translate-y-1\/2 {
+  --tw-translate-y: -50%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.translate-y-full {
+  --tw-translate-y: 100%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.transform {
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.cursor-pointer {
+  cursor: pointer;
+}
+.flex-col {
+  flex-direction: column;
+}
+.items-end {
+  align-items: flex-end;
+}
+.items-center {
+  align-items: center;
+}
+.justify-end {
+  justify-content: flex-end;
+}
+.justify-center {
+  justify-content: center;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.gap-2 {
+  gap: 0.5rem;
+}
+.gap-3 {
+  gap: 0.75rem;
+}
+.gap-\[1px\] {
+  gap: 1px;
+}
+.gap-\[2px\] {
+  gap: 2px;
+}
+.gap-\[3px\] {
+  gap: 3px;
+}
+.space-y-1 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(0.25rem * var(--tw-space-y-reverse));
+}
+.space-y-6 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(1.5rem * var(--tw-space-y-reverse));
+}
+.overflow-hidden {
+  overflow: hidden;
+}
+.overflow-y-auto {
+  overflow-y: auto;
+}
+.overflow-x-hidden {
+  overflow-x: hidden;
+}
+.whitespace-nowrap {
+  white-space: nowrap;
+}
+.rounded-\[1px\] {
+  border-radius: 1px;
+}
+.rounded-full {
+  border-radius: 9999px;
+}
+.rounded-lg {
+  border-radius: 0.5rem;
+}
+.rounded-sm {
+  border-radius: 0.125rem;
+}
+.rounded-xl {
+  border-radius: 0.75rem;
+}
+.rounded-l-\[2px\] {
+  border-top-left-radius: 2px;
+  border-bottom-left-radius: 2px;
+}
+.rounded-l-\[3px\] {
+  border-top-left-radius: 3px;
+  border-bottom-left-radius: 3px;
+}
+.rounded-l-\[4px\] {
+  border-top-left-radius: 4px;
+  border-bottom-left-radius: 4px;
+}
+.rounded-l-\[5px\] {
+  border-top-left-radius: 5px;
+  border-bottom-left-radius: 5px;
+}
+.rounded-t-\[32px\] {
+  border-top-left-radius: 32px;
+  border-top-right-radius: 32px;
+}
+.border {
+  border-width: 1px;
+}
+.border-2 {
+  border-width: 2px;
+}
+.border-\[4px\] {
+  border-width: 4px;
+}
+.border-b {
+  border-bottom-width: 1px;
+}
+.border-b-2 {
+  border-bottom-width: 2px;
+}
+.border-l {
+  border-left-width: 1px;
+}
+.border-l-2 {
+  border-left-width: 2px;
+}
+.border-r {
+  border-right-width: 1px;
+}
+.border-r-2 {
+  border-right-width: 2px;
+}
+.border-t {
+  border-top-width: 1px;
+}
+.border-t-2 {
+  border-top-width: 2px;
+}
+.border-\[\#8b5a2b\]\/30 {
+  border-color: rgb(139 90 43 / 0.3);
+}
+.border-\[\#a89c8a\] {
+  --tw-border-opacity: 1;
+  border-color: rgb(168 156 138 / var(--tw-border-opacity, 1));
+}
+.border-\[\#a89e8f\] {
+  --tw-border-opacity: 1;
+  border-color: rgb(168 158 143 / var(--tw-border-opacity, 1));
+}
+.border-\[\#b5b1c4\] {
+  --tw-border-opacity: 1;
+  border-color: rgb(181 177 196 / var(--tw-border-opacity, 1));
+}
+.border-\[\#b8ab94\] {
+  --tw-border-opacity: 1;
+  border-color: rgb(184 171 148 / var(--tw-border-opacity, 1));
+}
+.border-\[\#b8c2d1\] {
+  --tw-border-opacity: 1;
+  border-color: rgb(184 194 209 / var(--tw-border-opacity, 1));
+}
+.border-\[\#bfae91\] {
+  --tw-border-opacity: 1;
+  border-color: rgb(191 174 145 / var(--tw-border-opacity, 1));
+}
+.border-\[\#c4b69d\] {
+  --tw-border-opacity: 1;
+  border-color: rgb(196 182 157 / var(--tw-border-opacity, 1));
+}
+.border-\[\#c4baaa\] {
+  --tw-border-opacity: 1;
+  border-color: rgb(196 186 170 / var(--tw-border-opacity, 1));
+}
+.border-\[\#ccc1ab\] {
+  --tw-border-opacity: 1;
+  border-color: rgb(204 193 171 / var(--tw-border-opacity, 1));
+}
+.border-\[\#d1c6b1\] {
+  --tw-border-opacity: 1;
+  border-color: rgb(209 198 177 / var(--tw-border-opacity, 1));
+}
+.border-\[\#d1c8b3\] {
+  --tw-border-opacity: 1;
+  border-color: rgb(209 200 179 / var(--tw-border-opacity, 1));
+}
+.border-\[\#d2cce0\] {
+  --tw-border-opacity: 1;
+  border-color: rgb(210 204 224 / var(--tw-border-opacity, 1));
+}
+.border-\[\#d2d9c4\] {
+  --tw-border-opacity: 1;
+  border-color: rgb(210 217 196 / var(--tw-border-opacity, 1));
+}
+.border-\[\#d4af37\]\/50 {
+  border-color: rgb(212 175 55 / 0.5);
+}
+.border-\[\#dcd1be\] {
+  --tw-border-opacity: 1;
+  border-color: rgb(220 209 190 / var(--tw-border-opacity, 1));
+}
+.border-\[\#e0d6c1\] {
+  --tw-border-opacity: 1;
+  border-color: rgb(224 214 193 / var(--tw-border-opacity, 1));
+}
+.border-\[\#e0e0e0\] {
+  --tw-border-opacity: 1;
+  border-color: rgb(224 224 224 / var(--tw-border-opacity, 1));
+}
+.border-\[\#e3cad5\] {
+  --tw-border-opacity: 1;
+  border-color: rgb(227 202 213 / var(--tw-border-opacity, 1));
+}
+.border-\[\#e5b3cb\]\/40 {
+  border-color: rgb(229 179 203 / 0.4);
+}
+.border-\[\#e5d8c3\] {
+  --tw-border-opacity: 1;
+  border-color: rgb(229 216 195 / var(--tw-border-opacity, 1));
+}
+.border-\[\#ebe1cc\] {
+  --tw-border-opacity: 1;
+  border-color: rgb(235 225 204 / var(--tw-border-opacity, 1));
+}
+.border-amber-400 {
+  --tw-border-opacity: 1;
+  border-color: rgb(251 191 36 / var(--tw-border-opacity, 1));
+}
+.border-amber-500 {
+  --tw-border-opacity: 1;
+  border-color: rgb(245 158 11 / var(--tw-border-opacity, 1));
+}
+.border-amber-500\/50 {
+  border-color: rgb(245 158 11 / 0.5);
+}
+.border-black\/10 {
+  border-color: rgb(0 0 0 / 0.1);
+}
+.border-black\/20 {
+  border-color: rgb(0 0 0 / 0.2);
+}
+.border-black\/30 {
+  border-color: rgb(0 0 0 / 0.3);
+}
+.border-black\/40 {
+  border-color: rgb(0 0 0 / 0.4);
+}
+.border-black\/50 {
+  border-color: rgb(0 0 0 / 0.5);
+}
+.border-black\/60 {
+  border-color: rgb(0 0 0 / 0.6);
+}
+.border-black\/80 {
+  border-color: rgb(0 0 0 / 0.8);
+}
+.border-black\/90 {
+  border-color: rgb(0 0 0 / 0.9);
+}
+.border-white\/10 {
+  border-color: rgb(255 255 255 / 0.1);
+}
+.border-white\/20 {
+  border-color: rgb(255 255 255 / 0.2);
+}
+.border-white\/30 {
+  border-color: rgb(255 255 255 / 0.3);
+}
+.border-white\/80 {
+  border-color: rgb(255 255 255 / 0.8);
+}
+.bg-\[\#0a0a0a\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(10 10 10 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#113538\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(17 53 56 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#13253d\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(19 37 61 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#15152b\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(21 21 43 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#1a1a1a\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(26 26 26 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#1b2d21\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(27 45 33 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#1e3a5f\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(30 58 95 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#1e5c63\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(30 92 99 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#253042\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(37 48 66 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#2a3617\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(42 54 23 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#2b2b52\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(43 43 82 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#2d1938\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(45 25 56 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#2d4a36\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(45 74 54 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#333333\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(51 51 51 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#362112\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(54 33 18 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#3f345c\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(63 52 92 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#400e0e\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(64 14 14 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#42526e\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(66 82 110 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#4a2a59\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(74 42 89 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#4a2c11\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(74 44 17 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#4d1430\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(77 20 48 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#556b2f\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(85 107 47 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#591018\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(89 16 24 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#591414\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(89 20 20 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#5c3a21\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(92 58 33 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#6b5b95\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(107 91 149 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#826a4a\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(130 106 74 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#8c1c28\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(140 28 40 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#8c431e\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(140 67 30 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#8f6b10\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(143 107 16 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#902a5c\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(144 42 92 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#a68a64\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(166 138 100 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#a8751e\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(168 117 30 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#cc6633\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(204 102 51 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#d4a373\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(212 163 115 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#d4af37\]\/40 {
+  background-color: rgb(212 175 55 / 0.4);
+}
+.bg-\[\#d99a2b\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(217 154 43 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#d9d0c1\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(217 208 193 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#d9d9d9\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(217 217 217 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#dfd4c1\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(223 212 193 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#e2d5c3\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(226 213 195 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#e3e1e8\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(227 225 232 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#e3e9f2\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(227 233 242 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#e6d8c3\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(230 216 195 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#e8decd\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(232 222 205 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#e8e1d5\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(232 225 213 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#e8ecd9\]\/40 {
+  background-color: rgb(232 236 217 / 0.4);
+}
+.bg-\[\#eae2d3\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(234 226 211 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#eeb422\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(238 180 34 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#f0e8db\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(240 232 219 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#f0ebd9\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(240 235 217 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#f0eef5\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(240 238 245 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#f0f2eb\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(240 242 235 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#f4f4f4\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(244 244 244 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#f5efe6\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(245 239 230 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#f8f9fa\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(248 249 250 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#f9f4ea\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(249 244 234 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#faeff4\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(250 239 244 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#fbf5eb\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(251 245 235 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#fdfaf2\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(253 250 242 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#ffffff\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+}
+.bg-\[var\(--wall-bg\)\] {
+  background-color: var(--wall-bg);
+}
+.bg-\[var\(--wall-light\)\] {
+  background-color: var(--wall-light);
+}
+.bg-\[var\(--wood-front\)\] {
+  background-color: var(--wood-front);
+}
+.bg-\[var\(--wood-side\)\] {
+  background-color: var(--wood-side);
+}
+.bg-\[var\(--wood-top\)\] {
+  background-color: var(--wood-top);
+}
+.bg-amber-400 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(251 191 36 / var(--tw-bg-opacity, 1));
+}
+.bg-black {
+  --tw-bg-opacity: 1;
+  background-color: rgb(0 0 0 / var(--tw-bg-opacity, 1));
+}
+.bg-black\/30 {
+  background-color: rgb(0 0 0 / 0.3);
+}
+.bg-black\/40 {
+  background-color: rgb(0 0 0 / 0.4);
+}
+.bg-black\/50 {
+  background-color: rgb(0 0 0 / 0.5);
+}
+.bg-black\/80 {
+  background-color: rgb(0 0 0 / 0.8);
+}
+.bg-black\/90 {
+  background-color: rgb(0 0 0 / 0.9);
+}
+.bg-red-800\/80 {
+  background-color: rgb(153 27 27 / 0.8);
+}
+.bg-slate-900\/95 {
+  background-color: rgb(15 23 42 / 0.95);
+}
+.bg-white {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+}
+.bg-white\/10 {
+  background-color: rgb(255 255 255 / 0.1);
+}
+.bg-white\/20 {
+  background-color: rgb(255 255 255 / 0.2);
+}
+.bg-white\/30 {
+  background-color: rgb(255 255 255 / 0.3);
+}
+.bg-white\/5 {
+  background-color: rgb(255 255 255 / 0.05);
+}
+.bg-white\/60 {
+  background-color: rgb(255 255 255 / 0.6);
+}
+.bg-\[url\(\'data\:image\/svg\+xml\;base64\2c PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPjxyZWN0IHdpZHRoPSI0IiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSIvPjwvc3ZnPg\=\=\'\)\] {
+  background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPjxyZWN0IHdpZHRoPSI0IiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSIvPjwvc3ZnPg==');
+}
+.bg-\[url\(\'https\:\/\/images\.unsplash\.com\/photo-1507842217343-583bb7270b66\?q\=80\&amp\;w\=800\&amp\;auto\=format\&amp\;fit\=crop\'\)\] {
+  background-image: url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?q=80&amp;w=800&amp;auto=format&amp;fit=crop');
+}
+.bg-gradient-to-b {
+  background-image: linear-gradient(to bottom, var(--tw-gradient-stops));
+}
+.bg-gradient-to-br {
+  background-image: linear-gradient(to bottom right, var(--tw-gradient-stops));
+}
+.from-\[\#1e1b1a\] {
+  --tw-gradient-from: #1e1b1a var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(30 27 26 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+.from-\[\#2a3b4c\] {
+  --tw-gradient-from: #2a3b4c var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(42 59 76 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+.from-\[\#f3f0ea\] {
+  --tw-gradient-from: #f3f0ea var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(243 240 234 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+.from-amber-500 {
+  --tw-gradient-from: #f59e0b var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(245 158 11 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+.from-black\/50 {
+  --tw-gradient-from: rgb(0 0 0 / 0.5) var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(0 0 0 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+.from-black\/80 {
+  --tw-gradient-from: rgb(0 0 0 / 0.8) var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(0 0 0 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+.to-\[\#1e2a38\] {
+  --tw-gradient-to: #1e2a38 var(--tw-gradient-to-position);
+}
+.to-\[\#2d2826\] {
+  --tw-gradient-to: #2d2826 var(--tw-gradient-to-position);
+}
+.to-\[\#e6e2d8\] {
+  --tw-gradient-to: #e6e2d8 var(--tw-gradient-to-position);
+}
+.to-orange-600 {
+  --tw-gradient-to: #ea580c var(--tw-gradient-to-position);
+}
+.to-transparent {
+  --tw-gradient-to: transparent var(--tw-gradient-to-position);
+}
+.bg-cover {
+  background-size: cover;
+}
+.bg-center {
+  background-position: center;
+}
+.p-1 {
+  padding: 0.25rem;
+}
+.p-6 {
+  padding: 1.5rem;
+}
+.p-8 {
+  padding: 2rem;
+}
+.px-1 {
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
+}
+.px-2 {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+.px-3 {
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+.px-6 {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+.py-1 {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+.py-2 {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+.py-3 {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+.py-4 {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+.py-5 {
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+}
+.pb-4 {
+  padding-bottom: 1rem;
+}
+.pb-8 {
+  padding-bottom: 2rem;
+}
+.pb-\[120px\] {
+  padding-bottom: 120px;
+}
+.pt-12 {
+  padding-top: 3rem;
+}
+.pt-\[180px\] {
+  padding-top: 180px;
+}
+.font-sans {
+  font-family: Inter, sans-serif;
+}
+.font-serif {
+  font-family: Crimson Text, serif;
+}
+.text-3xl {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+}
+.text-\[10px\] {
+  font-size: 10px;
+}
+.text-\[11px\] {
+  font-size: 11px;
+}
+.text-\[12px\] {
+  font-size: 12px;
+}
+.text-\[13px\] {
+  font-size: 13px;
+}
+.text-\[14px\] {
+  font-size: 14px;
+}
+.text-\[8px\] {
+  font-size: 8px;
+}
+.text-\[9px\] {
+  font-size: 9px;
+}
+.text-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.text-xl {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+.text-xs {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+.font-bold {
+  font-weight: 700;
+}
+.font-light {
+  font-weight: 300;
+}
+.font-medium {
+  font-weight: 500;
+}
+.font-semibold {
+  font-weight: 600;
+}
+.uppercase {
+  text-transform: uppercase;
+}
+.italic {
+  font-style: italic;
+}
+.tracking-\[0\.2em\] {
+  letter-spacing: 0.2em;
+}
+.tracking-tight {
+  letter-spacing: -0.025em;
+}
+.tracking-wide {
+  letter-spacing: 0.025em;
+}
+.tracking-wider {
+  letter-spacing: 0.05em;
+}
+.tracking-widest {
+  letter-spacing: 0.1em;
+}
+.text-\[\#2c1e0e\] {
+  --tw-text-opacity: 1;
+  color: rgb(44 30 14 / var(--tw-text-opacity, 1));
+}
+.text-\[\#4a3600\] {
+  --tw-text-opacity: 1;
+  color: rgb(74 54 0 / var(--tw-text-opacity, 1));
+}
+.text-\[\#b8b8d1\] {
+  --tw-text-opacity: 1;
+  color: rgb(184 184 209 / var(--tw-text-opacity, 1));
+}
+.text-\[\#c1c7d0\] {
+  --tw-text-opacity: 1;
+  color: rgb(193 199 208 / var(--tw-text-opacity, 1));
+}
+.text-\[\#e0d4e8\] {
+  --tw-text-opacity: 1;
+  color: rgb(224 212 232 / var(--tw-text-opacity, 1));
+}
+.text-\[\#e5b3cb\] {
+  --tw-text-opacity: 1;
+  color: rgb(229 179 203 / var(--tw-text-opacity, 1));
+}
+.text-\[\#e6d5b8\] {
+  --tw-text-opacity: 1;
+  color: rgb(230 213 184 / var(--tw-text-opacity, 1));
+}
+.text-\[\#e8ecd9\] {
+  --tw-text-opacity: 1;
+  color: rgb(232 236 217 / var(--tw-text-opacity, 1));
+}
+.text-black\/60 {
+  color: rgb(0 0 0 / 0.6);
+}
+.text-black\/70 {
+  color: rgb(0 0 0 / 0.7);
+}
+.text-black\/80 {
+  color: rgb(0 0 0 / 0.8);
+}
+.text-slate-100 {
+  --tw-text-opacity: 1;
+  color: rgb(241 245 249 / var(--tw-text-opacity, 1));
+}
+.text-white {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}
+.text-white\/50 {
+  color: rgb(255 255 255 / 0.5);
+}
+.text-white\/60 {
+  color: rgb(255 255 255 / 0.6);
+}
+.text-white\/70 {
+  color: rgb(255 255 255 / 0.7);
+}
+.text-white\/80 {
+  color: rgb(255 255 255 / 0.8);
+}
+.text-white\/90 {
+  color: rgb(255 255 255 / 0.9);
+}
+.antialiased {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.opacity-0 {
+  opacity: 0;
+}
+.opacity-100 {
+  opacity: 1;
+}
+.opacity-20 {
+  opacity: 0.2;
+}
+.opacity-30 {
+  opacity: 0.3;
+}
+.mix-blend-luminosity {
+  mix-blend-mode: luminosity;
+}
+.shadow-2xl {
+  --tw-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  --tw-shadow-colored: 0 25px 50px -12px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[0_-10px_40px_rgba\(0\2c 0\2c 0\2c 0\.5\)\] {
+  --tw-shadow: 0 -10px 40px rgba(0,0,0,0.5);
+  --tw-shadow-colored: 0 -10px 40px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[0_0_0_9999px_rgba\(0\2c 0\2c 0\2c 0\.6\)\] {
+  --tw-shadow: 0 0 0 9999px rgba(0,0,0,0.6);
+  --tw-shadow-colored: 0 0 0 9999px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[0_0_8px_2px_rgba\(251\2c 191\2c 36\2c 0\.6\)\] {
+  --tw-shadow: 0 0 8px 2px rgba(251,191,36,0.6);
+  --tw-shadow-colored: 0 0 8px 2px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[0_1px_0_rgba\(0\2c 0\2c 0\2c 0\.5\)\] {
+  --tw-shadow: 0 1px 0 rgba(0,0,0,0.5);
+  --tw-shadow-colored: 0 1px 0 var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[0_5px_15px_rgba\(0\2c 0\2c 0\2c 0\.6\)\] {
+  --tw-shadow: 0 5px 15px rgba(0,0,0,0.6);
+  --tw-shadow-colored: 0 5px 15px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[0_8px_30px_rgba\(245\2c 158\2c 11\2c 0\.4\)\] {
+  --tw-shadow: 0 8px 30px rgba(245,158,11,0.4);
+  --tw-shadow-colored: 0 8px 30px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[inset_-10px_0_10px_rgba\(0\2c 0\2c 0\2c 0\.1\)\] {
+  --tw-shadow: inset -10px 0 10px rgba(0,0,0,0.1);
+  --tw-shadow-colored: inset -10px 0 10px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[inset_-10px_0_15px_rgba\(0\2c 0\2c 0\2c 0\.3\)\] {
+  --tw-shadow: inset -10px 0 15px rgba(0,0,0,0.3);
+  --tw-shadow-colored: inset -10px 0 15px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[inset_-10px_0_20px_rgba\(0\2c 0\2c 0\2c 0\.3\)\] {
+  --tw-shadow: inset -10px 0 20px rgba(0,0,0,0.3);
+  --tw-shadow-colored: inset -10px 0 20px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[inset_-10px_0_20px_rgba\(0\2c 0\2c 0\2c 0\.4\)\] {
+  --tw-shadow: inset -10px 0 20px rgba(0,0,0,0.4);
+  --tw-shadow-colored: inset -10px 0 20px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[inset_-10px_0_20px_rgba\(0\2c 0\2c 0\2c 0\.5\)\] {
+  --tw-shadow: inset -10px 0 20px rgba(0,0,0,0.5);
+  --tw-shadow-colored: inset -10px 0 20px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[inset_-10px_0_20px_rgba\(0\2c 0\2c 0\2c 0\.6\)\] {
+  --tw-shadow: inset -10px 0 20px rgba(0,0,0,0.6);
+  --tw-shadow-colored: inset -10px 0 20px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[inset_-10px_0_25px_rgba\(0\2c 0\2c 0\2c 0\.6\)\] {
+  --tw-shadow: inset -10px 0 25px rgba(0,0,0,0.6);
+  --tw-shadow-colored: inset -10px 0 25px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[inset_-10px_0_30px_rgba\(0\2c 0\2c 0\2c 0\.7\)\] {
+  --tw-shadow: inset -10px 0 30px rgba(0,0,0,0.7);
+  --tw-shadow-colored: inset -10px 0 30px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[inset_-10px_0_30px_rgba\(0\2c 0\2c 0\2c 0\.8\)\] {
+  --tw-shadow: inset -10px 0 30px rgba(0,0,0,0.8);
+  --tw-shadow-colored: inset -10px 0 30px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[inset_-5px_0_15px_rgba\(0\2c 0\2c 0\2c 0\.3\)\] {
+  --tw-shadow: inset -5px 0 15px rgba(0,0,0,0.3);
+  --tw-shadow-colored: inset -5px 0 15px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[inset_0_0_10px_rgba\(0\2c 0\2c 0\2c 0\.1\)\] {
+  --tw-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+  --tw-shadow-colored: inset 0 0 10px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[inset_0_0_10px_rgba\(0\2c 0\2c 0\2c 0\.15\)\] {
+  --tw-shadow: inset 0 0 10px rgba(0,0,0,0.15);
+  --tw-shadow-colored: inset 0 0 10px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[inset_0_0_15px_rgba\(0\2c 0\2c 0\2c 0\.15\)\] {
+  --tw-shadow: inset 0 0 15px rgba(0,0,0,0.15);
+  --tw-shadow-colored: inset 0 0 15px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[inset_0_0_15px_rgba\(0\2c 0\2c 0\2c 0\.2\)\] {
+  --tw-shadow: inset 0 0 15px rgba(0,0,0,0.2);
+  --tw-shadow-colored: inset 0 0 15px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[inset_0_0_20px_rgba\(0\2c 0\2c 0\2c 0\.2\)\] {
+  --tw-shadow: inset 0 0 20px rgba(0,0,0,0.2);
+  --tw-shadow-colored: inset 0 0 20px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[inset_0_0_5px_rgba\(0\2c 0\2c 0\2c 0\.05\)\] {
+  --tw-shadow: inset 0 0 5px rgba(0,0,0,0.05);
+  --tw-shadow-colored: inset 0 0 5px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[inset_0_20px_40px_rgba\(0\2c 0\2c 0\2c 0\.3\)\] {
+  --tw-shadow: inset 0 20px 40px rgba(0,0,0,0.3);
+  --tw-shadow-colored: inset 0 20px 40px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[inset_1px_0_3px_rgba\(255\2c 255\2c 255\2c 0\.2\)\] {
+  --tw-shadow: inset 1px 0 3px rgba(255,255,255,0.2);
+  --tw-shadow-colored: inset 1px 0 3px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[inset_2px_0_4px_rgba\(255\2c 255\2c 255\2c 0\.1\)\] {
+  --tw-shadow: inset 2px 0 4px rgba(255,255,255,0.1);
+  --tw-shadow-colored: inset 2px 0 4px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[inset_2px_0_4px_rgba\(255\2c 255\2c 255\2c 0\.15\)\] {
+  --tw-shadow: inset 2px 0 4px rgba(255,255,255,0.15);
+  --tw-shadow-colored: inset 2px 0 4px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[inset_2px_0_4px_rgba\(255\2c 255\2c 255\2c 0\.4\)\] {
+  --tw-shadow: inset 2px 0 4px rgba(255,255,255,0.4);
+  --tw-shadow-colored: inset 2px 0 4px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[inset_2px_0_5px_rgba\(255\2c 255\2c 255\2c 0\.15\)\] {
+  --tw-shadow: inset 2px 0 5px rgba(255,255,255,0.15);
+  --tw-shadow-colored: inset 2px 0 5px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[inset_2px_0_5px_rgba\(255\2c 255\2c 255\2c 0\.2\)\] {
+  --tw-shadow: inset 2px 0 5px rgba(255,255,255,0.2);
+  --tw-shadow-colored: inset 2px 0 5px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[inset_2px_0_5px_rgba\(255\2c 255\2c 255\2c 0\.3\)\] {
+  --tw-shadow: inset 2px 0 5px rgba(255,255,255,0.3);
+  --tw-shadow-colored: inset 2px 0 5px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[inset_2px_0_5px_rgba\(255\2c 255\2c 255\2c 1\)\2c inset_-2px_0_5px_rgba\(0\2c 0\2c 0\2c 0\.1\)\] {
+  --tw-shadow: inset 2px 0 5px rgba(255,255,255,1),inset -2px 0 5px rgba(0,0,0,0.1);
+  --tw-shadow-colored: inset 2px 0 5px var(--tw-shadow-color), inset -2px 0 5px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[inset_3px_0_6px_rgba\(255\2c 255\2c 255\2c 0\.1\)\2c inset_-2px_0_4px_rgba\(0\2c 0\2c 0\2c 0\.3\)\] {
+  --tw-shadow: inset 3px 0 6px rgba(255,255,255,0.1),inset -2px 0 4px rgba(0,0,0,0.3);
+  --tw-shadow-colored: inset 3px 0 6px var(--tw-shadow-color), inset -2px 0 4px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[inset_3px_0_6px_rgba\(255\2c 255\2c 255\2c 0\.1\)\2c inset_-2px_0_6px_rgba\(0\2c 0\2c 0\2c 0\.4\)\] {
+  --tw-shadow: inset 3px 0 6px rgba(255,255,255,0.1),inset -2px 0 6px rgba(0,0,0,0.4);
+  --tw-shadow-colored: inset 3px 0 6px var(--tw-shadow-color), inset -2px 0 6px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[inset_3px_0_6px_rgba\(255\2c 255\2c 255\2c 0\.1\)\2c inset_-3px_0_6px_rgba\(0\2c 0\2c 0\2c 0\.4\)\] {
+  --tw-shadow: inset 3px 0 6px rgba(255,255,255,0.1),inset -3px 0 6px rgba(0,0,0,0.4);
+  --tw-shadow-colored: inset 3px 0 6px var(--tw-shadow-color), inset -3px 0 6px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[inset_3px_0_8px_rgba\(255\2c 255\2c 255\2c 0\.1\)\2c inset_-4px_0_8px_rgba\(0\2c 0\2c 0\2c 0\.5\)\] {
+  --tw-shadow: inset 3px 0 8px rgba(255,255,255,0.1),inset -4px 0 8px rgba(0,0,0,0.5);
+  --tw-shadow-colored: inset 3px 0 8px var(--tw-shadow-color), inset -4px 0 8px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[inset_4px_0_10px_rgba\(255\2c 255\2c 255\2c 0\.05\)\2c inset_-4px_0_10px_rgba\(0\2c 0\2c 0\2c 0\.6\)\] {
+  --tw-shadow: inset 4px 0 10px rgba(255,255,255,0.05),inset -4px 0 10px rgba(0,0,0,0.6);
+  --tw-shadow-colored: inset 4px 0 10px var(--tw-shadow-color), inset -4px 0 10px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[inset_4px_0_8px_rgba\(255\2c 255\2c 255\2c 0\.05\)\2c inset_-3px_0_6px_rgba\(0\2c 0\2c 0\2c 0\.4\)\] {
+  --tw-shadow: inset 4px 0 8px rgba(255,255,255,0.05),inset -3px 0 6px rgba(0,0,0,0.4);
+  --tw-shadow-colored: inset 4px 0 8px var(--tw-shadow-color), inset -3px 0 6px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-inner {
+  --tw-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 0.05);
+  --tw-shadow-colored: inset 0 2px 4px 0 var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-sm {
+  --tw-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --tw-shadow-colored: 0 1px 2px 0 var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.blur-2xl {
+  --tw-blur: blur(40px);
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+.blur-md {
+  --tw-blur: blur(12px);
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+.blur-sm {
+  --tw-blur: blur(4px);
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+.blur-xl {
+  --tw-blur: blur(24px);
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+.drop-shadow-md {
+  --tw-drop-shadow: drop-shadow(0 4px 3px rgb(0 0 0 / 0.07)) drop-shadow(0 2px 2px rgb(0 0 0 / 0.06));
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+.backdrop-blur-lg {
+  --tw-backdrop-blur: blur(16px);
+  -webkit-backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+  backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+}
+.backdrop-blur-md {
+  --tw-backdrop-blur: blur(12px);
+  -webkit-backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+  backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+}
+.backdrop-blur-sm {
+  --tw-backdrop-blur: blur(4px);
+  -webkit-backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+  backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+}
+.backdrop-blur-xl {
+  --tw-backdrop-blur: blur(24px);
+  -webkit-backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+  backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+}
+.transition {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.transition-colors {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.transition-opacity {
+  transition-property: opacity;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.transition-transform {
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.duration-300 {
+  transition-duration: 300ms;
+}
+.duration-500 {
+  transition-duration: 500ms;
+}
+.hover\:scale-105:hover {
+  --tw-scale-x: 1.05;
+  --tw-scale-y: 1.05;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.hover\:border-amber-500:hover {
+  --tw-border-opacity: 1;
+  border-color: rgb(245 158 11 / var(--tw-border-opacity, 1));
+}
+.hover\:border-white\/50:hover {
+  border-color: rgb(255 255 255 / 0.5);
+}
+.hover\:bg-gray-200:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(229 231 235 / var(--tw-bg-opacity, 1));
+}
+.hover\:bg-white\/20:hover {
+  background-color: rgb(255 255 255 / 0.2);
+}
+.hover\:shadow-\[0_8px_40px_rgba\(245\2c 158\2c 11\2c 0\.6\)\]:hover {
+  --tw-shadow: 0 8px 40px rgba(245,158,11,0.6);
+  --tw-shadow-colored: 0 8px 40px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.group:hover .group-hover\:scale-110 {
+  --tw-scale-x: 1.1;
+  --tw-scale-y: 1.1;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.group:hover .group-hover\:opacity-100 {
+  opacity: 1;
+}
+@media (min-width: 640px) {
+
+  .sm\:rounded-\[32px\] {
+    border-radius: 32px;
+  }
+
+  .sm\:border-\[8px\] {
+    border-width: 8px;
+  }
+}* {
+      -ms-overflow-style: none !important;
+      scrollbar-width: none !important;
+    }
+
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+  </style></head>
+<body class="flex items-center justify-center min-h-screen text-slate-100 antialiased" vid="9">
+
+    
+    <div id="app-container" class="relative w-full h-full max-w-[393px] max-h-[852px] bg-[var(--wall-bg)] overflow-hidden shadow-2xl sm:rounded-[32px] sm:border-[8px] border-black/90 transition-colors duration-500" vid="10">
+        
+        
+        <div class="absolute inset-0 bg-[var(--wall-light)] pointer-events-none transition-colors duration-500 z-0" vid="11"></div>
+
+        
+        <header class="absolute top-0 w-full px-6 pt-12 pb-4 z-30 flex justify-between items-center bg-gradient-to-b from-black/50 to-transparent" vid="12">
+            <div vid="13">
+                <h1 class="font-serif text-3xl font-bold tracking-tight text-white drop-shadow-md" vid="14">Shelf Life</h1>
+                <p class="text-xs text-white/70 font-medium tracking-wide" vid="15">42 VOLUMES</p>
+            </div>
+            <button onclick="toggleCustomize()" class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/20 text-white hover:bg-white/20 transition-colors" vid="16">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 256 256" vid="17"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Zm88-29.84q.06-2.16,0-4.32l14.92-18.64a8,8,0,0,0,1.48-7.06,107.21,107.21,0,0,0-10.88-26.25,8,8,0,0,0-6-3.93l-23.72-2.61a89.21,89.21,0,0,0-14.61-14.61l-2.61-23.72a8,8,0,0,0-3.93-6A107.21,107.21,0,0,0,144.4,12.14a8,8,0,0,0-7.06,1.48L118.7,28.54a83.08,83.08,0,0,0-21.4,0L78.66,13.62a8,8,0,0,0-7.06-1.48A107.21,107.21,0,0,0,45.35,23.06a8,8,0,0,0-3.93,6L38.81,52.78A89.21,89.21,0,0,0,24.2,67.39l-23.72,2.61a8,8,0,0,0-6,3.93,107.21,107.21,0,0,0-10.88,26.25,8,8,0,0,0,1.48,7.06L.06,125.84q-.06,2.16,0,4.32l-14.92,18.64a8,8,0,0,0-1.48,7.06,107.21,107.21,0,0,0,10.88,26.25,8,8,0,0,0,6,3.93l23.72,2.61a89.21,89.21,0,0,0,14.61,14.61l2.61,23.72a8,8,0,0,0,3.93,6A107.21,107.21,0,0,0,111.6,243.86a8,8,0,0,0,7.06-1.48l18.64-14.92a83.08,83.08,0,0,0,21.4,0l18.64,14.92a8,8,0,0,0,7.06,1.48,107.21,107.21,0,0,0,26.25-10.88,8,8,0,0,0,3.93-6l2.61-23.72a89.21,89.21,0,0,0,14.61-14.61l23.72-2.61a8,8,0,0,0,6-3.93,107.21,107.21,0,0,0,10.88-26.25,8,8,0,0,0-1.48-7.06Zm-16.1,6.51a73.93,73.93,0,0,1,12.12,12.12,8,8,0,0,0,5.9,2.81l21.2,2.34a91.31,91.31,0,0,1-8.11,19.55l-13.3-16.63a8,8,0,0,0-7.79-2.22,73.19,73.19,0,0,1-23.94,0,8,8,0,0,0-7.79,2.22l-13.3,16.63a91.31,91.31,0,0,1-19.55-8.11l2.34-21.2a8,8,0,0,0-2.81-5.9,73.93,73.93,0,0,1-12.12-12.12,8,8,0,0,0-5.9-2.81l-21.2-2.34a91.31,91.31,0,0,1,8.11-19.55l13.3,16.63a8,8,0,0,0,7.79,2.22,73.19,73.19,0,0,1,23.94,0,8,8,0,0,0,7.79-2.22l13.3-16.63a91.31,91.31,0,0,1,19.55,8.11l-2.34,21.2A8,8,0,0,0,199.9,136.67Z" vid="18"></path></svg>
+            </button>
+        </header>
+
+        
+        <div class="w-full h-full perspective-view custom-scrollbar overflow-y-auto overflow-x-hidden pt-[180px] pb-[120px] px-2 z-10 relative" vid="19">
+            
+            
+            
+            <div class="preserve-3d w-full h-full flex flex-col items-center" style="transform: rotateX(8deg) rotateY(-18deg);" vid="20">
+
+                
+                <div class="w-[90%] h-[20px] relative preserve-3d mb-[180px] group" vid="21">
+                    
+                    <div class="absolute top-1/2 left-[-10%] w-[120%] h-[120px] bg-black/40 blur-2xl -translate-y-1/2 -translate-z-10" vid="22"></div>
+                    
+                    
+                    <div class="absolute top-[20px] left-[-5%] w-[110%] h-[60px] bg-black/50 blur-xl origin-top" style="transform: rotateX(-45deg) translateZ(-20px);" vid="23"></div>
+
+                    
+                    
+                    <div class="absolute bottom-[20px] left-[-5%] w-[110%] h-[100px] bg-[var(--wood-top)] origin-bottom border-b border-black/20 transition-colors duration-500 shadow-[inset_0_20px_40px_rgba(0,0,0,0.3)]" style="transform: rotateX(90deg);" vid="24">
+                        
+                        <div class="absolute bottom-0 left-[8%] w-[84%] h-[30px] bg-black/40 blur-md" vid="25"></div>
+                    </div>
+                    
+                    
+                    <div class="absolute inset-0 bg-[var(--wood-front)] shadow-[0_5px_15px_rgba(0,0,0,0.6)] rounded-[1px] border-t border-white/10 transition-colors duration-500 overflow-hidden" vid="26">
+                        
+                        <div class="absolute inset-0 opacity-20 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPjxyZWN0IHdpZHRoPSI0IiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSIvPjwvc3ZnPg==')]" vid="27"></div>
+                    </div>
+
+                    
+                    <div class="absolute top-0 right-[-5%] w-[100px] h-[20px] bg-[var(--wood-side)] origin-right transition-colors duration-500 border-l border-black/30" style="transform: rotateY(-90deg);" vid="28"></div>
+
+                    
+                    <div class="absolute bottom-[20px] left-[5%] w-[90%] flex items-end gap-[2px] preserve-3d" vid="29">
+                        
+                        
+                        <div class="relative preserve-3d book-hover group" style="width: 38px; height: 145px;" vid="30">
+                            
+                            <div class="absolute inset-0 bg-[#591414] rounded-l-[3px] border-r border-black/40 shadow-[inset_3px_0_6px_rgba(255,255,255,0.1),inset_-2px_0_4px_rgba(0,0,0,0.3)] flex flex-col items-center py-3 z-20" vid="31">
+                                <div class="w-full h-[2px] bg-[#d4af37]/40 mb-3 shadow-[0_1px_0_rgba(0,0,0,0.5)]" vid="32"></div>
+                                <span class="vertical-text gold-foil text-[12px] font-serif font-bold tracking-widest flex-1" vid="33">THE MARX</span>
+                                <div class="w-full h-[2px] bg-[#d4af37]/40 mt-3 shadow-[0_1px_0_rgba(0,0,0,0.5)]" vid="34"></div>
+                            </div>
+                            
+                            <div class="absolute top-0 left-[2px] w-[calc(100%-2px)] h-[85px] bg-[#e8decd] origin-top border border-[#c4b69d] book-pages-texture shadow-[inset_0_0_10px_rgba(0,0,0,0.1)]" style="transform: rotateX(-90deg);" vid="35"></div>
+                            
+                            <div class="absolute top-0 right-0 w-[85px] h-full bg-[#400e0e] origin-right shadow-[inset_-10px_0_20px_rgba(0,0,0,0.5)]" style="transform: rotateY(-90deg);" vid="36"></div>
+                        </div>
+
+                        
+                        <div class="relative preserve-3d book-hover group" style="width: 20px; height: 130px;" vid="37">
+                            <div class="absolute inset-0 bg-[#1e3a5f] rounded-l-[2px] border-r border-black/40 shadow-[inset_2px_0_4px_rgba(255,255,255,0.1)] flex flex-col items-center py-2 z-20" vid="38">
+                                <span class="vertical-text text-white/90 text-[10px] font-sans font-medium tracking-wider flex-1 mt-2" vid="39">OCEAN SEA</span>
+                                <div class="w-2 h-2 bg-white/30 rounded-full mb-1" vid="40"></div>
+                            </div>
+                            <div class="absolute top-0 left-[1px] w-[calc(100%-1px)] h-[85px] bg-[#f0e8db] origin-top border border-[#d1c6b1] book-pages-texture" style="transform: rotateX(-90deg);" vid="41"></div>
+                            <div class="absolute top-0 right-0 w-[85px] h-full bg-[#13253d] origin-right shadow-[inset_-10px_0_20px_rgba(0,0,0,0.5)]" style="transform: rotateY(-90deg);" vid="42"></div>
+                        </div>
+
+                        
+                        <div class="relative preserve-3d book-hover group" style="width: 32px; height: 155px;" vid="43">
+                            <div class="absolute inset-0 bg-[#2d4a36] rounded-l-[4px] border-r border-black/50 shadow-[inset_4px_0_8px_rgba(255,255,255,0.05),inset_-3px_0_6px_rgba(0,0,0,0.4)] flex flex-col items-center py-4 z-20 justify-between" vid="44">
+                                <div class="space-y-1 w-full px-1" vid="45">
+                                    <div class="w-full h-1 bg-black/30" vid="46"></div>
+                                    <div class="w-full h-1 bg-black/30" vid="47"></div>
+                                </div>
+                                <span class="vertical-text text-[#e6d5b8] text-[13px] font-serif italic tracking-wide" vid="48">LEAVES OF GRASS</span>
+                                <div class="space-y-1 w-full px-1" vid="49">
+                                    <div class="w-full h-1 bg-black/30" vid="50"></div>
+                                    <div class="w-full h-1 bg-black/30" vid="51"></div>
+                                </div>
+                            </div>
+                            <div class="absolute top-0 left-[2px] w-[calc(100%-2px)] h-[85px] bg-[#dfd4c1] origin-top border border-[#b8ab94] book-pages-texture shadow-[inset_0_0_15px_rgba(0,0,0,0.15)]" style="transform: rotateX(-90deg);" vid="52"></div>
+                            <div class="absolute top-0 right-0 w-[85px] h-full bg-[#1b2d21] origin-right shadow-[inset_-10px_0_20px_rgba(0,0,0,0.6)]" style="transform: rotateY(-90deg);" vid="53"></div>
+                        </div>
+
+                        
+                        <div class="relative preserve-3d book-hover group" style="width: 26px; height: 135px;" vid="54">
+                            <div class="absolute inset-0 bg-[#a68a64] rounded-l-[2px] border-r border-black/20 shadow-[inset_2px_0_5px_rgba(255,255,255,0.2)] flex flex-col items-center py-2 z-20" vid="55">
+                                <span class="vertical-text text-[#2c1e0e] text-[11px] font-serif font-bold tracking-widest flex-1" vid="56">EMMA</span>
+                            </div>
+                            <div class="absolute top-0 left-[1px] w-[calc(100%-1px)] h-[85px] bg-[#f5efe6] origin-top border border-[#dcd1be] book-pages-texture" style="transform: rotateX(-90deg);" vid="57"></div>
+                            <div class="absolute top-0 right-0 w-[85px] h-full bg-[#826a4a] origin-right shadow-[inset_-10px_0_20px_rgba(0,0,0,0.3)]" style="transform: rotateY(-90deg);" vid="58"></div>
+                        </div>
+
+                        
+                        <div class="relative preserve-3d book-hover group" style="width: 45px; height: 160px;" vid="59">
+                            <div class="absolute inset-0 bg-[#1a1a1a] rounded-l-[5px] border-r border-black/80 shadow-[inset_4px_0_10px_rgba(255,255,255,0.05),inset_-4px_0_10px_rgba(0,0,0,0.6)] flex flex-col items-center justify-center py-5 z-20" vid="60">
+                                <div class="border border-[#d4af37]/50 w-3/4 h-full flex flex-col items-center justify-center py-2" vid="61">
+                                    <span class="vertical-text gold-foil text-[14px] font-serif font-bold tracking-widest uppercase" vid="62">Design Systems</span>
+                                </div>
+                            </div>
+                            <div class="absolute top-0 left-[3px] w-[calc(100%-3px)] h-[85px] bg-[#e2d5c3] origin-top border border-[#a89c8a] book-pages-texture shadow-[inset_0_0_20px_rgba(0,0,0,0.2)]" style="transform: rotateX(-90deg);" vid="63"></div>
+                            <div class="absolute top-0 right-0 w-[85px] h-full bg-[#0a0a0a] origin-right shadow-[inset_-10px_0_30px_rgba(0,0,0,0.8)]" style="transform: rotateY(-90deg);" vid="64"></div>
+                        </div>
+
+                        
+                        <div class="relative preserve-3d book-hover group" style="width: 22px; height: 125px; transform-origin: bottom left; transform: rotateZ(-2deg); margin-left: 2px;" vid="65">
+                            <div class="absolute inset-0 bg-[#4a2a59] rounded-l-[2px] border-r border-black/40 shadow-[inset_2px_0_4px_rgba(255,255,255,0.1)] flex flex-col items-center py-2 z-20" vid="66">
+                                <span class="vertical-text text-[#e0d4e8] text-[9px] font-sans font-bold flex-1 mt-1" vid="67">DUNE</span>
+                            </div>
+                            <div class="absolute top-0 left-[1px] w-[calc(100%-1px)] h-[85px] bg-[#eae2d3] origin-top border border-[#ccc1ab] book-pages-texture" style="transform: rotateX(-90deg);" vid="68"></div>
+                            <div class="absolute top-0 right-0 w-[85px] h-full bg-[#2d1938] origin-right shadow-[inset_-10px_0_20px_rgba(0,0,0,0.5)]" style="transform: rotateY(-90deg);" vid="69"></div>
+                        </div>
+                        
+                        
+                        <div class="w-4" vid="70"></div>
+
+                        
+                        <div class="relative preserve-3d book-hover group" style="width: 28px; height: 140px;" vid="71">
+                            <div class="absolute inset-0 bg-[#d99a2b] rounded-l-[3px] border-r border-black/20 shadow-[inset_2px_0_5px_rgba(255,255,255,0.3)] flex flex-col items-center py-2 z-20" vid="72">
+                                <div class="w-full h-4 bg-black/80 mb-2 flex items-center justify-center" vid="73">
+                                    <span class="text-white text-[8px] font-sans" vid="74">N/G</span>
+                                </div>
+                                <span class="vertical-text text-black/80 text-[11px] font-sans font-bold tracking-wide flex-1" vid="75">THE SUN</span>
+                            </div>
+                            <div class="absolute top-0 left-[1px] w-[calc(100%-1px)] h-[85px] bg-[#fbf5eb] origin-top border border-[#e5d8c3] book-pages-texture" style="transform: rotateX(-90deg);" vid="76"></div>
+                            <div class="absolute top-0 right-0 w-[85px] h-full bg-[#a8751e] origin-right shadow-[inset_-10px_0_20px_rgba(0,0,0,0.3)]" style="transform: rotateY(-90deg);" vid="77"></div>
+                        </div>
+
+                    </div>
+                </div>
+
+                
+                <div class="w-[90%] h-[20px] relative preserve-3d mb-[180px] group" vid="78">
+                    <div class="absolute top-1/2 left-[-10%] w-[120%] h-[120px] bg-black/40 blur-2xl -translate-y-1/2 -translate-z-10" vid="79"></div>
+                    <div class="absolute top-[20px] left-[-5%] w-[110%] h-[60px] bg-black/50 blur-xl origin-top" style="transform: rotateX(-45deg) translateZ(-20px);" vid="80"></div>
+                    
+                    <div class="absolute bottom-[20px] left-[-5%] w-[110%] h-[100px] bg-[var(--wood-top)] origin-bottom border-b border-black/20 transition-colors duration-500 shadow-[inset_0_20px_40px_rgba(0,0,0,0.3)]" style="transform: rotateX(90deg);" vid="81">
+                        <div class="absolute bottom-0 left-[5%] w-[90%] h-[30px] bg-black/40 blur-md" vid="82"></div>
+                    </div>
+                    
+                    <div class="absolute inset-0 bg-[var(--wood-front)] shadow-[0_5px_15px_rgba(0,0,0,0.6)] rounded-[1px] border-t border-white/10 transition-colors duration-500 overflow-hidden" vid="83">
+                        <div class="absolute inset-0 opacity-20 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPjxyZWN0IHdpZHRoPSI0IiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSIvPjwvc3ZnPg==')]" vid="84"></div>
+                    </div>
+
+                    <div class="absolute top-0 right-[-5%] w-[100px] h-[20px] bg-[var(--wood-side)] origin-right transition-colors duration-500 border-l border-black/30" style="transform: rotateY(-90deg);" vid="85"></div>
+
+                    
+                    <div class="absolute bottom-[20px] left-[2%] w-[96%] flex items-end gap-[1px] preserve-3d justify-end" vid="86">
+                        
+                        
+                        <div class="relative preserve-3d book-hover group" style="width: 30px; height: 135px;" vid="87">
+                            <div class="absolute inset-0 bg-[#f4f4f4] rounded-l-[2px] border-r border-black/10 shadow-[inset_2px_0_5px_rgba(255,255,255,1),inset_-2px_0_5px_rgba(0,0,0,0.1)] flex flex-col items-center py-4 z-20" vid="88">
+                                <span class="vertical-text text-black/80 text-[10px] font-sans font-light tracking-[0.2em] flex-1" vid="89">MINIMALISM</span>
+                            </div>
+                            <div class="absolute top-0 left-[1px] w-[calc(100%-1px)] h-[85px] bg-[#ffffff] origin-top border border-[#e0e0e0] book-pages-texture shadow-[inset_0_0_5px_rgba(0,0,0,0.05)]" style="transform: rotateX(-90deg);" vid="90"></div>
+                            <div class="absolute top-0 right-0 w-[85px] h-full bg-[#d9d9d9] origin-right shadow-[inset_-10px_0_10px_rgba(0,0,0,0.1)]" style="transform: rotateY(-90deg);" vid="91"></div>
+                        </div>
+
+                        
+                        <div class="relative preserve-3d book-hover group" style="width: 24px; height: 120px;" vid="92">
+                            <div class="absolute inset-0 bg-[#8c1c28] rounded-l-[3px] border-r border-black/30 shadow-[inset_2px_0_4px_rgba(255,255,255,0.15)] flex flex-col items-center py-2 z-20" vid="93">
+                                <div class="w-1 h-1 rounded-full bg-white/60 mb-2" vid="94"></div>
+                                <span class="vertical-text text-white/90 text-[11px] font-serif italic tracking-wide flex-1" vid="95">POETRY</span>
+                                <div class="w-1 h-1 rounded-full bg-white/60 mt-2" vid="96"></div>
+                            </div>
+                            <div class="absolute top-0 left-[1px] w-[calc(100%-1px)] h-[85px] bg-[#e8e1d5] origin-top border border-[#c4baaa] book-pages-texture" style="transform: rotateX(-90deg);" vid="97"></div>
+                            <div class="absolute top-0 right-0 w-[85px] h-full bg-[#591018] origin-right shadow-[inset_-10px_0_20px_rgba(0,0,0,0.4)]" style="transform: rotateY(-90deg);" vid="98"></div>
+                        </div>
+
+                        
+                        <div class="relative preserve-3d book-hover group" style="width: 42px; height: 150px;" vid="99">
+                            <div class="absolute inset-0 bg-[#333333] rounded-l-[4px] border-r border-black/60 shadow-[inset_3px_0_8px_rgba(255,255,255,0.1),inset_-4px_0_8px_rgba(0,0,0,0.5)] flex flex-col items-center justify-between py-3 z-20" vid="100">
+                                <div class="w-full h-[6px] bg-red-800/80" vid="101"></div>
+                                <span class="vertical-text text-white/70 text-[13px] font-sans font-bold tracking-widest uppercase" vid="102">ARCHITECTURE</span>
+                                <div class="w-full h-[6px] bg-red-800/80" vid="103"></div>
+                            </div>
+                            <div class="absolute top-0 left-[2px] w-[calc(100%-2px)] h-[85px] bg-[#d9d0c1] origin-top border border-[#a89e8f] book-pages-texture shadow-[inset_0_0_15px_rgba(0,0,0,0.2)]" style="transform: rotateX(-90deg);" vid="104"></div>
+                            <div class="absolute top-0 right-0 w-[85px] h-full bg-[#1a1a1a] origin-right shadow-[inset_-10px_0_30px_rgba(0,0,0,0.7)]" style="transform: rotateY(-90deg);" vid="105"></div>
+                        </div>
+
+                        
+                        <div class="relative preserve-3d book-hover group" style="width: 28px; height: 140px;" vid="106">
+                            <div class="absolute inset-0 bg-[#1e5c63] rounded-l-[3px] border-r border-black/30 shadow-[inset_2px_0_5px_rgba(255,255,255,0.2)] flex flex-col items-center py-4 z-20" vid="107">
+                                <span class="vertical-text text-white/80 text-[10px] font-serif tracking-wider flex-1" vid="108">THE SEA</span>
+                            </div>
+                            <div class="absolute top-0 left-[1px] w-[calc(100%-1px)] h-[85px] bg-[#f0ebd9] origin-top border border-[#d1c8b3] book-pages-texture" style="transform: rotateX(-90deg);" vid="109"></div>
+                            <div class="absolute top-0 right-0 w-[85px] h-full bg-[#113538] origin-right shadow-[inset_-10px_0_20px_rgba(0,0,0,0.4)]" style="transform: rotateY(-90deg);" vid="110"></div>
+                        </div>
+
+                        
+                        <div class="relative preserve-3d book-hover group" style="width: 36px; height: 148px;" vid="111">
+                            <div class="absolute inset-0 bg-[#5c3a21] rounded-l-[4px] border-r border-black/50 shadow-[inset_3px_0_6px_rgba(255,255,255,0.1),inset_-3px_0_6px_rgba(0,0,0,0.4)] flex flex-col items-center py-2 z-20" vid="112">
+                                <div class="w-[80%] h-full border border-[#8b5a2b]/30 rounded-sm flex flex-col items-center py-2" vid="113">
+                                    <span class="vertical-text gold-foil text-[12px] font-serif italic tracking-widest flex-1" vid="114">HISTORY</span>
+                                </div>
+                            </div>
+                            <div class="absolute top-0 left-[2px] w-[calc(100%-2px)] h-[85px] bg-[#e6d8c3] origin-top border border-[#bfae91] book-pages-texture shadow-[inset_0_0_10px_rgba(0,0,0,0.15)]" style="transform: rotateX(-90deg);" vid="115"></div>
+                            <div class="absolute top-0 right-0 w-[85px] h-full bg-[#362112] origin-right shadow-[inset_-10px_0_25px_rgba(0,0,0,0.6)]" style="transform: rotateY(-90deg);" vid="116"></div>
+                        </div>
+
+                        
+                        <div class="relative preserve-3d book-hover group" style="width: 18px; height: 110px;" vid="117">
+                            <div class="absolute inset-0 bg-[#cc6633] rounded-l-[2px] border-r border-black/20 shadow-[inset_1px_0_3px_rgba(255,255,255,0.2)] flex flex-col items-center justify-center z-20" vid="118">
+                                <span class="vertical-text text-black/70 text-[9px] font-sans font-bold" vid="119">1984</span>
+                            </div>
+                            <div class="absolute top-0 left-[1px] w-[calc(100%-1px)] h-[85px] bg-[#f9f4ea] origin-top border border-[#e0d6c1] book-pages-texture" style="transform: rotateX(-90deg);" vid="120"></div>
+                            <div class="absolute top-0 right-0 w-[85px] h-full bg-[#8c431e] origin-right shadow-[inset_-5px_0_15px_rgba(0,0,0,0.3)]" style="transform: rotateY(-90deg);" vid="121"></div>
+                        </div>
+                        
+                        
+                        
+                        <div class="relative preserve-3d group ml-2" style="width: 24px; height: 125px; transform-origin: bottom right; transform: rotateZ(12deg) translateZ(5px);" vid="122">
+                            <div class="absolute inset-0 bg-[#42526e] rounded-l-[2px] border-r border-black/30 shadow-[inset_2px_0_4px_rgba(255,255,255,0.1)] flex flex-col items-center py-2 z-20" vid="123">
+                                <span class="vertical-text text-[#c1c7d0] text-[10px] font-sans font-medium tracking-wide flex-1" vid="124">DESIGN</span>
+                            </div>
+                            <div class="absolute top-0 left-[1px] w-[calc(100%-1px)] h-[85px] bg-[#e3e9f2] origin-top border border-[#b8c2d1] book-pages-texture" style="transform: rotateX(-90deg);" vid="125"></div>
+                            <div class="absolute top-0 right-0 w-[85px] h-full bg-[#253042] origin-right shadow-[inset_-10px_0_20px_rgba(0,0,0,0.4)]" style="transform: rotateY(-90deg);" vid="126"></div>
+                        </div>
+
+                        
+                        <div class="relative preserve-3d group ml-[-10px]" style="width: 22px; height: 120px; transform-origin: bottom right; transform: rotateZ(18deg) translateZ(8px) translateY(2px);" vid="127">
+                            <div class="absolute inset-0 bg-[#6b5b95] rounded-l-[2px] border-r border-black/30 shadow-[inset_2px_0_4px_rgba(255,255,255,0.1)] flex flex-col items-center py-2 z-20" vid="128">
+                                <span class="vertical-text text-white/80 text-[9px] font-serif italic tracking-wide flex-1" vid="129">ART</span>
+                            </div>
+                            <div class="absolute top-0 left-[1px] w-[calc(100%-1px)] h-[85px] bg-[#f0eef5] origin-top border border-[#d2cce0] book-pages-texture" style="transform: rotateX(-90deg);" vid="130"></div>
+                            <div class="absolute top-0 right-0 w-[85px] h-full bg-[#3f345c] origin-right shadow-[inset_-10px_0_20px_rgba(0,0,0,0.4)]" style="transform: rotateY(-90deg);" vid="131"></div>
+                        </div>
+
+                    </div>
+                </div>
+
+                
+                <div class="w-[90%] h-[20px] relative preserve-3d mb-[80px] group" vid="132">
+                    <div class="absolute top-1/2 left-[-10%] w-[120%] h-[120px] bg-black/40 blur-2xl -translate-y-1/2 -translate-z-10" vid="133"></div>
+                    <div class="absolute top-[20px] left-[-5%] w-[110%] h-[60px] bg-black/50 blur-xl origin-top" style="transform: rotateX(-45deg) translateZ(-20px);" vid="134"></div>
+                    
+                    <div class="absolute bottom-[20px] left-[-5%] w-[110%] h-[100px] bg-[var(--wood-top)] origin-bottom border-b border-black/20 transition-colors duration-500 shadow-[inset_0_20px_40px_rgba(0,0,0,0.3)]" style="transform: rotateX(90deg);" vid="135">
+                        <div class="absolute bottom-0 left-[10%] w-[50%] h-[30px] bg-black/40 blur-md" vid="136"></div>
+                    </div>
+                    
+                    <div class="absolute inset-0 bg-[var(--wood-front)] shadow-[0_5px_15px_rgba(0,0,0,0.6)] rounded-[1px] border-t border-white/10 transition-colors duration-500 overflow-hidden" vid="137">
+                        <div class="absolute inset-0 opacity-20 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPjxyZWN0IHdpZHRoPSI0IiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSIvPjwvc3ZnPg==')]" vid="138"></div>
+                    </div>
+
+                    <div class="absolute top-0 right-[-5%] w-[100px] h-[20px] bg-[var(--wood-side)] origin-right transition-colors duration-500 border-l border-black/30" style="transform: rotateY(-90deg);" vid="139"></div>
+
+                    
+                    <div class="absolute bottom-[20px] left-[10%] w-[80%] flex items-end gap-[3px] preserve-3d" vid="140">
+                        
+                        
+                        <div class="relative preserve-3d book-hover group" style="width: 34px; height: 145px;" vid="141">
+                            <div class="absolute inset-0 bg-[#2b2b52] rounded-l-[3px] border-r border-black/40 shadow-[inset_3px_0_6px_rgba(255,255,255,0.1),inset_-2px_0_6px_rgba(0,0,0,0.4)] flex flex-col items-center py-3 z-20" vid="142">
+                                <span class="vertical-text text-[#b8b8d1] text-[12px] font-serif font-bold tracking-widest flex-1" vid="143">COSMOS</span>
+                            </div>
+                            <div class="absolute top-0 left-[2px] w-[calc(100%-2px)] h-[85px] bg-[#e3e1e8] origin-top border border-[#b5b1c4] book-pages-texture shadow-[inset_0_0_10px_rgba(0,0,0,0.1)]" style="transform: rotateX(-90deg);" vid="144"></div>
+                            <div class="absolute top-0 right-0 w-[85px] h-full bg-[#15152b] origin-right shadow-[inset_-10px_0_25px_rgba(0,0,0,0.6)]" style="transform: rotateY(-90deg);" vid="145"></div>
+                        </div>
+
+                        
+                        <div class="relative preserve-3d book-hover group" style="width: 26px; height: 135px;" vid="146">
+                            <div class="absolute inset-0 bg-[#556b2f] rounded-l-[2px] border-r border-black/30 shadow-[inset_2px_0_4px_rgba(255,255,255,0.15)] flex flex-col items-center justify-end py-2 z-20" vid="147">
+                                <span class="vertical-text text-[#e8ecd9] text-[10px] font-sans font-medium tracking-wide flex-1 mb-2" vid="148">BOTANY</span>
+                                <div class="w-full h-[1px] bg-[#e8ecd9]/40 mb-1" vid="149"></div>
+                            </div>
+                            <div class="absolute top-0 left-[1px] w-[calc(100%-1px)] h-[85px] bg-[#f0f2eb] origin-top border border-[#d2d9c4] book-pages-texture" style="transform: rotateX(-90deg);" vid="150"></div>
+                            <div class="absolute top-0 right-0 w-[85px] h-full bg-[#2a3617] origin-right shadow-[inset_-10px_0_20px_rgba(0,0,0,0.4)]" style="transform: rotateY(-90deg);" vid="151"></div>
+                        </div>
+
+                        
+                        <div class="relative preserve-3d book-hover group" style="width: 22px; height: 128px;" vid="152">
+                            <div class="absolute inset-0 bg-[#eeb422] rounded-l-[2px] border-r border-black/20 shadow-[inset_2px_0_4px_rgba(255,255,255,0.4)] flex flex-col items-center py-2 z-20" vid="153">
+                                <span class="vertical-text text-[#4a3600] text-[10px] font-serif font-bold tracking-widest flex-1 mt-1" vid="154">LIGHT</span>
+                            </div>
+                            <div class="absolute top-0 left-[1px] w-[calc(100%-1px)] h-[85px] bg-[#fdfaf2] origin-top border border-[#ebe1cc] book-pages-texture" style="transform: rotateX(-90deg);" vid="155"></div>
+                            <div class="absolute top-0 right-0 w-[85px] h-full bg-[#8f6b10] origin-right shadow-[inset_-10px_0_15px_rgba(0,0,0,0.3)]" style="transform: rotateY(-90deg);" vid="156"></div>
+                        </div>
+                        
+                        
+                        <div class="relative preserve-3d book-hover group" style="width: 30px; height: 138px;" vid="157">
+                            <div class="absolute inset-0 bg-[#902a5c] rounded-l-[3px] border-r border-black/30 shadow-[inset_2px_0_5px_rgba(255,255,255,0.15)] flex flex-col items-center py-3 z-20" vid="158">
+                                <div class="border border-[#e5b3cb]/40 w-[80%] h-full flex items-center justify-center" vid="159">
+                                    <span class="vertical-text text-[#e5b3cb] text-[11px] font-sans font-light tracking-[0.2em]" vid="160">FORM</span>
+                                </div>
+                            </div>
+                            <div class="absolute top-0 left-[1px] w-[calc(100%-1px)] h-[85px] bg-[#faeff4] origin-top border border-[#e3cad5] book-pages-texture" style="transform: rotateX(-90deg);" vid="161"></div>
+                            <div class="absolute top-0 right-0 w-[85px] h-full bg-[#4d1430] origin-right shadow-[inset_-10px_0_20px_rgba(0,0,0,0.5)]" style="transform: rotateY(-90deg);" vid="162"></div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        
+        <div class="absolute bottom-8 left-0 w-full flex justify-center z-30 pointer-events-none" vid="163">
+            <button onclick="toggleCamera()" class="pointer-events-auto group relative w-16 h-16 rounded-full bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-[0_8px_30px_rgba(245,158,11,0.4)] hover:scale-105 hover:shadow-[0_8px_40px_rgba(245,158,11,0.6)] transition-all duration-300 border border-white/20" vid="164">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="white" viewBox="0 0 256 256" vid="165"><path d="M208,56H180.28L166.65,35.56A16,16,0,0,0,153.31,28H102.69a16,16,0,0,0-13.34,7.56L75.72,56H48A24,24,0,0,0,24,80V192a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V80A24,24,0,0,0,208,56Zm8,136a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V80a8,8,0,0,1,8-8H80a8,8,0,0,0,6.66-3.56L100.28,48h55.44l13.62,20.44A8,8,0,0,0,176,72h32a8,8,0,0,1,8,8ZM128,88a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,88Zm0,72a28,28,0,1,1,28-28A28,28,0,0,1,128,160Z" vid="166"></path></svg>
+                
+                <div class="absolute -top-10 px-3 py-1 bg-black/80 backdrop-blur-sm text-white text-xs rounded-full opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none" vid="167">Scan Book</div>
+            </button>
+        </div>
+
+        
+        <div id="camera-overlay" class="absolute inset-0 z-50 bg-black/90 backdrop-blur-lg flex flex-col transition-all duration-500 opacity-0 pointer-events-none translate-y-full" vid="168">
+            
+            <div class="w-full p-6 flex justify-between items-center bg-gradient-to-b from-black/80 to-transparent" vid="169">
+                <button onclick="toggleCamera()" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-colors" vid="170">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 256 256" vid="171"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z" vid="172"></path></svg>
+                </button>
+                <span class="text-white font-medium tracking-wide text-sm" vid="173">Add to Shelf</span>
+                <button class="w-10 h-10 rounded-full flex items-center justify-center text-white/50" vid="174">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 256 256" vid="175"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216ZM144,80V124.69l38.65,22.31a8,8,0,0,1-8,13.86l-44-25.4A8,8,0,0,1,128,128V80a8,8,0,0,1,16,0Z" vid="176"></path></svg>
+                </button>
+            </div>
+
+            
+            <div class="flex-1 relative flex items-center justify-center p-8 overflow-hidden" vid="177">
+                
+                <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?q=80&amp;w=800&amp;auto=format&amp;fit=crop')] bg-cover bg-center opacity-30 blur-sm mix-blend-luminosity" vid="178"></div>
+                
+                
+                <div class="relative w-[80px] h-[300px] border-2 border-white/80 rounded-sm shadow-[0_0_0_9999px_rgba(0,0,0,0.6)] flex flex-col justify-between" vid="179">
+                    
+                    <div class="absolute -top-1 -left-1 w-4 h-4 border-t-2 border-l-2 border-amber-400" vid="180"></div>
+                    <div class="absolute -top-1 -right-1 w-4 h-4 border-t-2 border-r-2 border-amber-400" vid="181"></div>
+                    <div class="absolute -bottom-1 -left-1 w-4 h-4 border-b-2 border-l-2 border-amber-400" vid="182"></div>
+                    <div class="absolute -bottom-1 -right-1 w-4 h-4 border-b-2 border-r-2 border-amber-400" vid="183"></div>
+                    
+                    
+                    <div class="absolute left-0 w-full h-[2px] bg-amber-400 shadow-[0_0_8px_2px_rgba(251,191,36,0.6)] animate-scan z-10" vid="184"></div>
+
+                    
+                    <div class="w-full h-full flex items-center justify-center z-0" vid="185">
+                        <span class="vertical-text text-white/50 text-xs font-medium tracking-widest" vid="186">ALIGN SPINE</span>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="h-40 w-full flex items-center justify-center bg-black pb-8" vid="187">
+                <div class="w-20 h-20 rounded-full border-[4px] border-white/30 flex items-center justify-center p-1 cursor-pointer hover:border-white/50 transition-colors" onclick="simulateScan()" vid="188">
+                    <div class="w-full h-full rounded-full bg-white hover:bg-gray-200 transition-colors" vid="189"></div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div id="customize-sheet" class="absolute bottom-0 left-0 w-full bg-slate-900/95 backdrop-blur-xl rounded-t-[32px] border-t border-white/10 p-6 z-40 transition-transform duration-500 translate-y-full shadow-[0_-10px_40px_rgba(0,0,0,0.5)]" vid="190">
+            <div class="w-12 h-1 bg-white/20 rounded-full mx-auto mb-6" vid="191"></div>
+            
+            <h2 class="text-white font-serif text-xl mb-6" vid="192">Customize Shelf</h2>
+
+            <div class="space-y-6" vid="193">
+                
+                <div vid="194">
+                    <label class="text-xs font-semibold text-white/50 uppercase tracking-wider mb-3 block" vid="195">Atmosphere</label>
+                    <div class="flex gap-3" vid="196">
+                        <button onclick="setTheme('default')" class="flex-1 py-3 px-2 rounded-xl bg-gradient-to-br from-[#1e1b1a] to-[#2d2826] border border-amber-500/50 flex flex-col items-center gap-2 transition-all hover:border-amber-500 group" vid="197">
+                            <div class="w-8 h-8 rounded-full bg-[#4a2c11] shadow-inner border border-white/10 group-hover:scale-110 transition-transform" vid="198"></div>
+                            <span class="text-xs text-white/80" vid="199">Cozy Walnut</span>
+                        </button>
+                        <button onclick="setTheme('light')" class="flex-1 py-3 px-2 rounded-xl bg-gradient-to-br from-[#f3f0ea] to-[#e6e2d8] border border-white/10 flex flex-col items-center gap-2 transition-all hover:border-amber-500 group" vid="200">
+                            <div class="w-8 h-8 rounded-full bg-[#d4a373] shadow-inner border border-black/10 group-hover:scale-110 transition-transform" vid="201"></div>
+                            <span class="text-xs text-black/60" vid="202">Bright Oak</span>
+                        </button>
+                        <button onclick="setTheme('painted')" class="flex-1 py-3 px-2 rounded-xl bg-gradient-to-br from-[#2a3b4c] to-[#1e2a38] border border-white/10 flex flex-col items-center gap-2 transition-all hover:border-amber-500 group" vid="203">
+                            <div class="w-8 h-8 rounded-full bg-[#f8f9fa] shadow-inner border border-black/10 group-hover:scale-110 transition-transform" vid="204"></div>
+                            <span class="text-xs text-white/80" vid="205">Painted Blue</span>
+                        </button>
+                    </div>
+                </div>
+
+                
+                <div vid="206">
+                    <label class="text-xs font-semibold text-white/50 uppercase tracking-wider mb-3 block" vid="207">Arrangement</label>
+                    <div class="bg-white/5 rounded-xl p-1 flex relative" vid="208">
+                        <div class="w-1/2 h-full absolute left-0 top-0 bg-white/10 rounded-lg shadow-sm pointer-events-none transition-transform" id="arrange-slider" vid="209"></div>
+                        <button class="flex-1 py-2 text-sm text-white relative z-10 font-medium" vid="210">By Color</button>
+                        <button class="flex-1 py-2 text-sm text-white/60 relative z-10 font-medium" vid="211">By Height</button>
+                    </div>
+                </div>
+            </div>
+
+            
+            <button onclick="toggleCustomize()" class="w-full py-4 mt-6 rounded-xl bg-white/10 text-white font-medium hover:bg-white/20 transition-colors" vid="212">Done</button>
+        </div>
+
+    </div>
+
+    <script vid="213">
+        function toggleCamera() {
+            const overlay = document.getElementById('camera-overlay');
+            if (overlay.classList.contains('opacity-0')) {
+                overlay.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-full');
+            } else {
+                overlay.classList.add('opacity-0', 'pointer-events-none', 'translate-y-full');
+            }
+        }
+
+        function simulateScan() {
+            
+            const shutter = document.createElement('div');
+            shutter.className = 'absolute inset-0 bg-white z-[60] opacity-100 transition-opacity duration-500 pointer-events-none';
+            document.getElementById('camera-overlay').appendChild(shutter);
+            
+            setTimeout(() => {
+                shutter.classList.remove('opacity-100');
+                shutter.classList.add('opacity-0');
+                setTimeout(() => {
+                    shutter.remove();
+                    toggleCamera();
+                    
+                    setTimeout(() => alert('Book "Design Patterns" added to shelf!'), 300);
+                }, 500);
+            }, 50);
+        }
+
+        function toggleCustomize() {
+            const sheet = document.getElementById('customize-sheet');
+            if (sheet.classList.contains('translate-y-full')) {
+                sheet.classList.remove('translate-y-full');
+            } else {
+                sheet.classList.add('translate-y-full');
+            }
+        }
+
+        function setTheme(themeName) {
+            const container = document.getElementById('app-container');
+            container.className = container.className.replace(/theme-\w+/g, '');
+            if (themeName !== 'default') {
+                container.classList.add(`theme-${themeName}`);
+            }
+            
+            const buttons = document.querySelectorAll('#customize-sheet button.flex-1');
+            buttons.forEach(b => {
+                b.classList.remove('border-amber-500/50', 'border-amber-500');
+                b.classList.add('border-white/10');
+            });
+            event.currentTarget.classList.remove('border-white/10');
+            event.currentTarget.classList.add('border-amber-500/50');
+        }
+    </script>
+
+</body></html>

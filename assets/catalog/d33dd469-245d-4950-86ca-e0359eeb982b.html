@@ -1,0 +1,703 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Infinite Canvas Browser</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet" vid="7">
+    
+    <style vid="8">
+        :root {
+            
+            --bg-color: #FAFAFA;
+            --text-primary: #111111;
+            --text-secondary: #737373;
+            --text-tertiary: #A3A3A3;
+            
+            
+            --glass-bg: rgba(255, 255, 255, 0.55);
+            --glass-border: 1px solid rgba(255, 255, 255, 0.9);
+            --glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.05), 0 2px 8px rgba(0, 0, 0, 0.02);
+            --glass-blur: blur(20px);
+            
+            
+            --doc-green-bg: #E1F4E8;
+            --doc-green-fg: #22C55E;
+            --doc-yellow-bg: #FFF3CD;
+            --doc-yellow-fg: #EAB308;
+            --doc-red-bg: #FDE2E2;
+            --doc-red-fg: #EF4444;
+            --doc-white-bg: #FFFFFF;
+            
+            
+            --grid-size: 24px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            overflow: hidden; 
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            
+            
+            background-image: radial-gradient(rgba(0, 0, 0, 0.08) 1px, transparent 1px);
+            background-size: var(--grid-size) var(--grid-size);
+            background-position: center center;
+        }
+
+        
+        .top-nav {
+            position: absolute;
+            top: 40px;
+            left: 48px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            z-index: 100;
+        }
+
+        .workspace-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            cursor: pointer;
+        }
+
+        .workspace-title svg {
+            width: 20px;
+            height: 20px;
+            color: var(--text-tertiary);
+            stroke-width: 2.5;
+        }
+
+        .filter-pills {
+            display: flex;
+            gap: 8px;
+        }
+
+        .pill {
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .pill.active {
+            background-color: var(--text-primary);
+            color: white;
+        }
+
+        .pill:not(.active) {
+            background-color: #F4F4F5;
+            color: var(--text-secondary);
+        }
+
+        .pill:not(.active):hover {
+            background-color: #E5E7EB;
+            color: var(--text-primary);
+        }
+
+        
+        .canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200vw; 
+            height: 200vh;
+            transform: translate(-10%, -10%); 
+            cursor: grab;
+        }
+
+        .canvas:active {
+            cursor: grabbing;
+        }
+
+        
+        .node-container {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            width: 180px;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .node-container:hover {
+            transform: translateY(-4px) scale(1.02);
+            z-index: 50; 
+        }
+
+        .node-sleeve-wrapper {
+            position: relative;
+            width: 100%;
+            height: 140px;
+        }
+
+        
+        .doc {
+            position: absolute;
+            top: 8px;
+            width: 70px;
+            height: 80px;
+            border-radius: 8px 8px 0 0;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            padding: 8px;
+            z-index: 1;
+            transition: transform 0.3s ease;
+        }
+
+        .node-container:hover .doc.left {
+            transform: rotate(-12deg) translateY(-8px);
+        }
+        
+        .node-container:hover .doc.right {
+            transform: rotate(12deg) translateY(-4px);
+        }
+
+        .doc.left {
+            left: 20px;
+            transform: rotate(-8deg);
+        }
+
+        .doc.right {
+            right: 20px;
+            transform: rotate(6deg);
+        }
+
+        .doc-icon {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .doc-icon svg {
+            width: 8px;
+            height: 8px;
+            stroke-width: 3;
+            color: white;
+        }
+
+        
+        .doc.type-green { background-color: var(--doc-green-bg); }
+        .doc.type-green .doc-icon { background-color: var(--doc-green-fg); }
+        
+        .doc.type-yellow { background-color: var(--doc-yellow-bg); }
+        .doc.type-yellow .doc-icon { 
+            background-color: transparent; 
+            border: 2px solid var(--doc-yellow-fg);
+            color: var(--doc-yellow-fg);
+        }
+        
+        .doc.type-red { background-color: var(--doc-red-bg); }
+        .doc.type-red .doc-icon { background-color: var(--doc-red-fg); }
+        
+        .doc.type-white { background-color: var(--doc-white-bg); border: 1px solid #E5E7EB; }
+        .doc.type-white .doc-icon { background-color: #9CA3AF; }
+
+        
+        .sleeve {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 120px;
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: var(--glass-border);
+            border-radius: 28px;
+            box-shadow: var(--glass-shadow);
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            
+            
+            box-shadow: inset 0 1px 1px rgba(255,255,255,0.8), var(--glass-shadow);
+        }
+
+        
+        .sticker {
+            position: relative;
+            z-index: 3;
+            width: 64px;
+            height: 64px;
+            
+            background: white;
+            border-radius: 16px; 
+            padding: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: rotate(-2deg);
+        }
+        
+        
+        .node-container:nth-child(even) .sticker { transform: rotate(3deg); }
+        .node-container:nth-child(3n) .sticker { transform: rotate(-4deg); }
+
+        .sticker svg, .sticker img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        
+        .node-meta {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        .node-title {
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: var(--text-primary);
+        }
+
+        .node-count {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        
+        
+        #node-1 { top: 20%; left: 30%; } 
+        #node-2 { top: 25%; left: 45%; } 
+        #node-3 { top: 50%; left: 25%; } 
+        #node-4 { top: 55%; left: 45%; } 
+        #node-5 { top: 35%; left: 65%; } 
+        #node-6 { top: 70%; left: 60%; } 
+        #node-7 { top: 10%; left: 75%; opacity: 0.7; transform: scale(0.9); } 
+
+
+        
+        .view-controls {
+            position: fixed;
+            bottom: 40px;
+            right: 48px;
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: var(--glass-border);
+            border-radius: 40px;
+            box-shadow: var(--glass-shadow);
+            display: flex;
+            padding: 6px;
+            z-index: 100;
+        }
+
+        .view-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            width: 56px;
+            height: 48px;
+            border-radius: 32px;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .view-btn svg {
+            width: 20px;
+            height: 20px;
+            stroke-width: 2;
+        }
+
+        .view-btn.active {
+            background: rgba(0, 0, 0, 0.05);
+            color: var(--text-primary);
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        
+        .command-bar-wrapper {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            width: 100%;
+            max-width: 640px;
+            padding: 0 24px;
+        }
+
+        .command-bar {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(32px);
+            -webkit-backdrop-filter: blur(32px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 100px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0,0,0,0.05), inset 0 1px 1px white;
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            gap: 12px;
+            transition: all 0.3s ease;
+        }
+        
+        .command-bar:focus-within {
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0,0,0,0.05), inset 0 1px 1px white;
+            transform: translateY(-2px);
+        }
+
+        .cmd-icon {
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background: #F4F4F5;
+            border-radius: 50%;
+        }
+
+        .cmd-icon svg {
+            width: 16px;
+            height: 16px;
+            stroke-width: 2.5;
+        }
+
+        .cmd-input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text-primary);
+            outline: none;
+            padding: 8px 0;
+        }
+
+        .cmd-input::placeholder {
+            color: var(--text-tertiary);
+            font-weight: 400;
+        }
+
+        .cmd-action {
+            background: var(--text-primary);
+            color: white;
+            border: none;
+            border-radius: 100px;
+            padding: 10px 20px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s;
+        }
+
+        .cmd-action:hover {
+            background: #333333;
+        }
+
+        .cmd-action svg {
+            width: 14px;
+            height: 14px;
+        }
+
+    </style>
+</head>
+<body vid="9">
+
+    
+    <header class="top-nav" vid="10">
+        <div class="workspace-title" vid="11">
+            Workspace
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" vid="12"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" vid="13"></path></svg>
+        </div>
+        <div class="filter-pills" vid="14">
+            <div class="pill active" vid="15">All Nodes</div>
+            <div class="pill" vid="16">Design</div>
+            <div class="pill" vid="17">Research</div>
+        </div>
+    </header>
+
+    
+    <div class="canvas" vid="18">
+        
+        
+        <div class="node-container" id="node-1" vid="19">
+            <div class="node-sleeve-wrapper" vid="20">
+                <div class="doc left type-green" vid="21">
+                    <div class="doc-icon" vid="22">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" vid="23"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" vid="24"></path></svg>
+                    </div>
+                </div>
+                <div class="doc right type-white" vid="25">
+                    <div class="doc-icon" vid="26">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" vid="27"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" vid="28"></path></svg>
+                    </div>
+                </div>
+                <div class="sleeve" vid="29">
+                    <div class="sticker" style="border-radius: 50%;" vid="30">
+                        
+                        <svg viewBox="0 0 38 57" fill="none" xmlns="http://www.w3.org/2000/svg" vid="31">
+                            <path d="M19 28.5C19 33.7467 14.7467 38 9.5 38C4.25329 38 0 33.7467 0 28.5C0 23.2533 4.25329 19 9.5 19C14.7467 19 19 23.2533 19 28.5Z" fill="#1ABCFE" vid="32"></path>
+                            <path d="M0 47.5C0 52.7467 4.25329 57 9.5 57C14.7467 57 19 52.7467 19 47.5V38H9.5C4.25329 38 0 42.2533 0 47.5Z" fill="#0ACF83" vid="33"></path>
+                            <path d="M19 0V19H28.5C33.7467 19 38 14.7467 38 9.5C38 4.25329 33.7467 0 28.5 0H19Z" fill="#FF7262" vid="34"></path>
+                            <path d="M0 9.5C0 14.7467 4.25329 19 9.5 19H19V0H9.5C4.25329 0 0 4.25329 0 9.5Z" fill="#F24E1E" vid="35"></path>
+                            <path d="M19 19V38H28.5C33.7467 38 38 33.7467 38 28.5C38 23.2533 33.7467 19 28.5 19H19Z" fill="#A259FF" vid="36"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            <div class="node-meta" vid="37">
+                <span class="node-title" vid="38">Design System</span>
+                <span class="node-count" vid="39">4</span>
+            </div>
+        </div>
+
+        
+        <div class="node-container" id="node-2" vid="40">
+            <div class="node-sleeve-wrapper" vid="41">
+                <div class="doc left type-red" vid="42">
+                    <div class="doc-icon" vid="43">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" vid="44"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" vid="45"></path></svg>
+                    </div>
+                </div>
+                <div class="doc right type-yellow" vid="46">
+                    <div class="doc-icon" style="border:none" vid="47">
+                        <svg fill="currentColor" viewBox="0 0 24 24" vid="48"><path d="M15.75 19.5L8.25 12l7.5-7.5" vid="49"></path></svg>
+                    </div>
+                </div>
+                <div class="sleeve" vid="50">
+                    <div class="sticker" style="border-radius: 12px; background: #111;" vid="51">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" vid="52">
+                            <path d="M4 12V20H8V12L12 16L16 12V20H20V12L12 4L4 12Z" fill="white" vid="53"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            <div class="node-meta" vid="54">
+                <span class="node-title" vid="55">Inspiration</span>
+                <span class="node-count" vid="56">12</span>
+            </div>
+        </div>
+
+        
+        <div class="node-container" id="node-3" vid="57">
+            <div class="node-sleeve-wrapper" vid="58">
+                <div class="doc left type-white" vid="59">
+                    <div class="doc-icon" vid="60">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" vid="61"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" vid="62"></path></svg>
+                    </div>
+                </div>
+                <div class="doc right type-yellow" vid="63"></div>
+                <div class="sleeve" vid="64">
+                    <div class="sticker" style="border-radius: 16px;" vid="65">
+                        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" vid="66">
+                            <path d="M8 8H32V20H20L32 32H8V20H20L8 8Z" fill="black" vid="67"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            <div class="node-meta" vid="68">
+                <span class="node-title" vid="69">Landing Page</span>
+                <span class="node-count" vid="70">5</span>
+            </div>
+        </div>
+
+        
+        <div class="node-container" id="node-4" vid="71">
+            <div class="node-sleeve-wrapper" vid="72">
+                <div class="doc left type-green" vid="73">
+                    <div class="doc-icon" vid="74">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" vid="75"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" vid="76"></path></svg>
+                    </div>
+                </div>
+                <div class="doc right type-white" vid="77"></div>
+                <div class="sleeve" vid="78">
+                    <div class="sticker" vid="79">
+                        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" vid="80">
+                            <path d="M11.6667 11.6667L20 6.66669L28.3333 11.6667L20 16.6667L11.6667 11.6667Z" fill="#0061FF" vid="81"></path>
+                            <path d="M3.33331 16.6667L11.6666 11.6667L20 16.6667L11.6666 21.6667L3.33331 16.6667Z" fill="#0061FF" vid="82"></path>
+                            <path d="M28.3333 11.6667L36.6666 16.6667L28.3333 21.6667L20 16.6667L28.3333 11.6667Z" fill="#0061FF" vid="83"></path>
+                            <path d="M11.6667 21.6667L20 16.6667L28.3333 21.6667L20 26.6667L11.6667 21.6667Z" fill="#0061FF" vid="84"></path>
+                            <path d="M20 28.3334L28.3333 23.3334V26.6667L20 31.6667L11.6667 26.6667V23.3334L20 28.3334Z" fill="#0061FF" vid="85"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            <div class="node-meta" vid="86">
+                <span class="node-title" vid="87">Assets v2</span>
+                <span class="node-count" vid="88">2</span>
+            </div>
+        </div>
+        
+        
+        <div class="node-container" id="node-5" vid="89">
+            <div class="node-sleeve-wrapper" vid="90">
+                <div class="doc left type-white" vid="91"></div>
+                <div class="doc right type-green" vid="92"></div>
+                <div class="sleeve" vid="93">
+                    <div class="sticker" style="border-radius: 12px; background: #5E6AD2;" vid="94">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="95">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" vid="96"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            <div class="node-meta" vid="97">
+                <span class="node-title" vid="98">Linear Docs</span>
+                <span class="node-count" vid="99">8</span>
+            </div>
+        </div>
+
+        
+        <div class="node-container" id="node-6" vid="100">
+            <div class="node-sleeve-wrapper" vid="101">
+                <div class="doc left type-white" vid="102">
+                    <div class="doc-icon" vid="103">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" vid="104"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" vid="105"></path></svg>
+                    </div>
+                </div>
+                <div class="doc right type-yellow" vid="106"></div>
+                <div class="sleeve" vid="107">
+                    <div class="sticker" style="background: white;" vid="108">
+                        <svg viewBox="0 0 41 41" fill="none" xmlns="http://www.w3.org/2000/svg" vid="109">
+                            <path d="M37.7113 17.5132C38.3096 15.6881 38.1633 13.6844 37.3106 11.9317C36.4578 10.1789 34.9669 8.81395 33.1558 8.12569C31.5204 7.49089 29.6844 7.55018 28.0933 8.28639C26.9698 6.55198 25.2676 5.27555 23.3032 4.69837C21.3389 4.1212 19.2484 4.28318 17.4326 5.14371C15.8037 5.92211 14.5126 7.21852 13.7844 8.84752C11.9592 8.24921 9.95562 8.3955 8.20283 9.24823C6.45005 10.101 5.08511 11.5919 4.39684 13.403C3.76205 15.0384 3.82133 16.8744 4.55755 18.4655C2.82314 19.5891 1.54671 21.2912 0.969527 23.2556C0.392348 25.22 -0.169123 27.5307 1.03194 29.3465C1.81034 30.9754 3.10674 32.2665 4.73575 32.9947C5.33406 34.8198 7.33765 34.9661 9.09043 35.8188C10.8432 36.6716 12.3341 38.0365 13.0224 39.8476C14.6578 40.4824 16.4937 40.4231 18.0849 39.6869C19.2084 41.4213 20.9106 42.6978 22.875 43.2749C24.8393 43.8521 26.9298 43.6901 28.7456 42.8296C30.3745 42.0512 31.6656 40.7548 32.3938 39.1258C34.2189 39.7241 36.2225 39.5778 37.9753 38.7251C39.7281 37.8723 41.193 36.3814 41.8813 34.5703C42.5161 32.9349 42.4568 31.0989 41.7206 29.5078C43.455 28.3842 44.7315 26.6821 45.3086 24.7177C45.8858 22.7534 45.7238 20.6629 44.8633 18.8471C44.0849 17.2182 42.7885 15.9271 41.1595 15.1989C40.5612 13.3738 38.5576 13.2275 36.8048 12.3748C35.052 11.522 33.5611 10.1571 32.8728 8.34602C31.2464 7.71261 29.4109 7.77123 27.8189 8.50654C27.1706 7.42431 26.2573 6.51642 25.1585 5.8624C24.0597 5.20838 22.808 4.82772 21.5098 4.75338C20.2117 4.67905 18.9056 4.91337 17.7011 5.43594C16.4965 5.95851 15.4284 6.75471 14.5855 7.7601C13.7425 8.76549 13.149 9.9515 12.8524 11.2201C12.5558 12.4888 12.5654 13.803 12.8804 15.0531C13.1955 16.3032 13.8066 17.4526 14.6612 18.4055C15.5159 19.3584 16.5893 20.0863 17.7909 20.5262L37.7113 17.5132Z" fill="#10A37F" vid="110"></path>
+                            <path d="M22.8906 31.7589V21.4111L13.9288 16.2372V26.5851L22.8906 31.7589Z" fill="white" vid="111"></path>
+                            <path d="M31.854 16.2372L22.8922 11.0634L13.9304 16.2372L22.8922 21.4111L31.854 16.2372Z" fill="white" vid="112"></path>
+                            <path d="M22.8906 11.0634V21.4111L31.8524 26.5851V16.2372L22.8906 11.0634Z" fill="white" vid="113"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            <div class="node-meta" vid="114">
+                <span class="node-title" vid="115">Chat Session</span>
+            </div>
+        </div>
+
+    </div>
+
+    
+    <div class="view-controls" vid="116">
+        <button class="view-btn active" vid="117">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" vid="118"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" vid="119"></path></svg>
+            Map
+        </button>
+        <button class="view-btn" vid="120">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" vid="121"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" vid="122"></path></svg>
+            Feed
+        </button>
+    </div>
+
+    
+    <div class="command-bar-wrapper" vid="123">
+        <div class="command-bar" vid="124">
+            <div class="cmd-icon" vid="125">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" vid="126"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" vid="127"></path></svg>
+            </div>
+            
+            <input type="text" class="cmd-input" placeholder="Enter a URL, or describe what you want to explore..." autofocus="" vid="128">
+            
+            <button class="cmd-action" vid="129">
+                Create
+                
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="130">
+                    <path d="M21 12c-2.757 0-5.46-1.543-7.5-3.5C11.46 6.543 9.917 3.84 9.917 1.083c0 2.757-1.543 5.46-3.5 7.5C4.374 10.63 1.671 12.173-1.086 12.173c2.757 0 5.46 1.543 7.5 3.5 2.043 1.957 3.586 4.66 3.586 7.417 0-2.757 1.543-5.46 3.5-7.5C15.54 13.543 18.243 12 21 12z" vid="131"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script vid="132">
+        
+        const canvas = document.querySelector('.canvas');
+        let isDown = false;
+        let startX;
+        let startY;
+        let scrollLeft;
+        let scrollTop;
+
+        
+        let currentTranslateX = -10; 
+        let currentTranslateY = -10;
+
+        canvas.addEventListener('mousedown', (e) => {
+            
+            if(e.target.closest('.node-container')) return;
+            
+            isDown = true;
+            canvas.style.cursor = 'grabbing';
+            startX = e.pageX;
+            startY = e.pageY;
+        });
+        
+        canvas.addEventListener('mouseleave', () => {
+            isDown = false;
+            canvas.style.cursor = 'grab';
+        });
+        
+        canvas.addEventListener('mouseup', () => {
+            isDown = false;
+            canvas.style.cursor = 'grab';
+        });
+        
+        canvas.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX;
+            const y = e.pageY;
+            
+            
+            const walkX = (x - startX) / window.innerWidth * 100; 
+            const walkY = (y - startY) / window.innerHeight * 100;
+            
+            
+            canvas.style.transform = `translate(${currentTranslateX + walkX}%, ${currentTranslateY + walkY}%)`;
+        });
+
+        
+        canvas.addEventListener('mouseup', (e) => {
+            if(!isDown) return; 
+            const x = e.pageX;
+            const y = e.pageY;
+            const walkX = (x - startX) / window.innerWidth * 100; 
+            const walkY = (y - startY) / window.innerHeight * 100;
+            
+            currentTranslateX += walkX;
+            currentTranslateY += walkY;
+        });
+    </script>
+
+</body></html>

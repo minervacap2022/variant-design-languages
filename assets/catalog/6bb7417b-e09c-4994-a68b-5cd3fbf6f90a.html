@@ -1,0 +1,438 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">To My Main Squeeze</title>
+    <style vid="5">
+        @import url('https://fonts.googleapis.com/css2?family=Gloria+Hallelujah&family=Indie+Flower&family=Sue+Ellen+Francisco&display=swap');
+
+        :root {
+            --bg-mint: #E0EFD5;
+            --lemon-yellow: #FCEFA6;
+            --lemon-dark: #F5D76E;
+            --paper: #FFFCF5;
+            --ink: #181818;
+            --shadow-offset: 3px;
+            --border-width: 2.5px;
+        }
+
+        
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-mint);
+            font-family: 'Indie Flower', cursive; 
+            color: var(--ink);
+            overflow-x: hidden;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+        }
+
+        
+        .desk-surface {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem 2rem;
+            box-sizing: border-box;
+            perspective: 1000px;
+        }
+
+        
+        .paper-note {
+            background-color: var(--paper);
+            width: 100%;
+            max-width: 800px;
+            min-height: 600px;
+            position: relative;
+            padding: 4rem;
+            box-sizing: border-box;
+            
+            
+            border: var(--border-width) solid var(--ink);
+            border-radius: 2px 255px 3px 25px / 255px 5px 225px 3px; 
+            box-shadow: 
+                10px 10px 0px rgba(0,0,0,0.1),
+                5px 5px 15px rgba(0,0,0,0.05);
+            
+            transform: rotate(-1deg);
+            transition: transform 0.3s ease;
+        }
+
+        .paper-note:hover {
+            transform: rotate(0deg) scale(1.01);
+        }
+
+        
+        h1 {
+            font-family: 'Gloria Hallelujah', cursive; 
+            font-size: 5rem;
+            line-height: 0.8;
+            margin: 0 0 2rem 0;
+            text-align: center;
+            transform: rotate(-2deg);
+        }
+
+        h1 span {
+            display: inline-block;
+        }
+
+        h1 .highlight {
+            color: var(--ink);
+            position: relative;
+            z-index: 1;
+        }
+        
+        
+        h1 .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 10px;
+            left: -10px;
+            width: 110%;
+            height: 25px;
+            background: var(--lemon-yellow);
+            z-index: -1;
+            border-radius: 4px;
+            transform: skew(-10deg) rotate(-2deg);
+            opacity: 0.8;
+        }
+
+        h2 {
+            font-family: 'Gloria Hallelujah', cursive;
+            font-size: 2rem;
+            margin-top: 3rem;
+            border-bottom: 2px solid var(--ink);
+            display: inline-block;
+            padding-bottom: 0.5rem;
+            border-radius: 0 0 100% 0; 
+        }
+
+        p {
+            font-size: 1.5rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .handwritten-highlight {
+            background-color: transparent;
+            background-image: linear-gradient(to right, rgba(252, 239, 166, 0.8), rgba(252, 239, 166, 0.6));
+            padding: 0 5px;
+            box-decoration-break: clone;
+            -webkit-box-decoration-break: clone;
+            border-radius: 3px;
+        }
+
+        
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 1rem 1rem 3rem 1rem;
+            border: var(--border-width) solid var(--ink);
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.15);
+            transform: rotate(2deg);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .polaroid:nth-child(even) {
+            transform: rotate(-1.5deg);
+        }
+
+        .polaroid:hover {
+            transform: scale(1.05) rotate(0deg) !important;
+            box-shadow: 8px 8px 0px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        .polaroid-img {
+            background-color: var(--lemon-yellow);
+            height: 150px;
+            width: 100%;
+            border: 2px solid var(--ink);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .polaroid-caption {
+            font-family: 'Sue Ellen Francisco', cursive;
+            font-size: 1.5rem;
+            color: #444;
+        }
+
+        
+        .action-btn {
+            display: inline-block;
+            background: var(--lemon-yellow);
+            font-family: 'Gloria Hallelujah', cursive;
+            font-size: 1.5rem;
+            padding: 1rem 3rem;
+            border: var(--border-width) solid var(--ink);
+            
+            border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--ink);
+            transition: all 0.1s ease;
+            position: relative;
+            box-shadow: 4px 4px 0 var(--ink);
+            margin-top: 2rem;
+            width: 100%;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        .action-btn:hover {
+            background: #FFF5CC;
+            transform: translate(-1px, -1px);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+
+        .action-btn:active {
+            transform: translate(4px, 4px);
+            box-shadow: 0px 0px 0 var(--ink);
+        }
+
+        
+        .sticker {
+            position: absolute;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .sticker-lemon-top-left {
+            top: -40px;
+            left: -40px;
+            width: 120px;
+            transform: rotate(-15deg);
+        }
+
+        .sticker-lemon-bottom-right {
+            bottom: -30px;
+            right: -20px;
+            width: 100px;
+            transform: rotate(15deg);
+        }
+
+        .doodle-hearts {
+            position: absolute;
+            width: 40px;
+            opacity: 0.6;
+        }
+
+        
+        .love-input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 2px dashed var(--ink);
+            font-family: 'Indie Flower', cursive;
+            font-size: 1.5rem;
+            padding: 0.5rem;
+            margin-bottom: 1rem;
+            outline: none;
+            color: #555;
+        }
+        
+        .love-input::placeholder {
+            color: #999;
+            font-style: italic;
+        }
+
+        .love-input:focus {
+            border-bottom-style: solid;
+            background-color: rgba(252, 239, 166, 0.2);
+        }
+
+        
+        .lemon-svg {
+            fill: var(--lemon-yellow);
+            stroke: var(--ink);
+            stroke-width: 3px;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .lemon-detail {
+            fill: none;
+            stroke: var(--ink);
+            stroke-width: 2px;
+            stroke-linecap: round;
+        }
+
+        .lemon-dots {
+            fill: var(--ink);
+            opacity: 0.2;
+        }
+
+        
+        .date-planner {
+            border: 2px solid var(--ink);
+            padding: 1.5rem;
+            background: white;
+            border-radius: 4px;
+            transform: rotate(1deg);
+            margin-top: 2rem;
+            position: relative;
+        }
+        .date-planner::before {
+            content: 'Plan a Date';
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: white;
+            padding: 0 10px;
+            font-family: 'Gloria Hallelujah', cursive;
+            font-weight: bold;
+        }
+
+        
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(-15deg); }
+            50% { transform: translateY(-10px) rotate(-12deg); }
+            100% { transform: translateY(0px) rotate(-15deg); }
+        }
+
+        .floating {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        
+        @media (max-width: 768px) {
+            .paper-note {
+                padding: 2rem;
+                width: 95%;
+            }
+            h1 {
+                font-size: 3rem;
+            }
+            .sticker-lemon-top-left {
+                width: 80px;
+                top: -20px;
+                left: -10px;
+            }
+        }
+    </style>
+</head>
+<body vid="6">
+
+    <div class="desk-surface" vid="7">
+        
+        
+        <div class="paper-note" vid="8">
+            
+            
+            <div class="sticker sticker-lemon-top-left floating" vid="9">
+                <svg viewBox="0 0 100 100" class="lemon-svg-container" vid="10">
+                    
+                    <path class="lemon-svg" d="M15,50 Q10,20 40,15 Q70,10 85,35 Q100,60 70,80 Q40,100 20,75 Q5,60 15,50 Z" vid="11"></path>
+                    
+                    <path class="lemon-detail" d="M25,30 Q35,25 45,35" vid="12"></path>
+                    <path class="lemon-detail" d="M70,50 Q75,60 65,70" vid="13"></path>
+                    
+                    <circle class="lemon-dots" cx="30" cy="50" r="1" vid="14"></circle>
+                    <circle class="lemon-dots" cx="45" cy="60" r="1" vid="15"></circle>
+                    <circle class="lemon-dots" cx="60" cy="40" r="1" vid="16"></circle>
+                    <circle class="lemon-dots" cx="55" cy="70" r="1" vid="17"></circle>
+                </svg>
+            </div>
+
+            
+            <h1 vid="18">To My <span class="highlight" vid="19">Main Squeeze</span></h1>
+            
+            
+            <p vid="20">Hey there,</p>
+            <p vid="21">
+                I was trying to think of a cute way to tell you how much I appreciate you, but my handwriting is terrible. So, I built this little website instead. 
+            </p>
+            <p vid="22">
+                You bring the <span class="handwritten-highlight" vid="23">sweetness</span> to my life when things get sour. Thanks for being my partner in crime, my best friend, and the absolute zest part of my day.
+            </p>
+
+            
+            <h2 vid="24">Our Highlights</h2>
+            <div class="memory-grid" vid="25">
+                <div class="polaroid" vid="26">
+                    <div class="polaroid-img" vid="27">
+                        
+                        <svg width="60" height="60" viewBox="0 0 100 100" fill="none" stroke="#333" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vid="28">
+                            <path d="M20,80 Q50,10 80,80" vid="29"></path>
+                            <circle cx="50" cy="40" r="10" vid="30"></circle>
+                        </svg>
+                    </div>
+                    <div class="polaroid-caption" vid="31">First Date</div>
+                </div>
+                <div class="polaroid" vid="32">
+                    <div class="polaroid-img" vid="33">
+                        <svg width="60" height="60" viewBox="0 0 100 100" fill="none" stroke="#333" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vid="34">
+                            <path d="M10,50 L30,20 L50,50 L70,30 L90,60" vid="35"></path>
+                        </svg>
+                    </div>
+                    <div class="polaroid-caption" vid="36">Road Trip</div>
+                </div>
+                <div class="polaroid" vid="37">
+                    <div class="polaroid-img" vid="38">
+                        <svg width="60" height="60" viewBox="0 0 100 100" fill="none" stroke="#333" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vid="39">
+                            <path d="M30,40 Q50,20 70,40 T90,60" vid="40"></path>
+                            <path d="M30,40 L30,80 L70,80 L70,40" vid="41"></path>
+                        </svg>
+                    </div>
+                    <div class="polaroid-caption" vid="42">New Apt</div>
+                </div>
+            </div>
+
+            
+            <div class="date-planner" vid="43">
+                <p style="margin-top:0" vid="44"><strong vid="45">Where should we go next?</strong></p>
+                <input type="text" class="love-input" placeholder="Type a place (e.g. Italy, The Couch)..." vid="46">
+                <input type="text" class="love-input" placeholder="When are we free?" vid="47">
+                
+                <a href="#" class="action-btn" onclick="this.innerHTML='Sent! (I hope you said yes)'; return false;" vid="48">
+                    Let's Make It Happen
+                </a>
+            </div>
+
+            
+            <div class="sticker sticker-lemon-bottom-right" vid="49">
+                <svg viewBox="0 0 100 100" vid="50">
+                     
+                    <path class="lemon-svg" d="M10,50 A40,40 0 0,1 90,50 L50,90 Z" style="fill: #FFF5CC; stroke: var(--ink);" vid="51"></path>
+                    
+                    <path class="lemon-detail" d="M50,90 L50,50 L80,20" vid="52"></path>
+                    <path class="lemon-detail" d="M50,50 L20,20" vid="53"></path>
+                    <path class="lemon-detail" d="M50,50 L85,65" vid="54"></path>
+                    <path class="lemon-detail" d="M50,50 L15,65" vid="55"></path>
+                </svg>
+            </div>
+
+        </div>
+    </div>
+
+    <script vid="56">
+        
+        const cards = document.querySelectorAll('.polaroid');
+        
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                const rotation = (Math.random() * 4) - 2;
+                card.style.transform = `scale(1.05) rotate(${rotation}deg)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                
+                card.style.transform = '';
+            });
+        });
+    </script>
+
+</body></html>

@@ -1,0 +1,159 @@
+<html vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet" vid="5">
+    <style vid="6">
+        body {
+            font-family: 'Roboto Mono', monospace;
+            background-color: #000;
+            color: #fff;
+        }
+        .dot-grid {
+            background-image: radial-gradient(#444 1px, transparent 1px);
+            background-size: 8px 8px;
+        }
+    </style>
+
+  <style type="text/css">
+/*! tailwindcss v4.1.11 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-border-style:solid;--tw-leading:initial;--tw-font-weight:initial;--tw-tracking:initial}}}@layer theme{:root,:host{--font-sans:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--color-gray-600:oklch(44.6% .03 256.802);--color-black:#000;--color-white:#fff;--spacing:.25rem;--container-md:28rem;--text-xs:.75rem;--text-xs--line-height:calc(1/.75);--text-sm:.875rem;--text-sm--line-height:calc(1.25/.875);--text-xl:1.25rem;--text-xl--line-height:calc(1.75/1.25);--font-weight-bold:700;--tracking-tight:-.025em;--tracking-wider:.05em;--leading-tight:1.25;--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring{outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab,currentcolor 50%,transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.absolute{position:absolute}.relative{position:relative}.top-0{top:calc(var(--spacing)*0)}.right-0{right:calc(var(--spacing)*0)}.bottom-0{bottom:calc(var(--spacing)*0)}.left-0{left:calc(var(--spacing)*0)}.mx-auto{margin-inline:auto}.mt-1{margin-top:calc(var(--spacing)*1)}.mt-6{margin-top:calc(var(--spacing)*6)}.mb-1{margin-bottom:calc(var(--spacing)*1)}.mb-2{margin-bottom:calc(var(--spacing)*2)}.mb-3{margin-bottom:calc(var(--spacing)*3)}.mb-6{margin-bottom:calc(var(--spacing)*6)}.flex{display:flex}.grid{display:grid}.h-4{height:calc(var(--spacing)*4)}.h-8{height:calc(var(--spacing)*8)}.h-12{height:calc(var(--spacing)*12)}.h-16{height:calc(var(--spacing)*16)}.h-24{height:calc(var(--spacing)*24)}.min-h-screen{min-height:100vh}.w-12{width:calc(var(--spacing)*12)}.w-16{width:calc(var(--spacing)*16)}.w-20{width:calc(var(--spacing)*20)}.w-24{width:calc(var(--spacing)*24)}.w-28{width:calc(var(--spacing)*28)}.w-full{width:100%}.max-w-md{max-width:var(--container-md)}.flex-1{flex:1}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.items-end{align-items:flex-end}.justify-between{justify-content:space-between}.gap-2{gap:calc(var(--spacing)*2)}.gap-3{gap:calc(var(--spacing)*3)}.border{border-style:var(--tw-border-style);border-width:1px}.border-t{border-top-style:var(--tw-border-style);border-top-width:1px}.border-dashed{--tw-border-style:dashed;border-style:dashed}.border-gray-600{border-color:var(--color-gray-600)}.border-white{border-color:var(--color-white)}.bg-black{background-color:var(--color-black)}.bg-white{background-color:var(--color-white)}.p-2{padding:calc(var(--spacing)*2)}.p-4{padding:calc(var(--spacing)*4)}.px-4{padding-inline:calc(var(--spacing)*4)}.py-3{padding-block:calc(var(--spacing)*3)}.py-6{padding-block:calc(var(--spacing)*6)}.pt-2{padding-top:calc(var(--spacing)*2)}.text-center{text-align:center}.text-right{text-align:right}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.text-xl{font-size:var(--text-xl);line-height:var(--tw-leading,var(--text-xl--line-height))}.text-xs{font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height))}.leading-tight{--tw-leading:var(--leading-tight);line-height:var(--leading-tight)}.font-bold{--tw-font-weight:var(--font-weight-bold);font-weight:var(--font-weight-bold)}.tracking-tight{--tw-tracking:var(--tracking-tight);letter-spacing:var(--tracking-tight)}.tracking-wider{--tw-tracking:var(--tracking-wider);letter-spacing:var(--tracking-wider)}.text-black{color:var(--color-black)}.text-white{color:var(--color-white)}.uppercase{text-transform:uppercase}}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}
+  </style></head>
+<body class="bg-black text-white min-h-screen" vid="7">
+    <div class="max-w-md mx-auto px-4 py-6" vid="8">
+        <!-- Header -->
+        <header class="mb-6" vid="9">
+            <h1 class="text-xl font-bold tracking-tight" vid="10">NOODLE MACHINE</h1>
+        </header>
+
+        <!-- Main Stats Box -->
+        <div class="border border-dashed border-gray-600 p-4 mb-6" vid="11">
+            <div class="grid grid-cols-3 gap-2 mb-2" vid="12">
+                <div class="text-xs" vid="13">
+                    <div class="uppercase font-bold" vid="14">BASE</div>
+                    <div class="text-sm" vid="15">TONKOTSU</div>
+                </div>
+                <div class="text-xs" vid="16">
+                    <div class="uppercase font-bold" vid="17">TOPPINGS</div>
+                    <div class="text-sm" vid="18">3 ITEMS</div>
+                </div>
+                <div class="text-xs" vid="19">
+                    <div class="uppercase font-bold" vid="20">TOTAL</div>
+                    <div class="text-sm" vid="21">¥1250</div>
+                </div>
+            </div>
+            <div class="border-t border-dashed border-gray-600 pt-2 grid grid-cols-2 gap-2" vid="22">
+                <div class="text-xs" vid="23">
+                    <div class="uppercase font-bold" vid="24">SPICE LEVEL</div>
+                    <div class="text-sm" vid="25">MEDIUM</div>
+                </div>
+                <div class="text-xs" vid="26">
+                    <div class="uppercase font-bold" vid="27">NOODLE TYPE</div>
+                    <div class="text-sm" vid="28">FIRM</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Description Text -->
+        <p class="text-xs leading-tight mb-6" vid="29">
+            Our signature Tonkotsu ramen features a rich, creamy pork bone broth that has been simmered for 16 hours. Topped with chashu pork, soft-boiled egg, and green onions. Customize your bowl with additional toppings and spice level.
+        </p>
+
+        <!-- Ramen Selection -->
+        <div class="mb-6" vid="30">
+            <h2 class="uppercase font-bold mb-3" vid="31">RAMEN TYPES</h2>
+            
+            <div class="grid grid-cols-2 gap-3 mb-3" vid="32">
+                <div class="border border-white p-2 text-center" vid="33">
+                    <div class="text-xs" vid="34">TONKOTSU</div>
+                    <div class="text-xs mt-1" vid="35">¥950</div>
+                </div>
+                <div class="border border-white p-2 text-center bg-white text-black" vid="36">
+                    <div class="text-xs" vid="37">SHOYU</div>
+                    <div class="text-xs mt-1" vid="38">¥850</div>
+                </div>
+                <div class="border border-white p-2 text-center" vid="39">
+                    <div class="text-xs" vid="40">MISO</div>
+                    <div class="text-xs mt-1" vid="41">¥900</div>
+                </div>
+                <div class="border border-white p-2 text-center" vid="42">
+                    <div class="text-xs" vid="43">SHIO</div>
+                    <div class="text-xs mt-1" vid="44">¥800</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toppings Chart -->
+        <div class="mb-6" vid="45">
+            <h2 class="uppercase font-bold mb-3" vid="46">TOPPINGS</h2>
+            
+            <div class="flex items-end mb-1" vid="47">
+                <div class="w-24 text-xs" vid="48">EGG</div>
+                <div class="flex-1 dot-grid h-4 relative" vid="49">
+                    <div class="absolute top-0 left-0 h-4 w-20 bg-white" vid="50"></div>
+                </div>
+                <div class="w-16 text-right text-xs" vid="51">¥100</div>
+            </div>
+            
+            <div class="flex items-end mb-1" vid="52">
+                <div class="w-24 text-xs" vid="53">CHASHU</div>
+                <div class="flex-1 dot-grid h-4 relative" vid="54">
+                    <div class="absolute top-0 left-0 h-4 w-28 bg-white" vid="55"></div>
+                </div>
+                <div class="w-16 text-right text-xs" vid="56">¥200</div>
+            </div>
+            
+            <div class="flex items-end mb-1" vid="57">
+                <div class="w-24 text-xs" vid="58">NORI</div>
+                <div class="flex-1 dot-grid h-4 relative" vid="59">
+                    <div class="absolute top-0 left-0 h-4 w-12 bg-white" vid="60"></div>
+                </div>
+                <div class="w-16 text-right text-xs" vid="61">¥50</div>
+            </div>
+            
+            <div class="flex items-end" vid="62">
+                <div class="w-24 text-xs" vid="63">CORN</div>
+                <div class="flex-1 dot-grid h-4 relative" vid="64">
+                    <div class="absolute top-0 left-0 h-4 w-16 bg-white" vid="65"></div>
+                </div>
+                <div class="w-16 text-right text-xs" vid="66">¥80</div>
+            </div>
+        </div>
+
+        <!-- Year Stats -->
+        <div class="flex justify-between items-end text-xs" vid="67">
+            <div class="text-center" vid="68">
+                <div class="h-24 w-12 relative" vid="69">
+                    <div class="absolute bottom-0 left-0 right-0 h-8 bg-white" vid="70"></div>
+                </div>
+                <div class="mt-1" vid="71">MILD</div>
+            </div>
+            <div class="text-center" vid="72">
+                <div class="h-24 w-12 relative" vid="73">
+                    <div class="absolute bottom-0 left-0 right-0 h-16 bg-white" vid="74"></div>
+                </div>
+                <div class="mt-1" vid="75">MED</div>
+            </div>
+            <div class="text-center" vid="76">
+                <div class="h-24 w-12 relative" vid="77">
+                    <div class="absolute bottom-0 left-0 right-0 h-12 bg-white" vid="78"></div>
+                </div>
+                <div class="mt-1" vid="79">HOT</div>
+            </div>
+            <div class="text-center" vid="80">
+                <div class="h-24 w-12 relative" vid="81">
+                    <div class="absolute bottom-0 left-0 right-0 h-4 bg-white" vid="82"></div>
+                </div>
+                <div class="mt-1" vid="83">FIRE</div>
+            </div>
+        </div>
+
+        <!-- Order Button -->
+        <div class="mt-6" vid="84">
+            <button class="w-full border border-white py-3 uppercase font-bold tracking-wider" vid="85">
+                PLACE ORDER
+            </button>
+        </div>
+    </div>
+
+</body></html>

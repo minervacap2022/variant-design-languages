@@ -1,0 +1,1833 @@
+<html lang="ja" class="w-full h-full antialiased" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Oryzae - Spatial Transition (Standalone Jar Scene)</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="6">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="7">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;600&amp;display=swap" rel="stylesheet" vid="8">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" vid="9"></script>
+    
+    <style vid="11">
+        @keyframes rotateSlow {
+            from { transform: translate(-50%,-50%) rotate(0deg); }
+            to   { transform: translate(-50%,-50%) rotate(360deg); }
+        }
+        .swatch {
+            width:22px; height:22px;
+            border-radius:50%;
+            border:2px solid transparent;
+            cursor:pointer;
+            transition:transform 0.15s, border-color 0.15s;
+            flex-shrink:0;
+        }
+        .swatch:hover { transform:scale(1.18); }
+        .swatch.active { border-color:#fbbf24; box-shadow:0 0 0 1px rgba(251,191,36,0.5); }
+        .map-node:hover .node-glow {
+            transform: translate(-50%,-50%) scale(1.5);
+            background: radial-gradient(circle, rgba(217,119,6,0.3) 0%, rgba(217,119,6,0) 70%);
+        }
+        .map-node:hover .node-core {
+            border-color: #fbbf24;
+            box-shadow: 0 0 15px rgba(251,191,36,0.4);
+        }
+        .node-glow {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%,-50%);
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(217,119,6,0.2) 0%, rgba(217,119,6,0) 70%);
+            pointer-events: none;
+            transition: all 0.5s ease;
+        }
+        body {
+            font-family: 'Noto Serif JP', serif;
+            background-color: #2a2a2a; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+        }
+        
+        #app-container {
+            width: 100%;
+            height: 100%;
+            background-color: #faf8f5;
+            position: relative;
+            overflow: hidden;
+            background-image: 
+                linear-gradient(to right, rgba(230, 222, 195, 0.4) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(230, 222, 195, 0.4) 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-position: center center;
+        }
+
+        #webgl-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            outline: none;
+        }
+    </style>
+
+  <style type="text/css">
+*, ::before, ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}
+
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}/*
+! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com
+*//*
+1. Prevent padding and border from affecting element width. (https://github.com/mozdevs/cssremedy/issues/4)
+2. Allow adding a border to an element by just adding a border-width. (https://github.com/tailwindcss/tailwindcss/pull/116)
+*/
+
+*,
+::before,
+::after {
+  box-sizing: border-box; /* 1 */
+  border-width: 0; /* 2 */
+  border-style: solid; /* 2 */
+  border-color: #e5e7eb; /* 2 */
+}
+
+::before,
+::after {
+  --tw-content: '';
+}
+
+/*
+1. Use a consistent sensible line-height in all browsers.
+2. Prevent adjustments of font size after orientation changes in iOS.
+3. Use a more readable tab size.
+4. Use the user's configured `sans` font-family by default.
+5. Use the user's configured `sans` font-feature-settings by default.
+6. Use the user's configured `sans` font-variation-settings by default.
+7. Disable tap highlights on iOS
+*/
+
+html,
+:host {
+  line-height: 1.5; /* 1 */
+  -webkit-text-size-adjust: 100%; /* 2 */
+  -moz-tab-size: 4; /* 3 */
+  tab-size: 4; /* 3 */
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; /* 4 */
+  font-feature-settings: normal; /* 5 */
+  font-variation-settings: normal; /* 6 */
+  -webkit-tap-highlight-color: transparent; /* 7 */
+}
+
+/*
+1. Remove the margin in all browsers.
+2. Inherit line-height from `html` so users can set them as a class directly on the `html` element.
+*/
+
+body {
+  margin: 0; /* 1 */
+  line-height: inherit; /* 2 */
+}
+
+/*
+1. Add the correct height in Firefox.
+2. Correct the inheritance of border color in Firefox. (https://bugzilla.mozilla.org/show_bug.cgi?id=190655)
+3. Ensure horizontal rules are visible by default.
+*/
+
+hr {
+  height: 0; /* 1 */
+  color: inherit; /* 2 */
+  border-top-width: 1px; /* 3 */
+}
+
+/*
+Add the correct text decoration in Chrome, Edge, and Safari.
+*/
+
+abbr:where([title]) {
+  text-decoration: underline dotted;
+}
+
+/*
+Remove the default font size and weight for headings.
+*/
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/*
+Reset links to optimize for opt-in styling instead of opt-out.
+*/
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+/*
+Add the correct font weight in Edge and Safari.
+*/
+
+b,
+strong {
+  font-weight: bolder;
+}
+
+/*
+1. Use the user's configured `mono` font-family by default.
+2. Use the user's configured `mono` font-feature-settings by default.
+3. Use the user's configured `mono` font-variation-settings by default.
+4. Correct the odd `em` font sizing in all browsers.
+*/
+
+code,
+kbd,
+samp,
+pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; /* 1 */
+  font-feature-settings: normal; /* 2 */
+  font-variation-settings: normal; /* 3 */
+  font-size: 1em; /* 4 */
+}
+
+/*
+Add the correct font size in all browsers.
+*/
+
+small {
+  font-size: 80%;
+}
+
+/*
+Prevent `sub` and `sup` elements from affecting the line height in all browsers.
+*/
+
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+sup {
+  top: -0.5em;
+}
+
+/*
+1. Remove text indentation from table contents in Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=999088, https://bugs.webkit.org/show_bug.cgi?id=201297)
+2. Correct table border color inheritance in all Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=935729, https://bugs.webkit.org/show_bug.cgi?id=195016)
+3. Remove gaps between table borders by default.
+*/
+
+table {
+  text-indent: 0; /* 1 */
+  border-color: inherit; /* 2 */
+  border-collapse: collapse; /* 3 */
+}
+
+/*
+1. Change the font styles in all browsers.
+2. Remove the margin in Firefox and Safari.
+3. Remove default padding in all browsers.
+*/
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: inherit; /* 1 */
+  font-feature-settings: inherit; /* 1 */
+  font-variation-settings: inherit; /* 1 */
+  font-size: 100%; /* 1 */
+  font-weight: inherit; /* 1 */
+  line-height: inherit; /* 1 */
+  letter-spacing: inherit; /* 1 */
+  color: inherit; /* 1 */
+  margin: 0; /* 2 */
+  padding: 0; /* 3 */
+}
+
+/*
+Remove the inheritance of text transform in Edge and Firefox.
+*/
+
+button,
+select {
+  text-transform: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Remove default button styles.
+*/
+
+button,
+input:where([type='button']),
+input:where([type='reset']),
+input:where([type='submit']) {
+  -webkit-appearance: button; /* 1 */
+  background-color: transparent; /* 2 */
+  background-image: none; /* 2 */
+}
+
+/*
+Use the modern Firefox focus style for all focusable elements.
+*/
+
+:-moz-focusring {
+  outline: auto;
+}
+
+/*
+Remove the additional `:invalid` styles in Firefox. (https://github.com/mozilla/gecko-dev/blob/2f9eacd9d3d995c937b4251a5557d95d494c9be1/layout/style/res/forms.css#L728-L737)
+*/
+
+:-moz-ui-invalid {
+  box-shadow: none;
+}
+
+/*
+Add the correct vertical alignment in Chrome and Firefox.
+*/
+
+progress {
+  vertical-align: baseline;
+}
+
+/*
+Correct the cursor style of increment and decrement buttons in Safari.
+*/
+
+::-webkit-inner-spin-button,
+::-webkit-outer-spin-button {
+  height: auto;
+}
+
+/*
+1. Correct the odd appearance in Chrome and Safari.
+2. Correct the outline style in Safari.
+*/
+
+[type='search'] {
+  -webkit-appearance: textfield; /* 1 */
+  outline-offset: -2px; /* 2 */
+}
+
+/*
+Remove the inner padding in Chrome and Safari on macOS.
+*/
+
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Change font properties to `inherit` in Safari.
+*/
+
+::-webkit-file-upload-button {
+  -webkit-appearance: button; /* 1 */
+  font: inherit; /* 2 */
+}
+
+/*
+Add the correct display in Chrome and Safari.
+*/
+
+summary {
+  display: list-item;
+}
+
+/*
+Removes the default spacing and border for appropriate elements.
+*/
+
+blockquote,
+dl,
+dd,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+hr,
+figure,
+p,
+pre {
+  margin: 0;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+ol,
+ul,
+menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+Reset default styling for dialogs.
+*/
+dialog {
+  padding: 0;
+}
+
+/*
+Prevent resizing textareas horizontally by default.
+*/
+
+textarea {
+  resize: vertical;
+}
+
+/*
+1. Reset the default placeholder opacity in Firefox. (https://github.com/tailwindlabs/tailwindcss/issues/3300)
+2. Set the default placeholder color to the user's configured gray 400 color.
+*/
+
+input::placeholder,
+textarea::placeholder {
+  opacity: 1; /* 1 */
+  color: #9ca3af; /* 2 */
+}
+
+/*
+Set the default cursor for buttons.
+*/
+
+button,
+[role="button"] {
+  cursor: pointer;
+}
+
+/*
+Make sure disabled buttons don't get the pointer cursor.
+*/
+:disabled {
+  cursor: default;
+}
+
+/*
+1. Make replaced elements `display: block` by default. (https://github.com/mozdevs/cssremedy/issues/14)
+2. Add `vertical-align: middle` to align replaced elements more sensibly by default. (https://github.com/jensimmons/cssremedy/issues/14#issuecomment-634934210)
+   This can trigger a poorly considered lint error in some tools but is included by design.
+*/
+
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block; /* 1 */
+  vertical-align: middle; /* 2 */
+}
+
+/*
+Constrain images and videos to the parent width and preserve their intrinsic aspect ratio. (https://github.com/mozdevs/cssremedy/issues/14)
+*/
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Make elements with the HTML hidden attribute stay hidden by default */
+[hidden]:where(:not([hidden="until-found"])) {
+  display: none;
+}
+.pointer-events-none {
+  pointer-events: none;
+}
+.pointer-events-auto {
+  pointer-events: auto;
+}
+.visible {
+  visibility: visible;
+}
+.static {
+  position: static;
+}
+.absolute {
+  position: absolute;
+}
+.relative {
+  position: relative;
+}
+.inset-0 {
+  inset: 0px;
+}
+.bottom-8 {
+  bottom: 2rem;
+}
+.left-0 {
+  left: 0px;
+}
+.left-1\/2 {
+  left: 50%;
+}
+.left-8 {
+  left: 2rem;
+}
+.right-0 {
+  right: 0px;
+}
+.top-0 {
+  top: 0px;
+}
+.top-1\/2 {
+  top: 50%;
+}
+.z-0 {
+  z-index: 0;
+}
+.z-10 {
+  z-index: 10;
+}
+.z-20 {
+  z-index: 20;
+}
+.z-30 {
+  z-index: 30;
+}
+.z-40 {
+  z-index: 40;
+}
+.z-50 {
+  z-index: 50;
+}
+.block {
+  display: block;
+}
+.flex {
+  display: flex;
+}
+.hidden {
+  display: none;
+}
+.h-1\.5 {
+  height: 0.375rem;
+}
+.h-12 {
+  height: 3rem;
+}
+.h-3 {
+  height: 0.75rem;
+}
+.h-3\.5 {
+  height: 0.875rem;
+}
+.h-5 {
+  height: 1.25rem;
+}
+.h-8 {
+  height: 2rem;
+}
+.h-\[800px\] {
+  height: 800px;
+}
+.h-full {
+  height: 100%;
+}
+.h-px {
+  height: 1px;
+}
+.w-1\.5 {
+  width: 0.375rem;
+}
+.w-3 {
+  width: 0.75rem;
+}
+.w-3\.5 {
+  width: 0.875rem;
+}
+.w-44 {
+  width: 11rem;
+}
+.w-5 {
+  width: 1.25rem;
+}
+.w-8 {
+  width: 2rem;
+}
+.w-\[400px\] {
+  width: 400px;
+}
+.w-\[800px\] {
+  width: 800px;
+}
+.w-full {
+  width: 100%;
+}
+.flex-1 {
+  flex: 1 1 0%;
+}
+.-translate-x-1\/2 {
+  --tw-translate-x: -50%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.transform {
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.cursor-pointer {
+  cursor: pointer;
+}
+.resize {
+  resize: both;
+}
+.appearance-none {
+  appearance: none;
+}
+.flex-col {
+  flex-direction: column;
+}
+.items-center {
+  align-items: center;
+}
+.justify-end {
+  justify-content: flex-end;
+}
+.justify-center {
+  justify-content: center;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.space-x-2 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-x-reverse: 0;
+  margin-right: calc(0.5rem * var(--tw-space-x-reverse));
+  margin-left: calc(0.5rem * calc(1 - var(--tw-space-x-reverse)));
+}
+.space-x-3 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-x-reverse: 0;
+  margin-right: calc(0.75rem * var(--tw-space-x-reverse));
+  margin-left: calc(0.75rem * calc(1 - var(--tw-space-x-reverse)));
+}
+.space-y-1 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(0.25rem * var(--tw-space-y-reverse));
+}
+.space-y-2 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(0.5rem * var(--tw-space-y-reverse));
+}
+.space-y-3 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(0.75rem * var(--tw-space-y-reverse));
+}
+.space-y-4 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(1rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(1rem * var(--tw-space-y-reverse));
+}
+.space-y-8 > :not([hidden]) ~ :not([hidden]) {
+  --tw-space-y-reverse: 0;
+  margin-top: calc(2rem * calc(1 - var(--tw-space-y-reverse)));
+  margin-bottom: calc(2rem * var(--tw-space-y-reverse));
+}
+.overflow-y-auto {
+  overflow-y: auto;
+}
+.rounded-full {
+  border-radius: 9999px;
+}
+.border {
+  border-width: 1px;
+}
+.border-b {
+  border-bottom-width: 1px;
+}
+.border-l {
+  border-left-width: 1px;
+}
+.border-t {
+  border-top-width: 1px;
+}
+.border-green-500\/50 {
+  border-color: rgb(34 197 94 / 0.5);
+}
+.border-oryzae-amber {
+  --tw-border-opacity: 1;
+  border-color: rgb(217 119 6 / var(--tw-border-opacity, 1));
+}
+.border-oryzae-amber\/50 {
+  border-color: rgb(217 119 6 / 0.5);
+}
+.border-oryzae-lightink\/10 {
+  border-color: rgb(139 115 85 / 0.1);
+}
+.border-oryzae-lightink\/20 {
+  border-color: rgb(139 115 85 / 0.2);
+}
+.border-oryzae-lightink\/30 {
+  border-color: rgb(139 115 85 / 0.3);
+}
+.border-red-500\/50 {
+  border-color: rgb(239 68 68 / 0.5);
+}
+.border-yellow-500\/50 {
+  border-color: rgb(234 179 8 / 0.5);
+}
+.bg-green-400 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(74 222 128 / var(--tw-bg-opacity, 1));
+}
+.bg-oryzae-amber {
+  --tw-bg-opacity: 1;
+  background-color: rgb(217 119 6 / var(--tw-bg-opacity, 1));
+}
+.bg-oryzae-amber\/20 {
+  background-color: rgb(217 119 6 / 0.2);
+}
+.bg-oryzae-cream\/80 {
+  background-color: rgb(250 248 245 / 0.8);
+}
+.bg-oryzae-cream\/95 {
+  background-color: rgb(250 248 245 / 0.95);
+}
+.bg-oryzae-lightink {
+  --tw-bg-opacity: 1;
+  background-color: rgb(139 115 85 / var(--tw-bg-opacity, 1));
+}
+.bg-oryzae-lightink\/10 {
+  background-color: rgb(139 115 85 / 0.1);
+}
+.bg-oryzae-paper\/50 {
+  background-color: rgb(240 236 225 / 0.5);
+}
+.bg-red-400 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(248 113 113 / var(--tw-bg-opacity, 1));
+}
+.bg-white {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+}
+.bg-yellow-400 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(250 204 21 / var(--tw-bg-opacity, 1));
+}
+.bg-\[radial-gradient\(circle_at_center\2c transparent_0\%\2c rgba\(250\2c 248\2c 245\2c 0\.8\)_100\%\)\] {
+  background-image: radial-gradient(circle at center,transparent 0%,rgba(250,248,245,0.8) 100%);
+}
+.fill-none {
+  fill: none;
+}
+.stroke-oryzae-lightink {
+  stroke: #8b7355;
+}
+.p-6 {
+  padding: 1.5rem;
+}
+.p-8 {
+  padding: 2rem;
+}
+.px-4 {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+.py-3 {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+.pb-24 {
+  padding-bottom: 6rem;
+}
+.pb-4 {
+  padding-bottom: 1rem;
+}
+.text-center {
+  text-align: center;
+}
+.text-justify {
+  text-align: justify;
+}
+.text-2xl {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+.text-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.text-xs {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+.font-light {
+  font-weight: 300;
+}
+.font-medium {
+  font-weight: 500;
+}
+.leading-loose {
+  line-height: 2;
+}
+.tracking-\[0\.2em\] {
+  letter-spacing: 0.2em;
+}
+.tracking-\[0\.3em\] {
+  letter-spacing: 0.3em;
+}
+.tracking-wider {
+  letter-spacing: 0.05em;
+}
+.tracking-widest {
+  letter-spacing: 0.1em;
+}
+.text-oryzae-amber {
+  --tw-text-opacity: 1;
+  color: rgb(217 119 6 / var(--tw-text-opacity, 1));
+}
+.text-oryzae-ink {
+  --tw-text-opacity: 1;
+  color: rgb(74 63 53 / var(--tw-text-opacity, 1));
+}
+.text-oryzae-lightink {
+  --tw-text-opacity: 1;
+  color: rgb(139 115 85 / var(--tw-text-opacity, 1));
+}
+.antialiased {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.opacity-0 {
+  opacity: 0;
+}
+.opacity-20 {
+  opacity: 0.2;
+}
+.opacity-40 {
+  opacity: 0.4;
+}
+.opacity-50 {
+  opacity: 0.5;
+}
+.mix-blend-multiply {
+  mix-blend-mode: multiply;
+}
+.shadow-2xl {
+  --tw-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  --tw-shadow-colored: 0 25px 50px -12px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[-10px_0_30px_rgba\(0\2c 0\2c 0\2c 0\.05\)\] {
+  --tw-shadow: -10px 0 30px rgba(0,0,0,0.05);
+  --tw-shadow-colored: -10px 0 30px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-sm {
+  --tw-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --tw-shadow-colored: 0 1px 2px 0 var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.outline {
+  outline-style: solid;
+}
+.filter {
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+.backdrop-blur-md {
+  --tw-backdrop-blur: blur(12px);
+  -webkit-backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+  backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+}
+.backdrop-blur-sm {
+  --tw-backdrop-blur: blur(4px);
+  -webkit-backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+  backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+}
+.transition {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.transition-colors {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.duration-300 {
+  transition-duration: 300ms;
+}
+.hover\:bg-oryzae-amber:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(217 119 6 / var(--tw-bg-opacity, 1));
+}
+.hover\:bg-oryzae-lightink\/10:hover {
+  background-color: rgb(139 115 85 / 0.1);
+}
+.hover\:text-white:hover {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}
+.group:hover .group-hover\:border-oryzae-amber {
+  --tw-border-opacity: 1;
+  border-color: rgb(217 119 6 / var(--tw-border-opacity, 1));
+}
+.group:hover .group-hover\:bg-oryzae-amber {
+  --tw-bg-opacity: 1;
+  background-color: rgb(217 119 6 / var(--tw-bg-opacity, 1));
+}
+.group:hover .group-hover\:text-oryzae-amber {
+  --tw-text-opacity: 1;
+  color: rgb(217 119 6 / var(--tw-text-opacity, 1));
+}* {
+      -ms-overflow-style: none !important;
+      scrollbar-width: none !important;
+    }
+
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+  </style></head>
+<body vid="12">
+
+    <div id="app-container" class="shadow-2xl" vid="13">
+        <!-- overlays -->
+        <div id="wet-lens" class="absolute inset-0 z-30 pointer-events-none opacity-0 bg-oryzae-amber/20 mix-blend-multiply" style="transition:opacity 0.7s ease;" vid="14"></div>
+        <div id="wet-blur" class="absolute inset-0 z-30 pointer-events-none opacity-0" style="backdrop-filter:blur(8px) contrast(1.1) brightness(1.2);transition:opacity 0.7s ease;" vid="15"></div>
+        <div id="whiteout" class="absolute inset-0 z-40 pointer-events-none opacity-0 bg-white" style="transition:opacity 0.3s ease;" vid="16"></div>
+
+        <!-- sliders -->
+        <div id="sliders-ui" class="absolute bottom-8 left-8 z-20 flex flex-col space-y-4" style="transition:opacity 0.5s ease;" vid="17">
+            <div class="flex flex-col space-y-1" vid="18">
+                <div class="flex justify-between items-center" vid="19">
+                    <span class="text-oryzae-lightink text-xs tracking-[0.2em] font-light" vid="20">揺らぎの速さ</span>
+                    <span id="speed-val" class="text-oryzae-amber text-xs tracking-wider font-light" vid="21">1.0×</span>
+                </div>
+                <input id="speed-slider" type="range" min="0" max="100" value="50" class="w-44 h-px appearance-none cursor-pointer" style="background: linear-gradient(to right, #d97706 50%, rgba(139,115,85,0.25) 50%); outline:none;" vid="22">
+            </div>
+            <div class="flex flex-col space-y-1" vid="23">
+                <div class="flex justify-between items-center" vid="24">
+                    <span class="text-oryzae-lightink text-xs tracking-[0.2em] font-light" vid="25">揺らぎの振れ幅</span>
+                    <span id="amp-val" class="text-oryzae-amber text-xs tracking-wider font-light" vid="26">1.0×</span>
+                </div>
+                <input id="amp-slider" type="range" min="0" max="100" value="50" class="w-44 h-px appearance-none cursor-pointer" style="background: linear-gradient(to right, #d97706 50%, rgba(139,115,85,0.25) 50%); outline:none;" vid="27">
+            </div>
+            <div class="flex flex-col space-y-1" vid="28">
+                <div class="flex justify-between items-center" vid="29">
+                    <span class="text-oryzae-lightink text-xs tracking-[0.2em] font-light" vid="30">液体の濃さ</span>
+                    <span id="liq-val" class="text-oryzae-amber text-xs tracking-wider font-light" vid="31">0.65</span>
+                </div>
+                <input id="liq-slider" type="range" min="0" max="100" value="65" class="w-44 h-px appearance-none cursor-pointer" style="background: linear-gradient(to right, #d97706 82%, rgba(139,115,85,0.25) 82%); outline:none;" vid="32">
+            </div>
+            <div class="flex flex-col space-y-2" id="color-ui" vid="33">
+                <span class="text-oryzae-lightink text-xs tracking-[0.2em] font-light" vid="34">液体の色</span>
+                <div class="flex items-center space-x-2" vid="35">
+                    <button class="swatch active" data-hex="bf783a" style="background:#bf783a" vid="36"></button>
+                    <button class="swatch" data-hex="8b3a2a" style="background:#8b3a2a" vid="37"></button>
+                    <button class="swatch" data-hex="4a7c59" style="background:#4a7c59" vid="38"></button>
+                    <button class="swatch" data-hex="2c5f8a" style="background:#2c5f8a" vid="39"></button>
+                    <button class="swatch" data-hex="6b4fa0" style="background:#6b4fa0" vid="40"></button>
+                    <label style="position:relative;cursor:pointer;flex-shrink:0" title="カスタム" vid="41">
+                        <span style="display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:2px solid rgba(139,115,85,0.35);background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red);" id="custom-swatch" vid="42"></span>
+                        <input type="color" id="custom-color" value="#bf783a" style="position:absolute;opacity:0;width:0;height:0;pointer-events:none" vid="43">
+                    </label>
+                </div>
+            </div>
+            <div class="flex flex-col space-y-1" vid="44">
+                <div class="flex justify-between items-center" vid="45">
+                    <span class="text-oryzae-lightink text-xs tracking-[0.2em] font-light" vid="46">底面の透明度</span>
+                    <span id="cap-val" class="text-oryzae-amber text-xs tracking-wider font-light" vid="47">0.25</span>
+                </div>
+                <input id="cap-slider" type="range" min="0" max="100" value="25" class="w-44 h-px appearance-none cursor-pointer" style="background: linear-gradient(to right, #d97706 25%, rgba(139,115,85,0.25) 25%); outline:none;" vid="48">
+            </div>
+            <div class="flex flex-col space-y-1" vid="49">
+                <div class="flex justify-between items-center" vid="50">
+                    <span class="text-oryzae-lightink text-xs tracking-[0.2em] font-light" vid="51">波の速さ</span>
+                    <span id="wave-speed-val" class="text-oryzae-amber text-xs tracking-wider font-light" vid="52">1.0×</span>
+                </div>
+                <input id="wave-speed-slider" type="range" min="0" max="100" value="50" class="w-44 h-px appearance-none cursor-pointer" style="background: linear-gradient(to right, #d97706 50%, rgba(139,115,85,0.25) 50%); outline:none;" vid="53">
+            </div>
+            <div class="flex flex-col space-y-1" vid="54">
+                <div class="flex justify-between items-center" vid="55">
+                    <span class="text-oryzae-lightink text-xs tracking-[0.2em] font-light" vid="56">波の振れ幅</span>
+                    <span id="wave-amp-val" class="text-oryzae-amber text-xs tracking-wider font-light" vid="57">1.0×</span>
+                </div>
+                <input id="wave-amp-slider" type="range" min="0" max="100" value="50" class="w-44 h-px appearance-none cursor-pointer" style="background: linear-gradient(to right, #d97706 50%, rgba(139,115,85,0.25) 50%); outline:none;" vid="58">
+            </div>
+
+        </div>
+
+        <!-- jar ui -->
+        <div id="jar-ui" class="absolute inset-0 z-20 pointer-events-none flex flex-col items-center justify-end pb-24" style="transition:opacity 0.5s ease;" vid="59">
+            <button id="start-btn" class="pointer-events-auto group flex flex-col items-center space-y-3 cursor-pointer" vid="60">
+                <div class="w-8 h-8 rounded-full border border-oryzae-lightink/30 flex items-center justify-center group-hover:border-oryzae-amber transition-colors duration-300" vid="61">
+                    <div class="w-1.5 h-1.5 rounded-full bg-oryzae-lightink group-hover:bg-oryzae-amber transition-colors duration-300" vid="62"></div>
+                </div>
+                <span class="text-oryzae-lightink text-sm tracking-[0.3em] font-light group-hover:text-oryzae-amber transition-colors duration-300" vid="63">クリックして中へ</span>
+            </button>
+        </div>
+
+        <!-- map view -->
+        <div id="map-view" class="absolute inset-0 z-30 opacity-0 pointer-events-none" style="transition:opacity 1s ease;visibility:hidden;" vid="64">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(250,248,245,0.8)_100%)] pointer-events-none" vid="65"></div>
+            <div class="absolute top-1/2 left-1/2 w-[800px] h-[800px] pointer-events-none opacity-20" style="transform:translate(-50%,-50%);animation:rotateSlow 60s linear infinite;" vid="66">
+                <svg viewBox="0 0 100 100" class="w-full h-full stroke-oryzae-lightink fill-none" stroke-width="0.1" vid="67">
+                    <circle cx="50" cy="50" r="20" stroke-dasharray="1 2" vid="68"></circle>
+                    <circle cx="50" cy="50" r="35" stroke-dasharray="0.5 4" vid="69"></circle>
+                    <circle cx="50" cy="50" r="48" stroke-dasharray="2 6" vid="70"></circle>
+                    <line x1="50" y1="0" x2="50" y2="100" stroke-dasharray="0.5 2" vid="71"></line>
+                    <line x1="0" y1="50" x2="100" y2="50" stroke-dasharray="0.5 2" vid="72"></line>
+                </svg>
+            </div>
+            <svg class="absolute inset-0 w-full h-full pointer-events-none z-0" id="network-lines" vid="73"></svg>
+            <div id="nodes-container" class="absolute inset-0 z-10" vid="74"></div>
+
+        <!-- back to jar button -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20" vid="75">
+            <button id="back-btn" class="group flex flex-col items-center space-y-3 cursor-pointer" vid="76">
+                <span class="text-oryzae-lightink text-sm tracking-[0.3em] font-light group-hover:text-oryzae-amber transition-colors duration-300" vid="77">瓶を表示</span>
+                <div class="w-8 h-8 rounded-full border border-oryzae-lightink/30 flex items-center justify-center group-hover:border-oryzae-amber transition-colors duration-300" vid="78">
+                    <svg class="w-3.5 h-3.5 text-oryzae-lightink group-hover:text-oryzae-amber transition-colors duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="79"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 15l7-7 7 7" vid="80"></path></svg>
+                </div>
+            </button>
+        </div>
+
+        </div>
+
+        <!-- detail panel -->
+        <div id="detail-panel" class="absolute top-0 right-0 w-[400px] h-full bg-oryzae-cream/95 backdrop-blur-md border-l border-oryzae-lightink/20 z-50 flex flex-col shadow-[-10px_0_30px_rgba(0,0,0,0.05)]" style="transform:translateX(100%);transition:transform 0.7s cubic-bezier(0.19,1,0.22,1);" vid="81">
+            <div class="p-8 pb-4 flex justify-between items-center border-b border-oryzae-lightink/10" vid="82">
+                <h2 id="panel-title" class="text-2xl font-medium text-oryzae-ink tracking-widest" vid="83">記憶</h2>
+                <button id="close-panel" class="w-8 h-8 rounded-full hover:bg-oryzae-lightink/10 flex items-center justify-center transition-colors text-oryzae-lightink" vid="84">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="85"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" vid="86"></path></svg>
+                </button>
+            </div>
+            <div class="flex-1 overflow-y-auto p-8 space-y-8" vid="87">
+                <div class="space-y-3 cursor-pointer group" vid="88">
+                    <div class="flex items-center space-x-3" vid="89"><div class="w-1.5 h-1.5 rounded-full bg-oryzae-amber" vid="90"></div><span class="text-xs text-oryzae-lightink tracking-widest" vid="91">2023.10.14</span></div>
+                    <p class="text-sm text-oryzae-ink leading-loose text-justify group-hover:text-oryzae-amber transition-colors" vid="92">古い蔵の中で見つけた手帳には、祖父の字で「静寂が味を育てる」と記されていた。温度管理だけではない、空間の記憶が菌に影響を与えるという仮説。</p>
+                </div>
+                <div class="w-full h-px bg-oryzae-lightink/10" vid="93"></div>
+                <div class="space-y-3 cursor-pointer group" vid="94">
+                    <div class="flex items-center space-x-3" vid="95"><div class="w-1.5 h-1.5 rounded-full bg-oryzae-amber opacity-50" vid="96"></div><span class="text-xs text-oryzae-lightink tracking-widest" vid="97">2023.09.28</span></div>
+                    <p class="text-sm text-oryzae-ink leading-loose text-justify group-hover:text-oryzae-amber transition-colors" vid="98">秋の気配が濃くなるにつれ、発酵の進みが穏やかになった。まるで季節の移ろいを感知しているかのようだ。データには現れない微細な揺らぎ。</p>
+                </div>
+                <div class="w-full h-px bg-oryzae-lightink/10" vid="99"></div>
+                <div class="space-y-3 cursor-pointer group" vid="100">
+                    <div class="flex items-center space-x-3" vid="101"><div class="w-1.5 h-1.5 rounded-full bg-oryzae-amber opacity-50" vid="102"></div><span class="text-xs text-oryzae-lightink tracking-widest" vid="103">2023.08.12</span></div>
+                    <p class="text-sm text-oryzae-ink leading-loose text-justify group-hover:text-oryzae-amber transition-colors" vid="104">澱の沈殿パターンに規則性を見出した。フラクタル状に広がるその形は、過去の発酵過程の全記憶を内包しているように見える。</p>
+                </div>
+            </div>
+            <div class="p-6 border-t border-oryzae-lightink/10 bg-oryzae-paper/50" vid="105">
+                <button class="w-full py-3 border border-oryzae-amber text-oryzae-amber text-sm tracking-widest hover:bg-oryzae-amber hover:text-white transition-colors duration-300" vid="106">新規エントリを記述</button>
+            </div>
+        </div>
+        
+        
+        <div class="absolute top-0 left-0 w-full h-12 flex items-center px-4 z-50 pointer-events-none" vid="107">
+            <div class="flex space-x-2" vid="108">
+                <div class="w-3 h-3 rounded-full bg-red-400 border border-red-500/50 shadow-sm" vid="109"></div>
+                <div class="w-3 h-3 rounded-full bg-yellow-400 border border-yellow-500/50 shadow-sm" vid="110"></div>
+                <div class="w-3 h-3 rounded-full bg-green-400 border border-green-500/50 shadow-sm" vid="111"></div>
+            </div>
+            <div class="flex-1 text-center opacity-40 text-xs tracking-widest text-oryzae-ink font-medium" vid="112">Oryzae Environment</div>
+        </div>
+
+        
+        <canvas id="webgl-canvas" vid="113"></canvas>
+
+    </div>
+
+    <script vid="114">
+        // ---- Slider state ----
+        let speedMult = 1.0, ampMult = 1.0, waveSpeedMult = 1.0, waveAmpMult = 1.0;
+        function updateSliderBg(el) {
+            const pct = ((el.value - el.min) / (el.max - el.min)) * 100;
+            el.style.background = `linear-gradient(to right, #d97706 ${pct}%, rgba(139,115,85,0.25) ${pct}%)`;
+        }
+        function sliderToMult(v) { return v<=50 ? 0.1+(v/50)*0.9 : 1.0+(v-50)/50*2.0; }
+        document.getElementById('speed-slider').addEventListener('input', function(){
+            speedMult = sliderToMult(+this.value);
+            document.getElementById('speed-val').textContent = speedMult.toFixed(1)+'×';
+            updateSliderBg(this);
+        });
+        document.getElementById('amp-slider').addEventListener('input', function(){
+            ampMult = sliderToMult(+this.value);
+            document.getElementById('amp-val').textContent = ampMult.toFixed(1)+'×';
+            updateSliderBg(this);
+        });
+        document.getElementById('wave-speed-slider').addEventListener('input', function(){
+            waveSpeedMult = sliderToMult(+this.value);
+            document.getElementById('wave-speed-val').textContent = waveSpeedMult.toFixed(1)+'×';
+            updateSliderBg(this);
+        });
+        document.getElementById('wave-amp-slider').addEventListener('input', function(){
+            waveAmpMult = sliderToMult(+this.value);
+            document.getElementById('wave-amp-val').textContent = waveAmpMult.toFixed(1)+'×';
+            updateSliderBg(this);
+        });
+        document.getElementById('liq-slider').addEventListener('input', function(){
+            const v = +this.value / 100;
+            document.getElementById('liq-val').textContent = v.toFixed(2);
+            updateSliderBg(this);
+            liqVolMat.opacity = v;
+            liqVolMat.transparent = (v < 0.99);
+            liqVolMat.needsUpdate = true;
+            liqCapMat.opacity = v;
+            liqCapMat.transparent = (v < 0.99);
+            liqCapMat.needsUpdate = true;
+            liqTopCapMat.opacity = v;
+            liqTopCapMat.transparent = (v < 0.99);
+            liqTopCapMat.needsUpdate = true;
+        });
+        document.getElementById('cap-slider').addEventListener('input', function(){
+            const v = +this.value / 100;
+            document.getElementById('cap-val').textContent = v.toFixed(2);
+            updateSliderBg(this);
+            liqCapMat.opacity = v;
+        });
+
+        // ---- Transition state ----
+        const P0_DUR = 1200, P1_DUR = 1000, P2_DUR = 1467, P3_DUR = 667;
+        const R0_DUR = 400, R1_DUR = 1467, R2_DUR = 1000, R3_DUR = 1200;
+        let animState = 'IDLE', animStart = 0, wetTriggered = false;
+        let r1CamStart = new THREE.Vector3(), r1LookStart = new THREE.Vector3();
+        let p0CamStart = new THREE.Vector3();
+        const p0CamEnd     = new THREE.Vector3(0, 18.0, 0.01);
+        const p1CamTarget  = new THREE.Vector3(0, 14.0, 0.01);
+        const p2CamTarget  = new THREE.Vector3(0, -2.0, 0.01);
+        const p2LookTarget = new THREE.Vector3(0, -6,   0);
+        function easeInOutCubic(x) { return x < 0.5 ? 4*x*x*x : 1 - Math.pow(-2*x+2,3)/2; }
+        function easeOutCubic(x) { return 1 - Math.pow(1-x, 3); }
+
+        // ---- Renderer ----
+        const canvas = document.getElementById('webgl-canvas');
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.outputEncoding = THREE.sRGBEncoding;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+        const scene  = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+        const startCamPos = new THREE.Vector3(0, 2.0, 16);
+        const startLookAt = new THREE.Vector3(0, 0, 0);
+        camera.position.copy(startCamPos);
+        camera.lookAt(startLookAt);
+
+        // ---- Lighting ----
+        scene.add(new THREE.AmbientLight(0xfff5e6, 1.0));
+        const topLight = new THREE.PointLight(0xffedd5, 2.5, 20);
+        topLight.position.set(2, 6, 4); scene.add(topLight);
+        const rimLight = new THREE.DirectionalLight(0xffffff, 1.2);
+        rimLight.position.set(-3, 2, -3); scene.add(rimLight);
+        const internalLight = new THREE.PointLight(0xd97706, 2.5, 5);
+        internalLight.position.set(0, -0.5, 0); scene.add(internalLight);
+
+        // ---- Materials ----
+        const glassMat = new THREE.MeshPhysicalMaterial({
+            color: 0xfafffe, transmission: 0.92, roughness: 0.04,
+            ior: 1.52, thickness: 0.12, side: THREE.DoubleSide, transparent: true
+        });
+        const outlineMat = new THREE.MeshBasicMaterial({
+            color: 0xaaccbb, side: THREE.BackSide, transparent: true, opacity: 0.22
+        });
+        const lidMat = new THREE.MeshPhysicalMaterial({
+            color: 0xeef6ff, transmission: 0.82, roughness: 0.06,
+            ior: 1.52, thickness: 0.10, side: THREE.DoubleSide, transparent: true
+        });
+
+        // ---- Jar geometry ----
+        const jarGroup  = new THREE.Group(); scene.add(jarGroup);
+        const jarBottomY = -3.64, jarTopY = 3.64;
+        const profile = [
+            [0.00, jarBottomY],       [2.288, jarBottomY],
+            [2.340, jarBottomY+0.312],[2.444, jarBottomY+1.300],
+            [2.652, jarBottomY+2.600],[2.704, jarBottomY+3.900],
+            [2.548, jarBottomY+4.820],[2.132, jarBottomY+5.668],
+            [1.612, jarBottomY+6.448],[1.508, jarBottomY+6.812],
+            [1.560, jarBottomY+7.072],[1.768, jarTopY],
+        ];
+        const profilePoints = profile.map(([r,y]) => new THREE.Vector2(r,y));
+        jarGroup.add(new THREE.Mesh(new THREE.LatheGeometry(profilePoints, 72), glassMat));
+        const outlinePts = profile.map(([r,y]) => new THREE.Vector2(r*1.025, y));
+        jarGroup.add(new THREE.Mesh(new THREE.LatheGeometry(outlinePts, 72), outlineMat));
+        const baseDisc = new THREE.Mesh(new THREE.CircleGeometry(2.288, 64), glassMat);
+        baseDisc.rotation.x = Math.PI/2; baseDisc.position.y = jarBottomY+0.01; jarGroup.add(baseDisc);
+        const lidDisc = new THREE.Mesh(new THREE.CylinderGeometry(2.04,2.04,0.21,64), lidMat);
+        lidDisc.position.y = jarTopY+0.106; jarGroup.add(lidDisc);
+        const lidOutline = new THREE.Mesh(new THREE.CylinderGeometry(2.11,2.11,0.25,64), outlineMat);
+        lidOutline.position.y = jarTopY+0.106; jarGroup.add(lidOutline);
+
+        // ---- Liquid ----
+        const liqHeight = 4.42, liqBottomY = jarBottomY+0.34, liqTopY = liqBottomY+liqHeight;
+        // Note: removed [0.00,liqTopY] closing point — prevents LatheGeometry from
+        // generating an internal top face that causes yellow accumulation when viewed from above
+        const liqPoints = [
+            [0.00,liqBottomY],[2.132,liqBottomY],[2.236,liqBottomY+1.04],
+            [2.444,liqBottomY+2.34],[2.470,liqBottomY+3.64],[2.288,liqTopY]
+        ].map(([r,y]) => new THREE.Vector2(r,y));
+        // Liquid fill — added directly to scene, rendered AFTER the jar glass
+        // Liquid fill: depthTest OFF so glass depth never occludes it;
+        // renderOrder=2 ensures it draws after the jar glass (renderOrder=0)
+        const liqVolMat = new THREE.MeshBasicMaterial({
+            color:0xbf783a, transparent:true, opacity:0.65,
+            side:THREE.FrontSide, depthTest:false, depthWrite:false
+        });
+        const liqVolMesh = new THREE.Mesh(new THREE.LatheGeometry(liqPoints,64), liqVolMat);
+        liqVolMesh.renderOrder = 2;
+        scene.add(liqVolMesh);
+        // Bottom cap — faces downward (rotation.x = +PI/2), only visible from below
+        // No top cap: prevents double-layer color accumulation when viewed from above
+        const liqCapMat = new THREE.MeshBasicMaterial({
+            color:0xbf783a, transparent:true, opacity:0.65,
+            side:THREE.FrontSide, depthTest:false, depthWrite:false
+        });
+        const liqCapMesh = new THREE.Mesh(new THREE.CircleGeometry(liqPoints[0].x * 0.98, 64), liqCapMat);
+        liqCapMesh.rotation.x = Math.PI / 2;
+        liqCapMesh.position.y = liqPoints[0].y + 0.01;
+        liqCapMesh.renderOrder = 2;
+        scene.add(liqCapMesh);
+        const liqBodyMat = liqVolMat;
+        // Top cap — faces upward, same material as side wall, visible from above only
+        const liqTopCapMat = new THREE.MeshBasicMaterial({
+            color:0xbf783a, transparent:true, opacity:0.65,
+            side:THREE.FrontSide, depthTest:false, depthWrite:false
+        });
+        const liqTopCapMesh = new THREE.Mesh(new THREE.CircleGeometry(2.288 * 0.98, 64), liqTopCapMat);
+        liqTopCapMesh.rotation.x = -Math.PI / 2;
+        liqTopCapMesh.position.y = liqTopY;
+        liqTopCapMesh.renderOrder = 2;
+        scene.add(liqTopCapMesh);
+        const jarRadiusBot = 2.132;
+
+        // ---- Text sprites ----
+        const words    = ['発酵','記憶','静寂','問い','秋','醸す','澱','季節'];
+        const allWords = ['発酵','記憶','静寂','問い','秋','醸す','澱','季節','時間','思考','沈殿','麹','息','熱','言葉','微生物','風','心','光','闇','朝','夜','蔵','水','塩','米','土','菌'];
+        const sprites  = [];
+        function mkSprite(text, opts={}) {
+            const c=document.createElement('canvas'), fs=opts.fontSize||28;
+            c.width=opts.width||192; c.height=opts.height||80;
+            const ctx=c.getContext('2d');
+            ctx.font=`${opts.weight||400} ${fs}px "Noto Serif JP"`;
+            ctx.fillStyle=opts.color||'#4a3f35'; ctx.globalAlpha=1;
+            ctx.textAlign='center'; ctx.textBaseline='middle';
+            ctx.fillText(text,c.width/2,c.height/2);
+            const tex=new THREE.CanvasTexture(c); tex.needsUpdate=true;
+            return new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,opacity:opts.opacity??0.75,depthTest:false}));
+        }
+        words.forEach(w => {
+            const s=mkSprite(w,{fontSize:28,opacity:0.72,weight:500});
+            s.scale.set(0.7,0.35,1);
+            s.renderOrder = 3;
+            const r=Math.random()*(jarRadiusBot-0.2), th=Math.random()*Math.PI*2;
+            const y=liqBottomY+0.2+Math.random()*(liqHeight-0.4);
+            s.position.set(r*Math.cos(th),y,r*Math.sin(th));
+            s.userData={baseY:y, baseX:s.position.x, baseZ:s.position.z,
+            speed:0.35+Math.random()*0.4, offset:Math.random()*Math.PI*2, amplitude:0.04+Math.random()*0.04,
+            speedX:0.22+Math.random()*0.3, offsetX:Math.random()*Math.PI*2, amplitudeX:0.03+Math.random()*0.03,
+            speedZ:0.18+Math.random()*0.28, offsetZ:Math.random()*Math.PI*2, amplitudeZ:0.03+Math.random()*0.03};
+            s.renderOrder = 3;
+            scene.add(s); sprites.push(s);
+        })
+        const kana='あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん';
+        for(let i=0;i<100;i++){
+            const isW=Math.random()>0.55;
+            const txt=isW?allWords[Math.floor(Math.random()*allWords.length)]:kana[Math.floor(Math.random()*kana.length)];
+            const fs=isW?(10+Math.random()*8):(7+Math.random()*5), al=0.18+Math.random()*0.38;
+            const s=mkSprite(txt,{fontSize:Math.round(fs*3.5),width:128,height:56,opacity:al,weight:300});
+            const sw=isW?0.38+Math.random()*0.28:0.16+Math.random()*0.14;
+            s.scale.set(sw,sw*0.5,1);
+            const an=Math.random()*Math.PI*2, rd=Math.random()*(jarRadiusBot-0.08);
+            const y=liqBottomY+0.08+Math.pow(Math.random(),1.6)*(liqHeight-0.12);
+            s.position.set(Math.cos(an)*rd,y,Math.sin(an)*rd);
+            s.userData={baseY:y, baseX:s.position.x, baseZ:s.position.z,
+                speed:0.15+Math.random()*0.3, offset:Math.random()*Math.PI*2, amplitude:0.02+Math.random()*0.03,
+                speedX:0.10+Math.random()*0.2, offsetX:Math.random()*Math.PI*2, amplitudeX:0.015+Math.random()*0.02,
+                speedZ:0.08+Math.random()*0.18, offsetZ:Math.random()*Math.PI*2, amplitudeZ:0.015+Math.random()*0.02};
+            scene.add(s); sprites.push(s);
+        }
+
+        // ---- Particles ----
+        const partGeo=new THREE.BufferGeometry(), partPos=new Float32Array(200*3);
+        for(let i=0;i<200*3;i+=3){
+            const r=Math.random()*(jarRadiusBot-0.1), th=Math.random()*Math.PI*2;
+            partPos[i]=r*Math.cos(th); partPos[i+1]=liqBottomY+Math.random()*liqHeight; partPos[i+2]=r*Math.sin(th);
+        }
+        partGeo.setAttribute('position',new THREE.BufferAttribute(partPos,3));
+        const partMat=new THREE.PointsMaterial({color:0xfbbf24,size:0.03,transparent:true,opacity:0.4,blending:THREE.AdditiveBlending});
+        scene.add(new THREE.Points(partGeo,partMat));
+
+        window.addEventListener('resize',()=>{ camera.aspect=window.innerWidth/window.innerHeight; camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth,window.innerHeight); });
+
+        // ---- Animate ----
+        const clock=new THREE.Clock();
+        function animate(t){
+            requestAnimationFrame(animate);
+            const eg=clock.getElapsedTime();
+            sprites.forEach(s=>{
+                const u=s.userData;
+                s.position.y = u.baseY + Math.sin(eg*u.speed*speedMult + u.offset)*u.amplitude*ampMult;
+                s.position.x = u.baseX + Math.sin(eg*u.speedX*speedMult + u.offsetX)*u.amplitudeX*ampMult;
+                s.position.z = u.baseZ + Math.cos(eg*u.speedZ*speedMult + u.offsetZ)*u.amplitudeZ*ampMult;
+                s.lookAt(camera.position);
+            });
+            partGeo.rotateY(0); // keep ref; particles group rotates via scene
+            scene.children.forEach(c=>{ if(c.isPoints) c.rotation.y=eg*0.05; });
+            updateWave(eg);
+            updateBubbles(eg);
+            updateMicrobes(eg);
+
+            if(animState==='IDLE'){
+                camera.position.set(startCamPos.x+Math.sin(eg*0.4)*0.15, startCamPos.y+Math.sin(eg*0.27)*0.08, startCamPos.z);
+                camera.lookAt(startLookAt);
+            } else if(animState==='P0'){
+                const tt=Math.min((t-animStart)/P0_DUR,1), ee=easeInOutCubic(tt);
+                camera.position.lerpVectors(p0CamStart, p0CamEnd, ee);
+                const lookY = THREE.MathUtils.lerp(0, 0, ee);
+                camera.lookAt(0, lookY, 0);
+                camera.fov = THREE.MathUtils.lerp(60, 52, ee); camera.updateProjectionMatrix();
+                if(tt>=1){animState='P1';animStart=performance.now();}
+            } else if(animState==='P1'){
+                const tt=Math.min((t-animStart)/P1_DUR,1), ee=easeInOutCubic(tt);
+                camera.position.lerpVectors(p0CamEnd,p1CamTarget,ee);
+                camera.lookAt(0,0,0); camera.fov=52+ee*8; camera.updateProjectionMatrix();
+                if(tt>=1){animState='P2';animStart=performance.now();}
+            } else if(animState==='P2'){
+                const tt=Math.min((t-animStart)/P2_DUR,1), ee=easeInOutCubic(tt);
+                camera.position.lerpVectors(p1CamTarget,p2CamTarget,ee);
+                camera.lookAt(new THREE.Vector3().lerpVectors(new THREE.Vector3(0,0,0),p2LookTarget,ee));
+                if(camera.position.y<liqTopY+1.2&&!wetTriggered) wetLens.style.opacity='0.3';
+                if(camera.position.y<liqTopY&&!wetTriggered){
+                    wetTriggered=true; wetLens.style.opacity='1'; wetBlur.style.opacity='1';
+                    partMat.size=0.12; partMat.opacity=0.85;
+                }
+                if(tt>=1){animState='P3';animStart=performance.now();}
+            } else if(animState==='P3'){
+                const tt=Math.min((t-animStart)/P3_DUR,1);
+                whiteout.style.opacity=tt;
+                if(tt>=1&&animState!=='DONE'){
+                    animState='DONE';
+                    mapView.classList.remove('pointer-events-none'); mapView.style.visibility='visible'; mapView.style.opacity='1';
+                    canvas.style.display='none'; wetLens.style.display='none'; wetBlur.style.display='none';
+                    sliders.style.opacity='0'; sliders.style.pointerEvents='none';
+                    setTimeout(()=>{whiteout.style.transition='opacity 0.8s ease';whiteout.style.opacity='0';},80);
+                }
+            } else if(animState==='R0'){
+                // whiteout fade-in then flip to R1
+                const tt=Math.min((t-animStart)/R0_DUR,1);
+                whiteout.style.opacity=tt;
+                if(tt>=1){
+                    // restore three.js canvas
+                    canvas.style.display='block';
+                    wetLens.style.display='block'; wetBlur.style.display='block';
+                    wetLens.style.opacity='1'; wetBlur.style.opacity='1';
+                    partMat.size=0.12; partMat.opacity=0.85;
+                    camera.position.copy(p2CamTarget);
+                    camera.lookAt(p2LookTarget);
+                    camera.fov=60; camera.updateProjectionMatrix();
+                    mapView.style.opacity='0'; mapView.style.visibility='hidden'; mapView.classList.add('pointer-events-none');
+                    r1CamStart.copy(p2CamTarget);
+                    animState='R1'; animStart=performance.now();
+                    setTimeout(()=>{whiteout.style.transition='opacity 0.4s ease';whiteout.style.opacity='0';},60);
+                }
+            } else if(animState==='R1'){
+                // emerge from liquid — reverse P2
+                const tt=Math.min((t-animStart)/R1_DUR,1), ee=easeInOutCubic(tt);
+                camera.position.lerpVectors(p2CamTarget, p1CamTarget, ee);
+                camera.lookAt(new THREE.Vector3().lerpVectors(p2LookTarget, new THREE.Vector3(0,0,0), ee));
+                if(camera.position.y>liqTopY){
+                    wetLens.style.opacity='0'; wetBlur.style.opacity='0';
+                    partMat.size=0.03; partMat.opacity=0.4; wetTriggered=false;
+                }
+                renderer.render(scene,camera);
+                if(tt>=1){animState='R2';animStart=performance.now();}
+            } else if(animState==='R2'){
+                // pull back above jar — reverse P1
+                const tt=Math.min((t-animStart)/R2_DUR,1), ee=easeInOutCubic(tt);
+                camera.position.lerpVectors(p1CamTarget, p0CamEnd, ee);
+                camera.lookAt(0,0,0);
+                camera.fov=60; camera.updateProjectionMatrix();
+                renderer.render(scene,camera);
+                if(tt>=1){animState='R3';animStart=performance.now();}
+            } else if(animState==='R3'){
+                // settle back to start position — reverse P0
+                const tt=Math.min((t-animStart)/R3_DUR,1), ee=easeInOutCubic(tt);
+                camera.position.lerpVectors(p0CamEnd, startCamPos, ee);
+                camera.lookAt(0,0,0);
+                renderer.render(scene,camera);
+                if(tt>=1){
+                    animState='IDLE';
+                    jarUi.style.opacity='1';
+                    sliders.style.opacity='1';
+                    sliders.style.pointerEvents='auto';
+                }
+            }
+            if(animState!=='DONE') renderer.render(scene,camera);
+        }
+
+        // ---- UI wiring ----
+        const jarUi   = document.getElementById('jar-ui');
+        const wetLens = document.getElementById('wet-lens');
+        const wetBlur = document.getElementById('wet-blur');
+        const whiteout= document.getElementById('whiteout');
+        const mapView = document.getElementById('map-view');
+        const sliders = document.getElementById('sliders-ui');
+
+        document.getElementById('start-btn').addEventListener('click',()=>{
+            if(animState!=='IDLE') return;
+            const eg = clock.getElapsedTime();
+            p0CamStart.set(startCamPos.x+Math.sin(eg*0.4)*0.15, startCamPos.y+Math.sin(eg*0.27)*0.08, startCamPos.z);
+            animState='P0'; animStart=performance.now();
+            jarUi.style.opacity='0';
+            sliders.style.opacity='0';
+        });
+
+        document.getElementById('back-btn').addEventListener('click',()=>{
+            if(animState!=='DONE') return;
+            whiteout.style.transition='opacity 0.4s ease';
+            animState='R0'; animStart=performance.now();
+        });
+
+        // ---- Map nodes ----
+        const mapData=[{id:'n1',label:'発酵',x:35,y:35,size:80},{id:'n2',label:'記憶',x:60,y:25,size:100},
+            {id:'n3',label:'静寂',x:75,y:55,size:70},{id:'n4',label:'問い',x:45,y:70,size:60},
+            {id:'n5',label:'季節',x:20,y:60,size:90},{id:'n6',label:'醸す',x:55,y:85,size:65}];
+        const conns=[['n1','n2'],['n2','n3'],['n1','n4'],['n4','n5'],['n1','n5'],['n4','n6'],['n3','n6']];
+        const nc=document.getElementById('nodes-container');
+        const sv=document.getElementById('network-lines');
+        const dp=document.getElementById('detail-panel');
+        const pt=document.getElementById('panel-title');
+        mapData.forEach(nd=>{
+            const el=document.createElement('div');
+            el.className='map-node absolute cursor-pointer group';
+            el.style.cssText='left:'+nd.x+'%;top:'+nd.y+'%;transform:translate(-50%,-50%);';
+            el.innerHTML='<div class="node-glow" style="width:'+(nd.size*2)+'px;height:'+(nd.size*2)+'px;"></div>'+
+                '<div class="node-core relative flex items-center justify-center rounded-full border border-oryzae-amber/50 bg-oryzae-cream/80 backdrop-blur-sm transition-all duration-300 z-10" style="width:'+nd.size+'px;height:'+nd.size+'px;">'+
+                '<span class="text-oryzae-ink font-medium tracking-widest pointer-events-none">'+nd.label+'</span></div>';
+            el.addEventListener('click',e=>{e.stopPropagation();pt.textContent=nd.label;dp.style.transform='translateX(0)';});
+            nc.appendChild(el);
+        });
+        function drawLines(){
+            sv.innerHTML=''; const rect=nc.getBoundingClientRect();
+            conns.forEach(([a,b])=>{
+                const s=mapData.find(n=>n.id===a),t=mapData.find(n=>n.id===b); if(!s||!t) return;
+                const ln=document.createElementNS('http://www.w3.org/2000/svg','line');
+                ln.setAttribute('x1',(s.x/100)*rect.width); ln.setAttribute('y1',(s.y/100)*rect.height);
+                ln.setAttribute('x2',(t.x/100)*rect.width); ln.setAttribute('y2',(t.y/100)*rect.height);
+                ln.setAttribute('stroke','#d97706'); ln.setAttribute('stroke-width','1'); ln.setAttribute('stroke-opacity','0.2');
+                sv.appendChild(ln);
+            });
+        }
+        drawLines(); window.addEventListener('resize',drawLines);
+        document.getElementById('close-panel').addEventListener('click',()=>dp.style.transform='translateX(100%)');
+        mapView.addEventListener('click',e=>{ if(e.target===mapView||e.target===nc) dp.style.transform='translateX(100%)'; });
+
+        // ---- Wave surface ----
+        // Replace the static top cap with a subdivided disc that deforms each frame
+        scene.remove(liqTopCapMesh);
+        const WAVE_SEGS = 48;
+        const waveTopR = 2.288 * 0.98;
+        const waveGeo = new THREE.CircleGeometry(waveTopR, WAVE_SEGS, 0, Math.PI * 2);
+        waveGeo.rotateX(-Math.PI / 2);
+        // Subdivide radially: replace with PlaneGeometry clipped by radius
+        // We'll use a CircleGeometry but animate per-vertex
+        const wavePosAttr = waveGeo.attributes.position;
+        const waveOrigY = new Float32Array(wavePosAttr.count);
+        for (let i = 0; i < wavePosAttr.count; i++) waveOrigY[i] = wavePosAttr.getY(i);
+        const waveMesh = new THREE.Mesh(waveGeo, liqTopCapMat);
+        waveMesh.position.set(0, liqTopY, 0);
+        waveMesh.renderOrder = 2;
+        scene.add(waveMesh);
+
+        function updateWave(t) {
+            const pos = waveGeo.attributes.position;
+            const amp = 0.045 * waveAmpMult;
+            const freq = 3.2;
+            const sp = 1.1 * waveSpeedMult;
+            for (let i = 0; i < pos.count; i++) {
+                const x = pos.getX(i);
+                const z = pos.getZ(i);
+                const w = amp * (
+                    Math.sin(freq * x + sp * t) * 0.55 +
+                    Math.sin(freq * 0.75 * z + sp * 1.4 * t + 1.2) * 0.30 +
+                    Math.sin(freq * 1.3 * (x + z) + sp * 0.8 * t + 2.5) * 0.15
+                );
+                pos.setY(i, waveOrigY[i] + w);
+            }
+            pos.needsUpdate = true;
+            waveGeo.computeVertexNormals();
+        }
+
+        // ---- Microbe objects ----
+        // Shared microbe material helpers
+        function mkMicrobeMat(color, opacity) {
+            return new THREE.MeshPhysicalMaterial({
+                color, transparent: true, opacity,
+                roughness: 0.25, metalness: 0.0,
+                side: THREE.DoubleSide, depthTest: false, depthWrite: false
+            });
+        }
+
+        const microbeGroup = new THREE.Group();
+        scene.add(microbeGroup);
+        const microbes = [];
+
+        // --- 1. 乳酸桿菌 (Lactobacillus) --- rod shape: stretched capsule (CapsuleGeometry or cylinder+hemispheres)
+        function makeLacto(scale = 1) {
+            const g = new THREE.Group();
+            const mat = mkMicrobeMat(0xd4e8c2, 0.72);
+            const bodyGeo = new THREE.CylinderGeometry(0.045 * scale, 0.045 * scale, 0.24 * scale, 16);
+            const capGeo  = new THREE.SphereGeometry(0.045 * scale, 16, 8);
+            const body = new THREE.Mesh(bodyGeo, mat); body.renderOrder = 3;
+            const capTop = new THREE.Mesh(capGeo, mat); capTop.position.y = 0.12 * scale; capTop.renderOrder = 3;
+            const capBot = new THREE.Mesh(capGeo, mat); capBot.position.y = -0.12 * scale; capBot.renderOrder = 3;
+            g.add(body, capTop, capBot);
+            // slight tilt
+            g.rotation.z = (Math.random() - 0.5) * 0.6;
+            g.rotation.x = (Math.random() - 0.5) * 0.3;
+            return g;
+        }
+
+        // --- 2. 酵母菌 (Saccharomyces) --- ovoid: slightly elongated sphere, with a small bud
+        function makeYeast(scale = 1) {
+            const g = new THREE.Group();
+            const mat = mkMicrobeMat(0xf5d9a0, 0.68);
+            const bodyGeo = new THREE.SphereGeometry(0.11 * scale, 20, 16);
+            const body = new THREE.Mesh(bodyGeo, mat); body.renderOrder = 3;
+            body.scale.set(1, 1.22, 1);
+            // bud
+            const budGeo = new THREE.SphereGeometry(0.055 * scale, 14, 10);
+            const bud = new THREE.Mesh(budGeo, mat); bud.renderOrder = 3;
+            bud.position.set(0.10 * scale, 0.10 * scale, 0);
+            g.add(body, bud);
+            return g;
+        }
+
+        // --- 3. コウジカビ (Aspergillus oryzae) --- stalk + conidial head (sphere with radiating spores)
+        function makeKoji(scale = 1) {
+            const g = new THREE.Group();
+            const stalkMat = mkMicrobeMat(0xc8b4e0, 0.65);
+            const headMat  = mkMicrobeMat(0xe8d4f8, 0.70);
+            // stalk
+            const stalkGeo = new THREE.CylinderGeometry(0.018 * scale, 0.022 * scale, 0.28 * scale, 10);
+            const stalk = new THREE.Mesh(stalkGeo, stalkMat); stalk.renderOrder = 3;
+            stalk.position.y = 0.0;
+            // vesicle (head)
+            const headGeo = new THREE.SphereGeometry(0.075 * scale, 18, 12);
+            const head = new THREE.Mesh(headGeo, headMat); head.renderOrder = 3;
+            head.position.y = 0.17 * scale;
+            // radiating spore spikes
+            const sporeCount = 10;
+            for (let i = 0; i < sporeCount; i++) {
+                const phi = (i / sporeCount) * Math.PI * 2;
+                const sGeo = new THREE.SphereGeometry(0.018 * scale, 8, 6);
+                const s = new THREE.Mesh(sGeo, headMat); s.renderOrder = 3;
+                s.position.set(
+                    Math.cos(phi) * 0.105 * scale,
+                    0.17 * scale + Math.sin(phi) * 0.012 * scale,
+                    Math.sin(phi) * 0.105 * scale
+                );
+                g.add(s);
+            }
+            g.add(stalk, head);
+            // tilt so head droops naturally
+            g.rotation.z = (Math.random() - 0.5) * 0.4;
+            return g;
+        }
+
+        // Spawn instances inside the liquid, preferring positions near sprites
+        const microbeTypes = ['lacto', 'lacto', 'yeast', 'yeast', 'koji', 'koji'];
+        microbeTypes.forEach((type, idx) => {
+            let mesh;
+            if (type === 'lacto') mesh = makeLacto(1.0 + Math.random() * 0.4);
+            else if (type === 'yeast') mesh = makeYeast(1.0 + Math.random() * 0.3);
+            else mesh = makeKoji(1.0 + Math.random() * 0.3);
+
+            // Position near a random sprite
+            const ref = sprites[Math.floor(Math.random() * Math.min(words.length, sprites.length))];
+            const offR = 0.12 + Math.random() * 0.25;
+            const offTh = Math.random() * Math.PI * 2;
+            mesh.position.set(
+                ref.position.x + Math.cos(offTh) * offR,
+                ref.position.y + (Math.random() - 0.5) * 0.15,
+                ref.position.z + Math.sin(offTh) * offR
+            );
+
+            mesh.userData = {
+                basePos: mesh.position.clone(),
+                driftSpeed: 0.18 + Math.random() * 0.22,
+                driftOffset: Math.random() * Math.PI * 2,
+                driftAmpY: 0.04 + Math.random() * 0.04,
+                driftAmpX: 0.025 + Math.random() * 0.025,
+                rotSpeed: (Math.random() - 0.5) * 0.4,
+                wobbleFreq: 0.8 + Math.random() * 0.6,
+                wobbleAmp: 0.008 + Math.random() * 0.01,
+                // crawl toward nearest sprite
+                targetSprite: ref,
+                crawlPhase: Math.random() * Math.PI * 2,
+                type
+            };
+            microbeGroup.add(mesh);
+            microbes.push(mesh);
+        });
+
+        function updateMicrobes(eg) {
+            microbes.forEach(m => {
+                const u = m.userData;
+                m.position.y = u.basePos.y + Math.sin(eg * u.driftSpeed + u.driftOffset) * u.driftAmpY;
+                m.position.x = u.basePos.x + Math.sin(eg * u.driftSpeed * 0.7 + u.driftOffset + 1.3) * u.driftAmpX;
+                m.rotation.y += 0.003 * u.rotSpeed;
+                const wobble = Math.sin(eg * u.wobbleFreq + u.wobbleAmp);
+                if (u.type === 'lacto') m.rotation.z += wobble * 0.001;
+                if (m.position.y > liqTopY - 0.1) m.position.y = liqTopY - 0.1;
+                if (m.position.y < liqBottomY + 0.1) m.position.y = liqBottomY + 0.1;
+            });
+        }
+
+        // ---- Bubble system ----
+        const bubbleMat = new THREE.MeshPhysicalMaterial({
+            color: 0xffffff, transparent: true, opacity: 0.18,
+            roughness: 0.05, ior: 1.33, thickness: 0.04,
+            side: THREE.DoubleSide, depthTest: false, depthWrite: false
+        });
+        const activeBubbles = [];
+        let nextBubbleTime = 2.5 + Math.random() * 4;
+
+        function spawnBubble() {
+            const radius = (0.04 + Math.random() * 0.07) * 1.5;
+            const geo = new THREE.SphereGeometry(radius, 12, 8);
+            const mesh = new THREE.Mesh(geo, bubbleMat.clone());
+            mesh.renderOrder = 4;
+            const r = Math.random() * (jarRadiusBot - 0.3);
+            const th = Math.random() * Math.PI * 2;
+            const startY = liqBottomY + 0.2 + Math.random() * (liqHeight * 0.4);
+            mesh.position.set(r * Math.cos(th), startY, r * Math.sin(th));
+            const wobbleX = (Math.random() - 0.5) * 0.006;
+            const wobbleZ = (Math.random() - 0.5) * 0.006;
+            const riseSpeed = 0.6 + Math.random() * 0.8;
+            const wobbleFreq = 2.0 + Math.random() * 2.0;
+            const wobblePhase = Math.random() * Math.PI * 2;
+            scene.add(mesh);
+            activeBubbles.push({ mesh, startY, riseSpeed, wobbleX, wobbleZ, wobbleFreq, wobblePhase, born: clock.getElapsedTime(), popped: false });
+        }
+
+        // ---- Bubble pop sound (Web Audio API) ----
+        let audioCtx = null;
+        function ensureAudioCtx() {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+        }
+        function playPopSound() {
+            ensureAudioCtx();
+            const t = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.setValueAtTime(520 + Math.random() * 160, t);
+            filter.Q.value = 1.8;
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(480 + Math.random() * 120, t);
+            osc.frequency.exponentialRampToValueAtTime(200, t + 0.08);
+            gain.gain.setValueAtTime(0.0, t);
+            gain.gain.linearRampToValueAtTime(0.18, t + 0.005);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+            // sound disabled
+            osc.connect(filter);
+            filter.connect(gain);
+            // gain.connect(audioCtx.destination);
+            osc.start(t);
+            osc.stop(t + 0.22);
+        }
+
+        function updateBubbles(eg) {
+            if (eg >= nextBubbleTime) {
+                spawnBubble();
+                nextBubbleTime = eg + 1.5 + Math.random() * 5.0;
+            }
+            for (let i = activeBubbles.length - 1; i >= 0; i--) {
+                const b = activeBubbles[i];
+                if (b.popped) { scene.remove(b.mesh); activeBubbles.splice(i, 1); continue; }
+                const age = eg - b.born;
+                const y = b.startY + age * b.riseSpeed;
+                const wobble = Math.sin(age * b.wobbleFreq + b.wobblePhase);
+                b.mesh.position.y = y;
+                b.mesh.position.x += b.wobbleX * wobble;
+                b.mesh.position.z += b.wobbleZ * wobble;
+                b.mesh.material.opacity = 0.18 * Math.min(age / 0.3, 1.0);
+                if (y >= liqTopY - 0.05) {
+                    b.popped = true;
+                    playPopSound();
+                    scene.remove(b.mesh);
+                    activeBubbles.splice(i, 1);
+                }
+            }
+        }
+
+        // ---- Color picker ----
+        function applyLiqColor(hex) {
+            const c = parseInt(hex.replace('#',''), 16);
+            liqVolMat.color.setHex(c); liqVolMat.needsUpdate = true;
+            liqCapMat.color.setHex(c); liqCapMat.needsUpdate = true;
+            liqTopCapMat.color.setHex(c); liqTopCapMat.needsUpdate = true;
+            internalLight.color.setHex(c);
+        }
+        document.querySelectorAll('.swatch[data-hex]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+                btn.classList.add('active');
+                applyLiqColor('#' + btn.dataset.hex);
+                document.getElementById('custom-color').value = '#' + btn.dataset.hex;
+            });
+        });
+        const customInput = document.getElementById('custom-color');
+        document.getElementById('custom-swatch').parentElement.addEventListener('click', () => customInput.click());
+        customInput.addEventListener('input', function() {
+            document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+            applyLiqColor(this.value);
+        });
+
+        animate(performance.now());
+
+    </script>
+
+</body></html>

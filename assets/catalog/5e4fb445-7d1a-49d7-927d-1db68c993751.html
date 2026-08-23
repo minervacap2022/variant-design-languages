@@ -1,0 +1,499 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Parametric Geodesic Matrix Analysis</title>
+    <style vid="5">
+        :root {
+            --bg-color: #9aa1a6;
+            --grid-minor: #8b9297;
+            --grid-major: #7c8388;
+            --ui-bg: rgba(235, 240, 243, 0.85);
+            --ui-border: #5a6065;
+            --text-main: #111;
+            --text-muted: #4a5055;
+            --accent: #2e62a1;
+            --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, Menlo, monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            overflow: hidden;
+            font-family: var(--font-ui);
+            color: var(--text-main);
+            height: 100vh;
+            width: 100vw;
+            
+            background-image:
+                linear-gradient(var(--grid-minor) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px),
+                linear-gradient(var(--grid-major) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-major) 1px, transparent 1px);
+            background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+            background-position: -1px -1px, -1px -1px, -1px -1px, -1px -1px;
+        }
+
+        #webgl-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        
+        .top-menu {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 24px;
+            background-color: #e0e5e9;
+            border-bottom: 1px solid var(--ui-border);
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            padding: 0 8px;
+            font-size: 11px;
+        }
+
+        .menu-item {
+            padding: 2px 8px;
+            cursor: pointer;
+            color: var(--text-main);
+        }
+        .menu-item:hover {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        
+        .viewport-label {
+            position: absolute;
+            top: 32px;
+            left: 12px;
+            z-index: 5;
+            font-family: var(--font-ui);
+            font-size: 11px;
+            color: #222;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .viewport-label .arrow { font-size: 8px; color: #555; }
+
+        .axis-widget {
+            position: absolute;
+            bottom: 30px;
+            left: 20px;
+            z-index: 5;
+            width: 50px;
+            height: 50px;
+        }
+
+        
+        .panel {
+            position: absolute;
+            top: 32px;
+            right: 12px;
+            width: 280px;
+            background-color: var(--ui-bg);
+            border: 1px solid var(--ui-border);
+            z-index: 10;
+            backdrop-filter: blur(4px);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .panel-header {
+            background-color: #d0d6da;
+            padding: 4px 8px;
+            font-size: 11px;
+            font-weight: 600;
+            border-bottom: 1px solid var(--ui-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .panel-content {
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .section-title {
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px dotted #999;
+            padding-bottom: 2px;
+            margin-bottom: 4px;
+        }
+
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            line-height: 1.4;
+        }
+
+        .data-label {
+            color: var(--text-muted);
+        }
+
+        .data-value {
+            font-family: var(--font-mono);
+            color: var(--text-main);
+            text-align: right;
+        }
+
+        .formula {
+            font-family: var(--font-mono);
+            font-size: 9px;
+            color: #666;
+            margin-top: -2px;
+            display: block;
+        }
+
+        
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 12px;
+            width: 8px;
+            background: #444;
+            cursor: ew-resize;
+            margin-top: -5px;
+            border-radius: 1px;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 2px;
+            cursor: pointer;
+            background: #999;
+        }
+        input[type=range]:focus {
+            outline: none;
+        }
+
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+        .toggle-box {
+            width: 10px;
+            height: 10px;
+            border: 1px solid #444;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .toggle-box.active::after {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background-color: #444;
+        }
+
+        
+        .command-line {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 22px;
+            background-color: #e0e5e9;
+            border-top: 1px solid var(--ui-border);
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            padding: 0 8px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: #333;
+        }
+        .cmd-prompt { font-weight: bold; margin-right: 8px; }
+        .cmd-text { flex-grow: 1; }
+        .status-coords { border-left: 1px solid #ccc; padding-left: 8px; color: #666; }
+
+    </style>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" vid="6"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" vid="7"></script>
+</head>
+<body vid="8">
+
+    <div class="top-menu" vid="9">
+        <span class="menu-item" vid="10">File</span>
+        <span class="menu-item" vid="11">Edit</span>
+        <span class="menu-item" vid="12">View</span>
+        <span class="menu-item" vid="13">Curve</span>
+        <span class="menu-item" vid="14">Surface</span>
+        <span class="menu-item" vid="15">Mesh</span>
+        <span class="menu-item" vid="16">Dimension</span>
+        <span class="menu-item" vid="17">Transform</span>
+        <span class="menu-item" vid="18">Analyze</span>
+        <span class="menu-item" vid="19">Panels</span>
+    </div>
+
+    <div class="viewport-label" vid="20">Perspective <span class="arrow" vid="21">▼</span></div>
+
+    
+    <div id="webgl-container" vid="22"></div>
+
+    
+    <div class="panel" vid="23">
+        <div class="panel-header" vid="24">
+            <span vid="25">Object Properties</span>
+            <span style="cursor:pointer" vid="26">_</span>
+        </div>
+        <div class="panel-content" vid="27">
+            <div vid="28">
+                <div class="section-title" vid="29">Topology Structure</div>
+                <div class="data-row" vid="30">
+                    <span class="data-label" vid="31">Class</span>
+                    <span class="data-value" vid="32">Icosahedral (Class I)</span>
+                </div>
+                <div class="data-row" vid="33">
+                    <span class="data-label" vid="34">Radius</span>
+                    <span class="data-value" vid="35">100.00 units</span>
+                </div>
+            </div>
+
+            <div vid="36">
+                <div class="section-title" vid="37">Parametric Control</div>
+                <div class="control-group" vid="38">
+                    <div class="data-row" vid="39">
+                        <span class="data-label" vid="40">Frequency (v)</span>
+                        <span class="data-value" id="freq-val" vid="41">4</span>
+                    </div>
+                    <input type="range" id="freq-slider" min="1" max="12" step="1" value="4" vid="42">
+                </div>
+            </div>
+
+            <div vid="43">
+                <div class="section-title" vid="44">Geometry Matrix</div>
+                <div class="data-row" vid="45">
+                    <span class="data-label" vid="46">Vertices (V)</span>
+                    <span class="data-value" id="vert-val" vid="47">162</span>
+                </div>
+                <span class="formula" vid="48">V = 10v² + 2</span>
+                
+                <div class="data-row" style="margin-top:4px" vid="49">
+                    <span class="data-label" vid="50">Edges (E)</span>
+                    <span class="data-value" id="edge-val" vid="51">480</span>
+                </div>
+                <span class="formula" vid="52">E = 30v²</span>
+
+                <div class="data-row" style="margin-top:4px" vid="53">
+                    <span class="data-label" vid="54">Faces (F)</span>
+                    <span class="data-value" id="face-val" vid="55">320</span>
+                </div>
+                <span class="formula" vid="56">F = 20v²</span>
+                <span class="formula" style="margin-top:2px; color:#a33;" vid="57">Euler: V - E + F = 2</span>
+            </div>
+
+            <div vid="58">
+                <div class="section-title" vid="59">Display Mode</div>
+                <div class="toggle-row" id="toggle-auto" style="margin-bottom:4px;" vid="60">
+                    <div class="toggle-box active" id="box-auto" vid="61"></div>
+                    <span vid="62">Auto-Rotate Turntable</span>
+                </div>
+                <div class="toggle-row" id="toggle-wire" vid="63">
+                    <div class="toggle-box active" id="box-wire" vid="64"></div>
+                    <span vid="65">Show Isocurves</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="command-line" vid="66">
+        <span class="cmd-prompt" vid="67">Command:</span>
+        <span class="cmd-text" vid="68">_GenerateGeodesicTriMesh -Radius 100 -Frequency <span id="cmd-freq" vid="69">4</span></span>
+        <span class="status-coords" id="status-cords" vid="70">x: 0.00  y: 0.00  z: 0.00</span>
+    </div>
+
+    <script vid="71">
+        
+        const container = document.getElementById('webgl-container');
+        const scene = new THREE.Scene();
+        
+        
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 1, 1000);
+        camera.position.set(180, 150, 220);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        container.appendChild(renderer.domElement);
+
+        const controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.05;
+        controls.autoRotate = true;
+        controls.autoRotateSpeed = 0.5;
+
+        
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+        scene.add(ambientLight);
+
+        const dirLight = new THREE.DirectionalLight(0xffffff, 0.5);
+        dirLight.position.set(100, 200, 50);
+        scene.add(dirLight);
+        
+        const dirLight2 = new THREE.DirectionalLight(0xe0eaf5, 0.3);
+        dirLight2.position.set(-100, -50, -50);
+        scene.add(dirLight2);
+
+        
+        let domeGroup = new THREE.Group();
+        scene.add(domeGroup);
+        
+        const radius = 100;
+
+        
+        const matSolid = new THREE.MeshStandardMaterial({ 
+            color: 0xebf0f3, 
+            roughness: 0.7,
+            metalness: 0.1,
+            polygonOffset: true,
+            polygonOffsetFactor: 1, 
+            polygonOffsetUnits: 1,
+            flatShading: true 
+        });
+
+        const matWire = new THREE.LineBasicMaterial({ 
+            color: 0x1a1c1e, 
+            linewidth: 1, 
+            transparent: true,
+            opacity: 0.85
+        });
+
+        function buildGeodesic(frequency) {
+            
+            while(domeGroup.children.length > 0){ 
+                let child = domeGroup.children[0];
+                domeGroup.remove(child); 
+                if(child.geometry) child.geometry.dispose();
+            }
+
+            
+            
+            const geometry = new THREE.IcosahedronGeometry(radius, frequency);
+
+            
+            const solidMesh = new THREE.Mesh(geometry, matSolid);
+            domeGroup.add(solidMesh);
+
+            
+            
+            const edgesGeo = new THREE.EdgesGeometry(geometry);
+            const wireMesh = new THREE.LineSegments(edgesGeo, matWire);
+            
+            wireMesh.name = "wireframe";
+            domeGroup.add(wireMesh);
+
+            
+            const v = frequency;
+            const vertices = 10 * (v * v) + 2;
+            const edges = 30 * (v * v);
+            const faces = 20 * (v * v);
+
+            document.getElementById('vert-val').innerText = vertices.toLocaleString();
+            document.getElementById('edge-val').innerText = edges.toLocaleString();
+            document.getElementById('face-val').innerText = faces.toLocaleString();
+        }
+
+        
+        let currentFreq = 4;
+        buildGeodesic(currentFreq);
+
+        
+        
+        
+        const slider = document.getElementById('freq-slider');
+        const freqVal = document.getElementById('freq-val');
+        const cmdFreq = document.getElementById('cmd-freq');
+
+        slider.addEventListener('input', (e) => {
+            currentFreq = parseInt(e.target.value);
+            freqVal.innerText = currentFreq;
+            cmdFreq.innerText = currentFreq;
+            buildGeodesic(currentFreq);
+        });
+
+        
+        const toggleAuto = document.getElementById('toggle-auto');
+        const boxAuto = document.getElementById('box-auto');
+        toggleAuto.addEventListener('click', () => {
+            controls.autoRotate = !controls.autoRotate;
+            boxAuto.classList.toggle('active');
+        });
+
+        const toggleWire = document.getElementById('toggle-wire');
+        const boxWire = document.getElementById('box-wire');
+        toggleWire.addEventListener('click', () => {
+            const wire = domeGroup.getObjectByName("wireframe");
+            if(wire) {
+                wire.visible = !wire.visible;
+                boxWire.classList.toggle('active');
+            }
+        });
+
+        
+        window.addEventListener('resize', onWindowResize, false);
+        function onWindowResize() {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+
+        
+        const coordsDisplay = document.getElementById('status-cords');
+
+        
+        function animate() {
+            requestAnimationFrame(animate);
+            controls.update();
+            renderer.render(scene, camera);
+
+            
+            if(controls.autoRotate || controls.state !== -1) {
+                 coordsDisplay.innerText = `x: ${camera.position.x.toFixed(2)}  y: ${camera.position.y.toFixed(2)}  z: ${camera.position.z.toFixed(2)}`;
+            }
+        }
+        animate();
+
+    </script>
+
+</body></html>

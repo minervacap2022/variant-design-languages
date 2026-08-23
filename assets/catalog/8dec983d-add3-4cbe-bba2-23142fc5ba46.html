@@ -1,0 +1,880 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">Soul Binding - Emotional Grid</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&amp;family=Cinzel:wght@400;700&amp;display=swap" rel="stylesheet" vid="6">
+    <style vid="7">
+        :root {
+            --bg-color: #000000;
+            --cell-off: #050505;
+            --cell-on: #a0a0a0;
+            --glow-color: #888888;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--cell-on);
+            overflow: hidden;
+            touch-action: none;
+        }
+
+        #canvas-container {
+            background: radial-gradient(circle at center, transparent 0%, #000000 100%);
+        }
+
+        
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        
+        .font-gothic {
+            font-family: 'UnifrakturMaguntia', cursive;
+        }
+        
+        
+        .font-tech {
+            font-family: 'Cinzel', serif;
+        }
+
+        .nav-btn.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 0 15px var(--glow-color);
+        }
+
+        .nav-btn.active svg {
+            color: var(--glow-color);
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+    </style>
+
+  <style type="text/css">
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{border:0 solid #e5e7eb;box-sizing:border-box}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-tap-highlight-color:transparent}body{line-height:inherit;margin:0}hr{border-top-width:1px;color:inherit;height:0}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-size:1em;font-variation-settings:normal}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-collapse:collapse;border-color:inherit;text-indent:0}button,input,optgroup,select,textarea{color:inherit;font-family:inherit;font-feature-settings:inherit;font-size:100%;font-variation-settings:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{color:#9ca3af;opacity:1}input::placeholder,textarea::placeholder{color:#9ca3af;opacity:1}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{height:auto;max-width:100%}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.bottom-0{bottom:0}.bottom-28{bottom:7rem}.left-0{left:0}.z-0{z-index:0}.z-10{z-index:10}.z-20{z-index:20}.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mt-2{margin-top:.5rem}.block{display:block}.flex{display:flex}.hidden{display:none}.h-\[64px\]{height:64px}.h-full{height:100%}.w-full{width:100%}.min-w-\[70px\]{min-width:70px}.translate-y-0{--tw-translate-y:0px}.translate-y-0,.translate-y-2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-2{--tw-translate-y:0.5rem}.scale-90{--tw-scale-x:.9;--tw-scale-y:.9;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.resize{resize:both}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-3{gap:.75rem}.overflow-x-auto{overflow-x:auto}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-t{border-top-width:1px}.border-gray-900{--tw-border-opacity:1;border-color:rgb(17 24 39/var(--tw-border-opacity,1))}.border-transparent{border-color:transparent}.bg-black\/90{background-color:rgba(0,0,0,.9)}.px-4{padding-left:1rem;padding-right:1rem}.py-4{padding-bottom:1rem;padding-top:1rem}.pb-\[env\(safe-area-inset-bottom\)\]{padding-bottom:env(safe-area-inset-bottom)}.font-serif{font-family:ui-serif,Georgia,Cambria,Times New Roman,Times,serif}.text-\[10px\]{font-size:10px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.uppercase{text-transform:uppercase}.italic{font-style:italic}.tracking-\[0\.3em\]{letter-spacing:.3em}.tracking-\[0\.5em\]{letter-spacing:.5em}.tracking-wider{letter-spacing:.05em}.tracking-widest{letter-spacing:.1em}.text-gray-200{--tw-text-opacity:1;color:rgb(229 231 235/var(--tw-text-opacity,1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175/var(--tw-text-opacity,1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128/var(--tw-text-opacity,1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.opacity-0{opacity:0}.opacity-100{opacity:1}.opacity-80{opacity:.8}.drop-shadow-\[0_0_8px_rgba\(255\2c 255\2c 255\2c 0\.3\)\]{--tw-drop-shadow:drop-shadow(0 0 8px hsla(0,0%,100%,.3));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-duration:.15s;transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-colors{transition-duration:.15s;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-opacity{transition-duration:.15s;transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1)}.delay-100{transition-delay:.1s}.delay-300{transition-delay:.3s}.duration-1000{transition-duration:1s}.duration-300{transition-duration:.3s}.duration-700{transition-duration:.7s}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.group:hover .group-hover\:scale-100{--tw-scale-x:1;--tw-scale-y:1;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:text-gray-200{--tw-text-opacity:1;color:rgb(229 231 235/var(--tw-text-opacity,1))}.group:hover .group-hover\:text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}@media (min-width:768px){.md\:text-base{font-size:1rem;line-height:1.5rem}.md\:text-xl{font-size:1.25rem;line-height:1.75rem}}* {
+      -ms-overflow-style: none !important;
+      scrollbar-width: none !important;
+    }
+    
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+  </style></head>
+<body class="h-full w-full relative select-none" vid="8">
+
+    
+    <div id="canvas-container" class="absolute inset-0 z-0" vid="9">
+        <canvas id="gridCanvas" class="block w-full h-full" vid="10"></canvas>
+    </div>
+
+    
+    <div class="absolute bottom-28 left-0 w-full z-10 flex flex-col items-center justify-center pointer-events-none transition-all duration-700" id="text-overlay" vid="11">
+        <div id="poetic-text" class="font-serif italic text-sm md:text-base tracking-widest text-gray-400 mb-2 opacity-0 translate-y-2 transition-all duration-700 ease-out" vid="12">
+            Where... am I?
+        </div>
+        <div id="status-text" class="font-tech text-lg md:text-xl tracking-[0.3em] uppercase text-gray-200 drop-shadow-[0_0_8px_rgba(255,255,255,0.3)] opacity-0 translate-y-2 transition-all duration-700 delay-100 ease-out" vid="13">
+            Soul Binding Active
+        </div>
+        <div id="runes" class="text-xs tracking-[0.5em] text-gray-600 mt-2 font-gothic opacity-0 transition-opacity duration-1000 delay-300" vid="14">
+            ᛋᛟᚢᛚ ᛒᛁᚾᛞᛁᚾᚷ
+        </div>
+    </div>
+
+    
+    <nav class="absolute bottom-0 left-0 w-full z-20 bg-black/90 backdrop-blur-md border-t border-gray-900 pb-[env(safe-area-inset-bottom)]" vid="15">
+        <div class="flex items-center justify-between px-4 py-4 overflow-x-auto gap-3 no-scrollbar" id="nav-container" vid="16">
+            
+        </div>
+    </nav>
+
+    <script vid="17">
+        
+        const EMOTIONS = {
+            TIRED: {
+                id: 'tired',
+                label: 'Exhausted',
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c.875 1.333 3.375 3 7.5 3 4.125 0 6.625-1.667 7.5-3"/><path d="M6 9h12"/><path d="M9 16a3 3 0 1 1 6 0"/></svg>`,
+                color: '#a0a0a0',
+                glow: '#666666',
+                poetic: "Where... am I?",
+                status: "Soul Binding Active",
+                blinkSpeed: 0.005,
+                moveSpeed: 0.01,
+                jitter: 0,
+                behavior: 'lazy'
+            },
+            ALERT: {
+                id: 'alert',
+                label: 'Alert',
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>`,
+                color: '#fffacd', 
+                glow: '#ffec8b',
+                poetic: "Who's there?",
+                status: "Detection Active",
+                blinkSpeed: 0.02,
+                moveSpeed: 0.08,
+                jitter: 0.2,
+                behavior: 'darting'
+            },
+            ANXIOUS: {
+                id: 'anxious',
+                label: 'Anxious',
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M12 2v20"/><path d="m4.93 4.93 14.14 14.14"/><path d="m19.07 4.93-14.14 14.14"/></svg>`,
+                color: '#e6e6fa', 
+                glow: '#9370db',
+                poetic: "Something's wrong...",
+                status: "Threat Assessment",
+                blinkSpeed: 0.08,
+                moveSpeed: 0.04,
+                jitter: 1.5,
+                behavior: 'shaking'
+            },
+            ANGRY: {
+                id: 'angry',
+                label: 'Hostile',
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>`,
+                color: '#ff4444', 
+                glow: '#8b0000',
+                poetic: "You shouldn't be here.",
+                status: "Defense Protocol",
+                blinkSpeed: 0.002,
+                moveSpeed: 0.12,
+                jitter: 0.5,
+                behavior: 'aggressive'
+            },
+            SAD: {
+                id: 'sad',
+                label: 'Melancholy',
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>`,
+                color: '#87ceeb', 
+                glow: '#4682b4',
+                poetic: "Lost again...",
+                status: "Connection Severed",
+                blinkSpeed: 0.008,
+                moveSpeed: 0.005,
+                jitter: 0,
+                behavior: 'drifting'
+            },
+            HAPPY: {
+                id: 'happy',
+                label: 'Joyful',
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>`,
+                color: '#ffd700', 
+                glow: '#ffa500',
+                poetic: "Found you!",
+                status: "Engagement Active",
+                blinkSpeed: 0.015,
+                moveSpeed: 0.06,
+                jitter: 0,
+                behavior: 'bouncy'
+            },
+            LOVING: {
+                id: 'loving',
+                label: 'Loving',
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`,
+                color: '#ff69b4',
+                glow: '#ff1493',
+                poetic: "I see you...",
+                status: "Connection Established",
+                blinkSpeed: 0.01,
+                moveSpeed: 0.04,
+                jitter: 0,
+                behavior: 'gentle'
+            },
+            SLEEPING: {
+                id: 'sleeping',
+                label: 'Sleeping',
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`,
+                color: '#696969',
+                glow: '#2f4f4f',
+                poetic: "Zzz...",
+                status: "Dormant Mode",
+                blinkSpeed: 0.001,
+                moveSpeed: 0.001,
+                jitter: 0,
+                behavior: 'sleeping'
+            },
+            RELAXING: {
+                id: 'relaxing',
+                label: 'Relaxed',
+                icon: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>`,
+                color: '#98fb98',
+                glow: '#00fa9a',
+                poetic: "All is calm...",
+                status: "Equilibrium Achieved",
+                blinkSpeed: 0.006,
+                moveSpeed: 0.02,
+                jitter: 0,
+                behavior: 'floating'
+            }
+        };
+
+        let currentEmotion = EMOTIONS.TIRED;
+        
+        
+        const canvas = document.getElementById('gridCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        const CELL_SIZE = 8;
+        const GAP = 2;
+        
+        let cols, rows;
+        let cells = [];
+        let particles = []; 
+        let time = 0;
+
+        
+        const entity = {
+            x: 0,
+            y: 0,
+            targetX: 0,
+            targetY: 0,
+            vx: 0,
+            vy: 0,
+            blinkState: 0, 
+            blinkTimer: 0,
+            nextBlinkTime: 100,
+            opacity: 0,
+            floatOffset: 0,
+            emotionTimer: 0,
+            phaseIndex: 0,
+            restTimer: 0
+        };
+
+        class Cell {
+            constructor(c, r) {
+                this.c = c;
+                this.r = r;
+                this.x = c * (CELL_SIZE + GAP);
+                this.y = r * (CELL_SIZE + GAP);
+                this.intensity = 0;
+                this.targetIntensity = 0;
+            }
+
+            update() {
+                
+                this.intensity += (this.targetIntensity - this.intensity) * 0.15;
+                
+                this.targetIntensity *= 0.9;
+            }
+
+            draw(ctx) {
+                if (this.intensity < 0.02) return;
+
+                const v = Math.min(this.intensity, 1);
+                
+                
+                const hex = currentEmotion.color;
+                const r = parseInt(hex.slice(1, 3), 16);
+                const g = parseInt(hex.slice(3, 5), 16);
+                const b = parseInt(hex.slice(5, 7), 16);
+                
+                
+                ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${v})`;
+                
+                
+                if (v > 0.6) {
+                    ctx.shadowBlur = 12 * v;
+                    ctx.shadowColor = currentEmotion.glow;
+                } else {
+                    ctx.shadowBlur = 0;
+                }
+                
+                ctx.fillRect(Math.floor(this.x), Math.floor(this.y), CELL_SIZE, CELL_SIZE);
+                ctx.shadowBlur = 0; 
+            }
+        }
+
+        class Particle {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.life = 1.0;
+                this.speed = 0.1 + Math.random() * 0.2;
+            }
+            update() {
+                this.y += this.speed;
+                this.life -= 0.01;
+            }
+        }
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            cols = Math.ceil(canvas.width / (CELL_SIZE + GAP));
+            rows = Math.ceil(canvas.height / (CELL_SIZE + GAP));
+            
+            initGrid();
+            
+            
+            entity.x = cols / 2;
+            entity.y = rows / 2;
+            entity.targetX = cols / 2;
+            entity.targetY = rows / 2;
+        }
+
+        function initGrid() {
+            cells = [];
+            for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                    cells.push(new Cell(c, r));
+                }
+            }
+        }
+
+        function getCell(c, r) {
+            c = Math.floor(c);
+            r = Math.floor(r);
+            if (c < 0 || c >= cols || r < 0 || r >= rows) return null;
+            return cells[r * cols + c];
+        }
+
+        
+        function getEyePixels(state) {
+            const shape = [];
+            const isOpen = entity.blinkState === 0;
+
+            if (!isOpen) {
+                
+                return [
+                    {x:-1, y:0}, {x:0, y:0}, {x:1, y:0}
+                ];
+            }
+
+            switch(currentEmotion.id) {
+                case 'tired':
+                    
+                    shape.push(
+                        {x:-1, y:0}, {x:0, y:0}, {x:1, y:0},
+                        {x:-2, y:1}, {x:-1, y:1}, {x:0, y:1}, {x:1, y:1}, {x:2, y:1},
+                        {x:-1, y:2}, {x:0, y:2}, {x:1, y:2}
+                    );
+                    break;
+                
+                case 'alert':
+                    
+                    shape.push(
+                        {x:-1, y:-1}, {x:0, y:-1}, {x:1, y:-1},
+                        {x:-1, y:0},               {x:1, y:0},
+                        {x:-1, y:1},  {x:0, y:1},  {x:1, y:1},
+                        {x:0, y:0} 
+                    );
+                    break;
+
+                case 'anxious':
+                    
+                    shape.push(
+                        {x:0, y:0}, {x:1, y:0},
+                        {x:0, y:1}, {x:1, y:1}
+                    );
+                    break;
+
+                case 'angry':
+                    
+                    shape.push(
+                        {x:-1, y:-1}, {x:0, y:0}, {x:1, y:0},
+                        {x:0, y:1}, {x:1, y:1},
+                        {x:1, y:2}
+                    );
+                    break;
+
+                case 'sad':
+                    
+                    shape.push(
+                        {x:-2, y:1}, {x:-1, y:0}, {x:0, y:0}, {x:1, y:0}, {x:2, y:1},
+                        {x:-1, y:1}, {x:0, y:1}, {x:1, y:1},
+                        {x:0, y:2}
+                    );
+                    break;
+
+                case 'happy':
+                    
+                    shape.push(
+                        {x:-1, y:1}, {x:0, y:0}, {x:1, y:1},
+                        {x:-2, y:2}, {x:2, y:2}
+                    );
+                    break;
+
+                case 'loving':
+                    
+                    shape.push(
+                        {x:-1, y:-1}, {x:1, y:-1},
+                        {x:-2, y:0}, {x:0, y:0}, {x:2, y:0},
+                        {x:-2, y:1}, {x:-1, y:1}, {x:0, y:1}, {x:1, y:1}, {x:2, y:1},
+                        {x:-1, y:2}, {x:0, y:2}, {x:1, y:2},
+                        {x:0, y:3}
+                    );
+                    break;
+
+                case 'sleeping':
+                    
+                    shape.push(
+                        {x:-1, y:0}, {x:0, y:0}, {x:1, y:0}
+                    );
+                    break;
+
+                case 'relaxing':
+                    
+                    shape.push(
+                        {x:-2, y:0}, {x:-1, y:-1}, {x:0, y:-1}, {x:1, y:-1}, {x:2, y:0},
+                        {x:-1, y:0}, {x:0, y:0}, {x:1, y:0},
+                        {x:-1, y:1}, {x:0, y:1}, {x:1, y:1}
+                    );
+                    break;
+            }
+            return shape;
+        }
+
+        
+        function updateEntity() {
+            time++;
+            entity.emotionTimer++;
+            
+            
+            if (entity.opacity < 1) entity.opacity += 0.01;
+
+            
+            performEmotionalBehavior();
+
+            
+            let jx = (Math.random() - 0.5) * currentEmotion.jitter;
+            let jy = (Math.random() - 0.5) * currentEmotion.jitter;
+
+            
+            entity.blinkTimer++;
+            if (entity.blinkTimer > entity.nextBlinkTime) {
+                entity.blinkState = 1; 
+                if (entity.blinkTimer > entity.nextBlinkTime + 10) { 
+                    entity.blinkState = 0; 
+                    entity.blinkTimer = 0;
+                    
+                    if (currentEmotion.id === 'anxious') {
+                        entity.nextBlinkTime = 20 + Math.random() * 30;
+                    } else if (currentEmotion.id === 'alert') {
+                        entity.nextBlinkTime = 60 + Math.random() * 100;
+                    } else {
+                        entity.nextBlinkTime = 150 + Math.random() * 200;
+                    }
+                }
+            }
+
+            
+            if (currentEmotion.id === 'sad' && Math.random() < 0.02) {
+                
+                particles.push(new Particle(entity.x - 3, entity.y + 3));
+                particles.push(new Particle(entity.x + 3, entity.y + 3));
+            }
+
+            
+            
+            drawEye(entity.x - 4 + jx, entity.y + entity.floatOffset + jy, false);
+            
+            drawEye(entity.x + 4 + jx, entity.y + entity.floatOffset + jy, true); 
+
+            
+            for (let i = particles.length - 1; i >= 0; i--) {
+                let p = particles[i];
+                p.update();
+                let c = getCell(p.x, p.y);
+                if (c) c.targetIntensity = p.life * 0.8;
+                if (p.life <= 0) particles.splice(i, 1);
+            }
+        }
+
+        function drawEye(cx, cy, isRight) {
+            const pixels = getEyePixels(currentEmotion.id);
+            
+            pixels.forEach(p => {
+                
+                let px = p.x;
+                if (isRight && currentEmotion.id === 'angry') {
+                   if (px !== 0) px = -px; 
+                }
+                if (isRight && currentEmotion.id === 'sad') {
+                   if (px !== 0) px = -px;
+                }
+
+                const cell = getCell(cx + px, cy + p.y);
+                if (cell) {
+                    cell.targetIntensity = 0.8 * entity.opacity;
+                    
+                    addGlow(cx + px, cy + p.y, 0.2);
+                }
+            });
+        }
+
+        function addGlow(cx, cy, strength) {
+            const neighbors = [
+                {x:0, y:-1}, {x:0, y:1}, {x:-1, y:0}, {x:1, y:0}
+            ];
+            neighbors.forEach(n => {
+                const c = getCell(cx + n.x, cy + n.y);
+                if (c && c.targetIntensity < strength) {
+                    c.targetIntensity = strength * entity.opacity;
+                }
+            });
+        }
+
+        function animate() {
+            
+            
+            
+            ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--bg-color');
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            updateEntity();
+            
+            cells.forEach(cell => {
+                cell.update();
+                cell.draw(ctx);
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        
+        function setupUI() {
+            const nav = document.getElementById('nav-container');
+            
+            Object.values(EMOTIONS).forEach(emo => {
+                const btn = document.createElement('button');
+                btn.className = `nav-btn flex flex-col items-center justify-center min-w-[70px] h-[64px] rounded-xl border border-transparent transition-all duration-300 group`;
+                btn.innerHTML = `
+                    <div class="text-gray-500 group-hover:text-gray-200 transition-colors mb-1 scale-90 group-hover:scale-100 duration-300">
+                        ${emo.icon}
+                    </div>
+                    <span class="text-[10px] uppercase tracking-wider text-gray-500 group-hover:text-white font-tech">${emo.label}</span>
+                `;
+                btn.onclick = () => setEmotion(emo.id);
+                btn.dataset.id = emo.id;
+                nav.appendChild(btn);
+            });
+
+            
+            setEmotion('tired');
+        }
+
+        function setEmotion(id) {
+            const key = Object.keys(EMOTIONS).find(k => EMOTIONS[k].id === id);
+            if (!key) return;
+            
+            currentEmotion = EMOTIONS[key];
+            
+            
+            document.documentElement.style.setProperty('--glow-color', currentEmotion.glow);
+
+            
+            const pText = document.getElementById('poetic-text');
+            const sText = document.getElementById('status-text');
+            
+            
+            pText.classList.remove('opacity-80', 'translate-y-0');
+            pText.classList.add('opacity-0', 'translate-y-2');
+            sText.classList.remove('opacity-100', 'translate-y-0');
+            sText.classList.add('opacity-0', 'translate-y-2');
+
+            setTimeout(() => {
+                pText.innerText = currentEmotion.poetic;
+                sText.innerText = currentEmotion.status;
+                
+                
+                pText.classList.remove('opacity-0', 'translate-y-2');
+                pText.classList.add('opacity-80', 'translate-y-0');
+                sText.classList.remove('opacity-0', 'translate-y-2');
+                sText.classList.add('opacity-100', 'translate-y-0');
+            }, 350);
+
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.id === id) {
+                    btn.classList.add('active');
+                    btn.querySelector('div').classList.add('text-white');
+                    btn.querySelector('div').classList.remove('text-gray-500');
+                } else {
+                    btn.classList.remove('active');
+                    btn.querySelector('div').classList.remove('text-white');
+                    btn.querySelector('div').classList.add('text-gray-500');
+                }
+            });
+
+            
+            particles = [];
+        }
+
+        
+        function performEmotionalBehavior() {
+            const centerX = cols / 2;
+            const centerY = rows / 2;
+
+            switch(currentEmotion.id) {
+                case 'tired':
+                    
+                    if (entity.restTimer > 0) {
+                        entity.restTimer--;
+                        entity.floatOffset = Math.sin(time * 0.02) * 0.3;
+                    } else {
+                        if (entity.emotionTimer % 600 === 0) {
+                            
+                            const angle = Math.random() * Math.PI * 2;
+                            const dist = 3 + Math.random() * 4;
+                            entity.targetX = centerX + Math.cos(angle) * dist;
+                            entity.targetY = centerY + Math.sin(angle) * dist;
+                            entity.restTimer = 400 + Math.random() * 200;
+                        }
+                        entity.x += (entity.targetX - entity.x) * 0.003;
+                        entity.y += (entity.targetY - entity.y) * 0.003;
+                        entity.floatOffset = Math.sin(time * 0.03) * 0.5;
+                    }
+                    break;
+
+                case 'alert':
+                    
+                    const alertPhases = [
+                        {x: centerX - 8, y: centerY - 6, duration: 25},
+                        {x: centerX + 8, y: centerY - 6, duration: 25},
+                        {x: centerX + 8, y: centerY + 6, duration: 25},
+                        {x: centerX - 8, y: centerY + 6, duration: 25},
+                        {x: centerX, y: centerY - 10, duration: 30},
+                        {x: centerX + 10, y: centerY, duration: 30},
+                        {x: centerX, y: centerY + 10, duration: 30},
+                        {x: centerX - 10, y: centerY, duration: 30},
+                        {x: centerX, y: centerY, duration: 60}
+                    ];
+
+                    if (entity.emotionTimer % 5 === 0) {
+                        const phase = alertPhases[entity.phaseIndex % alertPhases.length];
+                        const phaseDuration = phase.duration;
+                        const localTimer = entity.emotionTimer % (alertPhases.reduce((sum, p) => sum + p.duration, 0));
+                        
+                        let accumulatedDuration = 0;
+                        for (let i = 0; i < alertPhases.length; i++) {
+                            accumulatedDuration += alertPhases[i].duration;
+                            if (localTimer < accumulatedDuration) {
+                                entity.targetX = alertPhases[i].x;
+                                entity.targetY = alertPhases[i].y;
+                                break;
+                            }
+                        }
+                    }
+                    entity.x += (entity.targetX - entity.x) * 0.15;
+                    entity.y += (entity.targetY - entity.y) * 0.15;
+                    break;
+
+                case 'anxious':
+                    
+                    const trembleFreq = 0.8;
+                    const tremorX = Math.sin(time * trembleFreq) * 2.5 + Math.sin(time * trembleFreq * 3.7) * 1.2;
+                    const tremorY = Math.cos(time * trembleFreq * 1.3) * 2.5 + Math.cos(time * trembleFreq * 2.9) * 1.2;
+                    
+                    if (entity.emotionTimer % 120 === 0) {
+                        
+                        const panicDist = 12 + Math.random() * 8;
+                        const panicAngle = Math.random() * Math.PI * 2;
+                        entity.targetX = centerX + Math.cos(panicAngle) * panicDist;
+                        entity.targetY = centerY + Math.sin(panicAngle) * panicDist;
+                    }
+                    
+                    entity.x += (entity.targetX - entity.x) * 0.08;
+                    entity.y += (entity.targetY - entity.y) * 0.08;
+                    entity.x += tremorX * 0.1;
+                    entity.y += tremorY * 0.1;
+                    
+                    
+                    if (Math.random() < 0.03) {
+                        entity.x += (Math.random() - 0.5) * 4;
+                        entity.y += (Math.random() - 0.5) * 4;
+                    }
+                    break;
+
+                case 'angry':
+                    
+                    const huntPhases = [
+                        {x: centerX - 15, y: centerY, duration: 40, intensity: 1},
+                        {x: centerX - 10, y: centerY - 8, duration: 30, intensity: 1.2},
+                        {x: centerX, y: centerY - 12, duration: 35, intensity: 1.5},
+                        {x: centerX + 10, y: centerY - 8, duration: 30, intensity: 1.2},
+                        {x: centerX + 15, y: centerY, duration: 40, intensity: 1},
+                        {x: centerX + 10, y: centerY + 8, duration: 30, intensity: 1.2},
+                        {x: centerX, y: centerY + 12, duration: 35, intensity: 1.5},
+                        {x: centerX - 10, y: centerY + 8, duration: 30, intensity: 1.2},
+                        {x: centerX, y: centerY, duration: 20, intensity: 2},
+                        {x: centerX + 18, y: centerY + 18, duration: 15, intensity: 2.5},
+                        {x: centerX - 18, y: centerY - 18, duration: 15, intensity: 2.5},
+                        {x: centerX, y: centerY, duration: 30, intensity: 1}
+                    ];
+
+                    const totalHuntDuration = huntPhases.reduce((sum, p) => sum + p.duration, 0);
+                    const huntLocalTimer = entity.emotionTimer % totalHuntDuration;
+                    
+                    let accHuntDuration = 0;
+                    for (let i = 0; i < huntPhases.length; i++) {
+                        accHuntDuration += huntPhases[i].duration;
+                        if (huntLocalTimer < accHuntDuration) {
+                            entity.targetX = huntPhases[i].x;
+                            entity.targetY = huntPhases[i].y;
+                            const momentum = huntPhases[i].intensity;
+                            entity.vx += (entity.targetX - entity.x) * 0.008 * momentum;
+                            entity.vy += (entity.targetY - entity.y) * 0.008 * momentum;
+                            break;
+                        }
+                    }
+                    
+                    entity.vx *= 0.88;
+                    entity.vy *= 0.88;
+                    entity.x += entity.vx;
+                    entity.y += entity.vy;
+                    break;
+
+                case 'sad':
+                    
+                    const driftSpeed = 0.015;
+                    const driftScale = 0.4;
+                    
+                    entity.targetX = centerX + Math.sin(time * driftSpeed) * 8;
+                    entity.targetY = centerY + Math.cos(time * driftSpeed * 0.7) * 6 + 3;
+                    
+                    entity.x += (entity.targetX - entity.x) * 0.004;
+                    entity.y += (entity.targetY - entity.y) * 0.004;
+                    
+                    
+                    entity.floatOffset = Math.sin(time * 0.03) * 0.8 + Math.cos(time * 0.047) * 0.4;
+                    
+                    
+                    if (entity.emotionTimer % 180 === 0) {
+                        entity.y -= 2;
+                    }
+                    break;
+
+                case 'happy':
+                    
+                    const bouncePhases = [
+                        {pattern: 'figure8', duration: 200},
+                        {pattern: 'hop', duration: 100},
+                        {pattern: 'circle', duration: 150},
+                        {pattern: 'zigzag', duration: 120}
+                    ];
+
+                    const totalBounceDuration = bouncePhases.reduce((sum, p) => sum + p.duration, 0);
+                    const bounceLocalTimer = entity.emotionTimer % totalBounceDuration;
+                    
+                    let accBounceDuration = 0;
+                    let currentPattern = 'figure8';
+                    for (let i = 0; i < bouncePhases.length; i++) {
+                        accBounceDuration += bouncePhases[i].duration;
+                        if (bounceLocalTimer < accBounceDuration) {
+                            currentPattern = bouncePhases[i].pattern;
+                            break;
+                        }
+                    }
+
+                    switch(currentPattern) {
+                        case 'figure8':
+                            entity.targetX = centerX + Math.sin(time * 0.05) * 12;
+                            entity.targetY = centerY + Math.sin(time * 0.1) * 8;
+                            break;
+                        case 'hop':
+                            const hopPhase = (time % 60) / 60;
+                            entity.targetX = centerX;
+                            entity.targetY = centerY - Math.abs(Math.sin(hopPhase * Math.PI)) * 10;
+                            break;
+                        case 'circle':
+                            const circleAngle = time * 0.08;
+                            entity.targetX = centerX + Math.cos(circleAngle) * 10;
+                            entity.targetY = centerY + Math.sin(circleAngle) * 10;
+                            break;
+                        case 'zigzag':
+                            entity.targetX = centerX + Math.sin(time * 0.15) * 14;
+                            entity.targetY = centerY + (time % 40 < 20 ? -6 : 6);
+                            break;
+                    }
+                    
+                    entity.x += (entity.targetX - entity.x) * 0.12;
+                    entity.y += (entity.targetY - entity.y) * 0.12;
+                    entity.floatOffset = Math.sin(time * 0.2) * 1.5;
+                    break;
+
+                case 'loving':
+                    
+                    const heartBeatPhase = Math.sin(time * 0.08) * 0.5 + 0.5;
+                    const heartRadius = 8 + heartBeatPhase * 3;
+                    const heartAngle = time * 0.03;
+                    
+                    entity.targetX = centerX + Math.cos(heartAngle) * heartRadius * 0.7;
+                    entity.targetY = centerY + Math.sin(heartAngle) * heartRadius - 2;
+                    
+                    entity.x += (entity.targetX - entity.x) * 0.06;
+                    entity.y += (entity.targetY - entity.y) * 0.06;
+                    
+                    entity.floatOffset = Math.sin(time * 0.08) * 1.2;
+                    
+                    
+                    if (Math.random() < 0.015) {
+                        const sparkleX = entity.x + (Math.random() - 0.5) * 6;
+                        const sparkleY = entity.y + (Math.random() - 0.5) * 6;
+                        particles.push(new Particle(sparkleX, sparkleY));
+                    }
+                    break;
+
+                case 'sleeping':
+                    
+                    const sleepBreathe = Math.sin(time * 0.02) * 0.4;
+                    entity.targetX = centerX;
+                    entity.targetY = centerY + 4;
+                    
+                    entity.x += (entity.targetX - entity.x) * 0.001;
+                    entity.y += (entity.targetY - entity.y) * 0.001;
+                    
+                    entity.floatOffset = sleepBreathe;
+                    
+                    
+                    if (entity.emotionTimer % 600 === 0) {
+                        entity.blinkState = 1;
+                        entity.blinkTimer = 0;
+                    }
+                    break;
+
+                case 'relaxing':
+                    
+                    const floatX = Math.sin(time * 0.025) * 10;
+                    const floatY = Math.cos(time * 0.018) * 7;
+                    
+                    entity.targetX = centerX + floatX;
+                    entity.targetY = centerY + floatY;
+                    
+                    entity.x += (entity.targetX - entity.x) * 0.02;
+                    entity.y += (entity.targetY - entity.y) * 0.02;
+                    
+                    entity.floatOffset = Math.sin(time * 0.04) * 0.6 + Math.cos(time * 0.031) * 0.4;
+                    break;
+            }
+        }
+
+        
+        window.addEventListener('resize', resize);
+        setupUI();
+        resize();
+        
+        
+        setTimeout(() => {
+             document.getElementById('text-overlay').querySelectorAll('div').forEach(el => {
+                 el.classList.remove('opacity-0', 'translate-y-2');
+                 el.classList.add('opacity-100', 'translate-y-0');
+                 if(el.id === 'poetic-text') el.classList.add('opacity-80');
+             });
+        }, 500);
+
+        animate();
+
+    </script>
+
+</body></html>

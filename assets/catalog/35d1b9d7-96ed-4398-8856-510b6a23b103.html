@@ -1,0 +1,460 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">Choose Your World</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet" vid="7">
+    
+    
+
+    <style vid="8">
+        :root {
+            --bg-dark: #070809;
+            --bg-darker: #030304;
+            
+            --beam-core: rgba(33, 91, 105, 0.4);
+            --beam-edge: rgba(14, 35, 42, 0);
+            
+            --card-bg-top: #242629;
+            --card-bg-bottom: #16181A;
+            --card-rim: rgba(255, 255, 255, 0.08);
+            --card-rim-active: rgba(150, 220, 230, 0.3);
+            
+            --text-primary: #EAECEF;
+            --text-secondary: #8B9098;
+            --text-tertiary: #5A5E66;
+            
+            --icon-stroke: #A0A5B0;
+            --icon-stroke-active: #D1E5E0;
+            
+            --radius-pill: 20px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body, html {
+            height: 100%;
+            width: 100%;
+            background-color: var(--bg-darker);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-primary);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        
+        .atmosphere {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: radial-gradient(circle at 50% 0%, var(--bg-dark) 0%, var(--bg-darker) 100%);
+            display: flex;
+            justify-content: center;
+        }
+
+        .light-beam {
+            position: absolute;
+            top: -10%;
+            width: 200px;
+            height: 80%;
+            background: linear-gradient(
+                to bottom,
+                var(--beam-core) 0%,
+                var(--beam-edge) 100%
+            );
+            filter: blur(40px);
+            opacity: 0.8;
+            mask-image: linear-gradient(to right, transparent, black 40%, black 60%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 40%, black 60%, transparent);
+            animation: pulse-beam 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse-beam {
+            0% { opacity: 0.6; width: 180px; }
+            100% { opacity: 0.9; width: 220px; }
+        }
+
+        canvas#dust {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        
+        main {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            padding: 48px 24px 80px;
+            max-width: 500px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: auto;
+            margin-top: 10vh;
+        }
+
+        h1 {
+            font-size: 22px;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+            text-shadow: 0 4px 24px rgba(255,255,255,0.1);
+            line-height: 1.3;
+        }
+
+        p.subtitle {
+            margin-top: 12px;
+            font-size: 13px;
+            font-weight: 400;
+            color: var(--text-tertiary);
+            letter-spacing: 0.01em;
+        }
+
+        
+        .path-selector {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            margin-top: auto;
+            position: relative;
+        }
+
+        
+        .path-selector::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 150%;
+            background: radial-gradient(ellipse at center, rgba(33, 91, 105, 0.1) 0%, transparent 60%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .card {
+            position: relative;
+            background: linear-gradient(180deg, var(--card-bg-top) 0%, var(--card-bg-bottom) 100%);
+            border-radius: var(--radius-pill);
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            cursor: pointer;
+            box-shadow: 
+                inset 0 1px 1px var(--card-rim),
+                inset 0 0 0 1px rgba(255,255,255,0.03),
+                0 12px 32px rgba(0,0,0,0.6);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow: hidden;
+            opacity: 0.6;
+            transform: scale(0.98);
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            border-radius: var(--radius-pill);
+            box-shadow: inset 0 0 0 1px transparent;
+            transition: box-shadow 0.4s ease;
+            pointer-events: none;
+        }
+
+        .card.active {
+            opacity: 1;
+            transform: scale(1);
+            background: linear-gradient(180deg, #2A2D32 0%, #1A1D20 100%);
+            box-shadow: 
+                inset 0 1px 1px rgba(255,255,255,0.15),
+                inset 0 0 0 1px rgba(255,255,255,0.05),
+                0 20px 40px rgba(0,0,0,0.8),
+                0 0 40px rgba(33, 91, 105, 0.2); 
+        }
+
+        .card.active::after {
+            box-shadow: inset 0 1px 0 var(--card-rim-active);
+        }
+
+        .icon-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.03);
+            box-shadow: inset 0 1px 1px rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .card.active .icon-container {
+            background: rgba(33, 91, 105, 0.15);
+            box-shadow: inset 0 1px 2px rgba(150, 220, 230, 0.2);
+        }
+
+        .icon {
+            width: 16px;
+            height: 16px;
+            stroke: var(--icon-stroke);
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+            transition: stroke 0.3s ease;
+        }
+
+        .card.active .icon {
+            stroke: var(--icon-stroke-active);
+            filter: drop-shadow(0 0 4px rgba(209, 229, 224, 0.4));
+        }
+
+        .content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .title {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+            transition: color 0.3s ease;
+        }
+
+        .desc {
+            font-size: 12px;
+            font-weight: 400;
+            color: var(--text-secondary);
+            line-height: 1.4;
+            transition: color 0.3s ease;
+        }
+
+        .card.active .title {
+            color: #ffffff;
+        }
+
+        .card.active .desc {
+            color: #A0A5B0;
+        }
+
+        .action-indicator {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .card.active .action-indicator {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .action-indicator svg {
+            width: 14px;
+            height: 14px;
+            stroke: var(--text-secondary);
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+        }
+
+        
+        .system-bar {
+            position: absolute;
+            bottom: 32px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            opacity: 0.4;
+            font-size: 10px;
+            font-family: 'Inter', monospace;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+        }
+
+        .sys-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: #215B69;
+        }
+
+    </style>
+</head>
+<body vid="9">
+
+    <div class="atmosphere" vid="10">
+        <div class="light-beam" vid="11"></div>
+        <canvas id="dust" vid="12"></canvas>
+    </div>
+
+    <main vid="13">
+        <header vid="14">
+            <h1 vid="15">What kind of world<br vid="16">do you want to live in?</h1>
+            <p class="subtitle" vid="17">Select your primary reality anchor</p>
+        </header>
+
+        <div class="path-selector" vid="18">
+            
+            <div class="card" onclick="selectCard(this)" vid="19">
+                <div class="icon-container" vid="20">
+                    <svg class="icon" viewBox="0 0 24 24" vid="21">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" vid="22"></path>
+                    </svg>
+                </div>
+                <div class="content" vid="23">
+                    <div class="title" vid="24">The Digital Frontier</div>
+                    <div class="desc" vid="25">Constructs, networks, and infinite data.</div>
+                </div>
+                <div class="action-indicator" vid="26">
+                    <svg viewBox="0 0 24 24" vid="27"><polyline points="9 18 15 12 9 6" vid="28"></polyline></svg>
+                </div>
+            </div>
+
+            <div class="card active" onclick="selectCard(this)" vid="29">
+                <div class="icon-container" vid="30">
+                    <svg class="icon" viewBox="0 0 24 24" vid="31">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" vid="32"></path>
+                    </svg>
+                </div>
+                <div class="content" vid="33">
+                    <div class="title" vid="34">Stars &amp; Fame</div>
+                    <div class="desc" vid="35">A life illuminated by the spotlight.</div>
+                </div>
+                <div class="action-indicator" vid="36">
+                    <svg viewBox="0 0 24 24" vid="37"><polyline points="9 18 15 12 9 6" vid="38"></polyline></svg>
+                </div>
+            </div>
+
+            <div class="card" onclick="selectCard(this)" vid="39">
+                <div class="icon-container" vid="40">
+                    <svg class="icon" viewBox="0 0 24 24" vid="41">
+                        <circle cx="12" cy="12" r="10" vid="42"></circle>
+                        <path d="M8 14s1.5 2 4 2 4-2 4-2" vid="43"></path>
+                        <line x1="9" y1="9" x2="9.01" y2="9" vid="44"></line>
+                        <line x1="15" y1="9" x2="15.01" y2="9" vid="45"></line>
+                    </svg>
+                </div>
+                <div class="content" vid="46">
+                    <div class="title" vid="47">Your Favorite Fandoms</div>
+                    <div class="desc" vid="48">Immerse in the worlds you already love.</div>
+                </div>
+                <div class="action-indicator" vid="49">
+                    <svg viewBox="0 0 24 24" vid="50"><polyline points="9 18 15 12 9 6" vid="51"></polyline></svg>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="system-bar" vid="52">
+            <div class="sys-item" vid="53"><div class="dot" vid="54"></div> SEQ-739</div>
+            <div class="sys-item" vid="55">UPLINK ESTABLISHED</div>
+        </div>
+    </main>
+
+    <script vid="56">
+        
+        function selectCard(element) {
+            document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        
+        const canvas = document.getElementById('dust');
+        const ctx = canvas.getContext('2d');
+        
+        let width, height;
+        let particles = [];
+
+        function init() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            particles = [];
+            
+            
+            const particleCount = window.innerWidth < 600 ? 60 : 120;
+            
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: (width / 2) + (Math.random() - 0.5) * 250, 
+                    y: Math.random() * height,
+                    size: Math.random() * 1.5 + 0.2,
+                    speedY: (Math.random() * 0.3) + 0.1,
+                    opacity: Math.random() * 0.5,
+                    pulseSpeed: (Math.random() * 0.02) + 0.005,
+                    pulseVal: Math.random() * Math.PI * 2
+                });
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            
+            particles.forEach(p => {
+                p.y -= p.speedY;
+                p.pulseVal += p.pulseSpeed;
+                
+                
+                let currentOpacity = p.opacity + (Math.sin(p.pulseVal) * 0.2);
+                if(currentOpacity < 0) currentOpacity = 0;
+
+                
+                if (p.y < 0) {
+                    p.y = height;
+                    p.x = (width / 2) + (Math.random() - 0.5) * 250;
+                }
+
+                ctx.fillStyle = `rgba(209, 229, 224, ${currentOpacity})`;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', init);
+        init();
+        animate();
+    </script>
+
+</body></html>

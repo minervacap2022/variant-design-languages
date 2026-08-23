@@ -1,0 +1,1177 @@
+<html lang="zh" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">十二生肖 · 归一</title>
+    
+    <style vid="6">
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;700&display=swap');
+
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background-color: #F8F5F0;
+            overflow: hidden;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+        }
+
+        .felt-ball {
+            box-shadow: inset -5px -5px 15px rgba(0,0,0,0.15), 
+                        inset 5px 5px 15px rgba(255,255,255,0.4), 
+                        2px 4px 10px rgba(0,0,0,0.1);
+        }
+
+        
+        .zen-track {
+            border: 1px solid rgba(156, 163, 175, 0.15);
+            box-shadow: inset 0 0 40px rgba(255,255,255,0.5);
+        }
+    </style>
+
+  <style type="text/css">
+*, ::before, ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}
+
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}/*
+! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com
+*//*
+1. Prevent padding and border from affecting element width. (https://github.com/mozdevs/cssremedy/issues/4)
+2. Allow adding a border to an element by just adding a border-width. (https://github.com/tailwindcss/tailwindcss/pull/116)
+*/
+
+*,
+::before,
+::after {
+  box-sizing: border-box; /* 1 */
+  border-width: 0; /* 2 */
+  border-style: solid; /* 2 */
+  border-color: #e5e7eb; /* 2 */
+}
+
+::before,
+::after {
+  --tw-content: '';
+}
+
+/*
+1. Use a consistent sensible line-height in all browsers.
+2. Prevent adjustments of font size after orientation changes in iOS.
+3. Use a more readable tab size.
+4. Use the user's configured `sans` font-family by default.
+5. Use the user's configured `sans` font-feature-settings by default.
+6. Use the user's configured `sans` font-variation-settings by default.
+7. Disable tap highlights on iOS
+*/
+
+html,
+:host {
+  line-height: 1.5; /* 1 */
+  -webkit-text-size-adjust: 100%; /* 2 */
+  -moz-tab-size: 4; /* 3 */
+  tab-size: 4; /* 3 */
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; /* 4 */
+  font-feature-settings: normal; /* 5 */
+  font-variation-settings: normal; /* 6 */
+  -webkit-tap-highlight-color: transparent; /* 7 */
+}
+
+/*
+1. Remove the margin in all browsers.
+2. Inherit line-height from `html` so users can set them as a class directly on the `html` element.
+*/
+
+body {
+  margin: 0; /* 1 */
+  line-height: inherit; /* 2 */
+}
+
+/*
+1. Add the correct height in Firefox.
+2. Correct the inheritance of border color in Firefox. (https://bugzilla.mozilla.org/show_bug.cgi?id=190655)
+3. Ensure horizontal rules are visible by default.
+*/
+
+hr {
+  height: 0; /* 1 */
+  color: inherit; /* 2 */
+  border-top-width: 1px; /* 3 */
+}
+
+/*
+Add the correct text decoration in Chrome, Edge, and Safari.
+*/
+
+abbr:where([title]) {
+  text-decoration: underline dotted;
+}
+
+/*
+Remove the default font size and weight for headings.
+*/
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/*
+Reset links to optimize for opt-in styling instead of opt-out.
+*/
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+/*
+Add the correct font weight in Edge and Safari.
+*/
+
+b,
+strong {
+  font-weight: bolder;
+}
+
+/*
+1. Use the user's configured `mono` font-family by default.
+2. Use the user's configured `mono` font-feature-settings by default.
+3. Use the user's configured `mono` font-variation-settings by default.
+4. Correct the odd `em` font sizing in all browsers.
+*/
+
+code,
+kbd,
+samp,
+pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; /* 1 */
+  font-feature-settings: normal; /* 2 */
+  font-variation-settings: normal; /* 3 */
+  font-size: 1em; /* 4 */
+}
+
+/*
+Add the correct font size in all browsers.
+*/
+
+small {
+  font-size: 80%;
+}
+
+/*
+Prevent `sub` and `sup` elements from affecting the line height in all browsers.
+*/
+
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+sup {
+  top: -0.5em;
+}
+
+/*
+1. Remove text indentation from table contents in Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=999088, https://bugs.webkit.org/show_bug.cgi?id=201297)
+2. Correct table border color inheritance in all Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=935729, https://bugs.webkit.org/show_bug.cgi?id=195016)
+3. Remove gaps between table borders by default.
+*/
+
+table {
+  text-indent: 0; /* 1 */
+  border-color: inherit; /* 2 */
+  border-collapse: collapse; /* 3 */
+}
+
+/*
+1. Change the font styles in all browsers.
+2. Remove the margin in Firefox and Safari.
+3. Remove default padding in all browsers.
+*/
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: inherit; /* 1 */
+  font-feature-settings: inherit; /* 1 */
+  font-variation-settings: inherit; /* 1 */
+  font-size: 100%; /* 1 */
+  font-weight: inherit; /* 1 */
+  line-height: inherit; /* 1 */
+  letter-spacing: inherit; /* 1 */
+  color: inherit; /* 1 */
+  margin: 0; /* 2 */
+  padding: 0; /* 3 */
+}
+
+/*
+Remove the inheritance of text transform in Edge and Firefox.
+*/
+
+button,
+select {
+  text-transform: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Remove default button styles.
+*/
+
+button,
+input:where([type='button']),
+input:where([type='reset']),
+input:where([type='submit']) {
+  -webkit-appearance: button; /* 1 */
+  background-color: transparent; /* 2 */
+  background-image: none; /* 2 */
+}
+
+/*
+Use the modern Firefox focus style for all focusable elements.
+*/
+
+:-moz-focusring {
+  outline: auto;
+}
+
+/*
+Remove the additional `:invalid` styles in Firefox. (https://github.com/mozilla/gecko-dev/blob/2f9eacd9d3d995c937b4251a5557d95d494c9be1/layout/style/res/forms.css#L728-L737)
+*/
+
+:-moz-ui-invalid {
+  box-shadow: none;
+}
+
+/*
+Add the correct vertical alignment in Chrome and Firefox.
+*/
+
+progress {
+  vertical-align: baseline;
+}
+
+/*
+Correct the cursor style of increment and decrement buttons in Safari.
+*/
+
+::-webkit-inner-spin-button,
+::-webkit-outer-spin-button {
+  height: auto;
+}
+
+/*
+1. Correct the odd appearance in Chrome and Safari.
+2. Correct the outline style in Safari.
+*/
+
+[type='search'] {
+  -webkit-appearance: textfield; /* 1 */
+  outline-offset: -2px; /* 2 */
+}
+
+/*
+Remove the inner padding in Chrome and Safari on macOS.
+*/
+
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Change font properties to `inherit` in Safari.
+*/
+
+::-webkit-file-upload-button {
+  -webkit-appearance: button; /* 1 */
+  font: inherit; /* 2 */
+}
+
+/*
+Add the correct display in Chrome and Safari.
+*/
+
+summary {
+  display: list-item;
+}
+
+/*
+Removes the default spacing and border for appropriate elements.
+*/
+
+blockquote,
+dl,
+dd,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+hr,
+figure,
+p,
+pre {
+  margin: 0;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+ol,
+ul,
+menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+Reset default styling for dialogs.
+*/
+dialog {
+  padding: 0;
+}
+
+/*
+Prevent resizing textareas horizontally by default.
+*/
+
+textarea {
+  resize: vertical;
+}
+
+/*
+1. Reset the default placeholder opacity in Firefox. (https://github.com/tailwindlabs/tailwindcss/issues/3300)
+2. Set the default placeholder color to the user's configured gray 400 color.
+*/
+
+input::placeholder,
+textarea::placeholder {
+  opacity: 1; /* 1 */
+  color: #9ca3af; /* 2 */
+}
+
+/*
+Set the default cursor for buttons.
+*/
+
+button,
+[role="button"] {
+  cursor: pointer;
+}
+
+/*
+Make sure disabled buttons don't get the pointer cursor.
+*/
+:disabled {
+  cursor: default;
+}
+
+/*
+1. Make replaced elements `display: block` by default. (https://github.com/mozdevs/cssremedy/issues/14)
+2. Add `vertical-align: middle` to align replaced elements more sensibly by default. (https://github.com/jensimmons/cssremedy/issues/14#issuecomment-634934210)
+   This can trigger a poorly considered lint error in some tools but is included by design.
+*/
+
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block; /* 1 */
+  vertical-align: middle; /* 2 */
+}
+
+/*
+Constrain images and videos to the parent width and preserve their intrinsic aspect ratio. (https://github.com/mozdevs/cssremedy/issues/14)
+*/
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Make elements with the HTML hidden attribute stay hidden by default */
+[hidden]:where(:not([hidden="until-found"])) {
+  display: none;
+}
+.pointer-events-none {
+  pointer-events: none;
+}
+.absolute {
+  position: absolute;
+}
+.relative {
+  position: relative;
+}
+.inset-0 {
+  inset: 0px;
+}
+.bottom-12 {
+  bottom: 3rem;
+}
+.left-1\/2 {
+  left: 50%;
+}
+.top-1\/2 {
+  top: 50%;
+}
+.z-0 {
+  z-index: 0;
+}
+.z-10 {
+  z-index: 10;
+}
+.z-20 {
+  z-index: 20;
+}
+.z-50 {
+  z-index: 50;
+}
+.-ml-10 {
+  margin-left: -2.5rem;
+}
+.-mt-10 {
+  margin-top: -2.5rem;
+}
+.mb-4 {
+  margin-bottom: 1rem;
+}
+.ml-1 {
+  margin-left: 0.25rem;
+}
+.ml-4 {
+  margin-left: 1rem;
+}
+.mt-0\.5 {
+  margin-top: 0.125rem;
+}
+.flex {
+  display: flex;
+}
+.hidden {
+  display: none;
+}
+.h-16 {
+  height: 4rem;
+}
+.h-20 {
+  height: 5rem;
+}
+.h-7 {
+  height: 1.75rem;
+}
+.h-\[640px\] {
+  height: 640px;
+}
+.h-\[700px\] {
+  height: 700px;
+}
+.h-\[800px\] {
+  height: 800px;
+}
+.h-full {
+  height: 100%;
+}
+.h-screen {
+  height: 100vh;
+}
+.w-16 {
+  width: 4rem;
+}
+.w-20 {
+  width: 5rem;
+}
+.w-7 {
+  width: 1.75rem;
+}
+.w-\[640px\] {
+  width: 640px;
+}
+.w-\[700px\] {
+  width: 700px;
+}
+.w-\[800px\] {
+  width: 800px;
+}
+.w-full {
+  width: 100%;
+}
+.w-screen {
+  width: 100vw;
+}
+.max-w-md {
+  max-width: 28rem;
+}
+.origin-center {
+  transform-origin: center;
+}
+.-translate-x-1\/2 {
+  --tw-translate-x: -50%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.scale-100 {
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.scale-\[1\.05\] {
+  --tw-scale-x: 1.05;
+  --tw-scale-y: 1.05;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.transform {
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.cursor-pointer {
+  cursor: pointer;
+}
+.flex-col {
+  flex-direction: column;
+}
+.items-center {
+  align-items: center;
+}
+.justify-center {
+  justify-content: center;
+}
+.gap-10 {
+  gap: 2.5rem;
+}
+.gap-8 {
+  gap: 2rem;
+}
+.overflow-hidden {
+  overflow: hidden;
+}
+.rounded-full {
+  border-radius: 9999px;
+}
+.border {
+  border-width: 1px;
+}
+.border-2 {
+  border-width: 2px;
+}
+.border-4 {
+  border-width: 4px;
+}
+.border-white {
+  --tw-border-opacity: 1;
+  border-color: rgb(255 255 255 / var(--tw-border-opacity, 1));
+}
+.border-white\/0 {
+  border-color: rgb(255 255 255 / 0);
+}
+.border-white\/30 {
+  border-color: rgb(255 255 255 / 0.3);
+}
+.border-white\/60 {
+  border-color: rgb(255 255 255 / 0.6);
+}
+.border-white\/80 {
+  border-color: rgb(255 255 255 / 0.8);
+}
+.border-white\/90 {
+  border-color: rgb(255 255 255 / 0.9);
+}
+.bg-white\/20 {
+  background-color: rgb(255 255 255 / 0.2);
+}
+.bg-white\/40 {
+  background-color: rgb(255 255 255 / 0.4);
+}
+.bg-white\/80 {
+  background-color: rgb(255 255 255 / 0.8);
+}
+.p-3 {
+  padding: 0.75rem;
+}
+.px-8 {
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+.py-2\.5 {
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+}
+.text-2xl {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+.text-3xl {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+}
+.text-\[11px\] {
+  font-size: 11px;
+}
+.text-\[12rem\] {
+  font-size: 12rem;
+}
+.text-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.font-bold {
+  font-weight: 700;
+}
+.font-light {
+  font-weight: 300;
+}
+.font-medium {
+  font-weight: 500;
+}
+.leading-none {
+  line-height: 1;
+}
+.tracking-\[0\.2em\] {
+  letter-spacing: 0.2em;
+}
+.tracking-\[0\.8em\] {
+  letter-spacing: 0.8em;
+}
+.tracking-widest {
+  letter-spacing: 0.1em;
+}
+.text-gray-400 {
+  --tw-text-opacity: 1;
+  color: rgb(156 163 175 / var(--tw-text-opacity, 1));
+}
+.text-gray-500 {
+  --tw-text-opacity: 1;
+  color: rgb(107 114 128 / var(--tw-text-opacity, 1));
+}
+.text-gray-600 {
+  --tw-text-opacity: 1;
+  color: rgb(75 85 99 / var(--tw-text-opacity, 1));
+}
+.text-gray-800 {
+  --tw-text-opacity: 1;
+  color: rgb(31 41 55 / var(--tw-text-opacity, 1));
+}
+.text-gray-800\/80 {
+  color: rgb(31 41 55 / 0.8);
+}
+.text-white {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}
+.opacity-100 {
+  opacity: 1;
+}
+.opacity-40 {
+  opacity: 0.4;
+}
+.opacity-90 {
+  opacity: 0.9;
+}
+.mix-blend-multiply {
+  mix-blend-mode: multiply;
+}
+.shadow-\[0_0_40px_rgba\(255\2c 255\2c 255\2c 0\.9\)\2c _inset_0_0_15px_rgba\(255\2c 255\2c 255\2c 0\.6\)\] {
+  --tw-shadow: 0 0 40px rgba(255,255,255,0.9), inset 0 0 15px rgba(255,255,255,0.6);
+  --tw-shadow-colored: 0 0 40px var(--tw-shadow-color), inset 0 0 15px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-md {
+  --tw-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --tw-shadow-colored: 0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-sm {
+  --tw-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --tw-shadow-colored: 0 1px 2px 0 var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.blur-3xl {
+  --tw-blur: blur(64px);
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+.drop-shadow-md {
+  --tw-drop-shadow: drop-shadow(0 4px 3px rgb(0 0 0 / 0.07)) drop-shadow(0 2px 2px rgb(0 0 0 / 0.06));
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+.drop-shadow-sm {
+  --tw-drop-shadow: drop-shadow(0 1px 1px rgb(0 0 0 / 0.05));
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+.backdrop-blur-md {
+  --tw-backdrop-blur: blur(12px);
+  -webkit-backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+  backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+}
+.backdrop-blur-sm {
+  --tw-backdrop-blur: blur(4px);
+  -webkit-backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+  backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+}
+.transition {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.transition-colors {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.duration-300 {
+  transition-duration: 300ms;
+}
+.duration-500 {
+  transition-duration: 500ms;
+}
+.duration-700 {
+  transition-duration: 700ms;
+}
+.ease-\[cubic-bezier\(0\.4\2c 0\2c 0\.2\2c 1\)\] {
+  transition-timing-function: cubic-bezier(0.4,0,0.2,1);
+}
+.ease-in-out {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+.hover\:scale-105:hover {
+  --tw-scale-x: 1.05;
+  --tw-scale-y: 1.05;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.hover\:text-gray-800:hover {
+  --tw-text-opacity: 1;
+  color: rgb(31 41 55 / var(--tw-text-opacity, 1));
+}
+.hover\:text-gray-900:hover {
+  --tw-text-opacity: 1;
+  color: rgb(17 24 39 / var(--tw-text-opacity, 1));
+}
+.hover\:shadow-lg:hover {
+  --tw-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --tw-shadow-colored: 0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.focus\:outline-none:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+.group:hover .group-hover\:text-gray-800 {
+  --tw-text-opacity: 1;
+  color: rgb(31 41 55 / var(--tw-text-opacity, 1));
+}* {
+      -ms-overflow-style: none !important;
+      scrollbar-width: none !important;
+    }
+
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+  </style></head>
+<body class="w-screen h-screen flex flex-col items-center justify-center relative text-gray-800" vid="7">
+
+    
+    <div class="absolute inset-0 pointer-events-none flex items-center justify-center" vid="8">
+        <div class="w-[800px] h-[800px] rounded-full bg-white/20 blur-3xl" vid="9"></div>
+    </div>
+
+    
+    <div class="relative w-[700px] h-[700px] flex items-center justify-center" vid="10">
+
+        
+        <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none z-0" vid="11">
+            <div id="center-branch" class="text-[12rem] text-gray-800/80 leading-none mb-4 drop-shadow-sm transition-all duration-500 ease-in-out transform scale-100 opacity-100" vid="12">子</div>
+            <div id="center-animal" class="text-3xl text-gray-600 tracking-[0.8em] ml-4 transition-all duration-500 ease-in-out opacity-100 font-light" vid="13">鼠</div>
+        </div>
+
+        
+        <div id="wheel" class="absolute w-[640px] h-[640px] rounded-full zen-track z-10" style="transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);" vid="14">
+            
+        </div>
+
+    </div>
+
+    
+    <div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-8 z-50 w-full max-w-md" vid="15">
+        
+        
+        <div id="time-info" class="text-sm tracking-[0.2em] text-gray-500 bg-white/40 px-8 py-2.5 rounded-full backdrop-blur-md shadow-sm border border-white/60 font-medium transition-all duration-300" vid="16">
+            子时 23:00-01:00
+        </div>
+
+        
+        <div class="flex items-center gap-10" vid="17">
+            <button id="btn-prev" class="p-3 text-gray-400 hover:text-gray-800 transition-colors focus:outline-none" vid="18">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" vid="19">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19l-7-7 7-7" vid="20"></path>
+                </svg>
+            </button>
+            
+            <button id="btn-play" class="w-16 h-16 rounded-full bg-white/80 backdrop-blur-sm shadow-md border border-white flex items-center justify-center text-gray-600 hover:text-gray-900 hover:shadow-lg hover:scale-105 transition-all duration-300 focus:outline-none group" vid="21">
+                
+                <svg id="icon-play" class="w-7 h-7 ml-1 hidden group-hover:text-gray-800" fill="currentColor" viewBox="0 0 24 24" vid="22">
+                    <path d="M8 5v14l11-7z" vid="23"></path>
+                </svg>
+                
+                <svg id="icon-pause" class="w-7 h-7 group-hover:text-gray-800" fill="currentColor" viewBox="0 0 24 24" vid="24">
+                    <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" vid="25"></path>
+                </svg>
+            </button>
+            
+            <button id="btn-next" class="p-3 text-gray-400 hover:text-gray-800 transition-colors focus:outline-none" vid="26">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" vid="27">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7" vid="28"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script vid="29">
+        const zodiacs = [
+            { branch: '子', animal: '鼠', color: '#E53935', textColor: 'text-white', time: '子时 23:00-01:00' },
+            { branch: '丑', animal: '牛', color: '#FB8C00', textColor: 'text-white', time: '丑时 01:00-03:00' },
+            { branch: '寅', animal: '虎', color: '#FDD835', textColor: 'text-gray-800', time: '寅时 03:00-05:00' },
+            { branch: '卯', animal: '兔', color: '#43A047', textColor: 'text-white', time: '卯时 05:00-07:00' },
+            { branch: '辰', animal: '龙', color: '#00ACC1', textColor: 'text-white', time: '辰时 07:00-09:00' },
+            { branch: '巳', animal: '蛇', color: '#1E88E5', textColor: 'text-white', time: '巳时 09:00-11:00' },
+            { branch: '午', animal: '马', color: '#8E24AA', textColor: 'text-white', time: '午时 11:00-13:00' },
+            { branch: '未', animal: '羊', color: '#F06292', textColor: 'text-white', time: '未时 13:00-15:00' },
+            { branch: '申', animal: '猴', color: '#8D6E63', textColor: 'text-white', time: '申时 15:00-17:00' },
+            { branch: '酉', animal: '鸡', color: '#FFB300', textColor: 'text-gray-800', time: '酉时 17:00-19:00' },
+            { branch: '戌', animal: '狗', color: '#9E9E9E', textColor: 'text-gray-800', time: '戌时 19:00-21:00' },
+            { branch: '亥', animal: '猪', color: '#F5F5F5', textColor: 'text-gray-800', time: '亥时 21:00-23:00' }
+        ];
+
+        let absoluteIndex = 0;
+        let isPlaying = true;
+        let intervalId = null;
+
+        const wheel = document.getElementById('wheel');
+        const textureUrl = 'https://asset.ihuman.io/variant/25fdb120-9525-4b97-baae-feb1603ae4a9';
+
+        
+        function initZodiacs() {
+            zodiacs.forEach((z, i) => {
+                const angle = i * 30;
+                
+                
+                const itemPos = document.createElement('div');
+                itemPos.className = 'absolute top-1/2 left-1/2 w-20 h-20 -ml-10 -mt-10 origin-center';
+                itemPos.style.transform = `rotate(${angle}deg) translateY(-320px)`;
+                
+                
+                const itemCounter = document.createElement('div');
+                itemCounter.id = `item-counter-${i}`;
+                itemCounter.className = 'w-full h-full origin-center';
+                itemCounter.style.transition = 'transform 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+                
+                
+                const itemScale = document.createElement('div');
+                itemScale.id = `item-scale-${i}`;
+                itemScale.className = 'w-full h-full origin-center transition-all duration-700 ease-[cubic-bezier(0.4,0,0.2,1)]';
+                
+                
+                const ball = document.createElement('div');
+                ball.className = `felt-ball relative w-full h-full rounded-full flex flex-col items-center justify-center cursor-pointer overflow-hidden border-2 border-white/30 transition-colors duration-500`;
+                ball.style.backgroundColor = z.color;
+                
+                
+                const texture = document.createElement('div');
+                texture.className = 'absolute inset-0 z-0 mix-blend-multiply opacity-40 pointer-events-none';
+                texture.style.backgroundImage = `url('${textureUrl}')`;
+                texture.style.backgroundSize = 'cover';
+                
+                
+                const branchSpan = document.createElement('span');
+                branchSpan.className = `relative z-10 text-2xl font-bold ${z.textColor} drop-shadow-md`;
+                branchSpan.innerText = z.branch;
+                
+                const animalSpan = document.createElement('span');
+                animalSpan.className = `relative z-10 text-[11px] font-medium tracking-widest ${z.textColor} opacity-90 mt-0.5`;
+                animalSpan.innerText = z.animal;
+
+                
+                const halo = document.createElement('div');
+                halo.id = `item-halo-${i}`;
+                halo.className = 'absolute inset-0 rounded-full border-4 border-white/0 transition-all duration-700 pointer-events-none z-20 scale-100';
+
+                
+                ball.appendChild(texture);
+                ball.appendChild(branchSpan);
+                ball.appendChild(animalSpan);
+                
+                itemScale.appendChild(ball);
+                itemScale.appendChild(halo);
+                
+                itemCounter.appendChild(itemScale);
+                itemPos.appendChild(itemCounter);
+                wheel.appendChild(itemPos);
+
+                
+                ball.addEventListener('click', () => {
+                    userGoTo(i);
+                });
+            });
+        }
+
+        
+        function updateState() {
+            const activeMod = ((absoluteIndex % 12) + 12) % 12;
+            const currentZodiac = zodiacs[activeMod];
+
+            
+            wheel.style.transform = `rotate(${absoluteIndex * -30}deg)`;
+
+            
+            const centerBranch = document.getElementById('center-branch');
+            const centerAnimal = document.getElementById('center-animal');
+            const timeInfo = document.getElementById('time-info');
+
+            
+            centerBranch.style.opacity = '0';
+            centerAnimal.style.opacity = '0';
+            centerBranch.style.transform = 'scale(0.95)';
+            timeInfo.style.opacity = '0.5';
+
+            setTimeout(() => {
+                centerBranch.innerText = currentZodiac.branch;
+                centerAnimal.innerText = currentZodiac.animal;
+                timeInfo.innerText = currentZodiac.time;
+
+                
+                centerBranch.style.opacity = '1';
+                centerAnimal.style.opacity = '1';
+                centerBranch.style.transform = 'scale(1)';
+                timeInfo.style.opacity = '1';
+            }, 300);
+
+            
+            zodiacs.forEach((_, i) => {
+                const counter = document.getElementById(`item-counter-${i}`);
+                const scale = document.getElementById(`item-scale-${i}`);
+                const halo = document.getElementById(`item-halo-${i}`);
+
+                
+                const counterRot = -(i * 30 - absoluteIndex * 30);
+                counter.style.transform = `rotate(${counterRot}deg)`;
+
+                if (i === activeMod) {
+                    scale.style.transform = 'scale(1.5)';
+                    halo.classList.remove('border-white/0', 'scale-100');
+                    halo.classList.add('shadow-[0_0_40px_rgba(255,255,255,0.9),_inset_0_0_15px_rgba(255,255,255,0.6)]', 'border-white/90', 'scale-[1.05]');
+                    scale.querySelector('.felt-ball').classList.add('border-white/80');
+                    scale.querySelector('.felt-ball').classList.remove('border-white/30');
+                } else {
+                    scale.style.transform = 'scale(1)';
+                    halo.classList.add('border-white/0', 'scale-100');
+                    halo.classList.remove('shadow-[0_0_40px_rgba(255,255,255,0.9),_inset_0_0_15px_rgba(255,255,255,0.6)]', 'border-white/90', 'scale-[1.05]');
+                    scale.querySelector('.felt-ball').classList.remove('border-white/80');
+                    scale.querySelector('.felt-ball').classList.add('border-white/30');
+                }
+            });
+        }
+
+        
+        function userGoTo(targetIndex) {
+            let currentMod = ((absoluteIndex % 12) + 12) % 12;
+            let diff = targetIndex - currentMod;
+            
+            
+            if (diff > 6) diff -= 12;
+            if (diff < -6) diff += 12;
+            
+            absoluteIndex += diff;
+            updateState();
+            
+            if (isPlaying) {
+                resetInterval();
+            }
+        }
+
+        function next() {
+            absoluteIndex += 1; 
+            updateState();
+            if (isPlaying) resetInterval();
+        }
+
+        function prev() {
+            absoluteIndex -= 1; 
+            updateState();
+            if (isPlaying) resetInterval();
+        }
+
+        
+        function togglePlay() {
+            isPlaying = !isPlaying;
+            const iconPlay = document.getElementById('icon-play');
+            const iconPause = document.getElementById('icon-pause');
+            
+            if (isPlaying) {
+                iconPlay.classList.add('hidden');
+                iconPause.classList.remove('hidden');
+                startInterval();
+            } else {
+                iconPlay.classList.remove('hidden');
+                iconPause.classList.add('hidden');
+                clearInterval(intervalId);
+            }
+        }
+
+        function startInterval() {
+            clearInterval(intervalId);
+            intervalId = setInterval(next, 2000);
+        }
+
+        function resetInterval() {
+            clearInterval(intervalId);
+            intervalId = setInterval(next, 2000);
+        }
+
+        
+        document.getElementById('btn-prev').addEventListener('click', prev);
+        document.getElementById('btn-next').addEventListener('click', next);
+        document.getElementById('btn-play').addEventListener('click', togglePlay);
+
+        
+        initZodiacs();
+        
+        setTimeout(() => {
+            updateState();
+            startInterval();
+        }, 50);
+
+    </script>
+
+</body></html>

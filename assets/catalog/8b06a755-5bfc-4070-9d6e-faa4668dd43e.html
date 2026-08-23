@@ -1,0 +1,575 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">System Loader // CYBORO Aesthetic</title>
+    
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet" vid="7">
+    
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" vid="8"></script>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" vid="9"></script>
+
+    <style vid="10">
+        :root {
+            --bg: #F4F4F2;
+            --fg: #0A0A0A;
+            --grid-line: rgba(10, 10, 10, 0.12);
+            --font-serif: 'Playfair Display', serif;
+            --font-mono: 'Space Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--fg);
+            overflow: hidden; 
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: wait;
+        }
+
+        
+        .grid-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            grid-template-rows: 1fr 2fr 1fr;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .grid-cell {
+            border-right: 1px solid var(--grid-line);
+            border-bottom: 1px solid var(--grid-line);
+            position: relative;
+        }
+
+        .grid-cell:nth-child(3n) { border-right: none; }
+        .grid-cell:nth-child(n+7) { border-bottom: none; }
+
+        
+        #canvas-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        
+        .ui-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 20;
+            pointer-events: none;
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            grid-template-rows: 1fr 2fr 1fr;
+        }
+
+        
+        .meta-text {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--fg);
+            opacity: 0.7;
+        }
+
+        
+        .top-left-meta {
+            grid-column: 1;
+            grid-row: 1;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .top-right-meta {
+            grid-column: 3;
+            grid-row: 1;
+            padding: 2rem;
+            display: flex;
+            justify-content: flex-end;
+            align-items: flex-start;
+        }
+
+        .bottom-left-meta {
+            grid-column: 1;
+            grid-row: 3;
+            padding: 2rem;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .bottom-right-meta {
+            grid-column: 3;
+            grid-row: 3;
+            padding: 2rem;
+            display: flex;
+            justify-content: flex-end;
+            align-items: flex-end;
+            text-align: right;
+        }
+
+        .center-content {
+            grid-column: 2;
+            grid-row: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        
+        .counter-wrapper {
+            position: absolute;
+            display: flex;
+            align-items: flex-start;
+            mix-blend-mode: difference; 
+            color: #fff; 
+        }
+
+        .counter-number {
+            font-family: var(--font-serif);
+            font-size: 15vw;
+            font-weight: 400;
+            line-height: 0.8;
+            font-style: italic;
+            letter-spacing: -0.02em;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .counter-symbol {
+            font-family: var(--font-serif);
+            font-size: 4vw;
+            margin-top: 1vw;
+            margin-left: 0.5vw;
+        }
+
+        
+        .asterisk {
+            font-family: var(--font-serif);
+            font-size: 3rem;
+            line-height: 1;
+            color: var(--fg);
+            position: absolute;
+        }
+
+        
+        .progress-container {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 1px;
+            background: var(--grid-line);
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: var(--fg);
+            transform-origin: left;
+        }
+
+        .log-list {
+            list-style: none;
+            overflow: hidden;
+            height: 1.2em; 
+        }
+        
+        .log-list li {
+            line-height: 1.2em;
+        }
+
+    </style>
+</head>
+<body vid="11">
+
+    
+    <div class="grid-container" vid="12">
+        <div class="grid-cell" vid="13"></div><div class="grid-cell" vid="14"></div><div class="grid-cell" vid="15"></div>
+        <div class="grid-cell" vid="16"></div><div class="grid-cell" vid="17"></div><div class="grid-cell" vid="18"></div>
+        <div class="grid-cell" vid="19"></div><div class="grid-cell" vid="20"></div><div class="grid-cell" vid="21"></div>
+    </div>
+
+    
+    <div id="canvas-container" vid="22"></div>
+
+    
+    <div class="ui-layer" vid="23">
+        
+        <div class="top-left-meta" vid="24">
+            <span class="meta-text" vid="25">SYS.ID: CYB-09X</span>
+            <span class="meta-text" style="margin-top: 0.5rem; opacity: 0.4;" vid="26">INITIATING SEQUENCE</span>
+        </div>
+
+        <div class="top-right-meta" vid="27">
+            <div class="asterisk" vid="28">* * *</div>
+        </div>
+
+        <div class="center-content" vid="29">
+            <div class="counter-wrapper" vid="30">
+                <span class="counter-number" id="counter" vid="31">0</span>
+                <span class="counter-symbol" vid="32">%</span>
+            </div>
+        </div>
+
+        <div class="bottom-left-meta" vid="33">
+            <ul class="meta-text log-list" id="log-container" vid="34">
+                <li vid="35">LOADING ASSETS...</li>
+                <li vid="36">BUILDING GEOMETRY...</li>
+                <li vid="37">COMPILING SHADERS...</li>
+                <li vid="38">MAPPING TEXTURES...</li>
+                <li vid="39">ESTABLISHING CONNECTION...</li>
+            </ul>
+        </div>
+
+        <div class="bottom-right-meta" vid="40">
+            <div class="meta-text" vid="41">
+                VOL. <br vid="42">
+                <span style="font-size: 1.5rem; color: var(--fg); opacity: 1;" vid="43">01</span>
+            </div>
+        </div>
+
+        <div class="progress-container" vid="44">
+            <div class="progress-bar" id="progress-bar" vid="45"></div>
+        </div>
+    </div>
+
+    
+    <script vid="46">
+        
+        const container = document.getElementById('canvas-container');
+        const scene = new THREE.Scene();
+        
+        
+        const aspect = window.innerWidth / window.innerHeight;
+        const d = 5; 
+        const camera = new THREE.OrthographicCamera(-d * aspect, d * aspect, d, -d, 1, 1000);
+        camera.position.set(10, 10, 10); 
+        camera.lookAt(scene.position);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
+
+        
+        
+        
+        const noiseVertexShader = `
+            varying vec2 vUv;
+            void main() {
+                vUv = uv;
+                gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            }
+        `;
+
+        const noiseFragmentShader = `
+            uniform float uTime;
+            uniform vec2 uResolution;
+            varying vec2 vUv;
+
+            // Classic PRNG
+            float random(vec2 st) {
+                return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
+            }
+
+            void main() {
+                // Calculate distance from center to create a blob shape
+                vec2 center = vec2(0.5, 0.5);
+                // Offset the center slightly to simulate a cast shadow direction
+                center += vec2(-0.05, -0.05); 
+                
+                float dist = distance(vUv, center);
+                
+                // Create an asymmetric, organic shape mask
+                float angle = atan(vUv.y - center.y, vUv.x - center.x);
+                float radius = 0.3 + 0.1 * sin(angle * 3.0 + uTime * 0.5);
+                
+                float mask = smoothstep(radius, 0.0, dist);
+
+                // Generate high frequency noise
+                // Scale UVs based on resolution to keep dots consistent size
+                vec2 noiseUv = vUv * min(uResolution.x, uResolution.y) * 0.5;
+                float noiseVal = random(noiseUv + uTime * 0.1);
+
+                // Threshold the noise against the mask to create stark stippling
+                // Only draw a black pixel if noise is less than the mask power
+                // This creates dense black in the center, scattering to dots at the edge
+                float stipple = step(noiseVal, mask * 1.5);
+
+                // Output black pixels or transparent
+                gl_FragColor = vec4(vec3(0.04, 0.04, 0.04), stipple * 0.9);
+            }
+        `;
+
+        const noiseGeometry = new THREE.PlaneGeometry(15, 15);
+        const noiseMaterial = new THREE.ShaderMaterial({
+            vertexShader: noiseVertexShader,
+            fragmentShader: noiseFragmentShader,
+            transparent: true,
+            uniforms: {
+                uTime: { value: 0 },
+                uResolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) }
+            }
+        });
+        const noisePlane = new THREE.Mesh(noiseGeometry, noiseMaterial);
+        
+        noisePlane.lookAt(camera.position);
+        noisePlane.position.set(-1, -1, -2); 
+        scene.add(noisePlane);
+
+
+        
+        
+
+        const group = new THREE.Group();
+        scene.add(group);
+
+        
+        const geometry = new THREE.CylinderGeometry(2.5, 2.5, 0.5, 32);
+        
+        
+        const boxGeo = new THREE.BoxGeometry(6, 6, 6);
+        const edges = new THREE.EdgesGeometry(boxGeo);
+        const lineMaterial = new THREE.LineBasicMaterial({ color: 0x0A0A0A, linewidth: 2 }); 
+        const wireframeBox = new THREE.LineSegments(edges, lineMaterial);
+        group.add(wireframeBox);
+
+        
+        const gradientVertexShader = `
+            varying vec2 vUv;
+            varying vec3 vPosition;
+            void main() {
+                vUv = uv;
+                vPosition = position;
+                gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+            }
+        `;
+
+        const gradientFragmentShader = `
+            varying vec2 vUv;
+            varying vec3 vPosition;
+            uniform float uProgress;
+
+            void main() {
+                // Colors from reference
+                vec3 teal = vec3(0.17, 0.86, 0.66);  // #2cdba9
+                vec3 yellow = vec3(0.90, 0.88, 0.42); // #e6e06b
+                vec3 white = vec3(1.0, 1.0, 1.0);
+
+                // Mix based on local position to create a gradient across the shape
+                float mixFactor = (vPosition.x + vPosition.y + 5.0) / 10.0;
+                vec3 finalColor = mix(teal, yellow, mixFactor);
+
+                // Use uProgress to animate the fill
+                // Starts as wireframe (transparent), gradually fills with color
+                
+                // Discard pixels based on a wipe effect tied to progress
+                float wipe = step(vPosition.y + 2.5, uProgress * 5.0);
+                
+                if (wipe < 0.5) {
+                    discard; // Don't draw
+                }
+
+                // Add a stark black border on the solid mesh itself to match reference style
+                // Simple edge detection based on UV
+                float edge = smoothstep(0.0, 0.05, vUv.x) * smoothstep(1.0, 0.95, vUv.x) * 
+                             smoothstep(0.0, 0.05, vUv.y) * smoothstep(1.0, 0.95, vUv.y);
+                
+                if (edge < 0.5) {
+                    gl_FragColor = vec4(vec3(0.04), 1.0); // Black edge
+                } else {
+                    gl_FragColor = vec4(finalColor, 1.0);
+                }
+            }
+        `;
+
+        const solidMaterial = new THREE.ShaderMaterial({
+            vertexShader: gradientVertexShader,
+            fragmentShader: gradientFragmentShader,
+            side: THREE.DoubleSide,
+            uniforms: {
+                uProgress: { value: 0.0 }
+            }
+        });
+
+        
+        const innerMesh = new THREE.Mesh(geometry, solidMaterial);
+        
+        innerMesh.rotation.x = Math.PI / 2; 
+        group.add(innerMesh);
+
+        
+        const cylEdges = new THREE.EdgesGeometry(geometry);
+        const cylWireframe = new THREE.LineSegments(cylEdges, new THREE.LineBasicMaterial({ color: 0x0A0A0A }));
+        innerMesh.add(cylWireframe);
+
+
+        
+
+        const clock = new THREE.Clock();
+        let currentProgress = 0;
+        let targetProgress = 0;
+
+        
+        const counterEl = document.getElementById('counter');
+        const progressBarEl = document.getElementById('progress-bar');
+        const logList = document.getElementById('log-container');
+        let logIndex = 0;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            const time = clock.getElapsedTime();
+
+            
+            noiseMaterial.uniforms.uTime.value = time;
+            
+            
+            currentProgress += (targetProgress - currentProgress) * 0.05;
+            
+            
+            counterEl.innerText = Math.floor(currentProgress);
+            progressBarEl.style.width = `${currentProgress}%`;
+            
+            
+            solidMaterial.uniforms.uProgress.value = currentProgress / 100;
+            
+            
+            
+            const rotSpeed = 0.2 + (currentProgress / 100) * 2.0;
+            group.rotation.y = time * rotSpeed * 0.5;
+            group.rotation.x = Math.sin(time * 0.2) * 0.2; 
+
+            renderer.render(scene, camera);
+        }
+
+        
+        function simulateLoad() {
+            
+            
+            const steps = [
+                { target: 14, duration: 1000 },
+                { target: 33, duration: 800 },
+                { target: 33, duration: 1200 }, 
+                { target: 76, duration: 1500 },
+                { target: 89, duration: 500 },
+                { target: 89, duration: 1000 }, 
+                { target: 100, duration: 800 }
+            ];
+
+            let delayAcc = 0;
+
+            steps.forEach((step, i) => {
+                setTimeout(() => {
+                    targetProgress = step.target;
+                    
+                    
+                    if(i < steps.length - 1) {
+                        logIndex++;
+                        gsap.to(logList, {
+                            scrollTo: { y: logIndex * 1.2 + "em" },
+                            duration: 0.5,
+                            ease: "power2.out"
+                        });
+                    }
+
+                    
+                    if (step.target === 100) {
+                        setTimeout(() => onComplete(), step.duration + 200);
+                    }
+                }, delayAcc);
+                delayAcc += step.duration;
+            });
+        }
+
+        function onComplete() {
+            
+            document.body.style.cursor = 'default';
+            
+            
+            gsap.to(logList, { scrollTo: { y: 0 }, duration: 0 }); 
+            logList.innerHTML = "<li>SYSTEM.ONLINE // ACCESS GRANTED</li>";
+            counterEl.style.color = "var(--fg)"; 
+
+            
+            gsap.to(wireframeBox.scale, {
+                x: 1.5, y: 1.5, z: 1.5,
+                duration: 1.5,
+                ease: "power4.out"
+            });
+            gsap.to(wireframeBox.material, {
+                opacity: 0,
+                transparent: true,
+                duration: 1
+            });
+
+            
+            gsap.to(group.rotation, {
+                y: Math.PI / 4, 
+                x: 0,
+                duration: 2,
+                ease: "elastic.out(1, 0.5)"
+            });
+
+            
+            gsap.to(noiseMaterial.uniforms.uTime, {
+                value: "+=10", 
+                duration: 2
+            });
+            
+            
+            
+        }
+
+        
+        window.addEventListener('resize', () => {
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            const aspect = width / height;
+            
+            camera.left = -d * aspect;
+            camera.right = d * aspect;
+            camera.top = d;
+            camera.bottom = -d;
+            camera.updateProjectionMatrix();
+            
+            renderer.setSize(width, height);
+            noiseMaterial.uniforms.uResolution.value.set(width, height);
+        });
+
+        
+        animate();
+        
+        setTimeout(simulateLoad, 500);
+
+    </script>
+
+</body></html>

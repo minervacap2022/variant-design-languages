@@ -1,0 +1,366 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">The Sonic Sanctuary</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,700&amp;family=Playfair+Display:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet" vid="7">
+    
+    <style vid="8">
+        :root {
+            --bg-color: #F8AD9D; 
+            --text-dark: #7B3E19; 
+            --text-light: #FFD97D; 
+            --arch-radius: 1200px; 
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'DM Sans', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            font-family: var(--font-sans);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        
+        .device-frame {
+            width: 100%;
+            height: 100%;
+            max-width: 430px; 
+            position: relative;
+            background: var(--bg-color);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        
+        
+        
+        .meta-header {
+            display: flex;
+            justify-content: space-between;
+            padding: 24px 20px;
+            z-index: 10;
+        }
+
+        .meta-text {
+            font-family: var(--font-sans);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-dark);
+            opacity: 0.9;
+        }
+
+        
+        .arch-container {
+            position: absolute;
+            top: 60px; 
+            left: 20px;
+            right: 20px;
+            bottom: 120px; 
+            border-radius: 50% 50% 0 0 / 25% 25% 0 0; 
+            overflow: hidden;
+            z-index: 1;
+            
+            border-radius: 180px 180px 0 0; 
+            box-shadow: 0 20px 40px rgba(123, 62, 25, 0.25);
+            background: #B0411F;
+        }
+
+        .arch-media {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.65;
+            transition: transform 8s ease-in-out;
+            transform: scale(1.1);
+            filter: sepia(0.4) saturate(1.5);
+        }
+
+        
+        .arch-container:hover .arch-media {
+            transform: scale(1.0);
+        }
+
+        
+        .content-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 5;
+            pointer-events: none; 
+        }
+
+        .star-icon {
+            color: var(--text-light);
+            font-size: 32px;
+            margin-bottom: 16px;
+            animation: spin-slow 12s linear infinite;
+        }
+
+        .headline {
+            font-family: var(--font-serif);
+            font-size: 48px;
+            line-height: 0.9;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.2);
+        }
+
+        .sub-headline {
+            font-family: var(--font-serif);
+            font-size: 16px;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-style: italic;
+            opacity: 0.95;
+            max-width: 80%;
+            line-height: 1.4;
+        }
+
+        
+        
+        
+        .player-controls {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 140px;
+            background: linear-gradient(to top, var(--bg-color) 80%, transparent);
+            z-index: 20;
+            padding: 0 24px 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .scrubber-track {
+            width: 100%;
+            height: 1px;
+            background: rgba(123, 62, 25, 0.2);
+            margin-bottom: 24px;
+            position: relative;
+        }
+
+        .scrubber-progress {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 35%;
+            background: var(--text-dark);
+        }
+
+        .scrubber-thumb {
+            position: absolute;
+            left: 35%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            
+            width: 16px;
+            height: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dark);
+            font-size: 14px;
+            cursor: grab;
+        }
+
+        .controls-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .track-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .track-title {
+            font-family: var(--font-serif);
+            font-size: 18px;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .track-time {
+            font-family: var(--font-sans);
+            font-size: 10px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-dark);
+            opacity: 0.7;
+        }
+
+        
+        .play-btn {
+            width: 48px;
+            height: 48px;
+            border: 1px solid var(--text-dark);
+            border-radius: 50%; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: transparent;
+            color: var(--text-dark);
+        }
+
+        .play-btn:hover {
+            background: var(--text-dark);
+            color: var(--bg-color);
+        }
+        
+        .play-btn svg {
+            fill: currentColor;
+            height: 16px;
+            width: 16px;
+        }
+
+        
+        @keyframes spin-slow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes breathe {
+            0%, 100% { opacity: 0.8; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+
+        
+        .star-svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+        
+        
+        .particle {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+    </style>
+</head>
+<body vid="9">
+
+    <div class="device-frame" vid="10">
+        
+        <header class="meta-header" vid="11">
+            <span class="meta-text" vid="12">MENU</span>
+            <span class="meta-text" vid="13">PROFILE</span>
+        </header>
+
+        
+        <div class="arch-container" vid="14">
+            
+            <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&amp;w=1948&amp;auto=format&amp;fit=crop" class="arch-media" alt="Ethereal Nature" vid="15">
+            
+            
+            <div class="content-overlay" vid="16">
+                
+                <div class="star-icon" vid="17">
+                    <svg viewBox="0 0 24 24" class="star-svg" vid="18">
+                        <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" vid="19"></path>
+                    </svg>
+                </div>
+                
+                <h1 class="headline" vid="20">Let's<br vid="21">Explore</h1>
+                <p class="sub-headline" vid="22">To Start Over as Many<br vid="23">Times as You Need</p>
+            </div>
+        </div>
+
+        
+        <div class="player-controls" vid="24">
+            
+            <div class="scrubber-track" vid="25">
+                <div class="scrubber-progress" vid="26"></div>
+                <div class="scrubber-thumb" vid="27">
+                     <svg viewBox="0 0 24 24" style="width:12px; height:12px; fill:currentColor;" vid="28">
+                        <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" vid="29"></path>
+                    </svg>
+                </div>
+            </div>
+
+            
+            <div class="controls-row" vid="30">
+                <div class="track-info" vid="31">
+                    <span class="track-title" vid="32">The Daring Romantics</span>
+                    <span class="track-time" vid="33">14:20 / 32:00</span>
+                </div>
+
+                <button class="play-btn" aria-label="Play Episode" vid="34">
+                    <svg viewBox="0 0 24 24" vid="35">
+                        <path d="M8 5v14l11-7z" vid="36"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script vid="37">
+        
+        const frame = document.querySelector('.device-frame');
+        const media = document.querySelector('.arch-media');
+        
+        frame.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 20;
+            const y = (e.clientY / window.innerHeight - 0.5) * 20;
+            
+            media.style.transform = `scale(1.1) translate(${x}px, ${y}px)`;
+        });
+
+        
+        const btn = document.querySelector('.play-btn');
+        const icon = btn.querySelector('svg path');
+        let isPlaying = false;
+
+        btn.addEventListener('click', () => {
+            isPlaying = !isPlaying;
+            if(isPlaying) {
+                
+                icon.setAttribute('d', 'M6 19h4V5H6v14zm8-14v14h4V5h-4z');
+                media.style.transform = 'scale(1.15)'; 
+            } else {
+                
+                icon.setAttribute('d', 'M8 5v14l11-7z');
+                media.style.transform = 'scale(1.1)'; 
+            }
+        });
+    </script>
+
+</body></html>

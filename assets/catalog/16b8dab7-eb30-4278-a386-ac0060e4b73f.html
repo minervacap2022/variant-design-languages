@@ -1,0 +1,1028 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Leveric | AI Business Systems</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@100..800&amp;family=Outfit:wght@100..900&amp;display=swap" rel="stylesheet" vid="7">
+    
+    
+
+    <style vid="8">
+        :root {
+            
+            --bg-deep: #020203;
+            --bg-panel: rgba(10, 12, 16, 0.6);
+            --text-main: #FFFFFF;
+            --text-muted: #8A93A6;
+            --text-dark: #3A4050;
+            
+            --neon-blue: #4A7DF5;
+            --neon-blue-glow: rgba(74, 125, 245, 0.4);
+            --neon-purple: #9D4EDD;
+            --neon-purple-glow: rgba(157, 78, 221, 0.4);
+            --neon-red: #FF2A55;
+            
+            --border-faint: rgba(255, 255, 255, 0.08);
+            --border-glow: rgba(74, 125, 245, 0.3);
+
+            
+            --font-display: 'Outfit', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+
+            
+            --section-gap: 12rem;
+            --container-w: 1400px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            font-family: var(--font-display);
+            font-weight: 300;
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(74, 125, 245, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 100% 100%, rgba(157, 78, 221, 0.05) 0%, transparent 40%);
+            background-attachment: fixed;
+        }
+
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: 
+                linear-gradient(var(--border-faint) 1px, transparent 1px),
+                linear-gradient(90deg, var(--border-faint) 1px, transparent 1px);
+            background-size: 100px 100px;
+            opacity: 0.15;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        
+        .sys-label {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .sys-label::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 4px;
+            background: var(--neon-blue);
+            box-shadow: 0 0 8px var(--neon-blue);
+        }
+        .sys-label.alert::before {
+            background: var(--neon-red);
+            box-shadow: 0 0 8px var(--neon-red);
+        }
+
+        .container {
+            max-width: var(--container-w);
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+        }
+
+        
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            padding: 1.5rem 0;
+            z-index: 100;
+            background: linear-gradient(to bottom, rgba(2,2,3,0.9) 0%, transparent 100%);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+        }
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: var(--container-w);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        .logo {
+            font-family: var(--font-display);
+            font-weight: 500;
+            font-size: 1.2rem;
+            letter-spacing: 0.15em;
+            text-decoration: none;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .logo svg {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: var(--text-main);
+            stroke-width: 1.5;
+        }
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+        }
+        .nav-links a {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+        .btn-glow {
+            background: transparent;
+            border: 1px solid var(--border-glow);
+            color: var(--neon-blue);
+            padding: 0.6rem 1.5rem;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+        .btn-glow::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(74, 125, 245, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        .btn-glow:hover {
+            box-shadow: 0 0 15px var(--neon-blue-glow), inset 0 0 10px var(--neon-blue-glow);
+            text-shadow: 0 0 5px var(--neon-blue);
+            border-color: var(--neon-blue);
+        }
+        .btn-glow:hover::before {
+            left: 100%;
+        }
+
+        
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding-top: 5rem;
+        }
+        
+        .hero-glow {
+            position: absolute;
+            bottom: 0; left: 50%;
+            transform: translateX(-50%);
+            width: 150vw;
+            height: 60vh;
+            background: radial-gradient(ellipse at bottom, rgba(74, 125, 245, 0.15) 0%, rgba(157, 78, 221, 0.05) 40%, transparent 70%);
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        .hero-arcs {
+            position: absolute;
+            bottom: 0; left: 0; right: 0; height: 50vh;
+            overflow: hidden;
+            z-index: 1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            perspective: 1000px;
+        }
+        .hero-arcs svg {
+            width: 120%;
+            height: 100%;
+            transform: rotateX(60deg) translateY(50px);
+            opacity: 0.6;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 900px;
+        }
+        
+        .tagline-gears {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-dark);
+            letter-spacing: 0.3em;
+        }
+        .tagline-gears span {
+            position: relative;
+            padding-bottom: 5px;
+            transition: color 0.3s ease;
+        }
+        .tagline-gears span.active {
+            color: var(--text-main);
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+        .tagline-gears span.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 2px;
+            background: var(--text-main);
+            box-shadow: 0 0 8px var(--text-main);
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 200;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 2rem;
+            background: linear-gradient(180deg, #FFFFFF 0%, #8A93A6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+        
+        
+        .hero-frame {
+            position: absolute;
+            top: 20%; bottom: 20%; left: 5%; right: 5%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .hero-frame::before, .hero-frame::after {
+            content: '+';
+            position: absolute;
+            font-family: var(--font-mono);
+            color: rgba(255,255,255,0.2);
+            font-size: 1.5rem;
+            line-height: 0;
+        }
+        .hero-frame::before { top: 0; left: 0; }
+        .hero-frame::after { bottom: 0; right: 0; }
+
+        
+        .social-proof {
+            padding: 2rem 0;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            background: rgba(10,12,16,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        .social-proof-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .social-proof .sys-label { margin-bottom: 0; }
+        .scanner-line {
+            position: absolute;
+            top: 0; bottom: 0; width: 1px;
+            background: linear-gradient(to bottom, transparent, var(--neon-blue), transparent);
+            box-shadow: 0 0 10px var(--neon-blue);
+            left: -10%;
+            animation: scan 4s infinite linear;
+        }
+        @keyframes scan {
+            0% { left: -10%; opacity: 0;}
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { left: 110%; opacity: 0;}
+        }
+
+        
+        .agitation {
+            padding: var(--section-gap) 0;
+            position: relative;
+        }
+        .agitation-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 4rem;
+        }
+        .sticky-col {
+            position: sticky;
+            top: 20vh;
+            height: fit-content;
+        }
+        .log-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            border-left: 1px solid rgba(255,255,255,0.1);
+            padding-left: 3rem;
+            position: relative;
+        }
+        .log-entry {
+            position: relative;
+            padding: 2rem;
+            background: linear-gradient(90deg, rgba(255,255,255,0.03) 0%, transparent 100%);
+            border: 1px solid transparent;
+            transition: all 0.4s ease;
+        }
+        .log-entry:hover {
+            border-color: rgba(255,255,255,0.1);
+            background: linear-gradient(90deg, rgba(74, 125, 245, 0.05) 0%, transparent 100%);
+        }
+        .log-entry::before {
+            content: '';
+            position: absolute;
+            left: -3rem; top: 50%; transform: translateY(-50%);
+            width: 1rem; height: 1px;
+            background: rgba(255,255,255,0.2);
+        }
+        .log-entry:hover::before {
+            background: var(--neon-blue);
+            box-shadow: 0 0 8px var(--neon-blue);
+        }
+        .log-time {
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        .log-entry p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+        }
+        .log-entry.resolution p {
+            color: var(--text-main);
+        }
+
+        
+        .value-prop {
+            padding: var(--section-gap) 0;
+        }
+        .vp-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+        
+        .vp-visual {
+            position: relative;
+            height: 500px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .vp-visual::before {
+            content: '';
+            position: absolute;
+            inset: 20px;
+            border-radius: 50%;
+            border: 1px dashed rgba(255,255,255,0.1);
+            animation: rotateSlow 20s linear infinite;
+        }
+        .vp-core {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--neon-purple) 0%, transparent 70%);
+            box-shadow: 0 0 40px var(--neon-purple-glow), inset 0 0 20px rgba(255,255,255,0.5);
+            position: relative;
+        }
+        .vp-core::after {
+            content: '';
+            position: absolute;
+            inset: -50px;
+            border-radius: 50%;
+            border: 1px solid rgba(157, 78, 221, 0.3);
+            border-left-color: transparent;
+            border-right-color: transparent;
+            animation: rotateFast 5s linear infinite;
+        }
+        @keyframes rotateSlow { 100% { transform: rotate(360deg); } }
+        @keyframes rotateFast { 100% { transform: rotate(-360deg); } }
+        
+        .vp-content h2 {
+            font-size: 2.5rem;
+            font-weight: 200;
+            margin: 1rem 0 2rem 0;
+            color: var(--text-main);
+        }
+        .vp-content p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+        .metric-tags {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        .m-tag {
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 0.5rem 1rem;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--neon-blue);
+            background: rgba(74, 125, 245, 0.05);
+            border-radius: 2px;
+        }
+
+        
+        .process {
+            padding: var(--section-gap) 0;
+            background: linear-gradient(to bottom, transparent, rgba(10,12,16,0.8), transparent);
+            border-top: 1px solid rgba(255,255,255,0.02);
+            border-bottom: 1px solid rgba(255,255,255,0.02);
+            position: relative;
+        }
+        .process-header {
+            text-align: center;
+            margin-bottom: 6rem;
+        }
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4rem;
+        }
+        .step-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .gauge {
+            width: 200px;
+            height: 200px;
+            position: relative;
+            margin-bottom: 2rem;
+        }
+        .gauge svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(135deg); 
+        }
+        .gauge-track {
+            fill: none;
+            stroke: rgba(255,255,255,0.05);
+            stroke-width: 2;
+        }
+        .gauge-fill {
+            fill: none;
+            stroke: url(#gaugeGradient);
+            stroke-width: 3;
+            stroke-dasharray: 400; 
+            stroke-dashoffset: 400;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 1s ease;
+        }
+        
+        .step-card:nth-child(1) .gauge-fill { stroke-dashoffset: 280; } 
+        .step-card:nth-child(2) .gauge-fill { stroke-dashoffset: 160; } 
+        .step-card:nth-child(3) .gauge-fill { stroke-dashoffset: 40; }  
+        
+        .gauge-num {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 200;
+            color: var(--text-main);
+        }
+        .gauge-num::after {
+            content: 'SYS';
+            position: absolute;
+            bottom: -15px; left: 50%;
+            transform: translateX(-50%);
+            font-family: var(--font-mono);
+            font-size: 0.6rem;
+            color: var(--text-dark);
+            letter-spacing: 0.1em;
+        }
+        .step-card h3 {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+        .step-card p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        
+        .stats {
+            padding: var(--section-gap) 0;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        .stat-block {
+            padding: 3rem 2rem;
+            border: 1px solid rgba(255,255,255,0.03);
+            background: linear-gradient(180deg, rgba(255,255,255,0.02) 0%, transparent 100%);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            min-height: 250px;
+        }
+        
+        .stat-block::before {
+            content: ''; position: absolute; top: -1px; left: -1px; width: 20px; height: 20px;
+            border-top: 1px solid var(--neon-blue); border-left: 1px solid var(--neon-blue);
+        }
+        .stat-block .sys-label { position: absolute; top: 1.5rem; left: 1.5rem; }
+        
+        .stat-val {
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 100;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+            font-variant-numeric: tabular-nums;
+        }
+        .stat-val span {
+            font-size: 1rem;
+            font-weight: 300;
+            color: var(--text-dark);
+            vertical-align: super;
+        }
+        .stat-desc {
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        
+        .faq {
+            padding: var(--section-gap) 0;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .faq-item {
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 2rem 0;
+            cursor: pointer;
+        }
+        .faq-q {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.2rem;
+            font-weight: 300;
+            color: var(--text-main);
+        }
+        .faq-q::before {
+            content: '>';
+            font-family: var(--font-mono);
+            color: var(--neon-purple);
+            margin-right: 1rem;
+            font-size: 1rem;
+            transition: transform 0.3s ease;
+        }
+        .faq-item:hover .faq-q { color: var(--neon-blue); }
+        .faq-item:hover .faq-q::before { color: var(--neon-blue); }
+        .faq-a {
+            padding-left: 2rem;
+            padding-top: 1rem;
+            color: var(--text-muted);
+            font-size: 1rem;
+            display: none; 
+        }
+        
+        .faq-item.open .faq-a { display: block; }
+        .faq-item.open .faq-q::before { transform: rotate(90deg); }
+
+        
+        .closing {
+            padding: var(--section-gap) 0;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            background: radial-gradient(circle at center, rgba(74, 125, 245, 0.05) 0%, transparent 60%);
+        }
+        .closing-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+        }
+        .closing-text h2 {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            font-weight: 200;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+        }
+        .form-group {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        .form-group label {
+            font-family: var(--font-mono);
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            position: absolute;
+            top: -10px; left: 0;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding: 1rem 0 0.5rem 0;
+            color: var(--text-main);
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            border-bottom-color: var(--neon-blue);
+            box-shadow: 0 10px 10px -10px var(--neon-blue-glow);
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+        .submit-btn {
+            background: var(--text-main);
+            color: var(--bg-deep);
+            border: none;
+            padding: 1rem 3rem;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        .submit-btn:hover {
+            background: var(--neon-blue);
+            color: var(--text-main);
+            box-shadow: 0 0 20px var(--neon-blue-glow);
+        }
+
+        
+        footer {
+            padding: 3rem 0;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            color: var(--text-dark);
+        }
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+        .footer-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+        .footer-links a:hover { color: var(--text-muted); }
+
+        
+        @media (max-width: 1024px) {
+            .agitation-grid, .vp-grid, .process-grid, .stats-grid, .closing-grid {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+            }
+            .sticky-col { position: relative; top: 0; margin-bottom: 2rem; }
+            .hero-arcs { height: 30vh; }
+            .log-entry::before { display: none; }
+            .log-container { padding-left: 0; border-left: none; }
+        }
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .tagline-gears { font-size: 0.6rem; }
+            .hero-frame { display: none; }
+            .stat-block { min-height: auto; padding: 2rem 1.5rem; }
+            .footer-inner { flex-direction: column; gap: 1rem; text-align: center; }
+        }
+    </style>
+</head>
+<body vid="9">
+
+    <nav vid="10">
+        <div class="nav-inner" vid="11">
+            <a href="#" class="logo" vid="12">
+                <svg viewBox="0 0 24 24" vid="13"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" vid="14"></path></svg>
+                LEVERIC
+            </a>
+            <div class="nav-links" vid="15">
+                <a href="#what-we-do" vid="16">System Architecture</a>
+                <a href="#process" vid="17">Deployment</a>
+            </div>
+            <button class="btn-glow" vid="18">Init System</button>
+        </div>
+    </nav>
+
+    <header class="hero" vid="19">
+        <div class="hero-glow" vid="20"></div>
+        <div class="hero-frame" vid="21"></div>
+        
+        
+        <div class="hero-arcs" vid="22">
+            <svg viewBox="0 0 1000 400" preserveAspectRatio="none" vid="23">
+                <defs vid="24">
+                    <linearGradient id="arcGlow" x1="0%" y1="0%" x2="100%" y2="0%" vid="25">
+                        <stop offset="0%" stop-color="rgba(74, 125, 245, 0)" vid="26"></stop>
+                        <stop offset="50%" stop-color="rgba(74, 125, 245, 0.8)" vid="27"></stop>
+                        <stop offset="100%" stop-color="rgba(74, 125, 245, 0)" vid="28"></stop>
+                    </linearGradient>
+                </defs>
+                <path d="M -200 400 Q 500 -100 1200 400" fill="none" stroke="url(#arcGlow)" stroke-width="2" filter="blur(4px)" vid="29"></path>
+                <path d="M -200 400 Q 500 -100 1200 400" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.5" vid="30"></path>
+                
+                <path d="M 0 400 Q 500 0 1000 400" fill="none" stroke="url(#arcGlow)" stroke-width="1" opacity="0.3" vid="31"></path>
+                <path d="M 200 400 Q 500 100 800 400" fill="none" stroke="url(#arcGlow)" stroke-width="1" opacity="0.1" vid="32"></path>
+                
+                
+                <line x1="480" y1="200" x2="300" y2="400" stroke="rgba(255,255,255,0.1)" stroke-width="1" vid="33"></line>
+                <line x1="520" y1="200" x2="700" y2="400" stroke="rgba(255,255,255,0.1)" stroke-width="1" vid="34"></line>
+            </svg>
+        </div>
+
+        <div class="container hero-content" vid="35">
+            <div class="tagline-gears" vid="36">
+                <span class="active" vid="37">ASSESS</span>
+                <span vid="38">BUILD</span>
+                <span vid="39">OPERATE</span>
+            </div>
+            <h1 vid="40">The engine inside<br vid="41">your business, automated.</h1>
+            <p vid="42">Leveric extracts the methodologies locked inside your operation and engineers them into AI-powered systems that sell, train, and scale without you.</p>
+        </div>
+    </header>
+
+    <section class="social-proof" vid="43">
+        <div class="scanner-line" vid="44"></div>
+        <div class="container social-proof-inner" vid="45">
+            <div class="sys-label" vid="46">[NET_LINK_ACTIVE]</div>
+            <div style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-dark); letter-spacing: 0.1em; text-transform: uppercase;" vid="47">
+                Validating methodologies across global service architectures
+            </div>
+            <div class="sys-label" vid="48">OP: NOMINAL</div>
+        </div>
+    </section>
+
+    <section class="agitation container" vid="49">
+        <div class="agitation-grid" vid="50">
+            <div class="sticky-col" vid="51">
+                <div class="sys-label alert" style="margin-bottom: 1rem;" vid="52">[SYS_ERROR: BOTTLENECK DETECTED]</div>
+                <h2 style="font-size: 2rem; font-weight: 200;" vid="53">Your best thinking<br vid="54">does not scale.</h2>
+            </div>
+            <div class="log-container" vid="55">
+                <div class="log-entry" vid="56">
+                    <span class="log-time" vid="57">ERR_01 // DEPENDENCY</span>
+                    <p vid="58">Methodology trapped in documents, calls, and courses. Requires human output to execute.</p>
+                </div>
+                <div class="log-entry" vid="59">
+                    <span class="log-time" vid="60">ERR_02 // ADOPTION_FAIL</span>
+                    <p vid="61">SaaS tools implemented but unused. Off-the-shelf AI output lacks proprietary voice and logic.</p>
+                </div>
+                <div class="log-entry" vid="62">
+                    <span class="log-time" vid="63">WARN_03 // COMPETITIVE_THREAT</span>
+                    <p vid="64">Market moving to autonomous delivery models. Current architecture cannot match velocity.</p>
+                </div>
+                <div class="log-entry resolution" vid="65">
+                    <span class="log-time" style="color: var(--neon-blue);" vid="66">RES_01 // ARCHITECTURE_UPDATE</span>
+                    <p vid="67">You don't need another tool. You need a custom engine built around your IP. We build it.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="what-we-do" class="value-prop container" vid="68">
+        <div class="vp-grid" vid="69">
+            <div class="vp-visual" vid="70">
+                <div class="vp-core" vid="71"></div>
+                
+                <div class="sys-label" style="position: absolute; top: 10%; left: 10%;" vid="72">[IP_EXTRACTION]</div>
+                <div class="sys-label" style="position: absolute; bottom: 10%; right: 10%;" vid="73">[LLM_INTEGRATION]</div>
+                <svg style="position: absolute; inset: 0; width: 100%; height: 100%;" viewBox="0 0 500 500" vid="74">
+                    <path d="M 250 100 L 400 250 L 250 400 L 100 250 Z" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1" vid="75"></path>
+                    <circle cx="250" cy="100" r="3" fill="var(--text-muted)" vid="76"></circle>
+                    <circle cx="400" cy="250" r="3" fill="var(--text-muted)" vid="77"></circle>
+                    <circle cx="250" cy="400" r="3" fill="var(--text-muted)" vid="78"></circle>
+                    <circle cx="100" cy="250" r="3" fill="var(--text-muted)" vid="79"></circle>
+                </svg>
+            </div>
+            <div class="vp-content" vid="80">
+                <div class="sys-label" vid="81">[SYSTEM_OVERVIEW]</div>
+                <h2 vid="82">We engineer leverage.</h2>
+                <p vid="83">We audit your operation to identify where AI creates the highest yield. Then we build the architecture.</p>
+                <p vid="84">Custom assessment tools, automated reasoning workflows, and AI agents trained exclusively on your methodology. Deployed directly into your tech stack. Not a demo sandbox. A live, working system that buys back hours and uncouples revenue from headcount.</p>
+                <div class="metric-tags" vid="85">
+                    <span class="m-tag" vid="86">CUSTOM_LLM</span>
+                    <span class="m-tag" vid="87">WORKFLOW_AUTO</span>
+                    <span class="m-tag" vid="88">IP_TRAINED</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="process" class="process" vid="89">
+        <div class="container" vid="90">
+            <div class="process-header" vid="91">
+                <div class="sys-label" style="justify-content: center; margin-bottom: 1rem;" vid="92">[DEPLOYMENT_SEQUENCE]</div>
+                <h2 style="font-size: 2.5rem; font-weight: 200;" vid="93">From extraction to execution.</h2>
+            </div>
+            
+            <div class="process-grid" vid="94">
+                
+                <svg style="width:0;height:0;position:absolute;" aria-hidden="true" focusable="false" vid="95">
+                  <defs vid="96">
+                    <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="100%" vid="97">
+                      <stop offset="0%" stop-color="#4A7DF5" vid="98"></stop>
+                      <stop offset="100%" stop-color="#9D4EDD" vid="99"></stop>
+                    </linearGradient>
+                  </defs>
+                </svg>
+
+                <div class="step-card" vid="100">
+                    <div class="gauge" vid="101">
+                        <svg viewBox="0 0 140 140" vid="102">
+                            <circle class="gauge-track" cx="70" cy="70" r="63" stroke-dasharray="297 400" vid="103"></circle>
+                            <circle class="gauge-fill" cx="70" cy="70" r="63" vid="104"></circle>
+                        </svg>
+                        <div class="gauge-num" vid="105">01</div>
+                    </div>
+                    <h3 vid="106">Assess</h3>
+                    <p vid="107">Telemetry mapping. We analyze workflows, extract your proprietary logic, locate the bottlenecks, and design the AI roadmap.</p>
+                </div>
+
+                <div class="step-card" vid="108">
+                    <div class="gauge" vid="109">
+                        <svg viewBox="0 0 140 140" vid="110">
+                            <circle class="gauge-track" cx="70" cy="70" r="63" stroke-dasharray="297 400" vid="111"></circle>
+                            <circle class="gauge-fill" cx="70" cy="70" r="63" vid="112"></circle>
+                        </svg>
+                        <div class="gauge-num" vid="113">02</div>
+                    </div>
+                    <h3 vid="114">Build</h3>
+                    <p vid="115">Engine construction. Custom AI models trained on your methodologies, integrating seamlessly into your existing operational stack.</p>
+                </div>
+
+                <div class="step-card" vid="116">
+                    <div class="gauge" vid="117">
+                        <svg viewBox="0 0 140 140" vid="118">
+                            <circle class="gauge-track" cx="70" cy="70" r="63" stroke-dasharray="297 400" vid="119"></circle>
+                            <circle class="gauge-fill" cx="70" cy="70" r="63" vid="120"></circle>
+                        </svg>
+                        <div class="gauge-num" vid="121">03</div>
+                    </div>
+                    <h3 vid="122">Operate</h3>
+                    <p vid="123">Live deployment. Continuous optimization, team training, and system monitoring to ensure absolute adoption and ROI.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats container" vid="124">
+        <div class="sys-label" style="margin-bottom: 2rem;" vid="125">[PERFORMANCE_METRICS]</div>
+        <div class="stats-grid" vid="126">
+            <div class="stat-block" vid="127">
+                <div class="sys-label" vid="128">VELOCITY</div>
+                <div class="stat-val" vid="129">3<span vid="130">-4</span></div>
+                <div class="stat-desc" vid="131">Weeks to Deployable Product</div>
+                
+                <div style="position: absolute; bottom: 0; left: 0; height: 2px; width: 30%; background: var(--neon-blue); box-shadow: 0 0 10px var(--neon-blue);" vid="132"></div>
+            </div>
+            <div class="stat-block" vid="133">
+                <div class="sys-label" vid="134">EFFICIENCY</div>
+                <div class="stat-val" vid="135">24<span vid="136">/7</span></div>
+                <div class="stat-desc" vid="137">Systems Executing Autonomously</div>
+                <div style="position: absolute; bottom: 0; left: 0; height: 2px; width: 60%; background: var(--neon-purple); box-shadow: 0 0 10px var(--neon-purple);" vid="138"></div>
+            </div>
+            <div class="stat-block" vid="139">
+                <div class="sys-label" vid="140">OUTPUT</div>
+                <div class="stat-val" vid="141">∞</div>
+                <div class="stat-desc" vid="142">Scale Without Headcount</div>
+                <div style="position: absolute; bottom: 0; left: 0; height: 2px; width: 100%; background: var(--text-muted);" vid="143"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq container" vid="144">
+        <div class="sys-label" style="margin-bottom: 2rem; text-align: center; justify-content: center;" vid="145">[QUERY_LOGS]</div>
+        
+        <div class="faq-item open" vid="146">
+            <div class="faq-q" vid="147">What types of service businesses do you optimize?</div>
+            <div class="faq-a" vid="148">We partner with consultancies, agencies, coaching networks, and specialized professional services where proprietary frameworks and intellectual property are the core value drivers.</div>
+        </div>
+        <div class="faq-item" vid="149">
+            <div class="faq-q" vid="150">Do we need an internal tech team?</div>
+            <div class="faq-a" vid="151">Negative. We operate as your fractional AI engineering wing. We handle architecture, deployment, and ongoing maintenance.</div>
+        </div>
+        <div class="faq-item" vid="152">
+            <div class="faq-q" vid="153">What happens post-deployment?</div>
+            <div class="faq-a" vid="154">Phase 03 (Operate) engages. We don't drop code and leave. We monitor telemetry, refine prompt logic based on edge cases, and ensure your team actually adopts the system.</div>
+        </div>
+        <div class="faq-item" vid="155">
+            <div class="faq-q" vid="156">We tried GPTs and they sounded generic.</div>
+            <div class="faq-a" vid="157">Off-the-shelf tools lack context. We build RAG (Retrieval-Augmented Generation) architectures that anchor the AI strictly to your past deliverables, transcripts, and methodologies. It sounds like you because it is built of you.</div>
+        </div>
+    </section>
+
+    <section class="closing" vid="158">
+        <div class="container closing-grid" vid="159">
+            <div class="closing-text" vid="160">
+                <div class="sys-label" style="margin-bottom: 1rem;" vid="161">[INITIATE_HANDSHAKE]</div>
+                <h2 vid="162">Your expertise is your edge.<br vid="163">We turn it into systems that scale.</h2>
+                <p style="color: var(--text-muted); font-size: 1.1rem; margin-top: 1rem; max-width: 400px;" vid="164">
+                    Request a telemetry audit. We will identify the exact nodes in your operation where AI can multiply output.
+                </p>
+            </div>
+            
+            <div class="contact-form" style="background: rgba(10,12,16,0.8); padding: 3rem; border: 1px solid rgba(255,255,255,0.05); position: relative;" vid="165">
+                
+                <div style="position: absolute; top: -1px; right: -1px; width: 30px; height: 30px; border-top: 2px solid var(--neon-blue); border-right: 2px solid var(--neon-blue);" vid="166"></div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;" vid="167">
+                    <div class="form-group" vid="168">
+                        <label vid="169">First Name</label>
+                        <input type="text" placeholder="_" vid="170">
+                    </div>
+                    <div class="form-group" vid="171">
+                        <label vid="172">Last Name</label>
+                        <input type="text" placeholder="_" vid="173">
+                    </div>
+                </div>
+                <div class="form-group" style="margin-top: 1rem;" vid="174">
+                    <label vid="175">Email Address</label>
+                    <input type="email" placeholder="_" vid="176">
+                </div>
+                <div class="form-group" style="margin-top: 1rem;" vid="177">
+                    <label vid="178">Business Website</label>
+                    <input type="text" placeholder="_" vid="179">
+                </div>
+                <div class="form-group" style="margin-top: 1rem;" vid="180">
+                    <label vid="181">System Requirements</label>
+                    <textarea placeholder="Describe current bottlenecks..." vid="182"></textarea>
+                </div>
+                <button class="submit-btn" vid="183">Execute Transmission</button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="container" vid="184">
+        <div class="footer-inner" vid="185">
+            <div class="copyright" vid="186">
+                SYS.V.2026 // © LEVERIC PTY LTD. ALL SYSTEMS NOMINAL.
+            </div>
+            <div class="footer-links" vid="187">
+                <a href="#" vid="188">Terms &amp; Conditions</a>
+                <a href="#" vid="189">Privacy Protocol</a>
+                <a href="mailto:hello@leveric.ai" vid="190">hello@leveric.ai</a>
+            </div>
+        </div>
+    </footer>
+
+
+</body></html>

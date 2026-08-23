@@ -1,0 +1,396 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">Ambient Transcript AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" vid="7">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" vid="8"></script>
+
+    
+
+    <style vid="9">
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --glass-highlight: rgba(255, 255, 255, 0.2);
+            --text-primary: rgba(255, 255, 255, 0.9);
+            --text-secondary: rgba(255, 255, 255, 0.6);
+            --glow-active: 0 0 24px 4px rgba(255, 255, 255, 0.5), 0 0 8px 0px rgba(255, 255, 255, 0.8);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body, html {
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #050505; 
+            color: var(--text-primary);
+        }
+
+        
+        #bg-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        
+        .app-viewport {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            
+            max-width: 500px;
+            margin: 0 auto;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+        }
+
+        
+        .system-header {
+            padding: 24px 24px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            opacity: 0.8;
+        }
+
+        .meta-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .live-dot {
+            width: 6px;
+            height: 6px;
+            background: #ff453a;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #ff453a;
+            animation: pulse 2s infinite;
+        }
+
+        
+        .content-stage {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+        }
+
+        
+        .glass-lens {
+            position: relative;
+            width: calc(100% - 40px); 
+            height: 65vh;
+            background: var(--glass-bg);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-radius: 24px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 
+                inset 0 1px 1px var(--glass-highlight),
+                0 24px 48px rgba(0, 0, 0, 0.4);
+            padding: 32px 28px;
+            overflow: hidden;
+        }
+
+        
+        .lens-content-mask {
+            height: 100%;
+            mask-image: linear-gradient(to bottom, black 65%, transparent 95%);
+            -webkit-mask-image: linear-gradient(to bottom, black 65%, transparent 95%);
+        }
+
+        
+        .transcript-text {
+            font-size: 17px;
+            line-height: 1.6;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.85);
+            letter-spacing: -0.01em;
+        }
+
+        .inline-tag {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2px 8px;
+            margin: 0 4px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            vertical-align: middle;
+            background: rgba(255, 255, 255, 0.05);
+            transform: translateY(-1px); 
+        }
+
+        
+        .spatial-dial {
+            position: absolute;
+            right: 0px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 140px;
+            height: 400px;
+            pointer-events: none; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-end;
+            z-index: 10;
+        }
+
+        .dial-pill {
+            pointer-events: auto; 
+            position: absolute;
+            padding: 10px 20px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            transform-origin: center right;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        
+        .dial-pill.active {
+            background: #ffffff;
+            color: #000000;
+            font-weight: 600;
+            border: none;
+            box-shadow: var(--glow-active);
+            transform: translateY(0) translateX(-16px) scale(1.1) rotate(0deg);
+            z-index: 5;
+        }
+
+        .dial-pill.pos-minus-1 { transform: translateY(-52px) translateX(4px) scale(0.9) rotate(-6deg); opacity: 0.9; z-index: 4; }
+        .dial-pill.pos-minus-2 { transform: translateY(-96px) translateX(16px) scale(0.8) rotate(-12deg); opacity: 0.6; z-index: 3; }
+        .dial-pill.pos-minus-3 { transform: translateY(-132px) translateX(32px) scale(0.7) rotate(-18deg); opacity: 0.3; z-index: 2; }
+        
+        .dial-pill.pos-plus-1 { transform: translateY(52px) translateX(4px) scale(0.9) rotate(6deg); opacity: 0.9; z-index: 4; }
+        .dial-pill.pos-plus-2 { transform: translateY(96px) translateX(16px) scale(0.8) rotate(12deg); opacity: 0.6; z-index: 3; }
+        .dial-pill.pos-plus-3 { transform: translateY(132px) translateX(32px) scale(0.7) rotate(18deg); opacity: 0.3; z-index: 2; }
+
+        
+        .bottom-context {
+            padding: 24px;
+            padding-bottom: 48px;
+        }
+
+        .audio-wave {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            height: 24px;
+            opacity: 0.5;
+        }
+
+        .wave-bar {
+            width: 3px;
+            background: #fff;
+            border-radius: 2px;
+            animation: wave 1.2s ease-in-out infinite;
+        }
+
+        .wave-bar:nth-child(1) { height: 40%; animation-delay: 0.0s; }
+        .wave-bar:nth-child(2) { height: 80%; animation-delay: 0.1s; }
+        .wave-bar:nth-child(3) { height: 100%; animation-delay: 0.2s; }
+        .wave-bar:nth-child(4) { height: 60%; animation-delay: 0.3s; }
+        .wave-bar:nth-child(5) { height: 30%; animation-delay: 0.4s; }
+        .wave-bar:nth-child(6) { height: 70%; animation-delay: 0.5s; }
+        .wave-bar:nth-child(7) { height: 90%; animation-delay: 0.6s; }
+        .wave-bar:nth-child(8) { height: 50%; animation-delay: 0.7s; }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 69, 58, 0.4); }
+            70% { box-shadow: 0 0 0 6px rgba(255, 69, 58, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 69, 58, 0); }
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: scaleY(0.5); }
+            50% { transform: scaleY(1); }
+        }
+
+    </style>
+</head>
+<body vid="10">
+
+    
+    <div id="bg-canvas" vid="11"></div>
+
+    
+    <div class="app-viewport" vid="12">
+        
+        <header class="system-header" vid="13">
+            <div class="meta-title" vid="14">
+                <div class="live-dot" vid="15"></div>
+                Live Sentiment Analysis
+            </div>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vid="16">
+                <circle cx="12" cy="12" r="1" vid="17"></circle>
+                <circle cx="19" cy="12" r="1" vid="18"></circle>
+                <circle cx="5" cy="12" r="1" vid="19"></circle>
+            </svg>
+        </header>
+
+        <main class="content-stage" vid="20">
+            
+            <div class="glass-lens" vid="21">
+                <div class="lens-content-mask" vid="22">
+                    <p class="transcript-text" vid="23">
+                        <span class="inline-tag" vid="24">EXCITED</span> And we're off under the lights here at Manchester's Old Trafford, the Theatre of Dreams. <span class="inline-tag" vid="25">LOUDLY</span> Manchester United in their iconic red shirts, pushing forward with intent straight from the whistle. Bruno Fernandes picks up the ball in midfield—he's got options left and right—threads a delightful pass through to Rashford on the flank. He's one-on-one with the defender, cuts inside, looks for the shot...
+                    </p>
+                </div>
+            </div>
+
+            <aside class="spatial-dial" vid="26">
+                
+                <div class="dial-pill pos-minus-3" vid="27">Shouts</div>
+                <div class="dial-pill pos-minus-2" vid="28">Sings</div>
+                <div class="dial-pill pos-minus-1" vid="29">Whispers</div>
+                <div class="dial-pill active" vid="30">Laughing</div>
+                <div class="dial-pill pos-plus-1" vid="31">Exhales</div>
+                <div class="dial-pill pos-plus-2" vid="32">Sings</div>
+                <div class="dial-pill pos-plus-3" vid="33">Hums</div>
+            </aside>
+
+        </main>
+
+        <footer class="bottom-context" vid="34">
+            <div class="audio-wave" vid="35">
+                <div class="wave-bar" vid="36"></div>
+                <div class="wave-bar" vid="37"></div>
+                <div class="wave-bar" vid="38"></div>
+                <div class="wave-bar" vid="39"></div>
+                <div class="wave-bar" vid="40"></div>
+                <div class="wave-bar" vid="41"></div>
+                <div class="wave-bar" vid="42"></div>
+                <div class="wave-bar" vid="43"></div>
+            </div>
+        </footer>
+
+    </div>
+
+    
+    <script vid="44">
+        const container = document.getElementById('bg-canvas');
+        
+        
+        const scene = new THREE.Scene();
+        const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+        const renderer = new THREE.WebGLRenderer({ antialias: false, alpha: false });
+        
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        container.appendChild(renderer.domElement);
+
+        
+        
+        
+        const fragmentShader = `
+            uniform float u_time;
+            uniform vec2 u_resolution;
+
+            // Pseudo-random generator for noise
+            float random(vec2 st) {
+                return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
+            }
+
+            void main() {
+                vec2 st = gl_FragCoord.xy / u_resolution.xy;
+                
+                // Base gradient colors (Deep space blue/slate)
+                vec3 color1 = vec3(0.07, 0.13, 0.21); // #122236 approx
+                vec3 color2 = vec3(0.16, 0.28, 0.42); // #2A486A approx
+                vec3 color3 = vec3(0.35, 0.35, 0.34); // #5A5A58 approx (bottom fade)
+
+                // Evolving motion
+                vec2 q = st;
+                q.x += sin(u_time * 0.1) * 0.1;
+                q.y += cos(u_time * 0.15) * 0.1;
+
+                // Blend gradients
+                float mix1 = smoothstep(0.0, 1.0, q.y + sin(q.x * 3.14 + u_time * 0.2) * 0.2);
+                float mix2 = smoothstep(0.0, 0.8, 1.0 - q.y);
+
+                vec3 bg = mix(color3, mix(color1, color2, mix1), mix2);
+
+                // Add fine, high-frequency film grain
+                float noise = (random(st * u_time) - 0.5) * 0.08;
+                bg += noise;
+
+                gl_FragColor = vec4(bg, 1.0);
+            }
+        `;
+
+        const vertexShader = `
+            void main() {
+                gl_Position = vec4(position, 1.0);
+            }
+        `;
+
+        const uniforms = {
+            u_time: { value: 0.0 },
+            u_resolution: { value: new THREE.Vector2() }
+        };
+
+        const material = new THREE.ShaderMaterial({
+            vertexShader,
+            fragmentShader,
+            uniforms
+        });
+
+        const plane = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material);
+        scene.add(plane);
+
+        
+        function onWindowResize() {
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            uniforms.u_resolution.value.x = renderer.domElement.width;
+            uniforms.u_resolution.value.y = renderer.domElement.height;
+        }
+        window.addEventListener('resize', onWindowResize);
+        onWindowResize();
+
+        
+        function animate(time) {
+            requestAnimationFrame(animate);
+            uniforms.u_time.value = time * 0.001;
+            renderer.render(scene, camera);
+        }
+        animate(0);
+    </script>
+
+</body></html>

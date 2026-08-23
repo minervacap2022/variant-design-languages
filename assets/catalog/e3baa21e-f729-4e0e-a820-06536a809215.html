@@ -1,0 +1,419 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">Void Journal</title>
+    <style vid="5">
+        :root {
+            
+            --void-black: #050608;
+            --shadow-tone: #0f1215;
+            --fog-teal: #213038;
+            --fog-light: #4a5d66;
+            --backlight-warm: #a89f91;
+            --text-primary: #e6e8eb;
+            --text-muted: #6b7a85;
+            
+            
+            --spacing-unit: 8px;
+            --border-radius: 2px; 
+            --font-main: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            --font-display: "Courier New", Courier, monospace; 
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--void-black);
+            background: linear-gradient(
+                180deg, 
+                var(--void-black) 0%, 
+                var(--shadow-tone) 40%, 
+                var(--fog-teal) 70%, 
+                var(--backlight-warm) 120%
+            );
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        
+        .atmosphere {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+            mix-blend-mode: overlay;
+        }
+
+        
+        header {
+            padding: 40px 24px 20px;
+            z-index: 10;
+            position: relative;
+        }
+
+        h1 {
+            font-family: var(--font-main);
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-primary);
+            opacity: 0.8;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        h1::before {
+            content: '';
+            display: block;
+            width: 6px;
+            height: 6px;
+            background: var(--text-primary);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--text-primary);
+        }
+
+        
+        .journal-stream {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0 24px;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+            mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+            padding-bottom: 120px; 
+        }
+
+        
+        .journal-stream::-webkit-scrollbar {
+            display: none;
+        }
+
+        
+        .entry {
+            position: relative;
+            transition: all 0.5s ease;
+        }
+
+        .entry-meta {
+            font-family: var(--font-display);
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .entry-content {
+            font-size: 16px;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 300;
+        }
+
+        
+        
+        
+        .stage-0 .entry-content {
+            text-shadow: 0 0 1px rgba(255,255,255,0.2);
+        }
+
+        
+        .stage-1 {
+            opacity: 0.8;
+            transform: translateX(4px);
+        }
+        .stage-1 .entry-content {
+            filter: blur(0.4px);
+            letter-spacing: 0.5px;
+        }
+
+        
+        .stage-2 {
+            opacity: 0.6;
+            transform: skewX(-2deg) translateX(8px);
+        }
+        .stage-2 .entry-content {
+            filter: blur(1.5px);
+            color: var(--fog-light);
+            font-family: var(--font-display); 
+        }
+
+        
+        .stage-3 {
+            opacity: 0.4;
+            transform: skewX(10deg) scale(0.95);
+            pointer-events: none;
+        }
+        .stage-3 .entry-content {
+            filter: blur(3px);
+            text-shadow: 2px 0 red, -2px 0 cyan; 
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: clip;
+        }
+        .stage-3 .entry-meta::after {
+            content: " [DATA LOSS]";
+            color: #ff4444;
+        }
+
+        
+        .input-dock {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 24px;
+            background: linear-gradient(to top, var(--void-black) 20%, transparent 100%);
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .input-container {
+            position: relative;
+            width: 100%;
+        }
+
+        textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            padding: 16px;
+            font-family: var(--font-main);
+            font-size: 16px;
+            resize: none;
+            border-radius: 2px;
+            height: 60px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        textarea:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.07);
+            border-color: var(--fog-light);
+            height: 120px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+        }
+
+        textarea::placeholder {
+            color: rgba(255, 255, 255, 0.2);
+            font-style: italic;
+        }
+
+        .submit-btn {
+            position: absolute;
+            bottom: 16px;
+            right: 16px;
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            font-family: var(--font-display);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        textarea:focus + .submit-btn,
+        textarea:not(:placeholder-shown) + .submit-btn {
+            opacity: 1;
+        }
+
+        
+        .distortion-layer {
+            position: absolute;
+            width: 0;
+            height: 0;
+        }
+
+        
+        .dust {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            animation: float 10s infinite linear;
+            z-index: 5;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+            20% { opacity: 0.5; }
+            80% { opacity: 0.5; }
+            100% { transform: translateY(-10vh) translateX(20px); opacity: 0; }
+        }
+
+    </style>
+</head>
+<body vid="6">
+
+    
+    <div class="atmosphere" vid="7"></div>
+    
+    
+    <script vid="8">
+        
+        for(let i=0; i<30; i++) {
+            let mote = document.createElement('div');
+            mote.className = 'dust';
+            mote.style.left = Math.random() * 100 + 'vw';
+            mote.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            mote.style.animationDelay = (Math.random() * 5) + 's';
+            document.body.appendChild(mote);
+        }
+    </script>
+
+    <header vid="9">
+        <h1 vid="10">ENTROPY LOG_</h1>
+    </header>
+
+    <div class="journal-stream" vid="11">
+        
+        
+        <div class="entry stage-0" vid="12">
+            <div class="entry-meta" vid="13">
+                <span vid="14">Cycle 492.01</span>
+                <span vid="15">Just Now</span>
+            </div>
+            <div class="entry-content" vid="16">
+                The silence is louder tonight. I saw the silhouette again on the ridge, motionless. It feels like the sky is pressing down on my chest. I'm afraid to sleep.
+            </div>
+        </div>
+
+        
+        <div class="entry stage-1" vid="17">
+            <div class="entry-meta" vid="18">
+                <span vid="19">Cycle 491.98</span>
+                <span vid="20">1 Day Ago</span>
+            </div>
+            <div class="entry-content" vid="21">
+                Found a strange geometric marking on the doorframe. Not sure if I put it there or if it was always there. The memory is slippery, like oil.
+            </div>
+        </div>
+
+        
+        <div class="entry stage-2" vid="22">
+            <div class="entry-meta" vid="23">
+                <span vid="24">Cycle 485.44</span>
+                <span vid="25">7 Days Ago</span>
+            </div>
+            <div class="entry-content" vid="26">
+                Dreams of vast oceans beneath the ice. Something huge moving in the deep. I woke up screaming but no sound came out. Why is the light so cold?
+            </div>
+        </div>
+
+        
+        <div class="entry stage-3" vid="27">
+            <div class="entry-meta" vid="28">
+                <span vid="29">Cycle 420.00</span>
+                <span vid="30">Unknown</span>
+            </div>
+            <div class="entry-content" vid="31">
+                THEY ARE WATCHING THEY ARE WATCHING DO NOT LOOK UP DO NOT LOOK UP THE STARS ARE WRONG THE GEOMETRY IS WRONG
+            </div>
+        </div>
+
+        
+        <div class="entry stage-3" style="filter: blur(5px); opacity: 0.2;" vid="32">
+            <div class="entry-meta" vid="33">
+                <span vid="34">Cycle 001.00</span>
+                <span vid="35">Unknown</span>
+            </div>
+            <div class="entry-content" vid="36">
+                Start log. Everything is normal. Everything is fine.
+            </div>
+        </div>
+
+    </div>
+
+    <div class="input-dock" vid="37">
+        <div class="input-container" vid="38">
+            <textarea placeholder="Record the signal..." vid="39"></textarea>
+            <button class="submit-btn" vid="40">Transmit</button>
+        </div>
+    </div>
+
+    
+    <script vid="41">
+        
+        const btn = document.querySelector('.submit-btn');
+        const textarea = document.querySelector('textarea');
+        const stream = document.querySelector('.journal-stream');
+
+        btn.addEventListener('click', () => {
+            if(!textarea.value) return;
+
+            
+            const newEntry = document.createElement('div');
+            newEntry.className = 'entry stage-0';
+            newEntry.style.animation = 'fadeIn 1s ease';
+            
+            const meta = document.createElement('div');
+            meta.className = 'entry-meta';
+            meta.innerHTML = `<span>Cycle ${(Math.random()*500 + 492).toFixed(2)}</span><span>Syncing...</span>`;
+
+            const content = document.createElement('div');
+            content.className = 'entry-content';
+            content.innerText = textarea.value;
+
+            newEntry.appendChild(meta);
+            newEntry.appendChild(content);
+
+            
+            stream.insertBefore(newEntry, stream.firstChild);
+            textarea.value = '';
+            
+            
+            const entries = document.querySelectorAll('.entry');
+            entries.forEach((entry, index) => {
+                
+                entry.classList.remove('stage-0', 'stage-1', 'stage-2', 'stage-3');
+                
+                
+                if (index === 0) entry.classList.add('stage-0');
+                else if (index < 3) entry.classList.add('stage-1');
+                else if (index < 5) entry.classList.add('stage-2');
+                else entry.classList.add('stage-3');
+            });
+        });
+
+        
+        const styleSheet = document.createElement("style");
+        styleSheet.innerText = `
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(-20px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+    </script>
+
+</body></html>

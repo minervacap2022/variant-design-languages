@@ -1,0 +1,1338 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Gratitude Garden</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0" rel="stylesheet" vid="7">
+    <style vid="8">
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #F3F0FA; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .preserve-3d {
+            transform-style: preserve-3d;
+        }
+        
+        .iso-platform {
+            transform: rotateX(60deg) rotateZ(-45deg);
+            background-color: #B4A5FA;
+            border-radius: 36px;
+            box-shadow: 
+                -1px 1px 0 #9E8EE3,
+                -2px 2px 0 #9E8EE3,
+                -3px 3px 0 #9E8EE3,
+                -4px 4px 0 #9E8EE3,
+                -5px 5px 0 #9E8EE3,
+                -6px 6px 0 #9E8EE3,
+                -7px 7px 0 #9E8EE3,
+                -8px 8px 0 #9E8EE3,
+                -15px 25px 40px rgba(158, 142, 227, 0.4);
+        }
+
+        .iso-upright {
+            transform: rotateZ(45deg) rotateX(-60deg);
+        }
+
+        @keyframes float-platform {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+        .animate-float-platform {
+            animation: float-platform 6s ease-in-out infinite;
+        }
+
+        @keyframes ring-pulse {
+            0% { transform: scale(0.8); opacity: 0.8; }
+            100% { transform: scale(3.5); opacity: 0; }
+        }
+        .animate-ring-1 { animation: ring-pulse 2.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite; }
+        .animate-ring-2 { animation: ring-pulse 2.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite 0.8s; }
+        .animate-ring-3 { animation: ring-pulse 2.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite 1.6s; }
+
+        .ease-spring {
+            transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        * {
+            -webkit-tap-highlight-color: transparent;
+        }
+    </style>
+
+  <style type="text/css">
+*, ::before, ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}
+
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}/*
+! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com
+*//*
+1. Prevent padding and border from affecting element width. (https://github.com/mozdevs/cssremedy/issues/4)
+2. Allow adding a border to an element by just adding a border-width. (https://github.com/tailwindcss/tailwindcss/pull/116)
+*/
+
+*,
+::before,
+::after {
+  box-sizing: border-box; /* 1 */
+  border-width: 0; /* 2 */
+  border-style: solid; /* 2 */
+  border-color: #e5e7eb; /* 2 */
+}
+
+::before,
+::after {
+  --tw-content: '';
+}
+
+/*
+1. Use a consistent sensible line-height in all browsers.
+2. Prevent adjustments of font size after orientation changes in iOS.
+3. Use a more readable tab size.
+4. Use the user's configured `sans` font-family by default.
+5. Use the user's configured `sans` font-feature-settings by default.
+6. Use the user's configured `sans` font-variation-settings by default.
+7. Disable tap highlights on iOS
+*/
+
+html,
+:host {
+  line-height: 1.5; /* 1 */
+  -webkit-text-size-adjust: 100%; /* 2 */
+  -moz-tab-size: 4; /* 3 */
+  tab-size: 4; /* 3 */
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; /* 4 */
+  font-feature-settings: normal; /* 5 */
+  font-variation-settings: normal; /* 6 */
+  -webkit-tap-highlight-color: transparent; /* 7 */
+}
+
+/*
+1. Remove the margin in all browsers.
+2. Inherit line-height from `html` so users can set them as a class directly on the `html` element.
+*/
+
+body {
+  margin: 0; /* 1 */
+  line-height: inherit; /* 2 */
+}
+
+/*
+1. Add the correct height in Firefox.
+2. Correct the inheritance of border color in Firefox. (https://bugzilla.mozilla.org/show_bug.cgi?id=190655)
+3. Ensure horizontal rules are visible by default.
+*/
+
+hr {
+  height: 0; /* 1 */
+  color: inherit; /* 2 */
+  border-top-width: 1px; /* 3 */
+}
+
+/*
+Add the correct text decoration in Chrome, Edge, and Safari.
+*/
+
+abbr:where([title]) {
+  text-decoration: underline dotted;
+}
+
+/*
+Remove the default font size and weight for headings.
+*/
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/*
+Reset links to optimize for opt-in styling instead of opt-out.
+*/
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+/*
+Add the correct font weight in Edge and Safari.
+*/
+
+b,
+strong {
+  font-weight: bolder;
+}
+
+/*
+1. Use the user's configured `mono` font-family by default.
+2. Use the user's configured `mono` font-feature-settings by default.
+3. Use the user's configured `mono` font-variation-settings by default.
+4. Correct the odd `em` font sizing in all browsers.
+*/
+
+code,
+kbd,
+samp,
+pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; /* 1 */
+  font-feature-settings: normal; /* 2 */
+  font-variation-settings: normal; /* 3 */
+  font-size: 1em; /* 4 */
+}
+
+/*
+Add the correct font size in all browsers.
+*/
+
+small {
+  font-size: 80%;
+}
+
+/*
+Prevent `sub` and `sup` elements from affecting the line height in all browsers.
+*/
+
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+sup {
+  top: -0.5em;
+}
+
+/*
+1. Remove text indentation from table contents in Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=999088, https://bugs.webkit.org/show_bug.cgi?id=201297)
+2. Correct table border color inheritance in all Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=935729, https://bugs.webkit.org/show_bug.cgi?id=195016)
+3. Remove gaps between table borders by default.
+*/
+
+table {
+  text-indent: 0; /* 1 */
+  border-color: inherit; /* 2 */
+  border-collapse: collapse; /* 3 */
+}
+
+/*
+1. Change the font styles in all browsers.
+2. Remove the margin in Firefox and Safari.
+3. Remove default padding in all browsers.
+*/
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: inherit; /* 1 */
+  font-feature-settings: inherit; /* 1 */
+  font-variation-settings: inherit; /* 1 */
+  font-size: 100%; /* 1 */
+  font-weight: inherit; /* 1 */
+  line-height: inherit; /* 1 */
+  letter-spacing: inherit; /* 1 */
+  color: inherit; /* 1 */
+  margin: 0; /* 2 */
+  padding: 0; /* 3 */
+}
+
+/*
+Remove the inheritance of text transform in Edge and Firefox.
+*/
+
+button,
+select {
+  text-transform: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Remove default button styles.
+*/
+
+button,
+input:where([type='button']),
+input:where([type='reset']),
+input:where([type='submit']) {
+  -webkit-appearance: button; /* 1 */
+  background-color: transparent; /* 2 */
+  background-image: none; /* 2 */
+}
+
+/*
+Use the modern Firefox focus style for all focusable elements.
+*/
+
+:-moz-focusring {
+  outline: auto;
+}
+
+/*
+Remove the additional `:invalid` styles in Firefox. (https://github.com/mozilla/gecko-dev/blob/2f9eacd9d3d995c937b4251a5557d95d494c9be1/layout/style/res/forms.css#L728-L737)
+*/
+
+:-moz-ui-invalid {
+  box-shadow: none;
+}
+
+/*
+Add the correct vertical alignment in Chrome and Firefox.
+*/
+
+progress {
+  vertical-align: baseline;
+}
+
+/*
+Correct the cursor style of increment and decrement buttons in Safari.
+*/
+
+::-webkit-inner-spin-button,
+::-webkit-outer-spin-button {
+  height: auto;
+}
+
+/*
+1. Correct the odd appearance in Chrome and Safari.
+2. Correct the outline style in Safari.
+*/
+
+[type='search'] {
+  -webkit-appearance: textfield; /* 1 */
+  outline-offset: -2px; /* 2 */
+}
+
+/*
+Remove the inner padding in Chrome and Safari on macOS.
+*/
+
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Change font properties to `inherit` in Safari.
+*/
+
+::-webkit-file-upload-button {
+  -webkit-appearance: button; /* 1 */
+  font: inherit; /* 2 */
+}
+
+/*
+Add the correct display in Chrome and Safari.
+*/
+
+summary {
+  display: list-item;
+}
+
+/*
+Removes the default spacing and border for appropriate elements.
+*/
+
+blockquote,
+dl,
+dd,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+hr,
+figure,
+p,
+pre {
+  margin: 0;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+ol,
+ul,
+menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+Reset default styling for dialogs.
+*/
+dialog {
+  padding: 0;
+}
+
+/*
+Prevent resizing textareas horizontally by default.
+*/
+
+textarea {
+  resize: vertical;
+}
+
+/*
+1. Reset the default placeholder opacity in Firefox. (https://github.com/tailwindlabs/tailwindcss/issues/3300)
+2. Set the default placeholder color to the user's configured gray 400 color.
+*/
+
+input::placeholder,
+textarea::placeholder {
+  opacity: 1; /* 1 */
+  color: #9ca3af; /* 2 */
+}
+
+/*
+Set the default cursor for buttons.
+*/
+
+button,
+[role="button"] {
+  cursor: pointer;
+}
+
+/*
+Make sure disabled buttons don't get the pointer cursor.
+*/
+:disabled {
+  cursor: default;
+}
+
+/*
+1. Make replaced elements `display: block` by default. (https://github.com/mozdevs/cssremedy/issues/14)
+2. Add `vertical-align: middle` to align replaced elements more sensibly by default. (https://github.com/jensimmons/cssremedy/issues/14#issuecomment-634934210)
+   This can trigger a poorly considered lint error in some tools but is included by design.
+*/
+
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block; /* 1 */
+  vertical-align: middle; /* 2 */
+}
+
+/*
+Constrain images and videos to the parent width and preserve their intrinsic aspect ratio. (https://github.com/mozdevs/cssremedy/issues/14)
+*/
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Make elements with the HTML hidden attribute stay hidden by default */
+[hidden]:where(:not([hidden="until-found"])) {
+  display: none;
+}
+.pointer-events-none {
+  pointer-events: none;
+}
+.absolute {
+  position: absolute;
+}
+.relative {
+  position: relative;
+}
+.inset-0 {
+  inset: 0px;
+}
+.-bottom-20 {
+  bottom: -5rem;
+}
+.-left-20 {
+  left: -5rem;
+}
+.-right-20 {
+  right: -5rem;
+}
+.bottom-0 {
+  bottom: 0px;
+}
+.left-1\/2 {
+  left: 50%;
+}
+.top-1\/2 {
+  top: 50%;
+}
+.top-20 {
+  top: 5rem;
+}
+.z-10 {
+  z-index: 10;
+}
+.z-20 {
+  z-index: 20;
+}
+.z-30 {
+  z-index: 30;
+}
+.-mt-10 {
+  margin-top: -2.5rem;
+}
+.-mt-16 {
+  margin-top: -4rem;
+}
+.mb-16 {
+  margin-bottom: 4rem;
+}
+.mb-8 {
+  margin-bottom: 2rem;
+}
+.mt-3 {
+  margin-top: 0.75rem;
+}
+.flex {
+  display: flex;
+}
+.grid {
+  display: grid;
+}
+.hidden {
+  display: none;
+}
+.h-0 {
+  height: 0px;
+}
+.h-12 {
+  height: 3rem;
+}
+.h-2\.5 {
+  height: 0.625rem;
+}
+.h-20 {
+  height: 5rem;
+}
+.h-24 {
+  height: 6rem;
+}
+.h-48 {
+  height: 12rem;
+}
+.h-5 {
+  height: 1.25rem;
+}
+.h-64 {
+  height: 16rem;
+}
+.h-\[104px\] {
+  height: 104px;
+}
+.h-\[110px\] {
+  height: 110px;
+}
+.h-\[280px\] {
+  height: 280px;
+}
+.h-\[320px\] {
+  height: 320px;
+}
+.h-full {
+  height: 100%;
+}
+.w-0 {
+  width: 0px;
+}
+.w-12 {
+  width: 3rem;
+}
+.w-2\.5 {
+  width: 0.625rem;
+}
+.w-20 {
+  width: 5rem;
+}
+.w-24 {
+  width: 6rem;
+}
+.w-48 {
+  width: 12rem;
+}
+.w-64 {
+  width: 16rem;
+}
+.w-\[280px\] {
+  width: 280px;
+}
+.w-\[320px\] {
+  width: 320px;
+}
+.w-\[80px\] {
+  width: 80px;
+}
+.w-\[85px\] {
+  width: 85px;
+}
+.w-full {
+  width: 100%;
+}
+.flex-1 {
+  flex: 1 1 0%;
+}
+.origin-bottom {
+  transform-origin: bottom;
+}
+.origin-center {
+  transform-origin: center;
+}
+.-translate-x-1\/2 {
+  --tw-translate-x: -50%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.-translate-y-1\/2 {
+  --tw-translate-y: -50%;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.translate-y-4 {
+  --tw-translate-y: 1rem;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.scale-0 {
+  --tw-scale-x: 0;
+  --tw-scale-y: 0;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.scale-100 {
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.scale-95 {
+  --tw-scale-x: .95;
+  --tw-scale-y: .95;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.transform {
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+@keyframes pulse {
+
+  50% {
+    opacity: .5;
+  }
+}
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+.grid-cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.grid-rows-4 {
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+}
+.flex-col {
+  flex-direction: column;
+}
+.items-center {
+  align-items: center;
+}
+.justify-start {
+  justify-content: flex-start;
+}
+.justify-center {
+  justify-content: center;
+}
+.gap-2 {
+  gap: 0.5rem;
+}
+.gap-2\.5 {
+  gap: 0.625rem;
+}
+.overflow-hidden {
+  overflow: hidden;
+}
+.overflow-visible {
+  overflow: visible;
+}
+.rounded-\[16px\] {
+  border-radius: 16px;
+}
+.rounded-\[18px\] {
+  border-radius: 18px;
+}
+.rounded-\[20px\] {
+  border-radius: 20px;
+}
+.rounded-\[28px\] {
+  border-radius: 28px;
+}
+.rounded-\[40px\] {
+  border-radius: 40px;
+}
+.rounded-full {
+  border-radius: 9999px;
+}
+.border-2 {
+  border-width: 2px;
+}
+.border-\[3px\] {
+  border-width: 3px;
+}
+.border-transparent {
+  border-color: transparent;
+}
+.bg-\[\#1A1A1A\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(26 26 26 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#F3F0FA\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(243 240 250 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#F5F5F5\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(245 245 245 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#FF4747\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 71 71 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#FFBE76\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 190 118 / var(--tw-bg-opacity, 1));
+}
+.bg-\[\#FFBE76\]\/20 {
+  background-color: rgb(255 190 118 / 0.2);
+}
+.bg-\[\#FFBE76\]\/40 {
+  background-color: rgb(255 190 118 / 0.4);
+}
+.bg-\[\#FFBE76\]\/60 {
+  background-color: rgb(255 190 118 / 0.6);
+}
+.bg-\[\#FFFFFF\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+}
+.bg-black\/15 {
+  background-color: rgb(0 0 0 / 0.15);
+}
+.bg-indigo-300\/20 {
+  background-color: rgb(165 180 252 / 0.2);
+}
+.bg-pink-300\/20 {
+  background-color: rgb(249 168 212 / 0.2);
+}
+.bg-transparent {
+  background-color: transparent;
+}
+.bg-white {
+  --tw-bg-opacity: 1;
+  background-color: rgb(255 255 255 / var(--tw-bg-opacity, 1));
+}
+.bg-white\/25 {
+  background-color: rgb(255 255 255 / 0.25);
+}
+.p-4 {
+  padding: 1rem;
+}
+.px-5 {
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+.px-8 {
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+.py-2\.5 {
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+}
+.pb-12 {
+  padding-bottom: 3rem;
+}
+.pb-4 {
+  padding-bottom: 1rem;
+}
+.pt-12 {
+  padding-top: 3rem;
+}
+.pt-16 {
+  padding-top: 4rem;
+}
+.pt-6 {
+  padding-top: 1.5rem;
+}
+.text-center {
+  text-align: center;
+}
+.text-\[15px\] {
+  font-size: 15px;
+}
+.text-\[26px\] {
+  font-size: 26px;
+}
+.text-\[32px\] {
+  font-size: 32px;
+}
+.text-\[34px\] {
+  font-size: 34px;
+}
+.text-\[40px\] {
+  font-size: 40px;
+}
+.font-bold {
+  font-weight: 700;
+}
+.font-medium {
+  font-weight: 500;
+}
+.leading-none {
+  line-height: 1;
+}
+.leading-tight {
+  line-height: 1.25;
+}
+.tracking-tight {
+  letter-spacing: -0.025em;
+}
+.text-\[\#1A1A1A\] {
+  --tw-text-opacity: 1;
+  color: rgb(26 26 26 / var(--tw-text-opacity, 1));
+}
+.text-\[\#888888\] {
+  --tw-text-opacity: 1;
+  color: rgb(136 136 136 / var(--tw-text-opacity, 1));
+}
+.text-white {
+  --tw-text-opacity: 1;
+  color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}
+.opacity-0 {
+  opacity: 0;
+}
+.shadow {
+  --tw-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --tw-shadow-colored: 0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[0_12px_32px_rgba\(255\2c 190\2c 118\2c 0\.4\)\] {
+  --tw-shadow: 0 12px 32px rgba(255,190,118,0.4);
+  --tw-shadow-colored: 0 12px 32px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[0_20px_50px_rgba\(0\2c 0\2c 0\2c 0\.1\)\] {
+  --tw-shadow: 0 20px 50px rgba(0,0,0,0.1);
+  --tw-shadow-colored: 0 20px 50px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-xl {
+  --tw-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  --tw-shadow-colored: 0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.blur-3xl {
+  --tw-blur: blur(64px);
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+.blur-\[3px\] {
+  --tw-blur: blur(3px);
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+.drop-shadow-md {
+  --tw-drop-shadow: drop-shadow(0 4px 3px rgb(0 0 0 / 0.07)) drop-shadow(0 2px 2px rgb(0 0 0 / 0.06));
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.transition-colors {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.transition-opacity {
+  transition-property: opacity;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.transition-transform {
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.duration-1000 {
+  transition-duration: 1000ms;
+}
+.duration-300 {
+  transition-duration: 300ms;
+}
+.duration-500 {
+  transition-duration: 500ms;
+}
+.duration-700 {
+  transition-duration: 700ms;
+}
+.duration-\[1200ms\] {
+  transition-duration: 1200ms;
+}
+.ease-in-out {
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+.hover\:scale-105:hover {
+  --tw-scale-x: 1.05;
+  --tw-scale-y: 1.05;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.hover\:bg-\[\#EAEAEA\]:hover {
+  --tw-bg-opacity: 1;
+  background-color: rgb(234 234 234 / var(--tw-bg-opacity, 1));
+}
+.active\:scale-95:active {
+  --tw-scale-x: .95;
+  --tw-scale-y: .95;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.group:hover .group-hover\:scale-110 {
+  --tw-scale-x: 1.1;
+  --tw-scale-y: 1.1;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}* {
+      -ms-overflow-style: none !important;
+      scrollbar-width: none !important;
+    }
+
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+  </style></head>
+<body class="w-full h-full bg-[#F3F0FA]" vid="9">
+
+    
+    <div id="app" class="relative w-full h-full overflow-hidden bg-white shadow-[0_20px_50px_rgba(0,0,0,0.1)] rounded-[40px] flex flex-col" vid="10">
+        
+        
+        
+        
+        <div id="screen-home" class="absolute inset-0 flex flex-col transition-opacity duration-700 bg-[#FFFFFF] z-10" vid="11">
+            
+            
+            <div class="pt-16 pb-4 px-8 text-center z-20 relative" vid="12">
+                <h1 class="text-[32px] font-bold text-[#1A1A1A] tracking-tight leading-none" vid="13">Gratitude Garden</h1>
+                <p class="text-[15px] font-medium text-[#888888] mt-3" vid="14">Plant a positive thought</p>
+            </div>
+
+            
+            <div class="flex-1 relative flex items-center justify-center -mt-16 z-10" vid="15">
+                
+                <div class="relative w-[320px] h-[320px] preserve-3d" style="perspective: 1400px;" vid="16">
+                    
+                    <div class="absolute inset-0 preserve-3d animate-float-platform flex items-center justify-center" vid="17">
+                        
+                        <div class="w-[280px] h-[280px] iso-platform preserve-3d p-4 flex flex-col" vid="18">
+                            
+                            <div id="garden-grid" class="flex-1 grid grid-cols-4 grid-rows-4 gap-2 preserve-3d" vid="19">
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="pb-12 pt-6 flex justify-center z-20 relative" vid="20">
+                
+                <button id="btn-home-record" class="group relative w-20 h-20 rounded-[28px] bg-[#1A1A1A] text-white flex items-center justify-center shadow-xl hover:scale-105 active:scale-95 transition-all duration-300" vid="21">
+                    
+                    <div class="absolute inset-0 rounded-[28px] border-2 border-transparent" vid="22"></div>
+                    <span class="material-symbols-rounded text-[34px] transition-transform group-hover:scale-110" vid="23">mic</span>
+                </button>
+            </div>
+            
+            
+            <div class="absolute -bottom-20 -left-20 w-64 h-64 bg-pink-300/20 rounded-full blur-3xl pointer-events-none hidden" vid="24"></div>
+            <div class="absolute top-20 -right-20 w-64 h-64 bg-indigo-300/20 rounded-full blur-3xl pointer-events-none hidden" vid="25"></div>
+        </div>
+
+
+        
+        
+        
+        <div id="screen-record" class="absolute inset-0 flex flex-col opacity-0 pointer-events-none transition-all duration-500 bg-[#FFFFFF] z-20 translate-y-4" vid="26">
+            
+            
+            <div class="pt-12 px-8 flex justify-start z-30 relative" vid="27">
+                <button id="btn-record-cancel" class="w-12 h-12 rounded-[18px] bg-[#F5F5F5] text-[#1A1A1A] flex items-center justify-center hover:bg-[#EAEAEA] active:scale-95 transition-all" vid="28">
+                    <span class="material-symbols-rounded text-[26px]" vid="29">close</span>
+                </button>
+            </div>
+            
+            
+            <div class="flex-1 flex flex-col items-center justify-center -mt-10 relative z-20" vid="30">
+                <h2 class="text-[32px] font-bold text-[#1A1A1A] mb-16 text-center px-8 leading-tight" vid="31">
+                    What are you<br vid="32">grateful for today?
+                </h2>
+                
+                
+                <div class="relative flex items-center justify-center w-48 h-48 mb-8" vid="33">
+                    
+                    <div class="absolute w-24 h-24 rounded-full bg-[#FFBE76]/20 animate-ring-1 pointer-events-none origin-center" vid="34"></div>
+                    <div class="absolute w-24 h-24 rounded-full bg-[#FFBE76]/40 animate-ring-2 pointer-events-none origin-center" vid="35"></div>
+                    <div class="absolute w-24 h-24 rounded-full bg-[#FFBE76]/60 animate-ring-3 pointer-events-none origin-center" vid="36"></div>
+                    
+                    
+                    <button id="btn-record-stop" class="relative z-10 w-24 h-24 rounded-full bg-[#FFBE76] text-[#1A1A1A] flex items-center justify-center shadow-[0_12px_32px_rgba(255,190,118,0.4)] hover:scale-105 active:scale-95 transition-all duration-300 group" vid="37">
+                        <div class="absolute inset-0 rounded-full border-[3px] border-transparent transition-colors" vid="38"></div>
+                        <span class="material-symbols-rounded text-[40px]" vid="39">stop</span>
+                    </button>
+                </div>
+                
+                
+                <div class="flex items-center gap-2.5 text-[#1A1A1A] bg-[#F5F5F5] px-5 py-2.5 rounded-[20px]" vid="40">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#FF4747] animate-pulse" vid="41"></span>
+                    <p class="text-[15px] font-medium" vid="42">Recording</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    
+    <script vid="43">
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            
+            const gridContainer = document.getElementById('garden-grid');
+            const screenHome = document.getElementById('screen-home');
+            const screenRecord = document.getElementById('screen-record');
+            const btnRecordStart = document.getElementById('btn-home-record');
+            const btnRecordCancel = document.getElementById('btn-record-cancel');
+            const btnRecordStop = document.getElementById('btn-record-stop');
+
+            
+            const TOTAL_CELLS = 16;
+            let currentCellIndex = 0;
+
+            
+            const FLOWER_SVGS = [
+                
+                `<svg viewBox="0 0 100 130" class="w-[80px] h-[104px] overflow-visible drop-shadow-md">
+                    <!-- Stem -->
+                    <path d="M50 80 Q55 105 50 130" stroke="#4ade80" stroke-width="5" fill="none" stroke-linecap="round"/>
+                    <path d="M52 110 Q68 105 62 90 Q55 95 52 110" fill="#4ade80"/>
+                    <path d="M48 95 Q32 90 38 75 Q45 80 48 95" fill="#4ade80"/>
+                    <!-- Flower Head -->
+                    <g transform="translate(0, -5)">
+                        <circle cx="50" cy="50" r="28" fill="#fda4af"/>
+                        <circle cx="45" cy="45" r="20" fill="#fb7185"/>
+                        <circle cx="55" cy="52" r="14" fill="#f43f5e"/>
+                        <circle cx="48" cy="48" r="8" fill="#e11d48"/>
+                        <!-- Petal highlights -->
+                        <path d="M38 50 C38 25, 75 25, 62 50 C55 65, 45 65, 38 50 Z" fill="#fff1f2" opacity="0.3"/>
+                        <path d="M42 45 Q50 32 60 45 Q65 58 50 62 Q38 58 42 45" stroke="#be123c" stroke-width="2" fill="none" opacity="0.4"/>
+                    </g>
+                </svg>`,
+                
+                
+                `<svg viewBox="0 0 100 130" class="w-[80px] h-[104px] overflow-visible drop-shadow-md">
+                    <!-- Stem -->
+                    <path d="M50 80 Q46 105 50 130" stroke="#86efac" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+                    <path d="M50 115 Q35 110 40 95 Q48 100 50 115" fill="#86efac"/>
+                    <!-- Flower Head -->
+                    <g transform="translate(0, -10)">
+                        <!-- Petals Base -->
+                        <circle cx="50" cy="55" r="30" fill="#f8fafc"/>
+                        <!-- Drawn Petals -->
+                        <g stroke="#cbd5e1" stroke-width="1.5" stroke-linejoin="round">
+                            <path d="M50 55 L50 12 C60 12, 65 35, 50 55" fill="#ffffff"/>
+                            <path d="M50 55 L50 98 C40 98, 35 75, 50 55" fill="#ffffff"/>
+                            <path d="M50 55 L7 55 C7 45, 30 40, 50 55" fill="#ffffff"/>
+                            <path d="M50 55 L93 55 C93 65, 70 70, 50 55" fill="#ffffff"/>
+                            <path d="M50 55 L20 25 C30 15, 42 25, 50 55" fill="#ffffff"/>
+                            <path d="M50 55 L80 85 C70 95, 58 85, 50 55" fill="#ffffff"/>
+                            <path d="M50 55 L80 25 C90 35, 80 48, 50 55" fill="#ffffff"/>
+                            <path d="M50 55 L20 85 C10 75, 20 62, 50 55" fill="#ffffff"/>
+                        </g>
+                        <!-- Center -->
+                        <circle cx="50" cy="55" r="13" fill="#fde047" stroke="#eab308" stroke-width="2"/>
+                        <circle cx="47" cy="52" r="3" fill="#fef08a"/>
+                    </g>
+                </svg>`,
+
+                
+                `<svg viewBox="0 0 100 130" class="w-[85px] h-[110px] overflow-visible drop-shadow-md">
+                    <!-- Stem -->
+                    <path d="M50 80 Q53 105 50 130" stroke="#22c55e" stroke-width="6" fill="none" stroke-linecap="round"/>
+                    <path d="M50 100 Q70 95 65 80 Q55 88 50 100" fill="#22c55e"/>
+                    <!-- Flower Head -->
+                    <g transform="translate(0, -5)">
+                        <!-- Back Petals -->
+                        <circle cx="50" cy="50" r="32" fill="#fde047"/>
+                        <!-- Front Petals layered -->
+                        <g fill="#facc15" stroke="#ca8a04" stroke-width="1">
+                            <path d="M50 50 L50 8 C58 8, 62 25, 50 50" />
+                            <path d="M50 50 L50 92 C42 92, 38 75, 50 50" />
+                            <path d="M50 50 L8 50 C8 42, 25 38, 50 50" />
+                            <path d="M50 50 L92 50 C92 58, 75 62, 50 50" />
+                            <path d="M50 50 L20 20 C28 12, 40 20, 50 50" />
+                            <path d="M50 50 L80 80 C72 88, 60 80, 50 50" />
+                            <path d="M50 50 L80 20 C88 28, 80 40, 50 50" />
+                            <path d="M50 50 L20 80 C12 72, 20 60, 50 50" />
+                            <!-- Interstitial -->
+                            <path d="M50 50 L35 15 C42 10, 52 18, 50 50" />
+                            <path d="M50 50 L65 85 C58 90, 48 82, 50 50" />
+                            <path d="M50 50 L85 35 C90 42, 82 52, 50 50" />
+                            <path d="M50 50 L15 65 C10 58, 18 48, 50 50" />
+                        </g>
+                        <!-- Center -->
+                        <circle cx="50" cy="50" r="18" fill="#78350f"/>
+                        <!-- Seeds texture -->
+                        <circle cx="50" cy="50" r="13" fill="none" stroke="#451a03" stroke-width="3" stroke-dasharray="2 4"/>
+                        <circle cx="50" cy="50" r="7" fill="none" stroke="#451a03" stroke-width="3" stroke-dasharray="2 3"/>
+                    </g>
+                </svg>`
+            ];
+
+            
+            function initGrid() {
+                gridContainer.innerHTML = '';
+                for (let i = 0; i < TOTAL_CELLS; i++) {
+                    const cell = document.createElement('div');
+                    
+                    cell.className = 'relative rounded-[16px] bg-white/25 preserve-3d transition-colors duration-300';
+                    cell.id = `cell-${i}`;
+                    
+                    
+                    
+                    const innerWrapper = document.createElement('div');
+                    innerWrapper.className = 'absolute top-1/2 left-1/2 w-0 h-0 preserve-3d';
+                    
+                    
+                    const uprightPlane = document.createElement('div');
+                    uprightPlane.className = 'absolute inset-0 iso-upright preserve-3d';
+                    
+                    
+                    
+                    const shadow = document.createElement('div');
+                    shadow.className = 'absolute top-1/2 left-1/2 w-12 h-5 bg-black/15 rounded-full blur-[3px] -translate-x-1/2 -translate-y-1/2 scale-0 transition-transform duration-1000 ease-spring shadow-elem pointer-events-none';
+                    
+                    
+                    const flowerContainer = document.createElement('div');
+                    flowerContainer.className = 'absolute bottom-0 left-1/2 -translate-x-1/2 origin-bottom scale-0 transition-transform duration-[1200ms] ease-spring flower-elem pointer-events-none';
+                    
+                    flowerContainer.style.transform = 'translate(-50%, 5px) scale(0)';
+                    
+                    uprightPlane.appendChild(flowerContainer);
+                    innerWrapper.appendChild(shadow);
+                    innerWrapper.appendChild(uprightPlane);
+                    cell.appendChild(innerWrapper);
+                    
+                    gridContainer.appendChild(cell);
+                }
+            }
+
+            
+            function showRecordScreen() {
+                
+                if (currentCellIndex >= TOTAL_CELLS) {
+                    alert("Your garden is fully in bloom! Take a moment to enjoy it.");
+                    return;
+                }
+                
+                screenRecord.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+                screenHome.classList.add('opacity-0', 'scale-95');
+                screenHome.classList.remove('z-10');
+            }
+
+            function hideRecordScreen() {
+                screenRecord.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+                screenHome.classList.remove('opacity-0', 'scale-95');
+                
+                
+                setTimeout(() => {
+                    screenHome.classList.add('z-10');
+                }, 400);
+            }
+
+            
+            function plantNewFlower() {
+                if (currentCellIndex >= TOTAL_CELLS) return;
+
+                const cell = document.getElementById(`cell-${currentCellIndex}`);
+                if (!cell) return;
+
+                
+                const randomSvg = FLOWER_SVGS[Math.floor(Math.random() * FLOWER_SVGS.length)];
+                
+                const flowerElem = cell.querySelector('.flower-elem');
+                const shadowElem = cell.querySelector('.shadow-elem');
+                
+                
+                flowerElem.innerHTML = randomSvg;
+                
+                
+                cell.classList.remove('bg-white/25');
+                cell.classList.add('bg-transparent');
+
+                
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        flowerElem.style.transform = 'translate(-50%, 5px) scale(1)';
+                        shadowElem.classList.remove('scale-0');
+                        shadowElem.classList.add('scale-100');
+                    });
+                });
+
+                currentCellIndex++;
+            }
+
+            
+            btnRecordStart.addEventListener('click', showRecordScreen);
+            
+            btnRecordCancel.addEventListener('click', hideRecordScreen);
+            
+            btnRecordStop.addEventListener('click', () => {
+                hideRecordScreen();
+                
+                
+                setTimeout(() => {
+                    plantNewFlower();
+                }, 600);
+            });
+
+            
+            initGrid();
+
+        });
+    </script>
+
+</body></html>

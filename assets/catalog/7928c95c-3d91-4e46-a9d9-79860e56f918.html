@@ -1,0 +1,187 @@
+<html vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    
+    <style vid="5">
+        @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&display=swap');
+        
+        body {
+            font-family: 'Roboto Mono', monospace;
+        }
+        
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+        
+        .project-item {
+            aspect-ratio: 1/1;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .project-label {
+            font-size: 0.6rem;
+            line-height: 1;
+        }
+        
+        .header-text {
+            letter-spacing: -0.05em;
+            font-weight: 700;
+        }
+    </style>
+
+  <style type="text/css">
+/*! tailwindcss v4.1.11 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-border-style:solid;--tw-leading:initial;--tw-tracking:initial}}}@layer theme{:root,:host{--font-sans:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--color-black:#000;--color-white:#fff;--spacing:.25rem;--container-md:28rem;--text-sm:.875rem;--text-sm--line-height:calc(1.25/.875);--text-6xl:3.75rem;--text-6xl--line-height:1;--tracking-tighter:-.05em;--leading-tight:1.25;--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring{outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab,currentcolor 50%,transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.fixed{position:fixed}.relative{position:relative}.right-0{right:calc(var(--spacing)*0)}.bottom-0{bottom:calc(var(--spacing)*0)}.left-0{left:calc(var(--spacing)*0)}.mx-auto{margin-inline:auto}.mt-1{margin-top:calc(var(--spacing)*1)}.mt-2{margin-top:calc(var(--spacing)*2)}.mt-4{margin-top:calc(var(--spacing)*4)}.mt-6{margin-top:calc(var(--spacing)*6)}.flex{display:flex}.h-auto{height:auto}.h-screen{height:100vh}.w-full{width:100%}.max-w-md{max-width:var(--container-md)}.flex-1{flex:1}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-between{justify-content:space-between}.overflow-y-auto{overflow-y:auto}.border-t{border-top-style:var(--tw-border-style);border-top-width:1px}.border-black{border-color:var(--color-black)}.bg-white{background-color:var(--color-white)}.px-4{padding-inline:calc(var(--spacing)*4)}.py-4{padding-block:calc(var(--spacing)*4)}.pt-10{padding-top:calc(var(--spacing)*10)}.pb-20{padding-bottom:calc(var(--spacing)*20)}.text-right{text-align:right}.text-6xl{font-size:var(--text-6xl);line-height:var(--tw-leading,var(--text-6xl--line-height))}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.text-\[0\.6rem\]{font-size:.6rem}.text-\[0\.7rem\]{font-size:.7rem}.leading-tight{--tw-leading:var(--leading-tight);line-height:var(--leading-tight)}.tracking-tighter{--tw-tracking:var(--tracking-tighter);letter-spacing:var(--tracking-tighter)}.text-black{color:var(--color-black)}.uppercase{text-transform:uppercase}.opacity-70{opacity:.7}}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-leading{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}
+  </style></head>
+<body class="bg-white text-black" vid="6">
+    <div class="relative max-w-md mx-auto h-screen flex flex-col" vid="7">
+        <!-- Header -->
+        <header class="pt-10 px-4" vid="8">
+            <div class="flex justify-between items-center" vid="9">
+                <div class="text-[0.6rem] uppercase" vid="10">
+                    <div vid="11">AI Collection v1.0.0</div>
+                    <div vid="12">Last Updated: 2023.11.22</div>
+                </div>
+                <div class="text-[0.6rem] uppercase text-right" vid="13">
+                    <div vid="14">Neural Archive</div>
+                </div>
+            </div>
+            
+            <div class="mt-6" vid="15">
+                <h1 class="header-text text-6xl tracking-tighter uppercase" vid="16">NEURA</h1>
+            </div>
+            
+            <div class="mt-4 text-sm leading-tight" vid="17">
+                Hundreds of AI models, generative experiments, neural networks, and various computational systems spanning nearly 200 projects comprise the Neura AI Collection. To develop this app, we selected 71 highlights from our archive and augmented these with research, interviews, model metadata, and interactive demonstrations.
+            </div>
+        </header>
+        
+        <!-- Timeline -->
+        <div class="flex justify-between px-4 mt-6 text-[0.6rem] uppercase" vid="18">
+            <div vid="19">2019</div>
+            <div vid="20">2020</div>
+            <div vid="21">2021</div>
+            <div vid="22">2022</div>
+            <div vid="23">2023</div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="flex-1 overflow-y-auto px-4 mt-2 pb-20" vid="24">
+            <div class="project-grid" vid="25">
+                <!-- Row 1 -->
+                <div class="project-item" vid="26">
+                    <div class="project-label uppercase" vid="27">
+                        <div vid="28">Model: NeuroViz</div>
+                        <div vid="29">The design process for the first neural visualization tool and associated physical and digital test outputs.</div>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=500&amp;auto=format&amp;fit=crop&amp;q=60&amp;ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fGFic3RyYWN0JTIwYXJ0fGVufDB8fDB8fHww" class="w-full h-auto mt-1" alt="Neural visualization" vid="30">
+                </div>
+                
+                <div class="project-item" vid="31">
+                    <div class="project-label uppercase" vid="32">
+                        <div vid="33">Model: AI Wave Lattice</div>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=500&amp;auto=format&amp;fit=crop&amp;q=60&amp;ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YWJzdHJhY3QlMjBhcnR8ZW58MHx8MHx8fDA%3D" class="w-full h-auto mt-1" alt="Wave lattice" vid="34">
+                </div>
+                
+                <div class="project-item" vid="35">
+                    <div class="project-label uppercase" vid="36">
+                        <div vid="37">Model: Semantic Structure v1.0</div>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1567095761054-7a02e69e5c43?w=500&amp;auto=format&amp;fit=crop&amp;q=60&amp;ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTR8fGFic3RyYWN0JTIwYXJ0fGVufDB8fDB8fHww" class="w-full h-auto mt-1" alt="Semantic structure" vid="38">
+                </div>
+                
+                <!-- Row 2 -->
+                <div class="project-item" vid="39">
+                    <div class="project-label uppercase" vid="40">
+                        <div vid="41">Model: AI Mesh Explorer</div>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1574169208507-84376144848b?w=500&amp;auto=format&amp;fit=crop&amp;q=60&amp;ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTh8fGFic3RyYWN0JTIwYXJ0fGVufDB8fDB8fHww" class="w-full h-auto mt-1" alt="Mesh explorer" vid="42">
+                </div>
+                
+                <div class="project-item" vid="43">
+                    <div class="project-label uppercase" vid="44">
+                        <div vid="45">Model: Neural Texture Flow</div>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1543857778-c4a1a3e0b2eb?w=500&amp;auto=format&amp;fit=crop&amp;q=60&amp;ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGFic3RyYWN0JTIwYXJ0fGVufDB8fDB8fHww" class="w-full h-auto mt-1" alt="Neural texture" vid="46">
+                </div>
+                
+                <div class="project-item" vid="47">
+                    <div class="project-label uppercase" vid="48">
+                        <div vid="49">Model: AI Voice Signature</div>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=500&amp;auto=format&amp;fit=crop&amp;q=60&amp;ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8YWJzdHJhY3QlMjBhcnR8ZW58MHx8MHx8fDA%3D" class="w-full h-auto mt-1" alt="Voice signature" vid="50">
+                </div>
+                
+                <!-- Row 3 -->
+                <div class="project-item" vid="51">
+                    <div class="project-label uppercase" vid="52">
+                        <div vid="53">Model: Cognitive Map</div>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1507908708918-778587c9e563?w=500&amp;auto=format&amp;fit=crop&amp;q=60&amp;ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTl8fGFic3RyYWN0JTIwYXJ0fGVufDB8fDB8fHww" class="w-full h-auto mt-1" alt="Cognitive map" vid="54">
+                </div>
+                
+                <div class="project-item" vid="55">
+                    <div class="project-label uppercase" vid="56">
+                        <div vid="57">Model: Neural Diffusion</div>
+                        <div vid="58">Working backward from the network's last layer to explore diffusion in the boundary condition space.</div>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1549490349-8643362247b5?w=500&amp;auto=format&amp;fit=crop&amp;q=60&amp;ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjB8fGFic3RyYWN0JTIwYXJ0fGVufDB8fDB8fHww" class="w-full h-auto mt-1" alt="Neural diffusion" vid="59">
+                </div>
+                
+                <div class="project-item" vid="60">
+                    <div class="project-label uppercase" vid="61">
+                        <div vid="62">Model: AI Data Sculpture</div>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1573096108468-702f6014ef28?w=500&amp;auto=format&amp;fit=crop&amp;q=60&amp;ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8YWJzdHJhY3QlMjBhcnR8ZW58MHx8MHx8fDA%3D" class="w-full h-auto mt-1" alt="Data sculpture" vid="63">
+                </div>
+                
+                <!-- Row 4 -->
+                <div class="project-item" vid="64">
+                    <div class="project-label uppercase" vid="65">
+                        <div vid="66">Model: Synthetic Perception</div>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1572994536642-8e8a0acd9d7a?w=500&amp;auto=format&amp;fit=crop&amp;q=60&amp;ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8YWJzdHJhY3QlMjBhcnR8ZW58MHx8MHx8fDA%3D" class="w-full h-auto mt-1" alt="Synthetic perception" vid="67">
+                </div>
+                
+                <div class="project-item" vid="68">
+                    <div class="project-label uppercase" vid="69">
+                        <div vid="70">Model: AI Spatial Memory</div>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1567359781514-3b964e2b04d6?w=500&amp;auto=format&amp;fit=crop&amp;q=60&amp;ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8YWJzdHJhY3QlMjBhcnR8ZW58MHx8MHx8fDA%3D" class="w-full h-auto mt-1" alt="Spatial memory" vid="71">
+                </div>
+                
+                <div class="project-item" vid="72">
+                    <div class="project-label uppercase" vid="73">
+                        <div vid="74">Model: Generative Form</div>
+                    </div>
+                    <img src="https://images.unsplash.com/photo-1604871000636-074fa5117945?w=500&amp;auto=format&amp;fit=crop&amp;q=60&amp;ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8YWJzdHJhY3QlMjBhcnR8ZW58MHx8MHx8fDA%3D" class="w-full h-auto mt-1" alt="Generative form" vid="75">
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom Navigation -->
+        <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-black max-w-md mx-auto" vid="76">
+            <div class="flex justify-between px-4 py-4" vid="77">
+                <button class="text-[0.7rem] uppercase" vid="78">Explore</button>
+                <button class="text-[0.7rem] uppercase" vid="79">Search</button>
+                <button class="text-[0.7rem] uppercase" vid="80">Models</button>
+                <button class="text-[0.7rem] uppercase" vid="81">About</button>
+            </div>
+        </div>
+    </div>
+    
+    <script vid="82">
+        // Simple interaction for the project items
+        document.querySelectorAll('.project-item').forEach(item => {
+            item.addEventListener('click', () => {
+                // In a real app, this would open a detailed view
+                item.classList.toggle('opacity-70');
+            });
+        });
+    </script>
+
+</body></html>

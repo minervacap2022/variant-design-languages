@@ -1,0 +1,547 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Interactive Radial Dial</title>
+    
+    <script src="https://unpkg.com/@phosphor-icons/web" vid="6"></script>
+    <style vid="7">
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0c0c0e; 
+            color: #e5e7eb;
+            overflow: hidden; 
+        }
+
+        
+        .fade-enter {
+            opacity: 0;
+            transform: translateX(-10px);
+        }
+        .fade-enter-active {
+            opacity: 1;
+            transform: translateX(0);
+            transition: opacity 300ms ease-out, transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .fade-exit {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .fade-exit-active {
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: opacity 200ms ease-in, transform 200ms ease-in;
+        }
+
+        
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+        }
+
+        
+        .knob-surface {
+            background: linear-gradient(135deg, #e2e2e2 0%, #a1a1aa 100%);
+            box-shadow: 
+                0 4px 6px -1px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8),
+                inset 0 -2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .knob-grip {
+            background: repeating-conic-gradient(
+                from 0deg,
+                transparent 0deg 2deg,
+                rgba(0,0,0,0.1) 2deg 4deg
+            );
+        }
+
+        
+        .ring-item.active .icon-box {
+            color: white;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        .glass-panel {
+            background: rgba(30, 30, 35, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        
+        .connector-line {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: drawLine 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes drawLine {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+    </style>
+
+  <style type="text/css">
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{border:0 solid #e5e7eb;box-sizing:border-box}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-tap-highlight-color:transparent}body{line-height:inherit;margin:0}hr{border-top-width:1px;color:inherit;height:0}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-size:1em;font-variation-settings:normal}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-collapse:collapse;border-color:inherit;text-indent:0}button,input,optgroup,select,textarea{color:inherit;font-family:inherit;font-feature-settings:inherit;font-size:100%;font-variation-settings:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{color:#9ca3af;opacity:1}input::placeholder,textarea::placeholder{color:#9ca3af;opacity:1}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{height:auto;max-width:100%}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.inset-2{inset:.5rem}.bottom-1\/4{bottom:25%}.bottom-8{bottom:2rem}.left-1\/2{left:50%}.left-1\/4{left:25%}.left-8{left:2rem}.right-1\/4{right:25%}.right-8{right:2rem}.right-\[10\%\]{right:10%}.top-1\/2{top:50%}.-z-10{z-index:-10}.z-0{z-index:0}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mb-3{margin-bottom:.75rem}.ml-2{margin-left:.5rem}.ml-auto{margin-left:auto}.flex{display:flex}.hidden{display:none}.h-1\.5{height:.375rem}.h-14{height:3.5rem}.h-28{height:7rem}.h-32{height:8rem}.h-40{height:10rem}.h-8{height:2rem}.h-96{height:24rem}.h-\[300px\]{height:300px}.h-\[420px\]{height:420px}.h-\[500px\]{height:500px}.h-\[600px\]{height:600px}.h-full{height:100%}.h-screen{height:100vh}.min-h-\[300px\]{min-height:300px}.w-1\.5{width:.375rem}.w-10{width:2.5rem}.w-14{width:3.5rem}.w-28{width:7rem}.w-4{width:1rem}.w-40{width:10rem}.w-8{width:2rem}.w-80{width:20rem}.w-96{width:24rem}.w-\[300px\]{width:300px}.w-\[420px\]{width:420px}.w-\[500px\]{width:500px}.w-\[600px\]{width:600px}.w-full{width:100%}.max-w-6xl{max-width:72rem}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}.scale-100{--tw-scale-x:1;--tw-scale-y:1}.scale-100,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.flex-col{flex-direction:column}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.overflow-hidden{overflow:hidden}.overflow-visible{overflow:visible}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-\[3px\]{border-width:3px}.border-dashed{border-style:dashed}.border-gray-400\/30{border-color:rgba(156,163,175,.3)}.border-transparent{border-color:transparent}.border-white\/10{border-color:hsla(0,0%,100%,.1)}.border-white\/20{border-color:hsla(0,0%,100%,.2)}.border-white\/5{border-color:hsla(0,0%,100%,.05)}.bg-\[\#131316\]{--tw-bg-opacity:1;background-color:rgb(19 19 22/var(--tw-bg-opacity,1))}.bg-\[\#1a1a1f\]{--tw-bg-opacity:1;background-color:rgb(26 26 31/var(--tw-bg-opacity,1))}.bg-\[\#2a2a30\]{--tw-bg-opacity:1;background-color:rgb(42 42 48/var(--tw-bg-opacity,1))}.bg-blue-400{--tw-bg-opacity:1;background-color:rgb(96 165 250/var(--tw-bg-opacity,1))}.bg-blue-900\/10{background-color:rgba(30,58,138,.1)}.bg-purple-900\/10{background-color:rgba(88,28,135,.1)}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/10{background-color:hsla(0,0%,100%,.1)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right,var(--tw-gradient-stops))}.from-\[\#f3f4f6\]{--tw-gradient-from:#f3f4f6 var(--tw-gradient-from-position);--tw-gradient-to:rgba(243,244,246,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.from-white\/5{--tw-gradient-from:hsla(0,0%,100%,.05) var(--tw-gradient-from-position);--tw-gradient-to:hsla(0,0%,100%,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-\[\#d1d5db\]{--tw-gradient-to:#d1d5db var(--tw-gradient-to-position)}.to-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position)}.p-2{padding:.5rem}.p-3{padding:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-2{padding-bottom:.5rem;padding-top:.5rem}.py-3{padding-bottom:.75rem;padding-top:.75rem}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.tracking-widest{letter-spacing:.1em}.text-gray-200{--tw-text-opacity:1;color:rgb(229 231 235/var(--tw-text-opacity,1))}.text-gray-300{--tw-text-opacity:1;color:rgb(209 213 219/var(--tw-text-opacity,1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175/var(--tw-text-opacity,1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128/var(--tw-text-opacity,1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.opacity-0{opacity:0}.opacity-40{opacity:.4}.opacity-60{opacity:.6}.opacity-80{opacity:.8}.shadow-\[0_0_8px_rgba\(59\2c 130\2c 246\2c 0\.8\)\]{--tw-shadow:0 0 8px rgba(59,130,246,.8);--tw-shadow-colored:0 0 8px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_2px_4px_rgba\(0\2c 0\2c 0\2c 0\.1\)\2c inset_0_1px_0_rgba\(255\2c 255\2c 255\2c 1\)\]{--tw-shadow:0 2px 4px rgba(0,0,0,.1),inset 0 1px 0 #fff;--tw-shadow-colored:0 2px 4px var(--tw-shadow-color),inset 0 1px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[inset_0_4px_20px_rgba\(0\2c 0\2c 0\2c 0\.8\)\2c 0_20px_40px_rgba\(0\2c 0\2c 0\2c 0\.4\)\]{--tw-shadow:inset 0 4px 20px rgba(0,0,0,.8),0 20px 40px rgba(0,0,0,.4);--tw-shadow-colored:inset 0 4px 20px var(--tw-shadow-color),0 20px 40px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline-none{outline:2px solid transparent;outline-offset:2px}.blur{--tw-blur:blur(8px)}.blur,.blur-\[100px\]{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.blur-\[100px\]{--tw-blur:blur(100px)}.blur-\[120px\]{--tw-blur:blur(120px);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-duration:.15s;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-all{transition-duration:.15s;transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-colors{transition-duration:.15s;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-opacity{transition-duration:.15s;transition-property:opacity;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-transform{transition-duration:.15s;transition-property:transform;transition-timing-function:cubic-bezier(.4,0,.2,1)}.duration-100{transition-duration:.1s}.duration-200{transition-duration:.2s}.duration-300{transition-duration:.3s}.ease-out{transition-timing-function:cubic-bezier(0,0,.2,1)}.hover\:bg-\[\#323238\]:hover{--tw-bg-opacity:1;background-color:rgb(50 50 56/var(--tw-bg-opacity,1))}.hover\:bg-white\/10:hover{background-color:hsla(0,0%,100%,.1)}.hover\:bg-white\/5:hover{background-color:hsla(0,0%,100%,.05)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.hover\:opacity-100:hover{opacity:1}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95}.active\:scale-95:active,.group:hover .group-hover\:scale-110{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-110{--tw-scale-x:1.1;--tw-scale-y:1.1}.group:hover .group-hover\:opacity-100{opacity:1}* {
+      -ms-overflow-style: none !important;
+      scrollbar-width: none !important;
+    }
+    
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+  </style></head>
+<body class="w-full h-screen flex flex-col items-center justify-center relative select-none" vid="8">
+
+    
+    <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none" vid="9">
+        <div class="absolute top-1/2 left-1/4 w-96 h-96 bg-purple-900/10 rounded-full blur-[100px] -translate-y-1/2" vid="10"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-blue-900/10 rounded-full blur-[120px]" vid="11"></div>
+    </div>
+
+    
+    <main class="relative z-10 w-full max-w-6xl h-full flex items-center justify-center" vid="12">
+        
+        
+        
+        <svg id="connector-layer" class="absolute inset-0 w-full h-full pointer-events-none z-20 overflow-visible" vid="13">
+            
+        </svg>
+
+        
+        <div class="relative w-[600px] h-[600px] flex items-center justify-center" vid="14">
+            
+            
+            <div class="absolute w-[420px] h-[420px] rounded-full bg-[#131316] shadow-[inset_0_4px_20px_rgba(0,0,0,0.8),0_20px_40px_rgba(0,0,0,0.4)] border border-white/5" vid="15"></div>
+
+            
+            <div id="dial-ring" class="absolute w-[420px] h-[420px] rounded-full z-20" vid="16">
+                
+            </div>
+
+            
+            <button id="center-knob" class="absolute z-30 w-40 h-40 rounded-full knob-surface flex items-center justify-center group active:scale-95 transition-transform duration-100 ease-out outline-none" vid="17">
+                
+                <div class="absolute inset-2 rounded-full border-[3px] border-dashed border-gray-400/30" vid="18"></div>
+                
+                
+                <div class="w-28 h-28 rounded-full bg-gradient-to-br from-[#f3f4f6] to-[#d1d5db] shadow-[0_2px_4px_rgba(0,0,0,0.1),inset_0_1px_0_rgba(255,255,255,1)] flex items-center justify-center relative" vid="19">
+                     
+                    <div class="absolute inset-0 rounded-full knob-grip opacity-40" vid="20"></div>
+                    
+                    
+                    <div class="relative z-10 text-gray-700" vid="21">
+                        <i class="ph ph-list text-3xl opacity-80 group-hover:opacity-100 transition-opacity" vid="22"></i>
+                    </div>
+                </div>
+            </button>
+
+            
+            
+
+        </div>
+
+        
+        <div id="menu-container" class="absolute right-[10%] top-1/2 -translate-y-1/2 w-80 min-h-[300px] flex flex-col justify-center z-30 pointer-events-none" vid="23">
+            
+        </div>
+
+        
+        <div class="absolute right-8 top-1/2 -translate-y-1/2 flex flex-col gap-6 items-center text-gray-500 z-40" vid="24">
+            <button id="close-btn" class="p-2 hover:text-white transition-colors opacity-0 pointer-events-none transition-all duration-300" aria-label="Close" vid="25">
+                <i class="ph ph-x text-2xl" vid="26"></i>
+            </button>
+            
+            <div id="scroll-control" class="w-10 h-32 bg-[#1a1a1f] rounded-full border border-white/5 flex flex-col items-center justify-between py-3 opacity-0 pointer-events-none transition-all duration-300 shadow-lg" vid="27">
+                <button class="hover:text-white transition-colors" vid="28"><i class="ph ph-arrow-up" vid="29"></i></button>
+                <div class="w-4 h-8 border border-white/20 rounded-md" vid="30"></div>
+                <button class="hover:text-white transition-colors" vid="31"><i class="ph ph-arrow-down" vid="32"></i></button>
+            </div>
+            
+            <button class="p-2 hover:text-white transition-colors opacity-0 pointer-events-none transition-all duration-300" vid="33">
+                <i class="ph ph-list text-2xl" vid="34"></i>
+            </button>
+        </div>
+
+    </main>
+
+    
+    <div class="fixed bottom-8 left-8 right-8 flex justify-between items-end pointer-events-none z-50 px-8" vid="35">
+        <div class="flex gap-4 pointer-events-auto" vid="36">
+            <button class="text-gray-500 hover:text-white px-4 py-2 text-sm font-medium transition-colors" vid="37">Cancel</button>
+            <button class="bg-[#2a2a30] hover:bg-[#323238] text-gray-200 border border-white/10 px-6 py-2 rounded-lg text-sm font-medium shadow-lg transition-colors" vid="38">Save changes</button>
+        </div>
+    </div>
+
+    <script vid="39">
+        
+        const dialItems = [
+            { id: 'user', icon: 'ph-user', angle: 225 }, 
+            { id: 'settings', icon: 'ph-gear', angle: 270 }, 
+            { id: 'layout', icon: 'ph-layout', angle: 315 }, 
+            { id: 'menu', icon: 'ph-list', angle: 0 }, 
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+            
+        ];
+
+        
+        const items = [
+            { id: 'tasks', icon: 'ph-check-square', angle: 0, label: 'Tasks' }, 
+            { id: 'globe', icon: 'ph-globe', angle: 45, label: 'Browser' },
+            { id: 'menu_nav', icon: 'ph-list', angle: 90, label: 'Menu' },
+            { id: 'layout', icon: 'ph-layout', angle: 135, label: 'Layout' },
+            { id: 'settings', icon: 'ph-gear', angle: 180, label: 'Settings' },
+            { id: 'profile', icon: 'ph-user', angle: 225, label: 'Profile' },
+            { id: 'files', icon: 'ph-file-text', angle: 315, label: 'Files' }, 
+        ];
+
+        const menuData = {
+            'tasks': [
+                { label: 'Tasks', icon: 'ph-check-square', active: false },
+                { label: 'Design Chat', icon: 'ph-hash', active: true },
+                { label: 'Project management', icon: 'ph-file', active: false },
+                { label: 'Meeting notes', icon: 'ph-notebook', active: false },
+                { label: 'Sale marketing', icon: 'ph-table', active: false },
+            ],
+            'globe': [
+                { label: 'Product Hunt', icon: 'ph-rocket', active: false },
+                { label: 'Dribbble', icon: 'ph-dribbble-logo', active: false },
+                { label: 'Figma Community', icon: 'ph-figma-logo', active: true },
+                { label: 'GitHub Issues', icon: 'ph-github-logo', active: false },
+            ],
+            'menu_nav': [
+                { label: 'Dashboard', icon: 'ph-squares-four', active: true },
+                { label: 'Analytics', icon: 'ph-chart-line-up', active: false },
+                { label: 'Reports', icon: 'ph-file-text', active: false },
+            ],
+            'layout': [
+                { label: 'Split View', icon: 'ph-columns', active: true },
+                { label: 'Grid View', icon: 'ph-grid-four', active: false },
+                { label: 'List View', icon: 'ph-list-dashes', active: false },
+                { label: 'Focus Mode', icon: 'ph-corners-out', active: false },
+            ],
+            'settings': [
+                { label: 'General', icon: 'ph-sliders', active: true },
+                { label: 'Appearance', icon: 'ph-paint-brush', active: false },
+                { label: 'Notifications', icon: 'ph-bell', active: false },
+                { label: 'Privacy', icon: 'ph-shield', active: false },
+            ],
+            'profile': [
+                { label: 'Edit Profile', icon: 'ph-pencil-simple', active: false },
+                { label: 'Status', icon: 'ph-smiley', active: true },
+                { label: 'Log Out', icon: 'ph-sign-out', active: false },
+            ],
+            'files': [
+                { label: 'Recent Files', icon: 'ph-clock', active: true },
+                { label: 'Shared with me', icon: 'ph-users', active: false },
+                { label: 'Starred', icon: 'ph-star', active: false },
+                { label: 'Trash', icon: 'ph-trash', active: false },
+            ]
+        };
+
+        
+        let activeId = null;
+
+        
+        const dialRing = document.getElementById('dial-ring');
+        const menuContainer = document.getElementById('menu-container');
+        const connectorLayer = document.getElementById('connector-layer');
+        const closeBtn = document.getElementById('close-btn');
+        const scrollControl = document.getElementById('scroll-control');
+        const rightControls = [closeBtn, scrollControl, scrollControl.nextElementSibling];
+
+        
+        function initDial() {
+            const radius = 160; 
+            const center = { x: 210, y: 210 }; 
+
+            items.forEach(item => {
+                const el = document.createElement('div');
+                el.className = `absolute flex items-center justify-center w-14 h-14 rounded-full transition-all duration-300 cursor-pointer hover:bg-white/5 ring-item z-20`;
+                
+                
+                
+                const rad = item.angle * (Math.PI / 180);
+                const x = center.x + radius * Math.cos(rad) - 28; 
+                const y = center.y + radius * Math.sin(rad) - 28; 
+
+                el.style.left = `${x}px`;
+                el.style.top = `${y}px`;
+                el.dataset.id = item.id;
+                
+                
+                el.innerHTML = `
+                    <div class="icon-box text-gray-500 text-2xl transition-all duration-300 transform scale-100 group-hover:scale-110 pointer-events-none">
+                        <i class="ph ${item.icon}"></i>
+                    </div>
+                `;
+
+                
+                const wedge = document.createElement('div');
+                wedge.className = 'absolute top-1/2 left-1/2 w-[300px] h-[300px] -translate-x-1/2 -translate-y-1/2 bg-gradient-to-r from-white/5 to-transparent pointer-events-none opacity-0 transition-opacity duration-300 -z-10 wedge-bg';
+                
+                
+                wedge.style.transform = `translate(-50%, -50%) rotate(${item.angle - 15}deg)`; 
+                wedge.style.clipPath = 'polygon(50% 50%, 100% 0, 100% 100%)'; 
+                
+                
+                
+                el.addEventListener('click', (e) => toggleSection(item.id, el));
+                
+                dialRing.appendChild(el);
+            });
+        }
+
+        function toggleSection(id, element) {
+            
+            if (activeId === id) {
+                closeMenu();
+                return;
+            }
+
+            
+            activeId = id;
+            updateVisuals(element);
+            renderMenu(id);
+            showControls(true);
+        }
+
+        function closeMenu() {
+            activeId = null;
+            
+            
+            document.querySelectorAll('.ring-item').forEach(el => {
+                el.classList.remove('active');
+                el.style.transform = 'scale(1)';
+            });
+            
+            
+            menuContainer.innerHTML = ''; 
+            menuContainer.classList.add('pointer-events-none');
+            
+            
+            connectorLayer.innerHTML = '';
+            
+            
+            showControls(false);
+        }
+
+        function showControls(show) {
+            if (show) {
+                closeBtn.classList.remove('opacity-0', 'pointer-events-none');
+                scrollControl.classList.remove('opacity-0', 'pointer-events-none');
+                closeBtn.parentElement.lastElementChild.classList.remove('opacity-0', 'pointer-events-none');
+            } else {
+                closeBtn.classList.add('opacity-0', 'pointer-events-none');
+                scrollControl.classList.add('opacity-0', 'pointer-events-none');
+                closeBtn.parentElement.lastElementChild.classList.add('opacity-0', 'pointer-events-none');
+            }
+        }
+
+        function updateVisuals(activeEl) {
+            
+            document.querySelectorAll('.ring-item').forEach(el => {
+                el.classList.remove('active');
+                el.querySelector('.icon-box').classList.remove('text-white');
+                el.querySelector('.icon-box').classList.add('text-gray-500');
+            });
+
+            
+            activeEl.classList.add('active');
+            activeEl.querySelector('.icon-box').classList.remove('text-gray-500');
+            activeEl.querySelector('.icon-box').classList.add('text-white');
+        }
+
+        function renderMenu(id) {
+            const data = menuData[id] || [];
+            menuContainer.innerHTML = '';
+            menuContainer.classList.remove('pointer-events-none');
+
+            
+            const title = items.find(i => i.id === id).label;
+            const titleEl = document.createElement('div');
+            titleEl.className = 'text-xs uppercase tracking-widest text-gray-500 mb-3 ml-2 font-semibold fade-enter';
+            titleEl.textContent = title;
+            
+
+            data.forEach((item, index) => {
+                const menuItem = document.createElement('div');
+                menuItem.className = `
+                    glass-panel mb-3 rounded-xl p-3 flex items-center gap-3 cursor-pointer
+                    transition-all duration-200 hover:bg-white/10 group
+                    ${item.active ? 'border-white/20 bg-white/10' : 'border-transparent opacity-60 hover:opacity-100'}
+                `;
+                
+                
+                menuItem.style.animation = `slideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards`;
+                menuItem.style.animationDelay = `${index * 50}ms`;
+                menuItem.style.opacity = '0'; 
+                menuItem.style.transform = 'translateX(-10px)';
+
+                menuItem.innerHTML = `
+                    <div class="w-8 h-8 rounded-lg ${item.active ? 'bg-white/10 text-white' : 'bg-transparent text-gray-400'} flex items-center justify-center">
+                        <i class="ph ${item.icon} text-lg"></i>
+                    </div>
+                    <span class="text-sm font-medium ${item.active ? 'text-white' : 'text-gray-300'}">${item.label}</span>
+                    ${item.active ? '<div class="ml-auto w-1.5 h-1.5 rounded-full bg-blue-400 shadow-[0_0_8px_rgba(59,130,246,0.8)]"></div>' : ''}
+                `;
+
+                menuContainer.appendChild(menuItem);
+            });
+
+            
+            requestAnimationFrame(() => drawConnector(id));
+        }
+
+        function drawConnector(id) {
+            
+            const activeEl = document.querySelector(`.ring-item[data-id="${id}"]`);
+            if (!activeEl) return;
+
+            const startRect = activeEl.getBoundingClientRect();
+            
+            
+            
+            
+            
+            const containerRect = document.querySelector('main').getBoundingClientRect();
+            
+            
+            const startX = startRect.left + startRect.width / 2 - containerRect.left;
+            const startY = startRect.top + startRect.height / 2 - containerRect.top;
+
+            
+            const menuRect = menuContainer.getBoundingClientRect();
+            
+            const endX = menuRect.left - containerRect.left - 20; 
+            const endY = menuRect.top + 40 - containerRect.top; 
+
+            
+            
+            
+            const cp1X = startX + 50; 
+            const cp1Y = startY;
+            const cp2X = endX - 50;
+            const cp2Y = endY;
+
+            const d = `M ${startX} ${startY} C ${cp1X} ${cp1Y}, ${cp2X} ${cp2Y}, ${endX} ${endY}`;
+            
+            
+            
+            
+            
+            let targetY = endY;
+            
+            const activeMenuItem = menuContainer.querySelector('.bg-white\\/10'); 
+            if (activeMenuItem) {
+                const itemRect = activeMenuItem.getBoundingClientRect();
+                targetY = itemRect.top + itemRect.height/2 - containerRect.top;
+            }
+
+            const refinedD = `M ${startX} ${startY} C ${startX + 60} ${startY}, ${endX - 40} ${targetY}, ${endX + 20} ${targetY}`;
+
+            
+            
+            const svgNS = "http://www.w3.org/2000/svg";
+            const path = document.createElementNS(svgNS, "path");
+            path.setAttribute("d", refinedD);
+            path.setAttribute("stroke", "url(#lineGradient)");
+            path.setAttribute("stroke-width", "1.5");
+            path.setAttribute("fill", "none");
+            path.classList.add("connector-line");
+
+            
+            if (!document.getElementById('lineGradient')) {
+                const defs = document.createElementNS(svgNS, "defs");
+                const gradient = document.createElementNS(svgNS, "linearGradient");
+                gradient.id = "lineGradient";
+                gradient.setAttribute("gradientUnits", "userSpaceOnUse");
+                
+                const stop1 = document.createElementNS(svgNS, "stop");
+                stop1.setAttribute("offset", "0%");
+                stop1.setAttribute("stop-color", "rgba(255,255,255,0.1)");
+                
+                const stop2 = document.createElementNS(svgNS, "stop");
+                stop2.setAttribute("offset", "50%");
+                stop2.setAttribute("stop-color", "rgba(255,255,255,0.5)");
+                
+                const stop3 = document.createElementNS(svgNS, "stop");
+                stop3.setAttribute("offset", "100%");
+                stop3.setAttribute("stop-color", "rgba(255,255,255,0.1)");
+
+                gradient.appendChild(stop1);
+                gradient.appendChild(stop2);
+                gradient.appendChild(stop3);
+                defs.appendChild(gradient);
+                connectorLayer.appendChild(defs);
+            }
+
+            
+            const circle = document.createElementNS(svgNS, "circle");
+            circle.setAttribute("cx", startX);
+            circle.setAttribute("cy", startY);
+            circle.setAttribute("r", "3");
+            circle.setAttribute("fill", "white");
+            circle.setAttribute("class", "fade-enter");
+            
+            connectorLayer.innerHTML = ''; 
+            connectorLayer.appendChild(document.getElementById('lineGradient').parentElement); 
+            connectorLayer.appendChild(path);
+            connectorLayer.appendChild(circle);
+        }
+
+        
+        const styleSheet = document.createElement("style");
+        styleSheet.innerText = `
+            @keyframes slideIn {
+                to { opacity: 1; transform: translateX(0); }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+
+        
+        document.addEventListener('click', (e) => {
+            const isClickInside = e.target.closest('#dial-ring') || e.target.closest('#menu-container');
+            if (!isClickInside && activeId !== null) {
+                closeMenu();
+            }
+        });
+
+        
+        closeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            closeMenu();
+        });
+
+        
+        initDial();
+
+    </script>
+
+</body></html>

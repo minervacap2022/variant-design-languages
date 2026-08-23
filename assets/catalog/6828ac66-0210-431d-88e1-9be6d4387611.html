@@ -1,0 +1,1771 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Daoist Cultivation Terminal - Variant</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;family=Noto+Serif+TC:wght@200;300;400;500;600&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet" vid="7">
+    
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" vid="9"></script>
+
+    
+    <style vid="11">
+        .text-glow {
+            text-shadow: 0 0 12px rgba(201, 172, 104, 0.6);
+        }
+        .text-glow-jade {
+            text-shadow: 0 0 12px rgba(74, 124, 112, 0.6);
+        }
+        .clip-diamond {
+            clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+        }
+        .clip-angled-br {
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%);
+        }
+        
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 80% 30%, rgba(201, 172, 104, 0.08) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.15),
+                rgba(0, 0, 0, 0.15) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            pointer-events: none;
+            z-index: 999;
+            opacity: 0.5;
+        }
+
+        .data-stream {
+            animation: streamDown 20s linear infinite;
+        }
+
+        @keyframes streamDown {
+            from { background-position: 0 0; }
+            to { background-position: 0 1000px; }
+        }
+    </style>
+
+  <style type="text/css">
+*, ::before, ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}
+
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}/*
+! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com
+*//*
+1. Prevent padding and border from affecting element width. (https://github.com/mozdevs/cssremedy/issues/4)
+2. Allow adding a border to an element by just adding a border-width. (https://github.com/tailwindcss/tailwindcss/pull/116)
+*/
+
+*,
+::before,
+::after {
+  box-sizing: border-box; /* 1 */
+  border-width: 0; /* 2 */
+  border-style: solid; /* 2 */
+  border-color: #e5e7eb; /* 2 */
+}
+
+::before,
+::after {
+  --tw-content: '';
+}
+
+/*
+1. Use a consistent sensible line-height in all browsers.
+2. Prevent adjustments of font size after orientation changes in iOS.
+3. Use a more readable tab size.
+4. Use the user's configured `sans` font-family by default.
+5. Use the user's configured `sans` font-feature-settings by default.
+6. Use the user's configured `sans` font-variation-settings by default.
+7. Disable tap highlights on iOS
+*/
+
+html,
+:host {
+  line-height: 1.5; /* 1 */
+  -webkit-text-size-adjust: 100%; /* 2 */
+  -moz-tab-size: 4; /* 3 */
+  tab-size: 4; /* 3 */
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; /* 4 */
+  font-feature-settings: normal; /* 5 */
+  font-variation-settings: normal; /* 6 */
+  -webkit-tap-highlight-color: transparent; /* 7 */
+}
+
+/*
+1. Remove the margin in all browsers.
+2. Inherit line-height from `html` so users can set them as a class directly on the `html` element.
+*/
+
+body {
+  margin: 0; /* 1 */
+  line-height: inherit; /* 2 */
+}
+
+/*
+1. Add the correct height in Firefox.
+2. Correct the inheritance of border color in Firefox. (https://bugzilla.mozilla.org/show_bug.cgi?id=190655)
+3. Ensure horizontal rules are visible by default.
+*/
+
+hr {
+  height: 0; /* 1 */
+  color: inherit; /* 2 */
+  border-top-width: 1px; /* 3 */
+}
+
+/*
+Add the correct text decoration in Chrome, Edge, and Safari.
+*/
+
+abbr:where([title]) {
+  text-decoration: underline dotted;
+}
+
+/*
+Remove the default font size and weight for headings.
+*/
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/*
+Reset links to optimize for opt-in styling instead of opt-out.
+*/
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+/*
+Add the correct font weight in Edge and Safari.
+*/
+
+b,
+strong {
+  font-weight: bolder;
+}
+
+/*
+1. Use the user's configured `mono` font-family by default.
+2. Use the user's configured `mono` font-feature-settings by default.
+3. Use the user's configured `mono` font-variation-settings by default.
+4. Correct the odd `em` font sizing in all browsers.
+*/
+
+code,
+kbd,
+samp,
+pre {
+  font-family: Space Mono, monospace; /* 1 */
+  font-feature-settings: normal; /* 2 */
+  font-variation-settings: normal; /* 3 */
+  font-size: 1em; /* 4 */
+}
+
+/*
+Add the correct font size in all browsers.
+*/
+
+small {
+  font-size: 80%;
+}
+
+/*
+Prevent `sub` and `sup` elements from affecting the line height in all browsers.
+*/
+
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+sup {
+  top: -0.5em;
+}
+
+/*
+1. Remove text indentation from table contents in Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=999088, https://bugs.webkit.org/show_bug.cgi?id=201297)
+2. Correct table border color inheritance in all Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=935729, https://bugs.webkit.org/show_bug.cgi?id=195016)
+3. Remove gaps between table borders by default.
+*/
+
+table {
+  text-indent: 0; /* 1 */
+  border-color: inherit; /* 2 */
+  border-collapse: collapse; /* 3 */
+}
+
+/*
+1. Change the font styles in all browsers.
+2. Remove the margin in Firefox and Safari.
+3. Remove default padding in all browsers.
+*/
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: inherit; /* 1 */
+  font-feature-settings: inherit; /* 1 */
+  font-variation-settings: inherit; /* 1 */
+  font-size: 100%; /* 1 */
+  font-weight: inherit; /* 1 */
+  line-height: inherit; /* 1 */
+  letter-spacing: inherit; /* 1 */
+  color: inherit; /* 1 */
+  margin: 0; /* 2 */
+  padding: 0; /* 3 */
+}
+
+/*
+Remove the inheritance of text transform in Edge and Firefox.
+*/
+
+button,
+select {
+  text-transform: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Remove default button styles.
+*/
+
+button,
+input:where([type='button']),
+input:where([type='reset']),
+input:where([type='submit']) {
+  -webkit-appearance: button; /* 1 */
+  background-color: transparent; /* 2 */
+  background-image: none; /* 2 */
+}
+
+/*
+Use the modern Firefox focus style for all focusable elements.
+*/
+
+:-moz-focusring {
+  outline: auto;
+}
+
+/*
+Remove the additional `:invalid` styles in Firefox. (https://github.com/mozilla/gecko-dev/blob/2f9eacd9d3d995c937b4251a5557d95d494c9be1/layout/style/res/forms.css#L728-L737)
+*/
+
+:-moz-ui-invalid {
+  box-shadow: none;
+}
+
+/*
+Add the correct vertical alignment in Chrome and Firefox.
+*/
+
+progress {
+  vertical-align: baseline;
+}
+
+/*
+Correct the cursor style of increment and decrement buttons in Safari.
+*/
+
+::-webkit-inner-spin-button,
+::-webkit-outer-spin-button {
+  height: auto;
+}
+
+/*
+1. Correct the odd appearance in Chrome and Safari.
+2. Correct the outline style in Safari.
+*/
+
+[type='search'] {
+  -webkit-appearance: textfield; /* 1 */
+  outline-offset: -2px; /* 2 */
+}
+
+/*
+Remove the inner padding in Chrome and Safari on macOS.
+*/
+
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Change font properties to `inherit` in Safari.
+*/
+
+::-webkit-file-upload-button {
+  -webkit-appearance: button; /* 1 */
+  font: inherit; /* 2 */
+}
+
+/*
+Add the correct display in Chrome and Safari.
+*/
+
+summary {
+  display: list-item;
+}
+
+/*
+Removes the default spacing and border for appropriate elements.
+*/
+
+blockquote,
+dl,
+dd,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+hr,
+figure,
+p,
+pre {
+  margin: 0;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+ol,
+ul,
+menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+Reset default styling for dialogs.
+*/
+dialog {
+  padding: 0;
+}
+
+/*
+Prevent resizing textareas horizontally by default.
+*/
+
+textarea {
+  resize: vertical;
+}
+
+/*
+1. Reset the default placeholder opacity in Firefox. (https://github.com/tailwindlabs/tailwindcss/issues/3300)
+2. Set the default placeholder color to the user's configured gray 400 color.
+*/
+
+input::placeholder,
+textarea::placeholder {
+  opacity: 1; /* 1 */
+  color: #9ca3af; /* 2 */
+}
+
+/*
+Set the default cursor for buttons.
+*/
+
+button,
+[role="button"] {
+  cursor: pointer;
+}
+
+/*
+Make sure disabled buttons don't get the pointer cursor.
+*/
+:disabled {
+  cursor: default;
+}
+
+/*
+1. Make replaced elements `display: block` by default. (https://github.com/mozdevs/cssremedy/issues/14)
+2. Add `vertical-align: middle` to align replaced elements more sensibly by default. (https://github.com/jensimmons/cssremedy/issues/14#issuecomment-634934210)
+   This can trigger a poorly considered lint error in some tools but is included by design.
+*/
+
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block; /* 1 */
+  vertical-align: middle; /* 2 */
+}
+
+/*
+Constrain images and videos to the parent width and preserve their intrinsic aspect ratio. (https://github.com/mozdevs/cssremedy/issues/14)
+*/
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Make elements with the HTML hidden attribute stay hidden by default */
+[hidden]:where(:not([hidden="until-found"])) {
+  display: none;
+}
+.container {
+  width: 100%;
+}
+@media (min-width: 640px) {
+
+  .container {
+    max-width: 640px;
+  }
+}
+@media (min-width: 768px) {
+
+  .container {
+    max-width: 768px;
+  }
+}
+@media (min-width: 1024px) {
+
+  .container {
+    max-width: 1024px;
+  }
+}
+@media (min-width: 1280px) {
+
+  .container {
+    max-width: 1280px;
+  }
+}
+@media (min-width: 1536px) {
+
+  .container {
+    max-width: 1536px;
+  }
+}
+.pointer-events-none {
+  pointer-events: none;
+}
+.pointer-events-auto {
+  pointer-events: auto;
+}
+.fixed {
+  position: fixed;
+}
+.absolute {
+  position: absolute;
+}
+.relative {
+  position: relative;
+}
+.inset-0 {
+  inset: 0px;
+}
+.inset-4 {
+  inset: 1rem;
+}
+.inset-\[-20px\] {
+  inset: -20px;
+}
+.-left-4 {
+  left: -1rem;
+}
+.-left-\[17px\] {
+  left: -17px;
+}
+.-top-1 {
+  top: -0.25rem;
+}
+.bottom-6 {
+  bottom: 1.5rem;
+}
+.left-0 {
+  left: 0px;
+}
+.left-4 {
+  left: 1rem;
+}
+.right-4 {
+  right: 1rem;
+}
+.right-\[-140px\] {
+  right: -140px;
+}
+.top-0 {
+  top: 0px;
+}
+.top-2 {
+  top: 0.5rem;
+}
+.top-\[10\%\] {
+  top: 10%;
+}
+.z-0 {
+  z-index: 0;
+}
+.z-10 {
+  z-index: 10;
+}
+.z-20 {
+  z-index: 20;
+}
+.z-30 {
+  z-index: 30;
+}
+.z-40 {
+  z-index: 40;
+}
+.mb-1 {
+  margin-bottom: 0.25rem;
+}
+.mb-2 {
+  margin-bottom: 0.5rem;
+}
+.ml-1 {
+  margin-left: 0.25rem;
+}
+.mt-1 {
+  margin-top: 0.25rem;
+}
+.mt-2 {
+  margin-top: 0.5rem;
+}
+.mt-3 {
+  margin-top: 0.75rem;
+}
+.mt-4 {
+  margin-top: 1rem;
+}
+.flex {
+  display: flex;
+}
+.h-0\.5 {
+  height: 0.125rem;
+}
+.h-1 {
+  height: 0.25rem;
+}
+.h-1\.5 {
+  height: 0.375rem;
+}
+.h-10 {
+  height: 2.5rem;
+}
+.h-14 {
+  height: 3.5rem;
+}
+.h-2\.5 {
+  height: 0.625rem;
+}
+.h-8 {
+  height: 2rem;
+}
+.h-\[100\%\] {
+  height: 100%;
+}
+.h-\[15\%\] {
+  height: 15%;
+}
+.h-\[1px\] {
+  height: 1px;
+}
+.h-\[20\%\] {
+  height: 20%;
+}
+.h-\[25\%\] {
+  height: 25%;
+}
+.h-\[35\%\] {
+  height: 35%;
+}
+.h-\[360px\] {
+  height: 360px;
+}
+.h-\[40\%\] {
+  height: 40%;
+}
+.h-\[400px\] {
+  height: 400px;
+}
+.h-\[50\%\] {
+  height: 50%;
+}
+.h-\[60\%\] {
+  height: 60%;
+}
+.h-\[75\%\] {
+  height: 75%;
+}
+.h-\[80\%\] {
+  height: 80%;
+}
+.h-\[85\%\] {
+  height: 85%;
+}
+.h-full {
+  height: 100%;
+}
+.h-screen {
+  height: 100vh;
+}
+.min-h-screen {
+  min-height: 100vh;
+}
+.w-0\.5 {
+  width: 0.125rem;
+}
+.w-1 {
+  width: 0.25rem;
+}
+.w-1\.5 {
+  width: 0.375rem;
+}
+.w-11\/12 {
+  width: 91.666667%;
+}
+.w-12 {
+  width: 3rem;
+}
+.w-14 {
+  width: 3.5rem;
+}
+.w-16 {
+  width: 4rem;
+}
+.w-2\.5 {
+  width: 0.625rem;
+}
+.w-4 {
+  width: 1rem;
+}
+.w-\[1px\] {
+  width: 1px;
+}
+.w-\[360px\] {
+  width: 360px;
+}
+.w-\[3px\] {
+  width: 3px;
+}
+.w-\[400px\] {
+  width: 400px;
+}
+.w-\[75\%\] {
+  width: 75%;
+}
+.w-\[80\%\] {
+  width: 80%;
+}
+.w-\[85\%\] {
+  width: 85%;
+}
+.w-full {
+  width: 100%;
+}
+.flex-1 {
+  flex: 1 1 0%;
+}
+.-translate-x-12 {
+  --tw-translate-x: -3rem;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.rotate-12 {
+  --tw-rotate: 12deg;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+.rotate-45 {
+  --tw-rotate: 45deg;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+@keyframes spin {
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-\[spin_45s_linear_infinite\] {
+  animation: spin 45s linear infinite;
+}
+@keyframes spin {
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-\[spin_90s_linear_infinite_reverse\] {
+  animation: spin 90s linear infinite reverse;
+}
+@keyframes ping {
+
+  75%, 100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+.animate-ping {
+  animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes pulse {
+
+  50% {
+    opacity: .5;
+  }
+}
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+.resize {
+  resize: both;
+}
+.flex-col {
+  flex-direction: column;
+}
+.items-start {
+  align-items: flex-start;
+}
+.items-end {
+  align-items: flex-end;
+}
+.items-center {
+  align-items: center;
+}
+.items-baseline {
+  align-items: baseline;
+}
+.justify-center {
+  justify-content: center;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.gap-1 {
+  gap: 0.25rem;
+}
+.gap-1\.5 {
+  gap: 0.375rem;
+}
+.gap-2 {
+  gap: 0.5rem;
+}
+.gap-3 {
+  gap: 0.75rem;
+}
+.gap-4 {
+  gap: 1rem;
+}
+.gap-6 {
+  gap: 1.5rem;
+}
+.gap-\[3px\] {
+  gap: 3px;
+}
+.overflow-hidden {
+  overflow: hidden;
+}
+.overflow-visible {
+  overflow: visible;
+}
+.overflow-y-auto {
+  overflow-y: auto;
+}
+.rounded {
+  border-radius: 0.25rem;
+}
+.rounded-full {
+  border-radius: 9999px;
+}
+.rounded-sm {
+  border-radius: 0.125rem;
+}
+.border {
+  border-width: 1px;
+}
+.border-l {
+  border-left-width: 1px;
+}
+.border-t {
+  border-top-width: 1px;
+}
+.border-gold-muted\/10 {
+  border-color: rgb(102 87 56 / 0.1);
+}
+.border-gold-muted\/20 {
+  border-color: rgb(102 87 56 / 0.2);
+}
+.border-gold-muted\/30 {
+  border-color: rgb(102 87 56 / 0.3);
+}
+.border-gold-primary {
+  --tw-border-opacity: 1;
+  border-color: rgb(201 172 104 / var(--tw-border-opacity, 1));
+}
+.border-gold-primary\/40 {
+  border-color: rgb(201 172 104 / 0.4);
+}
+.border-jade {
+  --tw-border-opacity: 1;
+  border-color: rgb(74 124 112 / var(--tw-border-opacity, 1));
+}
+.border-jade\/30 {
+  border-color: rgb(74 124 112 / 0.3);
+}
+.border-jade\/40 {
+  border-color: rgb(74 124 112 / 0.4);
+}
+.border-jade\/50 {
+  border-color: rgb(74 124 112 / 0.5);
+}
+.bg-gold-muted\/30 {
+  background-color: rgb(102 87 56 / 0.3);
+}
+.bg-gold-muted\/40 {
+  background-color: rgb(102 87 56 / 0.4);
+}
+.bg-gold-muted\/60 {
+  background-color: rgb(102 87 56 / 0.6);
+}
+.bg-gold-primary {
+  --tw-bg-opacity: 1;
+  background-color: rgb(201 172 104 / var(--tw-bg-opacity, 1));
+}
+.bg-gold-primary\/40 {
+  background-color: rgb(201 172 104 / 0.4);
+}
+.bg-gold-primary\/80 {
+  background-color: rgb(201 172 104 / 0.8);
+}
+.bg-jade {
+  --tw-bg-opacity: 1;
+  background-color: rgb(74 124 112 / var(--tw-bg-opacity, 1));
+}
+.bg-jade\/30 {
+  background-color: rgb(74 124 112 / 0.3);
+}
+.bg-jade\/40 {
+  background-color: rgb(74 124 112 / 0.4);
+}
+.bg-jade\/50 {
+  background-color: rgb(74 124 112 / 0.5);
+}
+.bg-jade\/80 {
+  background-color: rgb(74 124 112 / 0.8);
+}
+.bg-text-main {
+  --tw-bg-opacity: 1;
+  background-color: rgb(235 229 213 / var(--tw-bg-opacity, 1));
+}
+.bg-void {
+  --tw-bg-opacity: 1;
+  background-color: rgb(5 6 7 / var(--tw-bg-opacity, 1));
+}
+.bg-void\/60 {
+  background-color: rgb(5 6 7 / 0.6);
+}
+.bg-\[url\(\'data\:image\/svg\+xml\;base64\2c PHN2ZyB3aWR0aD0iNCIgaGVpZ2h0PSI0IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxyZWN0IHdpZHRoPSI0IiBoZWlnaHQ9IjQiIGZpbGw9InRyYW5zcGFyZW50Ii8\+PGxpbmUgeDE9IjAiIHkxPSI0IiB4Mj0iNCIgeTI9IjAiIHN0cm9rZT0iIzRhN2M3MCIgc3Ryb2tlLXdpZHRoPSIxIi8\+PC9zdmc\+\'\)\] {
+  background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNCIgaGVpZ2h0PSI0IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxyZWN0IHdpZHRoPSI0IiBoZWlnaHQ9IjQiIGZpbGw9InRyYW5zcGFyZW50Ii8+PGxpbmUgeDE9IjAiIHkxPSI0IiB4Mj0iNCIgeTI9IjAiIHN0cm9rZT0iIzRhN2M3MCIgc3Ryb2tlLXdpZHRoPSIxIi8+PC9zdmc+');
+}
+.bg-gradient-to-b {
+  background-image: linear-gradient(to bottom, var(--tw-gradient-stops));
+}
+.bg-gradient-to-r {
+  background-image: linear-gradient(to right, var(--tw-gradient-stops));
+}
+.bg-scanlines {
+  background-image: linear-gradient(0deg, rgba(201, 172, 104, 0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(201, 172, 104, 0.02) 1px, transparent 1px);
+}
+.from-gold-primary\/0 {
+  --tw-gradient-from: rgb(201 172 104 / 0) var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(201 172 104 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+.from-jade {
+  --tw-gradient-from: #4a7c70 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(74 124 112 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+.from-jade\/0 {
+  --tw-gradient-from: rgb(74 124 112 / 0) var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(74 124 112 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+.from-panel\/90 {
+  --tw-gradient-from: rgb(10 13 16 / 0.9) var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(10 13 16 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+.via-gold-muted\/20 {
+  --tw-gradient-to: rgb(102 87 56 / 0)  var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), rgb(102 87 56 / 0.2) var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+.via-jade\/20 {
+  --tw-gradient-to: rgb(74 124 112 / 0)  var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), rgb(74 124 112 / 0.2) var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+.via-panel\/60 {
+  --tw-gradient-to: rgb(10 13 16 / 0)  var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), rgb(10 13 16 / 0.6) var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+.to-gold-primary\/0 {
+  --tw-gradient-to: rgb(201 172 104 / 0) var(--tw-gradient-to-position);
+}
+.to-jade\/0 {
+  --tw-gradient-to: rgb(74 124 112 / 0) var(--tw-gradient-to-position);
+}
+.to-transparent {
+  --tw-gradient-to: transparent var(--tw-gradient-to-position);
+}
+.bg-\[size\:40px_40px\] {
+  background-size: 40px 40px;
+}
+.fill-gold-muted {
+  fill: #665738;
+}
+.fill-panel\/80 {
+  fill: rgb(10 13 16 / 0.8);
+}
+.stroke-gold-primary\/30 {
+  stroke: rgb(201 172 104 / 0.3);
+}
+.stroke-jade\/30 {
+  stroke: rgb(74 124 112 / 0.3);
+}
+.px-1 {
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
+}
+.px-2 {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+.px-3 {
+  padding-left: 0.75rem;
+  padding-right: 0.75rem;
+}
+.px-6 {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+.px-8 {
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+.py-0\.5 {
+  padding-top: 0.125rem;
+  padding-bottom: 0.125rem;
+}
+.py-1 {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+.py-3 {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+.pb-2 {
+  padding-bottom: 0.5rem;
+}
+.pb-24 {
+  padding-bottom: 6rem;
+}
+.pb-6 {
+  padding-bottom: 1.5rem;
+}
+.pl-4 {
+  padding-left: 1rem;
+}
+.pl-8 {
+  padding-left: 2rem;
+}
+.pr-4 {
+  padding-right: 1rem;
+}
+.pt-12 {
+  padding-top: 3rem;
+}
+.pt-4 {
+  padding-top: 1rem;
+}
+.text-right {
+  text-align: right;
+}
+.font-chinese {
+  font-family: Noto Serif TC, serif;
+}
+.font-display {
+  font-family: Cormorant Garamond, serif;
+}
+.font-mono {
+  font-family: Space Mono, monospace;
+}
+.text-2xl {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+.text-3xl {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+}
+.text-4xl {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+}
+.text-5xl {
+  font-size: 3rem;
+  line-height: 1;
+}
+.text-6xl {
+  font-size: 3.75rem;
+  line-height: 1;
+}
+.text-\[10px\] {
+  font-size: 10px;
+}
+.text-\[8px\] {
+  font-size: 8px;
+}
+.text-\[9px\] {
+  font-size: 9px;
+}
+.text-lg {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+.text-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+.text-xs {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+.font-bold {
+  font-weight: 700;
+}
+.uppercase {
+  text-transform: uppercase;
+}
+.italic {
+  font-style: italic;
+}
+.leading-none {
+  line-height: 1;
+}
+.leading-relaxed {
+  line-height: 1.625;
+}
+.tracking-\[0\.25em\] {
+  letter-spacing: 0.25em;
+}
+.tracking-\[2px\] {
+  letter-spacing: 2px;
+}
+.tracking-\[3px\] {
+  letter-spacing: 3px;
+}
+.tracking-\[4px\] {
+  letter-spacing: 4px;
+}
+.tracking-widest {
+  letter-spacing: 0.1em;
+}
+.text-gold-muted {
+  --tw-text-opacity: 1;
+  color: rgb(102 87 56 / var(--tw-text-opacity, 1));
+}
+.text-gold-muted\/40 {
+  color: rgb(102 87 56 / 0.4);
+}
+.text-gold-primary {
+  --tw-text-opacity: 1;
+  color: rgb(201 172 104 / var(--tw-text-opacity, 1));
+}
+.text-jade {
+  --tw-text-opacity: 1;
+  color: rgb(74 124 112 / var(--tw-text-opacity, 1));
+}
+.text-text-main {
+  --tw-text-opacity: 1;
+  color: rgb(235 229 213 / var(--tw-text-opacity, 1));
+}
+.text-text-muted {
+  --tw-text-opacity: 1;
+  color: rgb(122 120 114 / var(--tw-text-opacity, 1));
+}
+.text-text-muted\/60 {
+  color: rgb(122 120 114 / 0.6);
+}
+.text-text-muted\/70 {
+  color: rgb(122 120 114 / 0.7);
+}
+.text-text-muted\/80 {
+  color: rgb(122 120 114 / 0.8);
+}
+.text-void {
+  --tw-text-opacity: 1;
+  color: rgb(5 6 7 / var(--tw-text-opacity, 1));
+}
+.opacity-20 {
+  opacity: 0.2;
+}
+.opacity-50 {
+  opacity: 0.5;
+}
+.opacity-60 {
+  opacity: 0.6;
+}
+.opacity-90 {
+  opacity: 0.9;
+}
+.mix-blend-screen {
+  mix-blend-mode: screen;
+}
+.shadow-\[0_0_10px_rgba\(235\2c 229\2c 213\2c 0\.5\)\] {
+  --tw-shadow: 0 0 10px rgba(235,229,213,0.5);
+  --tw-shadow-colored: 0 0 10px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[0_0_10px_rgba\(74\2c 124\2c 112\2c 0\.3\)\] {
+  --tw-shadow: 0 0 10px rgba(74,124,112,0.3);
+  --tw-shadow-colored: 0 0 10px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[0_0_12px_\#4a7c70\] {
+  --tw-shadow: 0 0 12px #4a7c70;
+  --tw-shadow-colored: 0 0 12px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[0_0_12px_rgba\(201\2c 172\2c 104\2c 0\.6\)\] {
+  --tw-shadow: 0 0 12px rgba(201,172,104,0.6);
+  --tw-shadow-colored: 0 0 12px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[0_0_8px_rgba\(201\2c 172\2c 104\2c 0\.4\)\] {
+  --tw-shadow: 0 0 8px rgba(201,172,104,0.4);
+  --tw-shadow-colored: 0 0 8px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[0_0_8px_rgba\(74\2c 124\2c 112\2c 0\.5\)\] {
+  --tw-shadow: 0 0 8px rgba(74,124,112,0.5);
+  --tw-shadow-colored: 0 0 8px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[0_0_8px_rgba\(74\2c 124\2c 112\2c 0\.6\)\] {
+  --tw-shadow: 0 0 8px rgba(74,124,112,0.6);
+  --tw-shadow-colored: 0 0 8px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.shadow-\[inset_0_0_40px_\#050607\] {
+  --tw-shadow: inset 0 0 40px #050607;
+  --tw-shadow-colored: inset 0 0 40px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.drop-shadow-\[0_0_10px_rgba\(5\2c 6\2c 7\2c 0\.8\)\] {
+  --tw-drop-shadow: drop-shadow(0 0 10px rgba(5,6,7,0.8));
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+.drop-shadow-\[0_0_20px_rgba\(5\2c 6\2c 7\2c 0\.8\)\] {
+  --tw-drop-shadow: drop-shadow(0 0 20px rgba(5,6,7,0.8));
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+.drop-shadow-\[0_0_3px_rgba\(201\2c 172\2c 104\2c 0\.8\)\] {
+  --tw-drop-shadow: drop-shadow(0 0 3px rgba(201,172,104,0.8));
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+.drop-shadow-\[0_0_5px_\#c9ac68\] {
+  --tw-drop-shadow: drop-shadow(0 0 5px #c9ac68);
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+.drop-shadow-\[0_0_5px_\#ebe5d5\] {
+  --tw-drop-shadow: drop-shadow(0 0 5px #ebe5d5);
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+.drop-shadow-\[0_0_5px_rgba\(74\2c 124\2c 112\2c 0\.8\)\] {
+  --tw-drop-shadow: drop-shadow(0 0 5px rgba(74,124,112,0.8));
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+.drop-shadow-\[0_0_8px_rgba\(201\2c 172\2c 104\2c 0\.8\)\] {
+  --tw-drop-shadow: drop-shadow(0 0 8px rgba(201,172,104,0.8));
+  filter: var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow);
+}
+.backdrop-blur-sm {
+  --tw-backdrop-blur: blur(4px);
+  -webkit-backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+  backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+}
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.transition-colors {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.duration-300 {
+  transition-duration: 300ms;
+}
+.selection\:bg-gold-primary\/30 *::selection {
+  background-color: rgb(201 172 104 / 0.3);
+}
+.selection\:bg-gold-primary\/30::selection {
+  background-color: rgb(201 172 104 / 0.3);
+}
+.focus\:outline-none:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+.group:hover .group-hover\:border-gold-primary {
+  --tw-border-opacity: 1;
+  border-color: rgb(201 172 104 / var(--tw-border-opacity, 1));
+}
+.group:hover .group-hover\:border-jade {
+  --tw-border-opacity: 1;
+  border-color: rgb(74 124 112 / var(--tw-border-opacity, 1));
+}
+.group:hover .group-hover\:bg-gold-primary {
+  --tw-bg-opacity: 1;
+  background-color: rgb(201 172 104 / var(--tw-bg-opacity, 1));
+}
+.group:hover .group-hover\:bg-jade {
+  --tw-bg-opacity: 1;
+  background-color: rgb(74 124 112 / var(--tw-bg-opacity, 1));
+}
+.group:hover .group-hover\:fill-gold-primary\/10 {
+  fill: rgb(201 172 104 / 0.1);
+}
+.group:hover .group-hover\:fill-jade\/10 {
+  fill: rgb(74 124 112 / 0.1);
+}
+.group:hover .group-hover\:stroke-gold-primary {
+  stroke: #c9ac68;
+}
+.group:hover .group-hover\:stroke-jade {
+  stroke: #4a7c70;
+}* {
+      -ms-overflow-style: none !important;
+      scrollbar-width: none !important;
+    }
+
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+  </style></head>
+<body class="bg-void text-text-main font-display min-h-screen w-full overflow-hidden relative flex flex-col selection:bg-gold-primary/30 bg-scanlines bg-[size:40px_40px]" vid="12">
+
+    
+    <div class="fixed top-0 left-4 w-[1px] h-screen bg-gradient-to-b from-gold-primary/0 via-gold-muted/20 to-gold-primary/0 z-0" vid="13"></div>
+    <div class="fixed top-0 right-4 w-[1px] h-screen bg-gradient-to-b from-jade/0 via-jade/20 to-jade/0 z-0" vid="14"></div>
+
+    
+    <header class="relative z-30 w-full pt-12 pb-6 px-8 flex justify-between items-start" vid="15">
+        <div class="relative" vid="16">
+            
+            <div class="absolute -left-4 top-2 w-[3px] h-8 bg-jade shadow-[0_0_12px_#4a7c70]" vid="17"></div>
+            
+            <h1 class="font-chinese text-5xl text-gold-primary text-glow leading-none mb-1" vid="18">金丹期</h1>
+            <div class="flex items-center gap-3" vid="19">
+                <h2 class="font-display italic text-text-main text-lg tracking-[0.25em] uppercase opacity-90" vid="20">Core Formation</h2>
+                <div class="h-[1px] w-12 bg-gold-muted/40" vid="21"></div>
+            </div>
+        </div>
+
+        <div class="flex flex-col items-end text-right mt-1" vid="22">
+            <div class="font-mono text-[9px] text-void bg-jade px-2 py-0.5 tracking-widest uppercase flex items-center gap-1.5 rounded-sm shadow-[0_0_10px_rgba(74,124,112,0.3)] mb-2" vid="23">
+                <div class="w-1 h-1 bg-void rounded-full animate-ping" vid="24"></div>
+                Uplink <span class="font-chinese font-bold ml-1" vid="25">通</span>
+            </div>
+            <div class="font-mono text-[8px] text-text-muted/70 tracking-[2px]" vid="26">
+                SECTOR.A // V.3.2<br vid="27">
+                STABILITY: 99.8%
+            </div>
+        </div>
+    </header>
+
+    
+    <main class="relative flex-1 w-full flex overflow-hidden" vid="28">
+        
+        
+        <div class="relative z-20 w-[75%] pl-8 pr-4 flex flex-col gap-6 pt-4 pb-24 h-full overflow-y-auto no-scrollbar" vid="29">
+            
+            
+            <div class="relative group" vid="30">
+                
+                <div class="absolute top-0 -left-[17px] w-4 h-[1px] bg-gold-muted/40 group-hover:bg-gold-primary transition-colors" vid="31"></div>
+                
+                <div class="bg-gradient-to-r from-panel/90 via-panel/60 to-transparent border-l border-gold-primary/40 pl-4 py-3 backdrop-blur-sm group-hover:border-gold-primary transition-colors" vid="32">
+                    <div class="font-mono text-[9px] text-text-muted uppercase tracking-widest flex items-center gap-2 mb-1" vid="33">
+                        <svg class="w-2.5 h-2.5 fill-gold-muted" viewBox="0 0 10 10" vid="34">
+                            <polygon points="5,0 10,5 5,10 0,5" vid="35"></polygon>
+                        </svg>
+                        Practice Cycle
+                    </div>
+                    <div class="text-4xl font-display text-text-main leading-none flex items-end gap-1" vid="36">
+                        12,408 <span class="text-sm font-chinese text-gold-muted relative -top-1" vid="37">步</span>
+                    </div>
+                    
+                    
+                    <div class="w-full h-10 mt-3 relative" vid="38">
+                        <svg class="absolute inset-0 w-full h-full overflow-visible" viewBox="0 0 100 30" preserveAspectRatio="none" vid="39">
+                            <defs vid="40">
+                                <linearGradient id="glow-grad" x1="0" y1="0" x2="0" y2="1" vid="41">
+                                    <stop offset="0%" stop-color="#c9ac68" stop-opacity="0.25" vid="42"></stop>
+                                    <stop offset="100%" stop-color="#c9ac68" stop-opacity="0" vid="43"></stop>
+                                </linearGradient>
+                            </defs>
+                            
+                            <line x1="0" y1="15" x2="100" y2="15" stroke="#665738" stroke-width="0.5" stroke-dasharray="2 4" opacity="0.4" vid="44"></line>
+                            <line x1="0" y1="25" x2="100" y2="25" stroke="#665738" stroke-width="0.5" stroke-dasharray="2 4" opacity="0.4" vid="45"></line>
+                            
+                            
+                            <path d="M0,30 L0,22 L15,25 L35,12 L55,18 L75,8 L95,14 L100,2 L100,30 Z" fill="url(#glow-grad)" vid="46"></path>
+                            <path d="M0,22 L15,25 L35,12 L55,18 L75,8 L95,14 L100,2" fill="none" stroke="#c9ac68" stroke-width="1.2" class="drop-shadow-[0_0_3px_rgba(201,172,104,0.8)]" stroke-linejoin="round" vid="47"></path>
+                            
+                            
+                            <circle cx="100" cy="2" r="2.5" fill="#ebe5d5" class="drop-shadow-[0_0_5px_#ebe5d5]" vid="48"></circle>
+                            <circle cx="100" cy="2" r="5" fill="none" stroke="#ebe5d5" stroke-width="0.5" class="animate-ping opacity-50" vid="49"></circle>
+                        </svg>
+                    </div>
+                    <div class="font-mono text-[8px] text-gold-muted mt-2 tracking-widest uppercase" vid="50">Target Velocity: 15K</div>
+                </div>
+            </div>
+
+            
+            <div class="relative group" vid="51">
+                <div class="absolute top-0 -left-[17px] w-4 h-[1px] bg-jade/40 group-hover:bg-jade transition-colors" vid="52"></div>
+                
+                <div class="bg-gradient-to-r from-panel/90 via-panel/60 to-transparent border-l border-jade/40 pl-4 py-3 backdrop-blur-sm group-hover:border-jade transition-colors" vid="53">
+                    <div class="font-mono text-[9px] text-text-muted uppercase tracking-widest mb-1 flex justify-between items-center pr-4" vid="54">
+                        Meridian Flow
+                        <div class="w-1.5 h-1.5 border border-jade rounded-full flex items-center justify-center" vid="55">
+                            <div class="w-0.5 h-0.5 bg-jade rounded-full animate-pulse" vid="56"></div>
+                        </div>
+                    </div>
+                    <div class="text-3xl font-display text-text-main flex items-baseline gap-2 leading-none" vid="57">
+                        04:22 <span class="text-sm font-chinese text-jade" vid="58">時辰</span>
+                    </div>
+                    
+                    
+                    <div class="flex gap-1 w-11/12 mt-4" vid="59">
+                        <div class="h-1 flex-1 bg-jade shadow-[0_0_8px_rgba(74,124,112,0.6)]" vid="60"></div>
+                        <div class="h-1 flex-1 bg-jade/80" vid="61"></div>
+                        <div class="h-1 flex-1 bg-jade/50" vid="62"></div>
+                        <div class="h-1 flex-1 bg-void border border-jade/30 relative overflow-hidden" vid="63">
+                            <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNCIgaGVpZ2h0PSI0IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxyZWN0IHdpZHRoPSI0IiBoZWlnaHQ9IjQiIGZpbGw9InRyYW5zcGFyZW50Ii8+PGxpbmUgeDE9IjAiIHkxPSI0IiB4Mj0iNCIgeTI9IjAiIHN0cm9rZT0iIzRhN2M3MCIgc3Ryb2tlLXdpZHRoPSIxIi8+PC9zdmc+')] opacity-50 data-stream" vid="64"></div>
+                        </div>
+                        <div class="h-1 flex-1 bg-void border border-gold-muted/20" vid="65"></div>
+                    </div>
+                    <div class="font-mono text-[8px] text-text-muted/60 mt-2 tracking-widest uppercase" vid="66">Circulation Optimal</div>
+                </div>
+            </div>
+
+            
+            <div class="relative group" vid="67">
+                <div class="absolute top-0 -left-[17px] w-4 h-[1px] bg-gold-primary/40 group-hover:bg-gold-primary transition-colors" vid="68"></div>
+                
+                <div class="bg-gradient-to-r from-panel/90 via-panel/60 to-transparent border-l border-gold-primary/40 pl-4 py-3 backdrop-blur-sm group-hover:border-gold-primary transition-colors" vid="69">
+                    <div class="font-mono text-[9px] text-text-muted uppercase tracking-widest mb-1" vid="70">Qi Synthesis</div>
+                    <div class="text-4xl font-display text-text-main leading-none flex items-end gap-2" vid="71">
+                        2,140 <span class="text-lg font-chinese text-gold-primary text-glow relative -top-1" vid="72">靈氣</span>
+                    </div>
+                    
+                    
+                    <div class="flex gap-[3px] h-10 items-end mt-4" vid="73">
+                        <div class="w-1.5 h-[20%] bg-gold-muted/30" vid="74"></div>
+                        <div class="w-1.5 h-[35%] bg-gold-muted/40" vid="75"></div>
+                        <div class="w-1.5 h-[50%] bg-gold-muted/60" vid="76"></div>
+                        <div class="w-1.5 h-[75%] bg-gold-primary/80 shadow-[0_0_8px_rgba(201,172,104,0.4)]" vid="77"></div>
+                        <div class="w-1.5 h-[100%] bg-gold-primary shadow-[0_0_12px_rgba(201,172,104,0.6)]" vid="78"></div>
+                        <div class="w-1.5 h-[85%] bg-text-main shadow-[0_0_10px_rgba(235,229,213,0.5)]" vid="79"></div>
+                        <div class="w-1.5 h-[60%] bg-jade shadow-[0_0_8px_rgba(74,124,112,0.5)]" vid="80"></div>
+                        <div class="w-1.5 h-[40%] bg-jade/50" vid="81"></div>
+                        <div class="w-1.5 h-[25%] bg-jade/30" vid="82"></div>
+                        <div class="w-1.5 h-[15%] bg-void border border-jade/30" vid="83"></div>
+                    </div>
+                    <div class="font-mono text-[8px] text-gold-muted mt-2 tracking-widest uppercase" vid="84">Phase III Density</div>
+                </div>
+            </div>
+
+            
+            <div class="mt-4 border-t border-gold-muted/10 pt-4" vid="85">
+                <div class="flex justify-between items-center mb-2" vid="86">
+                    <span class="font-mono text-[8px] text-text-muted tracking-widest uppercase" vid="87">Spiritual Pressure</span>
+                    <span class="font-mono text-[8px] text-jade tracking-widest" vid="88">TRANQUIL</span>
+                </div>
+                <div class="text-2xl font-display text-text-main leading-none" vid="89">
+                    86 <span class="text-xs font-mono text-gold-muted" vid="90">BPM</span>
+                </div>
+            </div>
+
+        </div>
+
+        
+        <div class="absolute top-[10%] right-[-140px] w-[360px] h-[360px] z-10 pointer-events-none" vid="91">
+            
+            
+            <div class="absolute inset-0 flex items-center justify-center rotate-45 opacity-20" vid="92">
+                <div class="w-[80%] h-[80%] border border-gold-primary" vid="93"></div>
+                <div class="absolute w-[85%] h-[85%] border border-jade/50 rotate-12" vid="94"></div>
+            </div>
+
+            
+            <div class="absolute inset-4 rounded-full overflow-hidden mix-blend-screen shadow-[inset_0_0_40px_#050607]" vid="95">
+                <div id="webgl-container" class="w-full h-full" vid="96"></div>
+            </div>
+
+            
+            <svg class="absolute inset-[-20px] w-[400px] h-[400px]" viewBox="0 0 400 400" vid="97">
+                
+                <g class="animate-[spin_90s_linear_infinite_reverse]" style="transform-origin: 200px 200px;" vid="98">
+                    <circle cx="200" cy="200" r="180" fill="none" stroke="#665738" stroke-width="1" stroke-dasharray="4 8 12 8" opacity="0.6" vid="99"></circle>
+                    
+                    <path d="M20,200 L30,200 M35,200 L45,200" stroke="#c9ac68" stroke-width="2" vid="100"></path>
+                    <path d="M380,200 L370,200 M365,200 L355,200" stroke="#c9ac68" stroke-width="2" vid="101"></path>
+                    <path d="M200,20 L200,30 M200,35 L200,45" stroke="#c9ac68" stroke-width="2" vid="102"></path>
+                    <path d="M200,380 L200,370 M200,365 L200,355" stroke="#c9ac68" stroke-width="2" vid="103"></path>
+                </g>
+
+                
+                <g class="animate-[spin_45s_linear_infinite]" style="transform-origin: 200px 200px;" vid="104">
+                    <polygon points="200,30 370,200 200,370 30,200" fill="none" stroke="#4a7c70" stroke-width="0.5" opacity="0.4" vid="105"></polygon>
+                    <circle cx="200" cy="30" r="3" fill="#c9ac68" class="drop-shadow-[0_0_5px_#c9ac68]" vid="106"></circle>
+                    <circle cx="200" cy="370" r="3" fill="#c9ac68" class="drop-shadow-[0_0_5px_#c9ac68]" vid="107"></circle>
+                </g>
+                
+                
+                <path id="core-arc" d="M 50,200 A 150,150 0 0,1 350,200" fill="transparent" vid="108"></path>
+                <text class="font-mono text-[9px] fill-gold-muted tracking-[4px] uppercase opacity-60" vid="109">
+                    <textPath href="#core-arc" startOffset="50%" text-anchor="middle" vid="110">
+                        Core Density Stabilization Matrix
+                    </textPath>
+                </text>
+            </svg>
+
+            
+            <div class="absolute inset-0 flex flex-col items-center justify-center -translate-x-12" vid="111">
+                <div class="font-chinese text-6xl text-gold-primary text-glow drop-shadow-[0_0_20px_rgba(5,6,7,0.8)]" vid="112">丹</div>
+                <div class="bg-void/60 backdrop-blur-sm px-3 py-1 border border-gold-muted/30 rounded mt-2" vid="113">
+                    <div class="font-mono text-[10px] text-text-main tracking-widest flex items-center gap-1" vid="114">
+                        INT: 82<span class="text-jade" vid="115">%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    
+    <footer class="absolute bottom-6 left-0 w-full px-6 flex justify-between items-end z-40 pointer-events-none" vid="116">
+        
+        
+        <div class="flex flex-col gap-2 pb-2" vid="117">
+            <div class="w-16 h-[1px] bg-gradient-to-r from-jade to-transparent" vid="118"></div>
+            <div class="font-mono text-[8px] text-text-muted/80 tracking-[3px] uppercase leading-relaxed" vid="119">
+                Sys.Op: <span class="text-jade" vid="120">Active</span><br vid="121">
+                AZ: 142.5° <span class="text-gold-muted/40 px-1" vid="122">|</span> DEC: +34°12'
+            </div>
+        </div>
+
+        
+        <div class="flex gap-4 pointer-events-auto" vid="123">
+            
+            <button class="w-14 h-14 relative flex items-center justify-center group focus:outline-none" vid="124">
+                
+                <svg class="absolute inset-0 w-full h-full fill-panel/80 stroke-jade/30 group-hover:stroke-jade group-hover:fill-jade/10 transition-all duration-300 drop-shadow-[0_0_10px_rgba(5,6,7,0.8)]" viewBox="0 0 100 100" vid="125">
+                    <polygon points="50,5 95,50 50,95 5,50" stroke-width="2" vid="126"></polygon>
+                    <polygon points="50,15 85,50 50,85 15,50" stroke-width="0.5" stroke-dasharray="2 2" vid="127"></polygon>
+                </svg>
+                <span class="font-chinese text-2xl text-jade z-10 drop-shadow-[0_0_5px_rgba(74,124,112,0.8)]" vid="128">步</span>
+            </button>
+
+            <button class="w-14 h-14 relative flex items-center justify-center group focus:outline-none" vid="129">
+                <svg class="absolute inset-0 w-full h-full fill-panel/80 stroke-gold-primary/30 group-hover:stroke-gold-primary group-hover:fill-gold-primary/10 transition-all duration-300 drop-shadow-[0_0_10px_rgba(5,6,7,0.8)]" viewBox="0 0 100 100" vid="130">
+                    <polygon points="50,5 95,50 50,95 5,50" stroke-width="2" vid="131"></polygon>
+                    <polygon points="50,15 85,50 50,85 15,50" stroke-width="0.5" stroke-dasharray="2 2" vid="132"></polygon>
+                </svg>
+                <span class="font-chinese text-2xl text-gold-primary z-10 drop-shadow-[0_0_8px_rgba(201,172,104,0.8)]" vid="133">息</span>
+            </button>
+            
+        </div>
+    </footer>
+
+    
+    <script vid="134">
+        const container = document.getElementById('webgl-container');
+        if (container) {
+            const scene = new THREE.Scene();
+            const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); 
+            container.appendChild(renderer.domElement);
+
+            const vertexShader = `
+                varying vec2 vUv;
+                void main() {
+                    vUv = uv;
+                    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+                }
+            `;
+
+            
+            const fragmentShader = `
+                uniform float u_time;
+                varying vec2 vUv;
+
+                vec3 permute(vec3 x) { return mod(((x*34.0)+1.0)*x, 289.0); }
+                float snoise(vec2 v){
+                    const vec4 C = vec4(0.211324865405187, 0.366025403784439, -0.577350269189626, 0.024390243902439);
+                    vec2 i  = floor(v + dot(v, C.yy) );
+                    vec2 x0 = v -   i + dot(i, C.xx);
+                    vec2 i1;
+                    i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+                    vec4 x12 = x0.xyxy + C.xxzz;
+                    x12.xy -= i1;
+                    i = mod(i, 289.0);
+                    vec3 p = permute( permute( i.y + vec3(0.0, i1.y, 1.0 )) + i.x + vec3(0.0, i1.x, 1.0 ));
+                    vec3 m = max(0.5 - vec3(dot(x0,x0), dot(x12.xy,x12.xy), dot(x12.zw,x12.zw)), 0.0);
+                    m = m*m ;
+                    m = m*m ;
+                    vec3 x = 2.0 * fract(p * C.www) - 1.0;
+                    vec3 h = abs(x) - 0.5;
+                    vec3 ox = floor(x + 0.5);
+                    vec3 a0 = x - ox;
+                    m *= 1.79284291400159 - 0.85373472095314 * ( a0*a0 + h*h );
+                    vec3 g;
+                    g.x  = a0.x  * x0.x  + h.x  * x0.y;
+                    g.yz = a0.yz * x12.xz + h.yz * x12.yw;
+                    return 130.0 * dot(m, g);
+                }
+
+                float fbm(vec2 p) {
+                    float value = 0.0;
+                    float amplitude = 0.5;
+                    float frequency = 0.0;
+                    for (int i = 0; i < 5; i++) {
+                        value += amplitude * snoise(p);
+                        p *= 2.0;
+                        amplitude *= 0.5;
+                    }
+                    return value;
+                }
+
+                void main() {
+                    vec2 uv = vUv * 2.0 - 1.0;
+                    float radius = length(uv);
+                    float angle = atan(uv.y, uv.x);
+                    
+                    if(radius > 1.0) discard;
+
+                    // Faster, more turbulent swirl
+                    float swirl = angle + radius * 5.0 - u_time * 0.5;
+                    vec2 polarUv = vec2(cos(swirl), sin(swirl)) * radius;
+
+                    float n = fbm(polarUv * 3.0 + u_time * 0.2);
+                    float n2 = fbm(polarUv * 5.0 - u_time * 0.15);
+                    
+                    float density = (n * 0.5 + 0.5) * (1.0 - radius);
+                    density += (n2 * 0.5 + 0.5) * (1.0 - radius) * 0.7;
+                    
+                    // Sharper core
+                    float core = smoothstep(0.5, 0.0, radius);
+                    density += core * 1.2;
+
+                    vec3 voidColor = vec3(0.02, 0.02, 0.03);
+                    vec3 jadeColor = vec3(0.29, 0.48, 0.44); // #4a7c70
+                    vec3 goldColor = vec3(0.78, 0.67, 0.40); // #c9ac68
+                    
+                    vec3 finalColor = mix(voidColor, jadeColor, smoothstep(0.05, 0.5, density));
+                    finalColor = mix(finalColor, goldColor, smoothstep(0.4, 0.9, density));
+                    
+                    finalColor += goldColor * pow(core, 4.0) * 2.0;
+
+                    float alpha = smoothstep(1.0, 0.7, radius) * density * 1.5;
+                    
+                    gl_FragColor = vec4(finalColor, min(alpha, 1.0));
+                }
+            `;
+
+            const uniforms = {
+                u_time: { value: 0.0 }
+            };
+
+            const material = new THREE.ShaderMaterial({
+                vertexShader,
+                fragmentShader,
+                uniforms,
+                transparent: true,
+                depthWrite: false
+            });
+
+            const geometry = new THREE.PlaneGeometry(2, 2);
+            const mesh = new THREE.Mesh(geometry, material);
+            scene.add(mesh);
+
+            const clock = new THREE.Clock();
+            
+            function animate() {
+                requestAnimationFrame(animate);
+                uniforms.u_time.value = clock.getElapsedTime();
+                renderer.render(scene, camera);
+            }
+
+            animate();
+
+            window.addEventListener('resize', () => {
+                if(container) {
+                    renderer.setSize(container.clientWidth, container.clientHeight);
+                }
+            });
+        }
+    </script>
+
+
+</body></html>

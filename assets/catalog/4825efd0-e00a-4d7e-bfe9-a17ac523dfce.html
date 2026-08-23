@@ -1,0 +1,188 @@
+<html vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    
+    <style vid="5">
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .serif {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .circle {
+            border-radius: 50%;
+        }
+
+        .pill {
+            border-radius: 9999px;
+        }
+
+        .connecting-lines {
+            position: relative;
+            z-index: 0;
+        }
+
+        .connecting-lines::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 1px;
+            background: #e5e5e5;
+            z-index: -1;
+        }
+
+        .circular-text {
+            position: relative;
+        }
+    </style>
+
+  <style type="text/css">
+/*! tailwindcss v4.1.11 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-rotate-x:initial;--tw-rotate-y:initial;--tw-rotate-z:initial;--tw-skew-x:initial;--tw-skew-y:initial;--tw-space-x-reverse:0;--tw-border-style:solid;--tw-font-weight:initial;--tw-tracking:initial}}}@layer theme{:root,:host{--font-sans:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--color-yellow-500:oklch(79.5% .184 86.047);--color-blue-100:oklch(93.2% .032 255.585);--color-gray-200:oklch(92.8% .006 264.531);--color-gray-600:oklch(44.6% .03 256.802);--color-gray-900:oklch(21% .034 264.665);--color-black:#000;--color-white:#fff;--spacing:.25rem;--container-md:28rem;--text-xs:.75rem;--text-xs--line-height:calc(1/.75);--text-sm:.875rem;--text-sm--line-height:calc(1.25/.875);--text-lg:1.125rem;--text-lg--line-height:calc(1.75/1.125);--text-xl:1.25rem;--text-xl--line-height:calc(1.75/1.25);--text-3xl:1.875rem;--text-3xl--line-height:calc(2.25/1.875);--font-weight-light:300;--font-weight-medium:500;--tracking-wide:.025em;--tracking-widest:.1em;--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring{outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab,currentcolor 50%,transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.relative{position:relative}.col-span-1{grid-column:span 1/span 1}.row-span-1{grid-row:span 1/span 1}.mx-auto{margin-inline:auto}.mt-1{margin-top:calc(var(--spacing)*1)}.mt-2{margin-top:calc(var(--spacing)*2)}.flex{display:flex}.grid{display:grid}.aspect-square{aspect-ratio:1}.h-6{height:calc(var(--spacing)*6)}.h-full{height:100%}.h-screen{height:100vh}.w-6{width:calc(var(--spacing)*6)}.w-full{width:100%}.max-w-md{max-width:var(--container-md)}.flex-1{flex:1}.-rotate-12{rotate:-12deg}.rotate-12{rotate:12deg}.transform{transform:var(--tw-rotate-x,)var(--tw-rotate-y,)var(--tw-rotate-z,)var(--tw-skew-x,)var(--tw-skew-y,)}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.justify-start{justify-content:flex-start}.gap-3{gap:calc(var(--spacing)*3)}:where(.space-x-4>:not(:last-child)){--tw-space-x-reverse:0;margin-inline-start:calc(calc(var(--spacing)*4)*var(--tw-space-x-reverse));margin-inline-end:calc(calc(var(--spacing)*4)*calc(1 - var(--tw-space-x-reverse)))}:where(.space-x-6>:not(:last-child)){--tw-space-x-reverse:0;margin-inline-start:calc(calc(var(--spacing)*6)*var(--tw-space-x-reverse));margin-inline-end:calc(calc(var(--spacing)*6)*calc(1 - var(--tw-space-x-reverse)))}.overflow-hidden{overflow:hidden}.border{border-style:var(--tw-border-style);border-width:1px}.border-gray-200{border-color:var(--color-gray-200)}.bg-black{background-color:var(--color-black)}.bg-blue-100{background-color:var(--color-blue-100)}.bg-white{background-color:var(--color-white)}.object-cover{object-fit:cover}.p-4{padding:calc(var(--spacing)*4)}.text-center{text-align:center}.text-3xl{font-size:var(--text-3xl);line-height:var(--tw-leading,var(--text-3xl--line-height))}.text-lg{font-size:var(--text-lg);line-height:var(--tw-leading,var(--text-lg--line-height))}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.text-xl{font-size:var(--text-xl);line-height:var(--tw-leading,var(--text-xl--line-height))}.text-xs{font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height))}.font-light{--tw-font-weight:var(--font-weight-light);font-weight:var(--font-weight-light)}.font-medium{--tw-font-weight:var(--font-weight-medium);font-weight:var(--font-weight-medium)}.tracking-wide{--tw-tracking:var(--tracking-wide);letter-spacing:var(--tracking-wide)}.tracking-widest{--tw-tracking:var(--tracking-widest);letter-spacing:var(--tracking-widest)}.text-gray-600{color:var(--color-gray-600)}.text-gray-900{color:var(--color-gray-900)}.text-white{color:var(--color-white)}.text-yellow-500{color:var(--color-yellow-500)}}@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@property --tw-space-x-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}
+  </style></head>
+<body class="bg-white text-gray-900" vid="6">
+    <div class="max-w-md mx-auto h-screen flex flex-col" vid="7">
+        <!-- Header -->
+        <header class="p-4 flex justify-between items-center" vid="8">
+            <h1 class="text-lg font-medium" vid="9">Sky &amp; Wind</h1>
+            <div class="flex space-x-6" vid="10">
+                <button class="text-sm" vid="11">Locations</button>
+                <button class="text-sm" vid="12">Settings</button>
+                <button class="text-sm" vid="13">Profile</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-4 overflow-hidden relative" vid="14">
+            <div class="connecting-lines grid grid-cols-3 gap-3" vid="15">
+                <!-- First row -->
+                <div class="aspect-square circle overflow-hidden border border-gray-200 flex items-center justify-center" vid="16">
+                    <div class="w-full h-full bg-blue-100 flex items-center justify-center" vid="17">
+                        <div class="text-center" vid="18">
+                            <span class="text-3xl font-light" vid="19">21°</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="aspect-square circle overflow-hidden border border-gray-200 flex items-center justify-center bg-white" vid="20">
+                    <div class="circular-text text-xs tracking-widest text-center" vid="21">
+                        <div class="transform -rotate-12" vid="22">
+                            <span vid="23">c</span>
+                            <span vid="24">u</span>
+                            <span vid="25">r</span>
+                            <span vid="26">r</span>
+                            <span vid="27">e</span>
+                            <span vid="28">n</span>
+                            <span vid="29">t</span>
+                            <span vid="30">&nbsp;</span>
+                            <span vid="31">w</span>
+                            <span vid="32">e</span>
+                            <span vid="33">a</span>
+                            <span vid="34">t</span>
+                            <span vid="35">h</span>
+                            <span vid="36">e</span>
+                            <span vid="37">r</span>
+                        </div>
+                        <div class="mt-2" vid="38">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="39">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" vid="40"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="aspect-square circle overflow-hidden border border-gray-200" vid="41">
+                    <img src="https://images.unsplash.com/photo-1534088568595-a066f410bcda?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=400&amp;q=80" class="w-full h-full object-cover" alt="Weather image" vid="42">
+                </div>
+
+                <!-- Center row -->
+                <div class="aspect-square circle overflow-hidden border border-gray-200 flex items-center justify-center bg-white" vid="43">
+                    <div class="circular-text text-xs tracking-widest text-center" vid="44">
+                        <div class="transform rotate-12" vid="45">
+                            <span vid="46">w</span>
+                            <span vid="47">i</span>
+                            <span vid="48">n</span>
+                            <span vid="49">d</span>
+                            <span vid="50">&nbsp;</span>
+                            <span vid="51">s</span>
+                            <span vid="52">p</span>
+                            <span vid="53">e</span>
+                            <span vid="54">e</span>
+                            <span vid="55">d</span>
+                        </div>
+                        <div class="mt-2" vid="56">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="57">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" vid="58"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-span-1 row-span-1 pill bg-black text-white flex flex-col items-center justify-center" vid="59">
+                    <h2 class="serif text-xl font-light tracking-wide" vid="60">San Francisco</h2>
+                    <p class="text-yellow-500 text-xs mt-1" vid="61">forecast</p>
+                </div>
+
+                <div class="aspect-square circle overflow-hidden border border-gray-200 flex items-center justify-center bg-white" vid="62">
+                    <div class="circular-text text-xs tracking-widest text-center" vid="63">
+                        <div class="transform rotate-12" vid="64">
+                            <span vid="65">h</span>
+                            <span vid="66">u</span>
+                            <span vid="67">m</span>
+                            <span vid="68">i</span>
+                            <span vid="69">d</span>
+                            <span vid="70">i</span>
+                            <span vid="71">t</span>
+                            <span vid="72">y</span>
+                        </div>
+                        <div class="mt-2" vid="73">
+                            <span class="text-sm" vid="74">65%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom row -->
+                <div class="aspect-square circle overflow-hidden border border-gray-200" vid="75">
+                    <img src="https://images.unsplash.com/photo-1513002749550-c59d786b8e6c?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=400&amp;q=80" class="w-full h-full object-cover" alt="Weather image" vid="76">
+                </div>
+                
+                <div class="col-span-1 row-span-1 pill overflow-hidden border border-gray-200" vid="77">
+                    <img src="https://images.unsplash.com/photo-1516912481808-3406841bd33c?ixlib=rb-1.2.1&amp;auto=format&amp;fit=crop&amp;w=400&amp;q=80" class="w-full h-full object-cover" alt="Weather image" vid="78">
+                </div>
+                
+                <div class="aspect-square circle overflow-hidden border border-gray-200 flex items-center justify-center bg-white" vid="79">
+                    <div class="circular-text text-xs tracking-widest text-center" vid="80">
+                        <div class="transform -rotate-12" vid="81">
+                            <span vid="82">u</span>
+                            <span vid="83">v</span>
+                            <span vid="84">&nbsp;</span>
+                            <span vid="85">i</span>
+                            <span vid="86">n</span>
+                            <span vid="87">d</span>
+                            <span vid="88">e</span>
+                            <span vid="89">x</span>
+                        </div>
+                        <div class="mt-2" vid="90">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="91">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" vid="92"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="p-4 flex justify-start space-x-4 text-xs text-gray-600" vid="93">
+            <a href="#" vid="94">Weather</a>
+            <a href="#" vid="95">Forecast</a>
+        </footer>
+    </div>
+
+</body></html>

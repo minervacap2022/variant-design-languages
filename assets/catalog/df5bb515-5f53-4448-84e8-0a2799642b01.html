@@ -1,0 +1,262 @@
+<html lang="en" vid="0"><head vid="1">
+  <meta charset="utf-8" vid="2">
+  <meta name="viewport" content="width=device-width,initial-scale=1" vid="3">
+  <title vid="4">Morning Sun — minimal tracker</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17" vid="5"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&amp;family=Archivo:wght@300;400;600&amp;display=swap" rel="stylesheet" vid="6">
+  <style vid="7">
+    :root{
+      
+      --lime:#B8C84A; 
+      --cobalt:#2F4DFF; 
+      --ink:#0E1A00; 
+      
+      --ru:clamp(6px, 1.25vmin, 14px);
+      
+      --ch:22%;
+    }
+
+    html, body { height:100%; }
+    body{
+      background:var(--lime);
+      color:var(--ink);
+      font-family:"Archivo", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+    }
+
+    
+    .brand{
+      font-family:"Saira Stencil One", system-ui, sans-serif;
+      letter-spacing:0.06em; 
+    }
+
+    
+    .tile{
+      position:relative;
+      width:100%;
+      aspect-ratio: 11/4.5; 
+      background:transparent;
+      clip-path:polygon(0 0, calc(100% - var(--ch)) 0, 100% var(--ch), 100% 100%, var(--ch) 100%, 0 calc(100% - var(--ch)));
+      outline:2px solid transparent; 
+      transition:filter .2s ease, transform .08s ease;
+    }
+    .tile::after{
+      
+      content:"";
+      position:absolute; inset:0;
+      background:transparent;
+      box-shadow: inset 0 0 0 2px rgba(47,77,255,.28);
+      clip-path:inherit;
+    }
+    .tile.logged{
+      background:var(--cobalt);
+      box-shadow:
+        
+        0 0 0 0 rgba(0,0,0,0);
+    }
+    .tile.logged::after{
+      content:"";
+      position:absolute; inset:0;
+      background:linear-gradient(120deg, rgba(0,0,0,.24) 0 35%, transparent 35% 100%);
+      mix-blend-multiply;
+      clip-path:inherit;
+    }
+    .tile:focus-visible{
+      outline:2px solid #0b0b0b;
+      outline-offset:2px;
+    }
+
+    
+    .today-ring{
+      position:absolute; inset:0;
+      pointer-events:none;
+      clip-path:inherit;
+      box-shadow: inset 0 0 0 3px #0e1a00, 0 0 0 6px rgba(14,26,0,.18);
+      animation:pulse 1.6s ease-in-out infinite;
+    }
+    @keyframes pulse{
+      0%,100%{ box-shadow: inset 0 0 0 3px #0e1a00, 0 0 0 6px rgba(14,26,0,.12); }
+      50%{    box-shadow: inset 0 0 0 3px #0e1a00, 0 0 0 10px rgba(14,26,0,.26); }
+    }
+
+    
+    .slab-btn{
+      clip-path:polygon(0 0, calc(100% - var(--ch)) 0, 100% var(--ch), 100% 100%, var(--ch) 100%, 0 calc(100% - var(--ch)));
+      background:var(--cobalt);
+      color:white;
+      font-weight:600;
+      letter-spacing:.02em;
+      text-transform:uppercase;
+      transition:transform .06s ease, filter .15s ease;
+    }
+    .slab-btn:active{ transform: translateY(1px); }
+    .slab-btn.alt{ background:transparent; box-shadow: inset 0 0 0 2px rgba(47,77,255,.5); color:#0E1A00; }
+
+    
+    .cap-align{ height:1em; width:auto; vertical-align:0; }
+
+    
+    .calendar{
+      display:grid;
+      grid-template-columns: repeat(7, minmax(0,1fr));
+      gap: var(--ru) var(--ru);
+      align-content:start;
+    }
+    .weekday{
+      font-size: clamp(10px, 1.5vmin, 12px);
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      color:rgba(14,26,0,.72);
+    }
+  </style>
+
+  
+
+  <style type="text/css">
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{border:0 solid #e5e7eb;box-sizing:border-box}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-tap-highlight-color:transparent}body{line-height:inherit;margin:0}hr{border-top-width:1px;color:inherit;height:0}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-size:1em;font-variation-settings:normal}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-collapse:collapse;border-color:inherit;text-indent:0}button,input,optgroup,select,textarea{color:inherit;font-family:inherit;font-feature-settings:inherit;font-size:100%;font-variation-settings:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{color:#9ca3af;opacity:1}input::placeholder,textarea::placeholder{color:#9ca3af;opacity:1}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{height:auto;max-width:100%}[hidden]:where(:not([hidden=until-found])){display:none}.ml-\[0\.2em\]{margin-left:.2em}.mt-\[var\(--ru\)\]{margin-top:var(--ru)}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.h-full{height:100%}.w-full{width:100%}.flex-1{flex:1 1 0%}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.grid-cols-7{grid-template-columns:repeat(7,minmax(0,1fr))}.flex-col{flex-direction:column}.items-baseline{align-items:baseline}.justify-between{justify-content:space-between}.gap-\[var\(--ru\)\]{gap:var(--ru)}.overflow-auto{overflow:auto}.overflow-hidden{overflow:hidden}.px-\[min\(6vw\2c 48px\)\]{padding-left:min(6vw,48px);padding-right:min(6vw,48px)}.py-\[min\(2\.4vh\2c 18px\)\]{padding-bottom:min(2.4vh,18px);padding-top:min(2.4vh,18px)}.pb-\[min\(2vh\2c 16px\)\]{padding-bottom:min(2vh,16px)}.pb-\[min\(2vh\2c 20px\)\]{padding-bottom:min(2vh,20px)}.pb-\[min\(4vh\2c 36px\)\]{padding-bottom:min(4vh,36px)}.pt-\[min\(5vh\2c 48px\)\]{padding-top:min(5vh,48px)}.text-center{text-align:center}.text-\[clamp\(10px\2c 2\.4vmin\2c 14px\)\]{font-size:clamp(10px,2.4vmin,14px)}.text-\[clamp\(14px\2c 2\.8vmin\2c 18px\)\]{font-size:clamp(14px,2.8vmin,18px)}.text-\[clamp\(28px\2c 9vw\2c 82px\)\]{font-size:clamp(28px,9vw,82px)}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.tracking-\[0\.06em\]{letter-spacing:.06em}.tracking-\[0\.12em\]{letter-spacing:.12em}.ring{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(3px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.ease-in-out{transition-timing-function:cubic-bezier(.4,0,.2,1)}* {
+      -ms-overflow-style: none !important;
+      scrollbar-width: none !important;
+    }
+    
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+  </style></head>
+
+<body class="w-full h-full overflow-hidden flex flex-col" vid="8">
+  
+  <header class="px-[min(6vw,48px)] pt-[min(5vh,48px)] pb-[min(2vh,16px)] select-none" vid="9">
+    <div class="flex items-baseline justify-between" vid="10">
+      <h1 class="brand text-[clamp(28px,9vw,82px)] leading-none tracking-[0.06em]" vid="11">
+        Morning Sun
+        <svg class="cap-align inline-block ml-[0.2em]" viewBox="0 0 100 100" aria-hidden="true" vid="12">
+          <path d="M50 5v90M50 5 50 95M5 50h90M5 50 95 50M21 21l58 58M21 79l58-58" stroke="currentColor" stroke-width="10" stroke-linecap="square" vid="13"></path>
+        </svg>
+      </h1>
+      <p class="text-[clamp(10px,2.4vmin,14px)] tracking-[0.12em] uppercase" vid="14">as simple as yes/no</p>
+    </div>
+  </header>
+
+  
+  <section class="px-[min(6vw,48px)]" vid="15">
+    <div class="grid grid-cols-7 gap-[var(--ru)]" vid="16">
+      <div class="weekday text-center" vid="17">Sun</div>
+      <div class="weekday text-center" vid="18">Mon</div>
+      <div class="weekday text-center" vid="19">Tue</div>
+      <div class="weekday text-center" vid="20">Wed</div>
+      <div class="weekday text-center" vid="21">Thu</div>
+      <div class="weekday text-center" vid="22">Fri</div>
+      <div class="weekday text-center" vid="23">Sat</div>
+    </div>
+  </section>
+
+  
+  <main class="flex-1 px-[min(6vw,48px)] pb-[min(2vh,20px)] overflow-auto" vid="24">
+    <div id="calendar" class="calendar mt-[var(--ru)]" vid="25"></div>
+  </main>
+
+  
+  <footer class="px-[min(6vw,48px)] pb-[min(4vh,36px)]" vid="26">
+    <button id="logBtn" class="slab-btn w-full py-[min(2.4vh,18px)] text-[clamp(14px,2.8vmin,18px)]" vid="27">
+      Log today's sunlight
+    </button>
+  </footer>
+
+  <script vid="28">
+    
+    const DAY_MS = 86400000;
+    const fmt = (d)=> d.toISOString().slice(0,10);
+    const today = new Date(); today.setHours(0,0,0,0);
+    const storageKey = "sunlog.v1";
+    const state = JSON.parse(localStorage.getItem(storageKey) || "{}");
+
+    
+    const calEl = document.getElementById("calendar");
+    const end = new Date(today);
+    const dayOfWeek = end.getDay(); 
+    end.setDate(end.getDate() + (6 - dayOfWeek)); 
+    const start = new Date(end); start.setDate(start.getDate() - 41); 
+
+    let cursor = new Date(start);
+    const tiles = [];
+
+    while (cursor <= end) {
+      const key = fmt(cursor);
+      const logged = !!state[key];
+
+      const tile = document.createElement("button");
+      tile.className = "tile";
+      tile.setAttribute("aria-pressed", String(logged));
+      tile.setAttribute("title", key + (logged ? " • logged" : " • not logged"));
+      if (logged) tile.classList.add("logged");
+
+      
+      if (fmt(cursor) === fmt(today)) {
+        const ring = document.createElement("div");
+        ring.className = "today-ring";
+        tile.appendChild(ring);
+      }
+
+      
+      tile.addEventListener("click", (e)=>{
+        const k = key;
+        const currently = !!state[k];
+        if (currently){ delete state[k]; tile.classList.remove("logged"); tile.setAttribute("aria-pressed","false"); }
+        else { state[k] = true; tile.classList.add("logged"); tile.setAttribute("aria-pressed","true"); }
+        localStorage.setItem(storageKey, JSON.stringify(state));
+        
+        if (fmt(cursor) === fmt(today)) syncButton();
+      });
+
+      calEl.appendChild(tile);
+      tiles.push({date:key, el:tile});
+      cursor = new Date(cursor.getTime() + DAY_MS);
+    }
+
+    
+    const btn = document.getElementById("logBtn");
+    function isTodayLogged(){ return !!state[fmt(today)]; }
+    function syncButton(){
+      if (isTodayLogged()){
+        btn.textContent = "Undo today’s log";
+        btn.classList.add("alt");
+        btn.setAttribute("aria-pressed","true");
+      }else{
+        btn.textContent = "Log today’s sunlight";
+        btn.classList.remove("alt");
+        btn.setAttribute("aria-pressed","false");
+      }
+    }
+    btn.addEventListener("click", ()=>{
+      const k = fmt(today);
+      if (state[k]) delete state[k]; else state[k] = true;
+      localStorage.setItem(storageKey, JSON.stringify(state));
+      
+      const todayTile = tiles.find(t=>t.date===k)?.el;
+      if (todayTile){
+        if (state[k]) todayTile.classList.add("logged"); else todayTile.classList.remove("logged");
+        todayTile.setAttribute("aria-pressed", state[k] ? "true":"false");
+      }
+      syncButton();
+    });
+
+    
+    syncButton();
+
+    
+    calEl.addEventListener("keydown", (e)=>{
+      const focusable = Array.from(calEl.querySelectorAll(".tile"));
+      const idx = focusable.indexOf(document.activeElement);
+      if (idx === -1) return;
+      const cols = 7;
+      if (e.key === "ArrowRight"){ e.preventDefault(); (focusable[idx+1]||focusable[idx]).focus(); }
+      if (e.key === "ArrowLeft"){ e.preventDefault(); (focusable[idx-1]||focusable[idx]).focus(); }
+      if (e.key === "ArrowDown"){ e.preventDefault(); (focusable[idx+cols]||focusable[idx]).focus(); }
+      if (e.key === "ArrowUp"){ e.preventDefault(); (focusable[idx-cols]||focusable[idx]).focus(); }
+    });
+  </script>
+
+  
+
+</body></html>

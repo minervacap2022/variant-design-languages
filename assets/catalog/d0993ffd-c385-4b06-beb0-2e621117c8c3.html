@@ -1,0 +1,635 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">SIGH /// Brutalist App</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        :root {
+            --bg: #151516;
+            --fg: #F3F3E1;
+            --fg-dim: rgba(243, 243, 225, 0.6);
+            --blue: #1C00FF;
+            --grid-line: 1px solid var(--fg);
+            --font-main: 'Inter', -apple-system, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body, html {
+            background-color: var(--bg);
+            color: var(--fg);
+            font-family: var(--font-main);
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+            overscroll-behavior-y: none;
+        }
+
+        
+        #glcanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        
+        #app-container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            border-left: var(--grid-line);
+            border-right: var(--grid-line);
+            max-width: 600px; 
+            margin: 0 auto;
+            background: transparent;
+        }
+
+        
+        .text-xs { font-size: 0.65rem; text-transform: uppercase; letter-spacing: -0.02em; }
+        .text-sm { font-size: 0.8rem; letter-spacing: -0.03em; line-height: 1.2; }
+        .text-md { font-size: 1rem; letter-spacing: -0.04em; line-height: 1.1; }
+        .text-lg { font-size: 1.4rem; letter-spacing: -0.05em; line-height: 1; }
+        .text-xl { font-size: 2.2rem; letter-spacing: -0.06em; line-height: 0.9; }
+
+        .font-light { font-weight: 300; }
+        .font-regular { font-weight: 400; }
+        .font-medium { font-weight: 500; }
+        .font-bold { font-weight: 700; }
+        .font-black { font-weight: 800; }
+
+        .italic { font-style: italic; }
+        .uppercase { text-transform: uppercase; }
+
+        
+        .grid-row {
+            display: grid;
+            border-bottom: var(--grid-line);
+            position: relative;
+        }
+
+        .grid-cols-2 { grid-template-columns: 1fr 1fr; }
+        .grid-cols-3 { grid-template-columns: auto 1fr auto; }
+
+        .cell {
+            padding: 12px;
+            border-right: var(--grid-line);
+            position: relative;
+        }
+        .cell:last-child { border-right: none; }
+        
+        .cell-dense { padding: 6px 12px; }
+        .cell-loose { padding: 24px 12px; }
+
+        
+        header {
+            position: sticky;
+            top: 0;
+            background-color: var(--bg);
+            z-index: 100;
+            border-bottom: var(--grid-line);
+        }
+
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+            background: var(--fg);
+            color: var(--bg);
+            padding: 4px 0;
+            display: flex;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 15s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .label-badge {
+            position: absolute;
+            top: -1px; 
+            right: 0; 
+            background: var(--bg);
+            border-left: var(--grid-line);
+            border-bottom: var(--grid-line);
+            padding: 2px 6px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            z-index: 2;
+        }
+
+        
+        .label-badge-shifted {
+            right: -1px;
+        }
+
+        .event-block {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .event-date {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-bottom: 4px;
+        }
+
+        .stage-title {
+            margin-top: 6px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .stage-title::before {
+            content: '>';
+            font-weight: 700;
+        }
+
+        .artist-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .artist {
+            font-weight: 700;
+        }
+
+        .separator {
+            font-weight: 300;
+            opacity: 0.7;
+        }
+
+        
+        .icon {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: var(--fg);
+            stroke-width: 1.5;
+            stroke-linecap: square;
+            stroke-linejoin: miter;
+        }
+
+        .smiley {
+            width: 40px;
+            height: 40px;
+        }
+
+        
+        footer {
+            margin-top: auto;
+            padding: 24px 12px;
+            border-top: var(--grid-line);
+            background: var(--bg);
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        
+        .interactive-cell {
+            cursor: pointer;
+            transition: background 0.1s, color 0.1s;
+        }
+        .interactive-cell:active {
+            background: var(--fg);
+            color: var(--bg);
+        }
+        .interactive-cell:active .icon { stroke: var(--bg); }
+        .interactive-cell:active .separator { opacity: 1; }
+        
+        
+        @media (max-width: 600px) {
+            #app-container {
+                border-left: none;
+                border-right: none;
+            }
+            .grid-cols-2 {
+                grid-template-columns: 1fr; 
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body vid="9">
+
+    
+    <canvas id="glcanvas" vid="10"></canvas>
+
+    
+    <div id="app-container" vid="11">
+        
+        
+        <header vid="12">
+            <div class="marquee-container text-xs font-bold uppercase" vid="13">
+                <div class="marquee-content" vid="14">
+                    SYSTEM ACTIVE /// NOISE LEVEL: HIGH /// CAPACITY: 84% /// TICKETS SECURED /// SYSTEM ACTIVE /// NOISE LEVEL: HIGH /// CAPACITY: 84% /// TICKETS SECURED ///
+                </div>
+            </div>
+            <div class="grid-row grid-cols-3" vid="15">
+                <div class="cell cell-dense interactive-cell" style="display:flex; align-items:center;" vid="16">
+                    <svg class="icon" viewBox="0 0 24 24" vid="17"><path d="M3 12h18M3 6h18M3 18h18" vid="18"></path></svg>
+                </div>
+                <div class="cell cell-dense font-black text-xl text-center uppercase" style="letter-spacing: -0.08em; padding-top:8px;" vid="19">
+                    SIGH'23.
+                </div>
+                <div class="cell cell-dense interactive-cell" style="display:flex; align-items:center; justify-content:flex-end;" vid="20">
+                    <svg class="icon smiley" viewBox="0 0 24 24" vid="21">
+                        <circle cx="12" cy="12" r="10" vid="22"></circle>
+                        <path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01" vid="23"></path>
+                    </svg>
+                </div>
+            </div>
+            <div class="grid-row" vid="24">
+                <div class="cell cell-dense text-xs font-regular uppercase" style="display:flex; justify-content:space-between;" vid="25">
+                    <span vid="26">CURRENT CYCLE</span>
+                    <span vid="27">MADRID [ES]</span>
+                </div>
+            </div>
+        </header>
+
+        
+        <div class="grid-row" style="min-height: 25vh; border-bottom: var(--grid-line); background: rgba(21, 21, 22, 0.3);" vid="28">
+            
+            <div class="cell cell-loose" vid="29">
+                <div class="label-badge" vid="30">Agosto</div>
+                <div class="event-block" vid="31">
+                    <div class="event-date" vid="32">08.09.23</div>
+                    <div class="text-md font-bold uppercase uppercase" vid="33">SIGH X MEDINA SOUND</div>
+                    <div class="text-sm font-black italic" vid="34">/// X ANIVERSARY ///</div>
+                    
+                    <div style="margin-top: 12px;" vid="35">
+                        <div class="text-sm font-light italic stage-title uppercase" vid="36">THE HOLE</div>
+                        <div class="artist-list text-md" vid="37">
+                            <span class="artist" vid="38">Matthias</span> <span class="separator" vid="39">//</span>
+                            <span class="artist" vid="40">Cesc</span> <span class="separator" vid="41">//</span>
+                            <span class="artist" vid="42">Däne</span>
+                        </div>
+
+                        <div class="text-sm font-light italic stage-title uppercase" style="margin-top: 8px;" vid="43">LOUNGE x SELECTA</div>
+                        <div class="artist-list text-md" vid="44">
+                            <span class="artist" vid="45">Adre</span> <span class="separator" vid="46">//</span>
+                            <span class="artist" vid="47">Hugo</span> <span class="separator" vid="48">//</span>
+                            <span class="artist" vid="49">Nelli</span> <span class="separator" vid="50">//</span>
+                            <span class="artist" vid="51">Willy</span>
+                        </div>
+
+                        <div class="text-sm font-light italic stage-title uppercase" style="margin-top: 8px;" vid="52">PRIVATE CLUB</div>
+                        <div class="artist-list text-md" vid="53">
+                            <span class="artist" vid="54">Dorian</span> <span class="separator" vid="55">//</span>
+                            <span class="artist" vid="56">Pablo Gonzalez</span> <span class="separator" vid="57">//</span>
+                            <span class="artist" vid="58">Pildo</span> <span class="separator" vid="59">//</span>
+                            <span class="artist" vid="60">Prot</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="grid-row grid-cols-2" style="flex-grow: 1;" vid="61">
+            
+            
+            <div class="cell" vid="62">
+                <div class="label-badge label-badge-shifted" vid="63">Octubre</div>
+                <div class="event-block" style="margin-top: 12px;" vid="64">
+                    <div class="event-date" vid="65">13.10.23</div>
+                    
+                    <div vid="66">
+                        <div class="text-sm font-light italic stage-title uppercase" vid="67">THE HOLE</div>
+                        <div class="artist-list text-md" vid="68">
+                            <span class="artist" vid="69">Giammarco Orsini</span> <span class="separator" vid="70">//</span>
+                            <span class="artist" vid="71">Avo</span>
+                        </div>
+
+                        <div class="text-sm font-light italic stage-title uppercase" style="margin-top: 8px;" vid="72">LOUNGE x OMBLIGO</div>
+                        <div class="artist-list text-md" vid="73">
+                            <span class="artist" vid="74">Rough Thought</span> <span class="separator" vid="75">//</span>
+                            <span class="artist" vid="76">DePedro</span>
+                        </div>
+
+                        <div class="text-sm font-light italic stage-title uppercase" style="margin-top: 8px;" vid="77">PRIVATE CLUB</div>
+                        <div class="artist-list text-md" vid="78">
+                            <span class="artist" vid="79">Cesc</span> <span class="separator" vid="80">//</span>
+                            <span class="artist" vid="81">Victor Reyes</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div style="display:flex; flex-direction: column;" vid="82">
+                
+                <div class="cell" style="border-bottom: var(--grid-line); flex: 1;" vid="83">
+                    <div class="label-badge" vid="84">Noviembre</div>
+                    <div class="event-block" style="margin-top: 12px;" vid="85">
+                        <div class="event-date" vid="86">10.11.23</div>
+                        
+                        <div vid="87">
+                            <div class="text-sm font-light italic stage-title uppercase" vid="88">THE HOLE</div>
+                            <div class="artist-list text-md" vid="89">
+                                <span class="artist" vid="90">Bruno Schmidt</span> <span class="separator" vid="91">//</span>
+                                <span class="artist" vid="92">David Ferrer</span> <br vid="93">
+                                <span class="separator" vid="94">//</span> <span class="artist" vid="95">Victor Reyes</span>
+                            </div>
+
+                            <div class="text-sm font-light italic stage-title uppercase" style="margin-top: 8px;" vid="96">LOUNGE x PALIQUE</div>
+                            <div class="artist-list text-md" vid="97">
+                                <span class="artist" vid="98">Papol</span> <span class="separator" vid="99">//</span>
+                                <span class="artist" vid="100">Babu</span>
+                            </div>
+                            
+                            <div class="text-sm font-light italic stage-title uppercase" style="margin-top: 8px;" vid="101">PRIVATE CLUB</div>
+                            <div class="artist-list text-md" vid="102">
+                                <span class="artist" vid="103">Cesc</span> <span class="separator" vid="104">//</span>
+                                <span class="artist" vid="105">Avo</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                
+                <div class="cell" style="flex: 1;" vid="106">
+                    <div class="label-badge" vid="107">Diciembre</div>
+                    <div class="event-block" style="margin-top: 12px;" vid="108">
+                        <div class="event-date" vid="109">01.12.23</div>
+                        
+                        <div vid="110">
+                            <div class="text-sm font-light italic stage-title uppercase" vid="111">THE HOLE</div>
+                            <div class="artist-list text-md" vid="112">
+                                <span class="artist" vid="113">Christian AB</span> <span class="separator" vid="114">//</span>
+                                <span class="artist" vid="115">Cesc b2b Avo</span>
+                            </div>
+
+                            <div class="text-sm font-light italic stage-title uppercase" style="margin-top: 8px;" vid="116">LOUNGE</div>
+                            <div class="artist-list text-md" vid="117">
+                                <span class="artist" vid="118">Dj F</span> <span class="text-xs font-light" vid="119">(all night long)</span>
+                            </div>
+
+                            <div class="text-sm font-light italic stage-title uppercase" style="margin-top: 8px;" vid="120">PRIVATE CLUB</div>
+                            <div class="artist-list text-md" vid="121">
+                                <span class="artist" vid="122">Maya B</span> <span class="separator" vid="123">//</span>
+                                <span class="artist" vid="124">Rough Thought</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="grid-row" vid="125">
+            <div class="cell interactive-cell" style="text-align: center; padding: 16px;" vid="126">
+                <span class="text-lg font-black uppercase" vid="127">ACCESS TICKETS ///</span>
+            </div>
+        </div>
+
+        
+        <footer vid="128">
+            <div class="footer-logo" vid="129">
+                <span class="text-lg font-black uppercase" style="letter-spacing: -0.05em;" vid="130">CADAVRA</span>
+                <svg class="icon" style="width: 16px; height: 16px;" viewBox="0 0 24 24" vid="131">
+                    <circle cx="12" cy="12" r="10" vid="132"></circle>
+                    <path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01" vid="133"></path>
+                </svg>
+            </div>
+            <div class="text-xs font-regular uppercase" style="line-height: 1.4;" vid="134">
+                C/ CABALLERO DE GRACIA 10, 28013 MADRID<br vid="135">
+                &gt; FROM 00:00 TILL LATE<br vid="136">
+                © SIGH.ES
+            </div>
+        </footer>
+
+    </div>
+
+    
+    <script vid="137">
+        const canvas = document.getElementById('glcanvas');
+        const gl = canvas.getContext('webgl');
+
+        if (!gl) {
+            console.error('WebGL not supported');
+        }
+
+        
+        const vsSource = `
+            attribute vec4 aVertexPosition;
+            void main() {
+                gl_Position = aVertexPosition;
+            }
+        `;
+
+        
+        const fsSource = `
+            precision highp float;
+            
+            uniform vec2 u_resolution;
+            uniform float u_time;
+            uniform vec2 u_scroll;
+
+            // Background color (#151516)
+            const vec3 COLOR_BG = vec3(0.082, 0.082, 0.086);
+            // Electric Blue color (#1C00FF)
+            const vec3 COLOR_BLOB = vec3(0.11, 0.0, 1.0);
+            // Pale Yellow for abstract figures (#F3F3E1)
+            const vec3 COLOR_FIG = vec3(0.953, 0.953, 0.882);
+
+            // Pseudo-random noise
+            float random(vec2 st) {
+                return fract(sin(dot(st.xy, vec2(12.9898,78.233))) * 43758.5453123);
+            }
+
+            // 2D Noise based on Morgan McGuire @morgan3d
+            float noise(in vec2 st) {
+                vec2 i = floor(st);
+                vec2 f = fract(st);
+                float a = random(i);
+                float b = random(i + vec2(1.0, 0.0));
+                float c = random(i + vec2(0.0, 1.0));
+                float d = random(i + vec2(1.0, 1.0));
+                vec2 u = f * f * (3.0 - 2.0 * f);
+                return mix(a, b, u.x) + (c - a)* u.y * (1.0 - u.x) + (d - b) * u.x * u.y;
+            }
+
+            // Fractal Brownian Motion for organic shape
+            float fbm(in vec2 st) {
+                float v = 0.0;
+                float a = 0.5;
+                vec2 shift = vec2(100.0);
+                mat2 rot = mat2(cos(0.5), sin(0.5), -sin(0.5), cos(0.50));
+                for (int i = 0; i < 5; ++i) {
+                    v += a * noise(st);
+                    st = rot * st * 2.0 + shift;
+                    a *= 0.5;
+                }
+                return v;
+            }
+
+            // High-frequency dither pattern based on screen coordinates
+            float dither(vec2 pos) {
+                // Bayer matrix approximation or simple high-freq noise
+                return fract(dot(vec2(171.0, 231.0), pos.xy) / 71.0);
+            }
+
+            void main() {
+                // Normalize pixel coordinates (from 0 to 1)
+                vec2 st = gl_FragCoord.xy / u_resolution.xy;
+                // Adjust for aspect ratio to keep shapes circular-ish
+                st.x *= u_resolution.x / u_resolution.y;
+
+                // Slowly moving coordinates for the blob
+                vec2 blob_uv = st + vec2(sin(u_time*0.1)*0.2, cos(u_time*0.15)*0.2);
+                blob_uv += u_scroll * 0.5; // Parallax effect on scroll
+                
+                // Base shape: A distorted field
+                float shape_val = fbm(blob_uv * 1.5 - u_time * 0.05);
+                
+                // Create a central mass
+                vec2 center = vec2(0.5 * (u_resolution.x/u_resolution.y), 0.5);
+                float dist = distance(st, center + vec2(sin(u_time*0.2)*0.3, cos(u_time*0.1)*0.2));
+                
+                // Combine FBM and distance to create a contained blob
+                float blob_field = (shape_val * 1.5) - (dist * 1.2);
+
+                // Dithering threshold logic
+                // Instead of smoothstep, we use a noise threshold to create raw pixels
+                float dither_val = random(gl_FragCoord.xy * 0.1 + u_time * 0.01); // Grain
+                
+                // Harsh cutoff for the blob
+                float is_blob = step(0.1 + dither_val*0.4, blob_field);
+
+                // Add small abstract floating "figures" (pale yellow pixels)
+                float fig_field = fbm(st * 4.0 + u_time * 0.2);
+                float fig_mask = step(0.75 + dither_val*0.2, fig_field) * step(0.3, dist); // Only outside center
+
+                // Color mixing
+                vec3 final_color = COLOR_BG;
+                
+                if (is_blob > 0.5) {
+                    // Add internal texture to the blue blob
+                    float internal_grain = random(gl_FragCoord.xy * 0.5);
+                    final_color = mix(COLOR_BLOB * 0.8, COLOR_BLOB, internal_grain);
+                }
+                
+                if (fig_mask > 0.5) {
+                    final_color = mix(final_color, COLOR_FIG, 0.9); // Overlay figures
+                }
+
+                gl_FragColor = vec4(final_color, 1.0);
+            }
+        `;
+
+        function createShader(gl, type, source) {
+            const shader = gl.createShader(type);
+            gl.shaderSource(shader, source);
+            gl.compileShader(shader);
+            if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                console.error('Shader compile error:', gl.getShaderInfoLog(shader));
+                gl.deleteShader(shader);
+                return null;
+            }
+            return shader;
+        }
+
+        const vertexShader = createShader(gl, gl.VERTEX_SHADER, vsSource);
+        const fragmentShader = createShader(gl, gl.FRAGMENT_SHADER, fsSource);
+
+        const shaderProgram = gl.createProgram();
+        gl.attachShader(shaderProgram, vertexShader);
+        gl.attachShader(shaderProgram, fragmentShader);
+        gl.linkProgram(shaderProgram);
+
+        if (!gl.getProgramParameter(shaderProgram, gl.LINK_STATUS)) {
+            console.error('Program link error:', gl.getProgramInfoLog(shaderProgram));
+        }
+
+        const programInfo = {
+            program: shaderProgram,
+            attribLocations: {
+                vertexPosition: gl.getAttribLocation(shaderProgram, 'aVertexPosition'),
+            },
+            uniformLocations: {
+                resolution: gl.getUniformLocation(shaderProgram, 'u_resolution'),
+                time: gl.getUniformLocation(shaderProgram, 'u_time'),
+                scroll: gl.getUniformLocation(shaderProgram, 'u_scroll'),
+            },
+        };
+
+        const positions = [
+            -1.0,  1.0,
+             1.0,  1.0,
+            -1.0, -1.0,
+             1.0, -1.0,
+        ];
+
+        const positionBuffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(positions), gl.STATIC_DRAW);
+
+        let scrollY = 0;
+        window.addEventListener('scroll', () => {
+            scrollY = window.scrollY / window.innerHeight;
+        });
+
+        function resizeCanvasToDisplaySize(canvas) {
+            const displayWidth  = window.innerWidth;
+            const displayHeight = window.innerHeight;
+
+            if (canvas.width !== displayWidth || canvas.height !== displayHeight) {
+                canvas.width  = displayWidth;
+                canvas.height = displayHeight;
+                gl.viewport(0, 0, gl.canvas.width, gl.canvas.height);
+            }
+        }
+
+        let startTime = Date.now();
+
+        function render() {
+            resizeCanvasToDisplaySize(gl.canvas);
+
+            gl.useProgram(programInfo.program);
+
+            gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+            gl.vertexAttribPointer(programInfo.attribLocations.vertexPosition, 2, gl.FLOAT, false, 0, 0);
+            gl.enableVertexAttribArray(programInfo.attribLocations.vertexPosition);
+
+            gl.uniform2f(programInfo.uniformLocations.resolution, gl.canvas.width, gl.canvas.height);
+            gl.uniform1f(programInfo.uniformLocations.time, (Date.now() - startTime) * 0.001);
+            gl.uniform2f(programInfo.uniformLocations.scroll, 0.0, scrollY);
+
+            gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+            requestAnimationFrame(render);
+        }
+
+        requestAnimationFrame(render);
+    </script>
+
+</body></html>

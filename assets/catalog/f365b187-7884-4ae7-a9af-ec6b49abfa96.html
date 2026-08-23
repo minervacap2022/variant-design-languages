@@ -1,0 +1,900 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Bio-Lume Golf System</title>
+    <style vid="5">
+        :root {
+            
+            --bg-deep: #020402;
+            --bg-panel: rgba(10, 20, 15, 0.9);
+            --accent-primary: #5affb0; 
+            --accent-secondary: #3d6e52; 
+            --text-main: #b8c9c0;
+            --text-dim: #54665e;
+            --terrain-dark: #0f1c16;
+            --terrain-light: #263b2e;
+            --glitch-color: #2a4034;
+            
+            --font-stack: 'Courier New', Courier, monospace;
+            --spacing-unit: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            font-family: var(--font-stack);
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+        }
+
+        
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            cursor: crosshair;
+        }
+
+        
+        .hud-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; 
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 24px;
+        }
+
+        
+        .panel {
+            background: var(--bg-panel);
+            border: 1px solid var(--accent-secondary);
+            padding: 12px 16px;
+            backdrop-filter: blur(4px);
+            pointer-events: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            position: relative;
+        }
+
+        
+        .panel::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            width: 6px;
+            height: 6px;
+            background: var(--accent-primary);
+            opacity: 0.5;
+        }
+
+        .panel::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            right: -2px;
+            width: 6px;
+            height: 6px;
+            background: var(--accent-secondary);
+            opacity: 0.5;
+        }
+
+        .label {
+            font-size: 10px;
+            letter-spacing: 1px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+
+        .value {
+            font-size: 14px;
+            color: var(--accent-primary);
+            font-weight: bold;
+        }
+
+        .value-large {
+            font-size: 24px;
+            color: #fff;
+        }
+
+        
+        .hud-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            width: 100%;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            text-align: right;
+        }
+
+        
+        .hud-bottom {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            width: 100%;
+            position: relative;
+            gap: 20px;
+        }
+
+        
+        .swing-container {
+            width: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .power-bar-track {
+            width: 100%;
+            height: 8px;
+            background: #111;
+            border: 1px solid var(--text-dim);
+            position: relative;
+            margin-top: 8px;
+        }
+
+        .power-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent-secondary), var(--accent-primary));
+            box-shadow: 0 0 10px var(--accent-secondary);
+            transition: width 0.05s linear;
+        }
+
+        .club-selector {
+            display: flex;
+            gap: 2px;
+            margin-top: 8px;
+        }
+
+        .club-btn {
+            background: rgba(0,0,0,0.5);
+            border: 1px solid var(--text-dim);
+            color: var(--text-dim);
+            padding: 6px 12px;
+            font-family: var(--font-stack);
+            font-size: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .club-btn:hover {
+            border-color: var(--accent-primary);
+            color: var(--text-main);
+        }
+
+        .club-btn.active {
+            background: var(--accent-secondary);
+            color: #fff;
+            border-color: var(--accent-primary);
+        }
+
+        
+        .wind-widget {
+            width: 60px;
+            height: 60px;
+            border: 1px solid var(--text-dim);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0,0,0,0.3);
+        }
+
+        .wind-arrow {
+            font-size: 20px;
+            color: var(--accent-primary);
+            transform-origin: center;
+        }
+
+        
+        .mosaic-overlay {
+            position: absolute;
+            bottom: 24px;
+            left: 24px;
+            display: grid;
+            grid-template-columns: repeat(4, 8px);
+            grid-template-rows: repeat(4, 8px);
+            gap: 2px;
+            opacity: 0.3;
+        }
+
+        .mosaic-bit {
+            background: var(--accent-secondary);
+            width: 100%;
+            height: 100%;
+        }
+        
+        .mosaic-bit:nth-child(odd) { background: var(--text-dim); }
+        .mosaic-bit:nth-child(3n) { background: transparent; }
+
+        
+        #aim-guide {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            display: none; 
+        }
+        
+        .notification {
+            position: absolute;
+            top: 30%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 24px;
+            text-shadow: 0 0 10px var(--accent-primary);
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+            text-align: center;
+        }
+
+    </style>
+</head>
+<body vid="6">
+
+    <canvas id="gameCanvas" vid="7"></canvas>
+
+    <div class="hud-layer" vid="8">
+        
+        <div class="hud-top" vid="9">
+            <div class="panel" vid="10">
+                <div class="label" vid="11">LOCATION</div>
+                <div class="value" vid="12">SECTOR 7 [BIO-DOME]</div>
+                <div class="label" style="margin-top:8px" vid="13">TERRAIN</div>
+                <div class="value" vid="14">SYNTHETIC MOSS</div>
+            </div>
+
+            <div class="panel" vid="15">
+                <div class="stats-grid" vid="16">
+                    <div vid="17">
+                        <div class="label" vid="18">HOLE</div>
+                        <div class="value-large" id="ui-hole" vid="19">1</div>
+                    </div>
+                    <div vid="20">
+                        <div class="label" vid="21">PAR</div>
+                        <div class="value-large" id="ui-par" vid="22">4</div>
+                    </div>
+                    <div vid="23">
+                        <div class="label" vid="24">STROKES</div>
+                        <div class="value" id="ui-strokes" vid="25">0</div>
+                    </div>
+                    <div vid="26">
+                        <div class="label" vid="27">DIST</div>
+                        <div class="value" id="ui-dist" vid="28">--</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="mosaic-overlay" vid="29">
+            <div class="mosaic-bit" vid="30"></div><div class="mosaic-bit" vid="31"></div><div class="mosaic-bit" vid="32"></div><div class="mosaic-bit" vid="33"></div>
+            <div class="mosaic-bit" vid="34"></div><div class="mosaic-bit" vid="35"></div><div class="mosaic-bit" vid="36"></div><div class="mosaic-bit" vid="37"></div>
+            <div class="mosaic-bit" vid="38"></div><div class="mosaic-bit" vid="39"></div><div class="mosaic-bit" vid="40"></div><div class="mosaic-bit" vid="41"></div>
+        </div>
+
+        <div class="notification" id="notification" vid="42">NICE SHOT</div>
+
+        
+        <div class="hud-bottom" vid="43">
+            
+            <div class="panel" vid="44">
+                <div class="label" vid="45">WIND</div>
+                <div class="wind-widget" vid="46">
+                    <div class="wind-arrow" id="wind-arrow" vid="47">↑</div>
+                </div>
+                <div class="value" style="text-align:center; margin-top:4px" id="wind-speed" vid="48">5 MPH</div>
+            </div>
+
+            
+            <div class="panel swing-container" vid="49">
+                <div style="width:100%; display:flex; justify-content:space-between;" vid="50">
+                    <div class="label" vid="51">PWR CHARGE // HOLD CLICK</div>
+                    <div class="label" id="shot-state" vid="52">READY</div>
+                </div>
+                
+                <div class="power-bar-track" vid="53">
+                    <div class="power-fill" id="power-fill" vid="54"></div>
+                </div>
+
+                <div class="club-selector" vid="55">
+                    <button class="club-btn active" onclick="setClub('driver')" vid="56">DRIVER</button>
+                    <button class="club-btn" onclick="setClub('iron')" vid="57">IRON</button>
+                    <button class="club-btn" onclick="setClub('wedge')" vid="58">WEDGE</button>
+                    <button class="club-btn" onclick="setClub('putter')" vid="59">PUTTER</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script vid="60">
+        
+
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        
+        let width, height;
+        let frame = 0;
+        
+        const world = {
+            gravity: 0.18,
+            drag: 0.995,
+            friction: 0.93
+        };
+
+        const camera = {
+            x: 0, y: 50, z: -100,
+            pitch: 0.3, yaw: 0,
+            fov: 600
+        };
+
+        const ball = {
+            x: 0, y: 0, z: 0,
+            vx: 0, vy: 0, vz: 0,
+            radius: 3,
+            state: 'idle',
+            strokes: 0,
+            trail: [] // stores recent positions for trail
+        };
+
+        const hole = {
+            x: 0, z: 0, radius: 8, par: 4, number: 1
+        };
+
+        const swing = {
+            power: 0,
+            maxPower: 100,
+            charging: false,
+            dir: 0,
+            club: 'driver'
+        };
+
+        const clubs = {
+            'driver': { power: 1.0, loft: 0.28 },  // ~250 yards at full power
+            'iron':   { power: 0.72, loft: 0.42 }, // ~180 yards at full power
+            'wedge':  { power: 0.48, loft: 0.65 }, // ~100 yards at full power
+            'putter': { power: 0.22, loft: 0.0  }  // ~30 yards at full power
+        };
+
+        const wind = {
+            x: Math.random() * 0.4 - 0.2,
+            z: Math.random() * 0.4 - 0.2
+        };
+
+        
+        const terrainSize = 2000;
+        const gridSize = 40;
+        const terrain = []; 
+
+        function initTerrain() {
+            
+            for(let x = -terrainSize; x <= terrainSize; x+=gridSize) {
+                terrain[x] = [];
+                for(let z = -terrainSize; z <= terrainSize; z+=gridSize) {
+                    
+                    let h = Math.sin(x * 0.005) * 20 + Math.cos(z * 0.005) * 20;
+                    
+                    h += Math.sin(x * 0.02) * 5 + Math.cos(z * 0.02) * 5;
+                    terrain[x][z] = h;
+                }
+            }
+        }
+
+        function getTerrainHeight(x, z) {
+            
+            let gx = Math.floor(x / gridSize) * gridSize;
+            let gz = Math.floor(z / gridSize) * gridSize;
+            
+            
+            if (gx < -terrainSize || gx >= terrainSize || gz < -terrainSize || gz >= terrainSize) return -100; 
+
+            let tx = (x - gx) / gridSize;
+            let tz = (z - gz) / gridSize;
+
+            
+            if (!terrain[gx] || !terrain[gx][gz]) return 0;
+
+            let h00 = terrain[gx][gz];
+            let h10 = terrain[gx+gridSize] ? terrain[gx+gridSize][gz] : h00;
+            let h01 = terrain[gx][gz+gridSize];
+            let h11 = terrain[gx+gridSize] ? terrain[gx+gridSize][gz+gridSize] : h00;
+
+            let hA = h00 + (h10 - h00) * tx;
+            let hB = h01 + (h11 - h01) * tx;
+
+            return hA + (hB - hA) * tz;
+        }
+
+        function project(x, y, z) {
+            
+            
+            let dx = x - camera.x;
+            let dy = y - camera.y;
+            let dz = z - camera.z;
+
+            let rx = dx * Math.cos(camera.yaw) - dz * Math.sin(camera.yaw);
+            let rz = dx * Math.sin(camera.yaw) + dz * Math.cos(camera.yaw);
+
+            
+            let ry = dy; 
+            
+            
+            if (rz <= 0) return null; 
+            let scale = camera.fov / rz;
+            
+            let sx = width/2 + rx * scale;
+            let sy = height/2 - (ry * Math.cos(camera.pitch) - rz * Math.sin(camera.pitch)) * scale; 
+
+            return { x: sx, y: sy, scale: scale, dist: rz };
+        }
+
+        function resetHole() {
+            
+            ball.x = 0; ball.y = getTerrainHeight(0,0); ball.z = 0;
+            ball.vx = 0; ball.vy = 0; ball.vz = 0;
+            ball.strokes = 0;
+            ball.state = 'idle';
+
+            
+            let dist = 400 + Math.random() * 400;
+            let angle = (Math.random() - 0.5) * 1; 
+            hole.x = Math.sin(angle) * dist;
+            hole.z = Math.cos(angle) * dist;
+            hole.y = getTerrainHeight(hole.x, hole.z);
+            hole.par = dist > 600 ? 5 : (dist > 300 ? 4 : 3);
+            
+            
+            document.getElementById('ui-hole').innerText = hole.number;
+            document.getElementById('ui-par').innerText = hole.par;
+            document.getElementById('ui-strokes').innerText = 0;
+            updateWindUI();
+            
+            
+            camera.x = ball.x - Math.sin(camera.yaw) * 100;
+            camera.z = ball.z - Math.cos(camera.yaw) * 100;
+        }
+
+        function updateWindUI() {
+            let speed = Math.sqrt(wind.x*wind.x + wind.z*wind.z) * 10;
+            document.getElementById('wind-speed').innerText = speed.toFixed(1) + " MPH";
+            let angle = Math.atan2(wind.x, wind.z);
+            
+            
+            document.getElementById('wind-arrow').style.transform = `rotate(${angle}rad)`;
+        }
+
+        function setClub(type) {
+            swing.club = type;
+            document.querySelectorAll('.club-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        
+        
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+        window.dispatchEvent(new Event('resize'));
+
+        let mouseX = 0;
+        
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            
+            if (ball.state === 'idle') {
+                let center = width / 2;
+                let delta = (mouseX - center) / center;
+                
+                camera.yaw += delta * 0.05;
+            }
+        });
+
+        document.addEventListener('mousedown', (e) => {
+            if (e.target.tagName === 'BUTTON') return;
+            if (ball.state === 'idle') {
+                swing.charging = true;
+                swing.power = 0;
+                document.getElementById('shot-state').innerText = "CHARGING...";
+                document.getElementById('shot-state').style.color = "var(--accent-primary)";
+            }
+        });
+
+        document.addEventListener('mouseup', (e) => {
+            if (swing.charging) {
+                swing.charging = false;
+                shoot();
+                document.getElementById('shot-state').innerText = "IN FLIGHT";
+                document.getElementById('shot-state').style.color = "white";
+            }
+        });
+
+        function shoot() {
+            ball.state = 'moving';
+            ball.strokes++;
+            ball.trail = [];
+            document.getElementById('ui-strokes').innerText = ball.strokes;
+
+            let club = clubs[swing.club];
+            let force = (swing.power / 100) * club.power * 28;
+
+            ball.vx = Math.sin(camera.yaw) * force;
+            ball.vz = Math.cos(camera.yaw) * force;
+            ball.vy = swing.club === 'putter' ? 0 : force * club.loft + 2;
+        }
+
+        function physics() {
+            if (swing.charging) {
+                swing.power += 1.5;
+                if (swing.power > 100) swing.power = 0;
+                document.getElementById('power-fill').style.width = swing.power + '%';
+            }
+
+            if (ball.state === 'moving') {
+                // record trail every few frames
+                if (frame % 2 === 0) {
+                    ball.trail.push({ x: ball.x, y: ball.y, z: ball.z });
+                    if (ball.trail.length > 80) ball.trail.shift();
+                }
+
+                let groundY = getTerrainHeight(ball.x, ball.z);
+                let airborne = ball.y > groundY + ball.radius + 0.5;
+
+                if (airborne) {
+                    ball.vx += wind.x * 0.03;
+                    ball.vz += wind.z * 0.03;
+                    ball.vy -= world.gravity;
+                } else {
+                    ball.y = groundY + ball.radius;
+                    if (Math.abs(ball.vy) > 1.5) {
+                        ball.vy *= -0.45;
+                        ball.vx *= world.friction;
+                        ball.vz *= world.friction;
+                    } else {
+                        ball.vy = 0;
+                        ball.vx *= world.friction;
+                        ball.vz *= world.friction;
+                        let slopeX = getTerrainHeight(ball.x + 5, ball.z) - getTerrainHeight(ball.x - 5, ball.z);
+                        let slopeZ = getTerrainHeight(ball.x, ball.z + 5) - getTerrainHeight(ball.x, ball.z - 5);
+                        ball.vx -= slopeX * 0.08;
+                        ball.vz -= slopeZ * 0.08;
+                    }
+                }
+
+                ball.x += ball.vx;
+                ball.z += ball.vz;
+                ball.y += ball.vy;
+
+                ball.vx *= world.drag;
+                ball.vz *= world.drag;
+
+                let speed = Math.sqrt(ball.vx*ball.vx + ball.vz*ball.vz + ball.vy*ball.vy);
+                if (speed < 0.08 && Math.abs(ball.y - (getTerrainHeight(ball.x, ball.z) + ball.radius)) < 0.5) {
+                    ball.state = 'idle';
+                    ball.vx = 0; ball.vz = 0; ball.vy = 0;
+                    document.getElementById('shot-state').innerText = 'READY';
+                    document.getElementById('shot-state').style.color = 'var(--text-dim)';
+                    document.getElementById('power-fill').style.width = '0%';
+                    checkHole();
+                }
+
+                if (ball.y < -80) {
+                    notify('OUT OF BOUNDS');
+                    ball.state = 'idle';
+                    ball.x = 0; ball.z = 0; ball.y = getTerrainHeight(0,0) + 5;
+                    ball.vx = 0; ball.vz = 0; ball.vy = 0;
+                    ball.strokes++;
+                }
+            }
+
+            
+            let dx = hole.x - ball.x;
+            let dz = hole.z - ball.z;
+            let dist = Math.sqrt(dx*dx + dz*dz);
+            document.getElementById('ui-dist').innerText = Math.floor(dist) + " YDS";
+
+            updateCamera();
+        }
+
+        function checkHole() {
+            let dx = hole.x - ball.x;
+            let dz = hole.z - ball.z;
+            let dist = Math.sqrt(dx*dx + dz*dz);
+
+            if (dist < hole.radius + ball.radius) {
+                notify(`HOLE IN ${ball.strokes}!`);
+                hole.number++;
+                setTimeout(resetHole, 2000);
+            }
+        }
+
+        function notify(msg) {
+            const el = document.getElementById('notification');
+            el.innerText = msg;
+            el.style.opacity = 1;
+            setTimeout(() => el.style.opacity = 0, 2000);
+        }
+
+        function updateCamera() {
+            
+            let targetX, targetZ;
+            
+            if (ball.state === 'idle') {
+                
+                targetX = ball.x - Math.sin(camera.yaw) * 100;
+                targetZ = ball.z - Math.cos(camera.yaw) * 100;
+            } else {
+                
+                targetX = ball.x - Math.sin(camera.yaw) * 100;
+                targetZ = ball.z - Math.cos(camera.yaw) * 100;
+            }
+
+            camera.x += (targetX - camera.x) * 0.1;
+            camera.z += (targetZ - camera.z) * 0.1;
+            camera.y = getTerrainHeight(camera.x, camera.z) + 40; 
+            if (camera.y < ball.y + 20) camera.y = ball.y + 20; 
+        }
+
+        
+
+        function drawTerrain() {
+            
+            ctx.strokeStyle = '#3d6e52'; 
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+
+            
+            let viewDist = 800;
+            let cx = Math.floor(camera.x / gridSize) * gridSize;
+            let cz = Math.floor(camera.z / gridSize) * gridSize;
+
+            for (let x = cx - viewDist; x < cx + viewDist; x += gridSize) {
+                for (let z = cz - viewDist; z < cz + viewDist; z += gridSize) {
+                    
+                    
+                    let y = getTerrainHeight(x, z);
+                    let p1 = project(x, y, z);
+                    
+                    if (!p1) continue;
+
+                    
+                    let yx = getTerrainHeight(x + gridSize, z);
+                    let p2 = project(x + gridSize, yx, z);
+                    if (p2) {
+                        ctx.moveTo(p1.x, p1.y);
+                        ctx.lineTo(p2.x, p2.y);
+                    }
+
+                    
+                    let yz = getTerrainHeight(x, z + gridSize);
+                    let p3 = project(x, yz, z + gridSize);
+                    if (p3) {
+                        ctx.moveTo(p1.x, p1.y);
+                        ctx.lineTo(p3.x, p3.y);
+                    }
+                }
+            }
+            ctx.stroke();
+
+            
+            
+            ctx.fillStyle = 'rgba(26, 46, 34, 0.6)'; 
+            
+            for (let x = cx - viewDist; x < cx + viewDist; x += gridSize) {
+                for (let z = cz - viewDist; z < cz + viewDist; z += gridSize) {
+                    if ((Math.abs(x) + Math.abs(z)) % (gridSize*3) === 0) { 
+                         let y = getTerrainHeight(x, z);
+                         let p1 = project(x, y, z);
+                         let p2 = project(x+gridSize, getTerrainHeight(x+gridSize, z), z);
+                         let p3 = project(x+gridSize, getTerrainHeight(x+gridSize, z+gridSize), z+gridSize);
+                         let p4 = project(x, getTerrainHeight(x, z+gridSize), z+gridSize);
+                         
+                         if(p1 && p2 && p3 && p4) {
+                             ctx.beginPath();
+                             ctx.moveTo(p1.x, p1.y);
+                             ctx.lineTo(p2.x, p2.y);
+                             ctx.lineTo(p3.x, p3.y);
+                             ctx.lineTo(p4.x, p4.y);
+                             ctx.fill();
+                         }
+                    }
+                }
+            }
+        }
+
+        function drawAimLine() {
+            if (ball.state !== 'idle') return;
+            let club = clubs[swing.club];
+            let previewPower = swing.charging ? swing.power : 60;
+            let force = (previewPower / 100) * club.power * 28;
+
+            // simulate trajectory
+            let px = ball.x, py = ball.y, pz = ball.z;
+            let pvx = Math.sin(camera.yaw) * force;
+            let pvz = Math.cos(camera.yaw) * force;
+            let pvy = swing.club === 'putter' ? 0 : force * club.loft + 2;
+
+            let points = [];
+            for (let i = 0; i < 120; i++) {
+                pvy -= world.gravity;
+                px += pvx; pz += pvz; py += pvy;
+                pvx *= world.drag; pvz *= world.drag;
+                let gy = getTerrainHeight(px, pz);
+                if (py < gy + ball.radius) { py = gy + ball.radius; pvy *= -0.45; pvx *= world.friction; pvz *= world.friction; }
+                let proj = project(px, py, pz);
+                if (proj) points.push({ sx: proj.x, sy: proj.y, t: i / 120 });
+            }
+
+            if (points.length < 2) return;
+
+            // draw dashed trajectory
+            for (let i = 1; i < points.length; i++) {
+                let t = points[i].t;
+                let alpha = (1 - t) * 0.7;
+                // color shifts green -> yellow -> red with power
+                let r = Math.floor((previewPower / 100) * 255);
+                let g = Math.floor(255 - (previewPower / 100) * 100);
+                ctx.strokeStyle = `rgba(${r},${g},80,${alpha})`;
+                ctx.lineWidth = 1.5;
+                if (i % 4 < 2) {
+                    ctx.beginPath();
+                    ctx.moveTo(points[i-1].sx, points[i-1].sy);
+                    ctx.lineTo(points[i].sx, points[i].sy);
+                    ctx.stroke();
+                }
+            }
+
+            // apex dot
+            let apexIdx = points.reduce((best, p, i) => p.sy < points[best].sy ? i : best, 0);
+            if (apexIdx > 0) {
+                let ap = points[apexIdx];
+                ctx.fillStyle = 'rgba(90,255,176,0.8)';
+                ctx.beginPath();
+                ctx.arc(ap.sx, ap.sy, 3, 0, Math.PI*2);
+                ctx.fill();
+            }
+        }
+
+        function drawTrail() {
+            if (ball.trail.length < 2) return;
+            for (let i = 1; i < ball.trail.length; i++) {
+                let t = i / ball.trail.length;
+                let a = project(ball.trail[i-1].x, ball.trail[i-1].y, ball.trail[i-1].z);
+                let b = project(ball.trail[i].x, ball.trail[i].y, ball.trail[i].z);
+                if (!a || !b) continue;
+                ctx.strokeStyle = `rgba(90,255,176,${t * 0.5})`;
+                ctx.lineWidth = t * 2.5;
+                ctx.beginPath();
+                ctx.moveTo(a.x, a.y);
+                ctx.lineTo(b.x, b.y);
+                ctx.stroke();
+            }
+        }
+
+        function drawBall() {
+            let p = project(ball.x, ball.y, ball.z);
+            if (p) {
+                // shadow on ground
+                let groundY = getTerrainHeight(ball.x, ball.z);
+                let s = project(ball.x, groundY, ball.z);
+                if (s) {
+                    let shadowAlpha = Math.max(0, 1 - (ball.y - groundY) / 80);
+                    ctx.fillStyle = `rgba(0,0,0,${shadowAlpha * 0.6})`;
+                    let shadowSize = p.scale * ball.radius * (1 + (ball.y - groundY) * 0.01);
+                    ctx.beginPath();
+                    ctx.ellipse(s.x, s.y, shadowSize, shadowSize * 0.4, 0, 0, Math.PI*2);
+                    ctx.fill();
+                }
+
+                // glow
+                let size = Math.max(1, p.scale * ball.radius);
+                ctx.shadowColor = 'rgba(90,255,176,0.6)';
+                ctx.shadowBlur = 12;
+                let grad = ctx.createRadialGradient(p.x - size*0.3, p.y - size*0.3, size*0.1, p.x, p.y, size);
+                grad.addColorStop(0, '#ffffff');
+                grad.addColorStop(0.5, '#d0ffe8');
+                grad.addColorStop(1, '#5affb0');
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.shadowBlur = 0;
+            }
+        }
+
+        function drawHole() {
+            let p = project(hole.x, hole.y, hole.z);
+            if (p) {
+                
+                let size = p.scale * hole.radius;
+                ctx.fillStyle = '#000';
+                ctx.beginPath();
+                ctx.ellipse(p.x, p.y, size, size * 0.5, 0, 0, Math.PI*2);
+                ctx.fill();
+                ctx.strokeStyle = '#5affb0'; 
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(p.x, p.y - p.scale * 60);
+                ctx.strokeStyle = '#fff';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                
+                ctx.fillStyle = '#5affb0';
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y - p.scale * 60);
+                ctx.lineTo(p.x + p.scale * 20, p.y - p.scale * 55);
+                ctx.lineTo(p.x, p.y - p.scale * 50);
+                ctx.fill();
+            }
+        }
+
+        function drawAtmosphere() {
+            
+            let grad = ctx.createRadialGradient(width/2, height/2, height/2, width/2, height/2, width);
+            grad.addColorStop(0, 'transparent');
+            grad.addColorStop(1, '#020402'); 
+            ctx.fillStyle = grad;
+            ctx.fillRect(0,0,width,height);
+        }
+
+        function loop() {
+            
+            ctx.fillStyle = '#050a07'; 
+            ctx.fillRect(0, 0, width, height);
+
+            physics();
+
+            
+            drawTerrain();
+            drawHole();
+            drawTrail();
+            drawAimLine();
+            drawBall();
+            drawAtmosphere();
+
+            frame++;
+            requestAnimationFrame(loop);
+        }
+
+        initTerrain();
+        resetHole();
+        loop();
+
+    </script>
+
+</body></html>

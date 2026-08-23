@@ -1,0 +1,488 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">Graphic Report</title>
+    <style vid="5">
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+        :root {
+            
+            --bg-canvas: #E8E6E1; 
+            --text-primary: #111111;
+            --text-secondary: #6B6964;
+            
+            
+            --grad-warm: linear-gradient(160deg, #FF3300 0%, #FFB800 100%);
+            --grad-cool: linear-gradient(160deg, #0055FF 0%, #00C853 100%);
+            --grad-dark: linear-gradient(160deg, #222222 0%, #888888 100%);
+            --grad-magenta: linear-gradient(160deg, #FF4488 0%, #8800CC 100%);
+            
+            
+            
+            --texture-lines-dark: repeating-linear-gradient(
+                -25deg,
+                transparent,
+                transparent 1px,
+                rgba(0, 0, 0, 0.25) 1px,
+                rgba(0, 0, 0, 0.25) 2px
+            );
+            
+            --texture-lines-light: repeating-linear-gradient(
+                -25deg,
+                transparent,
+                transparent 1px,
+                rgba(255, 255, 255, 0.3) 1px,
+                rgba(255, 255, 255, 0.3) 2px
+            );
+
+            
+            --volume-shadow: 
+                inset 0px 8px 12px -4px rgba(255, 255, 255, 0.5),
+                inset 0px -8px 12px -4px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+
+        
+        .app-view {
+            width: 100%;
+            max-width: 480px;
+            background-color: var(--bg-canvas);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 500;
+            letter-spacing: -0.04em;
+            line-height: 1.1;
+        }
+
+        h2 {
+            font-size: 1.25rem;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+        }
+
+        .label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .value-large {
+            font-size: 4rem;
+            font-weight: 400;
+            letter-spacing: -0.05em;
+            line-height: 1;
+        }
+
+        .value-medium {
+            font-size: 1.75rem;
+            font-weight: 500;
+            letter-spacing: -0.03em;
+        }
+
+        
+        header {
+            padding: 2rem 1.5rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section {
+            padding: 2rem 1.5rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        
+        
+        
+        .pill {
+            border-radius: 999px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        
+        .textured-volume {
+            box-shadow: var(--volume-shadow);
+            
+        }
+
+        .vol-warm {
+            background-image: var(--texture-lines-dark), var(--grad-warm);
+        }
+        
+        .vol-cool {
+            background-image: var(--texture-lines-dark), var(--grad-cool);
+        }
+        
+        .vol-dark {
+            background-image: var(--texture-lines-light), var(--grad-dark);
+        }
+        
+        .vol-magenta {
+            background-image: var(--texture-lines-dark), var(--grad-magenta);
+        }
+
+        
+        .hero-graphic {
+            position: absolute;
+            top: -20px;
+            right: -40px;
+            width: 250px;
+            height: 300px;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.85;
+        }
+
+        .hero-shape-1, .hero-shape-2, .hero-shape-3 {
+            position: absolute;
+            width: 80px;
+            height: 200px;
+            mix-blend-mode: multiply;
+        }
+
+        .hero-shape-1 {
+            transform: rotate(45deg);
+            top: 20px;
+            right: 80px;
+        }
+
+        .hero-shape-2 {
+            transform: rotate(-45deg);
+            top: 60px;
+            right: 20px;
+        }
+
+        .hero-shape-3 {
+            transform: rotate(90deg);
+            top: 100px;
+            right: 60px;
+            width: 70px;
+            height: 180px;
+        }
+
+        
+        .filter-group {
+            display: inline-flex;
+            background: rgba(0,0,0,0.05);
+            padding: 4px;
+            border-radius: 999px;
+        }
+
+        .filter-btn {
+            padding: 6px 16px;
+            border-radius: 999px;
+            border: none;
+            background: transparent;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            font-family: inherit;
+        }
+
+        .filter-btn.active {
+            background: var(--text-primary);
+            color: var(--bg-canvas);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        
+        
+        
+        .bar-chart {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .bar-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .bar-label-group {
+            width: 60px;
+            flex-shrink: 0;
+        }
+
+        .bar-label {
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .bar-sub {
+            font-size: 0.65rem;
+            color: var(--text-secondary);
+        }
+
+        .bar-track {
+            flex-grow: 1;
+            height: 32px; 
+            background: rgba(0,0,0,0.04);
+            border-radius: 999px;
+            position: relative;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 999px;
+            position: absolute;
+            left: 0;
+            top: 0;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 12px;
+        }
+
+        .bar-value {
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+            z-index: 2;
+        }
+
+        
+        .metric-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem 1rem;
+        }
+
+        .metric-item {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            padding-left: 1rem;
+        }
+
+        
+        .metric-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 4px;
+            bottom: 4px;
+            width: 3px;
+            border-radius: 3px;
+            background-image: var(--texture-lines-dark), var(--grad-dark);
+            opacity: 0.3;
+        }
+
+        .metric-item:nth-child(1)::before { background-image: var(--texture-lines-dark), var(--grad-warm); opacity: 1;}
+        .metric-item:nth-child(2)::before { background-image: var(--texture-lines-dark), var(--grad-cool); opacity: 1;}
+        .metric-item:nth-child(3)::before { background-image: var(--texture-lines-light), var(--grad-dark); opacity: 1;}
+
+        
+        .list-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .list-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.25rem 0;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .list-item:last-child {
+            border-bottom: none;
+        }
+
+        .list-item-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .list-title {
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .list-amount {
+            font-weight: 600;
+            font-size: 0.95rem;
+            font-variant-numeric: tabular-nums;
+        }
+
+    </style>
+</head>
+<body vid="6">
+
+    <div class="app-view" vid="7">
+        
+        
+        <div class="hero-graphic" vid="8">
+            <div class="pill textured-volume vol-warm hero-shape-1" vid="9"></div>
+            <div class="pill textured-volume vol-cool hero-shape-2" vid="10"></div>
+            <div class="pill textured-volume vol-dark hero-shape-3" vid="11"></div>
+        </div>
+
+        <header vid="12">
+            <div vid="13">
+                <h1 vid="14">Yield<br vid="15">Report</h1>
+            </div>
+            <div class="filter-group" vid="16">
+                <button class="filter-btn active" vid="17">1M</button>
+                <button class="filter-btn" vid="18">1Y</button>
+                <button class="filter-btn" vid="19">ALL</button>
+            </div>
+        </header>
+
+        <main vid="20">
+            
+            <section class="section" vid="21">
+                <span class="label" vid="22">Total Generated</span>
+                <div class="value-large" vid="23">42.8M</div>
+            </section>
+
+            
+            <section class="section" vid="24">
+                <div class="metric-grid" vid="25">
+                    <div class="metric-item" vid="26">
+                        <span class="label" vid="27">Efficiency</span>
+                        <span class="value-medium" vid="28">94.2%</span>
+                    </div>
+                    <div class="metric-item" vid="29">
+                        <span class="label" vid="30">Throughput</span>
+                        <span class="value-medium" vid="31">1,024</span>
+                    </div>
+                    <div class="metric-item" vid="32">
+                        <span class="label" vid="33">Deviation</span>
+                        <span class="value-medium" vid="34">0.08</span>
+                    </div>
+                    <div class="metric-item" vid="35">
+                        <span class="label" vid="36">Cycle Time</span>
+                        <span class="value-medium" vid="37">1.2s</span>
+                    </div>
+                </div>
+            </section>
+
+            
+            <section class="section" vid="38">
+                <h2 vid="39">Vector Allocation</h2>
+                <div class="bar-chart" vid="40">
+                    
+                    <div class="bar-row" vid="41">
+                        <div class="bar-label-group" vid="42">
+                            <div class="bar-label" vid="43">Alpha</div>
+                            <div class="bar-sub" vid="44">Primary</div>
+                        </div>
+                        <div class="bar-track" vid="45">
+                            <div class="pill textured-volume vol-warm bar-fill" style="width: 85%;" vid="46">
+                                <span class="bar-value" vid="47">85%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bar-row" vid="48">
+                        <div class="bar-label-group" vid="49">
+                            <div class="bar-label" vid="50">Beta</div>
+                            <div class="bar-sub" vid="51">Secondary</div>
+                        </div>
+                        <div class="bar-track" vid="52">
+                            <div class="pill textured-volume vol-cool bar-fill" style="width: 62%;" vid="53">
+                                <span class="bar-value" vid="54">62%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bar-row" vid="55">
+                        <div class="bar-label-group" vid="56">
+                            <div class="bar-label" vid="57">Gamma</div>
+                            <div class="bar-sub" vid="58">Reserve</div>
+                        </div>
+                        <div class="bar-track" vid="59">
+                            <div class="pill textured-volume vol-magenta bar-fill" style="width: 38%;" vid="60">
+                                <span class="bar-value" vid="61">38%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            
+            <section class="section" vid="62">
+                <h2 vid="63">Recent Outputs</h2>
+                <div class="list-group" vid="64">
+                    <div class="list-item" vid="65">
+                        <div class="list-item-left" vid="66">
+                            <div class="dot textured-volume vol-warm" vid="67"></div>
+                            <span class="list-title" vid="68">Sequence A-1</span>
+                        </div>
+                        <span class="list-amount" vid="69">+12,400</span>
+                    </div>
+                    <div class="list-item" vid="70">
+                        <div class="list-item-left" vid="71">
+                            <div class="dot textured-volume vol-cool" vid="72"></div>
+                            <span class="list-title" vid="73">Sequence B-4</span>
+                        </div>
+                        <span class="list-amount" vid="74">+8,920</span>
+                    </div>
+                    <div class="list-item" vid="75">
+                        <div class="list-item-left" vid="76">
+                            <div class="dot textured-volume vol-dark" vid="77"></div>
+                            <span class="list-title" vid="78">Sequence C-2</span>
+                        </div>
+                        <span class="list-amount" vid="79">-1,200</span>
+                    </div>
+                    <div class="list-item" vid="80">
+                        <div class="list-item-left" vid="81">
+                            <div class="dot textured-volume vol-magenta" vid="82"></div>
+                            <span class="list-title" vid="83">Sequence D-9</span>
+                        </div>
+                        <span class="list-amount" vid="84">+4,050</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+
+</body></html>

@@ -1,0 +1,491 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">MOTION — Category Specimen Vol. 01</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;900&amp;family=Space+Mono&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        :root {
+            --bg: #F2F0E6;
+            --fg: #1A1A1A;
+            --accent-pink: #E0A7C2;
+            --accent-teal: #619B8A;
+            --accent-gold: #D4A373;
+            --grid-line: #1A1A1A;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: crosshair;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--fg);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        
+        .page-frame {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .header-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            text-transform: uppercase;
+            font-weight: 500;
+            font-size: 14px;
+            letter-spacing: 0.05em;
+        }
+
+        .title-block h1 {
+            font-size: 24px;
+            line-height: 0.9;
+        }
+
+        
+        .main-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            min-height: 100vh;
+            width: 100%;
+            position: relative;
+            padding: 100px 40px 40px 40px;
+        }
+
+        .column {
+            position: relative;
+            border-left: 1px solid var(--grid-line);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            transition: background 0.3s ease;
+        }
+
+        .column:last-child {
+            border-right: 1px solid var(--grid-line);
+        }
+
+        
+        .column::before, .column::after {
+            content: '';
+            position: absolute;
+            left: -3px;
+            width: 5px;
+            height: 5px;
+            background: var(--fg);
+            border-radius: 50%;
+        }
+        .column::before { top: -2.5px; }
+        .column::after { bottom: -2.5px; }
+        .column:last-child::after { right: -3px; left: auto; }
+
+        
+        .big-num {
+            font-size: 120px;
+            font-weight: 900;
+            transform: rotate(-90deg);
+            display: inline-block;
+            margin-top: 60px;
+            margin-bottom: 80px;
+            line-height: 1;
+            text-align: center;
+        }
+
+        .specimen-container {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 300px;
+        }
+
+        .metadata-list {
+            margin-top: auto;
+            border-top: 1px solid var(--grid-line);
+            padding-top: 15px;
+        }
+
+        .meta-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+            position: relative;
+        }
+
+        .meta-row span:first-child {
+            background: var(--bg);
+            padding-right: 4px;
+            z-index: 2;
+        }
+
+        .meta-row span:last-child {
+            background: var(--bg);
+            padding-left: 4px;
+            z-index: 2;
+            font-family: 'Space Mono', monospace;
+        }
+
+        .meta-row::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 4px;
+            border-bottom: 1px dotted var(--fg);
+            z-index: 1;
+        }
+
+        .category-label {
+            font-size: 12px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        
+        .specimen {
+            width: 140px;
+            height: 180px;
+            position: relative;
+            background: #ebe9de;
+            border: 1px solid #ddd;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        
+        .easing-ball {
+            width: 30px;
+            height: 30px;
+            background: var(--accent-pink);
+            border: 2px solid var(--fg);
+            border-radius: 50%;
+            animation: bounce 2s cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(50px); }
+            50% { transform: translateY(-50px); }
+        }
+
+        
+        .inertia-box {
+            width: 40px;
+            height: 60px;
+            background: var(--accent-teal);
+            border: 2px solid var(--fg);
+            box-shadow: 10px 10px 0 var(--fg);
+            animation: drift 3s ease-in-out infinite;
+        }
+        @keyframes drift {
+            0% { transform: translateX(-40px) skewX(0deg); }
+            20% { transform: translateX(20px) skewX(-15deg); }
+            40% { transform: translateX(10px) skewX(5deg); }
+            100% { transform: translateX(-40px) skewX(0deg); }
+        }
+
+        
+        .pendulum-stem {
+            width: 2px;
+            height: 100px;
+            background: var(--fg);
+            transform-origin: top;
+            animation: swing 1.5s ease-in-out infinite;
+            position: relative;
+        }
+        .pendulum-bob {
+            width: 24px;
+            height: 24px;
+            background: var(--accent-gold);
+            border: 2px solid var(--fg);
+            position: absolute;
+            bottom: -12px;
+            left: -11px;
+            border-radius: 50%;
+        }
+        @keyframes swing {
+            0% { transform: rotate(45deg); }
+            50% { transform: rotate(-45deg); }
+            100% { transform: rotate(45deg); }
+        }
+
+        
+        .elastic-band {
+            width: 80px;
+            height: 10px;
+            border: 2px solid var(--fg);
+            background: var(--accent-pink);
+            animation: stretch 1s infinite;
+        }
+        @keyframes stretch {
+            0%, 100% { width: 80px; height: 10px; }
+            50% { width: 20px; height: 80px; }
+        }
+
+        
+        .orbit-center {
+            width: 10px;
+            height: 10px;
+            background: var(--fg);
+            border-radius: 50%;
+            position: relative;
+        }
+        .orbit-path {
+            width: 80px;
+            height: 80px;
+            border: 1px dashed var(--fg);
+            border-radius: 50%;
+            position: absolute;
+            top: -35px;
+            left: -35px;
+            animation: spin 4s linear infinite;
+        }
+        .orbit-sat {
+            width: 15px;
+            height: 15px;
+            background: var(--accent-teal);
+            border: 2px solid var(--fg);
+            position: absolute;
+            top: -8px;
+            left: 32px;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        
+        .seq-step {
+            width: 15px;
+            height: 15px;
+            border: 2px solid var(--fg);
+            background: var(--accent-gold);
+            position: absolute;
+            opacity: 0;
+        }
+        .s1 { top: 40px; left: 40px; animation: blink 2s infinite 0s; }
+        .s2 { top: 60px; left: 60px; animation: blink 2s infinite 0.2s; }
+        .s3 { top: 80px; left: 80px; animation: blink 2s infinite 0.4s; }
+        .s4 { top: 100px; left: 100px; animation: blink 2s infinite 0.6s; }
+        @keyframes blink {
+            0%, 100% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        
+        .column:hover {
+            background-color: rgba(0,0,0,0.02);
+        }
+
+        
+        @media (max-width: 900px) {
+            .main-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .column:nth-child(n+3) {
+                border-top: 1px solid var(--grid-line);
+            }
+        }
+    </style>
+</head>
+<body vid="9">
+
+    <div class="page-frame" vid="10">
+        <div class="header-meta" vid="11">
+            <div class="title-block" vid="12">
+                <h1 vid="13">MOTION<br vid="14">Specimen</h1>
+            </div>
+            <div vid="15">
+                Category Index<br vid="16">
+                Vol. 01 / Physics
+            </div>
+        </div>
+        <div class="header-meta" style="align-items: flex-end;" vid="17">
+            <div vid="18">
+                Ref. No. 88-M-01<br vid="19">
+                © 2024 Archival Lab
+            </div>
+            <div vid="20">
+                Scroll to explore<br vid="21">
+                [ Indexing Active ]
+            </div>
+        </div>
+    </div>
+
+    <main class="main-grid" vid="22">
+        
+        <section class="column" vid="23">
+            <div class="big-num" vid="24">1</div>
+            <h2 class="category-label" vid="25">Easing Curves</h2>
+            <div class="specimen-container" vid="26">
+                <div class="specimen" vid="27">
+                    <div class="easing-ball" vid="28"></div>
+                </div>
+            </div>
+            <div class="metadata-list" vid="29">
+                <div class="meta-row" vid="30"><span vid="31">Interpolation</span><span vid="32">Linear</span></div>
+                <div class="meta-row" vid="33"><span vid="34">Force</span><span vid="35">0.82 G</span></div>
+                <div class="meta-row" vid="36"><span vid="37">Amplitude</span><span vid="38">40px</span></div>
+                <div class="meta-row" vid="39"><span vid="40">ID</span><span vid="41">01-EB</span></div>
+            </div>
+        </section>
+
+        
+        <section class="column" vid="42">
+            <div class="big-num" vid="43">2</div>
+            <h2 class="category-label" vid="44">Inertial Drift</h2>
+            <div class="specimen-container" vid="45">
+                <div class="specimen" vid="46">
+                    <div class="inertia-box" vid="47"></div>
+                </div>
+            </div>
+            <div class="metadata-list" vid="48">
+                <div class="meta-row" vid="49"><span vid="50">Friction</span><span vid="51">0.15</span></div>
+                <div class="meta-row" vid="52"><span vid="53">Mass</span><span vid="54">240kg</span></div>
+                <div class="meta-row" vid="55"><span vid="56">Velocity</span><span vid="57">Constant</span></div>
+                <div class="meta-row" vid="58"><span vid="59">ID</span><span vid="60">02-ID</span></div>
+            </div>
+        </section>
+
+        
+        <section class="column" vid="61">
+            <div class="big-num" vid="62">3</div>
+            <h2 class="category-label" vid="63">Oscillation</h2>
+            <div class="specimen-container" vid="64">
+                <div class="specimen" vid="65">
+                    <div class="pendulum-stem" vid="66">
+                        <div class="pendulum-bob" vid="67"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="metadata-list" vid="68">
+                <div class="meta-row" vid="69"><span vid="70">Hertz</span><span vid="71">1.2 Hz</span></div>
+                <div class="meta-row" vid="72"><span vid="73">Damping</span><span vid="74">None</span></div>
+                <div class="meta-row" vid="75"><span vid="76">Pivot</span><span vid="77">Fixed</span></div>
+                <div class="meta-row" vid="78"><span vid="79">ID</span><span vid="80">03-OS</span></div>
+            </div>
+        </section>
+
+        
+        <section class="column" vid="81">
+            <div class="big-num" vid="82">4</div>
+            <h2 class="category-label" vid="83">Elastic Deformation</h2>
+            <div class="specimen-container" vid="84">
+                <div class="specimen" vid="85">
+                    <div class="elastic-band" vid="86"></div>
+                </div>
+            </div>
+            <div class="metadata-list" vid="87">
+                <div class="meta-row" vid="88"><span vid="89">Tension</span><span vid="90">High</span></div>
+                <div class="meta-row" vid="91"><span vid="92">Stiffness</span><span vid="93">0.95</span></div>
+                <div class="meta-row" vid="94"><span vid="95">Limit</span><span vid="96">200%</span></div>
+                <div class="meta-row" vid="97"><span vid="98">ID</span><span vid="99">04-ED</span></div>
+            </div>
+        </section>
+
+        
+        <section class="column" vid="100">
+            <div class="big-num" vid="101">5</div>
+            <h2 class="category-label" vid="102">Centripetal</h2>
+            <div class="specimen-container" vid="103">
+                <div class="specimen" vid="104">
+                    <div class="orbit-center" vid="105">
+                        <div class="orbit-path" vid="106">
+                            <div class="orbit-sat" vid="107"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="metadata-list" vid="108">
+                <div class="meta-row" vid="109"><span vid="110">Radius</span><span vid="111">40px</span></div>
+                <div class="meta-row" vid="112"><span vid="113">Axis</span><span vid="114">Y-Center</span></div>
+                <div class="meta-row" vid="115"><span vid="116">Period</span><span vid="117">4.0s</span></div>
+                <div class="meta-row" vid="118"><span vid="119">ID</span><span vid="120">05-CP</span></div>
+            </div>
+        </section>
+
+        
+        <section class="column" vid="121">
+            <div class="big-num" vid="122">6</div>
+            <h2 class="category-label" vid="123">Phase Shift</h2>
+            <div class="specimen-container" vid="124">
+                <div class="specimen" vid="125">
+                    <div class="seq-step s1" vid="126"></div>
+                    <div class="seq-step s2" vid="127"></div>
+                    <div class="seq-step s3" vid="128"></div>
+                    <div class="seq-step s4" vid="129"></div>
+                </div>
+            </div>
+            <div class="metadata-list" vid="130">
+                <div class="meta-row" vid="131"><span vid="132">Delay</span><span vid="133">200ms</span></div>
+                <div class="meta-row" vid="134"><span vid="135">Steps</span><span vid="136">04 Units</span></div>
+                <div class="meta-row" vid="137"><span vid="138">Opacity</span><span vid="139">Variable</span></div>
+                <div class="meta-row" vid="140"><span vid="141">ID</span><span vid="142">06-PS</span></div>
+            </div>
+        </section>
+    </main>
+
+    <script vid="143">
+        
+        const columns = document.querySelectorAll('.column');
+        
+        columns.forEach(col => {
+            col.addEventListener('mousemove', (e) => {
+                const rect = col.getBoundingClientRect();
+                const y = e.clientY - rect.top;
+                const percentage = y / rect.height;
+                
+                const timeScale = (percentage * 2) + 0.1;
+                const specimen = col.querySelector('.specimen > div');
+                if(specimen) {
+                    specimen.style.animationDuration = `${timeScale}s`;
+                }
+            });
+
+            col.addEventListener('mouseleave', () => {
+                const specimen = col.querySelector('.specimen > div');
+                if(specimen) {
+                    specimen.style.animationDuration = ``; 
+                }
+            });
+        });
+
+        
+        const grid = document.querySelector('.main-grid');
+        for(let i=0; i<7; i++) {
+            const dot = document.createElement('div');
+            dot.style.position = 'absolute';
+            dot.style.width = '6px';
+            dot.style.height = '6px';
+            dot.style.background = 'black';
+            dot.style.borderRadius = '50%';
+            dot.style.top = '97px';
+            dot.style.left = `calc(${(i/6)*100}% + ${40 - (i*0.5)}px)`;
+            if(i === 6) dot.style.left = `calc(100% - 43px)`;
+            grid.appendChild(dot);
+        }
+    </script>
+
+</body></html>

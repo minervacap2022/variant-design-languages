@@ -1,0 +1,360 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+    <title vid="4">Cosmic Companion</title>
+    <style vid="5">
+        :root {
+            
+            --space-black: #020205;
+            --deep-void: #000000;
+            --nebula-cyan: #6BCBCA; 
+            --nebula-core: #A8F0F0; 
+            --nebula-tail: #2A2E55; 
+            --star-white: #FFFFFF;
+            --ui-white: #EAEAEA;
+            
+            
+            --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --text-body: 14px;
+            --text-tiny: 11px;
+            --line-height-relaxed: 1.6;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--deep-void);
+            font-family: var(--font-main);
+            color: var(--ui-white);
+            overflow: hidden; 
+        }
+
+        
+        #cosmos-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.8;
+        }
+
+        .nebula-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            
+            background: 
+                radial-gradient(circle at 60% 75%, rgba(107, 203, 202, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 50% 30%, rgba(42, 46, 85, 0.2) 0%, transparent 60%);
+            pointer-events: none;
+            mix-blend-mode: screen;
+        }
+
+        
+        .app-container {
+            position: relative;
+            z-index: 10;
+            height: 100%;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 24px;
+        }
+
+        
+        .narrative-block {
+            width: 100%;
+            max-width: 340px;
+            margin-top: 12px;
+            animation: fadeIn 2s ease-out;
+        }
+
+        .narrative-text {
+            font-size: var(--text-body);
+            line-height: var(--line-height-relaxed);
+            color: var(--ui-white);
+            font-weight: 400;
+            letter-spacing: 0.2px;
+            text-align: left;
+            
+            text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+        }
+
+        
+        .viewport-center {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        
+        .celestial-object {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--nebula-core) 0%, var(--nebula-cyan) 30%, transparent 70%);
+            opacity: 0.9;
+            filter: blur(8px);
+            position: relative;
+            animation: breathe 8s infinite ease-in-out;
+            cursor: pointer;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        
+        .celestial-object:active {
+            transform: scale(0.95);
+        }
+
+        
+        .celestial-tail {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 60px;
+            height: 300px;
+            background: linear-gradient(to top, transparent, rgba(107, 203, 202, 0.1), rgba(42, 46, 85, 0.4));
+            transform: translate(-50%, -50%) rotate(-20deg) translateY(-80px);
+            filter: blur(12px);
+            z-index: -1;
+            border-radius: 50%;
+        }
+
+        
+        .reticle {
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .reticle::before, .reticle::after {
+            content: '';
+            position: absolute;
+            background-color: rgba(255, 255, 255, 0.4);
+        }
+        
+        
+        .reticle::before { width: 10px; height: 1px; }
+        .reticle::after { width: 1px; height: 10px; }
+
+        .object-label {
+            position: absolute;
+            top: 110%;
+            text-align: center;
+            font-size: var(--text-tiny);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            opacity: 0;
+            transform: translateY(10px);
+            animation: slideUpFade 1s 1s forwards;
+        }
+
+        
+        .controls-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            width: 100%;
+            padding-bottom: 12px;
+        }
+
+        
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .label-main {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--star-white);
+            cursor: pointer;
+            text-decoration: none;
+            position: relative;
+        }
+
+        .label-sub {
+            font-size: var(--text-tiny);
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 400;
+        }
+
+        
+        .label-main::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 100%;
+            height: 1px;
+            background-color: var(--nebula-cyan);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.3s ease;
+        }
+
+        .label-main:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        
+        .data-point {
+            position: absolute;
+            font-size: 10px;
+            color: rgba(255, 255, 255, 0.5);
+            pointer-events: none;
+        }
+
+        
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 1; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUpFade {
+            to { opacity: 0.8; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+<body vid="6">
+
+    
+    <canvas id="cosmos-canvas" vid="7"></canvas>
+    <div class="nebula-layer" vid="8"></div>
+
+    <div class="app-container" vid="9">
+        
+        
+        <header class="narrative-block" vid="10">
+            <p class="narrative-text" vid="11">
+                Current visibility is optimal. The Lyrid meteor shower is entering peak activity in the northern hemisphere. Look toward the constellation Lyra, rising in the east.
+            </p>
+        </header>
+
+        
+        <main class="viewport-center" vid="12">
+            <div class="reticle" vid="13"></div>
+            <div class="celestial-tail" vid="14"></div>
+            <div class="celestial-object" id="interactive-star" vid="15"></div>
+            <div class="object-label" vid="16">Vega (Alpha Lyrae)</div>
+            
+            
+            <div class="data-point" style="top: 20%; left: 20%;" vid="17">+12° 41'</div>
+            <div class="data-point" style="top: 25%; right: 15%;" vid="18">MAG 0.03</div>
+        </main>
+
+        
+        <footer class="controls-bar" vid="19">
+            
+            <div class="control-group" style="align-items: flex-start;" vid="20">
+                <div class="label-main" vid="21">Observation Log</div>
+                <span class="label-sub" vid="22">Last Entry: 2 Days Ago</span>
+            </div>
+
+            
+            <div class="control-group" style="align-items: flex-end; text-align: right;" vid="23">
+                <div class="label-main" vid="24">Sky Map</div>
+                <span class="label-sub" vid="25">Locating...</span>
+            </div>
+        </footer>
+
+    </div>
+
+    <script vid="26">
+        
+        
+        const canvas = document.getElementById('cosmos-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let width, height;
+        const stars = [];
+
+        function resize() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+            initStars();
+        }
+
+        function initStars() {
+            stars.length = 0;
+            const density = (width * height) / 800; 
+            
+            for(let i = 0; i < density; i++) {
+                stars.push({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    size: Math.random() < 0.98 ? Math.random() * 1.2 : Math.random() * 2.5, 
+                    alpha: Math.random() * 0.8 + 0.2,
+                    twinkleSpeed: Math.random() * 0.02
+                });
+            }
+            draw();
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, width, height);
+            
+            stars.forEach(star => {
+                ctx.fillStyle = `rgba(255, 255, 255, ${star.alpha})`;
+                ctx.beginPath();
+                ctx.arc(star.x, star.y, star.size / 2, 0, Math.PI * 2);
+                ctx.fill();
+
+                
+                if (Math.random() > 0.9) {
+                    star.alpha += (Math.random() - 0.5) * 0.1;
+                    if (star.alpha < 0.1) star.alpha = 0.1;
+                    if (star.alpha > 1) star.alpha = 1;
+                }
+            });
+
+            requestAnimationFrame(draw);
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+
+        
+        const starBtn = document.getElementById('interactive-star');
+        starBtn.addEventListener('click', () => {
+            
+            starBtn.style.transform = "scale(1.2)";
+            setTimeout(() => {
+                starBtn.style.transform = "scale(1)";
+            }, 200);
+        });
+
+    </script>
+
+</body></html>

@@ -1,0 +1,191 @@
+<html vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    
+    <style vid="5">
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background-color: #0f1010;
+            color: #c3d1b8;
+        }
+        
+        .cosmic-gradient {
+            background: linear-gradient(to bottom, rgba(15, 16, 16, 0.9), rgba(15, 16, 16, 0.4)), 
+                        url('https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?q=80&w=1000');
+            background-size: cover;
+        }
+        
+        .cosmic-circle {
+            border: 1px solid rgba(195, 209, 184, 0.4);
+        }
+        
+        .cosmic-button {
+            background-color: rgba(195, 209, 184, 0.2);
+            border: 1px solid rgba(195, 209, 184, 0.4);
+            backdrop-filter: blur(4px);
+        }
+        
+        .star-icon {
+            position: relative;
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+        }
+        
+        .star-icon::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(#c3d1b8 10%, transparent 60%);
+        }
+        
+        .star-icon::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(90deg, transparent 45%, #c3d1b8 50%, transparent 55%),
+                linear-gradient(0deg, transparent 45%, #c3d1b8 50%, transparent 55%),
+                linear-gradient(45deg, transparent 45%, #c3d1b8 50%, transparent 55%),
+                linear-gradient(-45deg, transparent 45%, #c3d1b8 50%, transparent 55%);
+        }
+        
+        .orbit-line {
+            border: 1px solid rgba(195, 209, 184, 0.4);
+            border-radius: 50%;
+        }
+        
+        .counter-display {
+            font-family: monospace;
+        }
+    </style>
+
+  <style type="text/css">
+/*! tailwindcss v4.1.11 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-space-x-reverse:0;--tw-border-style:solid;--tw-leading:initial;--tw-font-weight:initial;--tw-tracking:initial;--tw-backdrop-blur:initial;--tw-backdrop-brightness:initial;--tw-backdrop-contrast:initial;--tw-backdrop-grayscale:initial;--tw-backdrop-hue-rotate:initial;--tw-backdrop-invert:initial;--tw-backdrop-opacity:initial;--tw-backdrop-saturate:initial;--tw-backdrop-sepia:initial}}}@layer theme{:root,:host{--font-sans:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--spacing:.25rem;--container-md:28rem;--text-xs:.75rem;--text-xs--line-height:calc(1/.75);--text-sm:.875rem;--text-sm--line-height:calc(1.25/.875);--text-2xl:1.5rem;--text-2xl--line-height:calc(2/1.5);--text-3xl:1.875rem;--text-3xl--line-height:calc(2.25/1.875);--font-weight-light:300;--tracking-wide:.025em;--tracking-wider:.05em;--tracking-widest:.1em;--leading-relaxed:1.625;--radius-3xl:1.5rem;--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring{outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab,currentcolor 50%,transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.pointer-events-none{pointer-events:none}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:calc(var(--spacing)*0)}.top-\[15\%\]{top:15%}.top-\[20\%\]{top:20%}.top-\[25\%\]{top:25%}.top-\[35\%\]{top:35%}.top-\[40\%\]{top:40%}.right-0{right:calc(var(--spacing)*0)}.bottom-0{bottom:calc(var(--spacing)*0)}.bottom-2{bottom:calc(var(--spacing)*2)}.left-0{left:calc(var(--spacing)*0)}.left-\[15\%\]{left:15%}.left-\[25\%\]{left:25%}.left-\[30\%\]{left:30%}.left-\[35\%\]{left:35%}.left-\[70\%\]{left:70%}.z-10{z-index:10}.mx-auto{margin-inline:auto}.mt-3{margin-top:calc(var(--spacing)*3)}.mt-4{margin-top:calc(var(--spacing)*4)}.mb-1{margin-bottom:calc(var(--spacing)*1)}.mb-2{margin-bottom:calc(var(--spacing)*2)}.ml-1{margin-left:calc(var(--spacing)*1)}.flex{display:flex}.inline-block{display:inline-block}.h-1{height:calc(var(--spacing)*1)}.h-2{height:calc(var(--spacing)*2)}.h-4{height:calc(var(--spacing)*4)}.h-5{height:calc(var(--spacing)*5)}.h-7{height:calc(var(--spacing)*7)}.h-12{height:calc(var(--spacing)*12)}.h-16{height:calc(var(--spacing)*16)}.h-24{height:calc(var(--spacing)*24)}.h-\[30\%\]{height:30%}.h-\[50\%\]{height:50%}.h-\[60vh\]{height:60vh}.h-\[70\%\]{height:70%}.h-screen{height:100vh}.min-h-screen{min-height:100vh}.w-1{width:calc(var(--spacing)*1)}.w-2{width:calc(var(--spacing)*2)}.w-4{width:calc(var(--spacing)*4)}.w-5{width:calc(var(--spacing)*5)}.w-7{width:calc(var(--spacing)*7)}.w-12{width:calc(var(--spacing)*12)}.w-16{width:calc(var(--spacing)*16)}.w-24{width:calc(var(--spacing)*24)}.w-\[30\%\]{width:30%}.w-\[50\%\]{width:50%}.w-\[70\%\]{width:70%}.max-w-md{max-width:var(--container-md)}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-between{justify-content:space-between}.justify-center{justify-content:center}:where(.space-x-1>:not(:last-child)){--tw-space-x-reverse:0;margin-inline-start:calc(calc(var(--spacing)*1)*var(--tw-space-x-reverse));margin-inline-end:calc(calc(var(--spacing)*1)*calc(1 - var(--tw-space-x-reverse)))}:where(.space-x-6>:not(:last-child)){--tw-space-x-reverse:0;margin-inline-start:calc(calc(var(--spacing)*6)*var(--tw-space-x-reverse));margin-inline-end:calc(calc(var(--spacing)*6)*calc(1 - var(--tw-space-x-reverse)))}.overflow-hidden{overflow:hidden}.rounded-3xl{border-radius:var(--radius-3xl)}.rounded-full{border-radius:3.40282e38px}.border{border-style:var(--tw-border-style);border-width:1px}.bg-\[\#c3d1b8\]{background-color:#c3d1b8}.p-3{padding:calc(var(--spacing)*3)}.p-5{padding:calc(var(--spacing)*5)}.px-3{padding-inline:calc(var(--spacing)*3)}.px-4{padding-inline:calc(var(--spacing)*4)}.py-1{padding-block:calc(var(--spacing)*1)}.pt-2{padding-top:calc(var(--spacing)*2)}.pb-4{padding-bottom:calc(var(--spacing)*4)}.pb-8{padding-bottom:calc(var(--spacing)*8)}.text-center{text-align:center}.text-right{text-align:right}.text-2xl{font-size:var(--text-2xl);line-height:var(--tw-leading,var(--text-2xl--line-height))}.text-3xl{font-size:var(--text-3xl);line-height:var(--tw-leading,var(--text-3xl--line-height))}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.text-xs{font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height))}.text-\[8px\]{font-size:8px}.leading-relaxed{--tw-leading:var(--leading-relaxed);line-height:var(--leading-relaxed)}.font-light{--tw-font-weight:var(--font-weight-light);font-weight:var(--font-weight-light)}.tracking-wide{--tw-tracking:var(--tracking-wide);letter-spacing:var(--tracking-wide)}.tracking-wider{--tw-tracking:var(--tracking-wider);letter-spacing:var(--tracking-wider)}.tracking-widest{--tw-tracking:var(--tracking-widest);letter-spacing:var(--tracking-widest)}.italic{font-style:italic}.opacity-50{opacity:.5}.opacity-80{opacity:.8}.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur,)var(--tw-backdrop-brightness,)var(--tw-backdrop-contrast,)var(--tw-backdrop-grayscale,)var(--tw-backdrop-hue-rotate,)var(--tw-backdrop-invert,)var(--tw-backdrop-opacity,)var(--tw-backdrop-saturate,)var(--tw-backdrop-sepia,);backdrop-filter:var(--tw-backdrop-blur,)var(--tw-backdrop-brightness,)var(--tw-backdrop-contrast,)var(--tw-backdrop-grayscale,)var(--tw-backdrop-hue-rotate,)var(--tw-backdrop-invert,)var(--tw-backdrop-opacity,)var(--tw-backdrop-saturate,)var(--tw-backdrop-sepia,)}}@property --tw-space-x-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}@property --tw-backdrop-blur{syntax:"*";inherits:false}@property --tw-backdrop-brightness{syntax:"*";inherits:false}@property --tw-backdrop-contrast{syntax:"*";inherits:false}@property --tw-backdrop-grayscale{syntax:"*";inherits:false}@property --tw-backdrop-hue-rotate{syntax:"*";inherits:false}@property --tw-backdrop-invert{syntax:"*";inherits:false}@property --tw-backdrop-opacity{syntax:"*";inherits:false}@property --tw-backdrop-saturate{syntax:"*";inherits:false}@property --tw-backdrop-sepia{syntax:"*";inherits:false}
+  </style></head>
+<body class="min-h-screen" vid="6">
+    <div class="max-w-md mx-auto relative h-screen overflow-hidden" vid="7">
+        <!-- Status Bar -->
+        <div class="flex justify-between items-center p-3 text-xs tracking-widest" vid="8">
+            <div class="flex items-center space-x-1" vid="9">
+                <div class="star-icon" vid="10"></div>
+                <span vid="11">GALACTIC POSITION</span>
+            </div>
+            <div class="counter-display text-right" vid="12">
+                <span vid="13">042</span>
+                <span class="ml-1 opacity-50" vid="14">◑</span>
+            </div>
+        </div>
+        
+        <!-- Header -->
+        <div class="px-4 pt-2 pb-4 flex justify-between items-center" vid="15">
+            <div class="cosmic-circle w-12 h-12 rounded-full flex items-center justify-center" vid="16">
+                <div class="star-icon" vid="17"></div>
+            </div>
+            <h1 class="text-2xl tracking-wider font-light italic" vid="18">COSMIC MATCH</h1>
+            <div class="cosmic-circle w-12 h-12 rounded-full flex items-center justify-center" vid="19">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor" vid="20">
+                    <path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z" vid="21"></path>
+                </svg>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="px-4 pb-4 relative" vid="22">
+            <!-- Profile Card -->
+            <div class="cosmic-gradient rounded-3xl overflow-hidden relative h-[60vh]" vid="23">
+                <div class="absolute inset-0 flex flex-col justify-between p-5" vid="24">
+                    <!-- Orbit Lines Overlay -->
+                    <div class="absolute inset-0 pointer-events-none" vid="25">
+                        <div class="orbit-line absolute w-[70%] h-[70%] top-[15%] left-[15%]" vid="26"></div>
+                        <div class="orbit-line absolute w-[50%] h-[50%] top-[25%] left-[25%]" vid="27"></div>
+                        <div class="orbit-line absolute w-[30%] h-[30%] top-[35%] left-[35%]" vid="28"></div>
+                        <div class="absolute w-2 h-2 rounded-full bg-[#c3d1b8] top-[20%] left-[70%]" vid="29"></div>
+                        <div class="absolute w-1 h-1 rounded-full bg-[#c3d1b8] top-[40%] left-[30%]" vid="30"></div>
+                    </div>
+                    
+                    <!-- Profile Info -->
+                    <div class="z-10" vid="31">
+                        <div class="inline-block cosmic-button px-3 py-1 rounded-full text-xs tracking-widest mb-2" vid="32">
+                            4.2 LIGHT YEARS AWAY
+                        </div>
+                    </div>
+                    
+                    <div class="z-10" vid="33">
+                        <h2 class="text-3xl font-light mb-1" vid="34">Zorgax</h2>
+                        <p class="text-sm opacity-80 tracking-wide" vid="35">Andromeda Galaxy • 2,134 Earth years</p>
+                        <div class="mt-3 text-sm opacity-80 tracking-wide leading-relaxed" vid="36">
+                            Telepathic being seeking compatible consciousness for mind-melding and nebula gazing. Enjoys quantum physics and has 7 appendages.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Profile Details -->
+            <div class="mt-4 flex justify-between" vid="37">
+                <div class="cosmic-circle w-24 h-24 rounded-full flex items-center justify-center text-xs tracking-widest opacity-80" vid="38">
+                    <div class="text-center" vid="39">
+                        <div class="flex justify-center mb-1" vid="40">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="41">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" vid="42"></path>
+                            </svg>
+                        </div>
+                        SPECIES<br vid="43">INFO
+                    </div>
+                </div>
+                
+                <div class="cosmic-circle w-24 h-24 rounded-full flex items-center justify-center text-xs tracking-widest opacity-80" vid="44">
+                    <div class="text-center" vid="45">
+                        <div class="flex justify-center mb-1" vid="46">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="47">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" vid="48"></path>
+                            </svg>
+                        </div>
+                        COMPATIBILITY<br vid="49">CHART
+                    </div>
+                </div>
+                
+                <div class="cosmic-circle w-24 h-24 rounded-full flex items-center justify-center text-xs tracking-widest opacity-80" vid="50">
+                    <div class="text-center" vid="51">
+                        <div class="flex justify-center mb-1" vid="52">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="53">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" vid="54"></path>
+                            </svg>
+                        </div>
+                        DIALECT<br vid="55">TRANSLATOR
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Action Buttons -->
+        <div class="absolute bottom-0 left-0 right-0 px-4 pb-8 flex justify-center space-x-6" vid="56">
+            <button class="cosmic-circle w-16 h-16 rounded-full flex items-center justify-center" vid="57">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="58">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" vid="59"></path>
+                </svg>
+            </button>
+            
+            <button class="cosmic-circle w-16 h-16 rounded-full flex items-center justify-center" vid="60">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="61">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" vid="62"></path>
+                </svg>
+            </button>
+        </div>
+        
+        <!-- Small Disclaimer -->
+        <div class="absolute bottom-2 left-0 right-0 text-center text-[8px] opacity-50 tracking-widest px-4" vid="63">
+            INTERGALACTIC COUNCIL APPROVED • QUANTUM ENCRYPTED • TELEPATHIC CONSENT REQUIRED
+        </div>
+    </div>
+
+</body></html>

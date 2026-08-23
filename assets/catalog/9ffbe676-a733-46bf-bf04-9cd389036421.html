@@ -1,0 +1,437 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">General Goods Ecommerce - Admin/Storefront</title>
+    <style vid="5">
+        :root {
+            
+            --bg-beige: #F4E3C5;
+            --bg-blue: #E0F7FA;
+            --bg-green: #C5F4C5;
+            --surface-black: #0D0D0D;
+            --surface-white: #FBFBFB;
+            --text-muted: rgba(0, 0, 0, 0.4);
+            --text-muted-white: rgba(255, 255, 255, 0.5);
+            
+            
+            --radius-lg: 32px;
+            --radius-md: 20px;
+            --radius-pill: 100px;
+            --spacing-unit: 8px;
+            
+            
+            --font-display: 32px;
+            --font-heading: 18px;
+            --font-body: 14px;
+            --font-label: 11px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-beige);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--surface-black);
+            padding: 40px;
+            min-height: 100vh;
+        }
+
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 280px 1fr 320px;
+            gap: 32px;
+        }
+
+        
+        header {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 48px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            background: rgba(0,0,0,0.03);
+            padding: 6px 16px 6px 6px;
+            border-radius: var(--radius-pill);
+            gap: 12px;
+        }
+
+        .avatar-group {
+            display: flex;
+            margin-right: -4px;
+        }
+
+        .avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #CCC;
+            border: 2px solid var(--bg-beige);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            overflow: hidden;
+        }
+
+        .avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+        .btn-circle {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--surface-black);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: none;
+            transition: transform 0.2s;
+        }
+
+        .btn-circle:hover { transform: scale(1.05); }
+
+        .btn-circle.light {
+            background: var(--surface-white);
+            color: var(--surface-black);
+        }
+
+        
+        .section-label {
+            font-size: var(--font-label);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .display-title {
+            font-size: var(--font-display);
+            font-weight: 500;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        
+        nav {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .nav-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .nav-item {
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            opacity: 0.4;
+            transition: opacity 0.2s;
+        }
+
+        .nav-item.active { opacity: 1; }
+
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--surface-white);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 280px;
+            position: relative;
+            transition: background 0.3s;
+        }
+
+        .card.dark {
+            background: var(--surface-black);
+            color: white;
+        }
+
+        .card-price {
+            font-size: 24px;
+            font-weight: 500;
+            letter-spacing: -0.02em;
+        }
+
+        .card-label {
+            font-size: var(--font-label);
+            color: var(--text-muted);
+        }
+
+        .card.dark .card-label { color: var(--text-muted-white); }
+
+        .tag {
+            background: rgba(0,0,0,0.05);
+            padding: 4px 12px;
+            border-radius: var(--radius-pill);
+            font-size: var(--font-label);
+            width: fit-content;
+        }
+
+        .card.dark .tag { background: rgba(255,255,255,0.1); }
+
+        
+        .stats-panel {
+            background: var(--bg-blue);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .chart-placeholder {
+            height: 120px;
+            width: 100%;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            position: relative;
+            margin: 20px 0;
+        }
+
+        .chart-line {
+            position: absolute;
+            bottom: 30%;
+            left: 0;
+            width: 100%;
+            height: 40%;
+            border-top: 2px solid var(--surface-black);
+            clip-path: polygon(0 80%, 20% 40%, 40% 60%, 60% 10%, 80% 50%, 100% 0);
+        }
+
+        .point {
+            width: 6px;
+            height: 6px;
+            background: var(--surface-white);
+            border: 2px solid var(--surface-black);
+            border-radius: 50%;
+            position: absolute;
+            left: 60%;
+            top: 10%;
+            transform: translate(-50%, -50%);
+        }
+
+        
+        .summary-card {
+            background: var(--surface-black);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            color: white;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .summary-row:last-child { border-bottom: none; }
+
+        .search-pill {
+            background: var(--surface-white);
+            border-radius: var(--radius-pill);
+            padding: 12px 24px;
+            display: flex;
+            align-items: center;
+            width: 100%;
+            margin-bottom: 32px;
+        }
+
+        .search-pill input {
+            border: none;
+            background: none;
+            outline: none;
+            font-size: 14px;
+            width: 100%;
+            margin-left: 12px;
+        }
+
+        
+        .card:hover {
+            transform: translateY(-4px);
+            transition: transform 0.2s ease-out;
+        }
+
+        .action-float {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+    </style>
+</head>
+<body vid="6">
+
+    <header vid="7">
+        <div class="user-profile" vid="8">
+            <div class="avatar-group" vid="9">
+                <div class="avatar" vid="10"><img src="https://i.pravatar.cc/100?u=1" alt="user" vid="11"></div>
+                <div class="avatar" vid="12"><img src="https://i.pravatar.cc/100?u=2" alt="user" vid="13"></div>
+            </div>
+            <span style="font-size: 14px; font-weight: 500;" vid="14">General Store</span>
+            <button class="btn-circle light" style="width: 24px; height: 24px; font-size: 14px;" vid="15">+</button>
+        </div>
+
+        <div style="display: flex; gap: 12px;" vid="16">
+            <div class="user-profile" style="background: var(--surface-white);" vid="17">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" vid="18"><rect x="3" y="3" width="18" height="18" rx="2" vid="19"></rect><path d="M7 7h10M7 12h10M7 17h10" vid="20"></path></svg>
+                <span style="font-size: 13px; font-weight: 500;" vid="21">Inventory Scanner</span>
+            </div>
+            <button class="btn-circle" vid="22">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" vid="23"><path d="M6 19L19 6M19 19L6 6" stroke-linecap="round" vid="24"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <div class="container" vid="25">
+        
+        <nav vid="26">
+            <div class="nav-group" vid="27">
+                <span class="section-label" vid="28">Marketplace</span>
+                <div class="nav-item active" vid="29">New Arrivals</div>
+                <div class="nav-item" vid="30">Best Sellers</div>
+                <div class="nav-item" vid="31">Categories</div>
+                <div class="nav-item" vid="32">Promotions</div>
+            </div>
+            <div class="nav-group" vid="33">
+                <span class="section-label" vid="34">Management</span>
+                <div class="nav-item" vid="35">Inventory</div>
+                <div class="nav-item" vid="36">Fulfillment</div>
+                <div class="nav-item" vid="37">Analytics</div>
+            </div>
+        </nav>
+
+        
+        <main vid="38">
+            <span class="section-label" vid="39">Global Catalog</span>
+            <h1 class="display-title" vid="40">Manage Your<br vid="41">Stock (142)</h1>
+
+            <div class="search-pill" vid="42">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="opacity: 0.3;" vid="43"><circle cx="11" cy="11" r="8" vid="44"></circle><path d="m21 21-4.35-4.35" vid="45"></path></svg>
+                <input type="text" placeholder="Search products, SKUs, or categories..." vid="46">
+            </div>
+
+            <div class="product-grid" vid="47">
+                
+                <div class="card dark" vid="48">
+                    <div vid="49">
+                        <span class="card-label" vid="50">Electronics</span>
+                        <h3 style="margin-top: 8px;" vid="51">Studio Monitor XL</h3>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: flex-end;" vid="52">
+                        <div vid="53">
+                            <span class="card-label" vid="54">Price</span>
+                            <div class="card-price" vid="55">$842.00</div>
+                        </div>
+                        <div class="tag" vid="56">In Stock</div>
+                    </div>
+                </div>
+
+                
+                <div class="card" vid="57">
+                    <div vid="58">
+                        <span class="card-label" vid="59">Furniture</span>
+                        <h3 style="margin-top: 8px;" vid="60">Oak Desk Organizer</h3>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: flex-end;" vid="61">
+                        <div vid="62">
+                            <span class="card-label" vid="63">Price</span>
+                            <div class="card-price" vid="64">$124.50</div>
+                        </div>
+                        <button class="btn-circle" style="width: 32px; height: 32px;" vid="65">+</button>
+                    </div>
+                </div>
+
+                
+                <div class="card" style="border: 2px dashed rgba(0,0,0,0.1); background: transparent; justify-content: center; align-items: center; text-align: center;" vid="66">
+                    <div class="btn-circle light" style="margin-bottom: 12px;" vid="67">+</div>
+                    <span style="font-weight: 500;" vid="68">Add New Product</span>
+                </div>
+            </div>
+        </main>
+
+        
+        <aside style="display: flex; flex-direction: column; gap: 24px;" vid="69">
+            <div class="stats-panel" vid="70">
+                <div vid="71">
+                    <span class="section-label" style="opacity: 0.6;" vid="72">Revenue Growth</span>
+                    <div style="font-size: 28px; font-weight: 500;" vid="73">$14,280.00</div>
+                    <span style="font-size: 12px; color: #2D5A27;" vid="74">+12.4% from last week</span>
+                </div>
+                
+                <div class="chart-placeholder" vid="75">
+                    <div class="chart-line" vid="76"></div>
+                    <div class="point" vid="77"></div>
+                </div>
+
+                <div style="display: flex; justify-content: space-between;" vid="78">
+                    <span class="card-label" vid="79">Dec 01</span>
+                    <span class="card-label" vid="80">Today</span>
+                </div>
+            </div>
+
+            <div class="summary-card" vid="81">
+                <span class="section-label" style="color: var(--text-muted-white);" vid="82">Recent Orders</span>
+                
+                <div class="summary-row" vid="83">
+                    <div vid="84">
+                        <div style="font-size: 14px;" vid="85">Order #8942</div>
+                        <div class="card-label" vid="86">2 minutes ago</div>
+                    </div>
+                    <div style="font-weight: 500;" vid="87">$240.00</div>
+                </div>
+
+                <div class="summary-row" vid="88">
+                    <div vid="89">
+                        <div style="font-size: 14px;" vid="90">Order #8941</div>
+                        <div class="card-label" vid="91">15 minutes ago</div>
+                    </div>
+                    <div style="font-weight: 500;" vid="92">$1,120.00</div>
+                </div>
+
+                <div class="summary-row" style="opacity: 0.5;" vid="93">
+                    <div vid="94">
+                        <div style="font-size: 14px;" vid="95">Order #8940</div>
+                        <div class="card-label" vid="96">1 hour ago</div>
+                    </div>
+                    <div style="font-weight: 500;" vid="97">$45.00</div>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <button class="btn-circle action-float" style="width: 64px; height: 64px;" vid="98">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" vid="99"><path d="M12 5v14M5 12h14" stroke-linecap="round" vid="100"></path></svg>
+    </button>
+
+
+</body></html>

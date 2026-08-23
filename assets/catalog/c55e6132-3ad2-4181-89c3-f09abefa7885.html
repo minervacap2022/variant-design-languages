@@ -1,0 +1,303 @@
+<html lang="en" vid="0"><head vid="1">
+  <meta charset="utf-8" vid="2">
+  <meta name="viewport" content="width=device-width, initial-scale=1" vid="3">
+  <title vid="4">Travel — Novel Mobile</title>
+  
+  
+  <link rel="stylesheet" href="https://unpkg.com/@fontsource/sora/latin.css" vid="6">
+  <link rel="stylesheet" href="https://unpkg.com/@fontsource/ibm-plex-mono/latin.css" vid="7">
+  <style vid="8">
+    :root{
+      
+      --color-bg:#f5f5f5;     
+      --color-ink:#0e0e0e;    
+      --color-mid:#9a9a9a;    
+      --color-wash:#dcdcdc;   
+      --color-accent:#ff5126; 
+      
+      --radius-0:0px;
+      
+      --shadow-none: none;
+      
+      --blur-0:0;
+      
+      --ru:8px;
+      --gutter:6vw;
+      
+      --font-sans:"Sora", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      --font-mono:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+    html, body { height:100%; background: #111; }
+    body { margin:0; }
+    
+    .icon-stroke { stroke: currentColor; stroke-width:1.25px; fill:none; vector-effect: non-scaling-stroke; }
+
+    
+    .app {
+      font-family: var(--font-sans);
+      color: var(--color-ink);
+      background: var(--color-bg);
+      min-height: 100svh;
+      overflow: hidden;
+      border-radius: 8px; 
+    }
+
+    
+    .split {
+      position: relative;
+      isolation: isolate;
+    }
+    .split::before{
+      
+      content:"";
+      position:absolute;
+      inset:0 0 0 58%;
+      background-image: url('https://images.unsplash.com/photo-1482192596544-9eb780fc7f66?q=80&w=1200&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center 35%;
+      filter: grayscale(100%) contrast(1.05);
+      z-index:0;
+    }
+    
+    .panel-left{
+      position: relative;
+      z-index:1;
+      width:58%;
+      min-height: 74svh; 
+      background: #f2f2f2; 
+      box-shadow: var(--shadow-none);
+    }
+
+    
+    .motif{
+      position:absolute;
+      right: 14%;
+      top: 18%;
+      z-index:2;
+      color: #ffffff;
+      mix-blend-mode: overlay; 
+      opacity:0.85;
+      letter-spacing: -0.02em;
+      line-height: 0.9;
+      text-rendering: geometricPrecision;
+    }
+    .motif span{
+      display:block;
+      font-weight:700;
+      font-size: clamp(64px, 28vw, 156px); 
+    }
+
+    
+    .micro{
+      font-family: var(--font-mono);
+      font-size: 10.5px;      
+      letter-spacing: 0.08em; 
+      line-height: 1.5;
+      text-transform: uppercase;
+      color: var(--color-ink);
+    }
+    .rule{
+      height:1px;
+      background: linear-gradient(to right, transparent 0, var(--color-wash) 16%, var(--color-wash) 84%, transparent 100%);
+    }
+
+    
+    .cta-slab{
+      position:absolute;
+      right: max(var(--gutter), 14%);
+      bottom: clamp(16px, 7vh, 56px);
+      background: var(--color-accent);
+      color: #0b0b0b;
+      padding: calc(var(--ru)*1.75) calc(var(--ru)*2.25);
+      border-radius: var(--radius-0);
+      box-shadow: var(--shadow-none);
+      z-index:3;
+    }
+    .cta-slab .cta{
+      font-weight:600;
+      letter-spacing:0.02em;
+      font-size:14px;
+      line-height:1.2;
+    }
+    .cta-slab .sub{
+      font-family: var(--font-mono);
+      font-size:10px;
+      letter-spacing:0.08em;
+      opacity:0.9;
+      margin-top:6px;
+    }
+
+    
+    .hdr{
+      position: absolute;
+      top: calc(var(--ru)*2);
+      left: var(--gutter);
+      right: var(--gutter);
+      z-index:4;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      pointer-events:none; 
+    }
+    .hdr button { pointer-events:auto; }
+
+    .brand-mark{
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing:0.14em;
+    }
+
+    
+    .pager{
+      position:absolute;
+      left: var(--gutter);
+      bottom: calc(var(--ru)*2);
+      display:flex;
+      gap:8px;
+      z-index:4;
+    }
+    .pager i{
+      width:22px; height:2px; background:#bdbdbd;
+    }
+    .pager i.active{ background:#111; }
+
+    
+    .tap:active { transform: translateY(1px); }
+
+    @media (min-width:420px){
+      
+      .panel-left{ min-height: 78svh; }
+      .motif{ right: 16%; top: 14%; }
+    }
+  </style>
+
+  <style type="text/css">
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{border:0 solid #e5e7eb;box-sizing:border-box}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-tap-highlight-color:transparent}body{line-height:inherit;margin:0}hr{border-top-width:1px;color:inherit;height:0}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-size:1em;font-variation-settings:normal}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-collapse:collapse;border-color:inherit;text-indent:0}button,input,optgroup,select,textarea{color:inherit;font-family:inherit;font-feature-settings:inherit;font-size:100%;font-variation-settings:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{color:#9ca3af;opacity:1}input::placeholder,textarea::placeholder{color:#9ca3af;opacity:1}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{height:auto;max-width:100%}[hidden]:where(:not([hidden=until-found])){display:none}.absolute{position:absolute}.relative{position:relative}.isolate{isolation:isolate}.my-2{margin-bottom:.5rem;margin-top:.5rem}.mt-12{margin-top:3rem}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-full{height:100%}.w-full{width:100%}.max-w-\[82\%\]{max-width:82%}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.items-center{align-items:center}.gap-3{gap:.75rem}.gap-5{gap:1.25rem}.gap-y-2{row-gap:.5rem}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.75rem*var(--tw-space-y-reverse));margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(1.5rem*var(--tw-space-y-reverse));margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)))}.pb-16{padding-bottom:4rem}.pl-\[var\(--gutter\)\]{padding-left:var(--gutter)}.pr-\[calc\(var\(--gutter\)_\/_2\)\]{padding-right:calc(var(--gutter)/2)}.pt-24{padding-top:6rem}.text-\[10\.5px\]{font-size:10.5px}.text-\[24px\]{font-size:24px}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-\[1\.05\]{line-height:1.05}.tracking-\[-0\.01em\]{letter-spacing:-.01em}.text-\[\#111\]{--tw-text-opacity:1;color:rgb(17 17 17/var(--tw-text-opacity,1))}.text-\[\#333\]{--tw-text-opacity:1;color:rgb(51 51 51/var(--tw-text-opacity,1))}.text-\[\#5a5a5a\]{--tw-text-opacity:1;color:rgb(90 90 90/var(--tw-text-opacity,1))}.text-\[\#8a8a8a\]{--tw-text-opacity:1;color:rgb(138 138 138/var(--tw-text-opacity,1))}.text-black{--tw-text-opacity:1;color:rgb(0 0 0/var(--tw-text-opacity,1))}.grayscale{--tw-grayscale:grayscale(100%)}.filter,.grayscale{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}* {
+      -ms-overflow-style: none !important;
+      scrollbar-width: none !important;
+    }
+    
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+  </style></head>
+<body vid="9">
+  <main class="app relative w-full h-full" style="max-width: 420px; margin: 0 auto;" vid="10">
+    
+    <div class="hdr" vid="11">
+      <div class="flex items-center gap-3" vid="12">
+        
+        <svg width="22" height="22" viewBox="0 0 24 24" class="icon-stroke text-black" vid="13"><path d="M7 5l7 7-7 7" vid="14"></path></svg>
+        <div class="brand-mark text-black" vid="15">ATLAS α</div>
+      </div>
+      <div class="flex items-center gap-5" vid="16">
+        <button aria-label="Language" class="tap text-black" vid="17">
+          <svg width="18" height="18" viewBox="0 0 24 24" class="icon-stroke" vid="18"><circle cx="12" cy="12" r="9" vid="19"></circle><path d="M3 12h18M12 3a18 18 0 0 1 0 18M12 3a18 18 0 0 0 0 18" vid="20"></path></svg>
+        </button>
+        <button aria-label="Menu" class="tap text-black" vid="21">
+          <svg width="18" height="18" viewBox="0 0 24 24" class="icon-stroke" vid="22"><path d="M4 7h16M4 12h10M4 17h16" vid="23"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    
+    <section class="split w-full h-full" vid="24">
+      
+      <div class="panel-left pl-[var(--gutter)] pr-[calc(var(--gutter)_/_2)] pt-24 pb-16" vid="25">
+        
+        <div class="space-y-6 max-w-[82%]" vid="26">
+          <h1 class="text-[24px] leading-[1.05] tracking-[-0.01em] font-semibold" vid="27">
+            Drift North Along The Black Coast
+          </h1>
+          <div class="micro text-[10.5px] text-[#333]" vid="28">
+            <div vid="29">Gale Season · Route Index 07N</div>
+            <div class="rule my-2" vid="30"></div>
+            <div vid="31">Surface: Basalt Reaches / Tide Flats</div>
+          </div>
+        </div>
+
+        
+        <div class="mt-12 space-y-3 micro" vid="32">
+          <div class="text-[#5a5a5a]" vid="33">Waypoints</div>
+          <div class="grid grid-cols-2 gap-y-2" vid="34">
+            
+            <div vid="35"><span class="text-[#111]" vid="36">STN–43</span><div class="text-[#8a8a8a]" vid="37">Harbor Spine</div></div>
+            <div vid="38"><span class="text-[#111]" vid="39">ICE–11</span><div class="text-[#8a8a8a]" vid="40">Shelf Gate</div></div>
+            <div vid="41"><span class="text-[#111]" vid="42">RD–71</span><div class="text-[#8a8a8a]" vid="43">Ash Road</div></div>
+            <div vid="44"><span class="text-[#111]" vid="45">ØY–02</span><div class="text-[#8a8a8a]" vid="46">Black Isle</div></div>
+          </div>
+        </div>
+      </div>
+
+      
+      <div class="motif select-none" vid="47">
+        
+        <span vid="48">07</span>
+        <span vid="49">N°</span>
+      </div>
+
+      
+      <button class="cta-slab tap" vid="50">
+        <div class="sub" vid="51">Next Step</div>
+        <div class="cta flex items-center gap-3" vid="52">
+          Plan This Route
+          <svg width="16" height="16" viewBox="0 0 24 24" class="icon-stroke" vid="53"><path d="M8 5l7 7-7 7" vid="54"></path></svg>
+        </div>
+      </button>
+
+      
+      <div class="pager" vid="55">
+        <i class="active" vid="56"></i><i vid="57"></i><i vid="58"></i>
+      </div>
+    </section>
+  </main>
+
+  <script vid="59">
+    
+    
+    const photos = [
+      'https://images.unsplash.com/photo-1482192596544-9eb780fc7f66?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop',
+      'https://images.unsplash.com/photo-1483683804023-6ccdb62f86ef?q=80&w=1200&auto=format&fit=crop'
+    ];
+    const pager = document.querySelectorAll('.pager i');
+    let idx = 0;
+    function setSlide(i){
+      idx = (i+photos.length)%photos.length;
+      document.querySelector('.split').style.setProperty('--img', `url(${photos[idx]})`);
+      document.querySelector('.split').style.setProperty('background-image', `var(--img)`);
+      
+      document.querySelector('.split').style.setProperty('--img-url', photos[idx]);
+      
+      document.querySelector('.split').setAttribute('data-img', photos[idx]);
+      pager.forEach((p,pi)=>p.classList.toggle('active', pi===idx));
+    }
+    
+    const split = document.querySelector('.split');
+    const observer = new MutationObserver(()=>{
+      const url = split.getAttribute('data-img') || photos[0];
+      split.style.setProperty('--dynamic', `url(${url})`);
+      
+      let under = split.querySelector('.under');
+      if(!under){
+        under = document.createElement('div');
+        under.className = 'under';
+        under.style.cssText = 'position:absolute;inset:0 0 0 58%;background-size:cover;background-position:center 35%;filter:grayscale(100%) contrast(1.05);z-index:0;';
+        split.appendChild(under);
+      }
+      under.style.backgroundImage = `url(${url})`;
+    });
+    observer.observe(split, { attributes:true });
+
+    
+    split.setAttribute('data-img', photos[0]);
+
+    
+    document.querySelector('.cta-slab').addEventListener('click', ()=> setSlide(idx+1));
+  </script>
+
+  
+
+</body></html>

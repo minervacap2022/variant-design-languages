@@ -1,0 +1,238 @@
+<html vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    
+    <style vid="5">
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        .habit-card {
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .date-pill {
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        .date-pill.active {
+            box-shadow: 0 0 0 2px #34D399;
+        }
+        .date-pill.red {
+            background-color: #F87171;
+            color: white;
+        }
+        .date-pill.green {
+            background-color: #34D399;
+            color: white;
+        }
+    </style>
+
+  <style type="text/css">
+/*! tailwindcss v4.1.11 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-space-y-reverse:0;--tw-border-style:solid;--tw-font-weight:initial}}}@layer theme{:root,:host{--font-sans:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";--font-mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;--color-red-100:oklch(93.6% .032 17.717);--color-red-200:oklch(88.5% .062 18.334);--color-red-500:oklch(63.7% .237 25.331);--color-green-200:oklch(92.5% .084 155.995);--color-green-500:oklch(72.3% .219 149.579);--color-gray-50:oklch(98.5% .002 247.839);--color-gray-200:oklch(92.8% .006 264.531);--color-gray-300:oklch(87.2% .01 258.338);--color-gray-400:oklch(70.7% .022 261.325);--color-gray-700:oklch(37.3% .034 259.733);--color-gray-800:oklch(27.8% .033 256.848);--color-white:#fff;--spacing:.25rem;--container-md:28rem;--text-xs:.75rem;--text-xs--line-height:calc(1/.75);--text-sm:.875rem;--text-sm--line-height:calc(1.25/.875);--text-xl:1.25rem;--text-xl--line-height:calc(1.75/1.25);--text-2xl:1.5rem;--text-2xl--line-height:calc(2/1.5);--font-weight-normal:400;--font-weight-medium:500;--font-weight-bold:700;--radius-xl:.75rem;--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono)}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring{outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab,currentcolor 50%,transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}}@layer components;@layer utilities{.absolute{position:absolute}.relative{position:relative}.inset-0{inset:calc(var(--spacing)*0)}.mx-auto{margin-inline:auto}.mt-0\.5{margin-top:calc(var(--spacing)*.5)}.mr-1{margin-right:calc(var(--spacing)*1)}.mr-3{margin-right:calc(var(--spacing)*3)}.mb-4{margin-bottom:calc(var(--spacing)*4)}.ml-0\.5{margin-left:calc(var(--spacing)*.5)}.flex{display:flex}.grid{display:grid}.h-3{height:calc(var(--spacing)*3)}.h-4{height:calc(var(--spacing)*4)}.h-5{height:calc(var(--spacing)*5)}.h-6{height:calc(var(--spacing)*6)}.h-10{height:calc(var(--spacing)*10)}.h-px{height:1px}.h-screen{height:100vh}.w-3{width:calc(var(--spacing)*3)}.w-4{width:calc(var(--spacing)*4)}.w-5{width:calc(var(--spacing)*5)}.w-6{width:calc(var(--spacing)*6)}.w-full{width:100%}.max-w-md{max-width:var(--container-md)}.flex-1{flex:1}.grid-cols-7{grid-template-columns:repeat(7,minmax(0,1fr))}.flex-col{flex-direction:column}.items-center{align-items:center}.items-start{align-items:flex-start}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.gap-1{gap:calc(var(--spacing)*1)}:where(.space-y-3>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing)*3)*var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing)*3)*calc(1 - var(--tw-space-y-reverse)))}.overflow-y-auto{overflow-y:auto}.rounded{border-radius:.25rem}.rounded-full{border-radius:3.40282e38px}.rounded-xl{border-radius:var(--radius-xl)}.border{border-style:var(--tw-border-style);border-width:1px}.border-gray-200{border-color:var(--color-gray-200)}.border-gray-300{border-color:var(--color-gray-300)}.bg-gray-50{background-color:var(--color-gray-50)}.bg-gray-200{background-color:var(--color-gray-200)}.bg-green-500{background-color:var(--color-green-500)}.bg-red-100{background-color:var(--color-red-100)}.bg-white{background-color:var(--color-white)}.p-3{padding:calc(var(--spacing)*3)}.px-2{padding-inline:calc(var(--spacing)*2)}.px-3{padding-inline:calc(var(--spacing)*3)}.px-4{padding-inline:calc(var(--spacing)*4)}.px-5{padding-inline:calc(var(--spacing)*5)}.py-0\.5{padding-block:calc(var(--spacing)*.5)}.py-1{padding-block:calc(var(--spacing)*1)}.py-2{padding-block:calc(var(--spacing)*2)}.pt-1{padding-top:calc(var(--spacing)*1)}.pt-12{padding-top:calc(var(--spacing)*12)}.pb-3{padding-bottom:calc(var(--spacing)*3)}.pb-8{padding-bottom:calc(var(--spacing)*8)}.text-center{text-align:center}.text-2xl{font-size:var(--text-2xl);line-height:var(--tw-leading,var(--text-2xl--line-height))}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.text-xl{font-size:var(--text-xl);line-height:var(--tw-leading,var(--text-xl--line-height))}.text-xs{font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height))}.text-\[8px\]{font-size:8px}.font-bold{--tw-font-weight:var(--font-weight-bold);font-weight:var(--font-weight-bold)}.font-medium{--tw-font-weight:var(--font-weight-medium);font-weight:var(--font-weight-medium)}.font-normal{--tw-font-weight:var(--font-weight-normal);font-weight:var(--font-weight-normal)}.text-gray-300{color:var(--color-gray-300)}.text-gray-400{color:var(--color-gray-400)}.text-gray-700{color:var(--color-gray-700)}.text-gray-800{color:var(--color-gray-800)}.text-green-200{color:var(--color-green-200)}.text-green-500{color:var(--color-green-500)}.text-red-200{color:var(--color-red-200)}.text-red-500{color:var(--color-red-500)}.text-white{color:var(--color-white)}}@property --tw-space-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-font-weight{syntax:"*";inherits:false}
+  </style></head>
+<body class="bg-gray-50" vid="6">
+    <div class="max-w-md mx-auto h-screen flex flex-col" vid="7">
+        <!-- Header with month and settings -->
+        <div class="pt-12 px-5 pb-3 flex justify-between items-center" vid="8">
+            <h1 class="text-xl text-gray-400 font-normal" vid="9">May 2023</h1>
+            <button class="text-gray-400" vid="10">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" vid="11">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" vid="12"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" vid="13"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Days of week -->
+        <div class="grid grid-cols-7 gap-1 px-5 text-center" vid="14">
+            <div class="text-xs text-gray-400" vid="15">Mon</div>
+            <div class="text-xs text-gray-400" vid="16">Tue</div>
+            <div class="text-xs text-gray-400" vid="17">Wed</div>
+            <div class="text-xs text-gray-400" vid="18">Thu</div>
+            <div class="text-xs text-gray-400" vid="19">Fri</div>
+            <div class="text-xs text-gray-400" vid="20">Sat</div>
+            <div class="text-xs text-gray-400" vid="21">Sun</div>
+        </div>
+
+        <!-- Date pills -->
+        <div class="grid grid-cols-7 gap-1 px-5 pt-1 pb-3" vid="22">
+            <div class="date-pill red h-10 rounded-full flex flex-col items-center justify-center" vid="23">
+                <div class="text-sm font-medium" vid="24">8</div>
+                <div class="flex items-center text-[8px]" vid="25">
+                    <span class="text-red-200" vid="26">×</span>
+                    <span class="ml-0.5" vid="27">2</span>
+                </div>
+            </div>
+            <div class="date-pill red h-10 rounded-full flex flex-col items-center justify-center" vid="28">
+                <div class="text-sm font-medium" vid="29">9</div>
+                <div class="flex items-center text-[8px]" vid="30">
+                    <span class="text-red-200" vid="31">×</span>
+                    <span class="ml-0.5" vid="32">1</span>
+                </div>
+            </div>
+            <div class="date-pill green h-10 rounded-full flex flex-col items-center justify-center" vid="33">
+                <div class="text-sm font-medium" vid="34">10</div>
+                <div class="flex items-center text-[8px]" vid="35">
+                    <span class="text-green-200" vid="36">✓</span>
+                    <span class="ml-0.5" vid="37">3</span>
+                </div>
+            </div>
+            <div class="date-pill green active h-10 rounded-full flex flex-col items-center justify-center" vid="38">
+                <div class="text-sm font-medium" vid="39">11</div>
+                <div class="flex items-center text-[8px]" vid="40">
+                    <span class="text-green-200" vid="41">✓</span>
+                    <span class="ml-0.5" vid="42">4</span>
+                </div>
+            </div>
+            <div class="date-pill green h-10 rounded-full flex flex-col items-center justify-center" vid="43">
+                <div class="text-sm font-medium" vid="44">12</div>
+                <div class="flex items-center text-[8px]" vid="45">
+                    <span class="text-green-200" vid="46">✓</span>
+                    <span class="ml-0.5" vid="47">3</span>
+                </div>
+            </div>
+            <div class="date-pill bg-white h-10 rounded-full flex flex-col items-center justify-center" vid="48">
+                <div class="text-sm font-medium text-gray-700" vid="49">13</div>
+                <div class="text-[8px] text-gray-400" vid="50">0</div>
+            </div>
+            <div class="date-pill bg-white h-10 rounded-full flex flex-col items-center justify-center" vid="51">
+                <div class="text-sm font-medium text-gray-700" vid="52">14</div>
+                <div class="text-[8px] text-gray-400" vid="53">-</div>
+            </div>
+        </div>
+
+        <!-- Divider with pull indicator -->
+        <div class="relative flex justify-center py-2" vid="54">
+            <div class="absolute inset-0 flex items-center justify-center" vid="55">
+                <div class="h-px w-full bg-gray-200" vid="56"></div>
+            </div>
+            <div class="relative bg-gray-50 px-4" vid="57">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-300" viewBox="0 0 20 20" fill="currentColor" vid="58">
+                    <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" vid="59"></path>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Main content -->
+        <div class="flex-1 px-5 pb-8 overflow-y-auto" vid="60">
+            <div class="flex justify-between items-center mb-4" vid="61">
+                <h2 class="text-2xl font-bold text-gray-800" vid="62">Nutrition Today</h2>
+                <button class="flex items-center bg-white border border-gray-200 rounded-full px-3 py-1 text-sm text-red-500" vid="63">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" viewBox="0 0 20 20" fill="currentColor" vid="64">
+                        <path d="M10 12a2 2 0 100-4 2 2 0 000 4z" vid="65"></path>
+                        <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd" vid="66"></path>
+                    </svg>
+                    New meal
+                </button>
+            </div>
+
+            <!-- Nutrition items -->
+            <div class="space-y-3" vid="67">
+                <div class="habit-card bg-white rounded-xl p-3" vid="68">
+                    <div class="flex items-start" vid="69">
+                        <div class="h-5 w-5 mt-0.5 mr-3 bg-green-500 rounded flex items-center justify-center text-white" vid="70">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" vid="71">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" vid="72"></path>
+                            </svg>
+                        </div>
+                        <div class="flex-1" vid="73">
+                            <div class="flex justify-between" vid="74">
+                                <span class="font-medium text-gray-800" vid="75">Breakfast</span>
+                                <span class="text-sm text-gray-400" vid="76">320 cal</span>
+                            </div>
+                            <div class="text-sm text-gray-400 mt-0.5" vid="77">
+                                <span class="text-green-500" vid="78">✓</span> 5 days in a row. Great balance!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="habit-card bg-white rounded-xl p-3" vid="79">
+                    <div class="flex items-start" vid="80">
+                        <div class="h-5 w-5 mt-0.5 mr-3 border border-gray-300 rounded" vid="81"></div>
+                        <div class="flex-1" vid="82">
+                            <div class="flex justify-between" vid="83">
+                                <span class="font-medium text-gray-800" vid="84">Lunch</span>
+                                <span class="rounded-full bg-red-100 text-red-500 text-xs px-2 py-0.5" vid="85">Advice</span>
+                            </div>
+                            <div class="text-sm text-gray-400 mt-0.5" vid="86">
+                                <span class="text-red-500" vid="87">×</span> 2 days over calorie goal. Tap for advice!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="habit-card bg-white rounded-xl p-3" vid="88">
+                    <div class="flex items-start" vid="89">
+                        <div class="h-5 w-5 mt-0.5 mr-3 border border-gray-300 rounded" vid="90"></div>
+                        <div class="flex-1" vid="91">
+                            <div class="flex justify-between" vid="92">
+                                <span class="font-medium text-gray-800" vid="93">Protein intake</span>
+                                <span class="text-gray-400 text-sm" vid="94">45/80g</span>
+                            </div>
+                            <div class="text-sm text-gray-400 mt-0.5" vid="95">
+                                <span class="text-green-500" vid="96">✓</span> 3 in a row. Keep it up!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="habit-card bg-white rounded-xl p-3" vid="97">
+                    <div class="flex items-start" vid="98">
+                        <div class="h-5 w-5 mt-0.5 mr-3 border border-gray-300 rounded" vid="99"></div>
+                        <div class="flex-1" vid="100">
+                            <div class="flex justify-between items-center" vid="101">
+                                <span class="font-medium text-gray-800" vid="102">Meal planning</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor" vid="103">
+                                    <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" vid="104"></path>
+                                </svg>
+                            </div>
+                            <div class="text-sm text-gray-400 mt-0.5 flex items-center" vid="105">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 mr-1" viewBox="0 0 20 20" fill="currentColor" vid="106">
+                                    <path d="M5 3a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2V5a2 2 0 00-2-2H5zM5 11a2 2 0 00-2 2v2a2 2 0 002 2h2a2 2 0 002-2v-2a2 2 0 00-2-2H5zM11 5a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V5zM11 13a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" vid="107"></path>
+                                </svg>
+                                3 meals in this routine
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="habit-card bg-white rounded-xl p-3" vid="108">
+                    <div class="flex items-start" vid="109">
+                        <div class="h-5 w-5 mt-0.5 mr-3 border border-gray-300 rounded flex items-center justify-center text-green-500" vid="110">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" vid="111">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" vid="112"></path>
+                            </svg>
+                        </div>
+                        <div class="flex-1" vid="113">
+                            <div class="flex justify-between" vid="114">
+                                <span class="font-medium text-gray-800" vid="115">Water intake</span>
+                            </div>
+                            <div class="text-sm text-gray-400 mt-0.5" vid="116">
+                                <span class="text-green-500" vid="117">✓</span> 12 days in a row. Excellent!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="habit-card bg-white rounded-xl p-3" vid="118">
+                    <div class="flex items-start" vid="119">
+                        <div class="h-5 w-5 mt-0.5 mr-3 border border-gray-300 rounded flex items-center justify-center text-gray-300" vid="120">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" vid="121">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" vid="122"></path>
+                            </svg>
+                        </div>
+                        <div class="flex-1" vid="123">
+                            <div class="flex justify-between" vid="124">
+                                <span class="font-medium text-gray-400" vid="125">Vitamins</span>
+                            </div>
+                            <div class="text-sm text-gray-400 mt-0.5" vid="126">
+                                <span vid="127">✓</span> 2 this week. 1 to go!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body></html>

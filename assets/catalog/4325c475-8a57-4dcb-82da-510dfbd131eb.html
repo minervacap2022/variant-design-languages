@@ -1,0 +1,306 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Lighttwist Annotation Cards</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        :root {
+            
+            --app-bg: #050210;
+            --card-bg: #0E081F;
+            --card-border: #1F1635;
+            
+            
+            --text-primary: #FFFFFF;
+            --text-secondary: #A39BB5;
+            --text-tertiary: #6B6280;
+
+            
+            
+            --grad-feature: linear-gradient(90deg, #7C3AED 0%, #3B82F6 50%, #67E8F9 100%);
+            --glow-feature: rgba(59, 130, 246, 0.25);
+
+            
+            --grad-bug: linear-gradient(90deg, #9F1239 0%, #E11D48 50%, #FBA1B7 100%);
+            --glow-bug: rgba(225, 29, 72, 0.25);
+
+            
+            --grad-note: linear-gradient(90deg, #0F766E 0%, #14B8A6 50%, #99F6E4 100%);
+            --glow-note: rgba(20, 184, 166, 0.25);
+
+            
+            --radius-outer: 16px;
+            --radius-inner: 8px;
+            --spacing-unit: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--app-bg);
+            color: var(--text-primary);
+            font-family: 'Outfit', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        
+        .annotation-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-outer);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            cursor: pointer;
+        }
+
+        .annotation-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255,255,255,0.1);
+        }
+
+        
+        .card-header-accent {
+            height: 6px;
+            width: 100%;
+            position: relative;
+        }
+        
+        
+        .card-header-accent::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 40px;
+            background: inherit;
+            filter: blur(24px);
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        
+        .type-feature .card-header-accent { background: var(--grad-feature); }
+        .type-feature:hover { box-shadow: 0 12px 32px -8px var(--glow-feature); }
+
+        .type-bug .card-header-accent { background: var(--grad-bug); }
+        .type-bug:hover { box-shadow: 0 12px 32px -8px var(--glow-bug); }
+
+        .type-note .card-header-accent { background: var(--grad-note); }
+        .type-note:hover { box-shadow: 0 12px 32px -8px var(--glow-note); }
+
+        
+        .card-body {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex-grow: 1;
+        }
+
+        
+        .meta-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+
+        .type-badge {
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 4px 8px;
+            border-radius: 4px;
+            background: rgba(255,255,255,0.05);
+            color: var(--text-secondary);
+        }
+
+        
+        .card-title {
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 1.3;
+            color: var(--text-primary);
+        }
+
+        .card-text {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            margin-top: auto;
+        }
+
+        .author-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #333, #555);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 600;
+            color: white;
+            position: relative;
+        }
+        
+        
+        .type-feature .avatar { background: var(--grad-feature); }
+        .type-bug .avatar { background: var(--grad-bug); }
+        .type-note .avatar { background: var(--grad-note); }
+
+        .author-name {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .post-date {
+            font-size: 12px;
+            color: var(--text-tertiary);
+        }
+
+        
+        .menu-dots {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-tertiary);
+            border-radius: 4px;
+            transition: color 0.2s, background 0.2s;
+        }
+
+        .menu-dots:hover {
+            background: rgba(255,255,255,0.1);
+            color: var(--text-primary);
+        }
+
+        
+        .annotation-card:focus-visible {
+            outline: 2px solid #3B82F6;
+            outline-offset: 2px;
+        }
+
+    </style>
+</head>
+<body vid="9">
+
+    <div class="showcase-grid" vid="10">
+
+        
+        <article class="annotation-card type-feature" tabindex="0" vid="11">
+            <div class="card-header-accent" vid="12"></div>
+            <div class="card-body" vid="13">
+                <div class="meta-header" vid="14">
+                    <span class="type-badge" vid="15">Feature</span>
+                    <div class="menu-dots" vid="16">•••</div>
+                </div>
+                <h3 class="card-title" vid="17">Gradient interpolation</h3>
+                <p class="card-text" vid="18">
+                    Implemented the new non-linear color mixing engine. This allows for smoother transitions between hues in the LCH color space, preventing muddy gray zones in middle values.
+                </p>
+                <div class="card-footer" vid="19">
+                    <div class="author-info" vid="20">
+                        <div class="avatar" vid="21">EP</div>
+                        <span class="author-name" vid="22">Elena P.</span>
+                    </div>
+                    <span class="post-date" vid="23">Oct 12, 2023</span>
+                </div>
+            </div>
+        </article>
+
+        
+        <article class="annotation-card type-bug" tabindex="0" vid="24">
+            <div class="card-header-accent" vid="25"></div>
+            <div class="card-body" vid="26">
+                <div class="meta-header" vid="27">
+                    <span class="type-badge" vid="28">Bug</span>
+                    <div class="menu-dots" vid="29">•••</div>
+                </div>
+                <h3 class="card-title" vid="30">Mobile viewport overflow</h3>
+                <p class="card-text" vid="31">
+                    The navigation drawer causes horizontal scroll on iOS devices when the keyboard is active. Needs immediate fix before the sprint release on Friday.
+                </p>
+                <div class="card-footer" vid="32">
+                    <div class="author-info" vid="33">
+                        <div class="avatar" vid="34">MK</div>
+                        <span class="author-name" vid="35">Marcus K.</span>
+                    </div>
+                    <span class="post-date" vid="36">Oct 11, 2023</span>
+                </div>
+            </div>
+        </article>
+
+        
+        <article class="annotation-card type-note" tabindex="0" vid="37">
+            <div class="card-header-accent" vid="38"></div>
+            <div class="card-body" vid="39">
+                <div class="meta-header" vid="40">
+                    <span class="type-badge" vid="41">Note</span>
+                    <div class="menu-dots" vid="42">•••</div>
+                </div>
+                <h3 class="card-title" vid="43">Design system sync</h3>
+                <p class="card-text" vid="44">
+                    Remember to update the Figma tokens for the tertiary shadows. The engineering team needs the new values by Tuesday morning for the component library update.
+                </p>
+                <div class="card-footer" vid="45">
+                    <div class="author-info" vid="46">
+                        <div class="avatar" vid="47">JL</div>
+                        <span class="author-name" vid="48">Jamie L.</span>
+                    </div>
+                    <span class="post-date" vid="49">Oct 09, 2023</span>
+                </div>
+            </div>
+        </article>
+
+    </div>
+
+
+</body></html>

@@ -1,0 +1,565 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Chronos | Temporal Post</title>
+    
+    
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&amp;family=Inter:wght@400;500;600&amp;family=Nothing+You+Could+Do&amp;display=swap" rel="stylesheet" vid="7">
+
+    <style vid="8">
+        :root {
+            --bg: #FFFFFF;
+            --text-main: #0A0A0A;
+            --text-muted: #757575;
+            --paper-base: #F4F2EC;
+            --paper-dark: #E6E2D6;
+            --seal-red: #8B1E1E;
+            --ink-blue: #1C2E4A;
+            
+            --font-display: 'Cormorant Garamond', serif;
+            --font-ui: 'Inter', sans-serif;
+            --font-script: 'Nothing You Could Do', cursive;
+            
+            --space-xs: 0.25rem;
+            --space-sm: 0.5rem;
+            --space-md: 1rem;
+            --space-lg: 2rem;
+            --space-xl: 4rem;
+            --space-xxl: 8rem;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: var(--font-ui);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            line-height: 1.4;
+            overflow-x: hidden;
+            padding: var(--space-md);
+        }
+
+        
+        sup {
+            font-size: 0.55em;
+            vertical-align: super;
+            margin-left: 0.1em;
+            font-weight: 500;
+        }
+
+        .text-ui {
+            font-family: var(--font-ui);
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 500;
+        }
+
+        .text-ui-muted {
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .text-display {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 8vw, 3.5rem);
+            line-height: 1.1;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+        }
+
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: var(--space-xl);
+            border-bottom: 1px solid transparent; 
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--space-lg);
+        }
+
+        .nav-item {
+            cursor: pointer;
+        }
+        
+        .nav-item.active {
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            text-decoration-thickness: 1px;
+        }
+
+        
+        .filter-section {
+            text-align: center;
+            padding: var(--space-lg) 0 var(--space-xxl) 0;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .filter-list {
+            display: inline;
+        }
+
+        .filter-item {
+            display: inline;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .filter-item:hover {
+            opacity: 0.5;
+        }
+
+        .filter-item.active {
+            font-style: italic;
+        }
+
+        .separator {
+            margin: 0 0.2em;
+            font-weight: 300;
+        }
+
+        
+        .collection-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--space-xl);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            .collection-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: var(--space-xxl) var(--space-xl);
+            }
+        }
+
+        
+        .artifact-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-sm);
+        }
+
+        .artifact-canvas {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            background: linear-gradient(135deg, var(--paper-base) 0%, var(--paper-dark) 100%);
+            box-shadow: 
+                0 4px 20px rgba(0,0,0,0.06),
+                inset 0 0 60px rgba(139, 69, 19, 0.05); 
+            overflow: hidden;
+            padding: var(--space-md);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        
+        .artifact-canvas::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+            pointer-events: none;
+        }
+
+        .card-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stamp-area {
+            display: flex;
+            gap: 4px;
+        }
+
+        .stamp {
+            width: 48px;
+            height: 56px;
+            background-color: #ddd;
+            border: 2px solid var(--paper-base); 
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            position: relative;
+            padding: 2px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        
+        .stamp::before {
+            content: '';
+            position: absolute;
+            top: -4px; left: -4px; right: -4px; bottom: -4px;
+            background-image: radial-gradient(circle, transparent 2px, var(--paper-base) 2.5px);
+            background-size: 8px 8px;
+            background-position: -2px -2px;
+            z-index: -1;
+        }
+
+        .postmark {
+            position: absolute;
+            right: 20px;
+            top: 10px;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 2px solid rgba(28, 46, 74, 0.4); 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform: rotate(-15deg);
+            mix-blend-mode: multiply;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .postmark::before {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 1px solid rgba(28, 46, 74, 0.3);
+        }
+
+        .postmark-text {
+            font-family: var(--font-ui);
+            font-size: 0.45rem;
+            color: rgba(28, 46, 74, 0.6);
+            text-transform: uppercase;
+            text-align: center;
+            line-height: 1.2;
+            transform: rotate(10deg);
+        }
+
+        .handwriting {
+            font-family: var(--font-script);
+            font-size: 1.2rem;
+            color: var(--text-main);
+            opacity: 0.85;
+            line-height: 1.5;
+            max-width: 60%;
+            transform: rotate(-2deg);
+            margin-top: auto;
+            margin-bottom: var(--space-md);
+            padding-left: var(--space-md);
+        }
+
+        .delivery-address {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            padding-bottom: 2px;
+            align-self: flex-end;
+            margin-bottom: var(--space-sm);
+            margin-right: var(--space-lg);
+        }
+
+        
+        .wax-seal-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .wax-seal {
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle at 30% 30%, #a52a2a, var(--seal-red) 60%, #4a0000);
+            border-radius: 50% 45% 55% 48% / 55% 45% 50% 48%; 
+            box-shadow: 
+                inset 0 0 10px rgba(0,0,0,0.5),
+                0 4px 10px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .wax-seal::after {
+            
+            content: 'C';
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: rgba(255,255,255,0.4);
+            text-shadow: 0 1px 1px rgba(0,0,0,0.5), inset 0 1px 1px rgba(255,255,255,0.2);
+            font-weight: 600;
+        }
+
+        .artifact-wrapper.locked .wax-seal {
+            animation: pulse 3s infinite alternate ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 4px 10px rgba(0,0,0,0.3), 0 0 0 0 rgba(139, 30, 30, 0.4); }
+            100% { transform: scale(1.05); box-shadow: 0 6px 15px rgba(0,0,0,0.4), 0 0 0 15px rgba(139, 30, 30, 0); }
+        }
+
+        .seal-date {
+            background-color: var(--text-main);
+            color: var(--bg);
+            padding: 2px 6px;
+            border-radius: 2px;
+        }
+
+        
+        .artifact-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding-top: var(--space-xs);
+        }
+
+        .meta-left, .meta-right {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .meta-right {
+            text-align: right;
+        }
+
+        .meta-title {
+            color: var(--text-main);
+        }
+
+        
+        .card-1 .stamp { background-image: url('https://images.pexels.com/photos/15720743/pexels-photo-15720743.jpeg?auto=compress&cs=tinysrgb&w=100&h=120&fit=crop'); }
+        .card-2 .stamp { background-image: url('https://images.pexels.com/photos/3889855/pexels-photo-3889855.jpeg?auto=compress&cs=tinysrgb&w=100&h=120&fit=crop'); filter: grayscale(100%) contrast(1.2); }
+        .card-3 .stamp { background-image: url('https://images.pexels.com/photos/16843405/pexels-photo-16843405.jpeg?auto=compress&cs=tinysrgb&w=100&h=120&fit=crop'); }
+        .card-4 .stamp { background-image: url('https://images.pexels.com/photos/8359740/pexels-photo-8359740.jpeg?auto=compress&cs=tinysrgb&w=100&h=120&fit=crop'); sepia: 100%; }
+
+        
+        .fab-compose {
+            position: fixed;
+            bottom: var(--space-lg);
+            right: var(--space-lg);
+            width: 48px;
+            height: 48px;
+            background-color: var(--text-main);
+            color: var(--bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+            z-index: 100;
+        }
+
+        .fab-compose:hover {
+            transform: scale(1.05);
+        }
+
+        .fab-compose svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.5;
+            stroke-linecap: square;
+        }
+        
+        
+        .locked .card-top-row, 
+        .locked .handwriting, 
+        .locked .delivery-address {
+            filter: blur(4px);
+            opacity: 0.5;
+        }
+
+    </style>
+</head>
+<body vid="9">
+
+    <header vid="10">
+        <div class="text-ui" vid="11">Chronos Post<sup vid="12">v.2</sup></div>
+        <div class="nav-links text-ui" vid="13">
+            <span class="nav-item" vid="14">Philately<sup vid="15">42</sup></span>
+            <span class="nav-item text-ui-muted" vid="16">Drafts<sup vid="17">3</sup></span>
+        </div>
+    </header>
+
+    <section class="filter-section" vid="18">
+        <div class="text-display filter-list" vid="19">
+            <span class="filter-item" vid="20">Past Selves</span>
+            <span class="separator" vid="21">/</span>
+            <span class="filter-item" vid="22">Future Echoes</span>
+            <span class="separator" vid="23">/</span>
+            <span class="filter-item active" vid="24">The Archive</span>
+            <span class="separator" vid="25">/</span>
+            <span class="filter-item" vid="26">Anomalies</span>
+            <br vid="27">
+            <span class="filter-item text-ui-muted" style="font-size: 0.4em; display: inline-block; margin-top: 1rem;" vid="28">Chronological Sort / By Destination</span>
+        </div>
+    </section>
+
+    <main class="collection-grid" vid="29">
+        
+        
+        <article class="artifact-wrapper card-1" vid="30">
+            <div class="artifact-canvas" vid="31">
+                <div class="card-top-row" vid="32">
+                    <div vid="33"></div>
+                    <div class="stamp-area" vid="34">
+                        <div class="stamp" vid="35"></div>
+                    </div>
+                </div>
+                
+                <div class="postmark" style="right: 30px; top: 20px;" vid="36">
+                    <div class="postmark-text" vid="37">DISPATCH<br vid="38">1998</div>
+                </div>
+
+                <div class="handwriting" vid="39">
+                    Don't worry so much about the math exam. It won't matter in ten years.
+                </div>
+                <div class="delivery-address" vid="40">To: 16-Year-Old Me</div>
+            </div>
+            
+            <div class="artifact-meta" vid="41">
+                <div class="meta-left" vid="42">
+                    <span class="text-ui meta-title" vid="43">REF_092</span>
+                    <span class="text-ui text-ui-muted" vid="44">Los Angeles, CA</span>
+                </div>
+                <div class="meta-right" vid="45">
+                    <span class="text-ui meta-title" vid="46">Delivered</span>
+                    <span class="text-ui text-ui-muted" vid="47">Oct 12, 1998</span>
+                </div>
+            </div>
+        </article>
+
+        
+        <article class="artifact-wrapper card-2 locked" vid="48">
+            <div class="artifact-canvas" vid="49">
+                
+                <div class="wax-seal-container" vid="50">
+                    <div class="wax-seal" vid="51"></div>
+                    <span class="text-ui seal-date" vid="52">OPENS: 2045</span>
+                </div>
+
+                <div class="card-top-row" vid="53">
+                    <div vid="54"></div>
+                    <div class="stamp-area" vid="55">
+                        <div class="stamp" vid="56"></div>
+                        <div class="stamp" style="background-image: url('https://images.pexels.com/photos/1000633/pexels-photo-1000633.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=100&amp;h=120&amp;fit=crop');" vid="57"></div>
+                    </div>
+                </div>
+                
+                <div class="postmark" style="left: 40px; top: 10px; transform: rotate(25deg);" vid="58">
+                    <div class="postmark-text" vid="59">FUTURE<br vid="60">TRANSIT</div>
+                </div>
+
+                <div class="handwriting" vid="61">
+                    I hope you finally built that cabin by the lake. And I hope...
+                </div>
+                <div class="delivery-address" vid="62">To: Me, at 60</div>
+            </div>
+            
+            <div class="artifact-meta" vid="63">
+                <div class="meta-left" vid="64">
+                    <span class="text-ui meta-title" vid="65">REF_104</span>
+                    <span class="text-ui text-ui-muted" vid="66">Unknown Origin</span>
+                </div>
+                <div class="meta-right" vid="67">
+                    <span class="text-ui meta-title" vid="68">In Transit</span>
+                    <span class="text-ui text-ui-muted" vid="69">Arrival: 2045</span>
+                </div>
+            </div>
+        </article>
+
+        
+        <article class="artifact-wrapper card-3" vid="70">
+            <div class="artifact-canvas" vid="71">
+                <div class="card-top-row" vid="72">
+                    <div class="postmark" style="left: 10px; top: 10px; position: relative; border-color: rgba(165, 42, 42, 0.4);" vid="73">
+                        <div class="postmark-text" style="color: rgba(165, 42, 42, 0.6);" vid="74">URGENT<br vid="75">TEMPORAL</div>
+                    </div>
+                    <div class="stamp-area" vid="76">
+                        <div class="stamp" vid="77"></div>
+                    </div>
+                </div>
+
+                <div class="handwriting" style="font-size: 1.4rem; transform: rotate(1deg); max-width: 80%;" vid="78">
+                    Buy the domain name. Trust me.
+                </div>
+                <div class="delivery-address" style="font-family: var(--font-script); font-size: 1.5rem; text-transform: lowercase; border: none;" vid="79">to myself</div>
+            </div>
+            
+            <div class="artifact-meta" vid="80">
+                <div class="meta-left" vid="81">
+                    <span class="text-ui meta-title" vid="82">REF_011</span>
+                    <span class="text-ui text-ui-muted" vid="83">From: 2012</span>
+                </div>
+                <div class="meta-right" vid="84">
+                    <span class="text-ui meta-title" vid="85">Archived</span>
+                    <span class="text-ui text-ui-muted" vid="86">Read</span>
+                </div>
+            </div>
+        </article>
+
+        
+        <article class="artifact-wrapper card-4" vid="87">
+            <div class="artifact-canvas" style="background: var(--paper-base); box-shadow: inset 0 0 20px rgba(0,0,0,0.02);" vid="88">
+                <div class="card-top-row" vid="89">
+                    <div vid="90"></div>
+                    <div class="stamp-area" style="opacity: 0.3;" vid="91">
+                        <div class="stamp" style="border-style: dashed;" vid="92"></div>
+                    </div>
+                </div>
+                
+                <div class="handwriting" style="opacity: 0.4;" vid="93">
+                    Dear Mom, I know it's too late now, but...
+                </div>
+            </div>
+            
+            <div class="artifact-meta" vid="94">
+                <div class="meta-left" vid="95">
+                    <span class="text-ui meta-title" vid="96">DRAFT_04</span>
+                    <span class="text-ui text-ui-muted" vid="97">Unsent</span>
+                </div>
+                <div class="meta-right" vid="98">
+                    <span class="text-ui meta-title" vid="99">Pending Postage</span>
+                    <span class="text-ui text-ui-muted" vid="100">Edited Today</span>
+                </div>
+            </div>
+        </article>
+
+    </main>
+
+    
+    <div class="fab-compose" vid="101">
+        <svg viewBox="0 0 24 24" vid="102">
+            <path d="M12 4v16M4 12h16" vid="103"></path>
+        </svg>
+    </div>
+
+
+</body></html>

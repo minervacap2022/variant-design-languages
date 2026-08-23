@@ -1,0 +1,432 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Paradox of Identity</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        :root {
+            --color-primary: #475569; 
+            --color-surface: #F8FAFC;
+            --color-ink: #1E293B;
+            --color-ink-secondary: #475569;
+            --border-radius-lg: 24px;
+            --border-radius-md: 16px;
+            --spacing-unit: 1rem;
+            --font-display: 'Antonio', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --font-tech: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--color-primary);
+            color: var(--color-ink);
+            font-family: var(--font-body);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden; 
+            position: relative;
+        }
+
+        
+        .hero-zone {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 68%;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            z-index: 1;
+        }
+
+        
+        .vertical-display {
+            position: absolute;
+            left: 0.5rem;
+            top: 0rem;
+            height: 100%;
+            font-family: var(--font-display);
+            font-size: 18vh;
+            line-height: 0.8;
+            color: #334155;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            transform: scaleY(1.2); 
+            transform-origin: top left;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        
+        .image-card {
+            position: relative;
+            width: 75%;
+            height: 65%;
+            background-color: #1e293b;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            margin-top: 1rem;
+            margin-left: auto;
+            z-index: 10;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.1);
+        }
+
+        
+        .data-row {
+            margin-top: auto;
+            margin-bottom: 2rem;
+            font-family: var(--font-tech);
+            color: #F8FAFC;
+            width: 75%;
+            margin-left: auto;
+            text-align: right;
+            z-index: 10;
+        }
+
+        .big-number {
+            font-size: 3.5rem;
+            font-weight: 500;
+            letter-spacing: -2px;
+            line-height: 1;
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #F8FAFC;
+        }
+
+        .meta-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            opacity: 0.8;
+            display: block;
+            max-width: 200px;
+            line-height: 1.4;
+            color: #F8FAFC;
+        }
+
+        .divider-line {
+            width: 100%;
+            height: 2px;
+            background: #F8FAFC;
+            margin-top: 1rem;
+            opacity: 0.2;
+        }
+
+        .subtitle-right {
+            position: absolute;
+            bottom: 4rem;
+            left: 2rem;
+            text-align: left;
+            font-family: var(--font-tech);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: #F8FAFC;
+            opacity: 0.7;
+            z-index: 10;
+        }
+
+        
+        .content-sheet {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 35%; 
+            background: var(--color-surface);
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+            padding: 2rem 1.5rem 1.5rem 1.5rem;
+            z-index: 20;
+            transition: height 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow-y: auto;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.1);
+        }
+
+        
+        .drag-handle {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 4px;
+            background: #CBD5E1;
+            border-radius: 2px;
+        }
+
+        
+        .text-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-bottom: auto;
+        }
+
+        .text-block h3 {
+            font-family: var(--font-tech);
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            color: #64748B;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        .text-block p {
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: var(--color-ink);
+            font-weight: 500;
+            text-align: left;
+        }
+
+        
+        .sheet-footer {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+            border-top: 1px solid #E2E8F0;
+            padding-top: 1rem;
+        }
+
+        .footer-credits {
+            font-family: var(--font-tech);
+            font-size: 0.55rem;
+            text-transform: uppercase;
+            line-height: 1.4;
+            font-weight: 500;
+            color: var(--color-ink);
+        }
+
+        .footer-credits span {
+            display: block;
+            color: #94A3B8;
+            margin-bottom: 2px;
+        }
+
+        .barcode-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--color-ink);
+        }
+
+        .icon-btn {
+            width: 32px;
+            height: 32px;
+            border: 1px solid var(--color-ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            color: var(--color-ink);
+        }
+        
+        .icon-arrow {
+            width: 14px;
+            height: 14px;
+        }
+
+        .barcode {
+            height: 30px;
+            display: flex;
+            gap: 2px;
+        }
+        
+        .bar {
+            background: var(--color-ink);
+            width: 2px;
+        }
+        .bar:nth-child(2n) { width: 1px; }
+        .bar:nth-child(3n) { width: 3px; }
+        .bar:nth-child(4n) { width: 1px; background: transparent; }
+        .bar:nth-child(5n) { width: 4px; }
+
+        
+        .number-tag {
+            position: absolute;
+            top: 2rem;
+            right: 1.5rem;
+            font-family: var(--font-tech);
+            font-weight: 700;
+            font-size: 1rem;
+            color: #F8FAFC;
+        }
+
+    </style>
+</head>
+<body vid="9">
+
+    <div class="hero-zone" vid="10">
+        
+        <div class="vertical-display" vid="11">Theseus</div>
+
+        
+        <div class="image-card" vid="12">
+            
+            <img src="https://images.unsplash.com/photo-1625509976131-86d1ba268e09?q=80&amp;w=1287&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.1.0&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Ship" vid="13">
+        </div>
+
+        
+        <div class="data-row" vid="14">
+            <span class="big-number" vid="15">01 . 01</span>
+            <span class="meta-label" vid="16" style="margin-left: auto; text-align: right; display: block;">Metaphysics of Identity<br vid="17">Persistence over time</span>
+            <div class="divider-line" vid="18"></div>
+        </div>
+
+        <div class="subtitle-right" vid="19">
+            Paradox<br vid="20">Of Replacement
+        </div>
+    </div>
+
+    
+    <div class="content-sheet" id="bottomSheet" vid="21">
+        <div class="drag-handle" vid="22"></div>
+        
+        
+
+        <div class="text-grid" vid="23">
+            <div class="text-block" vid="24">
+                <h3 vid="25">The Thought Experiment</h3>
+                <p vid="26">
+                    The Ship of Theseus is a thought experiment that raises the question of whether an object that has had all of its components replaced remains fundamentally the same object. 
+                    <br vid="27"><br vid="28">
+                    If every plank is changed, is it still the ship?
+                </p>
+            </div>
+            <div class="text-block" vid="29">
+                <h3 vid="30">Identity Theory</h3>
+                <p vid="31">
+                    Aristotle distinguished between two kinds of "sameness": numerical identity and qualitative identity. 
+                    <br vid="32"><br vid="33">
+                    Modern philosophers often analyze this via "four-dimensionalism"—suggesting objects are space-time worms rather than static 3D entities.
+                </p>
+            </div>
+        </div>
+
+        <div class="sheet-footer" vid="34">
+            <div class="footer-credits" vid="35">
+                <span vid="36">Subject</span>
+                Ontology
+                <br vid="37"><br vid="38">
+                <span vid="39">Curated By</span>
+                System 09
+            </div>
+
+            <div class="barcode-group" vid="40">
+                <div class="icon-btn" vid="41">
+                    <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" vid="42">
+                        <line x1="7" y1="17" x2="17" y2="7" vid="43"></line>
+                        <polyline points="7 7 17 7 17 17" vid="44"></polyline>
+                    </svg>
+                </div>
+                
+                
+                <div class="barcode" vid="45">
+                    <div class="bar" vid="46"></div><div class="bar" vid="47"></div><div class="bar" vid="48"></div>
+                    <div class="bar" vid="49"></div><div class="bar" vid="50"></div><div class="bar" vid="51"></div>
+                    <div class="bar" vid="52"></div><div class="bar" vid="53"></div><div class="bar" vid="54"></div>
+                    <div class="bar" vid="55"></div><div class="bar" vid="56"></div><div class="bar" vid="57"></div>
+                    <div class="bar" vid="58"></div><div class="bar" vid="59"></div><div class="bar" vid="60"></div>
+                    <div class="bar" vid="61"></div><div class="bar" vid="62"></div><div class="bar" vid="63"></div>
+                </div>
+                
+                <div style="font-family: var(--font-display); font-size: 0.8rem; line-height:0.8;" vid="64">
+                    MAY<br vid="65">THU
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script vid="66">
+        
+        const sheet = document.getElementById('bottomSheet');
+        let startY = 0;
+        let currentY = 0;
+        let isDragging = false;
+        
+        
+        let isExpanded = false;
+
+        sheet.addEventListener('touchstart', (e) => {
+            startY = e.touches[0].clientY;
+            isDragging = true;
+        });
+
+        sheet.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            currentY = e.touches[0].clientY;
+            const delta = startY - currentY;
+            
+            
+        });
+
+        sheet.addEventListener('touchend', (e) => {
+            isDragging = false;
+            const endY = e.changedTouches[0].clientY;
+            const distance = startY - endY;
+
+            
+            if (Math.abs(distance) > 50) {
+                if (distance > 0) {
+                    
+                    sheet.style.height = '65%';
+                    isExpanded = true;
+                } else {
+                    
+                    sheet.style.height = '35%';
+                    isExpanded = false;
+                }
+            }
+        });
+
+        
+        sheet.addEventListener('click', () => {
+            if(!isExpanded) {
+                sheet.style.height = '65%';
+                isExpanded = true;
+            } else {
+                sheet.style.height = '35%';
+                isExpanded = false;
+            }
+        });
+
+        
+        const card = document.querySelector('.image-card');
+        document.addEventListener('mousemove', (e) => {
+            const x = (window.innerWidth / 2 - e.pageX) / 25;
+            const y = (window.innerHeight / 2 - e.pageY) / 25;
+            card.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+            card.style.transition = 'transform 0.1s ease';
+        });
+
+        
+        document.addEventListener('mouseleave', () => {
+            card.style.transform = `rotateY(0deg) rotateX(0deg)`;
+            card.style.transition = 'transform 0.5s ease';
+        });
+    </script>
+
+</body></html>

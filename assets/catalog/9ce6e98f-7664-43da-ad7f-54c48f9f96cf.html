@@ -1,0 +1,569 @@
+<html lang="en" vid="0"><head vid="1">
+<meta charset="UTF-8" vid="2">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" vid="3">
+<title vid="4">N O V A | A V O N - The Crescent Bow Collection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&amp;family=Montserrat:wght@300;400&amp;family=Pinyon+Script&amp;display=swap" rel="stylesheet" vid="7">
+<style vid="8">
+    :root {
+        --bg-main: #FAF6F5;
+        --bg-tag-pink: #F4E8EA;
+        --bg-tag-cream: #EFEBEA;
+        --text-dark: #6B5358;
+        --text-mid: #9A7F85;
+        --text-light: #C8B0B5;
+        --accent-line: rgba(200, 176, 181, 0.4);
+        --accent-gold: #D4C3A3;
+        
+        --font-serif: 'Cormorant Garamond', serif;
+        --font-sans: 'Montserrat', sans-serif;
+        --font-script: 'Pinyon Script', cursive;
+        
+        --shadow-paper: 2px 12px 24px rgba(107, 83, 88, 0.06);
+        --shadow-paper-hover: 4px 16px 32px rgba(107, 83, 88, 0.1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        background-color: var(--bg-main);
+        color: var(--text-dark);
+        font-family: var(--font-serif);
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+    }
+
+    
+    h1, h2, h3 { font-weight: 400; line-height: 1.1; }
+    .meta-text {
+        font-family: var(--font-sans);
+        font-size: 0.55rem;
+        text-transform: uppercase;
+        letter-spacing: 0.25em;
+        color: var(--text-mid);
+    }
+    .script-text {
+        font-family: var(--font-script);
+        font-size: 1.8rem;
+        color: var(--text-mid);
+        line-height: 1;
+    }
+    .italic-serif { font-style: italic; }
+
+    
+    .divider-line {
+        height: 1px;
+        width: 40px;
+        background-color: var(--accent-line);
+        margin: 1.5rem auto;
+    }
+
+    
+    header {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        padding: 1.5rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 100;
+        background: linear-gradient(to bottom, rgba(250, 246, 245, 0.9) 0%, rgba(250, 246, 245, 0) 100%);
+        backdrop-filter: blur(4px);
+    }
+    .menu-btn, .cart-btn {
+        font-family: var(--font-sans);
+        font-size: 0.6rem;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        color: var(--text-dark);
+        background: none;
+        border: none;
+    }
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 1rem;
+        letter-spacing: 0.15em;
+        font-weight: 300;
+    }
+    .logo .center-line {
+        height: 12px;
+        width: 1px;
+        background-color: var(--text-light);
+    }
+
+    
+    .hero {
+        height: 100svh;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 2rem;
+        overflow: hidden;
+    }
+    .hero-img {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        object-fit: cover;
+        z-index: -2;
+        filter: sepia(10%) contrast(90%) brightness(1.05);
+    }
+    .hero-gradient {
+        position: absolute;
+        bottom: 0; left: 0; width: 100%; height: 60%;
+        background: linear-gradient(to top, var(--bg-main) 0%, transparent 100%);
+        z-index: -1;
+    }
+    .hero-content {
+        max-width: 90%;
+        padding-bottom: 2rem;
+    }
+    .hero h1 {
+        font-size: 3.5rem;
+        margin-bottom: 0.5rem;
+        margin-left: -2px; 
+    }
+    .hero p {
+        font-size: 1.1rem;
+        color: var(--text-mid);
+        margin-bottom: 2rem;
+    }
+
+    
+    .product-intro {
+        padding: 6rem 2rem;
+        position: relative;
+    }
+    .bg-illustration {
+        position: absolute;
+        top: 0; right: -20%;
+        width: 80%;
+        opacity: 0.4;
+        z-index: -1;
+        pointer-events: none;
+    }
+    .bg-illustration path {
+        stroke: var(--text-light);
+        stroke-width: 0.5;
+        fill: none;
+    }
+    .intro-card {
+        background: var(--bg-tag-cream);
+        padding: 3rem 2rem;
+        border-radius: 2px;
+        box-shadow: var(--shadow-paper);
+        position: relative;
+        margin-top: 2rem;
+    }
+    .intro-img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4/5;
+        object-fit: cover;
+        margin-bottom: 2rem;
+        filter: sepia(15%) contrast(85%);
+    }
+    .intro-card h2 {
+        font-size: 2.2rem;
+        margin: 0.5rem 0;
+    }
+    .price {
+        font-family: var(--font-sans);
+        font-size: 0.7rem;
+        letter-spacing: 0.1em;
+        margin-top: 1.5rem;
+        display: block;
+    }
+
+    
+    .mechanism {
+        padding: 5rem 2rem;
+        text-align: center;
+    }
+    .mech-title {
+        font-size: 2rem;
+        margin-bottom: 4rem;
+    }
+    .steps {
+        display: flex;
+        flex-direction: column;
+        gap: 4rem;
+        position: relative;
+    }
+    
+    .steps::before {
+        content: '';
+        position: absolute;
+        top: 20px; bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 1px;
+        background-color: var(--accent-line);
+        z-index: -1;
+    }
+    .step {
+        background: var(--bg-main); 
+        padding: 1rem 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .step-num {
+        font-family: var(--font-script);
+        font-size: 2.5rem;
+        color: var(--text-light);
+        line-height: 0.5;
+        margin-bottom: 0.5rem;
+    }
+    .step-title {
+        font-size: 1.2rem;
+        font-style: italic;
+    }
+    .step-desc {
+        font-family: var(--font-sans);
+        font-size: 0.65rem;
+        color: var(--text-mid);
+        letter-spacing: 0.05em;
+        max-width: 200px;
+    }
+
+    
+    .drops {
+        padding: 6rem 0 6rem 2rem;
+        background-color: #F8F4F3;
+        overflow: hidden;
+    }
+    .drops-header {
+        margin-bottom: 3rem;
+        padding-right: 2rem;
+    }
+    .drops-header h2 { font-size: 2.5rem; }
+    
+    .tag-scroll {
+        display: flex;
+        gap: 2.5rem;
+        overflow-x: auto;
+        padding-bottom: 3rem;
+        padding-right: 2rem;
+        scroll-snap-type: x mandatory;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+    .tag-scroll::-webkit-scrollbar { display: none; }
+    
+    
+    .tag {
+        flex: 0 0 260px;
+        scroll-snap-align: start;
+        background: var(--bg-tag-pink);
+        padding: 2.5rem 1.5rem;
+        border-radius: 4px 4px 12px 12px;
+        position: relative;
+        box-shadow: var(--shadow-paper);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .tag:nth-child(even) {
+        background: var(--bg-tag-cream);
+        transform: translateY(20px);
+    }
+    
+    
+    .tag-hole {
+        width: 6px; height: 6px;
+        background-color: #F8F4F3; 
+        border-radius: 50%;
+        position: absolute;
+        top: 15px;
+        left: 50%;
+        transform: translateX(-50%);
+        box-shadow: inset 0 1px 2px rgba(0,0,0,0.1), 0 1px 0 rgba(255,255,255,0.8);
+        border: 1px solid rgba(107, 83, 88, 0.15); 
+    }
+    
+    .tag-string {
+        position: absolute;
+        top: -30px;
+        left: 50%;
+        width: 1px;
+        height: 45px;
+        background: var(--accent-gold);
+        transform-origin: bottom center;
+        transform: translateX(-50%) rotate(-10deg);
+        z-index: -1;
+    }
+    .tag:nth-child(even) .tag-string {
+        transform: translateX(-50%) rotate(15deg);
+        height: 55px;
+    }
+
+    .tag-swatch {
+        width: 100%;
+        aspect-ratio: 1;
+        object-fit: cover;
+        border-radius: 2px;
+        margin: 1.5rem 0;
+        filter: sepia(20%) brightness(0.95);
+    }
+    .tag h3 {
+        font-size: 1.4rem;
+        margin-bottom: 0.25rem;
+    }
+    .tag .script-text {
+        font-size: 1.2rem;
+        margin-top: 1rem;
+    }
+
+    
+    .sustainability {
+        padding: 8rem 2rem;
+        text-align: center;
+        background-color: var(--bg-main);
+    }
+    .quote {
+        font-size: 2.2rem;
+        line-height: 1.2;
+        margin-bottom: 2rem;
+        color: var(--text-dark);
+    }
+    .sustain-text {
+        font-family: var(--font-sans);
+        font-size: 0.75rem;
+        line-height: 1.8;
+        color: var(--text-mid);
+        max-width: 280px;
+        margin: 0 auto;
+    }
+
+    
+    .lifestyle {
+        padding: 0 1rem 6rem 1rem;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        align-items: center;
+    }
+    .life-img {
+        width: 100%;
+        object-fit: cover;
+        border-radius: 2px;
+        filter: sepia(10%) contrast(95%);
+    }
+    .life-img.tall {
+        aspect-ratio: 3/5;
+    }
+    .life-img.short {
+        aspect-ratio: 4/5;
+        transform: translateY(2rem);
+    }
+
+    
+    footer {
+        padding: 4rem 2rem 6rem;
+        text-align: center;
+        background: var(--bg-tag-cream);
+        position: relative;
+    }
+    footer::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 10%; width: 80%; height: 1px;
+        background: var(--accent-line);
+    }
+    footer h2 {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+    }
+    footer p {
+        font-family: var(--font-sans);
+        font-size: 0.65rem;
+        color: var(--text-mid);
+        margin-bottom: 2rem;
+        letter-spacing: 0.05em;
+    }
+    .newsletter-form {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+    }
+    input[type="email"] {
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid var(--text-mid);
+        padding: 0.5rem 0;
+        width: 80%;
+        max-width: 300px;
+        text-align: center;
+        font-family: var(--font-serif);
+        font-size: 1.1rem;
+        color: var(--text-dark);
+        outline: none;
+    }
+    input[type="email"]::placeholder {
+        color: var(--text-light);
+        font-style: italic;
+    }
+    .submit-btn {
+        background: none;
+        border: none;
+        font-family: var(--font-sans);
+        font-size: 0.65rem;
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        color: var(--text-dark);
+        cursor: pointer;
+        padding-bottom: 2px;
+        border-bottom: 1px solid transparent;
+        transition: border-color 0.3s ease;
+    }
+    .submit-btn:hover {
+        border-bottom: 1px solid var(--text-dark);
+    }
+</style>
+</head>
+<body vid="9">
+
+    <header vid="10">
+        <button class="menu-btn" vid="11">Menu</button>
+        <div class="logo" vid="12">
+            <span vid="13">N O V A</span>
+            <div class="center-line" vid="14"></div>
+            <span vid="15">A V O N</span>
+        </div>
+        <button class="cart-btn" vid="16">Cart</button>
+    </header>
+
+    <section class="hero" vid="17">
+        <img src="https://images.pexels.com/photos/1926769/pexels-photo-1926769.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Soft folded fabric" class="hero-img" vid="18">
+        <div class="hero-gradient" vid="19"></div>
+        <div class="hero-content" vid="20">
+            <div class="meta-text" style="margin-bottom: 1rem;" vid="21">Signature Collection</div>
+            <h1 class="italic-serif" vid="22">The Crescent<br vid="23">Bow</h1>
+            <p vid="24">Shape it. Tie it. Make it yours.</p>
+            <div class="script-text" vid="25">Discover the form</div>
+        </div>
+    </section>
+
+    <section class="product-intro" vid="26">
+        
+        <svg class="bg-illustration" viewBox="0 0 100 150" xmlns="http://www.w3.org/2000/svg" vid="27">
+            <path d="M 20 80 C 20 120, 80 120, 80 80 C 80 60, 60 50, 50 60 C 40 50, 20 60, 20 80 Z" vid="28"></path>
+            <path d="M 50 60 C 55 40, 70 30, 80 40 C 90 50, 70 65, 50 60 Z" vid="29"></path>
+            <path d="M 50 60 C 45 40, 30 30, 20 40 C 10 50, 30 65, 50 60 Z" vid="30"></path>
+            <path d="M 50 108 L 45 140 M 50 108 L 58 135" stroke-dasharray="2 2" vid="31"></path>
+        </svg>
+
+        <div class="meta-text" vid="32">01 — The Silhouette</div>
+        
+        <div class="intro-card" vid="33">
+            <img src="https://images.pexels.com/photos/1126993/pexels-photo-1126993.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Half moon bag detail" class="intro-img" vid="34">
+            <div class="meta-text" vid="35">Limited Deadstock • Small Batch</div>
+            <h2 class="italic-serif" vid="36">Luna Shoulder</h2>
+            <div class="divider-line" style="margin: 1rem 0;" vid="37"></div>
+            <p style="font-size: 0.9rem; color: var(--text-mid); line-height: 1.5;" vid="38">Crafted from reclaimed fabrics, the Luna features a continuous strap that transforms through the simple act of tying a bow.</p>
+            <span class="price" vid="39">$285 USD</span>
+        </div>
+    </section>
+
+    <section class="mechanism" vid="40">
+        <div class="meta-text" style="margin-bottom: 1rem;" vid="41">The Ritual</div>
+        <h2 class="mech-title italic-serif" vid="42">How it transforms</h2>
+        
+        <div class="steps" vid="43">
+            <div class="step" vid="44">
+                <span class="step-num" vid="45">I.</span>
+                <span class="step-title" vid="46">Wear as Crossbody</span>
+                <span class="step-desc" vid="47">Extended length for effortless drape.</span>
+            </div>
+            <div class="step" vid="48">
+                <span class="step-num" vid="49">II.</span>
+                <span class="step-title" vid="50">Pull the Ribbon</span>
+                <span class="step-desc" vid="51">Gather the strap through the signature hardware.</span>
+            </div>
+            <div class="step" vid="52">
+                <span class="step-num" vid="53">III.</span>
+                <span class="step-title" vid="54">Tie the Bow</span>
+                <span class="step-desc" vid="55">Secure the knot to convert to a shoulder fit.</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="drops" vid="56">
+        <div class="drops-header" vid="57">
+            <div class="meta-text" style="margin-bottom: 0.5rem;" vid="58">Archive Vault</div>
+            <h2 class="italic-serif" vid="59">Current Fabric Drops</h2>
+            <p style="font-family: var(--font-sans); font-size: 0.65rem; color: var(--text-mid); margin-top: 1rem; letter-spacing: 0.05em;" vid="60">Once a fabric is depleted, it will not return.</p>
+        </div>
+
+        <div class="tag-scroll" vid="61">
+            
+            
+            <div class="tag" vid="62">
+                <div class="tag-string" vid="63"></div>
+                <div class="tag-hole" vid="64"></div>
+                <div class="meta-text" vid="65">Drop No. 14</div>
+                <img src="https://images.pexels.com/photos/3738057/pexels-photo-3738057.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" alt="Dusty rose silk" class="tag-swatch" vid="66">
+                <h3 class="italic-serif" vid="67">Dusty Rose Moire</h3>
+                <div class="divider-line" vid="68"></div>
+                <div class="meta-text" vid="69">Reclaimed Silk Blend</div>
+                <div class="script-text" vid="70">Only 12 crafted</div>
+            </div>
+
+            
+            <div class="tag" vid="71">
+                <div class="tag-string" vid="72"></div>
+                <div class="tag-hole" vid="73"></div>
+                <div class="meta-text" vid="74">Drop No. 15</div>
+                <img src="https://images.pexels.com/photos/1000366/pexels-photo-1000366.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" alt="Sage textured linen" class="tag-swatch" vid="75">
+                <h3 class="italic-serif" vid="76">Faded Sage Linen</h3>
+                <div class="divider-line" vid="77"></div>
+                <div class="meta-text" vid="78">Vintage French Linen</div>
+                <div class="script-text" vid="79">Only 8 crafted</div>
+            </div>
+
+            
+            <div class="tag" vid="80">
+                <div class="tag-string" vid="81"></div>
+                <div class="tag-hole" vid="82"></div>
+                <div class="meta-text" vid="83">Drop No. 16</div>
+                <img src="https://images.pexels.com/photos/1921336/pexels-photo-1921336.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=400" alt="Cream satin" class="tag-swatch" vid="84">
+                <h3 class="italic-serif" vid="85">Ivory Liquid Satin</h3>
+                <div class="divider-line" vid="86"></div>
+                <div class="meta-text" vid="87">Deadstock Cupro</div>
+                <div class="script-text" vid="88">Only 20 crafted</div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="sustainability" vid="89">
+        <h2 class="quote italic-serif" vid="90">"Finding poetry in<br vid="91">what was left behind."</h2>
+        <p class="sustain-text" vid="92">We source exclusively from deadstock fabric rolls—premium materials discarded by larger fashion houses. This means every Luna bag is part of an inherently limited, small-batch existence. We create slowly, with intention, allowing the available fabric to dictate the collection.</p>
+        <div class="script-text" style="margin-top: 3rem;" vid="93">In its own time</div>
+    </section>
+
+    <section class="lifestyle" vid="94">
+        <img src="https://images.pexels.com/photos/5604100/pexels-photo-5604100.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600" alt="Bag worn on shoulder" class="life-img tall" vid="95">
+        <img src="https://images.pexels.com/photos/4586438/pexels-photo-4586438.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=600" alt="Detail of bow on bag" class="life-img short" vid="96">
+    </section>
+
+    <footer vid="97">
+        <h2 class="italic-serif" vid="98">Join the Atelier</h2>
+        <p vid="99">Receive private correspondence regarding new fabric drops before they are released to the public.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault();" vid="100">
+            <input type="email" placeholder="Your email address" vid="101">
+            <button type="submit" class="submit-btn" vid="102">Subscribe</button>
+        </form>
+        <div class="script-text" style="margin-top: 4rem; font-size: 1.5rem;" vid="103">Thank you Dear.</div>
+    </footer>
+
+
+</body></html>

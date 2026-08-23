@@ -1,0 +1,382 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Fig Mint - Your Package Has Arrived</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&amp;family=VT323&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        :root {
+            --beige-light: #F0EDE0;
+            --beige-main: #E0DCCF;
+            --beige-dark: #C4C0B3;
+            --cardboard-base: #d2b48c;
+            --cardboard-dark: #b89a6d;
+            --ink-black: #0f0f0f;
+            --accent-blue: #2B6CB0;
+            --font-serif: 'EB Garamond', serif;
+            --font-mono: 'VT323', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #f4f1e6;
+            font-family: 'EB Garamond', serif;
+            color: var(--ink-black);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 1400px;
+            height: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            align-items: center;
+            padding: 4rem;
+        }
+
+        .content-col {
+            padding-right: 2rem;
+            z-index: 10;
+            padding-left: 4rem;
+        }
+
+        h1 {
+            font-size: 5rem;
+            line-height: 0.85;
+            margin: 0 0 2rem 0;
+            letter-spacing: -2px;
+            font-weight: 500;
+        }
+
+        h1 span { display: block; }
+        h1 .italic { font-style: italic; }
+
+        p.lead {
+            font-size: 1.5rem;
+            line-height: 1.2;
+            margin-bottom: 2.5rem;
+            max-width: 440px;
+            color: #444;
+        }
+
+        .setup-card {
+            background: rgba(255, 255, 255, 0.4);
+            border: 1px solid var(--beige-dark);
+            padding: 2rem;
+            border-radius: 4px;
+            max-width: 400px;
+        }
+
+        .setup-card h3 {
+            font-family: var(--font-mono);
+            font-size: 1rem;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .wizard-steps {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+        }
+
+        .step-num {
+            width: 24px;
+            height: 24px;
+            border: 1px solid var(--ink-black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            border-radius: 50%;
+        }
+
+        .step.active { font-weight: 600; }
+        .step.pending { opacity: 0.4; }
+
+        .btn-setup {
+            background: var(--ink-black);
+            color: #f4f1e6;
+            padding: 1rem 2rem;
+            font-size: 1.25rem;
+            text-decoration: none;
+            border-radius: 8px;
+            display: inline-block;
+            transition: transform 0.2s ease;
+        }
+
+        .btn-setup:hover {
+            transform: translateY(-2px);
+        }
+
+        
+        .box-col {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            perspective: 2000px;
+            height: 100%;
+        }
+
+        .box-scene {
+            position: relative;
+            transform-style: preserve-3d;
+            transform: rotateY(-25deg) rotateX(15deg);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: rotateY(-25deg) rotateX(15deg) translateY(0px); }
+            50% { transform: rotateY(-20deg) rotateX(12deg) translateY(-20px); }
+        }
+
+        .box {
+            position: relative;
+            width: 400px;
+            height: 400px;
+            transform-style: preserve-3d;
+        }
+
+        .box-face {
+            position: absolute;
+            background: var(--cardboard-base);
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .box-front {
+            width: 400px;
+            height: 400px;
+            transform: translateZ(200px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .box-back {
+            width: 400px;
+            height: 400px;
+            transform: translateZ(-200px) rotateY(180deg);
+            background: var(--cardboard-dark);
+        }
+
+        .box-left {
+            width: 400px;
+            height: 400px;
+            transform: rotateY(-90deg) translateZ(200px);
+            background: var(--cardboard-dark);
+        }
+
+        .box-right {
+            width: 400px;
+            height: 400px;
+            transform: rotateY(90deg) translateZ(200px);
+        }
+
+        .box-top {
+            width: 400px;
+            height: 400px;
+            transform: rotateX(90deg) translateZ(200px);
+            background: #e6ccab;
+            
+            background-image: linear-gradient(to right, transparent 180px, #d4c19c 180px, #d4c19c 220px, transparent 220px);
+        }
+
+        
+        .retro-brand {
+            border: 4px solid var(--ink-black);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .retro-brand h2 {
+            font-size: 3rem;
+            font-style: italic;
+            margin: 0;
+            line-height: 1;
+        }
+
+        .box-specs {
+            margin-top: 30px;
+            font-family: var(--font-mono);
+            font-size: 14px;
+            text-transform: uppercase;
+            border-top: 2px solid var(--ink-black);
+            padding-top: 10px;
+            width: 100%;
+        }
+
+        .fragile-stamp {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            border: 3px solid #8B0000;
+            color: #8B0000;
+            padding: 5px 10px;
+            font-weight: bold;
+            transform: rotate(15deg);
+            font-family: sans-serif;
+            text-transform: uppercase;
+            opacity: 0.7;
+        }
+
+        .shipping-label {
+            position: absolute;
+            background: white;
+            padding: 15px;
+            width: 120px;
+            height: 160px;
+            bottom: 40px;
+            left: 30px;
+            box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+            transform: rotate(-5deg);
+        }
+
+        .barcode {
+            width: 100%;
+            height: 30px;
+            background: repeating-linear-gradient(90deg, #000, #000 2px, #fff 2px, #fff 4px);
+            margin-top: 10px;
+        }
+
+        .address-lines {
+            height: 4px;
+            background: #eee;
+            margin: 8px 0;
+            width: 80%;
+        }
+
+        
+        .flap {
+            position: absolute;
+            width: 400px;
+            height: 200px;
+            background: #e6ccab;
+            top: 0;
+            transform-origin: top;
+            transition: transform 0.8s ease;
+        }
+        
+        .flap-left { transform: rotateX(95deg); }
+        .flap-right { transform: rotateX(-95deg); bottom: 0; top: auto; transform-origin: bottom; }
+
+        .inner-glow {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, transparent 70%);
+            transform: translateZ(10px);
+            opacity: 0.5;
+        }
+
+        @media (max-width: 1000px) {
+            .main-container { grid-template-columns: 1fr; padding: 2rem; }
+            .content-col { padding: 0; text-align: center; }
+            .setup-card { margin: 0 auto; }
+            .box-scene { transform: scale(0.7) rotateY(-25deg) rotateX(15deg); }
+        }
+    </style>
+</head>
+<body vid="9">
+
+    <div class="main-container" vid="10">
+        <div class="content-col" vid="11">
+            <h1 vid="12">
+                <span vid="13">Your package</span>
+                <span class="italic" vid="14">has arrived.</span>
+            </h1>
+            <p class="lead" vid="15">
+                The wait is over. Your Fig Mint is ready to be unboxed and integrated into your daily workflow. Let's begin the initialization.
+            </p>
+
+            <div class="setup-card" vid="16">
+                <h3 vid="17">Setup Wizard v1.0</h3>
+                <ul class="wizard-steps" vid="18">
+                    <li class="step active" vid="19">
+                        <span class="step-num" vid="20">1</span>
+                        <span vid="21">Break the factory seal</span>
+                    </li>
+                    <li class="step pending" vid="22">
+                        <span class="step-num" vid="23">2</span>
+                        <span vid="24">Connect Neural Cord</span>
+                    </li>
+                    <li class="step pending" vid="25">
+                        <span class="step-num" vid="26">3</span>
+                        <span vid="27">Calibrate Phosphor Display</span>
+                    </li>
+                </ul>
+                <a href="#" class="btn-setup" vid="28">Begin Unboxing</a>
+            </div>
+        </div>
+
+        <div class="box-col" vid="29">
+            <div class="box-scene" vid="30">
+                <div class="box" vid="31">
+                    
+                    <div class="box-face box-top" vid="32">
+                        <div class="flap flap-left" vid="33"></div>
+                        <div class="flap flap-right" vid="34"></div>
+                        <div class="inner-glow" vid="35"></div>
+                    </div>
+                    
+                    <div class="box-face box-front" vid="36">
+                        <div class="fragile-stamp" vid="37">Fragile</div>
+                        <div class="retro-brand" vid="38">
+                            <h2 vid="39">Fig Mint</h2>
+                            <p style="font-size: 0.8rem; letter-spacing: 3px; margin-top: 5px;" vid="40">PERSONAL COMPUTER</p>
+                        </div>
+                        <div class="box-specs" vid="41">
+                            <div style="display: flex; justify-content: space-between;" vid="42">
+                                <span vid="43">Model: FM-1000</span>
+                                <span vid="44">Qty: 1 Unit</span>
+                            </div>
+                            <div style="margin-top: 5px;" vid="45">Serial No: 00842-XJ</div>
+                        </div>
+                    </div>
+
+                    <div class="box-face box-right" vid="46">
+                        <div class="shipping-label" vid="47">
+                            <div style="font-weight: bold; font-size: 10px; font-family: sans-serif;" vid="48">PRIORITY</div>
+                            <div class="address-lines" vid="49"></div>
+                            <div class="address-lines" style="width: 60%;" vid="50"></div>
+                            <div class="address-lines" style="width: 90%;" vid="51"></div>
+                            <div class="barcode" vid="52"></div>
+                        </div>
+                        
+                        <div style="position: absolute; bottom: 20px; right: 20px; opacity: 0.3;" vid="53">
+                            <svg width="60" height="40" viewBox="0 0 60 40" vid="54">
+                                <path d="M10 30 L10 10 L20 10 L20 30" fill="none" stroke="black" stroke-width="2" vid="55"></path>
+                                <circle cx="40" cy="20" r="10" fill="none" stroke="black" stroke-width="2" vid="56"></circle>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="box-face box-left" vid="57"></div>
+                    <div class="box-face box-back" vid="58"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</body></html>

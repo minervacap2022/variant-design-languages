@@ -1,0 +1,393 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Cutting Mat // Portfolio Archive</title>
+    <style vid="5">
+        :root {
+            --bg: #EBEBEB;
+            --ink: #1532B5;
+            --grid: rgba(21, 50, 181, 0.15);
+            --grid-strong: rgba(21, 50, 181, 0.3);
+            --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --serif: "Times New Roman", Times, serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: crosshair;
+        }
+
+        body {
+            background-color: #000;
+            color: var(--ink);
+            font-family: var(--sans);
+            font-size: 11px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            line-height: 1.2;
+            overflow-x: hidden;
+        }
+
+        .mat-container {
+            background-color: var(--bg);
+            min-height: 100vh;
+            width: 100%;
+            border: 20px solid #000;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        
+        .mat-hero {
+            position: relative;
+            height: 70vh;
+            width: 100%;
+            border-bottom: 1px solid var(--ink);
+            background-image: 
+                linear-gradient(var(--grid) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+                linear-gradient(var(--grid-strong) 2px, transparent 2px),
+                linear-gradient(90deg, var(--grid-strong) 2px, transparent 2px);
+            background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+            overflow: hidden;
+        }
+
+        
+        .drafting-line-45 {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background-image: repeating-linear-gradient(45deg, transparent, transparent 199px, var(--grid) 200px);
+            pointer-events: none;
+        }
+
+        
+        .meta-header {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            padding: 20px;
+            border-bottom: 1px solid var(--ink);
+            width: 100%;
+            z-index: 10;
+        }
+
+        .meta-block span {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .plus-code {
+            font-variant-numeric: tabular-nums;
+        }
+
+        
+        .display-title {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            font-family: var(--serif);
+            font-size: clamp(80px, 15vw, 240px);
+            font-weight: 400;
+            line-height: 0.85;
+            letter-spacing: -0.04em;
+            text-transform: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            pointer-events: none;
+        }
+
+        .display-title span:last-child {
+            font-size: 0.15em;
+            font-family: var(--sans);
+            letter-spacing: 0.2em;
+            padding-bottom: 20px;
+        }
+
+        
+        .index-section {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            width: 100%;
+        }
+
+        .index-sidebar {
+            padding: 20px;
+            border-right: 1px solid var(--ink);
+        }
+
+        .index-list {
+            width: 100%;
+        }
+
+        .index-row {
+            display: grid;
+            grid-template-columns: 80px 1fr 150px;
+            padding: 12px 20px;
+            border-bottom: 1px solid var(--ink);
+            transition: background 0.2s ease;
+            align-items: center;
+        }
+
+        .index-row:hover {
+            background-color: var(--ink);
+            color: var(--bg);
+        }
+
+        .index-row .num {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .index-row .label {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        
+        .ruler-x {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 20px;
+            display: flex;
+            border-bottom: 1px solid var(--ink);
+            background: var(--bg);
+        }
+
+        .ruler-tick {
+            flex: 0 0 100px;
+            border-left: 1px solid var(--ink);
+            padding: 4px;
+            font-size: 9px;
+        }
+
+        
+        #tracker {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: multiply;
+        }
+
+        .tracker-cross {
+            position: absolute;
+            width: 100vw;
+            height: 1px;
+            background: var(--ink);
+            left: -50vw;
+            top: 0;
+        }
+
+        .tracker-cross.v {
+            width: 1px;
+            height: 100vh;
+            left: 0;
+            top: -50vh;
+        }
+
+        .tracker-coords {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--ink);
+            color: var(--bg);
+            padding: 2px 5px;
+            white-space: nowrap;
+        }
+
+        
+        .corner-label {
+            position: absolute;
+            padding: 10px;
+            font-size: 10px;
+            z-index: 5;
+        }
+        .tl { top: 20px; left: 0; }
+        .tr { top: 20px; right: 0; text-align: right; }
+        .bl { bottom: 0; left: 0; }
+        .br { bottom: 0; right: 0; text-align: right; }
+
+        @media (max-width: 900px) {
+            .index-section { grid-template-columns: 1fr; }
+            .index-sidebar { border-right: none; border-bottom: 1px solid var(--ink); }
+            .meta-header { grid-template-columns: 1fr 1fr; gap: 20px; }
+            .display-title { font-size: 80px; flex-direction: column; align-items: flex-start; }
+            .tracker-cross { display: none; }
+        }
+    </style>
+</head>
+<body vid="6">
+
+    <div id="tracker" vid="7">
+        <div class="tracker-cross" vid="8"></div>
+        <div class="tracker-cross v" vid="9"></div>
+        <div class="tracker-coords" vid="10">X:<span id="coord-x" vid="11">0</span> Y:<span id="coord-y" vid="12">0</span></div>
+    </div>
+
+    <div class="mat-container" vid="13">
+        
+        <div class="meta-header" vid="14">
+            <div class="meta-block" vid="15">
+                <span vid="16">Studio Archive</span>
+                <span vid="17">Ref: LC-2024-001</span>
+            </div>
+            <div class="meta-block" vid="18">
+                <span vid="19">Location Data</span>
+                <span class="plus-code" vid="20">G9VQ+CF MONTREAL QC</span>
+            </div>
+            <div class="meta-block" vid="21">
+                <span vid="22">System Status</span>
+                <span vid="23">Production Mode // Active</span>
+            </div>
+            <div class="meta-block" style="text-align: right;" vid="24">
+                <span vid="25">Last Updated</span>
+                <span vid="26">12.OCT.2024</span>
+            </div>
+        </div>
+
+        <section class="mat-hero" vid="27">
+            <div class="ruler-x" id="ruler-x" vid="28"></div>
+            <div class="drafting-line-45" vid="29"></div>
+            
+            <div class="corner-label tl" vid="30">30° ANGLE_REF</div>
+            <div class="corner-label tr" vid="31">SCALE 1:1.00</div>
+            <div class="corner-label bl" vid="32">GRID_UNIT: 10MM</div>
+            <div class="corner-label br" vid="33">MATERIAL: SELF-HEALING_PVC</div>
+
+            <h1 class="display-title" vid="34">
+                <span vid="35">Draftsman</span>
+                <span vid="36">Archive_Vol.01</span>
+            </h1>
+        </section>
+
+        <section class="index-section" vid="37">
+            <aside class="index-sidebar" vid="38">
+                <p style="margin-bottom: 40px; max-width: 240px;" vid="39">
+                    Our mission is to help brands build a future where design and code are integral to their success. Together, we create work that is distinctive, divergent and competitive in a digital landscape forever in flux.
+                </p>
+                
+                <div style="margin-top: 100px;" vid="40">
+                    <span style="display: block; border-bottom: 1px solid var(--ink); padding-bottom: 8px; margin-bottom: 15px;" vid="41">Tools &amp; Apparatus</span>
+                    <span vid="42">Cutting Mat A1</span><br vid="43">
+                    <span vid="44">Rotary Blade 45mm</span><br vid="45">
+                    <span vid="46">Steel Rule 600mm</span><br vid="47">
+                    <span vid="48">Masking Tape 12mm</span>
+                </div>
+            </aside>
+
+            <main class="index-list" vid="49">
+                <div class="index-row" style="background: rgba(21, 50, 181, 0.05); border-top: none;" vid="50">
+                    <span class="num" vid="51">ID</span>
+                    <span class="label" vid="52">Project Nomenclature</span>
+                    <span class="type" vid="53">Category</span>
+                </div>
+                
+                <div class="index-row" vid="54">
+                    <span class="num" vid="55">01</span>
+                    <span class="label" vid="56">Hyper-Industrial Identity</span>
+                    <span class="type" vid="57">Branding</span>
+                </div>
+                <div class="index-row" vid="58">
+                    <span class="num" vid="59">02</span>
+                    <span class="label" vid="60">Kinetic Typographic Engine</span>
+                    <span class="type" vid="61">Development</span>
+                </div>
+                <div class="index-row" vid="62">
+                    <span class="num" vid="63">03</span>
+                    <span class="label" vid="64">Archival Catalog Design</span>
+                    <span class="type" vid="65">Editorial</span>
+                </div>
+                <div class="index-row" vid="66">
+                    <span class="num" vid="67">04</span>
+                    <span class="label" vid="68">Systemic UI Framework</span>
+                    <span class="type" vid="69">Product</span>
+                </div>
+                <div class="index-row" vid="70">
+                    <span class="num" vid="71">05</span>
+                    <span class="label" vid="72">Coordinate Spatial Study</span>
+                    <span class="type" vid="73">Experiment</span>
+                </div>
+                <div class="index-row" vid="74">
+                    <span class="num" vid="75">06</span>
+                    <span class="label" vid="76">Monolithic Web Presence</span>
+                    <span class="type" vid="77">Interactive</span>
+                </div>
+                <div class="index-row" vid="78">
+                    <span class="num" vid="79">07</span>
+                    <span class="label" vid="80">Procedural Grid Generator</span>
+                    <span class="type" vid="81">Tooling</span>
+                </div>
+                <div class="index-row" vid="82">
+                    <span class="num" vid="83">08</span>
+                    <span class="label" vid="84">Brutalist Form Research</span>
+                    <span class="type" vid="85">Theory</span>
+                </div>
+                <div class="index-row" vid="86">
+                    <span class="num" vid="87">09</span>
+                    <span class="label" vid="88">Tactile Interface Prototype</span>
+                    <span class="type" vid="89">Hardware</span>
+                </div>
+                <div class="index-row" vid="90">
+                    <span class="num" vid="91">10</span>
+                    <span class="label" vid="92">Vector Precision Module</span>
+                    <span class="type" vid="93">Motion</span>
+                </div>
+            </main>
+        </section>
+
+        <footer style="padding: 20px; display: flex; justify-content: space-between; border-top: 1px solid var(--ink); margin-top: auto;" vid="94">
+            <span vid="95">© 2024 DRAFTSMAN_LABS</span>
+            <span vid="96">END_OF_INDEX</span>
+        </footer>
+    </div>
+
+    <script vid="97">
+        const tracker = document.getElementById('tracker');
+        const coordX = document.getElementById('coord-x');
+        const coordY = document.getElementById('coord-y');
+        const rulerX = document.getElementById('ruler-x');
+
+        
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX;
+            const y = e.clientY;
+            
+            tracker.style.transform = `translate(${x}px, ${y}px)`;
+            
+            
+            coordX.textContent = x.toString().padStart(4, '0');
+            coordY.textContent = y.toString().padStart(4, '0');
+        });
+
+        
+        const width = window.innerWidth;
+        for (let i = 0; i < width; i += 100) {
+            const tick = document.createElement('div');
+            tick.className = 'ruler-tick';
+            tick.textContent = i + 'MM';
+            rulerX.appendChild(tick);
+        }
+
+        
+        const rows = document.querySelectorAll('.index-row');
+        rows.forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                tracker.querySelector('.tracker-coords').style.background = '#EBEBEB';
+                tracker.querySelector('.tracker-coords').style.color = '#1532B5';
+            });
+            row.addEventListener('mouseleave', () => {
+                tracker.querySelector('.tracker-coords').style.background = '#1532B5';
+                tracker.querySelector('.tracker-coords').style.color = '#EBEBEB';
+            });
+        });
+    </script>
+
+</body></html>

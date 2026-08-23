@@ -1,0 +1,359 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Humane Interface</title>
+    <style vid="5">
+        :root {
+            --bg-deep: #020408;
+            --bg-glow: #0a1529;
+            --orb-rim: #ffffff;
+            --orb-inner: #8da1c4;
+            --text-main: rgba(255, 255, 255, 0.95);
+            --text-dim: rgba(255, 255, 255, 0.6);
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            font-family: var(--font-family);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        
+        .ambient-light {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 150vw;
+            height: 150vw;
+            background: radial-gradient(circle, #0f224a 0%, #020408 60%);
+            opacity: 0.6;
+            z-index: -1;
+            animation: breathe-bg 10s ease-in-out infinite alternate;
+        }
+
+        
+        .status-bar {
+            width: 100%;
+            padding: 24px 32px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 16px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            color: var(--text-dim);
+            z-index: 10;
+        }
+
+        .status-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 8px 16px;
+            border-radius: 100px;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+        }
+
+        
+        .orb-container {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 5;
+            flex-grow: 1; 
+        }
+
+        .orb {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 50% 50%, 
+                rgba(255,255,255,0.1) 0%, 
+                rgba(141, 161, 196, 0.4) 40%, 
+                rgba(2, 4, 8, 1) 90%);
+            box-shadow: 
+                0 0 20px rgba(255, 255, 255, 0.1),
+                inset 0 0 20px rgba(255, 255, 255, 0.1),
+                inset 0 0 60px rgba(10, 21, 41, 0.8);
+            position: relative;
+            transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        
+        .orb::after {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            border-radius: 50%;
+            background: transparent;
+            box-shadow: inset 0 0 15px 2px rgba(255, 255, 255, 0.5);
+            opacity: 0.8;
+            filter: blur(2px);
+            animation: pulse-rim 4s ease-in-out infinite;
+        }
+
+        
+        .orb::before {
+            content: '';
+            position: absolute;
+            top: -40px; left: -40px; right: -40px; bottom: -40px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(141, 161, 196, 0.15) 0%, transparent 70%);
+            filter: blur(20px);
+            z-index: -1;
+            animation: breathe-aura 6s ease-in-out infinite alternate;
+        }
+
+        
+        .stack-container {
+            width: 100%;
+            padding: 0 24px 40px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            z-index: 10;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            padding: 24px;
+            color: var(--text-main);
+            transform: translateY(20px);
+            opacity: 0;
+            animation: slide-up 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 40px -10px rgba(0,0,0,0.5);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        }
+
+        .card-sm {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .card-lg {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .card-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-dim);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .card-content {
+            font-size: 18px;
+            font-weight: 400;
+            line-height: 1.4;
+        }
+
+        .card-content strong {
+            font-weight: 600;
+        }
+
+        
+        .music-visualizer {
+            display: flex;
+            gap: 3px;
+            align-items: center;
+            height: 16px;
+        }
+        .bar {
+            width: 3px;
+            background-color: #fff;
+            border-radius: 2px;
+            animation: equalize 1s ease-in-out infinite alternate;
+        }
+        .bar:nth-child(1) { height: 8px; animation-delay: 0s; }
+        .bar:nth-child(2) { height: 14px; animation-delay: 0.1s; }
+        .bar:nth-child(3) { height: 6px; animation-delay: 0.2s; }
+        .bar:nth-child(4) { height: 10px; animation-delay: 0.3s; }
+
+        
+        .ai-text {
+            text-align: center;
+            font-size: 22px;
+            font-weight: 300;
+            line-height: 1.4;
+            max-width: 80%;
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: fade-in 1s ease-out 1s forwards;
+            text-shadow: 0 0 20px rgba(255,255,255,0.3);
+        }
+
+        
+        .gesture-area {
+            width: 100%;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            padding-bottom: 12px;
+        }
+        .gesture-pill {
+            width: 60px;
+            height: 4px;
+            background-color: rgba(255,255,255,0.2);
+            border-radius: 100px;
+        }
+
+        
+        @keyframes pulse-rim {
+            0%, 100% { box-shadow: inset 0 0 15px 2px rgba(255, 255, 255, 0.3); opacity: 0.6; }
+            50% { box-shadow: inset 0 0 25px 4px rgba(255, 255, 255, 0.7); opacity: 1; }
+        }
+
+        @keyframes breathe-aura {
+            0% { transform: scale(0.95); opacity: 0.5; }
+            100% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        @keyframes breathe-bg {
+            0% { opacity: 0.4; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0.7; transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        @keyframes slide-up {
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes fade-in {
+            to { opacity: 1; }
+        }
+
+        @keyframes equalize {
+            0% { height: 4px; opacity: 0.5; }
+            100% { height: 16px; opacity: 1; }
+        }
+
+        
+        .card:nth-child(1) { animation-delay: 0.2s; }
+        .card:nth-child(2) { animation-delay: 0.4s; }
+
+    </style>
+</head>
+<body vid="6">
+
+    <div class="ambient-light" vid="7"></div>
+
+    <header class="status-bar" vid="8">
+        <div class="status-pill" vid="9">
+            <span vid="10">12°</span>
+            <span style="opacity:0.4" vid="11">|</span>
+            <span vid="12">Cloudy</span>
+        </div>
+        <div class="status-pill" vid="13">
+            <span vid="14">10:42</span>
+        </div>
+    </header>
+
+    <div class="orb-container" vid="15">
+        <div class="orb" vid="16"></div>
+    </div>
+
+    <div class="ai-text" vid="17">
+        "I've found 3 flights to Tokyo for next Tuesday. The fastest is 11 hours."
+    </div>
+
+    <div class="stack-container" vid="18">
+        
+        <div class="card card-lg" vid="19">
+            <div class="card-label" vid="20">Upcoming</div>
+            <div class="card-content" vid="21">
+                <strong vid="22">Meeting with Design Team</strong><br vid="23">
+                <span style="font-size: 16px; opacity: 0.7; margin-top: 4px; display: block;" vid="24">Today, 11:00 AM • Room 404</span>
+            </div>
+        </div>
+
+        
+        <div class="card card-sm" vid="25">
+            <div style="display: flex; flex-direction: column; gap: 4px;" vid="26">
+                <div class="card-label" vid="27">Now Playing</div>
+                <div class="card-content" style="font-size: 16px;" vid="28">Midnight City</div>
+            </div>
+            <div class="music-visualizer" vid="29">
+                <div class="bar" vid="30"></div>
+                <div class="bar" vid="31"></div>
+                <div class="bar" vid="32"></div>
+                <div class="bar" vid="33"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="gesture-area" vid="34">
+        <div class="gesture-pill" vid="35"></div>
+    </div>
+
+    <script vid="36">
+        
+        const orb = document.querySelector('.orb');
+        const aiText = document.querySelector('.ai-text');
+        
+        orb.addEventListener('touchstart', () => {
+            orb.style.transform = 'scale(0.9)';
+            orb.style.filter = 'brightness(1.5)';
+        });
+
+        orb.addEventListener('touchend', () => {
+            orb.style.transform = 'scale(1)';
+            orb.style.filter = 'brightness(1)';
+            aiText.innerText = "Listening...";
+            aiText.style.opacity = 0.7;
+            
+            setTimeout(() => {
+                aiText.innerText = "Okay, sending that now.";
+                aiText.style.opacity = 1;
+            }, 2000);
+        });
+
+        orb.addEventListener('click', () => {
+            
+            orb.style.transform = 'scale(0.95)';
+            setTimeout(() => orb.style.transform = 'scale(1)', 200);
+        });
+    </script>
+
+</body></html>

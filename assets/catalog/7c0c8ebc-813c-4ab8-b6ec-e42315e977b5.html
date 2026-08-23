@@ -1,0 +1,208 @@
+<html lang="en" vid="0"><head vid="1">
+<meta charset="UTF-8" vid="2">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+<title vid="4">Teletype ASCII Cake Rendering</title>
+<style vid="5">
+    body, html {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background-color: #ffffff;
+        overflow: hidden;
+        font-family: "Courier New", Courier, "Lucida Sans Typewriter", monospace;
+        color: #000000;
+    }
+    #terminal {
+        white-space: pre;
+        font-size: 8px;
+        line-height: 1.1;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        box-sizing: border-box;
+    }
+    .cursor {
+        display: inline-block;
+        width: 8px;
+        height: 12px;
+        background-color: #000;
+        animation: blink 0.5s step-end infinite;
+        vertical-align: middle;
+    }
+    @keyframes blink {
+        50% { opacity: 0; }
+    }
+    #status {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        font-size: 10px;
+        color: #666;
+    }
+</style>
+</head>
+<body vid="6">
+<div id="status" vid="7">STATUS: INITIALIZING TELETYPE SYSTEM...</div>
+<div id="terminal" vid="8"></div>
+
+<script vid="9">
+const cakeW = 110;
+const cakeH = 48;
+
+function generateCakeGrid() {
+    const numRows = 60;
+    const numCols = 120;
+    const startCol = 5;
+    const startRow = 8;
+    
+    const grid = Array(numRows).fill(null).map(() => Array(numCols).fill(' '));
+    
+    const setC = (r, c, str) => {
+        if(r >= 0 && r < numRows) {
+            for(let i=0; i<str.length; i++) {
+                if(c+i >= 0 && c+i < numCols) grid[r][c+i] = str[i];
+            }
+        }
+    };
+    
+    const fillB = (r1, r2, c1, c2, patternLines) => {
+        for(let r=r1; r<=r2; r++) {
+            if (r < 0 || r >= numRows) continue;
+            const pLine = patternLines[(r - r1) % patternLines.length];
+            for(let c=c1; c<=c2; c++) {
+                if (c < 0 || c >= numCols) continue;
+                grid[r][c] = pLine[(c - c1) % pLine.length];
+            }
+        }
+    };
+
+    const cL = startCol;
+    const cR = startCol + cakeW - 1;
+    
+    
+    setC(startRow + 46, cL - 4, '[' + '='.repeat(cakeW + 6) + ']');
+    setC(startRow + 47, cL - 4, ' \\' + '_'.repeat(cakeW + 4) + '/ ');
+    setC(startRow + 48, cL - 2, '.'.repeat(cakeW + 2)); 
+
+    
+    const p1 = [
+        "@@@@@@@@========@@@@@@@@========",
+        "@@@@@@@@========@@@@@@@@========",
+        "========@@@@@@@@========@@@@@@@@",
+        "========@@@@@@@@========@@@@@@@@",
+        "################################",
+        "################################"
+    ];
+    fillB(startRow + 34, startRow + 45, cL, cR, p1);
+
+    
+    fillB(startRow + 32, startRow + 33, cL, cR, [
+        "////////////////////////////////",
+        "\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"
+    ]);
+
+    
+    const p2 = [
+        "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+        "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+        "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+        "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
+    ];
+    fillB(startRow + 20, startRow + 31, cL, cR, p2);
+
+    
+    fillB(startRow + 18, startRow + 19, cL, cR, [
+        "++++++++++++++++++++++++++++++++",
+        "--------------------------------"
+    ]);
+
+    
+    const p3 = [
+        "0000OOOO0000OOOO0000OOOO0000OOOO",
+        "0000OOOO0000OOOO0000OOOO0000OOOO",
+        "::::::::........::::::::........",
+        "::::::::........::::::::........"
+    ];
+    fillB(startRow + 6, startRow + 17, cL, cR, p3);
+
+    
+    fillB(startRow + 4, startRow + 5, cL, cR, [
+        "WWMMWWMMWWMMWWMMWWMMWWMMWWMMWWMM", 
+        "vvVVvvVVvvVVvvVVvvVVvvVVvvVVvvVV"
+    ]);
+
+    
+    const anchors = [
+        cL + Math.floor(cakeW * 0.2), 
+        cL + Math.floor(cakeW * 0.5), 
+        cL + Math.floor(cakeW * 0.8)
+    ];
+    
+    anchors.forEach(col => {
+        setC(startRow + 3, col - 2, '[===]');
+        for(let i=0; i<6; i++) setC(startRow - 3 + i, col - 1, '|:|');
+        setC(startRow - 4, col, '|'); 
+        setC(startRow - 5, col - 1, '/_\\');
+        setC(startRow - 6, col - 1, '( )');
+        setC(startRow - 7, col - 1, ' ) ');
+    });
+
+    return grid.map(row => row.join(''));
+}
+
+async function renderTerminal() {
+    const terminal = document.getElementById('terminal');
+    const status = document.getElementById('status');
+    const lines = generateCakeGrid();
+    
+    status.innerText = "PRINTER STATUS: ONLINE - RENDERING CAKE.EXE";
+    
+    let currentDisplay = lines.map(() => "");
+    
+    
+    for (let r = 0; r < lines.length; r++) {
+        let lineDiv = document.createElement('div');
+        terminal.appendChild(lineDiv);
+        
+        const lineText = lines[r];
+        let currentLineText = "";
+        
+        
+        for (let c = 0; c < lineText.length; c++) {
+            currentLineText += lineText[c];
+            lineDiv.textContent = currentLineText + (c === lineText.length - 1 ? "" : "█");
+            
+            
+            if (lineText[c] !== ' ') {
+                await new Promise(r => setTimeout(r, 1 + Math.random() * 3));
+            } else {
+                if (c % 10 === 0) await new Promise(r => setTimeout(r, 1));
+            }
+        }
+        lineDiv.textContent = currentLineText; 
+        
+        
+        await new Promise(r => setTimeout(r, 10));
+        
+        
+        if (r > 40) {
+            status.innerText = `PRINTER STATUS: RENDERING LAYER ${Math.floor(r/10)}...`;
+        }
+    }
+    
+    status.innerText = "PRINTER STATUS: COMPLETED. HAPPY BIRTHDAY.";
+    
+    
+    const finalCursor = document.createElement('span');
+    finalCursor.className = 'cursor';
+    terminal.lastChild.appendChild(finalCursor);
+}
+
+window.onload = renderTerminal;
+</script>
+
+</body></html>

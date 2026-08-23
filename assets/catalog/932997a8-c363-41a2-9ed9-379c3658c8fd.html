@@ -1,0 +1,1395 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">Coastal Risk Models</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="6">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="7">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&amp;family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&amp;display=swap" rel="stylesheet" vid="8">
+    
+    <style vid="10">
+        body {
+            background-color: #EDE9E2;
+            color: #1A1A1A;
+            margin: 0;
+            overflow-x: hidden;
+        }
+        
+        
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+        
+        #viz {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .content-layer {
+            position: relative;
+            z-index: 10;
+        }
+
+        .section-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            pointer-events: none; 
+        }
+        
+        .section-container > * {
+            pointer-events: auto; 
+        }
+
+        
+        .insight-row {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            padding: 0 4rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .insight-row:hover .row-title {
+            font-style: italic;
+            padding-left: 1rem;
+        }
+    </style>
+
+  <style type="text/css">
+*, ::before, ::after {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}
+
+::backdrop {
+  --tw-border-spacing-x: 0;
+  --tw-border-spacing-y: 0;
+  --tw-translate-x: 0;
+  --tw-translate-y: 0;
+  --tw-rotate: 0;
+  --tw-skew-x: 0;
+  --tw-skew-y: 0;
+  --tw-scale-x: 1;
+  --tw-scale-y: 1;
+  --tw-pan-x:  ;
+  --tw-pan-y:  ;
+  --tw-pinch-zoom:  ;
+  --tw-scroll-snap-strictness: proximity;
+  --tw-gradient-from-position:  ;
+  --tw-gradient-via-position:  ;
+  --tw-gradient-to-position:  ;
+  --tw-ordinal:  ;
+  --tw-slashed-zero:  ;
+  --tw-numeric-figure:  ;
+  --tw-numeric-spacing:  ;
+  --tw-numeric-fraction:  ;
+  --tw-ring-inset:  ;
+  --tw-ring-offset-width: 0px;
+  --tw-ring-offset-color: #fff;
+  --tw-ring-color: rgb(59 130 246 / 0.5);
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+  --tw-shadow: 0 0 #0000;
+  --tw-shadow-colored: 0 0 #0000;
+  --tw-blur:  ;
+  --tw-brightness:  ;
+  --tw-contrast:  ;
+  --tw-grayscale:  ;
+  --tw-hue-rotate:  ;
+  --tw-invert:  ;
+  --tw-saturate:  ;
+  --tw-sepia:  ;
+  --tw-drop-shadow:  ;
+  --tw-backdrop-blur:  ;
+  --tw-backdrop-brightness:  ;
+  --tw-backdrop-contrast:  ;
+  --tw-backdrop-grayscale:  ;
+  --tw-backdrop-hue-rotate:  ;
+  --tw-backdrop-invert:  ;
+  --tw-backdrop-opacity:  ;
+  --tw-backdrop-saturate:  ;
+  --tw-backdrop-sepia:  ;
+  --tw-contain-size:  ;
+  --tw-contain-layout:  ;
+  --tw-contain-paint:  ;
+  --tw-contain-style:  ;
+}/*
+! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com
+*//*
+1. Prevent padding and border from affecting element width. (https://github.com/mozdevs/cssremedy/issues/4)
+2. Allow adding a border to an element by just adding a border-width. (https://github.com/tailwindcss/tailwindcss/pull/116)
+*/
+
+*,
+::before,
+::after {
+  box-sizing: border-box; /* 1 */
+  border-width: 0; /* 2 */
+  border-style: solid; /* 2 */
+  border-color: #e5e7eb; /* 2 */
+}
+
+::before,
+::after {
+  --tw-content: '';
+}
+
+/*
+1. Use a consistent sensible line-height in all browsers.
+2. Prevent adjustments of font size after orientation changes in iOS.
+3. Use a more readable tab size.
+4. Use the user's configured `sans` font-family by default.
+5. Use the user's configured `sans` font-feature-settings by default.
+6. Use the user's configured `sans` font-variation-settings by default.
+7. Disable tap highlights on iOS
+*/
+
+html,
+:host {
+  line-height: 1.5; /* 1 */
+  -webkit-text-size-adjust: 100%; /* 2 */
+  -moz-tab-size: 4; /* 3 */
+  tab-size: 4; /* 3 */
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; /* 4 */
+  font-feature-settings: normal; /* 5 */
+  font-variation-settings: normal; /* 6 */
+  -webkit-tap-highlight-color: transparent; /* 7 */
+}
+
+/*
+1. Remove the margin in all browsers.
+2. Inherit line-height from `html` so users can set them as a class directly on the `html` element.
+*/
+
+body {
+  margin: 0; /* 1 */
+  line-height: inherit; /* 2 */
+}
+
+/*
+1. Add the correct height in Firefox.
+2. Correct the inheritance of border color in Firefox. (https://bugzilla.mozilla.org/show_bug.cgi?id=190655)
+3. Ensure horizontal rules are visible by default.
+*/
+
+hr {
+  height: 0; /* 1 */
+  color: inherit; /* 2 */
+  border-top-width: 1px; /* 3 */
+}
+
+/*
+Add the correct text decoration in Chrome, Edge, and Safari.
+*/
+
+abbr:where([title]) {
+  text-decoration: underline dotted;
+}
+
+/*
+Remove the default font size and weight for headings.
+*/
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+/*
+Reset links to optimize for opt-in styling instead of opt-out.
+*/
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+/*
+Add the correct font weight in Edge and Safari.
+*/
+
+b,
+strong {
+  font-weight: bolder;
+}
+
+/*
+1. Use the user's configured `mono` font-family by default.
+2. Use the user's configured `mono` font-feature-settings by default.
+3. Use the user's configured `mono` font-variation-settings by default.
+4. Correct the odd `em` font sizing in all browsers.
+*/
+
+code,
+kbd,
+samp,
+pre {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; /* 1 */
+  font-feature-settings: normal; /* 2 */
+  font-variation-settings: normal; /* 3 */
+  font-size: 1em; /* 4 */
+}
+
+/*
+Add the correct font size in all browsers.
+*/
+
+small {
+  font-size: 80%;
+}
+
+/*
+Prevent `sub` and `sup` elements from affecting the line height in all browsers.
+*/
+
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+
+sub {
+  bottom: -0.25em;
+}
+
+sup {
+  top: -0.5em;
+}
+
+/*
+1. Remove text indentation from table contents in Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=999088, https://bugs.webkit.org/show_bug.cgi?id=201297)
+2. Correct table border color inheritance in all Chrome and Safari. (https://bugs.chromium.org/p/chromium/issues/detail?id=935729, https://bugs.webkit.org/show_bug.cgi?id=195016)
+3. Remove gaps between table borders by default.
+*/
+
+table {
+  text-indent: 0; /* 1 */
+  border-color: inherit; /* 2 */
+  border-collapse: collapse; /* 3 */
+}
+
+/*
+1. Change the font styles in all browsers.
+2. Remove the margin in Firefox and Safari.
+3. Remove default padding in all browsers.
+*/
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  font-family: inherit; /* 1 */
+  font-feature-settings: inherit; /* 1 */
+  font-variation-settings: inherit; /* 1 */
+  font-size: 100%; /* 1 */
+  font-weight: inherit; /* 1 */
+  line-height: inherit; /* 1 */
+  letter-spacing: inherit; /* 1 */
+  color: inherit; /* 1 */
+  margin: 0; /* 2 */
+  padding: 0; /* 3 */
+}
+
+/*
+Remove the inheritance of text transform in Edge and Firefox.
+*/
+
+button,
+select {
+  text-transform: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Remove default button styles.
+*/
+
+button,
+input:where([type='button']),
+input:where([type='reset']),
+input:where([type='submit']) {
+  -webkit-appearance: button; /* 1 */
+  background-color: transparent; /* 2 */
+  background-image: none; /* 2 */
+}
+
+/*
+Use the modern Firefox focus style for all focusable elements.
+*/
+
+:-moz-focusring {
+  outline: auto;
+}
+
+/*
+Remove the additional `:invalid` styles in Firefox. (https://github.com/mozilla/gecko-dev/blob/2f9eacd9d3d995c937b4251a5557d95d494c9be1/layout/style/res/forms.css#L728-L737)
+*/
+
+:-moz-ui-invalid {
+  box-shadow: none;
+}
+
+/*
+Add the correct vertical alignment in Chrome and Firefox.
+*/
+
+progress {
+  vertical-align: baseline;
+}
+
+/*
+Correct the cursor style of increment and decrement buttons in Safari.
+*/
+
+::-webkit-inner-spin-button,
+::-webkit-outer-spin-button {
+  height: auto;
+}
+
+/*
+1. Correct the odd appearance in Chrome and Safari.
+2. Correct the outline style in Safari.
+*/
+
+[type='search'] {
+  -webkit-appearance: textfield; /* 1 */
+  outline-offset: -2px; /* 2 */
+}
+
+/*
+Remove the inner padding in Chrome and Safari on macOS.
+*/
+
+::-webkit-search-decoration {
+  -webkit-appearance: none;
+}
+
+/*
+1. Correct the inability to style clickable types in iOS and Safari.
+2. Change font properties to `inherit` in Safari.
+*/
+
+::-webkit-file-upload-button {
+  -webkit-appearance: button; /* 1 */
+  font: inherit; /* 2 */
+}
+
+/*
+Add the correct display in Chrome and Safari.
+*/
+
+summary {
+  display: list-item;
+}
+
+/*
+Removes the default spacing and border for appropriate elements.
+*/
+
+blockquote,
+dl,
+dd,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+hr,
+figure,
+p,
+pre {
+  margin: 0;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+legend {
+  padding: 0;
+}
+
+ol,
+ul,
+menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+Reset default styling for dialogs.
+*/
+dialog {
+  padding: 0;
+}
+
+/*
+Prevent resizing textareas horizontally by default.
+*/
+
+textarea {
+  resize: vertical;
+}
+
+/*
+1. Reset the default placeholder opacity in Firefox. (https://github.com/tailwindlabs/tailwindcss/issues/3300)
+2. Set the default placeholder color to the user's configured gray 400 color.
+*/
+
+input::placeholder,
+textarea::placeholder {
+  opacity: 1; /* 1 */
+  color: #9ca3af; /* 2 */
+}
+
+/*
+Set the default cursor for buttons.
+*/
+
+button,
+[role="button"] {
+  cursor: pointer;
+}
+
+/*
+Make sure disabled buttons don't get the pointer cursor.
+*/
+:disabled {
+  cursor: default;
+}
+
+/*
+1. Make replaced elements `display: block` by default. (https://github.com/mozdevs/cssremedy/issues/14)
+2. Add `vertical-align: middle` to align replaced elements more sensibly by default. (https://github.com/jensimmons/cssremedy/issues/14#issuecomment-634934210)
+   This can trigger a poorly considered lint error in some tools but is included by design.
+*/
+
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block; /* 1 */
+  vertical-align: middle; /* 2 */
+}
+
+/*
+Constrain images and videos to the parent width and preserve their intrinsic aspect ratio. (https://github.com/mozdevs/cssremedy/issues/14)
+*/
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Make elements with the HTML hidden attribute stay hidden by default */
+[hidden]:where(:not([hidden="until-found"])) {
+  display: none;
+}
+.static {
+  position: static;
+}
+.fixed {
+  position: fixed;
+}
+.relative {
+  position: relative;
+}
+.sticky {
+  position: sticky;
+}
+.top-32 {
+  top: 8rem;
+}
+.isolate {
+  isolation: isolate;
+}
+.mb-2 {
+  margin-bottom: 0.5rem;
+}
+.mb-4 {
+  margin-bottom: 1rem;
+}
+.mb-6 {
+  margin-bottom: 1.5rem;
+}
+.mb-8 {
+  margin-bottom: 2rem;
+}
+.ml-auto {
+  margin-left: auto;
+}
+.mt-12 {
+  margin-top: 3rem;
+}
+.mt-auto {
+  margin-top: auto;
+}
+.flex {
+  display: flex;
+}
+.grid {
+  display: grid;
+}
+.hidden {
+  display: none;
+}
+.h-32 {
+  height: 8rem;
+}
+.h-full {
+  height: 100%;
+}
+.h-px {
+  height: 1px;
+}
+.min-h-\[120px\] {
+  min-height: 120px;
+}
+.w-8 {
+  width: 2rem;
+}
+.w-full {
+  width: 100%;
+}
+.max-w-4xl {
+  max-width: 56rem;
+}
+.max-w-md {
+  max-width: 28rem;
+}
+.max-w-xl {
+  max-width: 36rem;
+}
+.flex-shrink-0 {
+  flex-shrink: 0;
+}
+.resize {
+  resize: both;
+}
+.flex-col {
+  flex-direction: column;
+}
+.items-end {
+  align-items: flex-end;
+}
+.items-center {
+  align-items: center;
+}
+.justify-start {
+  justify-content: flex-start;
+}
+.justify-end {
+  justify-content: flex-end;
+}
+.justify-center {
+  justify-content: center;
+}
+.gap-3 {
+  gap: 0.75rem;
+}
+.gap-4 {
+  gap: 1rem;
+}
+.gap-6 {
+  gap: 1.5rem;
+}
+.border {
+  border-width: 1px;
+}
+.border-b {
+  border-bottom-width: 1px;
+}
+.border-b-2 {
+  border-bottom-width: 2px;
+}
+.border-ink {
+  --tw-border-opacity: 1;
+  border-color: rgb(26 26 26 / var(--tw-border-opacity, 1));
+}
+.border-ink\/20 {
+  border-color: rgb(26 26 26 / 0.2);
+}
+.border-transparent {
+  border-color: transparent;
+}
+.bg-blue-600 {
+  --tw-bg-opacity: 1;
+  background-color: rgb(37 99 235 / var(--tw-bg-opacity, 1));
+}
+.bg-paper {
+  --tw-bg-opacity: 1;
+  background-color: rgb(237 233 226 / var(--tw-bg-opacity, 1));
+}
+.bg-paper\/90 {
+  background-color: rgb(237 233 226 / 0.9);
+}
+.p-0 {
+  padding: 0px;
+}
+.p-8 {
+  padding: 2rem;
+}
+.px-16 {
+  padding-left: 4rem;
+  padding-right: 4rem;
+}
+.pb-3 {
+  padding-bottom: 0.75rem;
+}
+.pb-8 {
+  padding-bottom: 2rem;
+}
+.pt-24 {
+  padding-top: 6rem;
+}
+.pt-32 {
+  padding-top: 8rem;
+}
+.font-condensed {
+  font-family: Oswald, sans-serif;
+}
+.font-ui {
+  font-family: Inter, sans-serif;
+}
+.text-3xl {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+}
+.text-4xl {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+}
+.text-5xl {
+  font-size: 3rem;
+  line-height: 1;
+}
+.text-7xl {
+  font-size: 4.5rem;
+  line-height: 1;
+}
+.text-\[10px\] {
+  font-size: 10px;
+}
+.text-base {
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+.text-lg {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+.text-xs {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+.font-bold {
+  font-weight: 700;
+}
+.font-light {
+  font-weight: 300;
+}
+.uppercase {
+  text-transform: uppercase;
+}
+.italic {
+  font-style: italic;
+}
+.leading-\[0\.85\] {
+  line-height: 0.85;
+}
+.leading-relaxed {
+  line-height: 1.625;
+}
+.tracking-\[0\.2em\] {
+  letter-spacing: 0.2em;
+}
+.tracking-tight {
+  letter-spacing: -0.025em;
+}
+.tracking-widest {
+  letter-spacing: 0.1em;
+}
+.text-blue-600 {
+  --tw-text-opacity: 1;
+  color: rgb(37 99 235 / var(--tw-text-opacity, 1));
+}
+.text-ink {
+  --tw-text-opacity: 1;
+  color: rgb(26 26 26 / var(--tw-text-opacity, 1));
+}
+.text-ink\/40 {
+  color: rgb(26 26 26 / 0.4);
+}
+.text-ink\/50 {
+  color: rgb(26 26 26 / 0.5);
+}
+.text-ink\/70 {
+  color: rgb(26 26 26 / 0.7);
+}
+.text-ink\/80 {
+  color: rgb(26 26 26 / 0.8);
+}
+.antialiased {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.opacity-0 {
+  opacity: 0;
+}
+.shadow-2xl {
+  --tw-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  --tw-shadow-colored: 0 25px 50px -12px var(--tw-shadow-color);
+  box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+}
+.backdrop-blur-md {
+  --tw-backdrop-blur: blur(12px);
+  -webkit-backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+  backdrop-filter: var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);
+}
+.transition {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.transition-colors {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.transition-opacity {
+  transition-property: opacity;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+.duration-300 {
+  transition-duration: 300ms;
+}
+.duration-500 {
+  transition-duration: 500ms;
+}
+.hover\:text-ink:hover {
+  --tw-text-opacity: 1;
+  color: rgb(26 26 26 / var(--tw-text-opacity, 1));
+}
+.group:hover .group-hover\:opacity-100 {
+  opacity: 1;
+}
+@media (min-width: 768px) {
+
+  .md\:p-16 {
+    padding: 4rem;
+  }
+
+  .md\:text-\[7rem\] {
+    font-size: 7rem;
+  }
+}* {
+      -ms-overflow-style: none !important;
+      scrollbar-width: none !important;
+    }
+
+    *::-webkit-scrollbar {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+  </style></head>
+<body class="font-ui antialiased" vid="11">
+
+    <canvas id="viz" vid="12"></canvas>
+
+    <main class="content-layer" vid="13">
+        
+        
+        <section id="hero" class="section-container justify-end p-8 md:p-16" vid="14">
+            <div class="max-w-4xl pb-8" vid="15">
+                <div class="text-[10px] tracking-[0.2em] font-bold uppercase mb-6 text-ink/70" vid="16">
+                    Survey Data Release 44.9 / Coastal Resilience / Contour Projection
+                </div>
+                <h1 class="font-condensed text-7xl md:text-[7rem] leading-[0.85] uppercase tracking-tight" vid="17">
+                    The Shifting<br vid="18">
+                    Topography<br vid="19">
+                    Of Coastal<br vid="20">
+                    Risk Models
+                </h1>
+            </div>
+        </section>
+
+        
+        <section id="method" class="section-container justify-start pt-32 p-8 md:p-16" style="height: 250vh;" vid="21">
+            <div class="max-w-xl sticky top-32" vid="22">
+                <h2 class="font-condensed text-4xl uppercase mb-6 tracking-tight" vid="23">Elevation &amp; Exposure</h2>
+                <p class="text-lg leading-relaxed text-ink/80 font-light" vid="24">
+                    By rotating the projection to an edge-on cross-section, we isolate a single transect. The terrain profile dictates vulnerability as sea levels incrementally rise, visualizing critical thresholds where static structures meet dynamic hydrology.
+                </p>
+                
+                <div id="water-legend" class="mt-12 flex flex-col gap-4 opacity-0 transition-opacity duration-500" vid="25">
+                    <div class="flex items-center gap-3" vid="26">
+                        <div class="w-8 h-px bg-blue-600" vid="27"></div>
+                        <span class="text-[10px] tracking-widest uppercase font-bold text-blue-600" id="current-water-label" vid="28">Current Level</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="perils" class="section-container justify-center items-end p-8 md:p-16" vid="29">
+            <div class="w-full max-w-md bg-paper/90 backdrop-blur-md p-8 border border-ink/20 shadow-2xl" vid="30">
+                <div class="text-[10px] tracking-[0.2em] font-bold uppercase mb-2 text-ink/50" vid="31">Dataset Interpretation</div>
+                <h2 class="font-condensed text-4xl uppercase mb-8 tracking-tight" vid="32">Three Readings</h2>
+                
+                <div class="flex gap-6 border-b border-ink/20 mb-8" id="tabs" vid="33">
+                    <button class="uppercase text-xs font-bold tracking-widest pb-3 border-b-2 border-ink text-ink tab-btn" data-tab="flood" data-thresholds="14" data-weight="1" vid="34">Flood</button>
+                    <button class="uppercase text-xs font-bold tracking-widest pb-3 border-b-2 border-transparent text-ink/40 hover:text-ink transition-colors tab-btn" data-tab="erosion" data-thresholds="6" data-weight="2.5" vid="35">Erosion</button>
+                    <button class="uppercase text-xs font-bold tracking-widest pb-3 border-b-2 border-transparent text-ink/40 hover:text-ink transition-colors tab-btn" data-tab="surge" data-thresholds="32" data-weight="0.5" vid="36">Surge</button>
+                </div>
+                
+                <div id="tab-content" class="text-base leading-relaxed font-light text-ink/80 min-h-[120px]" vid="37">
+                    Data interpreted through the flood index. A balanced threshold count reveals general topographical flow and macro-depressions where static water pools.
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="insights" class="section-container p-0" style="height: 100vh;" vid="38">
+            <div class="w-full h-full flex flex-col pt-24 pb-8" id="article-list" vid="39">
+                <div class="px-16 mb-4 flex-shrink-0" vid="40">
+                    <h2 class="font-condensed text-5xl uppercase tracking-tight" vid="41">Key Findings</h2>
+                </div>
+                
+                
+                <div class="insight-row group mt-auto" vid="42">
+                    <span class="font-condensed text-3xl uppercase tracking-tight row-title transition-all duration-300" vid="43">01. Accelerated subsidence in zone 4</span>
+                    <span class="ml-auto text-[10px] tracking-[0.2em] uppercase font-bold opacity-0 group-hover:opacity-100 transition-opacity" vid="44">Read Report</span>
+                </div>
+                <div class="insight-row group" vid="45">
+                    <span class="font-condensed text-3xl uppercase tracking-tight row-title transition-all duration-300" vid="46">02. Micro-topography dampening effects</span>
+                    <span class="ml-auto text-[10px] tracking-[0.2em] uppercase font-bold opacity-0 group-hover:opacity-100 transition-opacity" vid="47">Read Report</span>
+                </div>
+                <div class="insight-row group" vid="48">
+                    <span class="font-condensed text-3xl uppercase tracking-tight row-title transition-all duration-300" vid="49">03. Inefficacy of rigid seawall models</span>
+                    <span class="ml-auto text-[10px] tracking-[0.2em] uppercase font-bold opacity-0 group-hover:opacity-100 transition-opacity" vid="50">Read Report</span>
+                </div>
+                <div class="insight-row group" vid="51">
+                    <span class="font-condensed text-3xl uppercase tracking-tight row-title transition-all duration-300" vid="52">04. Saltwater intrusion pathways</span>
+                    <span class="ml-auto text-[10px] tracking-[0.2em] uppercase font-bold opacity-0 group-hover:opacity-100 transition-opacity" vid="53">Read Report</span>
+                </div>
+                <div class="insight-row group" vid="54">
+                    <span class="font-condensed text-3xl uppercase tracking-tight row-title transition-all duration-300" vid="55">05. Managed retreat feasibility</span>
+                    <span class="ml-auto text-[10px] tracking-[0.2em] uppercase font-bold opacity-0 group-hover:opacity-100 transition-opacity" vid="56">Read Report</span>
+                </div>
+                <div class="insight-row group" vid="57">
+                    <span class="font-condensed text-3xl uppercase tracking-tight row-title transition-all duration-300" vid="58">06. Estuarine amplification</span>
+                    <span class="ml-auto text-[10px] tracking-[0.2em] uppercase font-bold opacity-0 group-hover:opacity-100 transition-opacity" vid="59">Read Report</span>
+                </div>
+            </div>
+        </section>
+        
+        
+        <footer class="h-32 w-full bg-paper" vid="60"></footer>
+
+    </main>
+
+    <script vid="61">
+        
+        
+        const F3 = 1.0 / 3.0;
+        const G3 = 1.0 / 6.0;
+        const p = new Uint8Array(256);
+        for (let i = 0; i < 256; i++) p[i] = Math.floor(Math.random() * 256);
+        const perm = new Uint8Array(512);
+        const permMod12 = new Uint8Array(512);
+        for (let i = 0; i < 512; i++) {
+            perm[i] = p[i & 255];
+            permMod12[i] = (perm[i] % 12);
+        }
+
+        function simplex3(xin, yin, zin) {
+            let n0, n1, n2, n3; 
+            const s = (xin + yin + zin) * F3;
+            const i = Math.floor(xin + s);
+            const j = Math.floor(yin + s);
+            const k = Math.floor(zin + s);
+            const t = (i + j + k) * G3;
+            const X0 = i - t; const Y0 = j - t; const Z0 = k - t;
+            const x0 = xin - X0; const y0 = yin - Y0; const z0 = zin - Z0;
+            let i1, j1, k1, i2, j2, k2;
+            if (x0 >= y0) {
+                if (y0 >= z0) { i1=1; j1=0; k1=0; i2=1; j2=1; k2=0; }
+                else if (x0 >= z0) { i1=1; j1=0; k1=0; i2=1; j2=0; k2=1; }
+                else { i1=0; j1=0; k1=1; i2=1; j2=0; k2=1; }
+            } else {
+                if (y0 < z0) { i1=0; j1=0; k1=1; i2=0; j2=1; k2=1; }
+                else if (x0 < z0) { i1=0; j1=1; k1=0; i2=0; j2=1; k2=1; }
+                else { i1=0; j1=1; k1=0; i2=1; j2=1; k2=0; }
+            }
+            const x1 = x0 - i1 + G3; const y1 = y0 - j1 + G3; const z1 = z0 - k1 + G3;
+            const x2 = x0 - i2 + 2.0*G3; const y2 = y0 - j2 + 2.0*G3; const z2 = z0 - k2 + 2.0*G3;
+            const x3 = x0 - 1.0 + 3.0*G3; const y3 = y0 - 1.0 + 3.0*G3; const z3 = z0 - 1.0 + 3.0*G3;
+            const ii = i & 255; const jj = j & 255; const kk = k & 255;
+            const gi0 = permMod12[ii+perm[jj+perm[kk]]];
+            const gi1 = permMod12[ii+i1+perm[jj+j1+perm[kk+k1]]];
+            const gi2 = permMod12[ii+i2+perm[jj+j2+perm[kk+k2]]];
+            const gi3 = permMod12[ii+1+perm[jj+1+perm[kk+1]]];
+            let t0 = 0.6 - x0*x0 - y0*y0 - z0*z0;
+            if (t0 < 0) n0 = 0.0; else { t0 *= t0; n0 = t0 * t0 * grad3(gi0, x0, y0, z0); }
+            let t1 = 0.6 - x1*x1 - y1*y1 - z1*z1;
+            if (t1 < 0) n1 = 0.0; else { t1 *= t1; n1 = t1 * t1 * grad3(gi1, x1, y1, z1); }
+            let t2 = 0.6 - x2*x2 - y2*y2 - z2*z2;
+            if (t2 < 0) n2 = 0.0; else { t2 *= t2; n2 = t2 * t2 * grad3(gi2, x2, y2, z2); }
+            let t3 = 0.6 - x3*x3 - y3*y3 - z3*z3;
+            if (t3 < 0) n3 = 0.0; else { t3 *= t3; n3 = t3 * t3 * grad3(gi3, x3, y3, z3); }
+            return 32.0 * (n0 + n1 + n2 + n3);
+        }
+        function grad3(hash, x, y, z) {
+            const h = hash & 15;
+            const u = h < 8 ? x : y;
+            const v = h < 4 ? y : h == 12 || h == 14 ? x : z;
+            return ((h & 1) == 0 ? u : -u) + ((h & 2) == 0 ? v : -v);
+        }
+
+        
+        const canvas = document.getElementById('viz');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let dpr = window.devicePixelRatio || 1;
+        
+        const GRID_SIZE = 15; 
+        let cols, rows;
+        let grid = [];
+        
+        
+        let time = 0;
+        let scrollY = 0;
+        
+        
+        let currentConfig = {
+            thresholds: 14,
+            lineWeight: 1,
+            profileProgress: 0,  
+            flattenProgress: 0,  
+            waterProgress: 0     
+        };
+        
+        let targetConfig = { ...currentConfig };
+
+        function resize() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width * dpr;
+            canvas.height = height * dpr;
+            ctx.scale(dpr, dpr);
+            
+            cols = Math.ceil(width / GRID_SIZE) + 1;
+            rows = Math.ceil(height / GRID_SIZE) + 1;
+            grid = new Array(cols * rows).fill(0);
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        
+        
+        
+        const secHero = document.getElementById('hero');
+        const secMethod = document.getElementById('method');
+        const secPerils = document.getElementById('perils');
+        const secInsights = document.getElementById('insights');
+        
+        const waterLegend = document.getElementById('water-legend');
+        const waterLabel = document.getElementById('current-water-label');
+
+        window.addEventListener('scroll', () => {
+            scrollY = window.scrollY;
+            
+            
+            const methodRect = secMethod.getBoundingClientRect();
+            const perilsRect = secPerils.getBoundingClientRect();
+            const insightsRect = secInsights.getBoundingClientRect();
+            
+            
+            
+            let profileAmt = 0;
+            if (methodRect.top < height && methodRect.bottom > 0) {
+                
+                let p = (height - methodRect.top) / (methodRect.height); 
+                
+                if (p > 0.1 && p < 0.9) profileAmt = 1;
+                else if (p <= 0.1) profileAmt = p / 0.1;
+                else profileAmt = (1 - p) / 0.1;
+                
+                
+                if (p > 0.2 && p < 0.8) {
+                    targetConfig.waterProgress = (p - 0.2) / 0.6;
+                    waterLegend.style.opacity = '1';
+                } else {
+                    targetConfig.waterProgress = 0;
+                    waterLegend.style.opacity = '0';
+                }
+            } else {
+                targetConfig.waterProgress = 0;
+                waterLegend.style.opacity = '0';
+            }
+            targetConfig.profileProgress = Math.max(0, Math.min(1, profileAmt));
+
+            
+            if (perilsRect.top > height || perilsRect.bottom < 0) {
+                
+                if (insightsRect.top > height/2) {
+                    targetConfig.thresholds = 14;
+                    targetConfig.lineWeight = 1;
+                }
+            }
+
+            
+            let flattenAmt = 0;
+            if (insightsRect.top < height) {
+                
+                flattenAmt = (height - insightsRect.top) / (height * 0.5);
+                targetConfig.thresholds = 7; 
+                targetConfig.lineWeight = 1;
+            }
+            targetConfig.flattenProgress = Math.max(0, Math.min(1, flattenAmt));
+        });
+
+        
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContent = document.getElementById('tab-content');
+        const tabTexts = {
+            'flood': 'Data interpreted through the flood index. A balanced threshold count reveals general topographical flow and macro-depressions where static water pools.',
+            'erosion': 'Erosion mapping prioritizes major elevation drops. Fewer thresholds with heavier lineweights highlight structural vulnerability points along steep gradients.',
+            'surge': 'Storm surge requires high-fidelity contouring. Dense thresholds visualize micro-topographical funnels that accelerate water velocity inland.'
+        };
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabBtns.forEach(b => {
+                    b.classList.remove('border-ink', 'text-ink');
+                    b.classList.add('border-transparent', 'text-ink/40');
+                });
+                btn.classList.remove('border-transparent', 'text-ink/40');
+                btn.classList.add('border-ink', 'text-ink');
+                
+                targetConfig.thresholds = parseFloat(btn.dataset.thresholds);
+                targetConfig.lineWeight = parseFloat(btn.dataset.weight);
+                tabContent.innerText = tabTexts[btn.dataset.tab];
+            });
+        });
+
+        
+        
+        function lerp(start, end, amt) {
+            return (1 - amt) * start + amt * end;
+        }
+
+        
+        function getCross(v1, v2, threshold) {
+            return (threshold - v1) / (v2 - v1);
+        }
+
+        
+        function project(x, y, val, profileProg) {
+            
+            let sx = x;
+            let sy = y;
+            
+            
+            if (profileProg > 0) {
+                let terrainAmplitude = height * 0.2;
+                let profileY = (height / 2) - (val * terrainAmplitude);
+                sy = lerp(sy, profileY, profileProg);
+            }
+            
+            return { x: sx, y: sy };
+        }
+
+        let segmentCounter = 0;
+
+        function render() {
+            
+            currentConfig.profileProgress = lerp(currentConfig.profileProgress, targetConfig.profileProgress, 0.05);
+            currentConfig.flattenProgress = lerp(currentConfig.flattenProgress, targetConfig.flattenProgress, 0.05);
+            currentConfig.thresholds = lerp(currentConfig.thresholds, targetConfig.thresholds, 0.1);
+            currentConfig.lineWeight = lerp(currentConfig.lineWeight, targetConfig.lineWeight, 0.1);
+            currentConfig.waterProgress = lerp(currentConfig.waterProgress, targetConfig.waterProgress, 0.08);
+
+            
+            ctx.clearRect(0, 0, width, height);
+
+            
+            time += 0.001;
+
+            
+            let i = 0;
+            for (let y = 0; y < rows; y++) {
+                for (let x = 0; x < cols; x++) {
+                    let px = x * GRID_SIZE;
+                    let py = y * GRID_SIZE;
+                    
+                    
+                    let nx = px * 0.0015;
+                    let ny = py * 0.0015;
+                    let val = simplex3(nx, ny, time); 
+                    
+                    
+                    
+                    let yRatio = (py / height) * 2 - 1; 
+                    val = lerp(val, yRatio, currentConfig.flattenProgress);
+                    
+                    grid[i++] = val;
+                }
+            }
+
+            
+            ctx.strokeStyle = '#1A1A1A';
+            ctx.lineWidth = currentConfig.lineWeight;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            
+            
+            let numT = Math.round(currentConfig.thresholds);
+            let tSpacing = 2.0 / numT;
+            let thresholds = [];
+            for(let t=0; t<=numT; t++) thresholds.push(-1 + t * tSpacing);
+
+            segmentCounter = 0;
+
+            for (let y = 0; y < rows - 1; y++) {
+                for (let x = 0; x < cols - 1; x++) {
+                    let idx = x + y * cols;
+                    let vTL = grid[idx];
+                    let vTR = grid[idx + 1];
+                    let vBL = grid[idx + cols];
+                    let vBR = grid[idx + cols + 1];
+                    
+                    let px = x * GRID_SIZE;
+                    let py = y * GRID_SIZE;
+
+                    for (let t of thresholds) {
+                        let pts = [];
+                        
+                        
+                        
+                        if ((vTL < t && vTR >= t) || (vTL >= t && vTR < t)) 
+                            pts.push({ x: px + getCross(vTL, vTR, t) * GRID_SIZE, y: py, val: t });
+                        
+                        if ((vTR < t && vBR >= t) || (vTR >= t && vBR < t)) 
+                            pts.push({ x: px + GRID_SIZE, y: py + getCross(vTR, vBR, t) * GRID_SIZE, val: t });
+                        
+                        if ((vBL < t && vBR >= t) || (vBL >= t && vBR < t)) 
+                            pts.push({ x: px + getCross(vBL, vBR, t) * GRID_SIZE, y: py + GRID_SIZE, val: t });
+                        
+                        if ((vTL < t && vBL >= t) || (vTL >= t && vBL < t)) 
+                            pts.push({ x: px, y: py + getCross(vTL, vBL, t) * GRID_SIZE, val: t });
+
+                        if (pts.length === 2 || pts.length === 4) {
+                            
+                            for(let p=0; p<pts.length; p+=2) {
+                                let p1 = project(pts[p].x, pts[p].y, pts[p].val, currentConfig.profileProgress);
+                                let p2 = project(pts[p+1].x, pts[p+1].y, pts[p+1].val, currentConfig.profileProgress);
+                                
+                                segmentCounter++;
+                                
+                                
+                                if (segmentCounter % 350 === 0 && currentConfig.profileProgress < 0.1 && currentConfig.flattenProgress < 0.1) {
+                                    let midX = (p1.x + p2.x) / 2;
+                                    let midY = (p1.y + p2.y) / 2;
+                                    let angle = Math.atan2(p2.y - p1.y, p2.x - p1.x);
+                                    
+                                    ctx.save();
+                                    ctx.translate(midX, midY);
+                                    ctx.rotate(angle);
+                                    ctx.font = 'italic 9px sans-serif';
+                                    ctx.fillStyle = '#1A1A1A';
+                                    ctx.textAlign = 'center';
+                                    ctx.textBaseline = 'middle';
+                                    
+                                    ctx.clearRect(-10, -6, 20, 12);
+                                    ctx.fillText(t.toFixed(2), 0, 0);
+                                    ctx.restore();
+                                } else {
+                                    
+                                    ctx.beginPath();
+                                    ctx.moveTo(p1.x, p1.y);
+                                    ctx.lineTo(p2.x, p2.y);
+                                    ctx.stroke();
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            
+            if (currentConfig.profileProgress > 0.1) {
+                
+                let baseTerrainY = height / 2;
+                
+                
+                let houseX = width * 0.65;
+                
+                let nx = houseX * 0.0015;
+                
+                let ny = (height/2) * 0.0015;
+                let valAtHouse = simplex3(nx, ny, time);
+                let houseBaseY = (height/2) - (valAtHouse * height * 0.2);
+                
+                let hW = 30; 
+                let hH = 30; 
+                
+                ctx.save();
+                ctx.globalAlpha = currentConfig.profileProgress;
+                
+                
+                ctx.beginPath();
+                for(let x=0; x<width; x+=10) {
+                    let v = simplex3(x * 0.0015, ny, time);
+                    let py = (height/2) - (v * height * 0.2);
+                    if(x===0) ctx.moveTo(x, py);
+                    else ctx.lineTo(x, py);
+                }
+                ctx.lineWidth = 2;
+                ctx.strokeStyle = '#1A1A1A';
+                ctx.stroke();
+
+                
+                ctx.beginPath();
+                ctx.moveTo(houseX - hW/2, houseBaseY);
+                ctx.lineTo(houseX + hW/2, houseBaseY);
+                ctx.lineTo(houseX + hW/2, houseBaseY - hH);
+                ctx.lineTo(houseX, houseBaseY - hH - 20); 
+                ctx.lineTo(houseX - hW/2, houseBaseY - hH);
+                ctx.closePath();
+                ctx.fillStyle = '#EDE9E2';
+                ctx.fill();
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+
+                
+                
+                let wp = currentConfig.waterProgress;
+                let waterLvlY = height; 
+                let label = "";
+                
+                if (wp > 0) {
+                    
+                    let step = 0;
+                    if (wp < 0.25) { step = wp / 0.25 * 0.3; label = "BASE TIDE"; }
+                    else if (wp < 0.4) { step = 0.3; label = "NUISANCE FLOODING"; }
+                    else if (wp < 0.6) { step = 0.3 + (wp-0.4)/0.2 * 0.3; label = "RISING..."; }
+                    else if (wp < 0.75) { step = 0.6; label = "10-YEAR EVENT"; }
+                    else if (wp < 0.9) { step = 0.6 + (wp-0.75)/0.15 * 0.4; label = "CRITICAL"; }
+                    else { step = 1.0; label = "100-YEAR EVENT"; }
+
+                    
+                    
+                    let waterMinY = houseBaseY + 50;
+                    let waterMaxY = houseBaseY - hH - 30;
+                    waterLvlY = lerp(waterMinY, waterMaxY, step);
+                    
+                    
+                    ctx.beginPath();
+                    ctx.moveTo(0, waterLvlY);
+                    ctx.lineTo(width, waterLvlY);
+                    ctx.strokeStyle = '#2563eb'; 
+                    ctx.lineWidth = 1;
+                    ctx.stroke();
+                    
+                    
+                    ctx.fillStyle = 'rgba(37, 99, 235, 0.05)';
+                    ctx.fillRect(0, waterLvlY, width, height - waterLvlY);
+
+                    
+                    if (waterLabel.innerText !== label) {
+                        waterLabel.innerText = label;
+                    }
+                }
+                ctx.restore();
+            }
+
+            requestAnimationFrame(render);
+        }
+
+        
+        requestAnimationFrame(render);
+
+    </script>
+
+</body></html>

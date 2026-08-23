@@ -1,0 +1,396 @@
+<html lang="en" vid="0"><head vid="1">
+    <meta charset="UTF-8" vid="2">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" vid="3">
+    <title vid="4">A Little Bit All Over The Place</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" vid="5">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" vid="6">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300;1,600&amp;family=Space+Mono:wght@400;700&amp;family=Inter:wght@300;400&amp;display=swap" rel="stylesheet" vid="7">
+    <style vid="8">
+        
+
+        :root {
+            --bg-color: #fdfbf7;
+            --rust: #a34a28;
+            --charcoal: #2d2d2d;
+            --paper-texture: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.5) 0%, rgba(245, 242, 237, 0) 100%), 
+                             url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--charcoal);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--paper-texture);
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px 60px;
+            position: relative;
+            z-index: 20;
+        }
+
+        .logo {
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: var(--charcoal);
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.5;
+        }
+
+        
+        main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 60px;
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 80px;
+            align-items: center;
+            min-height: 70vh;
+            position: relative;
+        }
+
+        
+        .hero-image-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4/5;
+            filter: url(#watercolor-bleed);
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 4px;
+            mix-blend-mode: multiply;
+            filter: grayscale(0.2) contrast(0.9) sepia(0.1);
+            mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+        }
+
+        .image-watercolor-overlay {
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 120%;
+            height: 120%;
+            background: radial-gradient(circle at 30% 20%, rgba(163, 74, 40, 0.15), transparent 40%),
+                        radial-gradient(circle at 70% 80%, rgba(125, 142, 149, 0.1), transparent 50%);
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        
+        .hero-content {
+            position: relative;
+            z-index: 5;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 92px;
+            line-height: 0.95;
+            font-weight: 300;
+            margin-bottom: 20px;
+            color: var(--charcoal);
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: var(--rust);
+            font-weight: 500;
+        }
+
+        
+        .artifacts-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120%;
+            height: 120%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .artifact {
+            position: absolute;
+            width: 110px;
+            height: 110px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            pointer-events: auto;
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .artifact:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .artifact-stamp {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            filter: url(#watercolor-bleed);
+            mix-blend-mode: multiply;
+            position: relative;
+        }
+
+        .artifact-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 12px;
+            opacity: 0.6;
+        }
+
+        
+        .artifact-1 { top: 10%; right: 5%; } 
+        .artifact-2 { top: 25%; right: -5%; } 
+        .artifact-3 { bottom: 15%; right: 10%; } 
+        .artifact-4 { bottom: -10%; right: 40%; } 
+        .artifact-5 { top: -15%; left: 45%; } 
+        .artifact-6 { bottom: 5%; left: -5%; } 
+        .artifact-7 { top: 5%; left: 0%; } 
+        .artifact-8 { top: 40%; left: -15%; } 
+
+        
+        .art-music .artifact-stamp { background: #E9DCC9; border: 2px solid rgba(163, 74, 40, 0.2); }
+        .art-movies .artifact-stamp { background: #D6E3E1; }
+        .art-books .artifact-stamp { background: #F2E3DC; }
+        .art-ideas .artifact-stamp { background: #E4EBD4; }
+        .art-projects .artifact-stamp { background: #E8E2D9; }
+        .art-art .artifact-stamp { background: #F7E9C4; }
+        .art-research .artifact-stamp { background: #DCE5EB; }
+        .art-about .artifact-stamp { background: #F1E0E0; }
+
+        .stamp-svg {
+            width: 32px;
+            height: 32px;
+            fill: var(--charcoal);
+            opacity: 0.7;
+        }
+
+        
+        footer {
+            padding: 80px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            position: relative;
+            z-index: 20;
+        }
+
+        .footer-left {
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            opacity: 0.4;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .social-links a {
+            font-family: 'Space Mono', monospace;
+            font-size: 11px;
+            text-decoration: none;
+            color: var(--charcoal);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        
+        .svg-filters {
+            position: absolute;
+            width: 0;
+            height: 0;
+            visibility: hidden;
+        }
+
+        @media (max-width: 1024px) {
+            main {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+            .hero-title { font-size: 64px; }
+            .hero-image-container { width: 60%; margin: 0 auto; }
+            .artifacts-container { display: none; } 
+        }
+    </style>
+</head>
+<body vid="9">
+
+    
+    <svg class="svg-filters" vid="10">
+        <filter id="watercolor-bleed" vid="11">
+            <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise" vid="12"></feTurbulence>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="8" xChannelSelector="R" yChannelSelector="G" vid="13"></feDisplacementMap>
+        </filter>
+    </svg>
+
+    <nav vid="14">
+        <div class="logo" vid="15">Snizhchenko // Snizh.co</div>
+        <div class="nav-links" vid="16">
+            <a href="#" vid="17">writing</a>
+            <a href="#" vid="18">projects</a>
+        </div>
+    </nav>
+
+    <main vid="19">
+        <div class="hero-image-container" vid="20">
+            <div class="image-watercolor-overlay" vid="21"></div>
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&amp;fit=crop&amp;q=80&amp;w=1000" alt="Portrait" class="hero-image" vid="22">
+        </div>
+
+        <section class="hero-content" vid="23">
+            <h1 class="hero-title" vid="24">
+                a <em vid="25">little bit</em><br vid="26">
+                all over<br vid="27">
+                the place
+            </h1>
+
+            <div class="artifacts-container" vid="28">
+                
+                <a href="#" class="artifact artifact-1 art-music" vid="29">
+                    <div class="artifact-stamp" vid="30">
+                        <svg class="stamp-svg" viewBox="0 0 24 24" vid="31"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" vid="32"></path></svg>
+                    </div>
+                    <span class="artifact-label" vid="33">Music</span>
+                </a>
+                
+                <a href="#" class="artifact artifact-2 art-movies" vid="34">
+                    <div class="artifact-stamp" vid="35">
+                        <svg class="stamp-svg" viewBox="0 0 24 24" vid="36"><path d="M18 3v2h-2V3H8v2H6V3H4v18h2v-2h2v2h8v-2h2v2h2V3h-2zM8 17H6v-2h2v2zm0-4H6v-2h2v2zm0-4H6V7h2v2zm10 8h-2v-2h2v2zm0-4h-2v-2h2v2zm0-4h-2V7h2v2z" vid="37"></path></svg>
+                    </div>
+                    <span class="artifact-label" vid="38">Movies</span>
+                </a>
+                
+                <a href="#" class="artifact artifact-3 art-books" vid="39">
+                    <div class="artifact-stamp" vid="40">
+                        <svg class="stamp-svg" viewBox="0 0 24 24" vid="41"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z" vid="42"></path></svg>
+                    </div>
+                    <span class="artifact-label" vid="43">Books</span>
+                </a>
+                
+                <a href="#" class="artifact artifact-4 art-ideas" vid="44">
+                    <div class="artifact-stamp" vid="45">
+                        <svg class="stamp-svg" viewBox="0 0 24 24" vid="46"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z" vid="47"></path></svg>
+                    </div>
+                    <span class="artifact-label" vid="48">Ideas</span>
+                </a>
+                
+                <a href="#" class="artifact artifact-5 art-projects" vid="49">
+                    <div class="artifact-stamp" vid="50">
+                        <svg class="stamp-svg" viewBox="0 0 24 24" vid="51"><path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z" vid="52"></path></svg>
+                    </div>
+                    <span class="artifact-label" vid="53">Projects</span>
+                </a>
+                
+                <a href="#" class="artifact artifact-6 art-art" vid="54">
+                    <div class="artifact-stamp" vid="55">
+                        <svg class="stamp-svg" viewBox="0 0 24 24" vid="56"><path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5 11 5.67 11 6.5 10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z" vid="57"></path></svg>
+                    </div>
+                    <span class="artifact-label" vid="58">Art</span>
+                </a>
+                
+                <a href="#" class="artifact artifact-7 art-research" vid="59">
+                    <div class="artifact-stamp" vid="60">
+                        <svg class="stamp-svg" viewBox="0 0 24 24" vid="61"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" vid="62"></path></svg>
+                    </div>
+                    <span class="artifact-label" vid="63">Research</span>
+                </a>
+                
+                <a href="#" class="artifact artifact-8 art-about" vid="64">
+                    <div class="artifact-stamp" vid="65">
+                        <svg class="stamp-svg" viewBox="0 0 24 24" vid="66"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" vid="67"></path></svg>
+                    </div>
+                    <span class="artifact-label" vid="68">About</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer vid="69">
+        <div class="footer-left" vid="70">
+            © 2024 PORTFOLIO — CURATED THOUGHTS &amp; ARTIFACTS
+        </div>
+        <div class="social-links" vid="71">
+            <a href="#" vid="72">Instagram</a>
+            <a href="#" vid="73">Are.na</a>
+            <a href="#" vid="74">Telegram</a>
+        </div>
+    </footer>
+
+    <script vid="75">
+        
+        const artifacts = document.querySelectorAll('.artifact');
+        
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 30;
+            const y = (e.clientY / window.innerHeight - 0.5) * 30;
+            
+            artifacts.forEach((art, index) => {
+                const depth = (index + 1) * 0.15;
+                art.style.transform = `translate(${x * depth}px, ${y * depth}px)`;
+            });
+        });
+    </script>
+
+</body></html>

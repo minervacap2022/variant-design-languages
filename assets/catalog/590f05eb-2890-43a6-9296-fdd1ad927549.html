@@ -1,0 +1,548 @@
+<html lang="en" vid="0"><head vid="1">
+<meta charset="UTF-8" vid="2">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" vid="3">
+<title vid="4">AURA - Translation</title>
+<style vid="5">
+    :root {
+        
+        --deep-indigo: #190D54;
+        --royal-blue: #2A177E;
+        --magenta-violet: #4D1263;
+        --light-lavender: #CFC0F5;
+        --pale-periwinkle: #E0CFFD;
+        --pearl-white: #F0EDF6;
+
+        
+        --font-mono: 'JetBrains Mono', 'SF Mono', SFMono-Regular, ui-monospace, Menlo, Monaco, Consolas, monospace;
+        --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        
+        
+        --safe-top: env(safe-area-inset-top, 44px);
+        --safe-bottom: env(safe-area-inset-bottom, 34px);
+        --pad: 24px;
+        --grid-gap: 8px;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body, html {
+        width: 100%;
+        height: 100%;
+        background-color: var(--deep-indigo);
+        color: var(--pearl-white);
+        overflow: hidden;
+        font-family: var(--font-sans);
+        position: relative;
+    }
+
+    
+    #shader-canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    
+    #ui-layer {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: calc(var(--safe-top) + var(--pad)) var(--pad) calc(var(--safe-bottom) + var(--pad)) var(--pad);
+        pointer-events: none; 
+    }
+
+    .interactive {
+        pointer-events: auto;
+    }
+
+    
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        font-family: var(--font-mono);
+        font-size: 0.65rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--light-lavender);
+    }
+
+    .lang-col {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .lang-label {
+        opacity: 0.5;
+        margin-bottom: 8px;
+    }
+
+    .lang-value {
+        font-size: 1rem;
+        color: var(--pearl-white);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .lang-value::before {
+        content: '';
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        background-color: var(--magenta-violet);
+        border-radius: 50%;
+    }
+
+    .target-lang .lang-value::before {
+        background-color: var(--royal-blue);
+    }
+
+    
+    main {
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        margin: 40px 0;
+        position: relative;
+    }
+
+    .translation-container {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .source-text {
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        color: var(--pale-periwinkle);
+        opacity: 0.7;
+        max-width: 80%;
+        line-height: 1.4;
+    }
+
+    .target-text {
+        font-family: var(--font-sans);
+        font-weight: 300;
+        font-size: 2.5rem;
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        color: var(--pearl-white);
+        word-wrap: break-word;
+    }
+
+    .phonetic {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--light-lavender);
+        opacity: 0.5;
+        margin-top: -12px;
+    }
+
+    
+    footer {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+    }
+
+    .meta-data {
+        font-family: var(--font-mono);
+        font-size: 0.6rem;
+        color: var(--light-lavender);
+        opacity: 0.4;
+        display: flex;
+        justify-content: space-between;
+        border-top: 1px solid rgba(207, 192, 245, 0.2);
+        padding-top: 12px;
+    }
+
+    .controls-wrapper {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .btn-icon {
+        background: none;
+        border: 1px solid rgba(224, 207, 253, 0.2);
+        border-radius: 50%;
+        width: 48px;
+        height: 48px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: var(--pearl-white);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(10px);
+    }
+
+    .btn-icon:active {
+        background: var(--royal-blue);
+        border-color: var(--royal-blue);
+        transform: scale(0.95);
+    }
+
+    .btn-icon svg {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .btn-record {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: transparent;
+        border: 1px solid var(--pale-periwinkle);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        position: relative;
+    }
+
+    .btn-record::after {
+        content: '';
+        position: absolute;
+        width: 64px;
+        height: 64px;
+        background: var(--pearl-white);
+        border-radius: 50%;
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .btn-record.recording::after {
+        transform: scale(0.4);
+        border-radius: 8px;
+        background: var(--magenta-violet);
+    }
+
+    .btn-record.recording {
+        border-color: var(--magenta-violet);
+    }
+
+    
+    .home-indicator-space {
+        height: 8px;
+        width: 100%;
+    }
+</style>
+</head>
+<body vid="6">
+
+    
+    <canvas id="shader-canvas" vid="7"></canvas>
+
+    
+    <div id="ui-layer" vid="8">
+        
+        <header vid="9">
+            <div class="lang-col interactive" vid="10">
+                <span class="lang-label" vid="11">Input / 01</span>
+                <span class="lang-value" vid="12">English</span>
+            </div>
+            <div class="lang-col target-lang interactive" style="text-align: right; align-items: flex-end;" vid="13">
+                <span class="lang-label" vid="14">Output / 02</span>
+                <span class="lang-value" style="flex-direction: row-reverse;" vid="15">Japanese</span>
+            </div>
+        </header>
+
+        <main vid="16">
+            <div class="translation-container" vid="17">
+                <div class="source-text" vid="18">
+                    The intersection of computational systems and human linguistics.
+                </div>
+                <div class="target-text" vid="19">
+                    計算システムと人間言語学の交差点。
+                </div>
+                <div class="phonetic" vid="20">
+                    [ Keisan shisutemu to ningen gengogaku no kōsaten. ]
+                </div>
+            </div>
+        </main>
+
+        <footer vid="21">
+            <div class="meta-data" vid="22">
+                <span vid="23">SYS.TRANSLATION.v4.2</span>
+                <span vid="24">LATENCY: 14ms</span>
+            </div>
+
+            <div class="controls-wrapper" vid="25">
+                <button class="btn-icon interactive" aria-label="Keyboard Input" vid="26">
+                    <svg viewBox="0 0 24 24" vid="27">
+                        <path d="M4 8h16M4 16h16M8 12h8" vid="28"></path>
+                    </svg>
+                </button>
+
+                <button class="btn-record interactive" id="record-btn" aria-label="Hold to speak" vid="29"></button>
+
+                <button class="btn-icon interactive" aria-label="History" vid="30">
+                    <svg viewBox="0 0 24 24" vid="31">
+                        <circle cx="12" cy="12" r="10" vid="32"></circle>
+                        <polyline points="12 6 12 12 16 14" vid="33"></polyline>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="home-indicator-space" vid="34"></div>
+        </footer>
+
+    </div>
+
+    
+    <script vid="35">
+        const canvas = document.getElementById('shader-canvas');
+        const gl = canvas.getContext('webgl', { antialias: false });
+
+        if (!gl) {
+            console.error("WebGL not supported");
+        }
+
+        
+        const vsSource = `
+            attribute vec4 aVertexPosition;
+            void main() {
+                gl_Position = aVertexPosition;
+            }
+        `;
+
+        
+        
+        const fsSource = `
+            precision highp float;
+
+            uniform vec2 u_resolution;
+            uniform float u_time;
+            uniform float u_isRecording;
+
+            // Palette
+            const vec3 bg_color = vec3(0.098, 0.051, 0.329); // #190D54 Deep Indigo
+            const vec3 dot_color1 = vec3(0.165, 0.090, 0.494); // #2A177E Royal Blue
+            const vec3 dot_color2 = vec3(0.302, 0.071, 0.388); // #4D1263 Magenta Violet
+            
+            // Simplex noise function
+            vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+            vec2 mod289(vec2 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+            vec3 permute(vec3 x) { return mod289(((x*34.0)+1.0)*x); }
+
+            float snoise(vec2 v) {
+                const vec4 C = vec4(0.211324865405187,  // (3.0-sqrt(3.0))/6.0
+                                    0.366025403784439,  // 0.5*(sqrt(3.0)-1.0)
+                                    -0.577350269189626,  // -1.0 + 2.0 * C.x
+                                    0.024390243902439); // 1.0 / 41.0
+                vec2 i  = floor(v + dot(v, C.yy) );
+                vec2 x0 = v -   i + dot(i, C.xx);
+                vec2 i1;
+                i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+                vec4 x12 = x0.xyxy + C.xxzz;
+                x12.xy -= i1;
+                i = mod289(i);
+                vec3 p = permute( permute( i.y + vec3(0.0, i1.y, 1.0 ))
+                    + i.x + vec3(0.0, i1.x, 1.0 ));
+                vec3 m = max(0.5 - vec3(dot(x0,x0), dot(x12.xy,x12.xy), dot(x12.zw,x12.zw)), 0.0);
+                m = m*m ;
+                m = m*m ;
+                vec3 x = 2.0 * fract(p * C.www) - 1.0;
+                vec3 h = abs(x) - 0.5;
+                vec3 ox = floor(x + 0.5);
+                vec3 a0 = x - ox;
+                m *= 1.79284291400159 - 0.85373472095314 * ( a0*a0 + h*h );
+                vec3 g;
+                g.x  = a0.x  * x0.x  + h.x  * x0.y;
+                g.yz = a0.yz * x12.xz + h.yz * x12.yw;
+                return 130.0 * dot(m, g);
+            }
+
+            void main() {
+                vec2 st = gl_FragCoord.xy / u_resolution.xy;
+                // Correct aspect ratio
+                st.x *= u_resolution.x / u_resolution.y;
+
+                // Create grid (Halftone/Pixel effect)
+                float gridDensity = 80.0; // Number of columns
+                vec2 grid_st = fract(st * gridDensity);
+                vec2 grid_id = floor(st * gridDensity);
+
+                // Noise calculation for this specific grid cell
+                vec2 noise_pos = grid_id / gridDensity;
+                
+                // Animate noise based on time and recording state
+                float speed = mix(0.2, 1.5, u_isRecording);
+                float noise_val = snoise(noise_pos * 3.0 + u_time * speed);
+                
+                // Create waves
+                float wave = sin(noise_val * 10.0 - u_time);
+                
+                // Determine dot size in halftone based on wave
+                // Square dots to reference the terminal/ascii aesthetic
+                float size = smoothstep(-1.0, 1.0, wave) * 0.8;
+                
+                // Draw square dot
+                vec2 bl = step(vec2(0.5 - size/2.0), grid_st);
+                vec2 tr = step(vec2(0.5 - size/2.0), 1.0 - grid_st);
+                float is_dot = bl.x * bl.y * tr.x * tr.y;
+
+                // Colorize
+                vec3 final_color = bg_color;
+                if (is_dot > 0.0) {
+                    // Mix between two dot colors based on another noise layer for depth
+                    float color_mix = snoise(noise_pos * 5.0 - u_time * 0.5) * 0.5 + 0.5;
+                    final_color = mix(dot_color1, dot_color2, color_mix);
+                }
+
+                gl_FragColor = vec4(final_color, 1.0);
+            }
+        `;
+
+        function initShaderProgram(gl, vsSource, fsSource) {
+            const vertexShader = loadShader(gl, gl.VERTEX_SHADER, vsSource);
+            const fragmentShader = loadShader(gl, gl.FRAGMENT_SHADER, fsSource);
+
+            const shaderProgram = gl.createProgram();
+            gl.attachShader(shaderProgram, vertexShader);
+            gl.attachShader(shaderProgram, fragmentShader);
+            gl.linkProgram(shaderProgram);
+
+            if (!gl.getProgramParameter(shaderProgram, gl.LINK_STATUS)) {
+                console.error('Unable to initialize the shader program: ' + gl.getProgramInfoLog(shaderProgram));
+                return null;
+            }
+            return shaderProgram;
+        }
+
+        function loadShader(gl, type, source) {
+            const shader = gl.createShader(type);
+            gl.shaderSource(shader, source);
+            gl.compileShader(shader);
+
+            if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                console.error('An error occurred compiling the shaders: ' + gl.getShaderInfoLog(shader));
+                gl.deleteShader(shader);
+                return null;
+            }
+            return shader;
+        }
+
+        const shaderProgram = initShaderProgram(gl, vsSource, fsSource);
+        const programInfo = {
+            program: shaderProgram,
+            attribLocations: {
+                vertexPosition: gl.getAttribLocation(shaderProgram, 'aVertexPosition'),
+            },
+            uniformLocations: {
+                resolution: gl.getUniformLocation(shaderProgram, 'u_resolution'),
+                time: gl.getUniformLocation(shaderProgram, 'u_time'),
+                isRecording: gl.getUniformLocation(shaderProgram, 'u_isRecording'),
+            },
+        };
+
+        
+        const positions = [
+             1.0,  1.0,
+            -1.0,  1.0,
+             1.0, -1.0,
+            -1.0, -1.0,
+        ];
+        const positionBuffer = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(positions), gl.STATIC_DRAW);
+
+        let startTime = Date.now();
+        let isRecording = 0.0;
+        let targetRecording = 0.0;
+
+        function resizeCanvasToDisplaySize(canvas) {
+            const displayWidth  = window.innerWidth;
+            const displayHeight = window.innerHeight;
+            if (canvas.width  !== displayWidth || canvas.height !== displayHeight) {
+                canvas.width  = displayWidth;
+                canvas.height = displayHeight;
+                gl.viewport(0, 0, gl.canvas.width, gl.canvas.height);
+            }
+        }
+
+        function render() {
+            resizeCanvasToDisplaySize(gl.canvas);
+
+            gl.clearColor(0.0, 0.0, 0.0, 1.0);
+            gl.clear(gl.COLOR_BUFFER_BIT);
+
+            gl.useProgram(programInfo.program);
+
+            gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
+            gl.vertexAttribPointer(programInfo.attribLocations.vertexPosition, 2, gl.FLOAT, false, 0, 0);
+            gl.enableVertexAttribArray(programInfo.attribLocations.vertexPosition);
+
+            
+            gl.uniform2f(programInfo.uniformLocations.resolution, gl.canvas.width, gl.canvas.height);
+            
+            const time = (Date.now() - startTime) / 1000.0;
+            gl.uniform1f(programInfo.uniformLocations.time, time);
+
+            
+            isRecording += (targetRecording - isRecording) * 0.1;
+            gl.uniform1f(programInfo.uniformLocations.isRecording, isRecording);
+
+            gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+            requestAnimationFrame(render);
+        }
+
+        render();
+
+        
+        const recordBtn = document.getElementById('record-btn');
+        
+        
+        const startRecording = () => {
+            recordBtn.classList.add('recording');
+            targetRecording = 1.0;
+            
+            if (window.navigator && window.navigator.vibrate) {
+                window.navigator.vibrate(50);
+            }
+        };
+
+        const stopRecording = () => {
+            recordBtn.classList.remove('recording');
+            targetRecording = 0.0;
+        };
+
+        
+        recordBtn.addEventListener('mousedown', startRecording);
+        recordBtn.addEventListener('mouseup', stopRecording);
+        recordBtn.addEventListener('mouseleave', stopRecording);
+        
+        recordBtn.addEventListener('touchstart', (e) => { e.preventDefault(); startRecording(); });
+        recordBtn.addEventListener('touchend', (e) => { e.preventDefault(); stopRecording(); });
+        recordBtn.addEventListener('touchcancel', (e) => { e.preventDefault(); stopRecording(); });
+
+    </script>
+
+</body></html>
